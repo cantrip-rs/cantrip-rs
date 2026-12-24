@@ -1,0 +1,47 @@
+# Spectral Bears attacks Bot2, whose only black permanent is the Rat token Lab Rats made; Bot1's own Bad Moon is black too. Neither is a
+# black nontoken permanent the defending player controls (CR 603.4, 508.5), so the Bears stays tapped on turn 5 and untaps on turn 7.
+
+[Bot1 Deck]
+Spectral Bears
+Mox Emerald
+Forest
+Mox Jet
+Bad Moon
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Lab Rats
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Spectral Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Lab Rats.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bad Moon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bad Moon.Colors = Black
+? Bot2.Battlefield.Rat Token.Colors = Black
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spectral Bears > Bot2)
+? Stack.Count = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Spectral Bears.Tapped = true
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Spectral Bears.Tapped = false
+
+[Expect]
+Turn = 7
+Bot2.Life = 17

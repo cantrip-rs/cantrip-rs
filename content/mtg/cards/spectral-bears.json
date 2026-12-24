@@ -1,0 +1,8 @@
+{
+  "name": "Spectral Bears",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Bear Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, if defending player controls no black nontoken permanents, it doesn't untap during your next untap step."
+}

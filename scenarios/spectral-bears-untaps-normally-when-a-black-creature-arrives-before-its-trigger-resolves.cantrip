@@ -1,0 +1,38 @@
+# Spectral Bears attacks while Bot2 controls only a Swamp and Mox Jet, so the ability triggers; with it on the stack Bot2 casts Masked Blackguard (black,
+# flash). The "if" is asked again as the ability resolves (CR 603.4) and is false, so the Bears untaps on turn 5.
+
+[Bot1 Deck]
+Spectral Bears
+Mox Emerald
+Forest
+Forest x20
+
+[Bot2 Deck]
+Masked Blackguard
+Mox Jet
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Spectral Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spectral Bears > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Masked Blackguard.Cast
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Spectral Bears.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Spectral Bears.Tapped = false
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
