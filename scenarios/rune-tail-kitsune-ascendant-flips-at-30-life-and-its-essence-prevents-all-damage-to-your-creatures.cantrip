@@ -1,0 +1,93 @@
+# "When you have 30 or more life, flip Rune-Tail": a state trigger (CR 603.8) of Bot1's own life. Bot2 has 40 and nothing happens; Bot1
+# at 29 gains 3 life by Lightning Helix and it triggers. It has no "if" to ask again, so Lightning Bolt in response, back to 29,
+# doesn't stop it: Rune-Tail flips into a legendary enchantment that is no creature (CR 710.1b), white with mana value 3
+# (CR 710.1c). Its Essence prevents all damage to creatures Bot1 controls - Lightning Bolt does nothing to their Memnite - and none to
+# Bot2's Memnite or to Bot1.
+
+[Life]
+Bot1: 29
+Bot2: 40
+
+[Bot1 Deck]
+Black Lotus x2
+Rune-Tail, Kitsune Ascendant
+Lightning Helix
+Memnite
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt x2
+Memnite
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rune-Tail, Kitsune Ascendant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Rune-Tail, Kitsune Ascendant.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 32
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 29
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Rune-Tail, Kitsune Ascendant = (absent)
+? Bot1.Battlefield.Rune-Tail's Essence.Flipped = true
+? Bot1.Battlefield.Rune-Tail's Essence.Types = Enchantment
+? Bot1.Battlefield.Rune-Tail's Essence.Supertypes = Legendary
+? Bot1.Battlefield.Rune-Tail's Essence.Power = (absent)
+? Bot1.Battlefield.Rune-Tail's Essence.Colors = White
+? Bot1.Battlefield.Rune-Tail's Essence.ManaValue = 3
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Turn = 3
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 27
+Bot2.Life = 37
+Bot1.Battlefield.Memnite.Power = 1
