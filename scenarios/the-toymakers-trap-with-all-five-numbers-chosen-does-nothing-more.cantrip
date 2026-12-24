@@ -1,0 +1,48 @@
+# The Toymaker's Trap: "a number between 1 and 5 that hasn't been chosen". In a two-player game Bot1 chooses 1, 3, 5, 2 and 4 in five
+# upkeeps, each time from the numbers that are left, and Bot2 guesses wrong each time: 2 once, then 1 four times (20 to 14), and Bot1
+# draws five extra cards. A number already chosen may still be guessed. At the sixth upkeep no number is left: nothing is asked,
+# nobody loses life and Bot1 draws only for its draw step.
+
+[Bot1 Deck]
+Black Lotus
+The Toymaker's Trap
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Toymaker's Trap.Cast
+[T3 Bot1.Upkeep]
+Bot1.Modes(1)
+Bot2.Modes(Guess 2)
+? Bot2.Life = 18
+[T5 Bot1.Upkeep]
+Bot1.Modes(2)
+Bot2.Modes(Guess 1)
+? Bot2.Life = 17
+[T7 Bot1.Upkeep]
+Bot1.Modes(3)
+Bot2.Modes(Guess 1)
+? Bot2.Life = 16
+[T9 Bot1.Upkeep]
+Bot1.Modes(1)
+Bot2.Modes(Guess 1)
+? Bot2.Life = 15
+[T11 Bot1.Upkeep]
+Bot1.Modes(1)
+Bot2.Modes(Guess 1)
+? Bot2.Life = 14
+[T12 Bot2.Main1]
+? Bot1.Library.Count = 15
+[T13 Bot1.Main1]
+
+[Expect]
+Turn = 13
+Bot2.Life = 14
+Bot1.Life = 20
+Bot1.Library.Count = 14
+Bot1.Battlefield = The Toymaker's Trap
+Stack.Count = 0

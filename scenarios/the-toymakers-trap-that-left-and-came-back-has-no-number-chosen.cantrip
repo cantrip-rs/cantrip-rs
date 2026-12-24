@@ -1,0 +1,42 @@
+# The Toymaker's Trap: "If The Toymaker's Trap leaves the battlefield and later returns to the battlefield, it has no memory of which
+# numbers were chosen for its effect before" (ruling of 2023-10-13). Bot1 chooses 5 on turn 3 and Bot2 guesses 1 (20 to 19). Bot1
+# returns the Trap to its hand with Boomerang and casts it again; on turn 5 the fifth number offered is 5 again, and Bot2 guesses it.
+
+[Bot1 Deck]
+Black Lotus
+The Toymaker's Trap
+Boomerang
+Mox Sapphire
+Black Lotus
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Toymaker's Trap.Cast
+[T3 Bot1.Upkeep]
+Bot1.Modes(5)
+Bot2.Modes(Guess 1)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.The Toymaker's Trap)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Toymaker's Trap.Cast
+[T5 Bot1.Upkeep]
+Bot1.Modes(5)
+Bot2.Modes(Guess 5)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Island; Mox Sapphire
+Bot1.Graveyard.Count = 4
+Stack.Count = 0
