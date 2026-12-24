@@ -1,0 +1,60 @@
+# Shriekwood Devourer {5}{G}{G} has trample (CR 702.19b). On turn 3 it attacks Bot2 and Bot2's Memnite (1/1) blocks it: Bot1 assigns
+# lethal damage, 1, to the Memnite and the other 6 of its 7 power to Bot2, so Bot2 goes to 14 and the Memnite is gone. The attack
+# trigger still untaps up to seven lands (the two Forests) before blocks are declared.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Shriekwood Devourer
+Forest x12
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shriekwood Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shriekwood Devourer > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Forest#1; Bot1.Battlefield.Forest#2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Shriekwood Devourer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Shriekwood Devourer.Tapped = true
