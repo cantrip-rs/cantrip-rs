@@ -1,0 +1,39 @@
+# Fortune's Favor: the target opponent separates the top four cards of your library into two piles, Bot2 putting Island, Forest and
+# Plains face down and leaving Mountain face up; you keep the face-up pile, so Mountain (revealed) goes to your hand and the three
+# face-down cards go to your graveyard together with Fortune's Favor itself.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Fortune's Favor
+Swamp x2
+Island
+Forest
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fortune's Favor.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Forest; Plains)
+Bot1.Modes(Face-up pile)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Swamp; Swamp; Mountain
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 9
