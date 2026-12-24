@@ -1,0 +1,6 @@
+{
+  "name": "Wasteful Harvest",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Mill five cards. You may put a permanent card from among the cards milled this way into your hand. (To mill a card, put the top card of your library into your graveyard.)"
+}

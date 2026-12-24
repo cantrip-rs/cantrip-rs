@@ -1,0 +1,32 @@
+# Wasteful Harvest: "Mill five cards. You may put a permanent card from among the cards milled this way into your hand." Paid for
+# with Black Lotus (three green): {2}{G}. The top five are Sol Ring and four Lightning Bolts. Bot1 takes Sol Ring into hand; the
+# Bolts are not permanent cards and stay in the graveyard. Bot1's graveyard: Lotus, Wasteful Harvest and four Bolts (six).
+
+[Bot1 Deck]
+Black Lotus
+Wasteful Harvest
+Island x5
+Sol Ring
+Lightning Bolt x4
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wasteful Harvest.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sol Ring)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Count = 8
+Bot1.Graveyard.Count = 6
+Bot1.Hand = Island; Island; Island; Island; Island; Sol Ring
+Bot2.Library.Count = 13
