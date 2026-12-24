@@ -1,0 +1,6 @@
+{
+  "name": "Tempting Contract",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your upkeep, each opponent may create a Treasure token. For each opponent who does, you create a Treasure token."
+}

@@ -1,0 +1,43 @@
+# Tempting Contract {4}: "At the beginning of your upkeep, each opponent may create a Treasure token. For each opponent
+# who does, you create a Treasure token." Bot1 pays {4} with four Moxen on turn 1. On Bot1's turn-4 upkeep Bot2 accepts
+# and Bot3 declines: Bot2 makes a Treasure, Bot1 makes one for it, and Bot3 has none.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Tempting Contract
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tempting Contract.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Tempting Contract.Types = Artifact
+[T4 Bot1.Upkeep]
+Bot2.Accept
+Bot3.Decline
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Tempting Contract; Treasure Token
+Turn = 4
+Bot2.Battlefield = Treasure Token
+Bot3.Battlefield.Treasure Token = (absent)
