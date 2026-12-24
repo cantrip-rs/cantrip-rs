@@ -1,0 +1,56 @@
+# Wasitora, Nekoru Queen: Bot2 controls only Sol Ring (an artifact that is not a creature) when Wasitora deals combat damage. Bot2 has no
+# creature to sacrifice, so Bot1 creates the 3/3 Cat Dragon token with flying instead.
+
+[Bot1 Deck]
+Wasitora, Nekoru Queen
+Sol Ring
+Swamp
+Mountain
+Forest
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wasitora, Nekoru Queen.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Wasitora, Nekoru Queen > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Cat Dragon Token.Power = 3

@@ -1,0 +1,70 @@
+# Wasitora, Nekoru Queen: Bot2 controls Ornithopter and Grizzly Bears when Wasitora deals combat damage. Bot2 sacrifices one creature of its
+# choice (the Ornithopter), keeps the Bears, and Bot1 makes no token. Bears cannot block the flying Wasitora.
+
+[Bot1 Deck]
+Wasitora, Nekoru Queen
+Sol Ring
+Swamp
+Mountain
+Forest
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wasitora, Nekoru Queen.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Wasitora, Nekoru Queen > Bot2)
+! Bot2.Block(Grizzly Bears > Wasitora, Nekoru Queen)
+! Bot2.Choose(Forest)
+Bot2.Choose(Ornithopter)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Count = 3
+Bot1.Battlefield.Count = 5
