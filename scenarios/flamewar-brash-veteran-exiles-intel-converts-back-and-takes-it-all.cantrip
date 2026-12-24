@@ -1,0 +1,77 @@
+# Flamewar, Streetwise Operative deals 2: the top two cards are exiled face down with intel counters, Bot1 may not look
+# at them, and it converts. In the main phase Bot1 sacrifices Mox Jet (not Flamewar itself, and not in combat): a +1/+1
+# counter and back to the Vehicle, 3/2. Turn 5: it deals 3 more, and {1} and the discarded hand put all five cards into
+# Bot1's hand, but not its Memnite that Swords to Plowshares exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Flamewar, Brash Veteran
+Mox Jet
+Memnite
+Memnite
+Memnite
+Plains
+Hill Giant
+Grizzly Bears
+Plains
+Air Elemental
+Serra Angel
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flamewar, Brash Veteran.Cast(Ability: More Than Meets)
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Flamewar, Streetwise Operative)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+? Exile.FaceDown = Hill Giant; Grizzly Bears
+? Bot1.Exile.Hill Giant.Counters.Intel = 1
+? Bot1.Exile.Grizzly Bears.Counters.Intel = 1
+? Bot1.Sees.Bot1.FaceDownExile.Count = 0
+? Bot1.Battlefield.Flamewar, Brash Veteran.Transformed = (absent)
+! Bot1.Battlefield.Flamewar, Brash Veteran.Activate(Ability: Sacrifice another)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Flamewar, Brash Veteran.Activate(Ability: Sacrifice another)
+! Bot1.Choose(Flamewar, Brash Veteran)
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flamewar, Streetwise Operative.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Flamewar, Streetwise Operative.Power = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Memnite)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T5 Bot1.Main1]
+Bot1.Attack(Flamewar, Streetwise Operative)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+? Exile.Count = 6
+? Bot1.Battlefield.Flamewar, Brash Veteran.Power = 4
+! Bot1.Battlefield.Flamewar, Brash Veteran.Activate(Ability: Discard your hand; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Flamewar, Brash Veteran.Activate(Ability: Discard your hand)
+[T6 Bot2.Main1]
+
+[Expect]
+Exile = Memnite
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Flamewar, Brash Veteran.Transformed = (absent)

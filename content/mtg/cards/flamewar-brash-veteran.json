@@ -1,0 +1,23 @@
+{
+  "name": "Flamewar, Brash Veteran",
+  "manaCost": "{1}{B}{R}",
+  "type": "Legendary Artifact Creature — Robot",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "More Than Meets the Eye {B}{R} (You may cast this card converted for {B}{R}.)\nSacrifice another artifact: Put a +1/+1 counter on Flamewar and convert it. Activate only as a sorcery.\n{1}, Discard your hand: Put all exiled cards you own with intel counters on them into your hand.",
+  "backFace": {
+    "name": "Flamewar, Streetwise Operative",
+    "colorIndicator": [
+      "Black",
+      "Red"
+    ],
+    "type": "Legendary Artifact — Vehicle",
+    "power": 2,
+    "toughness": 1,
+    "oracleText": "Living metal (During your turn, this Vehicle is also a creature.)\nMenace, deathtouch\nWhenever Flamewar deals combat damage to a player, exile that many cards from the top of your library face down. Put an intel counter on each of them. Convert Flamewar.",
+    "keywords": [
+      "Menace",
+      "Deathtouch"
+    ]
+  }
+}
