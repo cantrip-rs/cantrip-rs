@@ -3666,6 +3666,34 @@ pub fn an_artifact_enters(q: &dyn Query, _source: ObjectId, event: &Event) -> Op
     }
 }
 
+/// "Whenever a land is put into a graveyard from the battlefield" (CR 603.2, 603.10a): any land, anyone's, as it last was on the
+/// battlefield. The land is the trigger's subject. Dingus Egg and Akki Raider print it.
+pub fn land_put_into_a_graveyard_from_the_battlefield(q: &dyn Query, _source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, to, .. }
+            if from.is(ZoneKind::Battlefield) && to.is(ZoneKind::Graveyard) && q.chars(*old).is(CardType::Land) =>
+        {
+            Fired::about(Target::Object(*old))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever an artifact is put into a graveyard from the battlefield" (CR 603.10a): any artifact, anyone's, a token too (it is put
+/// into the graveyard before it ceases to exist, CR 704.5d), as it last was on the battlefield. A card that goes to a graveyard from
+/// anywhere else, or a permanent that is not an artifact or goes to another zone, does not trigger it. Krenko, Baron of Tin Street and
+/// Molder Beast print it.
+pub fn artifact_put_into_a_graveyard_from_the_battlefield(q: &dyn Query, _source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, to, .. }
+            if from.is(ZoneKind::Battlefield) && to.is(ZoneKind::Graveyard) && q.chars(*old).is(CardType::Artifact) =>
+        {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever a creature enters" (CR 603.6a): a creature under any player's control, a token as much as a card, this permanent
 /// itself included if it enters as one. Beck (of Beck // Call), Blasting Station and Intruder Alarm print it.
 pub fn creature_enters(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
@@ -5031,6 +5059,10 @@ pub const NONTOKEN_ARTIFACT_YOU_CONTROL_ENTERS: Trigger =
     when_asked(EventMask::ZONE_CHANGE, nontoken_you_control_enters::<ARTIFACT_TYPE>);
 pub const ANOTHER_ARTIFACT_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_artifact_you_control_enters);
 pub const ARTIFACT_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, an_artifact_enters);
+pub const LAND_PUT_INTO_A_GRAVEYARD_FROM_THE_BATTLEFIELD: Trigger =
+    when(EventMask::ZONE_CHANGE, land_put_into_a_graveyard_from_the_battlefield);
+pub const ARTIFACT_PUT_INTO_A_GRAVEYARD_FROM_THE_BATTLEFIELD: Trigger =
+    when(EventMask::ZONE_CHANGE, artifact_put_into_a_graveyard_from_the_battlefield);
 pub const CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, creature_enters);
 pub const ANOTHER_CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, another_creature_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_enters);
