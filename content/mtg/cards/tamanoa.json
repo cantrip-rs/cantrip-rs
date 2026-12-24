@@ -1,0 +1,8 @@
+{
+  "name": "Tamanoa",
+  "manaCost": "{R}{G}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever a noncreature source you control deals damage, you gain that much life."
+}
