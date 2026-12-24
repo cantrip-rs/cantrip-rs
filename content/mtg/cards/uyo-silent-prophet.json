@@ -1,0 +1,11 @@
+{
+  "name": "Uyo, Silent Prophet",
+  "manaCost": "{4}{U}{U}",
+  "type": "Legendary Creature — Moonfolk Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\n{2}, Return two lands you control to their owner's hand: Copy target instant or sorcery spell. You may choose new targets for the copy.",
+  "keywords": [
+    "Flying"
+  ]
+}

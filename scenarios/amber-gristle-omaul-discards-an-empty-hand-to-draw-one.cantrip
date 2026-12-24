@@ -1,0 +1,36 @@
+# Amber Gristle O'Maul: a player with no cards in hand may still choose to discard that hand, and has done so (a ruling of 2022-06-10).
+# Bot1 has cast or played every card it drew when Amber attacks on turn 3: it accepts, discards nothing and draws one card for Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Amber Gristle O'Maul
+Mountain
+Memnite x5
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Amber Gristle O'Maul.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Bot1.Hand.Count = 0
+Bot1.Attack(Amber Gristle O'Maul > Bot2)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Hand = Forest
+Bot1.Graveyard = Black Lotus

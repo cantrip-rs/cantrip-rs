@@ -1,0 +1,12 @@
+{
+  "name": "Silumgar Sorcerer",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Human Wizard Sorcerer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\nExploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a creature, counter target creature spell.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

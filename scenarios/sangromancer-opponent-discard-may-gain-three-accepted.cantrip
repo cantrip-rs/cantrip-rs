@@ -1,0 +1,40 @@
+# Sangromancer, "Whenever an opponent discards a card, you may gain 3 life." Bot2 discards to seven in its cleanup step on turn 4 (CR 514.1),
+# which is an opponent's discard, so Bot1 may gain 3 and accepts: 20 to 23. Sangromancer is cast on turn 3 with Black Lotus (BBB) and a
+# Swamp. Bot2 draws to eight and discards on turns 2 and 4, so two Islands are in its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Sangromancer
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sangromancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Cleanup]
+Bot1.Accept
+
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Count = 3
+? Bot1.Life = 23
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot1.Battlefield.Count = 3
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 2

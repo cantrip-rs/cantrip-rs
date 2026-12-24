@@ -1,0 +1,67 @@
+# Invasion of Ravnica's target is a nonland permanent an opponent controls that isn't exactly two colors (CR 105.2, 115.1).
+# Bot2's land, Bot2's green and white Watchwolf and Bot1's own Mox are refused; the colorless Memnite would do, and Woolly
+# Thoctar, of three colors, is exiled. Four mana do not pay {5}.
+
+[Bot1 Deck]
+Invasion of Ravnica
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Black Lotus
+Watchwolf
+Woolly Thoctar
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Watchwolf.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Woolly Thoctar.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Invasion of Ravnica.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invasion of Ravnica.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Plains)
+! Bot1.Target(Bot2.Battlefield.Watchwolf)
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Woolly Thoctar)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Woolly Thoctar
+Bot2.Battlefield = Memnite; Mox Emerald; Mox Pearl; Mox Ruby; Plains; Watchwolf
+Bot1.Battlefield.Invasion of Ravnica.Counters.Defense = 4

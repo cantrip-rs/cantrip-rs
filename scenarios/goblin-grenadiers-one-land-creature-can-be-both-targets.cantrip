@@ -1,0 +1,40 @@
+# Dryad Arbor is a creature and a land, so Goblin Grenadiers may target it with both instances of "target" (CR 601.2c,
+# 603.3d). Memnite and Island are the other legal choices and stay.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Goblin Grenadiers
+Mountain x20
+
+[Bot2 Deck]
+Dryad Arbor
+Mox Sapphire
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Grenadiers.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Grenadiers > Bot2)
+Bot2.Block()
+Bot1.Target(Bot2.Battlefield.Dryad Arbor)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Dryad Arbor)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Dryad Arbor
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Goblin Grenadiers = (absent)
+Bot2.Life = 20

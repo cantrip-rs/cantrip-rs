@@ -1,0 +1,32 @@
+# Imoen, Mystic Trickster, "ward {2}": Bot2 has one Mountain on turn 2, which pays for the Lightning Bolt and leaves nothing for the
+# ward trigger's {2}. The trigger counters the Bolt, so Imoen (2/3) takes no damage and survives.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Imoen, Mystic Trickster
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Imoen, Mystic Trickster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Imoen, Mystic Trickster)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Imoen, Mystic Trickster.Damage = 0
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,35 @@
+# Green Goblin, Back for More at the beginning of combat: Bot1 declines the "you may discard a card", so no card is discarded. Bot2
+# keeps the seven it holds after its turn-2 cleanup (CR 514.1), and its graveyard holds only that cleanup's Island.
+
+[Bot1 Deck]
+Black Lotus
+Green Goblin, Back for More
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Green Goblin, Back for More.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Choose()
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 3
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Black Lotus
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 1

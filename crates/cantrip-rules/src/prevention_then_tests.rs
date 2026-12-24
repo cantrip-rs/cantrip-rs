@@ -158,6 +158,23 @@ fn prevented(cx: &Cx) -> Vec<(ObjectId, Target, u32)> {
     }).collect()
 }
 
+/// CR 609.7a: "the next time a source of your choice would deal damage to any target" refers to the chosen source after it
+/// has left: its damage to the creature named is prevented once, and its damage to another is not. An effect about the
+/// creature itself ends with that creature (CR 400.7).
+#[test]
+fn a_shield_over_a_creature_outlives_the_source_chosen() {
+    let Table { mut game, palm, bear, other, mine } = table();
+    let mut cx = cx(&mut game);
+    shield(&mut cx, palm, bear, PLAIN_FROM_CHOSEN, Target::Object(mine), Shield::NextTime);
+    exile_all(&mut cx, &[bear]);
+    crate::ops::settle_lasting_and_control(&mut cx);
+    assert_eq!(prevention_effects(&cx), [Shield::NextTime], "it is not ended with the source");
+    assert_eq!(damage(&mut cx, bear, Target::Object(other), 1, false), 1, "damage to another creature is dealt");
+    assert_eq!(damage(&mut cx, bear, Target::Object(mine), 2, false), 0, "a leaves-the-battlefield ability's, say");
+    assert_eq!(prevented(&cx), [(bear, Target::Object(mine), 2)]);
+    assert_eq!(damage(&mut cx, bear, Target::Object(mine), 1, false), 1, "the next time only");
+}
+
 /// CR 615.8, 615.5: the next time the chosen source would deal damage to you, all of it is prevented and the effect is used
 /// up; then the Palm deals that much damage to the source's controller. The next damage from it is dealt normally, and
 /// damage from a source the effect does not watch was never its to prevent.

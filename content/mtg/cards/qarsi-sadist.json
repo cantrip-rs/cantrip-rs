@@ -1,0 +1,8 @@
+{
+  "name": "Qarsi Sadist",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Exploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a creature, target opponent loses 2 life and you gain 2 life."
+}

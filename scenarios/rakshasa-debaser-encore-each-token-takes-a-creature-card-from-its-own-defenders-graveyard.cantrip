@@ -1,0 +1,108 @@
+# Encore {6}{B}{B} (CR 702.141a), three players. Each player fills their own graveyard with Entomb: Bot1 with Rakshasa Debaser and Memnite,
+# Bot2 with Grizzly Bears and Llanowar Elves, Bot3 with Elvish Mystic. On turn 4 the encore makes one token attacking Bot2 and one
+# attacking Bot3. The trigger of the token attacking Bot2 may take a creature card from Bot2's graveyard only (CR 508.5): not Lotus Petal,
+# Bot3's Mystic or Bot1's own Memnite. The Bears and the Mystic come under Bot1's control, untapped and not attacking, and stay
+# when the two tokens are sacrificed.
+[Bot1 Deck]
+Black Lotus
+Entomb
+Entomb
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Island x15
+Rakshasa Debaser
+Memnite
+
+[Bot2 Deck]
+Lotus Petal
+Lotus Petal
+Entomb
+Entomb
+Island x15
+Grizzly Bears
+Llanowar Elves
+
+[Bot3 Deck]
+Lotus Petal
+Entomb
+Island x15
+Elvish Mystic
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Rakshasa Debaser)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot2.Search(Grizzly Bears)
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot2.Search(Llanowar Elves)
+[T3 Bot3.Main1]
+Bot3.Hand.Lotus Petal.Cast
+Bot3.Pass
+Bot3.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot3.Hand.Entomb.Cast
+Bot3.Pass
+Bot3.Search(Elvish Mystic)
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Rakshasa Debaser.Activate(Ability: Encore)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Rakshasa Debaser#1 > Bot2; Rakshasa Debaser#2 > Bot3)
+Bot1.Triggers(Rakshasa Debaser; Rakshasa Debaser)
+! Bot1.Target(Bot2.Graveyard.Lotus Petal#1)
+! Bot1.Target(Bot3.Graveyard.Elvish Mystic)
+! Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Combat.Attackers.Count = 2
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+[T4 Bot1.Main2]
+? Bot2.Life = 14
+? Bot3.Life = 14
+[T4 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Grizzly Bears; Elvish Mystic
+Bot1.Graveyard = Black Lotus; Black Lotus; Entomb; Memnite; Entomb; Black Lotus
+Bot2.Graveyard = Entomb; Llanowar Elves; Lotus Petal; Entomb; Lotus Petal
+Exile = Rakshasa Debaser

@@ -1,0 +1,6 @@
+{
+  "name": "Precognition",
+  "manaCost": "{4}{U}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, you may look at the top card of target opponent's library. If you do, you may put that card on the bottom of that player's library."
+}

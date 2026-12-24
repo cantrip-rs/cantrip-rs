@@ -1,0 +1,34 @@
+# Two Ornithopters block Deepwood Wolverine: the ability triggers once (CR 509.3c), not per blocker, so it gets +2/+0 once.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Deepwood Wolverine
+Forest x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deepwood Wolverine.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Deepwood Wolverine > Bot2)
+Bot2.Block(Ornithopter#1 > Deepwood Wolverine; Ornithopter#2 > Deepwood Wolverine)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deepwood Wolverine.Power = 3
+? Bot1.Battlefield.Deepwood Wolverine.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Deepwood Wolverine.Power = 1
+
+[Expect]
+Bot1.Battlefield.Deepwood Wolverine.Power = 1

@@ -1,0 +1,6 @@
+{
+  "name": "Pyromania",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "{1}{R}, Discard a card at random: This enchantment deals 1 damage to any target.\n{1}{R}, Sacrifice this enchantment: It deals 1 damage to any target."
+}

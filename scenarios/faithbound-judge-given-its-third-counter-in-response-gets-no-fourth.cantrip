@@ -1,0 +1,41 @@
+# Faithbound Judge has two judgment counters as Bot1's third upkeep with it begins, so its ability triggers. In response
+# Bot1 proliferates with Experimental Augury, for a third. The ability asks "if this creature has two or fewer" again as it
+# resolves (CR 603.4) and puts no fourth. That third counter is enough to attack with.
+
+[Bot1 Deck]
+Gleemox x3
+Experimental Augury
+Faithbound Judge
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Faithbound Judge.Cast
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot1.Battlefield.Faithbound Judge.Counters.Judgment = 2
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Experimental Augury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Island; Island)
+Bot1.Target(Faithbound Judge)
+? Stack.Count = 1
+? Bot1.Battlefield.Faithbound Judge.Counters.Judgment = 3
+[T7 Bot1.BeginCombat]
+? Bot1.Battlefield.Faithbound Judge.Counters.Judgment = 3
+Bot1.Attack(Faithbound Judge > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Faithbound Judge.Counters.Judgment = 3

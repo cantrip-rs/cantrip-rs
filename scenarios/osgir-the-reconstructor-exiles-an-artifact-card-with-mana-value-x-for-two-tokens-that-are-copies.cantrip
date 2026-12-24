@@ -1,0 +1,68 @@
+# Osgir, the Reconstructor: "{X}, {T}, Exile an artifact card with mana value X from your graveyard: Create two tokens that are
+# copies of the exiled card." One with Nothing puts the cards of both hands into the graveyards. On turn 3 Bot1 pays {1} for X 1
+# and may not exile Mind Stone (mana value 2), Black Lotus (0), Opt (an instant with mana value 1), or the Skullclamp in Bot2's
+# graveyard. It exiles Sol Ring for two Sol Ring tokens (CR 202.3, 707.2, 111.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Swamp
+Osgir, the Reconstructor
+One with Nothing
+Sol Ring
+Chromatic Star
+Mind Stone
+Opt
+Plains x23
+
+[Bot2 Deck]
+Skullclamp
+Swamp
+One with Nothing
+Swamp x25
+
+[Variant]
+Bot1: hand 12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Osgir, the Reconstructor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Osgir, the Reconstructor.Activate(Ability: #2; X: 1)
+! Bot1.Choose(Mind Stone)
+! Bot1.Choose(Black Lotus)
+! Bot1.Choose(Opt)
+! Bot1.Choose(Bot2.Graveyard.Skullclamp)
+Bot1.Choose(Sol Ring)
+? Bot1.Mana =
+? Bot1.Battlefield.Osgir, the Reconstructor.Tapped = true
+? Bot1.Exile.Sol Ring.Colors.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring#1.Token = true
+? Bot1.Battlefield.Sol Ring#2.Token = true
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Osgir, the Reconstructor; Sol Ring; Sol Ring; Swamp
+Bot1.Exile.Sol Ring.Colors.Count = 0

@@ -1,0 +1,60 @@
+# Cogwork Assembler: "{7}: Create a token that's a copy of target artifact. That token gains haste. Exile it at the beginning of the next
+# end step." (CR 707.2, 613.1f, 603.7c). Turn 1 Bot1 casts Cogwork Assembler with three Moxen. Turn 3 Bot1 pays {7} (Black Lotus 3, three
+# Moxen and a Mountain) and copies Mox Sapphire: the token is a Mox Sapphire with haste, and it is exiled at the end of turn 3. Bot1's
+# Mox Sapphire is not copied (the copy is a token with its own name and the original stays on the battlefield).
+
+[Bot1 Deck]
+Cogwork Assembler
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cogwork Assembler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Cogwork Assembler.Activate(Ability: {7}; Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Sapphire#2.Keywords = Haste
+[T3 Bot1.End]
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Cogwork Assembler; Mountain; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Black Lotus

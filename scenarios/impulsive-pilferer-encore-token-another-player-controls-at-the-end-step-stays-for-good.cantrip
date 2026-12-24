@@ -1,0 +1,93 @@
+# Three players. With encore's sacrifice on the stack at the end step, Bot2 takes one token with Ray of Command: only
+# the token Bot1 still controls is sacrificed (CR 701.21a), and the taken one stays, though Bot1 has it back when Ray
+# of Command ends that turn (the ruling). On Bot1's next turn it is still there and still has haste, which has no end,
+# but needn't attack anyone: that was for one turn. It is not sacrificed at that turn's end step either.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island x20
+Impulsive Pilferer
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ray of Command
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Impulsive Pilferer)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Impulsive Pilferer.Activate(Ability: Encore)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Impulsive Pilferer > Bot2; Impulsive Pilferer#2 > Bot3)
+[T4 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Impulsive Pilferer)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Impulsive Pilferer.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Impulsive Pilferer = (absent)
+? Bot2.Battlefield.Impulsive Pilferer.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Impulsive Pilferer.Token = true
+? Bot1.Battlefield.Impulsive Pilferer#2 = (absent)
+? Bot1.Battlefield.Impulsive Pilferer.Keywords = Haste
+? Bot1.Battlefield.Impulsive Pilferer.MustAttack = (absent)
+? Delayed.Count = 0
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack()
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Impulsive Pilferer.Token = true
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token#2 = (absent)

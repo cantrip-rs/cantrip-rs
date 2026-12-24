@@ -1,0 +1,44 @@
+# Davros, Dalek Creator ("if an opponent lost 3 or more life this turn"). Bot2 loses exactly
+# two on turn 3 (two Memnites attack unblocked for 1 each), so no opponent qualifies: no token is made and Bot2 is asked nothing.
+# Bot1's Black Lotus is red for Davros (RRR, Island, Swamp: {1}{U}{B}{R} and one red left over) and is sacrificed there.
+
+[Bot1 Deck]
+Black Lotus
+Davros, Dalek Creator
+Memnite
+Memnite
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Davros, Dalek Creator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1; Memnite#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Davros, Dalek Creator.Keywords = Menace

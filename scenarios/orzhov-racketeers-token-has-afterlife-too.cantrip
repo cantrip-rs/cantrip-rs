@@ -1,0 +1,47 @@
+# A token that is a copy of Orzhov Racketeers has its abilities (CR 707.2): when Murder kills the token, afterlife 2 (CR
+# 702.135a) creates two Spirits, though no card went to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Orzhov Racketeers
+Quasiduplicate
+Murder
+Island
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Orzhov Racketeers.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Quasiduplicate.Cast(Bot1.Battlefield.Orzhov Racketeers; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Orzhov Racketeers#2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Omniscience; Orzhov Racketeers; Spirit Token; Spirit Token
+Bot1.Graveyard = Murder; Quasiduplicate; Show and Tell; Black Lotus
+Bot1.Battlefield.Spirit Token#1.Colors = Black; White
+Bot1.Battlefield.Spirit Token#1.Keywords = Flying
+Bot1.Battlefield.Spirit Token#1.Toughness = 1

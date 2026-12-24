@@ -1,0 +1,47 @@
+# With nothing outside the game nothing is asked about it. Bot1 searches only the graveyard and takes back Faithless
+# Looting; the library keeps its order, so the next draw is the card known to be on top (CR 701.24a).
+
+[Bot1 Deck]
+Invasion of Arcavios
+Black Lotus
+Mox Ruby
+Mox Pearl
+Faithless Looting
+Mountain
+Plains
+Swamp
+Forest
+Memnite
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Swamp; Forest)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invasion of Arcavios.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot1.Choose(Faithless Looting)
+[T1 Bot1.Main2]
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Faithless Looting; Memnite; Plains
+Bot1.Graveyard = Black Lotus; Forest; Swamp

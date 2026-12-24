@@ -1,0 +1,11 @@
+{
+  "name": "Flailing Drake",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Drake",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature blocks or becomes blocked by a creature, that creature gets +1/+1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

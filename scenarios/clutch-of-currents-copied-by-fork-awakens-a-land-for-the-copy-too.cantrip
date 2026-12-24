@@ -1,0 +1,75 @@
+# Clutch of Currents is cast for awaken 3 at Grizzly Bears and the Forest, and Bot1 copies it with Fork. The awaken cost was
+# paid for the copy too (CR 707.10), and new targets are chosen for both its slots (CR 707.10c): Memnite and the Mountain;
+# Bot2's Plains is no land Bot1 controls. Both creatures are returned and both lands are 3/3 Elementals.
+
+[Bot1 Deck]
+Mountain
+Forest
+Mox Ruby
+Fork
+Black Lotus
+Mox Emerald
+Clutch of Currents
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clutch of Currents.Cast(Ability: Awaken)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fork.Cast(Stack.Clutch of Currents)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Mountain.Power = 3
+? Bot1.Battlefield.Forest.Types = Land
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Forest.Types = Land; Creature
+Bot1.Battlefield.Forest.Subtypes = Elemental; Forest
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Forest.Power = 3
+Bot1.Battlefield.Forest.Toughness = 3
+Bot1.Battlefield.Forest.Keywords = Haste
+Bot1.Battlefield.Mountain.Types = Land; Creature
+Bot1.Battlefield.Mountain.Subtypes = Elemental; Mountain
+Bot1.Battlefield.Mountain.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Mountain.Power = 3
+Bot1.Battlefield.Mountain.Toughness = 3
+Bot1.Battlefield.Mountain.Keywords = Haste

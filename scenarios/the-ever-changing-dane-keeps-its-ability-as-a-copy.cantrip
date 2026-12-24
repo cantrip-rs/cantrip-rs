@@ -1,0 +1,64 @@
+# The Ever-Changing 'Dane becomes a copy of each creature it sacrifices "except it has this ability" (CR 707.9a). On turn 3 it
+# is refused with no mana for {1}. On turn 5 'Dane sacrifices Memnite and is a 1/1 Memnite. As that Memnite it uses the ability
+# again to sacrifice Ornithopter, and is a 0/2 with flying that cannot be sacrificed to its own ability.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Island
+Ornithopter
+Memnite
+The Ever-Changing 'Dane
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Ever-Changing 'Dane.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.The Ever-Changing 'Dane.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.The Ever-Changing 'Dane.Activate(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.The Ever-Changing 'Dane = (absent)
+? Bot1.Mana =
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Memnite.Activate(Sacrifice: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Ornithopter.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield = Island; Mox Jet; Mox Pearl; Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Graveyard = Ornithopter; Memnite

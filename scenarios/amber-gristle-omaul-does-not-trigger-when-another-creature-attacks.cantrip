@@ -1,0 +1,54 @@
+# Amber Gristle O'Maul's attack trigger is for Amber only (CR 603.2): on turn 4 Fanatical Firebrand (haste) attacks Bot3 alone while
+# Amber stays home. Nothing goes on the stack, Bot1 is never asked, and its five cards stay in hand (seven, less three played on turn 1,
+# plus the turn-1 draw of a multiplayer game, CR 103.8a, plus the turn-4 draw, less the Firebrand cast). Bot3 takes 1.
+
+[Bot1 Deck]
+Black Lotus
+Amber Gristle O'Maul
+Mountain
+Fanatical Firebrand
+Lightning Bolt
+Island
+Island
+Swamp
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Amber Gristle O'Maul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Fanatical Firebrand > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot3.Life = 19
+Bot1.Hand.Count = 5

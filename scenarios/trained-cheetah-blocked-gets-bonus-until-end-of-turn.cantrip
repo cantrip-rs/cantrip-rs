@@ -1,0 +1,35 @@
+# Trained Cheetah blocked by one Ornithopter: it gets +1/+1 until end of turn, then loses the bonus at cleanup (CR 509.3c, 611.2a, 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Trained Cheetah
+Forest x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Trained Cheetah.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Trained Cheetah > Bot2)
+Bot2.Block(Ornithopter > Trained Cheetah)
+? Bot1.Battlefield.Trained Cheetah.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trained Cheetah.Power = 3
+? Bot1.Battlefield.Trained Cheetah.Toughness = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Trained Cheetah.Power = 2
+? Bot1.Battlefield.Trained Cheetah.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Trained Cheetah.Power = 2
+Bot1.Battlefield.Trained Cheetah.Toughness = 2

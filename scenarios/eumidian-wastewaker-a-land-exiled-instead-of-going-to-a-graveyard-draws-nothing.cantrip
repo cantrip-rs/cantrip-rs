@@ -1,0 +1,56 @@
+# With Rest in Peace in play a land card discarded or sacrificed is exiled instead of being put into a graveyard, so
+# Eumidian Wastewaker counts none (the ruling; CR 614.6): Bot1 discards Swamp, Bot2 discards Mountain, and Bot1 draws
+# nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Eumidian Wastewaker
+Swamp
+Mox Pearl
+Rest in Peace
+Island x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eumidian Wastewaker.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 3
+Bot1.Attack(Eumidian Wastewaker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard a card)
+Bot1.Choose(Swamp)
+Bot2.Modes(Discard a card)
+Bot2.Choose(Mountain)
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main2]
+? Exile = Black Lotus; Mountain; Swamp
+
+[Expect]
+Exile = Black Lotus; Mountain; Swamp
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 0

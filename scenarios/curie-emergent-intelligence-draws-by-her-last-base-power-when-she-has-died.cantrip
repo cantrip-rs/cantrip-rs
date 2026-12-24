@@ -1,0 +1,45 @@
+# Curie, Emergent Intelligence deals 1 combat damage to Bot2, and Bot2 kills her with Lightning Bolt in response to her trigger.
+# The ability uses her base power as she last was on the battlefield (CR 608.2h), so Bot1 still draws one card.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Curie, Emergent Intelligence
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Curie, Emergent Intelligence.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 5
+Bot1.Attack(Curie, Emergent Intelligence > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Curie, Emergent Intelligence)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Curie, Emergent Intelligence
+? Bot1.Hand.Count = 5
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 6

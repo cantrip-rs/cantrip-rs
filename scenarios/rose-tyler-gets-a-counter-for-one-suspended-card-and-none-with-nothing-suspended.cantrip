@@ -1,0 +1,47 @@
+# On turn 5 Lotus Bloom, suspended with one time counter left, is one card: Rose, attacking, gets one counter. Its last comes off in
+# turn 7's upkeep: cast, it is no suspended card and no permanent with a time counter, so Rose gets no more.
+
+[Bot1 Deck]
+Lotus Bloom
+Mox Pearl
+Mox Jet
+Rose Tyler
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lotus Bloom.Suspend
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rose Tyler.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Rose Tyler > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rose Tyler.Counters.Time = 1
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Rose Tyler > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Lotus Bloom; Mox Jet; Mox Pearl; Rose Tyler
+Bot1.Battlefield.Rose Tyler.Counters.Time = 1
+Bot2.Life = 14

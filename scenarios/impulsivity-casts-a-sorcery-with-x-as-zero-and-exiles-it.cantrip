@@ -1,0 +1,50 @@
+# Impulsivity's trigger casts without paying the mana cost, so X in Fireball's {X}{R} is 0 (the ruling; CR 107.3b): it
+# is cast, deals nothing, and is exiled.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Black Lotus
+Mox Ruby
+Impulsivity
+Entomb
+Island
+Island x20
+Fireball
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Fireball)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Impulsivity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Fireball)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+? Stack.Fireball.Controller = Bot1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Exile = Fireball

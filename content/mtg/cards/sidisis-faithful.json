@@ -1,0 +1,8 @@
+{
+  "name": "Sidisi's Faithful",
+  "manaCost": "{U}",
+  "type": "Creature — Snake Wizard",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Exploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a creature, return target creature to its owner's hand."
+}

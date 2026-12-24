@@ -1,0 +1,8 @@
+{
+  "name": "Norwood Warrior",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes blocked, it gets +1/+1 until end of turn."
+}

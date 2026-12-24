@@ -1,0 +1,41 @@
+# Bot2 enchants Bot1's Ian the Reckless (2/1) with Unholy Strength (+2/+1). An Aura modifies a permanent only if the permanent's
+# controller controls it (CR 700.9), so Ian attacks with power 4 but no trigger goes on the stack. His combat damage is 4.
+# Expect: Bot1 20, Bot2 16.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Ian the Reckless
+Island x20
+
+[Bot2 Deck]
+Swamp
+Unholy Strength
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ian the Reckless.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Unholy Strength.Cast(Bot1.Battlefield.Ian the Reckless)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ian the Reckless > Bot2)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ian the Reckless.Power = 4
+Bot1.Life = 20
+Bot2.Life = 16

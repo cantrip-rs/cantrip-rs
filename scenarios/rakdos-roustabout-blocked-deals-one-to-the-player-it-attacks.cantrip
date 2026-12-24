@@ -1,0 +1,33 @@
+# "Whenever this creature becomes blocked, it deals 1 damage to the player or planeswalker it's attacking": Wall of Stone blocks, so the
+# trigger hits Bot2 for 1 and Roustabout's 3 combat damage goes to the Wall: Bot2 goes from 20 to 19 and the Wall takes 3 (CR 509.3c, 510.1a).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Rakdos Roustabout
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rakdos Roustabout.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Rakdos Roustabout)
+Bot2.Block(Wall of Stone > Rakdos Roustabout)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Wall of Stone.Damage = 3

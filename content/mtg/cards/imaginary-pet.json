@@ -1,0 +1,8 @@
+{
+  "name": "Imaginary Pet",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Illusion",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, if you have a card in hand, return this creature to its owner's hand."
+}

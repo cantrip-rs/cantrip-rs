@@ -1,0 +1,52 @@
+# Bot2 answers the end step ability with Disenchant. The ability still resolves (CR 113.7a): Bot1 wins the clash and gains control of the
+# creature the Aura was attached to as it left the battlefield (CR 608.2h).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Captivating Glance
+Island x4
+Grizzly Bears
+Plains x4
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mox Pearl
+Disenchant
+Island x4
+Swamp x5
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Captivating Glance.Cast(Memnite)
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Captivating Glance)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Captivating Glance
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Memnite = (absent)

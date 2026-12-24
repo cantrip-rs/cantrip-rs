@@ -85,7 +85,8 @@ fn target_specs(cards: &CardTable, state: &GameState, item: &StackItem) -> &'sta
             match (def.split, item.way) {
                 (Some((left, _)), WAY_SPLIT_LEFT) if def.fuse => left.spell_targets(),
                 (Some((_, right)), WAY_SPLIT_RIGHT) if def.fuse => right.spell_targets(),
-                _ => cards.spell_targets_of(def),
+                // With the land its awaken cost adds (CR 702.113b).
+                _ => cards.spell_targets_by_way(state.obj(item.object).card, def, item.way),
             }
         }
         _ => match cards.ability(item.ability) {
@@ -114,20 +115,26 @@ pub fn modal_of(cards: &CardTable, state: &GameState, item: &StackItem) -> Optio
 
 /// The slots a list of target specs stands for, for a spell or ability controlled by `controller` (CR 601.2c): one each,
 /// except that a `TargetSpec::EACH_OPPONENT` is a slot of at most one target for each seat but the controller's, in seat
-/// order, each with the opponent it is for. A player who has left keeps their seat, so the others keep their places.
+/// order, each with the opponent it is for (`opponents_slot`). A player who has left keeps their seat, so the others keep their places.
 /// Each slot also says the index of the spec it comes from, which is what a target chosen for it records
 /// (`StackItem::spec_of`).
 pub(crate) fn expand_specs(state: &GameState, controller: PlayerId, specs: &[TargetSpec]) -> Vec<(TargetSpec, Option<PlayerId>, u8)> {
     let mut out = Vec::with_capacity(specs.len());
     for (i, spec) in specs.iter().enumerate() {
         if spec.max == TargetSpec::EACH_OPPONENT {
-            let each = TargetSpec { min: 0, max: 1, ..*spec };
-            out.extend(state.seats().filter(|&p| p != controller).map(|p| (each, Some(p), i as u8)));
+            out.extend(state.seats().filter(|&p| p != controller).map(|p| (opponents_slot(state, spec, p), Some(p), i as u8)));
         } else {
             out.push((*spec, None, i as u8));
         }
     }
     out
+}
+
+/// The slot a `TargetSpec::EACH_OPPONENT` spec is for `opponent` (CR 601.2c): one target, which must be chosen when the spec's `min` is 1
+/// ("for each opponent, choose target permanent that player controls") and may be left out when it is 0 ("up to one target"). A player who
+/// has left the game has nothing to choose from and is not one of the opponents (CR 800.4a), so nothing need be chosen for them.
+fn opponents_slot(state: &GameState, spec: &TargetSpec, opponent: PlayerId) -> TargetSpec {
+    TargetSpec { min: if state.in_game(opponent) { spec.min } else { 0 }, max: 1, ..*spec }
 }
 
 /// The spec target `slot` of an item was chosen for, out of `specs` (CR 601.2c): the one it recorded (`StackItem::spec_of`),
@@ -144,8 +151,8 @@ fn recorded_spec(state: &GameState, item: &StackItem, specs: &[TargetSpec], slot
         return Some((*spec, None));
     }
     let nth = slot - state.spec_targets(item, at).start;
-    let opponent = state.seats().filter(|&p| p != item.controller).nth(nth);
-    Some((TargetSpec { min: 0, max: 1, ..*spec }, opponent))
+    let opponent = state.seats().filter(|&p| p != item.controller).nth(nth)?;
+    Some((opponents_slot(state, spec, opponent), Some(opponent)))
 }
 
 /// The specs of an item's own targets, before those of any text spliced onto it (CR 601.2c): the printed ones or, for a modal

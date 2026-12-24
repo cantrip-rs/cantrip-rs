@@ -1,0 +1,72 @@
+# Spring Cleaning destroys target enchantment (Propaganda), then clashes. Bot1 reveals Grizzly Bears (2) against Bot2's Island (0) and wins,
+# so every enchantment an opponent controls is destroyed too: Bot2's Pacifism goes with the Propaganda.
+# The refused cast shows that Spring Cleaning cannot target a Mox (not an enchantment).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Spring Cleaning
+Plains x5
+Grizzly Bears
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Propaganda
+Pacifism
+Memnite
+Island
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Propaganda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Spring Cleaning.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Hand.Spring Cleaning.Cast(Bot2.Battlefield.Propaganda)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Grizzly Bears
+? Bot1.Sees.Bot2.LibraryTop = Island
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Pacifism; Propaganda
+Bot1.Graveyard = Spring Cleaning
+Bot1.Library = Grizzly Bears

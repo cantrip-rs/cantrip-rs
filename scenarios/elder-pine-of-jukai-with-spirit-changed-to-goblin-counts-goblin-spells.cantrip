@@ -1,0 +1,55 @@
+# Artificial Evolution makes Elder Pine of Jukai's ability "a Goblin or Arcane spell" (CR 612.2). Tarfire, a Kindred Goblin, sets it
+# off and three Islands go to the hand; Wandering Ones, a Spirit, no longer does.
+
+[Bot1 Deck]
+Black Lotus
+Elder Pine of Jukai
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Tarfire
+Wandering Ones
+Island
+Island
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elder Pine of Jukai.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Elder Pine of Jukai)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tarfire.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Island; Wandering Ones
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wandering Ones.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island; Island; Swamp
+Bot1.Battlefield = Elder Pine of Jukai; Island; Mox Ruby; Mox Sapphire; Wandering Ones

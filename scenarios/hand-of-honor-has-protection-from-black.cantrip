@@ -1,0 +1,22 @@
+# Hand of Honor: "Protection from black" (CR 702.16a) is printed, so it is a field of the card, read from its text:
+# Protection shows Black. Its bushido 1 is the only trigger; a 2/2 cast for W W.
+
+[Bot1 Deck]
+Black Lotus
+Hand of Honor
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hand of Honor.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Hand of Honor.ProtectionFrom = Black
+? Bot1.Battlefield.Hand of Honor.Power = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hand of Honor.ProtectionFrom = Black

@@ -1,0 +1,46 @@
+# Redeem the Lost gives Bot1's Memnite protection from green, chosen as the spell resolves (CR 702.16). Bot1 reveals Grizzly Bears (mana value
+# 2), Bot2 Shock (1): Bot1 wins, so Redeem the Lost returns to hand. The protection is checked on the turn it was given.
+
+[Bot1 Deck]
+Mox Pearl
+Memnite
+Redeem the Lost
+Plains
+Island
+Island
+Island
+Grizzly Bears
+Island
+
+[Bot2 Deck]
+Island x7
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Redeem the Lost.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+? Bot1.Battlefield.Memnite.ProtectionFrom = Green
+? Bot2.Sees.Bot1.LibraryTop = Grizzly Bears
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.ProtectionFrom = Green
+Bot1.Hand = Island; Island; Island; Redeem the Lost
+Bot1.Graveyard.Count = 0
+Bot1.Library = Grizzly Bears; Island
+Bot2.Library = Swamp; Shock

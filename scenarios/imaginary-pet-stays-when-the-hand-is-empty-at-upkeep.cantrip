@@ -1,0 +1,49 @@
+# Imaginary Pet returns itself only "if you have a card in hand" at upkeep. Bot1 casts every card in its opening hand on turn 1
+# (five Moxen, the Island and the Pet), so the hand is empty as the upkeep begins, the ability does not trigger and the Pet stays (CR 603.4).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Imaginary Pet
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Imaginary Pet.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Imaginary Pet.Power = 4

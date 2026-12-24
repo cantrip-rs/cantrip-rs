@@ -1,0 +1,76 @@
+# Blockbuster {1}{R}, Sacrifice this enchantment (Oracle): "It deals 3 damage to each tapped creature and each player." On
+# Bot1's turn 5 Savannah Lions attacks Bot2 unblocked (20 -> 18), and after combat Bot1 sacrifices Blockbuster. The Lions
+# is tapped and dies to 3 damage; Bot2's Ageless Guardian is untapped and takes none; Bot2 goes 18 -> 15 and Bot1 goes 20
+# -> 17.
+
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Mox Ruby
+Mox Jet
+Blockbuster
+Mountain
+Mountain
+Mountain x14
+
+[Bot2 Deck]
+Mox Pearl
+Ageless Guardian
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ageless Guardian.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Blockbuster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Blockbuster.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 17
+Bot2.Battlefield.Ageless Guardian.Damage = 0
+Bot1.Battlefield.Savannah Lions = (absent)

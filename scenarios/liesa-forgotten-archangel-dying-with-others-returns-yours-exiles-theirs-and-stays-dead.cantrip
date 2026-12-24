@@ -1,0 +1,67 @@
+# Bot2's Wrath of God destroys Liesa, Bot1's Memnite and Bot2's Ornithopter at once. Liesa sees the others die with her (CR
+# 603.10a): only the Memnite, another creature Bot1 controlled, comes back at that turn's end step. Her replacement still
+# applies to what leaves with her, so the Ornithopter is exiled and does not return to anyone's hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mana Crypt
+Plains
+Liesa, Forgotten Archangel
+Memnite
+Island x15
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Ornithopter
+Wrath of God
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Liesa, Forgotten Archangel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Liesa, Forgotten Archangel
+Bot1.Hand.Memnite.Power = 1
+Exile = Ornithopter

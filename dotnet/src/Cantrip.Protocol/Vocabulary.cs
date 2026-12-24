@@ -520,6 +520,13 @@ public enum ManaSpendFilterView
     /// Leyline Immersion, Piracy) - never an ability, a special action or a cost paid as something resolves.
     /// </summary>
     Spells = 43,
+    /// <summary>Only to gain a Class level (CR 717.2c): to activate a class level ability, "{cost}: Level N", of any Class.</summary>
+    GainingClassLevels = 44,
+    /// <summary>
+    /// Only to cast instant or sorcery spells or to gain a Class level: "spend this mana only to cast an instant or sorcery spell
+    /// or to gain a Class level" (Sorcerer Class).
+    /// </summary>
+    InstantOrSorcerySpellsOrGainingClassLevels = 45,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

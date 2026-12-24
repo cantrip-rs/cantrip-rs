@@ -1,0 +1,31 @@
+# Warkite Marauder attacks; its trigger targets the lone Ornithopter, which loses flying and becomes base 0/1 until end of turn (CR 611.2a, 613.1f).
+
+[Bot1 Deck]
+Black Lotus
+Island
+Warkite Marauder
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Warkite Marauder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Warkite Marauder > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Keywords = (absent)
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

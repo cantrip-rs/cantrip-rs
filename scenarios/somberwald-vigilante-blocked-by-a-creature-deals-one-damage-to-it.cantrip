@@ -1,0 +1,31 @@
+# "Becomes blocked by a creature": Somberwald Vigilante (1/1) is blocked by Wall of Stone, and its trigger deals 1 damage to the Wall
+# before combat damage. Combat damage (1) from the Vigilante is dealt too, so the Wall has 2 damage (CR 509.3d, 510.1a).
+
+[Bot1 Deck]
+Black Lotus
+Somberwald Vigilante
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Somberwald Vigilante.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Somberwald Vigilante)
+Bot2.Block(Wall of Stone > Somberwald Vigilante)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Wall of Stone.Damage = 2

@@ -1,0 +1,8 @@
+{
+  "name": "Drafna, Founder of Lat-Nam",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Creature — Human Artificer Advisor",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{1}{U}: Return target artifact you control to its owner's hand.\n{3}, {T}: Copy target artifact spell you control. (The copy becomes a token.)"
+}

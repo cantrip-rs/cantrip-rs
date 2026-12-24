@@ -1,0 +1,61 @@
+# Ondu Rising for awaken 4, {4}{W}: refused without white, then paid exactly. The Forest, played this turn, becomes a 4/4
+# Elemental land with haste. It attacks, and "whenever a creature attacks this turn, it gains lifelink" (CR 603.7b) gains Bot1
+# 4 life. On turn 5 it attacks again: no lifelink. Bot2's Plains is no land Bot1 controls.
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Mox Ruby
+Ondu Rising
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Ondu Rising.Cast(Ability: Awaken; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ondu Rising.Cast(Ability: Awaken)
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot1.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Forest)
+[T3 Bot1.Main2]
+? Bot1.Life = 24
+? Bot2.Life = 16
+? Bot1.Battlefield.Forest.Keywords = Haste; Lifelink
+[T5 Bot1.Main1]
+Bot1.Attack(Forest)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 12
+Bot1.Battlefield.Forest.Types = Land; Creature
+Bot1.Battlefield.Forest.Subtypes = Elemental; Forest
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Forest.Power = 4
+Bot1.Battlefield.Forest.Toughness = 4
+Bot1.Battlefield.Forest.Keywords = Haste
+Bot1.Battlefield.Mountain.Types = Land

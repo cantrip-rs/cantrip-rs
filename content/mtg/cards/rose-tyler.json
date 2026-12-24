@@ -1,0 +1,8 @@
+{
+  "name": "Rose Tyler",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Human",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Rose Tyler gets +1/+1 for each time counter on it.\nBad Wolf — Whenever Rose Tyler attacks, put a time counter on it for each suspended card you own and each other permanent you control with a time counter on it.\nDoctor's companion (You can have two commanders if the other is the Doctor.)"
+}

@@ -99,6 +99,11 @@ pub struct MillResult {
 pub enum Together {
     /// `player` sacrifices `permanent` (CR 701.21a), judged as `Game::sacrifice_each` judges it.
     Sacrifice { player: PlayerId, permanent: ObjectId },
+    /// `permanent` is destroyed (CR 701.8a), judged as `Game::destroy_all` judges it: an indestructible one isn't (CR 702.12b), and
+    /// a regeneration shield may replace it. Named twice, it is destroyed once. `by_rules` when it stands for a destruction the
+    /// game's rules caused (lethal damage, CR 704.5g-h): it is then not "the result of an effect", so no shield counter replaces it
+    /// (CR 122.1c).
+    Destroy { permanent: ObjectId, by_rules: bool },
     /// `card` is discarded by its owner (CR 701.9), judged as `Game::discard_together` judges it.
     Discard { card: ObjectId },
     /// `player`'s life changes by `amount`, signed (CR 119.3). Each is its own occurrence, never added to another: a player who
@@ -640,10 +645,18 @@ pub enum Event {
     /// is what the reveal showed, judged as the card was revealed whatever became of it after (Nicanzil, Current
     /// Conductor's ruling): a land card, a nonland card, or nothing for an empty library.
     Explored { permanent: ObjectId, player: PlayerId, revealed: ExploreReveal },
+    /// `permanent` connived (CR 701.50a), recorded once the process is complete, even if some or all of it was impossible (CR
+    /// 701.50f), by `player`, who controlled it (CR 701.50b: as it last was, if it has left the battlefield). One event for
+    /// each connive, whatever its number; never for connive 0 (CR 701.50e).
+    Connived { permanent: ObjectId, player: PlayerId },
     /// `player` discovered `n` (CR 701.57a), recorded once the process is complete (CR 701.57a-b): the card cast or put into the hand,
     /// or none when the library ran out first (CR 701.57b: it has still been discovered). `n` is the discover value (Curator of Sun's
     /// Creation's "for the same value").
     Discovered { player: PlayerId, n: u32 },
+    /// `player` clashed (CR 701.30), recorded for each clashing player once the revealed cards are where those players put them,
+    /// an empty library included: `won` is whether they revealed a card with a higher mana value than every other card revealed
+    /// in that clash (CR 701.30d). "Whenever you clash" and "whenever you win a clash" listen for it.
+    Clashed { player: PlayerId, won: bool },
     /// `player` proliferated (CR 701.34a), recorded once each proliferate is complete - one in which nothing was chosen, or
     /// nothing had a counter to choose, included ("whenever you proliferate" triggers then too, the ruling). A proliferate a
     /// replacement effect replaced did not happen (CR 614.6) and is not recorded; each proliferate it made in its place is.
@@ -678,7 +691,8 @@ pub enum Event {
     /// searched, an opponent's hand chosen from): from then on `player` knows what it is. Recorded only, as the answer
     /// is replayed, so the history says who has seen which hidden card.
     Shown { player: PlayerId, card: ObjectId },
-    /// `player`'s library was shuffled (CR 701.24): whatever anyone knew of where its cards were is gone. Recorded only.
+    /// `player`'s library was shuffled (CR 701.24): whatever anyone knew of where its cards were is gone.
+    /// "Whenever an opponent shuffles their library" (Psychic Surgery) triggers on it.
     /// `with_move` is a shuffle that happened at the same time as a move (CR 701.24g: a replacement shuffling a card in):
     /// how many records before this one the move's records begin - relative, never a place in the history, so the same
     /// action records the same event wherever it is recorded. The cards that move put on an end of the library
@@ -914,7 +928,9 @@ impl Event {
             | Event::Surveilled { player, .. }
             | Event::ManifestedDread { player, .. }
             | Event::Explored { player, .. }
+            | Event::Connived { player, .. }
             | Event::Discovered { player, .. }
+            | Event::Clashed { player, .. }
             | Event::Proliferated { player }
             | Event::Bent { player, .. }
             | Event::Foraged { player, .. }
@@ -977,7 +993,7 @@ impl Event {
             Event::CrimeCommitted { by, .. } => by == object,
             Event::Chose { source, choice, .. } => source == object || choice == ChoiceMade::Object(object),
             Event::ManifestedDread { graveyard, .. } => graveyard.contains(&Some(object)),
-            Event::Explored { permanent, .. } => permanent == object,
+            Event::Explored { permanent, .. } | Event::Connived { permanent, .. } => permanent == object,
             Event::Attacks { attacker, .. } | Event::AttackAssigned { attacker, .. }
             | Event::Unblocked { attacker, .. } | Event::BecameBlocked { attacker } => attacker == object,
             Event::PaidToAttack { attacker, tapped, .. } => attacker == object || tapped == object,
@@ -1010,7 +1026,7 @@ impl Event {
             Event::Convoked { creature, spell } | Event::TappedForTeamwork { creature, spell } => creature == object || spell == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
+            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
         }
     }
 }
@@ -1092,9 +1108,10 @@ impl EventMask {
     pub const TURN_BEGAN: EventMask = EventMask(1 << 51);
     /// A dungeon was completed (CR 309.7).
     pub const DUNGEON_COMPLETED: EventMask = EventMask(1 << 52);
-    /// What a seat was shown, a library shuffled, a card put on the bottom at random: recorded only, for what each
-    /// player knows of the hidden zones.
+    /// What a seat was shown, a card put on the bottom at random (`RANDOMIZED`): recorded only, for what each player knows
+    /// of the hidden zones.
     pub const SHOWN: EventMask = EventMask(1 << 53);
+    /// A library was shuffled (CR 701.24a), which an ability may trigger on.
     pub const SHUFFLED: EventMask = EventMask(1 << 54);
     pub const RANDOMIZED: EventMask = EventMask(1 << 55);
     /// A permanent phased out (CR 702.26): recorded in the history; no ability triggers on it yet.
@@ -1128,6 +1145,8 @@ impl EventMask {
     pub const MANIFESTED_DREAD: EventMask = EventMask(1 << 67);
     /// A permanent explored (CR 701.44b).
     pub const EXPLORED: EventMask = EventMask(1 << 74);
+    /// A permanent connived (CR 701.50f).
+    pub const CONNIVED: EventMask = EventMask(1 << 86);
     /// A player discovered (CR 701.57a).
     pub const DISCOVERED: EventMask = EventMask(1 << 75);
     /// A player waterbent, earthbent, firebent or airbent (CR 701.65b, 701.66b, 701.67c, 702.189b).
@@ -1153,6 +1172,8 @@ impl EventMask {
     pub const CHOSE: EventMask = EventMask(1 << 83);
     /// Day became night or night became day (CR 732.1a).
     pub const DAY_NIGHT_CHANGED: EventMask = EventMask(1 << 84);
+    /// A player clashed (CR 701.30).
+    pub const CLASHED: EventMask = EventMask(1 << 85);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
     pub const MELDED: EventMask = EventMask::TRANSFORMED;
 
@@ -1179,7 +1200,6 @@ impl EventMask {
             Event::Convoked { .. } => EventMask::CONVOKED,
             Event::Entered { .. } => EventMask::ENTERED,
             Event::Shown { .. } => EventMask::SHOWN,
-            Event::Shuffled { .. } => EventMask::SHUFFLED,
             Event::Randomized { .. } => EventMask::RANDOMIZED,
             Event::PhasedOut { .. } => EventMask::PHASED_OUT,
             Event::PlayerControlled { .. } => EventMask::PLAYER_CONTROLLED,
@@ -1226,6 +1246,7 @@ impl EventMask {
             Event::Exerted { .. } => EventMask::EXERTED,
             Event::ClassLevel { .. } => EventMask::CLASS_LEVEL,
             Event::Searched { .. } => EventMask::SEARCHED,
+            Event::Shuffled { .. } => EventMask::SHUFFLED,
             Event::Drew { .. } => EventMask::DREW,
             Event::AttackersDeclared { .. } => EventMask::ATTACKERS_DECLARED,
             Event::Unblocked { .. } => EventMask::UNBLOCKED,
@@ -1281,7 +1302,9 @@ impl EventMask {
             Event::Surveilled { .. } => EventMask::SURVEILLED,
             Event::ManifestedDread { .. } => EventMask::MANIFESTED_DREAD,
             Event::Explored { .. } => EventMask::EXPLORED,
+            Event::Connived { .. } => EventMask::CONNIVED,
             Event::Discovered { .. } => EventMask::DISCOVERED,
+            Event::Clashed { .. } => EventMask::CLASHED,
             Event::Proliferated { .. } => EventMask::PROLIFERATED,
             Event::Bent { .. } => EventMask::BENT,
             Event::Foraged { .. } => EventMask::FORAGED,

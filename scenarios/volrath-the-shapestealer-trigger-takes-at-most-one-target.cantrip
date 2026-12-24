@@ -1,0 +1,57 @@
+# Volrath, the Shapestealer's beginning-of-combat trigger puts a -1/-1 counter on "up to one target creature" (CR 115.1, 601.2c).
+# Turn 5: Bot1 may not choose both Grizzly Bears and Volrath. It chooses the Bears alone, which get the counter (2/2 to 1/1), and
+# Volrath is left without one.
+
+[Bot1 Deck]
+Volrath, the Shapestealer
+Mox Jet
+Mox Emerald
+Black Lotus
+Plains x23
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Volrath, the Shapestealer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears; Bot1.Battlefield.Volrath, the Shapestealer)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot1.Battlefield.Volrath, the Shapestealer.Power = 7

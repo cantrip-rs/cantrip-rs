@@ -1,0 +1,90 @@
+# Encore {3}{R} (CR 702.141a), three players: Entomb puts Impulsive Pilferer into Bot1's graveyard. With {U}{U}{U}{U}
+# floating the cost can't be paid, and the attempt is taken back; with Mox Ruby's {R} added it is, leaving {U}. The
+# card is exiled and a hasty token copy is made for each opponent. Each must attack the opponent it was made for (CR
+# 508.1d): attacking with none, with one only, or with one at the other's opponent is refused. Each deals 1. At the
+# next end step one trigger sacrifices both together, and each dying makes Bot1 a Treasure.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Island x20
+Impulsive Pilferer
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Impulsive Pilferer)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{U}{U}{U}
+Bot1.Graveyard.Impulsive Pilferer.Activate(Ability: Encore; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+? Bot1.Graveyard.Impulsive Pilferer.Power = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Impulsive Pilferer.Activate(Ability: Encore)
+? Bot1.Mana = {U}
+? Exile = Impulsive Pilferer
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Impulsive Pilferer#1.Token = true
+? Bot1.Battlefield.Impulsive Pilferer#2.Token = true
+? Bot1.Battlefield.Impulsive Pilferer#3 = (absent)
+? Bot1.Battlefield.Impulsive Pilferer#1.Keywords = Haste
+? Bot1.Battlefield.Impulsive Pilferer#2.Keywords = Haste
+? Bot1.Battlefield.Impulsive Pilferer#1.MustAttack = Bot2
+? Bot1.Battlefield.Impulsive Pilferer#2.MustAttack = Bot3
+? Delayed.Count = 1
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack()
+! Bot1.Attack(Impulsive Pilferer#1 > Bot2; Alone: yes)
+! Bot1.Attack(Impulsive Pilferer#1 > Bot3)
+! Bot1.Attack(Impulsive Pilferer#2 > Bot2)
+Bot1.Attack(Impulsive Pilferer#1 > Bot2; Impulsive Pilferer#2 > Bot3)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+? Bot3.Life = 19
+[T1 Bot1.End]
+? Stack.Count = 1
+? Bot1.Battlefield.Impulsive Pilferer#2.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Impulsive Pilferer = (absent)
+Bot1.Triggers(Impulsive Pilferer; Impulsive Pilferer)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Delayed.Count = 0
+Exile = Impulsive Pilferer
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire; Treasure Token; Treasure Token
+Bot1.Graveyard = Black Lotus; Entomb

@@ -58,6 +58,8 @@ fn play_condition_holds(cx: &Cx, player: PlayerId, when: PlayCondition) -> bool 
             .any(|r| matches!(r.event, Event::CountersPut { object: o, kind: k, by, .. } if o == object && k == kind && by == player)),
         // "During your turn" (CR 500.1): the player is the turn's active player, asked as the card would be cast.
         PlayCondition::DuringYourTurn => cx.s().turn.active == player,
+        // Asked before the card itself is cast (CR 601.2i), so a spell cast is another spell.
+        PlayCondition::CastASpellThisTurn => cx.history().casts_by(player).next().is_some(),
     }
 }
 
@@ -234,9 +236,12 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
     each_play_rule_named(cx, cx.cards(), player, false, |source, ability, rule| match rule {
         PlayRule::ExtraLandPlays(n) | PlayRule::PlayersExtraLandPlays(n) => rules.extra += *n as u32,
         PlayRule::AnyNumberOfLandPlays => rules.unlimited = true,
+        PlayRule::HandForetell => {}
         PlayRule::LandsFromGraveyard => {
             rules.graveyard.push(Grant { object: source, ability });
         }
+        // Spells for a cost added to their own: a land is played, not cast (CR 305.1), and pays nothing.
+        PlayRule::LibraryTopSpellsFor(..) => {}
         PlayRule::LibraryTop | PlayRule::LibraryTopLands => {
             rules.top_lands.push(Grant { object: source, ability });
         }

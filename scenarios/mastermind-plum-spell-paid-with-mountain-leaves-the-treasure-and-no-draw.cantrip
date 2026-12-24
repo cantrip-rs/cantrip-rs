@@ -1,0 +1,55 @@
+# Mastermind Plum: "Whenever you cast a spell, if mana from a Treasure was spent to cast it, you draw a card and you lose 1 life" (CR 603.4).
+# Negative case. Plum's attack makes Bot1 a Treasure, but Bot1 pays for Lightning Bolt with its Mountain and never taps the Treasure.
+# No Treasure mana is spent, so the trigger does not fire: Bot1 keeps 20 life and does not draw. The Treasure stays on the battlefield.
+# Bot2 takes 2 (Plum) + 3 (Bolt) = 5, so 20 -> 15.
+
+[Bot1 Deck]
+Black Lotus
+Mastermind Plum
+Lightning Bolt
+Mountain
+Swamp x30
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mastermind Plum.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mastermind Plum > Bot2)
+Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Bot1.Library.Count = 26
+Bot1.Battlefield.Treasure Token.Token = true

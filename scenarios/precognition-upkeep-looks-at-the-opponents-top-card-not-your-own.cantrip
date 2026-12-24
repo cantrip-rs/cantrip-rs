@@ -1,0 +1,50 @@
+# Precognition: the look is at the target opponent's library. In Bot1's turn-3 upkeep Bot2's top card is a Forest and so
+# is Bot1's. Bot1 puts Bot2's on the bottom, so the Island under it is on top, and Bot1's own Forest is still there to be
+# drawn in the draw step.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Precognition
+Island
+Island
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x7
+Juggernaut
+Forest
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Precognition.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Forest
+Bot2.Library.Count = 12
+Bot2.Library.Top = Island

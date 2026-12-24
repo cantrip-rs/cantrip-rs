@@ -1,0 +1,42 @@
+# Darksteel Myr (0/1) is indestructible, so it stays, and the clash comes all the same. Bot2's library is empty: it reveals nothing and is
+# asked nothing, and Bot1's Plains, mana value 0, still wins (CR 701.30d). Bot1 gains 1 life, the Myr's toughness.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Weed Strangle
+Mox Ruby
+Island x3
+Plains
+Swamp
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Darksteel Myr
+Island x5
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Weed Strangle.Cast(Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot2.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Battlefield.Darksteel Myr.Damage = 0
+Bot1.Library = Swamp; Plains

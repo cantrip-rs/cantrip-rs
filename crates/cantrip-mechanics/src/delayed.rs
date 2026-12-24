@@ -272,6 +272,15 @@ pub fn at_next_upkeep_about(g: &mut dyn Game, item: &StackItem, ability: u8, cre
     );
 }
 
+/// "Return it [that card] to its owner's hand at the beginning of the next end step" (CR 603.7c, 400.3): the carried cards
+/// (`at_next_end_step_about_what_it_became`) that are still where they were. One that left the graveyard first is a new
+/// object and stays where it went (CR 400.7). The Scarab God and Liesa, Forgotten Archangel print it.
+pub fn return_carried_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let carried = g.event_objects(item).to_vec();
+    g.return_to_hand(&carried);
+    Ok(())
+}
+
 /// "Destroy it at the beginning of the next end step": destroy the carried objects that are still
 /// permanents (CR 603.7c, 400.7, 701.8). Glyph of Destruction and Old Hob, Alleycat Blues use it.
 pub fn destroy_carried(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

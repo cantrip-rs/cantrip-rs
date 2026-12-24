@@ -1,0 +1,32 @@
+# Elvish Berserker attacks unblocked: it never becomes blocked, so no bonus; Bot2 takes its printed 1 power (20 - 1).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Elvish Berserker
+Forest x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Berserker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Berserker > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Berserker.Power = 1
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Elvish Berserker.Power = 1

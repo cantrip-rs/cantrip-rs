@@ -1,0 +1,53 @@
+# Ancestor's Embrace is Disenchanted: it is exiled instead of going to a graveyard (Disturb's replacement).
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Memnite
+Entomb
+Disenchant
+Island
+Kindly Ancestor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Kindly Ancestor)
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Graveyard.Kindly Ancestor.Cast(Memnite; Ability: Disturb)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Ancestor's Embrace)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Kindly Ancestor

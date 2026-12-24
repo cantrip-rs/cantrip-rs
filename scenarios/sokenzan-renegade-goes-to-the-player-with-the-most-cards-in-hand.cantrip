@@ -1,0 +1,50 @@
+# Sokenzan Renegade: "At the beginning of your upkeep, if a player has more cards in hand than each other player, the player
+# who has the most cards in hand gains control of this creature." At Bot1's upkeep on turn 3 Bot1 holds two cards and Bot2
+# seven: Bot2 gains control of it, for good (CR 611.2a). It attacks Bot1 on turn 4, after triggering in Bot2's upkeep too,
+# "your" being its new controller's: Bot2 still has the most. Memnite blocks it, and bushido 1 makes it a 4/4 (CR 702.45a).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Sokenzan Renegade
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Sokenzan Renegade.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Sokenzan Renegade
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Sokenzan Renegade > Bot1)
+Bot1.Block(Memnite > Sokenzan Renegade)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Sokenzan Renegade.Power = 4
+? Bot2.Battlefield.Sokenzan Renegade.Toughness = 4
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Memnite
+Bot2.Battlefield = Sokenzan Renegade

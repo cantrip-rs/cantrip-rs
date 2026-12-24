@@ -1,0 +1,58 @@
+# While Bot1 controls Dennick, Pious Apprentice, Memnite in Bot1's graveyard can't be the target of Bot2's Reanimate,
+# nor of Bot1's own Raise Dead (CR 115.1). Once Dennick is returned to hand, Raise Dead takes Memnite.
+
+[Bot1 Deck]
+Gleemox x3
+Dennick, Pious Apprentice
+Entomb
+Raise Dead
+Unsummon
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Reanimate
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Dennick, Pious Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dennick, Pious Apprentice.Keywords = Lifelink
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+! Bot2.Hand.Reanimate.Cast(Bot1.Graveyard.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+! Bot1.Hand.Raise Dead.Cast(Bot1.Graveyard.Memnite)
+Bot1.Hand.Unsummon.Cast(Dennick, Pious Apprentice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raise Dead.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot1.Hand.Dennick, Pious Apprentice.Power = 2

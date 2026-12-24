@@ -1,0 +1,40 @@
+# Konda, Lord of Eiganjo: bushido 5 triggers once as it becomes blocked (CR 702.45a), however many creatures block it (CR
+# 509.3c). Bot1's Konda, Lord of Eiganjo (3/3) attacks on turn 3 and Bot2's two Ornithopters (0/2) both block it: one
+# trigger, an 8/8 that turn, back to 3/3 on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Konda, Lord of Eiganjo
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Konda, Lord of Eiganjo.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Konda, Lord of Eiganjo > Bot2)
+Bot2.Block(Ornithopter#1 > Konda, Lord of Eiganjo; Ornithopter#2 > Konda, Lord of Eiganjo)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Konda, Lord of Eiganjo.Power = 8
+? Bot1.Battlefield.Konda, Lord of Eiganjo.Toughness = 8
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Konda, Lord of Eiganjo.Power = 3
+Bot1.Battlefield.Konda, Lord of Eiganjo.Toughness = 3

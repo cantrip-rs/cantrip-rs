@@ -1,0 +1,44 @@
+# Flameblast Dragon: "you may pay {X}{R}" needs red mana even for X = 0. Bot1 has {U}{U}{B}{W} in the pool as the trigger
+# resolves, more than enough mana but none of it red, so the payment can't be made. Bot2 takes only the 5 combat damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Flameblast Dragon
+Island
+Island
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Flameblast Dragon.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Flameblast Dragon > Bot2)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

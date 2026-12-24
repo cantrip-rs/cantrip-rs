@@ -447,6 +447,16 @@ pub fn created_a_token_this_turn(q: &dyn Query, player: PlayerId) -> bool {
         .any(|r| crate::triggers::created_by(q, player, &r.event).is_some())
 }
 
+/// "The number of tokens you created this turn" (CR 111.1, 701.7a): the same tokens `created_a_token_this_turn` counts, each
+/// once, whatever has since happened to it, as of now. Ellyn Harbreeze, Busybody looks at that many cards;
+/// Thalisse, Reverent Medium makes that many tokens.
+pub fn tokens_created_this_turn(q: &dyn Query, player: PlayerId) -> usize {
+    q.history()
+        .select(EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Battlefield).reason(ZoneReason::Created).this_turn())
+        .filter(|r| crate::triggers::created_by(q, player, &r.event).is_some())
+        .count()
+}
+
 /// The number of permanents `player` has sacrificed this turn (CR 701.21a): every permanent that went from the battlefield to a
 /// graveyard as a sacrifice this turn, token or not, under that player's control as it left. Asked of the history (CR 603.10a).
 /// Obsessive Pursuit counts them; Phoenix Fleet Airship asks whether there was one ("if you sacrificed a permanent this turn").

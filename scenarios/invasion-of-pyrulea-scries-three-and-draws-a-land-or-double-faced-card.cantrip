@@ -1,0 +1,75 @@
+# Invasion of Pyrulea: scry 3, then reveal the top card and draw it if it's a land or double-faced card (CR 701.22a,
+# 701.20a, 712.1). The first Siege leaves Island on top, which is drawn; the second Delver of Secrets, a double-faced card,
+# drawn too; the third Memnite, which is neither and stays on top. Two mana with no green or blue don't pay {G}{U}.
+
+[Bot1 Deck]
+Invasion of Pyrulea
+Invasion of Pyrulea
+Invasion of Pyrulea
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Shock
+Island
+Grizzly Bears
+Swamp
+Memnite
+Delver of Secrets
+Shock
+Forest
+Plains
+Memnite
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Invasion of Pyrulea.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Pyrulea.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Island | Shock; Grizzly Bears)
+[T1 Bot1.Main2]
+? Bot1.Hand = Invasion of Pyrulea; Invasion of Pyrulea; Island
+? Bot1.Revealed = Island
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Pyrulea.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Delver of Secrets | Memnite; Shock)
+[T3 Bot1.Main2]
+? Bot1.Hand = Delver of Secrets; Invasion of Pyrulea; Island; Swamp
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Pyrulea.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Memnite; Plains; Plains |)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Delver of Secrets; Forest; Island; Swamp
+Bot1.Library.Top = Memnite
+Bot1.Battlefield.Invasion of Pyrulea#3.Counters.Defense = 4

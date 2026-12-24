@@ -1,0 +1,39 @@
+# Samurai of the Pale Curtain is a permanent too: killed by Lightning Bolt, it is exiled by its own effect (CR 614.1a).
+# With it gone Shock puts Bot2's Memnite into the graveyard.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Samurai of the Pale Curtain
+Shock
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Samurai of the Pale Curtain.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Samurai of the Pale Curtain)
+Bot1.Pass
+Bot2.Pass
+? Exile = Samurai of the Pale Curtain
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Samurai of the Pale Curtain
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Shock; Lightning Bolt

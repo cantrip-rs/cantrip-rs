@@ -1,0 +1,51 @@
+# Wicked Guardian with no other creature under Bot1's control: its trigger resolves with nothing to choose, so nothing is dealt and nothing is drawn.
+# (Bot1 draws Hill Giant on turn 3 as the natural draw; Grizzly Bears stays in the library.)
+
+[Bot1 Deck]
+Swamp
+Wicked Guardian
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mountain
+Mountain
+Hill Giant
+Grizzly Bears
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wicked Guardian.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Wicked Guardian)
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Hill Giant.Power = 3
+Bot1.Hand.Grizzly Bears = (absent)
+Bot2.Life = 20

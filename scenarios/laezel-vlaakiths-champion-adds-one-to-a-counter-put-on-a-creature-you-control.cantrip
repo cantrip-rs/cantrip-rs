@@ -1,0 +1,40 @@
+# Lae'zel, Vlaakith's Champion: "If you would put one or more counters on a creature or planeswalker you control ... put that many
+# plus one of each of those kinds of counters on that permanent instead" (CR 122.6, 614.1a). Bot1 casts Lae'zel with Black Lotus
+# (white) on turn 1; on turn 3 Teyo's ETB puts one +1/+1 counter on Lae'zel, which becomes two (one, plus one), so Lae'zel is 5/5
+# (base 3/3). The replacement applies once (CR 614.5), so it is not three.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Lae'zel, Vlaakith's Champion
+Teyo, Lightshield Expert
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lae'zel, Vlaakith's Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Teyo, Lightshield Expert.Cast
+Bot1.Target(Lae'zel, Vlaakith's Champion)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Lae'zel, Vlaakith's Champion.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Lae'zel, Vlaakith's Champion.Power = 5
+Bot1.Battlefield.Lae'zel, Vlaakith's Champion.Toughness = 5
+Bot1.Battlefield.Teyo, Lightshield Expert.Counters.PlusOnePlusOne = (absent)

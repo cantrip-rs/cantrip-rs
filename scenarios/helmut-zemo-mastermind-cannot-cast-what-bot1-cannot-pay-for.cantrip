@@ -1,0 +1,46 @@
+# The spell is not free: with its Mountain already tapped Bot1 cannot pay {R} for the Lightning Bolt Helmut Zemo
+# targets, so nothing is cast and there is no counter.
+
+[Bot1 Deck]
+Black Lotus
+Helmut Zemo, Mastermind
+Mountain
+Lightning Bolt
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Helmut Zemo, Mastermind.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Helmut Zemo, Mastermind > Bot2)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Cancel
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Helmut Zemo, Mastermind.Power = 2
+Bot2.Life = 13

@@ -1,0 +1,46 @@
+# Grollub (3/3): "Whenever this creature is dealt damage, each opponent gains that much life." Bot2's Lightning Bolt deals 3 to
+# it on turn 2 and it dies (a creature that left still triggers). Each opponent of Bot1 gains 3: Bot2 and Bot3 go to 23; Bot1, the
+# controller, stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Grollub
+Island x23
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x22
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grollub.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grollub)
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Life = 23
+? Bot3.Life = 23
+[T3 Bot3.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 23
+Bot3.Life = 23
+Bot1.Graveyard = Grollub; Black Lotus

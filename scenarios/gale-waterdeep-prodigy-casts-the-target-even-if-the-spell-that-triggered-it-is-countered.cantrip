@@ -1,0 +1,61 @@
+# Gale, Waterdeep Prodigy: the ability is on the stack by itself (CR 603.3), and "the other type" was settled as its target was chosen.
+# On turn 7 Bot1 casts Lightning Bolt with Duress as the trigger's target, and Bot2 counters the Bolt in response: Duress is
+# still a legal target (CR 608.2b), is cast as the ability resolves and is exiled.
+
+[Bot1 Deck]
+Mountain
+Swamp
+Duress
+Gale, Waterdeep Prodigy
+Island
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island
+Counterspell
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Sapphire)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gale, Waterdeep Prodigy.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Duress)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Lightning Bolt; Duress
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Duress)
+Bot1.Target(Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Exile = Duress
+Bot1.Graveyard = Lightning Bolt

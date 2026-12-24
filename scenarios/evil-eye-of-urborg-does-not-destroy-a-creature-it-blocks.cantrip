@@ -1,0 +1,42 @@
+# Evil Eye of Urborg triggers as it becomes blocked, not as it blocks: it blocks Caelorna, Coral Tyrant, a 0/8, and
+# nothing triggers. Caelorna is dealt 6 damage and stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Evil Eye of Urborg
+Swamp x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Caelorna, Coral Tyrant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Evil Eye of Urborg.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+? Bot2.Mana =
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Caelorna, Coral Tyrant > Bot1)
+Bot1.Block(Evil Eye of Urborg > Caelorna, Coral Tyrant)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Caelorna, Coral Tyrant.Damage = 6
+Bot2.Graveyard.Count = 0
+Bot1.Life = 20

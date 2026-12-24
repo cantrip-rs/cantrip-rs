@@ -1,0 +1,39 @@
+# Osgir, the Reconstructor (4/4) attacks on turn 3 and does not tap (CR 702.20b): Bot2 goes from 20 to 16 and Osgir can still
+# use its {T} ability after combat.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Osgir, the Reconstructor
+Plains x23
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Osgir, the Reconstructor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Osgir, the Reconstructor > Bot2)
+? Bot1.Battlefield.Osgir, the Reconstructor.Tapped = false
+[T3 Bot1.Main2]
+Bot1.Battlefield.Osgir, the Reconstructor.Activate(Ability: #2; X: 0)
+Bot1.Choose(Black Lotus)
+? Bot1.Battlefield.Osgir, the Reconstructor.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Exile.Black Lotus.Colors.Count = 0
+Bot1.Battlefield = Black Lotus; Black Lotus; Mox Pearl; Osgir, the Reconstructor

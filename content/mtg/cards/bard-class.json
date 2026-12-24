@@ -1,0 +1,6 @@
+{
+  "name": "Bard Class",
+  "manaCost": "{R}{G}",
+  "type": "Enchantment — Class",
+  "oracleText": "(Gain the next level as a sorcery to add its ability.)\nLegendary creatures you control enter with an additional +1/+1 counter on them.\n{R}{G}: Level 2\nLegendary spells you cast cost {R}{G} less to cast. This effect reduces only the amount of colored mana you pay.\n{3}{R}{G}: Level 3\nWhenever you cast a legendary spell, exile the top two cards of your library. You may play them this turn."
+}

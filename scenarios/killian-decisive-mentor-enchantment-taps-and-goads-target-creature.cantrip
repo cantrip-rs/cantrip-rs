@@ -1,0 +1,62 @@
+# Killian, Decisive Mentor: "Whenever an enchantment you control enters, tap up to one target creature and goad it." (CR 701.15a,
+# 701.26a). Turn 5 Bot1 casts Killian with Plains, Swamp and Forest. Turn 7 Bot1 casts Rancor on Killian; Rancor enters, and
+# Killian's trigger taps and goads Bot2's Grizzly Bears (cast on turn 4), the only other creature.
+
+[Bot1 Deck]
+Plains
+Swamp
+Forest
+Killian, Decisive Mentor
+Rancor
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Killian, Decisive Mentor.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rancor.Cast(Killian, Decisive Mentor)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+
+[Expect]
+Bot1.Life = 20

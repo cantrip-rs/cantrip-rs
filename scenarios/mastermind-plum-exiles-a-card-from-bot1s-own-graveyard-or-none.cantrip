@@ -1,0 +1,31 @@
+# "Up to one target card from a graveyard": on turn 3 Bot1 chooses no target and gets no Treasure; on turn 5 it exiles
+# the Black Lotus in its own graveyard, an artifact card, and gets one.
+
+[Bot1 Deck]
+Black Lotus
+Mastermind Plum
+Swamp x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mastermind Plum.Cast
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mastermind Plum > Bot2)
+Bot1.Target()
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Treasure Token = (absent)
+? Exile.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Mastermind Plum > Bot2)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+[T5 Bot1.Main2]
+
+[Expect]
+Exile = Black Lotus
+Bot1.Battlefield.Treasure Token.Types = Artifact
+Bot2.Life = 16

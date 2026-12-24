@@ -1,0 +1,11 @@
+{
+  "name": "Viashino Sandstalker",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Lizard Warrior",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nAt the beginning of the end step, return this creature to its owner's hand. (Return it only if it's on the battlefield.)",
+  "keywords": [
+    "Haste"
+  ]
+}

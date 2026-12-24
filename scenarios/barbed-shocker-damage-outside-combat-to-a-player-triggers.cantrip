@@ -1,0 +1,42 @@
+# Barbed Shocker, "Whenever this creature deals damage to a player": Gravitic Punch has it deal its 2 damage to Bot2
+# outside combat. Bot2 discards its seven cards and draws seven.
+
+[Bot1 Deck]
+Barbed Shocker
+Black Lotus
+Mox Ruby
+Sol Ring
+Gravitic Punch
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Barbed Shocker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Gravitic Punch.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 7

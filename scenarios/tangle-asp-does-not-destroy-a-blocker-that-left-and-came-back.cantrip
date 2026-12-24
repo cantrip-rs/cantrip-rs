@@ -1,0 +1,47 @@
+# Once Tangle Asp's ability has resolved, Bot2 exiles the blocking Aegis Turtle with Ephemerate and returns it at once.
+# The Turtle on the battlefield is a new object (CR 400.7), so "destroy that creature at end of combat" does not find
+# it.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Tangle Asp
+Forest x20
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Aegis Turtle
+Ephemerate
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tangle Asp.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+? Bot2.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tangle Asp > Bot2)
+Bot2.Block(Aegis Turtle > Tangle Asp)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ephemerate.Cast(Aegis Turtle)
+? Bot2.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Aegis Turtle.Toughness = 5
+Bot2.Graveyard.Count = 0
+Exile = Ephemerate

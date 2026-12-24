@@ -1,0 +1,34 @@
+# Two copies are revealed, and Bot2 has one mana: it pays {1} for the first ability and can't for the second, which counters the
+# spell (the ruling: it pays {1} that many times or the spell is countered).
+
+[Bot1 Deck]
+Chancellor of the Annex
+Chancellor of the Annex
+Plains x20
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Triggers(Chancellor of the Annex; Chancellor of the Annex)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.PayCost
+? Stack = Chancellor of the Annex; Memnite
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Island
+Bot2.Graveyard = Memnite

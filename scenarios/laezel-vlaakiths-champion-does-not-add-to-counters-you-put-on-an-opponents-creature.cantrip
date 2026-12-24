@@ -1,0 +1,43 @@
+# Lae'zel, Vlaakith's Champion: only counters put on a creature or planeswalker "you control" get one more. Bot1 controls Lae'zel and
+# Stigma Lasher (2/2, wither), which attacks on turn 5; Bot2's Fynn, the Fangbearer (1/3) blocks it, and Bot1 puts two -1/-1 counters on
+# Fynn (CR 702.80a). With three he would be dead: he is a -1/1.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Lae'zel, Vlaakith's Champion
+Mountain
+Mox Ruby
+Stigma Lasher
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Fynn, the Fangbearer
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lae'zel, Vlaakith's Champion.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Fynn, the Fangbearer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Stigma Lasher.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Stigma Lasher > Bot2)
+Bot2.Block(Fynn, the Fangbearer > Stigma Lasher)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot2.Battlefield.Fynn, the Fangbearer.Counters.MinusOneMinusOne = 2
+Bot2.Battlefield.Fynn, the Fangbearer.Toughness = 1

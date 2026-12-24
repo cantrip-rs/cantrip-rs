@@ -958,6 +958,11 @@ impl StateDump {
                     if let Some(chosen) = s.chosen_card(own) {
                         d.set(format!("{key}.ChosenName"), game.cards.get(chosen).name);
                     }
+                    // Every name chosen for it, where each is kept (Day of the Moon), in the order chosen.
+                    let names: Vec<&str> = s.chosen_cards(own).into_iter().map(|card| game.cards.get(card).name).collect();
+                    if !names.is_empty() {
+                        d.set(format!("{key}.ChosenNames"), names.join("; "));
+                    }
                     if obj.class_level > 0 {
                         d.set(format!("{key}.ClassLevel"), obj.class_level);
                     }
@@ -1036,6 +1041,12 @@ impl StateDump {
                         types.sort();
                         d.list(&format!("{key}.ProtectionFromSubtypes"), types, true);
                     }
+                    // Its protection from creatures without a creature type (CR 702.16a), as the types' words: `Spirit`.
+                    if !c.protection_creatures_without.is_empty() {
+                        let mut types: Vec<String> = c.protection_creatures_without.iter().map(|s| s.name().to_string()).collect();
+                        types.sort();
+                        d.list(&format!("{key}.ProtectionFromCreaturesWithout"), types, true);
+                    }
                     // Its protection from a mana value, the least it covers (CR 702.16a).
                     if let Some(least) = c.protection_mana_value {
                         d.set(format!("{key}.ProtectionFromManaValue"), least);
@@ -1043,6 +1054,10 @@ impl StateDump {
                     // Its protection from spells that are one or more colors (CR 702.16a), printed or granted.
                     if c.protection_colored_spells {
                         d.set(format!("{key}.ProtectionFromColoredSpells"), true);
+                    }
+                    // Its protection from multicolored (CR 702.16a), printed or granted.
+                    if c.protection_multicolored {
+                        d.set(format!("{key}.ProtectionFromMulticolored"), true);
                     }
                     if c.is(CardType::Creature) {
                         d.set(format!("{key}.Power"), c.power.unwrap_or(0));
@@ -1249,10 +1264,11 @@ const PLAYER_KEYS: &[&str] = &[
 
 /// The keys the dump writes of a permanent, after `BotN.Battlefield.<name>.` (or `.PhasedOut.`), beside `Counters.<Kind>`.
 const PERMANENT_KEYS: &[&str] = &[
-    "Tapped", "Toxic", "Riot", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous",
+    "Tapped", "Toxic", "Riot", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous", "ChosenNames",
     "Solved", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject",
+    "ProtectionFromMulticolored",
     "ChosenModes", "ChosenName", "ClassLevel", "Types", "Supertypes", "Subtypes", "Colors", "Keywords", "HexproofFrom",
-    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser",
+    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser",
 ];
 
 /// The keys the dump writes of a card in a hand, a graveyard, a library, a sideboard or exile, after `BotN.<zone>.<name>.`,

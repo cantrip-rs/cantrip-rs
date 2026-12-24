@@ -1,0 +1,36 @@
+# Tectonic Giant becomes the target of Giant Growth, a spell its own controller controls: only a spell an opponent controls
+# triggers it, so no mode is chosen.
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Tectonic Giant
+Mox Emerald
+Giant Growth
+Mountain x21
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Tectonic Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Tectonic Giant)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tectonic Giant.Power = 6
+? Bot1.Battlefield.Tectonic Giant.Toughness = 7
+? Stack.Count = 0

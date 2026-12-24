@@ -1,0 +1,62 @@
+# "Whenever a player mills one or more creature cards" (CR 603.2c): Riverchurn Monument has both players mill two cards at once,
+# Bot1 Grizzly Bears and Memnite, Bot2 Ornithopter and Grizzly Bears. Two players milled creature cards, so Zellix triggers twice,
+# not once and not four times, and Bot1 makes two Horrors, whoever milled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Zellix, Sanity Flayer
+Riverchurn Monument
+Island
+Island
+Grizzly Bears
+Memnite
+Island x10
+
+[Bot2 Deck]
+Forest x7
+Forest
+Ornithopter
+Grizzly Bears
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zellix, Sanity Flayer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Riverchurn Monument.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Riverchurn Monument.Activate(Ability: {1}, {T})
+Bot1.Target(Bot1; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Grizzly Bears; Ornithopter
+? Bot1.Graveyard = Memnite; Grizzly Bears
+Bot1.Triggers(Zellix, Sanity Flayer; Zellix, Sanity Flayer)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Forest
+
+[Expect]
+Bot1.Battlefield.Horror Token#1.Power = 1
+Bot1.Battlefield.Horror Token#1.Toughness = 1
+Bot1.Battlefield.Horror Token#1.Colors = Black
+Bot1.Battlefield.Horror Token#2.Power = 1
+Bot1.Battlefield.Count = 8

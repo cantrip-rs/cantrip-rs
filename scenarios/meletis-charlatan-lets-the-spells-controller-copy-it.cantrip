@@ -1,0 +1,60 @@
+# Meletis Charlatan ({2}{U}, {T}: the controller of target instant or sorcery spell copies it) is cast by Bot1 on turn 1. On turn 4
+# Bot2 casts Lightning Bolt at Bot1. Bot1 answers with Meletis, paying {2}{U} from three pool mana (Island, Mox Sapphire, Mox Ruby),
+# so the Mountain stays untapped. Bot2 (the Bolt's controller) gets the copy, which keeps the original target Bot1: two Bolts resolve
+# for 3 each, 20 to 14 for Bot1. Bot2 keeps its own life at 20.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mountain
+Meletis Charlatan
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Meletis Charlatan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Meletis Charlatan.Activate(Stack.Lightning Bolt)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Meletis Charlatan.Tapped = true
+
+[Expect]
+Bot1.Life = 14
+Bot2.Life = 20
+Bot1.Battlefield.Mountain.Tapped = false
+Stack.Count = 0

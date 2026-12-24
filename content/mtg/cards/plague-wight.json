@@ -1,0 +1,8 @@
+{
+  "name": "Plague Wight",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn."
+}

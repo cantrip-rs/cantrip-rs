@@ -18,7 +18,7 @@ use crate::cast::announce::{
     choose_one_additional, least_x, most_x, multikick_most, on_announced, paid_options_now, share_within, spell_x_mana,
     x_bound, x_only_zero, x_spent_as_the_text_says,
 };
-use crate::cast::as_cast::{cast_face, mutating_face_of, WithWords};
+use crate::cast::as_cast::{back_face_of, cast_face, mutating_face_of, WithWords};
 use crate::cast::cost::{
     add_extra_totals, apply_cost_changes_before_least, at_least, cast_way_costs, cost_additions, cost_change_sources,
     granted_way_cost, kicker_total, lasting_changes, WayCosts, x_total,
@@ -47,7 +47,7 @@ use crate::permissions::{
 };
 use crate::resolve::announced_x;
 use crate::targets::{
-    announce_divided, choose_slots, mode_specs, optional_cost_paid, set_item_targets, targets_with_cast,
+    announce_divided, choose_slots, mode_specs, optional_cost_paid, set_item_targets, targets_with_way,
 };
 
 /// "The next spell you cast this turn can't be countered" (CR 611.2c, 601.2, 701.5a): each such effect of `player` marks
@@ -132,6 +132,14 @@ pub(crate) struct CastBy {
     pub(crate) flash_alternative: Option<Grant>,
 }
 
+impl CastBy {
+    /// Whether the alternative cost another object gives is an {X} its text defines (CR 107.3c, `InsteadOfManaCost::XIsManaValue`,
+    /// Kentaro, the Smiling Cat's): paid as the generic mana it comes to, by a cost that contains {X} (CR 106.6).
+    pub(crate) fn defines_x(&self) -> bool {
+        self.alternative.is_some_and(|c| c.mana.x_defined)
+    }
+}
+
 impl Default for CastBy {
     fn default() -> CastBy {
         CastBy { by: None, acquired: Acquired::OWN, way: None, additional: Cost::NONE, additional_choice: &[], life_for_mana_value: false, alternative: None, paid_by: None, flash_alternative: None }
@@ -186,10 +194,11 @@ pub(crate) fn cast(
     by: CastBy,
     resolving: bool,
 ) -> R<()> {
-    let CastTerms { instead, any_type, any_color, exile_instead, flashback, harmonize, life, discard: _, waterbend: bent, more, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
+    let CastTerms { instead, any_type, any_color, exile_instead, flashback, harmonize, life, discard: _, waterbend: bent, more, added, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
     // An {X} the cost paid instead defines (`ManaCost::x_defined`, CR 107.3c: Hama, the Bloodbender's "where X is its mana
-    // value") is announced by no one: the cast pays the generic mana it comes to, and the total contains {X} (below).
-    let instead_x = instead.is_some_and(|c| c.x_defined);
+    // value"), or the alternative cost another object gives does (Kentaro, the Smiling Cat's), is announced by no one: the cast
+    // pays the generic mana it comes to, and the total contains {X} (below).
+    let instead_x = instead.is_some_and(|c| c.x_defined) || by.defines_x();
     let instead = instead.map(ManaCost::comes_to);
     let any = AnyMana::of(any_type, any_color);
     // CR 406.3a: a card exiled face down is turned face up just before it is announced.
@@ -200,8 +209,8 @@ pub(crate) fn cast(
     // 721.3b).
     let inset = whole.inset_face(way);
     let granted = by.way;
-    // Cast as its back face (CR 712.6a), a modal double-faced card is that face and nothing else on the stack.
-    let back = if way == WAY_BACK_FACE || way == WAY_TRANSFORMED { whole.back } else { None };
+    // Cast as its back face (CR 712.6a) or transformed (CR 712.8a, 702.146a), it is that face and nothing else on the stack.
+    let back = back_face_of(whole, way);
     // Cast bestowed (CR 702.103b), it is an Aura spell and nothing else on the stack.
     let bestow = if way == WAY_BESTOW { whole.bestow } else { None };
     // Cast prototyped (CR 719.3b), it has only its alternative mana cost, power and toughness, and their color, on the stack.
@@ -259,6 +268,7 @@ pub(crate) fn cast(
     let way_x = cost.mana.x;
     cost = cost.try_plus_life(u32::from(life)).ok_or(Stop::Cancel)?;
     cost.mana.generic += more;
+    cost.mana = cost.mana.plus(&added);
 
     // CR 601.2a: the card moves to the stack first. Its permanent remains prepared until the copy becomes cast
     // (CR 723.3c, 601.2i), including while its costs are paid.
@@ -352,8 +362,9 @@ pub(crate) fn cast(
     item.way = way;
     item.exile_instead = ExileInsteads::of(exile_instead);
     item.flashback = flashback;
-    // Overload (CR 702.96a): "each" for "target", so nothing is targeted.
-    let specs: &[TargetSpec] = if way == WAY_OVERLOAD { &[] } else { cx.cards().spell_targets_of(def) };
+    // Overload (CR 702.96a): "each" for "target", so nothing is targeted. Awaken (CR 702.113b): a land after its own targets.
+    let specs: &[TargetSpec] = cx.cards().spell_targets_by_way(printed, def, way);
+    let with_the_cast = targets_with_way(cx.cards(), printed, def, way);
     // CR 118.8: an additional cost is owed with every way of casting it; its mana joins the total.
     // What the permission adds (CR 118.8): a permanent's permission's, retrace's discard (CR 702.81a).
     // Preserve the independently announced costs before their totals are combined.
@@ -626,7 +637,7 @@ pub(crate) fn cast(
             costed: XCosted::Spell,
             modes: (!modes_after_costs).then_some(mask),
             targets: targets.to_vec(),
-            targets_later: def.modal.is_some() || (!specs.is_empty() && (def.divide.is_some() || resolving || !targets_with_cast(cx.cards(), def))),
+            targets_later: def.modal.is_some() || (!specs.is_empty() && (def.divide.is_some() || resolving || !with_the_cast)),
             mana_cost: mana_cost_share,
             any,
             exiled: cost.parts.exiled_from_graveyard() + extra.parts.exiled_from_graveyard(),
@@ -766,7 +777,7 @@ pub(crate) fn cast(
         && !specs.is_empty()
     {
         (targets, of) = announce_divided(cx, player, spell, true, divide, specs, &item, counted, None)?;
-    } else if (resolving || !targets_with_cast(cx.cards(), def)) && !specs.is_empty() {
+    } else if (resolving || !with_the_cast) && !specs.is_empty() {
         (targets, of) = choose_slots(cx, player, spell, None, specs, counted, optional_cost_paid(&item), announced_x(&item), None)?;
         set_item_targets(cx, &targets, &of);
     }
@@ -806,7 +817,7 @@ pub(crate) fn cast(
     // CR 601.6: so is a spell the top-of-library permission it is cast by allows no longer, its X announced (CR 202.3e: Glarb,
     // Calamity's Augur's "mana value 4 or greater", which an X could give it as it was begun, `allowed_with_some_x`).
     if let Some(g) = by.by
-        && let Some(PlayRule::LibraryTopSpells(f, _)) = play_rule_at(cx.cards(), g.ability)
+        && let Some(PlayRule::LibraryTopSpells(f, _) | PlayRule::LibraryTopSpellsFor(f, _)) = play_rule_at(cx.cards(), g.ability)
         && !f(&*cx, &play_rule_asker(&*cx, cx.cards(), player, g), spell)
     {
         return Err(Stop::Cancel);

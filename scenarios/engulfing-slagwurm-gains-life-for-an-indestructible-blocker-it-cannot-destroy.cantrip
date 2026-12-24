@@ -1,0 +1,50 @@
+# Darksteel Myr, a 0/1 with indestructible, blocks Engulfing Slagwurm. It is not destroyed (CR 702.12b), but gaining
+# life is a sentence of its own, with no "if you do": Bot1 still gains 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Engulfing Slagwurm
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Engulfing Slagwurm.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Darksteel Myr.Cast
+? Bot2.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Engulfing Slagwurm > Bot2)
+Bot2.Block(Darksteel Myr > Engulfing Slagwurm)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Darksteel Myr.Toughness = 1

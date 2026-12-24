@@ -1,0 +1,8 @@
+{
+  "name": "Silumgar Butcher",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Zombie Djinn",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Exploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a creature, target creature gets -3/-3 until end of turn."
+}

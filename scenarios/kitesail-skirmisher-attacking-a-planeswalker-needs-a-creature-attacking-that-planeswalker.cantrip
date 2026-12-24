@@ -1,0 +1,55 @@
+# Kitesail Skirmisher and two Memnites attack Bot2's Karn, Scion of Urza, and Phyrexian Walker attacks Bot2. The
+# Walker attacks a player, not the same planeswalker, so it is refused; a Memnite gains flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Kitesail Skirmisher
+Memnite
+Memnite
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Karn, Scion of Urza
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kitesail Skirmisher.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kitesail Skirmisher > Bot2.Battlefield.Karn, Scion of Urza; Memnite > Bot2.Battlefield.Karn, Scion of Urza; Memnite#2 > Bot2.Battlefield.Karn, Scion of Urza; Phyrexian Walker > Bot2)
+! Bot1.Target(Phyrexian Walker)
+Bot1.Target(Memnite#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Keywords = Flying
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Karn, Scion of Urza; Black Lotus

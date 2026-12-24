@@ -1,0 +1,48 @@
+# Nelly Borca, Impulsive Accuser: "Whenever one or more creatures an opponent controls deal combat damage to one or more of your
+# opponents, you and the controller of those creatures each draw a card." On turn 5 Bot2's Llanowar Elves attacks Bot3, an opponent
+# of Bot1, and deals combat damage: Bot1 (Nelly's controller) draws, and Bot2 (the Elves' controller) draws. Bot3 goes to 19.
+# Library counts: Bot1 has 16 after the opening hand, draws on turns 1 and 4 and once in combat (13); Bot2 has 15 after the opening hand,
+# draws on turn 2 and turn 5, then once in combat.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Nelly Borca, Impulsive Accuser
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Nelly Borca, Impulsive Accuser.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot3)
+[T5 Bot2.Main2]
+
+? Bot3.Life = 19
+? Bot2.Life = 20
+? Bot1.Library.Count = 13
+? Bot2.Library.Count = 12

@@ -1,0 +1,36 @@
+# Trusted Advisor is blue itself: with only a colorless Memnite beside it, it is the one blue creature Bot1 controls, so it
+# returns itself. Nothing happens at Bot2's upkeep, which is not Bot1's.
+
+[Bot1 Deck]
+Mox Sapphire
+Trusted Advisor
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trusted Advisor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Trusted Advisor)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Trusted Advisor.Power = 1
+Bot1.Battlefield = Memnite; Mox Sapphire

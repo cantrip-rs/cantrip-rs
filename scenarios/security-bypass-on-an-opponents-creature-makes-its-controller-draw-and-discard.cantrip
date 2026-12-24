@@ -1,0 +1,64 @@
+# Security Bypass on Bot2's Savannah Lions: the connive is the Lions' own ability (CR 113.8), so when it attacks alone on turn 4
+# and hits Bot1, Bot2 draws Lightning Bolt and discards it, and the Lions gets the counter. The Aura works for Bot2's attack
+# too: Bot1's Ornithopter can't block it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Security Bypass
+Ornithopter
+Memnite
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Security Bypass.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+! Bot1.Block(Ornithopter > Savannah Lions)
+Bot2.Choose(Lightning Bolt)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard =
+Bot2.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 1

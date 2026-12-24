@@ -1,0 +1,46 @@
+# Rasaad yn Bashir without the initiative: the attack trigger's "if you have the initiative" (CR 603.4) is false, so it does not
+# trigger at all and the stack stays empty after the attack. Rasaad stays 0/3. Its first ability still has it deal combat damage equal
+# to its toughness: with power 0 it would deal nothing otherwise, so Bot2 takes 3 and drops from 20 to 17.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Pearl
+Rasaad yn Bashir
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rasaad yn Bashir.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Rasaad yn Bashir > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Rasaad yn Bashir.Power = 0
+? Bot1.Battlefield.Rasaad yn Bashir.Toughness = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Rasaad yn Bashir.Toughness = 3
+Bot2.Life = 17

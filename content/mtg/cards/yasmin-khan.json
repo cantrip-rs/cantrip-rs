@@ -1,0 +1,8 @@
+{
+  "name": "Yasmin Khan",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Human Detective",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}: Exile the top card of your library. Until your next end step, you may play it.\nDoctor's companion (You can have two commanders if the other is the Doctor.)"
+}

@@ -1,0 +1,38 @@
+# Waterspout Djinn's payment is an untapped Island: Bot1's only land in play is a Plains (untapped), which is not an Island, so nothing
+# can be returned and the Djinn is sacrificed on turn 3 (CR 118.12, 205.3i). Bot1's Island stays in hand, unplayed.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Waterspout Djinn
+Island
+Plains
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Waterspout Djinn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Waterspout Djinn
+Bot1.Battlefield.Plains.Tapped = false

@@ -1,0 +1,73 @@
+# Scattering Stroke counters Bot2's Grizzly Bears (mana value 2) and Bot1 wins the clash with Hill Giant against Shock. At the beginning
+# of Bot1's next main phase, on turn 5, it may add {C}{C} and does (CR 603.7). {W}{R}{B}{G} can't pay {2}{U}{U};
+# {U}{U}{W}{R} pays it exactly.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Sapphire
+Scattering Stroke
+Island
+Hill Giant
+Plains
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x6
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Scattering Stroke.Cast(Stack.Mox Sapphire; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scattering Stroke.Cast(Stack.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.Accept
+? Bot2.Graveyard = Grizzly Bears
+? Bot1.Mana =
+[T5 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana = {C}{C}
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Scattering Stroke
+Bot1.Library.Top = Hill Giant
+Bot2.Library = Shock; Swamp
+Stack.Count = 0

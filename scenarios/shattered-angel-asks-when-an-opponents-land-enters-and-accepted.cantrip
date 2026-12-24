@@ -1,0 +1,45 @@
+# Shattered Angel (3/3 flying) is cast on turn 1 with Plains, Mox Pearl and Black Lotus (white): five mana. Bot2 plays a Plains on turn 2:
+# a land an opponent controls enters, so Bot1 is asked and Accept gains 3 (20 to 23).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Shattered Angel
+Plains x20
+
+[Bot2 Deck]
+Plains x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shattered Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shattered Angel.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Life = 23
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield.Shattered Angel.Keywords = Flying

@@ -1,0 +1,8 @@
+{
+  "name": "Grollub",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature is dealt damage, each opponent gains that much life."
+}

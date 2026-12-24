@@ -1,0 +1,44 @@
+# Sire of Insanity: at the beginning of each end step each player discards their hand. Bot1 casts it on turn 5 with
+# Lotus (BBB), a Mountain (R) and two Swamps, leaving four cards; at the end of turn 5 both hands are discarded. Bot2
+# draws a card on turn 6, and the end step of that turn, not Bot1's, takes it too. Bot2's graveyard: one card from each
+# of its cleanup steps on turns 2 and 4 (CR 514.1), seven and one.
+
+[Bot1 Deck]
+Black Lotus
+Sire of Insanity
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sire of Insanity.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 5
+Bot2.Hand.Count = 0
+Bot2.Graveyard.Count = 10

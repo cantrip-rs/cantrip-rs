@@ -1,0 +1,27 @@
+# Both players reveal: Bot1 one Chancellor of the Forge and Bot2, who goes second, two. The first upkeep of the game is Bot1's, and
+# each player has their Goblins then: one for Bot1 and two for Bot2. Bot2's own first upkeep makes none.
+
+[Bot1 Deck]
+Chancellor of the Forge
+Plains x20
+
+[Bot2 Deck]
+Chancellor of the Forge
+Chancellor of the Forge
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot2.Accept
+Bot2.Accept
+[T1 Bot1.Upkeep]
+Bot2.Triggers(Chancellor of the Forge; Chancellor of the Forge)
+? Stack.Count = 3
+[T1 Bot1.Main1]
+? Bot1.Battlefield = Phyrexian Goblin Token
+? Bot2.Battlefield = Phyrexian Goblin Token; Phyrexian Goblin Token
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Phyrexian Goblin Token
+Bot2.Battlefield = Phyrexian Goblin Token; Phyrexian Goblin Token

@@ -1,0 +1,12 @@
+{
+  "name": "Angel of Indemnity",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Angel Warrior",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, lifelink\nWhen this creature enters, return target permanent card with mana value 4 or less from your graveyard to the battlefield.\nEncore {6}{W}{W} ({6}{W}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}

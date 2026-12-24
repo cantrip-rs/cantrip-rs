@@ -1,0 +1,63 @@
+# Eumidian Wastewaker attacks Bot2, whose hand is empty: Bot2 can't choose to discard and must sacrifice one of its
+# two permanents. Bot1 discards Ornithopter and Bot2 sacrifices Memnite: no land card, so Bot1 draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Eumidian Wastewaker
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eumidian Wastewaker.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot2.Hand.Count = 0
+? Bot1.Hand.Count = 5
+Bot1.Attack(Eumidian Wastewaker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard a card)
+Bot1.Choose(Ornithopter)
+Bot2.Choose(Memnite)
+? Bot1.Hand.Count = 4
+? Bot2.Graveyard = Memnite
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot2.Battlefield.Black Lotus.Tapped = false
