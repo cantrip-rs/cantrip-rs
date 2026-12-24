@@ -1,0 +1,46 @@
+# Dogged Pursuit: "At the beginning of YOUR end step". Cast on turn 1, it drains at Bot1's end step of turn 1 (21 for Bot1, 19 each
+# for the others). Bot2's end step of turn 2 passes too: no drain, so the life totals are the same when Bot3's turn 3 begins.
+
+[Bot1 Deck]
+Dogged Pursuit
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dogged Pursuit.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+[T3 Bot3.Main1]
+? Turn = 3
+? Bot1.Life = 21
+
+[Expect]
+Turn = 3
+Bot1.Life = 21
+Bot2.Life = 19
+Bot3.Life = 19
+Stack.Count = 0
