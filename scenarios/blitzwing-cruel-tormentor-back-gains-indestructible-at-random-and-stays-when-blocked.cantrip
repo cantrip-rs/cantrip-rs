@@ -1,0 +1,37 @@
+# The back's combat ability picks indestructible, the second of the two, on turn 3 and Bot2's Ornithopter blocks: no
+# combat damage is dealt to a player, so Blitzwing isn't converted. The ability is gone on turn 4 ("until end of turn").
+
+[Dice]
+1; 2
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Blitzwing, Cruel Tormentor
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blitzwing, Cruel Tormentor.Cast(Ability: More Than Meets)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Blitzwing, Adaptive Assailant.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blitzwing, Adaptive Assailant)
+? Bot1.Battlefield.Blitzwing, Adaptive Assailant.Keywords = Indestructible
+Bot2.Block(Ornithopter > Blitzwing, Adaptive Assailant)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Blitzwing, Adaptive Assailant.Transformed = true
+Bot1.Battlefield.Blitzwing, Adaptive Assailant.Keywords = (absent)
+Bot2.Graveyard = Ornithopter
+Bot2.Life = 20

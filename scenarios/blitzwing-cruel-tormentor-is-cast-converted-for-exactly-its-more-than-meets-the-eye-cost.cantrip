@@ -1,0 +1,58 @@
+# Blitzwing, Cruel Tormentor: "More Than Meets the Eye {3}{B}" (CR 702.162a). With 4 mana but no black it can't be cast
+# that way, nor on turn 1 with only 3 mana of the right colors; with exactly {3}{B} it can, and the pool is empty. The
+# spell is Blitzwing, Adaptive Assailant, with the front face's mana value of 6 (CR 202.3b), and it enters with that
+# face up. On its caster's turn living metal makes it a 3/5 artifact creature, on Bot2's turn it is an artifact and no
+# creature (CR 702.161a).
+
+[Variant]
+Bot1: hand 6
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Blitzwing, Cruel Tormentor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Blitzwing, Cruel Tormentor.Cast(Ability: More Than Meets; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Blitzwing, Cruel Tormentor.Cast(Ability: More Than Meets; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blitzwing, Cruel Tormentor.Cast(Ability: More Than Meets)
+? Bot1.Mana =
+? Stack.Blitzwing, Adaptive Assailant.ManaValue = 6
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blitzwing, Adaptive Assailant.Transformed = true
+? Bot1.Battlefield.Blitzwing, Adaptive Assailant.ManaValue = 6
+? Bot1.Battlefield.Blitzwing, Adaptive Assailant.Subtypes = Vehicle
+? Bot1.Battlefield.Blitzwing, Adaptive Assailant.Types = Artifact; Creature
+? Bot1.Battlefield.Blitzwing, Adaptive Assailant.Power = 3
+? Bot1.Battlefield.Blitzwing, Adaptive Assailant.Toughness = 5
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Blitzwing, Adaptive Assailant.Types = Artifact
+Bot1.Battlefield.Blitzwing, Adaptive Assailant.Power = (absent)
+Bot1.Battlefield.Blitzwing, Adaptive Assailant.ManaValue = 6
+Bot1.Life = 20
+Bot2.Life = 20

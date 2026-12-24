@@ -1,0 +1,18 @@
+{
+  "name": "Blitzwing, Cruel Tormentor",
+  "manaCost": "{5}{B}",
+  "type": "Legendary Artifact Creature — Robot",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "More Than Meets the Eye {3}{B} (You may cast this card converted for {3}{B}.)\nAt the beginning of your end step, target opponent loses life equal to the life that player lost this turn. If no life is lost this way, convert Blitzwing.",
+  "backFace": {
+    "name": "Blitzwing, Adaptive Assailant",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Legendary Artifact — Vehicle",
+    "power": 3,
+    "toughness": 5,
+    "oracleText": "Living metal (During your turn, this Vehicle is also a creature.)\nAt the beginning of combat on your turn, choose flying or indestructible at random. Blitzwing gains that ability until end of turn.\nWhenever Blitzwing deals combat damage to a player, convert it."
+  }
+}

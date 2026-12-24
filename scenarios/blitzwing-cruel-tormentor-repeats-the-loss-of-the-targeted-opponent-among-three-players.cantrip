@@ -1,0 +1,42 @@
+# Three players: Bot1 deals 2 to Bot3 with Shock and 3 to itself with Lightning Bolt. Blitzwing's ability can't target
+# Bot1; it targets Bot3, who loses 2 more: only what that player lost is counted (CR 119.3), and Blitzwing isn't
+# converted.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Blitzwing, Cruel Tormentor
+Shock
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blitzwing, Cruel Tormentor.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot3)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+[T1 Bot1.End]
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot3.Life = 16
+Bot1.Battlefield.Blitzwing, Cruel Tormentor.Transformed = (absent)
