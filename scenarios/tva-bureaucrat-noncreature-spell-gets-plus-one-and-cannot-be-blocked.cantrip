@@ -1,0 +1,53 @@
+# TVA Bureaucrat (1/3): "Whenever you cast a noncreature spell, this creature gets +1/+0 until end of turn and can't be blocked this turn" (CR 603.1).
+# Turn 5: Bot1 casts Opt (a noncreature instant) before combat, so the trigger makes TVA Bureaucrat 2/3 unblockable: both Ornithopters' blocks are
+# refused (CR 509.1b) and Bot2 drops from 20 to 18.
+
+[Bot1 Deck]
+TVA Bureaucrat
+Mox Sapphire
+Opt
+Island x4
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.TVA Bureaucrat.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.TVA Bureaucrat.Toughness = 3
+? Bot1.Battlefield.TVA Bureaucrat.Power = 2
+Bot1.Attack(TVA Bureaucrat > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter#1 > TVA Bureaucrat)
+! Bot2.Block(Ornithopter#2 > TVA Bureaucrat)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Count = 2
