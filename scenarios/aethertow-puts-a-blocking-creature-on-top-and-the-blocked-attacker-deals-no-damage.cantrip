@@ -1,0 +1,58 @@
+# Aethertow {3}{W/U} on a blocking creature (CR 509.1g). Bot2's Ornithopter blocks Bot1's Memnite; Mox Jet, on the battlefield but no
+# creature, and Crimson Kobolds, a creature that does not block, are no targets. The Ornithopter goes on top of Bot2's library, and
+# the Memnite stays blocked and deals no damage (CR 509.1h, 510.1c). On turn 4 Bot2 draws the Ornithopter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Memnite
+Plains
+Aethertow
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Crimson Kobolds
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Aethertow.Cast(Bot2.Battlefield.Crimson Kobolds)
+! Bot1.Hand.Aethertow.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Aethertow.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Crimson Kobolds; Mox Jet
+? Bot2.Library.Count = 16
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot2.Library.Count = 15
+Bot2.Hand = Island; Island; Island; Island; Island; Ornithopter
+Bot2.Graveyard =
+Bot1.Battlefield.Memnite.Tapped = true
+Stack.Count = 0
