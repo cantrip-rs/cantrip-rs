@@ -1,0 +1,82 @@
+# Strax, Sontaran Nurse fights Hill Giant (the die shows 2, Bot2), which Bot2 makes 6/6 with Giant Growth in response: Strax
+# dies to the 6 damage before its counter ability resolves, and nothing is put anywhere. The Giant has 5 damage and lives.
+
+[Dice]
+2
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Strax, Sontaran Nurse
+Mox Jet
+Mox Pearl
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Mox Emerald
+Giant Growth
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Strax, Sontaran Nurse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Strax, Sontaran Nurse.Activate
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Damage = 5
+? Stack = Strax, Sontaran Nurse
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Step = Main1
+
+[Expect]
+Bot1.Graveyard = Strax, Sontaran Nurse; Mox Jet; Black Lotus
+Bot2.Battlefield.Hill Giant.Damage = 5

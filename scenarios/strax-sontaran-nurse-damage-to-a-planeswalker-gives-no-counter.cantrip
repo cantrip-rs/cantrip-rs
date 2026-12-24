@@ -1,0 +1,47 @@
+# Strax, Sontaran Nurse: "Whenever Strax deals damage to a creature." On turn 3 it attacks Bot2's Liliana of the Veil (loyalty
+# 3) and deals 5 to it. Liliana is no creature, so nothing triggers and Strax gets no counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Strax, Sontaran Nurse
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Strax, Sontaran Nurse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Strax, Sontaran Nurse > Bot2.Battlefield.Liliana of the Veil)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Liliana of the Veil; Black Lotus
+
+[Expect]
+Bot1.Battlefield.Strax, Sontaran Nurse.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 20

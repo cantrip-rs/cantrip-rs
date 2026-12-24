@@ -1,0 +1,12 @@
+{
+  "name": "Strax, Sontaran Nurse",
+  "manaCost": "{3}{R}{G}",
+  "type": "Legendary Creature — Alien Cleric",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Vigilance, trample\nGrenades! — {2}, {T}, Sacrifice an artifact: Choose a player at random. When you do, Strax fights another target creature that player controls.\nGlory of Battle — Whenever Strax deals damage to a creature, put a +1/+1 counter on Strax.",
+  "keywords": [
+    "Vigilance",
+    "Trample"
+  ]
+}
