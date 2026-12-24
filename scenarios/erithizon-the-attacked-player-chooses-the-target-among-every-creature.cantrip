@@ -1,0 +1,44 @@
+# Erithizon: "put a +1/+1 counter on target creature of defending player's choice." Three players: on turn 4 it attacks Bot3, and
+# Bot3 chooses Bot2's Memnite. On turn 7 it attacks Bot2, and Bot2 chooses Bot3's Ornithopter. Bot1 never chooses.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Erithizon
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Erithizon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Erithizon > Bot3)
+Bot3.Target(Memnite)
+[T4 Bot1.Main2]
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot3.Life = 16
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Erithizon > Bot2)
+Bot2.Target(Ornithopter)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 16
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot3.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Erithizon.Counters.PlusOnePlusOne = (absent)
