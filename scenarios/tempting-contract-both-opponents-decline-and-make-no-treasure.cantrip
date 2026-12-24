@@ -1,0 +1,40 @@
+# Tempting Contract: on Bot1's turn-4 upkeep both opponents decline the offer. Each may decline, and when no opponent accepts
+# the controller creates no Treasure (the "for each opponent who does" creates none).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Tempting Contract
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tempting Contract.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Upkeep]
+Bot2.Decline
+Bot3.Decline
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Tempting Contract
+Bot2.Battlefield.Treasure Token = (absent)
+Bot3.Battlefield.Treasure Token = (absent)
+Turn = 4

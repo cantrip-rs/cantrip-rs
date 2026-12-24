@@ -1,0 +1,42 @@
+# Tempting Contract: both opponents accept on Bot1's turn-4 upkeep, so each of them makes a Treasure and Bot1 makes one
+# for each of them, two in all. Bot2 is asked first and Bot3 second (CR 101.4).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Tempting Contract
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tempting Contract.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Upkeep]
+Bot2.Accept
+Bot3.Accept
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Tempting Contract; Treasure Token; Treasure Token
+Turn = 4
+Bot2.Battlefield = Treasure Token
+Bot3.Battlefield = Treasure Token
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot2.Battlefield.Treasure Token.Tapped = false
