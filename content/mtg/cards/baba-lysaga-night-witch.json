@@ -1,0 +1,8 @@
+{
+  "name": "Baba Lysaga, Night Witch",
+  "manaCost": "{1}{B}{G}",
+  "type": "Legendary Creature — Human Warlock",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice up to three permanents: If there were three or more card types among the sacrificed permanents, each opponent loses 3 life, you gain 3 life, and you draw three cards."
+}

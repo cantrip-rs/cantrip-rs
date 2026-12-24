@@ -1,0 +1,64 @@
+# Baba Lysaga, Night Witch in a game of three: Bot1 sacrifices a land, an artifact and Baba Lysaga itself, a creature. That is three card
+# types (CR 205.2a), so each opponent loses 3 life, Bot1 gains 3 and draws three cards, though Baba Lysaga has left the battlefield. Four
+# permanents, or one of Bot2's, can't be chosen for the cost.
+
+[Bot1 Deck]
+Baba Lysaga, Night Witch
+Mox Jet
+Mox Emerald
+Mox Pearl
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Baba Lysaga, Night Witch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Baba Lysaga, Night Witch.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Baba Lysaga, Night Witch.Activate
+! Bot1.Choose(Swamp; Mox Jet; Mox Emerald; Mox Pearl)
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Swamp; Mox Jet; Baba Lysaga, Night Witch)
+? Bot1.Graveyard = Baba Lysaga, Night Witch; Mox Jet; Swamp
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Hand.Count = 7
