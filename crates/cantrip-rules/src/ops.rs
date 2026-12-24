@@ -3155,12 +3155,21 @@ pub fn put_onto_battlefield_attached(cx: &mut Cx, id: ObjectId, controller: Play
 /// 101.3), as does an instant or sorcery card (CR 304.4, 307.4). For each object in order, the permanent, or None if it did not
 /// enter.
 pub fn put_all_onto_battlefield_attached(cx: &mut Cx, objects: &[(ObjectId, PlayerId, ObjectId)]) -> R<Vec<Option<ObjectId>>> {
-    cx.one_event(|cx| put_attached_as_one_event(cx, objects))
+    let objects: Vec<_> = objects.iter().map(|&(id, controller, host)| (id, controller, Target::Object(host))).collect();
+    cx.one_event(|cx| put_attached_as_one_event(cx, &objects))
 }
 
-fn put_attached_as_one_event(cx: &mut Cx, objects: &[(ObjectId, PlayerId, ObjectId)]) -> R<Vec<Option<ObjectId>>> {
+/// Puts one object onto the battlefield attached to `player` (`Game::put_onto_battlefield_attached_to_player`, CR 303.4f, 303.4i),
+/// judged and moved as one attached to an object is (`put_all_onto_battlefield_attached`): an Aura that can't enchant that player - by
+/// its enchant abilities, because they have protection from it, because they have left the game - stays where it is, and anything else
+/// enters unattached (CR 303.4h). The permanent, or None if it did not enter.
+pub fn put_onto_battlefield_attached_to_player(cx: &mut Cx, id: ObjectId, controller: PlayerId, player: PlayerId) -> R<Option<ObjectId>> {
+    Ok(cx.one_event(|cx| put_attached_as_one_event(cx, &[(id, controller, Target::Player(player))]))?.first().copied().flatten())
+}
+
+fn put_attached_as_one_event(cx: &mut Cx, objects: &[(ObjectId, PlayerId, Target)]) -> R<Vec<Option<ObjectId>>> {
     // An object moves once however many times it is named (CR 400.7), with the first host named.
-    let named: Vec<(usize, (ObjectId, PlayerId, ObjectId))> =
+    let named: Vec<(usize, (ObjectId, PlayerId, Target))> =
         objects.iter().copied().enumerate().filter(|&(i, (id, _, _))| !objects[..i].iter().any(|o| o.0 == id)).collect();
     let new = if several(objects.iter().map(|o| o.1)) {
         let entering: Vec<ObjectId> = named.iter().map(|(_, o)| o.0).collect();
@@ -3188,9 +3197,9 @@ fn put_attached_as_one_event(cx: &mut Cx, objects: &[(ObjectId, PlayerId, Object
     Ok(out)
 }
 
-/// The moves of `put_all_onto_battlefield_attached`, each entry prepared and judged on its host: of those of `objects` that can
+/// The moves of `put_attached_as_one_event`, each entry prepared and judged on its host: of those of `objects` that can
 /// enter. `entering` is everything entering with them, where that is more than these.
-fn attached_moves(cx: &mut Cx, objects: &[(ObjectId, PlayerId, ObjectId)], entering: Option<&[ObjectId]>) -> R<Vec<Moving>> {
+fn attached_moves(cx: &mut Cx, objects: &[(ObjectId, PlayerId, Target)], entering: Option<&[ObjectId]>) -> R<Vec<Moving>> {
     let bans = crate::static_rules::enter_bans(cx);
     let mut prepared: Vec<Entering> = Vec::with_capacity(objects.len());
     for &(id, controller, host) in objects {
@@ -3206,7 +3215,7 @@ fn attached_moves(cx: &mut Cx, objects: &[(ObjectId, PlayerId, ObjectId)], enter
     for mut e in prepared {
         match attached_entry(cx, &e, entering.unwrap_or(&these)) {
             AttachedEntry::Stays => continue,
-            AttachedEntry::Unattached => e.attach = None,
+            AttachedEntry::Unattached => (e.attach, e.attach_player) = (None, None),
             AttachedEntry::Attached => {}
         }
         moves.push(Moving { entering: Some(e), ..Moving::to(e.object, Zone::BATTLEFIELD) });
@@ -3214,7 +3223,7 @@ fn attached_moves(cx: &mut Cx, objects: &[(ObjectId, PlayerId, ObjectId)], enter
     Ok(moves)
 }
 
-/// How an object put onto the battlefield attached to a host the effect names enters (CR 303.4i, 301.5e, 303.4h).
+/// How an object put onto the battlefield attached to a host (an object or a player) the effect names enters (CR 303.4i, 301.5e, 303.4h).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum AttachedEntry {
     /// Attached to its host.
@@ -3229,18 +3238,19 @@ pub(crate) enum AttachedEntry {
 /// are applied (`prepare_entry`): None if it can't be put there at all - it is no longer the object it was (CR 400.7), one of
 /// `bans` (`static_rules::enter_bans`) keeps it where it is (CR 101.2, 101.3), or it is an instant or sorcery card (CR 304.4,
 /// 307.4). Shared by the move (`put_all_onto_battlefield_attached`) and the question asked before it (`could_enter_attached`).
-fn entering_attached(cx: &Cx, bans: &[crate::static_rules::RuleText], id: ObjectId, controller: PlayerId, host: ObjectId) -> Option<Entering> {
+fn entering_attached(cx: &Cx, bans: &[crate::static_rules::RuleText], id: ObjectId, controller: PlayerId, host: Target) -> Option<Entering> {
     if !live(cx.s(), id) || (!bans.is_empty() && crate::static_rules::enter_banned(cx, bans, id)) || instant_or_sorcery_entering(cx, id, false) {
         return None;
     }
-    Some(Entering { attach: Some(host), ..Entering::new(id, controller) })
+    Some(Entering { attach: host.object(), attach_player: host.player(), ..Entering::new(id, controller) })
 }
 
 /// How `entering` (attached to its host, `Entering::attach`) would enter, judged on it as it would exist on the battlefield
 /// (CR 614.12) - seeing it attached to its host - against the game as it is before it moves, `entering_ids` the objects
 /// entering with it (`attach::enters_attachable`), or attached to a player (`Entering::attach_player`: an Aura spell resolving,
-/// CR 608.3c; `attach::enters_attachable_to_player`). The one judgement of the move (`put_all_onto_battlefield_attached`), of
-/// the question asked before it (`could_enter_attached`) and of an Aura spell resolving (CR 303.4i, `resolve`).
+/// CR 608.3c, or a player the effect names, `put_onto_battlefield_attached_to_player`; `attach::enters_attachable_to_player`).
+/// The one judgement of the move (`put_all_onto_battlefield_attached`), of the question asked before it (`could_enter_attached`)
+/// and of an Aura spell resolving (CR 303.4i, `resolve`).
 pub(crate) fn attached_entry(cx: &mut Cx, entering: &Entering, entering_ids: &[ObjectId]) -> AttachedEntry {
     if entering.attach.is_none() && entering.attach_player.is_none() {
         return AttachedEntry::Unattached;
@@ -3269,7 +3279,7 @@ pub(crate) fn attached_entry(cx: &mut Cx, entering: &Entering, entering_ids: &[O
 /// made as it moves and can't be asked before it is chosen.
 pub fn could_enter_attached(cx: &mut Cx, object: ObjectId, controller: PlayerId, host: ObjectId) -> bool {
     let bans = crate::static_rules::enter_bans(cx);
-    entering_attached(cx, &bans, object, controller, host)
+    entering_attached(cx, &bans, object, controller, Target::Object(host))
         .is_some_and(|entering| !entry_forbidden(cx, &entering) && attached_entry(cx, &entering, &[object]) == AttachedEntry::Attached)
 }
 

@@ -758,7 +758,8 @@ searches only the values those players have. An activated ability's defined X is
   it would exist on the battlefield (`ops::attached_entry`, `attach::enters_attachable`, the per-object test `aura_hosts` offers by)
   - an Aura stays where it is if the host is not a legal object for it, an Equipment enters attached to a creature it could equip
   and unattached to anything else (an Equipment that would be a creature there among them, CR 301.5c). Only the card's own entry is
-  made. `Game::could_enter_attached(card, controller, host)` asks the same judgement before the move, for an effect whose player
+  made. `Game::put_onto_battlefield_attached_to_player(card, controller, player)` is the same move with a player as the host
+  (Bitterheart Witch's Curse). `Game::could_enter_attached(card, controller, host)` asks the same judgement before the move, for an effect whose player
   chooses the Auras and their hosts (Storm Herald): only its own entering replacements (`prepare_entry`) are left out, as their
   choices are made as it moves. `can_attach` is the question for an attachment already on the battlefield. An Aura spell resolving
   is judged the same way (`ops::attached_entry`, for an object or a player it targeted): its target is still legal (608.3b, the
