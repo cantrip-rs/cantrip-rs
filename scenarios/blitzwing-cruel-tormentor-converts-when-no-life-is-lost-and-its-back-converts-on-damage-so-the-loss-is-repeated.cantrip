@@ -1,0 +1,45 @@
+# Turn 1: Bot2 has lost no life, so Blitzwing's end step ability converts it. Turn 3: the back gains flying at random
+# (the first of the two), deals 3 combat damage to Bot2 and is converted, and at the end step Bot2 loses 3 more, so
+# Blitzwing keeps its front face up.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Blitzwing, Cruel Tormentor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blitzwing, Cruel Tormentor.Cast
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blitzwing, Adaptive Assailant.Transformed = true
+? Bot2.Life = 20
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Blitzwing, Adaptive Assailant.Keywords = (absent)
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blitzwing, Adaptive Assailant.Keywords = Flying
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blitzwing, Adaptive Assailant)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Blitzwing, Cruel Tormentor.Power = 6
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Blitzwing, Cruel Tormentor.Transformed = (absent)
