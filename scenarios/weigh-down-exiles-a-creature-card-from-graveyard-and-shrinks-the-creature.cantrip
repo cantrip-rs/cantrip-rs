@@ -1,0 +1,51 @@
+# Weigh Down: "As an additional cost ... exile a creature card from your graveyard. Target creature gets -3/-3." Wasteful Harvest
+# mills five cards (Brinebarrow Intruder and four Islands) and Bot1 declines the "may", so the Intruder stays in the graveyard. Weigh
+# Down ({B}, Mox Jet) exiles it and gives the Intruder on the battlefield -3/-3: it dies. Bot1's library of 8 and graveyard of 8
+# (Lotus, Harvest, four Islands, the dead Intruder and Weigh Down) are what the script checks.
+
+[Bot1 Deck]
+Black Lotus
+Wasteful Harvest
+Mox Sapphire
+Mox Jet
+Brinebarrow Intruder
+Weigh Down
+Island
+Brinebarrow Intruder
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brinebarrow Intruder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wasteful Harvest.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weigh Down.Cast(Bot1.Battlefield.Brinebarrow Intruder)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Brinebarrow Intruder = (absent)
+Bot1.Library.Count = 8
+Bot1.Graveyard.Count = 8

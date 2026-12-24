@@ -1,0 +1,6 @@
+{
+  "name": "Weigh Down",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, exile a creature card from your graveyard.\nTarget creature gets -3/-3 until end of turn."
+}
