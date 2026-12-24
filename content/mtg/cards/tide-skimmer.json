@@ -1,0 +1,11 @@
+{
+  "name": "Tide Skimmer",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Drake",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you attack with two or more creatures with flying, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
