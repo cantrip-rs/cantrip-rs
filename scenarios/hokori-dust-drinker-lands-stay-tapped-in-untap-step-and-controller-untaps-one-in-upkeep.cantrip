@@ -1,0 +1,40 @@
+# Hokori, Dust Drinker: Bot1 taps two Plains and Sol Ring for Hokori on turn 3. In Bot1's turn-5 untap step the tapped Plains
+# stay tapped (the static ban on lands, CR 502.3) while Sol Ring, which is not a land, untaps. In Bot1's turn-5 upkeep Bot1
+# chooses one of its own lands to untap; Bot2's Island is refused as that choice.
+[Bot1 Deck]
+Hokori, Dust Drinker
+Sol Ring
+Plains
+Plains
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Hokori, Dust Drinker.Cast
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Island)
+Bot1.Choose(Plains#2)
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Plains#1.Tapped = true
+Bot1.Battlefield.Plains#2.Tapped = false
+Bot1.Battlefield.Sol Ring.Tapped = false
