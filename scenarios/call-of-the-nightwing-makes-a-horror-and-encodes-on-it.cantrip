@@ -1,0 +1,33 @@
+# Call of the Nightwing creates a 1/1 blue and black Horror creature token with flying; the spell is then encoded on a creature the caster controls, here the token (CR 702.99a).
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Llanowar Elves
+Call of the Nightwing
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Call of the Nightwing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Horror Token)
+
+[Expect]
+Exile = Call of the Nightwing
+Bot1.Battlefield.Horror Token.Power = 1
+Bot1.Battlefield.Horror Token.Toughness = 1
+Bot1.Battlefield.Horror Token.Colors = Black; Blue
+Bot1.Battlefield.Horror Token.Keywords = Flying
