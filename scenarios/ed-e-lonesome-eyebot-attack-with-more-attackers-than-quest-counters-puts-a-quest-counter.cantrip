@@ -1,0 +1,30 @@
+# ED-E and Memnite attack together: two attacking creatures are more than the zero quest counters on ED-E, so its "My Love"
+# trigger puts one quest counter on it (CR 603.4, 122.1). Both attackers connect for 3 (CR 510.1).
+[Bot1 Deck]
+Black Lotus
+ED-E, Lonesome Eyebot
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.ED-E, Lonesome Eyebot.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(ED-E, Lonesome Eyebot > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.ED-E, Lonesome Eyebot.Counters.Quest = 1
+
+[Expect]
+Bot1.Battlefield.ED-E, Lonesome Eyebot.Power = 2
+Bot2.Life = 17

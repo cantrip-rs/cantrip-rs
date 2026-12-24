@@ -1,0 +1,68 @@
+# ED-E gets a quest counter on each of Bot1's two attacks (the second attack has two attackers against one counter). Sacrificing it
+# for {2} draws one card plus two more, three in all (CR 121.1, 608.2h); the pool is empty after paying exactly {2}.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+ED-E, Lonesome Eyebot
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.ED-E, Lonesome Eyebot.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(ED-E, Lonesome Eyebot > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(ED-E, Lonesome Eyebot > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.ED-E, Lonesome Eyebot.Counters.Quest = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.ED-E, Lonesome Eyebot.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Life = 14

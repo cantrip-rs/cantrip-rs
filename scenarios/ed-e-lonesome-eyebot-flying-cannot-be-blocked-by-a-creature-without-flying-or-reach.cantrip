@@ -1,0 +1,32 @@
+# Bot2's Phyrexian Walker has neither flying nor reach, so it cannot block ED-E: the block is refused and ED-E's two damage goes
+# through (CR 702.9b). The refusal pins the flying keyword, since a ground creature could otherwise block it.
+[Bot1 Deck]
+Black Lotus
+ED-E, Lonesome Eyebot
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.ED-E, Lonesome Eyebot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(ED-E, Lonesome Eyebot > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Phyrexian Walker > Bot1.Battlefield.ED-E, Lonesome Eyebot)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.ED-E, Lonesome Eyebot.Counters.Quest = 1
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Phyrexian Walker.Power = 0
