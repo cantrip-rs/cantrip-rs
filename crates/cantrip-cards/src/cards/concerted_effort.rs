@@ -41,6 +41,8 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             (a, b) => a.or(b),
         };
     }
+    // `Chars` has come to hold protection from multicolored too (Soldier of the Pantheon).
+    let multicolored = creatures.iter().any(|&id| g.chars(id).protection_multicolored);
     let protected_players: Vec<PlayerId> = g.state().seats().filter(|p| players & (1 << p.0) != 0).collect();
     instruction(g, |g| {
         effects::creatures_you_control_gain_keywords_they_have(g, item, &keywords());
@@ -50,6 +52,9 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             }
             if colorless {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromColorless, Duration::EndOfTurn);
+            }
+            if multicolored {
+                g.add_effect(item.object, id, EffectKind::ProtectionFromMulticolored, Duration::EndOfTurn);
             }
             if types != TypeSet::NONE {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromTypes(types), Duration::EndOfTurn);
