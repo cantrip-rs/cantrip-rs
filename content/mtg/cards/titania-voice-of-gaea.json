@@ -1,0 +1,30 @@
+{
+  "name": "Titania, Voice of Gaea",
+  "manaCost": "{1}{G}{G}",
+  "type": "Legendary Creature — Elemental",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Reach\nWhenever one or more land cards are put into your graveyard from anywhere, you gain 2 life.\nAt the beginning of your upkeep, if there are four or more land cards in your graveyard and you both own and control Titania, Voice of Gaea and a land named Argoth, Sanctum of Nature, exile them, then meld them into Titania, Gaea Incarnate.",
+  "keywords": [
+    "Reach"
+  ],
+  "meld": {
+    "with": "Argoth, Sanctum of Nature",
+    "into": {
+      "name": "Titania, Gaea Incarnate",
+      "colorIndicator": [
+        "Green"
+      ],
+      "type": "Legendary Creature — Elemental Avatar",
+      "power": "*",
+      "toughness": "*",
+      "oracleText": "Reach, vigilance, trample, haste\nTitania's power and toughness are each equal to the number of lands you control.\nWhen Titania enters, return all land cards from your graveyard to the battlefield tapped.\n{3}{G}: Put four +1/+1 counters on target land you control. It becomes a 0/0 Elemental creature with haste. It's still a land.",
+      "keywords": [
+        "Reach",
+        "Vigilance",
+        "Trample",
+        "Haste"
+      ]
+    }
+  }
+}
