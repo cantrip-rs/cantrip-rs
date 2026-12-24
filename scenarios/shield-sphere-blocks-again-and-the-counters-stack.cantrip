@@ -1,0 +1,39 @@
+# Shield Sphere: the trigger happens each time it blocks. Bot2's Llanowar Elves attacks on turn 4 and on turn 6. Shield Sphere
+# blocks both times: two Plus0Minus1 counters, toughness 6 -> 4 (CR 122.1). Its power stays at 0.
+
+[Bot1 Deck]
+Shield Sphere
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot1.Block(Shield Sphere > Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shield Sphere.Counters.Plus0Minus1 = 1
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot1.Block(Shield Sphere > Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Shield Sphere.Power = 0
+Bot1.Battlefield.Shield Sphere.Toughness = 4
+Bot1.Battlefield.Shield Sphere.Counters.Plus0Minus1 = 2

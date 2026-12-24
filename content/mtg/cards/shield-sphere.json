@@ -1,0 +1,11 @@
+{
+  "name": "Shield Sphere",
+  "manaCost": "{0}",
+  "type": "Artifact Creature — Wall",
+  "power": 0,
+  "toughness": 6,
+  "oracleText": "Defender\nWhenever this creature blocks, put a -0/-1 counter on it.",
+  "keywords": [
+    "Defender"
+  ]
+}

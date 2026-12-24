@@ -1,0 +1,33 @@
+# Shield Sphere: "Whenever this creature blocks". Turn 4 Bot2's Llanowar Elves attacks Bot1 and Bot1 declines to block with the
+# Sphere, so the trigger never happens: no counter, toughness still 6, and Bot1 takes 1 (20 -> 19).
+
+[Bot1 Deck]
+Shield Sphere
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Shield Sphere.Toughness = 6
+Bot1.Battlefield.Shield Sphere.Counters.Plus0Minus1 = (absent)
+Bot1.Battlefield.Shield Sphere.Keywords = Defender
