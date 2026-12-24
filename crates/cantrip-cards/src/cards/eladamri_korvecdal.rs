@@ -10,7 +10,7 @@ fn reveal_a_card_and_put_a_creature_onto_the_battlefield(g: &mut dyn Game, item:
     let you = item.controller;
     let hand = g.hand_of(you).to_vec();
     let top = top_of_library(g, you, 1);
-    let this = g.obj(item.object).card;
+    let this = g.card_id(&CARD);
     let from_hand = !hand.is_empty() && (top.is_empty() || choose::one_of(g, you, item.object, vec![Label::Card(this, 0), Label::Card(this, 1)])? == 0);
     let revealed = if from_hand { choose::select(g, you, item.object, Purpose::Reveal, hand, select::cards(select::exactly(1)))? } else { top };
     let Some(&card) = revealed.first() else { return Ok(()) };
