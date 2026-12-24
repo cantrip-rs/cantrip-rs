@@ -1,0 +1,58 @@
+# Bot1 pays once, for up to one card, and chooses none: one counter all the same. Wrath of God has mana value 4 and Bot2's Bolt is
+# in another graveyard, so neither is a legal target, and two cards are too many.
+
+[Bot1 Deck]
+Black Lotus x3
+Entomb
+Lightning Bolt
+Bloodthirsty Adversary
+Mountain
+Mountain x3
+Wrath of God
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Wrath of God)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bloodthirsty Adversary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(Times: 1)
+! Bot1.Target(Bot1.Graveyard.Wrath of God)
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt; Bot1.Graveyard.Entomb)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodthirsty Adversary.Counters.PlusOnePlusOne = 1
+Exile.Count = 0
+Bot2.Life = 17
