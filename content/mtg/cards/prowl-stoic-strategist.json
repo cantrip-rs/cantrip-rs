@@ -1,0 +1,18 @@
+{
+  "name": "Prowl, Stoic Strategist",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Artifact Creature — Robot",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "More Than Meets the Eye {2}{W} (You may cast this card converted for {2}{W}.)\nWhenever Prowl attacks, exile up to one other target tapped creature or Vehicle. For as long as that card remains exiled, its owner may play it.\nWhenever a player plays a card exiled with Prowl, you draw a card and convert Prowl.",
+  "backFace": {
+    "name": "Prowl, Pursuit Vehicle",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Legendary Artifact — Vehicle",
+    "power": 2,
+    "toughness": 3,
+    "oracleText": "Living metal (During your turn, this Vehicle is also a creature.)\nWhenever another creature or Vehicle you control enters, put a +1/+1 counter on Prowl. If this is the second time this ability has resolved this turn, convert Prowl."
+  }
+}

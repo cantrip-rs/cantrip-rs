@@ -1,0 +1,48 @@
+# Prowl attacks and can target Bot2's tapped Memnite, but not its untapped Ornithopter, its tapped Mox Jet or Prowl
+# itself. Memnite is exiled. Bot1 can't cast it; its owner Bot2 does on turn 6, and Bot1 draws a card and converts
+# Prowl.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Prowl, Stoic Strategist
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prowl, Stoic Strategist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Attack(Memnite)
+[T5 Bot1.Main1]
+Bot1.Attack(Prowl, Stoic Strategist)
+! Bot1.Target(Prowl, Stoic Strategist)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Memnite)
+[T5 Bot1.Main2]
+? Exile = Memnite
+! Bot1.Exile.Memnite.Cast
+? Bot1.Hand.Count = 6
+[T6 Bot2.Main1]
+Bot2.Exile.Memnite.Cast
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Life = 17
+Bot1.Battlefield.Prowl, Pursuit Vehicle.Transformed = true
