@@ -1,0 +1,48 @@
+# Sideswipe ({1}{R}) targets only an Arcane spell on the stack (CR 115.1, 205.3k). Bot1's Glacial Ray (Arcane) resolves on turn 5 into the
+# graveyard. On turn 6 Bot2 casts Lightning Bolt at Bot1 and, while the Bolt is still on the stack, cannot aim Sideswipe at the Ray in the
+# graveyard: another spell being on the stack must not make a card that is not on the stack a legal target.
+[Bot1 Deck]
+Mountain
+Glacial Ray
+Mountain x38
+[Bot2 Deck]
+Mountain
+Sideswipe
+Lightning Bolt
+Mountain x38
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Glacial Ray.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot2.Hand.Sideswipe.Cast(Bot1.Graveyard.Glacial Ray)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 17
+Bot1.Graveyard = Glacial Ray
+Bot2.Graveyard = Lightning Bolt
+Stack.Count = 0
