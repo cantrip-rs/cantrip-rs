@@ -1,0 +1,114 @@
+# Raphael, Tag Team Tough's "first time each turn" counts only its own earlier combat damage to a player. Blink Dog (1/1 double strike) is
+# cast on turn 5 and, with Raphael cast on turn 11, attacks Bot2 alongside it on turn 13. Blink Dog's first-strike damage (1) comes
+# before Raphael's regular combat damage (5), and it is not Raphael's, so Raphael's damage is still its first this turn: the trigger
+# fires (20 to 13, Raphael untaps, an additional combat phase follows). The additional combat is Raphael's second damage this turn, so
+# it does not fire again: Raphael deals 5 more (13 to 8) and stays tapped. A history that counted any combat damage would not trigger.
+
+[Bot1 Deck]
+Plains
+Blink Dog
+Raphael, Tag Team Tough
+Mountain x26
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Blink Dog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Hand.Raphael, Tag Team Tough.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Attack(Blink Dog > Bot2; Raphael, Tag Team Tough > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Life = 13
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Raphael, Tag Team Tough.Tapped = false
+Bot1.Attack(Raphael, Tag Team Tough > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 8
+[T13 Bot1.Main2]
+
+[Expect]
+Turn = 13
+Bot2.Life = 8
+Bot1.Battlefield.Raphael, Tag Team Tough.Tapped = true
