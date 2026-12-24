@@ -1,0 +1,55 @@
+# Chulane ignores Bot2's Memnite and Bot1's Mox Ruby. Bot1's Memnite makes it draw Plains, and that Plains may go onto the
+# battlefield while Ornithopter may not. For Bot1's Ornithopter it asks though no land card is in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Chulane, Teller of Tales
+Memnite
+Ornithopter
+Mox Ruby
+Shock
+Plains
+Shock
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chulane, Teller of Tales.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Plains)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Ruby; Plains; Chulane, Teller of Tales; Memnite; Ornithopter
+Bot1.Hand = Shock; Shock
