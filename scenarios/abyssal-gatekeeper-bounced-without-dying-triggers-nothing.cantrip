@@ -1,0 +1,68 @@
+# Abyssal Gatekeeper, in a game of three: Bot2's Unsummon returns it to its owner's hand (CR 400.7) - it leaves without dying,
+# so its "when this creature dies" ability does not trigger (CR 603.10a). Every creature stays where it is.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Abyssal Gatekeeper
+Memnite
+Ornithopter
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Abyssal Gatekeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Abyssal Gatekeeper)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Abyssal Gatekeeper.Colors = Black
+Bot1.Battlefield.Count = 4
+Bot2.Graveyard = Unsummon
+Bot2.Battlefield = Island; Memnite; Ornithopter
+Bot3.Battlefield.Count = 2
