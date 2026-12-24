@@ -2439,6 +2439,14 @@ pub fn opponent_casts_spell_with_mana_value_at_most<const N: u32>(q: &dyn Query,
 
 pub const A_PLAYER_CASTS_A_NONCREATURE_SPELL: Trigger = when(EventMask::SPELL_CAST, player_casts_noncreature_spell);
 
+/// "Whenever an opponent casts a blue or black spell" (CR 603.2, 601.2i): `an_opponent_casts_a_spell` of a spell that is either color, or
+/// both, as it stands on the stack. The colors are words of the source's text (CR 612.2). Mold Adder and Snake Pit print it.
+pub fn an_opponent_casts_a_blue_or_black_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let Event::SpellCast { spell, .. } = event else { return None };
+    let (colors, words) = (q.chars(*spell).colors, q.words(me.source));
+    if colors.has(words.color(Color::Blue)) || colors.has(words.color(Color::Black)) { an_opponent_casts_a_spell(q, me, event) } else { None }
+}
+
 /// "Whenever you cast an instant or sorcery spell" (CR 603.2, 601.2i): a spell cast, not one copied (CR 707.10), by this
 /// ability's controller, read as it stands on the stack. The spell rides along as the trigger's subject ("that spell").
 /// Colorstorm Stallion's opus and Stormchaser's Talent's third level print it.
@@ -3206,6 +3214,17 @@ pub fn creature_enters(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fire
     }
 }
 
+/// "Whenever a land enters" (CR 603.6a): a land under any player's control, played or put onto the battlefield, once for each.
+/// The land is the trigger's subject ("that land's controller"). Ankh of Mishra and Lifegift print it.
+pub fn a_land_enters(q: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).is(CardType::Land) => {
+            Fired::about(Target::Object(*new))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever another creature enters" (CR 603.6a): a creature other than this permanent, under any player's control, a
 /// token as much as a card, the ones entering together with this permanent included. The entering creature is the
 /// trigger's subject. Rampaging Ferocidon and Selvala, Heart of the Wilds print it.
@@ -3385,6 +3404,16 @@ pub fn another_creature_dies(q: &dyn Query, source: ObjectId, event: &Event) -> 
 pub fn another_nontoken_creature_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { old, .. } if !q.obj(*old).token => another_creature_dies(q, me.source, event).and(Fired::about(Target::Object(*old))),
+        _ => None,
+    }
+}
+
+/// "Whenever a nontoken creature dies" (CR 700.4, 603.10a, 111.7): any creature, its controller no matter, that was not a token,
+/// looked back on as it last was on the battlefield; the ability is about that creature, so "it" finds the card it became
+/// (CR 400.7). Mimic Vat and Life Insurance print it.
+pub fn a_nontoken_creature_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, .. } if !q.obj(*old).token => creature_dies(q, me.source, event).and(Fired::about(Target::Object(*old))),
         _ => None,
     }
 }
@@ -4771,16 +4800,22 @@ pub const ADVENTURE_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, 
 /// same final chapter number no longer has the ability that resolved, so it triggers nothing.
 pub fn final_chapter_ability_of_a_saga_you_control_resolves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     let Event::Resolved { source: saga, ability, .. } = *event else { return None };
-    let chapter = q.triggered_ability(ability)?.chapter;
+    if is_final_chapter_ability_of_a_saga_you_control(q, me, saga, ability) { Fired::about(Target::Object(saga)) } else { None }
+}
+
+/// Whether `ability` is the final chapter ability (CR 715.2e) of `saga`, a Saga you control: a chapter ability it
+/// has, with the greatest chapter number among those it has. Shared by "whenever the final chapter ability of a Saga you control
+/// resolves" (Tom Bombadil) and "triggers" (Historian's Boon).
+pub fn is_final_chapter_ability_of_a_saga_you_control(q: &dyn Query, me: &Asker, saga: ObjectId, ability: AbilityRef) -> bool {
+    let Some(chapter) = q.triggered_ability(ability).map(|a| a.chapter) else { return false };
     // `Query::controller` and `Query::chars` would answer of a phased-out Saga as it last was phased in.
     if chapter == 0 || q.obj(saga).zone.is(ZoneKind::PhasedOut) || q.controller(saga) != me.controller {
-        return None;
+        return false;
     }
     let chars = q.chars(saga);
-    let is_final = chars.has_subtype(Subtype::Saga)
+    chars.has_subtype(Subtype::Saga)
         && chars.abilities().any(|a| a == ability)
-        && chapter == final_chapter(chars.abilities().map(|a| q.card_table().ability(a)));
-    if is_final { Fired::about(Target::Object(saga)) } else { None }
+        && chapter == final_chapter(chars.abilities().map(|a| q.card_table().ability(a)))
 }
 
 pub const FINAL_CHAPTER_ABILITY_OF_YOUR_SAGA_RESOLVES: Trigger =
