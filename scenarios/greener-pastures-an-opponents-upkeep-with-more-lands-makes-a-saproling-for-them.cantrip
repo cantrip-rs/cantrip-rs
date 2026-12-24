@@ -1,0 +1,41 @@
+# Greener Pastures: the Saproling goes to the player whose upkeep it is, not to the enchantment's controller. Bot1 casts
+# Greener Pastures on turn 1 from three Gleemox and plays no land, so it has none. Bot2 plays a Forest on turn 2. Turn 3 is
+# Bot1's upkeep, where Bot1 has fewer lands (none) so no trigger. On turn 4 Bot2's upkeep, Bot2 has more lands than Bot1: Bot2 gets
+# the Saproling, and Bot1 gets none.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Greener Pastures
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Greener Pastures.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Saproling Token.Power = 1
+? Bot2.Battlefield.Count = 2
+? Bot1.Battlefield.Count = 4
