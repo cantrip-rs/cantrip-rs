@@ -1,0 +1,46 @@
+# Trigon of Infestation enters with three charge counters (CR 614.1c). Bot1 casts it for {4} with four Moxen on turn 1; on turn 3 two
+# Moxen pay {2} and remove one counter: exactly one 1/1 green Phyrexian Insect creature token with infect comes to Bot1, Trigon is tapped,
+# and two counters remain.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Trigon of Infestation
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trigon of Infestation.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Trigon of Infestation.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Trigon of Infestation.Tapped = true
+Bot1.Battlefield.Trigon of Infestation.Counters.Charge = 2
+Bot1.Battlefield.Phyrexian Insect Token.Power = 1
+Bot1.Battlefield.Phyrexian Insect Token.Toughness = 1
+Bot1.Battlefield.Phyrexian Insect Token.Types = Creature
+Bot1.Battlefield.Phyrexian Insect Token.Keywords = Infect
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Phyrexian Insect Token.Subtypes = Insect; Phyrexian
+Bot1.Battlefield.Phyrexian Insect Token.Colors = Green
+Turn = 3
