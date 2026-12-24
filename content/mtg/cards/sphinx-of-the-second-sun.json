@@ -1,0 +1,11 @@
+{
+  "name": "Sphinx of the Second Sun",
+  "manaCost": "{6}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nAt the beginning of each of your postcombat main phases, there is an additional beginning phase after this phase. (The beginning phase includes the untap, upkeep, and draw steps.)",
+  "keywords": [
+    "Flying"
+  ]
+}

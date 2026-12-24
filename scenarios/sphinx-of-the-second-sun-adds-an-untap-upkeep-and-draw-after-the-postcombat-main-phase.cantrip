@@ -1,0 +1,62 @@
+# Sphinx of the Second Sun, 6/6 flying: "At the beginning of each of your postcombat main phases, there is an additional beginning
+# phase after this phase" (CR 500.8, 501.1). Bot1 plays Tropical Island and Thallid ("at the beginning of your upkeep, put a spore
+# counter on this creature") on turn 1 and casts the Sphinx on turn 3 with two Black Lotuses and its two lands. After turn 3's
+# second main phase come another untap step (the two lands untap), upkeep (a second spore counter that turn) and draw step (the
+# hand goes from two to three cards), and then the end step of the same turn. Bot2's turn 4 has no such phase; Bot1's turn 5 has
+# one again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sphinx of the Second Sun
+Tropical Island
+Island
+Thallid
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Tropical Island.Play
+Bot1.Battlefield.Tropical Island.Activate(Ability: Add {G})
+Bot1.Hand.Thallid.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Thallid.Counters.Spore = 1
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Tropical Island.Activate(Ability: Add {U})
+Bot1.Hand.Sphinx of the Second Sun.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sphinx of the Second Sun.Keywords = Flying
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main2]
+? Stack.Count = 1
+? Bot1.Battlefield.Island.Tapped = true
+[T3 Bot1.End]
+? Turn = 3
+? Bot1.Battlefield.Island.Tapped = false
+? Bot1.Battlefield.Tropical Island.Tapped = false
+? Bot1.Battlefield.Thallid.Counters.Spore = 2
+? Bot1.Hand.Count = 3
+[T4 Bot2.End]
+? Bot2.Hand.Count = 8
+? Bot1.Battlefield.Thallid.Counters.Spore = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Thallid.Counters.Spore = 3
+? Bot1.Hand.Count = 4
+[T5 Bot1.End]
+? Bot1.Battlefield.Thallid.Counters.Spore = 4
+? Bot1.Hand.Count = 5
+
+[Expect]
+Turn = 5
+ActivePlayer = Bot1
