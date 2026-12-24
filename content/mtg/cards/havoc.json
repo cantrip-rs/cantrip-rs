@@ -1,0 +1,6 @@
+{
+  "name": "Havoc",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent casts a white spell, they lose 2 life."
+}
