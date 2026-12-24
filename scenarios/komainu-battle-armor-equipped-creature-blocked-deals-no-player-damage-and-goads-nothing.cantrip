@@ -1,0 +1,91 @@
+# Komainu Battle Armor: the equipped creature's trigger needs combat damage to a player (CR 510.2, 603.2). On turn 9 Bot1 attaches
+# Komainu to Hill Giant (5/5 with menace) and attacks Bot2. Menace needs two blockers (CR 509.1b): Grizzly Bears and Alpine Grizzly
+# block together. Hill Giant takes 6 and dies; no combat damage reaches a player. Bot2 stays at 20 and Llanowar Elves, which did
+# not block, is not goaded.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Komainu Battle Armor
+Hill Giant
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Llanowar Elves
+Grizzly Bears
+Alpine Grizzly
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Komainu Battle Armor.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Komainu Battle Armor.Activate(Bot1.Battlefield.Hill Giant; Ability: Attach)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+Bot2.Block(Grizzly Bears > Hill Giant; Alpine Grizzly > Hill Giant)
+[T9 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = (absent)

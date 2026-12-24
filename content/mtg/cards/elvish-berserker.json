@@ -1,0 +1,8 @@
+{
+  "name": "Elvish Berserker",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Berserker",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature becomes blocked, it gets +1/+1 until end of turn for each creature blocking it."
+}

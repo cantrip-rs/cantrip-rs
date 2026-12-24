@@ -1,0 +1,64 @@
+# The Sound of Drums: the doubling applies only to combat damage (CR 614.1a, 120.3). Bot1's Bjorna, Nightfall Alchemist is enchanted on
+# turn 5 and goaded. Bjorna's ability deals 1 damage to Bot2's Grizzly Bears (2/2) as noncombat damage: it is not doubled, so the Bears
+# has 1 damage and survives. Doubling it would kill the Bears.
+
+[Bot1 Deck]
+Island
+Mountain
+Bjorna, Nightfall Alchemist
+Ornithopter
+Mox Ruby
+Mox Pearl
+The Sound of Drums
+Forest x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bjorna, Nightfall Alchemist.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Sound of Drums.Cast(Bot1.Battlefield.Bjorna, Nightfall Alchemist)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Bjorna, Nightfall Alchemist.GoadedBy = Bot1
+Bot1.Battlefield.Bjorna, Nightfall Alchemist.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Bot1.Battlefield.Bjorna, Nightfall Alchemist.Tapped = true

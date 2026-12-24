@@ -14,7 +14,7 @@ use crate::layers::{live, summoning_sick};
 use crate::mana::yields::advised_productions;
 use crate::pay::bans::{can_pay_life_for, life_fixed, life_restricted, payable_life_for};
 use crate::pay::window::{mana_ability_options_as, ManaWindow};
-use crate::permissions::{exile_casts_of, granted_ways_of, own_zone_casts, spell_alternatives_of};
+use crate::permissions::{each_play_rule, exile_casts_of, granted_ways_of, own_zone_casts, spell_alternatives_of};
 
 /// Whether the non-mana parts of a spell's cost could be paid (CR 601.2b, 118.3): a cast that cannot be is not offered.
 /// The card is judged where it is, before it moves to the stack, so it is not among what its own cost could choose.
@@ -773,8 +773,9 @@ pub(crate) fn imposed_takes(cx: &Cx, sources: &[ObjectId], q: &dyn Query, player
 
 /// Whether a way of casting `card` that another object gives, or a permission does, may take a permanent with its cost: an
 /// alternative cost (web-slinging's tapped creature returned), a way (Scotty, Miracle Worker's permanents returned), what a
-/// permission adds (Exploration Broodship's land; a card's own permission from exile or a graveyard). For a part of a spell's
-/// cost judged where the way it is cast by is not known: an upper bound. Asked only where it decides something.
+/// permission adds (Exploration Broodship's land; Into the Pit's nonland permanent, for the top card of a library; a card's
+/// own permission from exile or a graveyard). For a part of a spell's cost judged where the way it is cast by is not known:
+/// an upper bound. Asked only where it decides something.
 fn granted_takes(cx: &Cx, card: ObjectId, player: PlayerId) -> bool {
     let (cards, s, log) = (cx.cards(), cx.s(), &cx.g.log[..]);
     spell_alternatives_of(cards, s, log).iter().any(|a| takes_a_permanent(&a.what.cost.cost()))
@@ -782,6 +783,18 @@ fn granted_takes(cx: &Cx, card: ObjectId, player: PlayerId) -> bool {
             .iter()
             .any(|w| takes_a_permanent(&w.what.additional) || (w.what.cost)(cx, &w.asker(), card, player).is_some_and(|c| takes_a_permanent(&c)))
         || exile_casts_of(cards, s, log).iter().chain(&own_zone_casts(cards, s, log, card, player)).any(|c| takes_a_permanent(&c.what.additional))
+        || top_rule_takes(cx, card, player)
+}
+
+/// `granted_takes`, of what a rule for the top card of `player`'s library adds (`PlayRule::LibraryTopSpellsFor`).
+fn top_rule_takes(cx: &Cx, card: ObjectId, player: PlayerId) -> bool {
+    let mut takes = false;
+    if cx.obj(card).zone == Zone::library(player) {
+        each_play_rule(cx, cx.cards(), player, false, |_, rule| {
+            takes |= matches!(rule, PlayRule::LibraryTopSpellsFor(_, cost) if takes_a_permanent(cost));
+        });
+    }
+    takes
 }
 
 /// Whether some static ability applies an additional cost of permanents to anything (`cost_addition_sources`): where what

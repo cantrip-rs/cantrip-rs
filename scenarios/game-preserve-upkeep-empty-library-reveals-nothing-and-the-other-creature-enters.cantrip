@@ -1,0 +1,42 @@
+# Game Preserve: "each player reveals the top card of their library." Bot2's library is empty by turn 3 (eight cards: seven in hand and
+# one drawn on turn 2). Bot2 reveals nothing, so the condition is met by Bot1's Juggernaut alone, which enters under Bot1's control.
+# A player whose library is empty has no top card, so that player reveals nothing.
+
+[Bot1 Deck]
+Game Preserve
+Forest
+Mox Emerald
+Mox Pearl
+Island
+Island
+Island
+Juggernaut
+Island x12
+
+[Bot2 Deck]
+Island x8
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Game Preserve.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Juggernaut.Power = 5
+Bot1.Revealed = Juggernaut
+Bot2.Library.Count = 0
+Bot2.Battlefield.Count = 0

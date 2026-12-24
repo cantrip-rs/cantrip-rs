@@ -1,0 +1,49 @@
+# Colfenor's Plans ({2}{B}{B}, an enchantment): "When this enchantment enters, exile the top seven cards of your library face down. You may
+# look at the cards exiled with this enchantment, and you may play lands and cast spells from among those cards. Skip your draw step.
+# You can't cast more than one spell each turn." Turn 1 Bot1 pays with Black Lotus (BBB) and a Swamp; the seven cards on top (a Lightning
+# Bolt, two Swamps, four Islands) are exiled face down. Turn 3 the draw step is skipped, so the hand stays at four cards. Bot1 casts Mox Ruby
+# from hand, its first spell that turn, and then the Lightning Bolt exiled with the enchantment is refused as a second spell even with red
+# mana to pay for it. Bot1 then plays one of the exiled Islands as its land for the turn.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Colfenor's Plans
+Swamp
+Mox Ruby
+Forest
+Mountain
+Lightning Bolt
+Swamp
+Swamp
+Island
+Island
+Island
+Island
+Swamp x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Colfenor's Plans.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Exile.Island.Play
+
+[Expect]
+Exile.Count = 6
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 6

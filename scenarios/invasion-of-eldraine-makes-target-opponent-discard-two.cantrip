@@ -1,0 +1,50 @@
+# Three players. Invasion of Eldraine makes target opponent, Bot3, discard two cards of their choice (CR 701.9b); Bot1 can't
+# be chosen, and Bot2, who protects the Siege, keeps every card. Four mana without black do not pay {3}{B}.
+
+[Bot1 Deck]
+Invasion of Eldraine
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Invasion of Eldraine.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Eldraine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Memnite; Shock)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot3.Hand = Island; Island; Island; Island; Island
+Bot3.Graveyard.Count = 2
+Bot2.Hand.Count = 7
+Bot1.Battlefield.Invasion of Eldraine.Counters.Defense = 4

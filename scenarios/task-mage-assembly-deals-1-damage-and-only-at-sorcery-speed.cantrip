@@ -1,0 +1,43 @@
+# Task Mage Assembly, "{2}: This enchantment deals 1 damage to target creature. Any player may activate this ability but
+# only as a sorcery" (CR 602.5d): Bot2 may not activate it on Bot1's turn 3, with the mana for it, nor on its own turn 4
+# with one untapped source (CR 118.3). On its turn 2 it did, and Bot1's Yoked Ox (0/4) was dealt 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Yoked Ox
+Task Mage Assembly
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Task Mage Assembly.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Task Mage Assembly.Activate(Bot1.Battlefield.Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Yoked Ox.Damage = 1
+[T3 Bot1.Main1]
+Bot1.Pass
+! Bot2.Battlefield.Task Mage Assembly.Activate(Bot1.Battlefield.Yoked Ox)
+[T4 Bot2.Upkeep]
+Bot2.Battlefield.Mox Pearl.Activate
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Task Mage Assembly.Activate(Bot1.Battlefield.Yoked Ox; Mana: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Task Mage Assembly.Types = Enchantment

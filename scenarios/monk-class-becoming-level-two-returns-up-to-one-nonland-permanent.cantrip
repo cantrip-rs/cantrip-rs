@@ -1,0 +1,58 @@
+# "When this Class becomes level 2, return up to one target nonland permanent to its owner's hand" (CR 717.2a). On turn 3
+# Bot2's Island, and two targets, are refused, and Memnite goes to Bot2's hand. On turn 5 a second Monk Class becomes level 2 and
+# Bot1 chooses no target: nothing is returned. Below level 3 no card is exiled in Bot1's upkeep.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Monk Class
+Monk Class
+Plains
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Monk Class.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Monk Class.Activate(Ability: Level 2)
+! Bot1.Target(Bot2.Battlefield.Island)
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Island; Ornithopter
+? Bot2.Hand.Count = 6
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Monk Class.Cast
+[T5 Bot1.Main1]
+? Exile.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Monk Class#2.Activate(Ability: Level 2)
+Bot1.Target()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Monk Class#2.ClassLevel = 2
+Bot1.Battlefield = Island; Monk Class; Monk Class; Mox Pearl; Mox Sapphire; Plains
+Bot2.Battlefield = Island; Ornithopter

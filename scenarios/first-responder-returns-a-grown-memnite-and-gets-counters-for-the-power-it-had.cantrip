@@ -1,0 +1,64 @@
+# First Responder counts the returned creature's power as it last was on the battlefield (CR 608.2h): Memnite under Giant
+# Growth had 4, so the Responder gets four +1/+1 counters and is 7/7. "Another creature you control": the Responder itself,
+# Bot2's Ornithopter and Bot1's own Mox Emerald are refused, and so are two creatures at once.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+First Responder
+Memnite
+Forest
+Giant Growth
+Crimson Kobolds
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.First Responder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.First Responder.Keywords = Vigilance
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(First Responder)
+! Bot1.Choose(Bot2.Battlefield.Ornithopter)
+! Bot1.Choose(Mox Emerald)
+! Bot1.Choose(Crimson Kobolds; Memnite)
+Bot1.Choose(Memnite)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.First Responder.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.First Responder.Power = 7
+Bot1.Battlefield.First Responder.Toughness = 7
+Bot1.Hand.Memnite.Power = 1
+Bot1.Battlefield.Crimson Kobolds.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0

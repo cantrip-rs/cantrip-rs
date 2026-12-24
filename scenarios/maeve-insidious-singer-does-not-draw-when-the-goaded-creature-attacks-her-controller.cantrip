@@ -1,0 +1,42 @@
+# Maeve, Insidious Singer: only an attack on "one of your opponents" draws. In a two-player game Bot1 goads Bot2's Memnite on turn 4. It has
+# no other player to attack, so it attacks Bot1: nothing triggers and Bot1's hand stays at 3.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Maeve, Insidious Singer
+Mox Sapphire
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Maeve, Insidious Singer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Maeve, Insidious Singer.Activate(Target: Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Attack()
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+? Bot1.Hand.Count = 3

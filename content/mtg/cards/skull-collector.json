@@ -1,0 +1,8 @@
+{
+  "name": "Skull Collector",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Ogre Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of your upkeep, return a black creature you control to its owner's hand.\n{1}{B}: Regenerate this creature."
+}

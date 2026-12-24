@@ -1,0 +1,59 @@
+# Mirozel's trigger is "when this creature becomes the target of a spell or ability": Bot2 casts Pacifism at Mirozel on turn 2. The trigger
+# resolves first and returns Mirozel to hand, so Pacifism has no legal target and goes to the graveyard. Bot2's mana is Mana Crypt's {C}{C}
+# and the Plains' {W}, which pays {1}{W}.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mirozel
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Mana Crypt
+Plains
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mirozel.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mana Crypt.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Mirozel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Mirozel.Power = 2
+Bot2.Graveyard = Pacifism

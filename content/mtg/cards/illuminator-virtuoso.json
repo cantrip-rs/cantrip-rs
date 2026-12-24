@@ -1,0 +1,11 @@
+{
+  "name": "Illuminator Virtuoso",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Double strike\nWhenever this creature becomes the target of a spell you control, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}

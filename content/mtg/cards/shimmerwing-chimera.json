@@ -1,0 +1,11 @@
+{
+  "name": "Shimmerwing Chimera",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment Creature — Chimera",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nAt the beginning of your upkeep, return up to one other target enchantment you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

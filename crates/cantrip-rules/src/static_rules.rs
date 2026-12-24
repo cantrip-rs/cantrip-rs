@@ -1056,6 +1056,14 @@ pub fn combat_damage_of(cx: &Cx, creature: ObjectId) -> u32 {
     power.max(0) as u32
 }
 
+/// Whether the controller of `creature`, a blocked attacking creature, may have it assign its combat damage as though it
+/// weren't blocked (CR 510.1b-c, 609.4): a static ability of a permanent says so (`CardDef::damage_as_though_unblocked`).
+pub fn may_assign_as_though_unblocked(cx: &Cx, creature: ObjectId) -> bool {
+    sources(cx, &[RuleList::DamageAsThoughUnblocked]).any(|t| {
+        t.def.damage_as_though_unblocked.iter().enumerate().any(|(k, rule)| rule(cx, &t.asker(cx, RuleList::DamageAsThoughUnblocked, k), creature))
+    })
+}
+
 /// What `creature`, with `power`, counts as towards a crew, saddle or station cost of `permanent` (CR 702.122b, 702.171a,
 /// 702.184a): its power, or what a static ability of its own makes it count as - "Sulu stations Spacecraft and crews
 /// Vehicles as though his power were tripled" (Sulu, Heroic Helmsman, `CardDef::tap_power`). Such an ability is about the
@@ -1347,22 +1355,21 @@ fn owner_it_cant_attack(q: &dyn Query, creature: ObjectId) -> Option<Target> {
 
 /// Attacks forbidden by resolved rules (CR 508.1c, 611.2c): Chronomantic Escape's open set is asked
 /// as attackers are declared; Promise of Loyalty names individual objects. Neither grants an ability,
-/// and both outlive their source. The named player is fixed on resolution; their planeswalkers, or every permanent of theirs,
-/// battles too, if the wording includes them, are read under their current controller and types.
+/// and both outlive their source. The named player is fixed on resolution; their planeswalkers and
+/// battles, if the wording includes them, are read under their current controller and types. A battle is a permanent its
+/// controller controls, whoever protects it (CR 310.9).
 pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures: &[ObjectId], targets: &[Target]) -> Vec<(ObjectId, Target)> {
     let mut barred = Vec::new();
     for e in &q.state().effects {
-        let mut permanents = false;
-        let (player, planeswalkers) = match e.kind {
-            EffectKind::CantAttackPlayer { player, planeswalkers } => (player, planeswalkers),
+        let (player, planeswalkers, battles) = match e.kind {
+            EffectKind::CantAttackPlayer { player, planeswalkers, battles } => (player, planeswalkers, battles),
             EffectKind::LastingRule { card, index, about: Target::Player(player) } => match cards.get(card).lasting_rules.get(index as usize).map(|r| r.rule) {
-                Some(LastingRuleKind::CantAttackYou) => (player, false),
-                Some(LastingRuleKind::CantAttackYouOrPlaneswalkers) => (player, true),
+                Some(LastingRuleKind::CantAttackYou) => (player, false, false),
+                Some(LastingRuleKind::CantAttackYouOrPlaneswalkers) => (player, true, false),
                 // "During their next turn" is not yet: the duration becomes `EndOfTurn` as that turn begins (CR 611.2a).
                 Some(LastingRuleKind::CantAttackYouOrPermanentsYouControl) => {
                     if matches!(e.duration, Duration::EndOfNextTurnOf(_)) { continue }
-                    permanents = true;
-                    (player, true)
+                    (player, true, true)
                 }
                 _ => continue,
             },
@@ -1381,7 +1388,10 @@ pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures
             for &at in targets {
                 let protected = match at {
                     Target::Player(p) => p == player,
-                    Target::Object(id) => q.controller(id) == player && (permanents || planeswalkers && q.chars(id).is(CardType::Planeswalker)),
+                    Target::Object(id) => {
+                        q.controller(id) == player
+                            && (planeswalkers && q.chars(id).is(CardType::Planeswalker) || battles && q.chars(id).is(CardType::Battle))
+                    }
                     _ => false,
                 };
                 if protected && !barred.contains(&(creature, at)) { barred.push((creature, at)); }
@@ -1543,6 +1553,20 @@ pub fn cant_win(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> b
 /// (`CardDef::infect_damage_to`).
 pub fn damage_as_though_infect(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> bool {
     any_static(q, cards, RuleList::InfectDamageTo, |d| d.infect_damage_to, |rule, asker| rule(q, asker, player))
+}
+
+/// How many more dice `player`, about to roll one or more, rolls, ignoring that many of the lowest rolls (CR 706.6): one for each
+/// static ability that says so (`CardDef::dice_rules`: Wyll, Blade of Frontiers's "instead roll that many dice plus one and ignore
+/// the lowest roll"), of a permanent with its abilities (CR 613.1f) or of an emblem. Two such abilities each add a die and each
+/// ignore the lowest of what is left.
+pub fn extra_dice(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> u32 {
+    let extra = std::cell::Cell::new(0);
+    // Never "enough": every one that applies is counted.
+    any_static(q, cards, RuleList::DiceRules, |d| d.dice_rules, |rule, asker| {
+        extra.set(extra.get() + u32::from(rule(q, asker, player)));
+        false
+    });
+    extra.get()
 }
 
 /// Whether `source`, whose own colors are `colors`, is colorless as a source of damage now (CR 609.7, 702.16e,

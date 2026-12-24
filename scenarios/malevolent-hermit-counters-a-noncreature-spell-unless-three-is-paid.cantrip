@@ -1,0 +1,64 @@
+# Malevolent Hermit's ability can't target Memnite, a creature spell. For {U} and the Hermit it targets Mind Stone,
+# whose controller has only {R}{R}, can't pay {3}, and sees it countered.
+
+[Bot1 Deck]
+Gleemox x3
+Malevolent Hermit
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Mind Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Malevolent Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+! Bot1.Battlefield.Malevolent Hermit.Activate(Stack.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Battlefield.Malevolent Hermit.Activate(Stack.Mind Stone)
+? Bot1.Mana =
+? Bot1.Graveyard = Malevolent Hermit
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Pass
+! Bot2.PayCost
+
+[Expect]
+Bot2.Battlefield.Mind Stone = (absent)
+Bot2.Graveyard = Mind Stone
+Bot1.Graveyard = Malevolent Hermit

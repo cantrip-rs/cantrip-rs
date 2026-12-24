@@ -1,0 +1,62 @@
+# Immortal Obligation, "can't attack you or a permanent you control" (CR 508.1c): Bot1's Invasion of Gobakhan, which Bot3 protects,
+# is such a permanent. Bot2's returned Memnite is goaded, but the only attack left, on Bot3, costs mana for Propaganda, which goad
+# never makes Bot2 pay (CR 508.1d): so it may stay home, and may attack neither Bot1 nor the Invasion.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mountain
+Lightning Bolt
+Immortal Obligation
+Invasion of Gobakhan
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Propaganda
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invasion of Gobakhan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot1.Target(Bot3)
+Bot1.Choose(Ornithopter)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Propaganda.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Immortal Obligation.Cast(Bot2.Graveyard.Memnite)
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+! Bot2.Attack(Memnite > Bot1.Battlefield.Invasion of Gobakhan)
+Bot2.Attack()
+
+[Expect]
+Turn = 5

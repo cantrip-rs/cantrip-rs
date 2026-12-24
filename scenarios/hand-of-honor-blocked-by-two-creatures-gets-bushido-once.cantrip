@@ -1,0 +1,34 @@
+# Hand of Honor: bushido 1 triggers once as it becomes blocked (CR 702.45a), however many creatures block it (CR 509.3c).
+# Bot1's Hand of Honor (2/2) attacks on turn 3 and Bot2's two Ornithopters (0/2) both block it: one trigger, a 3/3 that
+# turn, back to 2/2 on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Hand of Honor
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hand of Honor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hand of Honor > Bot2)
+Bot2.Block(Ornithopter#1 > Hand of Honor; Ornithopter#2 > Hand of Honor)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hand of Honor.Power = 3
+? Bot1.Battlefield.Hand of Honor.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Hand of Honor.Power = 2
+Bot1.Battlefield.Hand of Honor.Toughness = 2

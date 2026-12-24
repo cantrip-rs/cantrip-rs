@@ -1,0 +1,12 @@
+{
+  "name": "Blazing Specter",
+  "manaCost": "{2}{B}{R}",
+  "type": "Creature — Specter",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying, haste\nWhenever this creature deals combat damage to a player, that player discards a card.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

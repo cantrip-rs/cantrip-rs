@@ -1,0 +1,26 @@
+# Kuro's Taken: bushido 1 is a triggered ability that needs a block (CR 702.45a). Bot1's Kuro's Taken (1/1) attacks on turn
+# 3 with Bot2 holding no creatures: no bushido trigger goes on the stack, Kuro's Taken stays 1/1, and Bot2 loses 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Kuro's Taken
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kuro's Taken.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kuro's Taken > Bot2)
+? Stack.Count = 0
+? Bot1.Battlefield.Kuro's Taken.Power = 1
+? Bot1.Battlefield.Kuro's Taken.Toughness = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Kuro's Taken.Power = 1
+Bot1.Battlefield.Kuro's Taken.Toughness = 1

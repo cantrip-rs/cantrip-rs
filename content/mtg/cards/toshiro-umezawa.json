@@ -1,0 +1,8 @@
+{
+  "name": "Toshiro Umezawa",
+  "manaCost": "{1}{B}{B}",
+  "type": "Legendary Creature — Human Samurai",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nWhenever a creature an opponent controls dies, you may cast target instant card from your graveyard. If that spell would be put into a graveyard, exile it instead."
+}

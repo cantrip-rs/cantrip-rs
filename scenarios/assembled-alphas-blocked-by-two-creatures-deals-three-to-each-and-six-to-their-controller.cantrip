@@ -1,0 +1,49 @@
+# Assembled Alphas: "blocks or becomes blocked by a creature" triggers once for each creature that blocks it (CR 509.3d). Wall of
+# Stone and Memnite block, so two triggers are on the stack; each deals 3 to its blocker and 3 to Bot2 (20 to 14).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Assembled Alphas
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Assembled Alphas.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Assembled Alphas > Bot2)
+Bot2.Block(Wall of Stone > Assembled Alphas; Memnite > Assembled Alphas)
+Bot1.Triggers(Assembled Alphas; Assembled Alphas)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 14
+? Bot2.Graveyard = Memnite; Black Lotus
+? Bot2.Battlefield.Wall of Stone.Damage = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14

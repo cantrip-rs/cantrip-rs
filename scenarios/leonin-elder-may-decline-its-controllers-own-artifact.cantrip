@@ -1,0 +1,44 @@
+# Bot1's Darksteel Relic enters: Leonin Elder asks, Bot1 declines and stays at 20. A second one enters: Bot1 accepts and
+# goes to 21. Bot1's Llanowar Elves, no artifact, ask nothing.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Leonin Elder
+Darksteel Relic
+Darksteel Relic
+Llanowar Elves
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Leonin Elder.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Darksteel Relic.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Life = 20
+Bot1.Hand.Darksteel Relic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 21
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

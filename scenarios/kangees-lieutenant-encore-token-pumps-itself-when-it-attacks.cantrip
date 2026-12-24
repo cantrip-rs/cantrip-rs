@@ -1,0 +1,70 @@
+# Encore {5}{W} (CR 702.141a), two players: Entomb puts Kangee's Lieutenant (1/1 flying) into Bot1's graveyard on turn 1, and Bot1 casts
+# Memnite (1/1, no flying) and two Ornithopters (0/2 flying). On turn 3 two Black Lotus make six white mana for the encore. The token,
+# Memnite and one Ornithopter attack Bot2. The token's attack trigger gives +1/+1 to the attackers with flying: the token is 2/2 and that
+# Ornithopter 1/3. Memnite has no flying and the other Ornithopter does not attack, so neither gets it: Bot2 goes from 20 to 16. On the
+# next turn the Ornithopter that attacked is 0/2 again.
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Black Lotus
+Memnite
+Ornithopter
+Ornithopter
+Island x2
+Kangee's Lieutenant
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Kangee's Lieutenant)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Graveyard.Kangee's Lieutenant.Activate(Ability: Encore)
+Bot1.Pass
+Bot2.Pass
+? Exile = Kangee's Lieutenant
+? Bot1.Battlefield.Kangee's Lieutenant.Keywords = Flying; Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kangee's Lieutenant#1 > Bot2; Memnite > Bot2; Ornithopter#1 > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Kangee's Lieutenant.Power = 2
+? Bot1.Battlefield.Kangee's Lieutenant.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter#1.Power = 1
+? Bot1.Battlefield.Ornithopter#1.Toughness = 3
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Toughness = 2
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter#1.Power = 0
+? Bot1.Battlefield.Ornithopter#1.Toughness = 2
+
+[Expect]
+Bot2.Life = 16
+Exile = Kangee's Lieutenant
+Bot1.Battlefield.Kangee's Lieutenant = (absent)

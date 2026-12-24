@@ -1,0 +1,44 @@
+# Fathom Fleet Swordjack, removed from combat by Bot1's Reconnaissance with its attack trigger on the stack but still
+# on the battlefield, is attacking nobody, so it deals no damage (the ruling), though Bot1 controls two artifacts.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Fathom Fleet Swordjack
+Mox Pearl
+Reconnaissance
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fathom Fleet Swordjack.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reconnaissance.Cast
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fathom Fleet Swordjack > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Reconnaissance.Activate(Fathom Fleet Swordjack)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Fathom Fleet Swordjack.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20

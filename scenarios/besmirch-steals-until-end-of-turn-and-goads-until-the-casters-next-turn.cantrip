@@ -1,0 +1,56 @@
+# Besmirch: "Until end of turn, gain control of target creature and it gains haste. Untap and goad that creature" (CR 613.1b, 611.2a,
+# 701.15a). Bot1 casts it on turn 3 at Bot2's Grizzly Bears (the only creature to target); the goaded Bears must
+# attack a player other than Bot1, which is Bot2: an empty attack is refused. On turn 4 the Bears is back under Bot2's control; Bot1 is its only
+# opponent, so the goad does not stop Bot2 attacking Bot1 and the attack is forced (CR 701.15a, 508.1d).
+# On turn 5, Bot1's next turn, the goad has ended.
+[Bot1 Deck]
+Black Lotus
+Besmirch
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Besmirch.Cast(Target: Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Grizzly Bears
+? Bot1.Battlefield.Grizzly Bears.GoadedBy = Bot1
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 18
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Bot1.Battlefield = 
+? Bot2.Battlefield = Grizzly Bears
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Grizzly Bears > Bot1)
+[T4 Bot2.CombatDamage]
+? Bot1.Life = 18
+Bot2.Pass
+Bot2.Pass
+Bot2.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot2.Battlefield = Grizzly Bears

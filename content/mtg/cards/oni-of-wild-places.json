@@ -1,0 +1,11 @@
+{
+  "name": "Oni of Wild Places",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Demon Spirit",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "Haste\nAt the beginning of your upkeep, return a red creature you control to its owner's hand.",
+  "keywords": [
+    "Haste"
+  ]
+}

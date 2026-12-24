@@ -1,0 +1,25 @@
+{
+  "name": "Chaplain of Alms",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "First strike\nWard {1} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nDisturb {3}{W} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "keywords": [
+    "FirstStrike"
+  ],
+  "backFace": {
+    "name": "Chapel Shieldgeist",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Creature — Spirit Cleric",
+    "power": 2,
+    "toughness": 1,
+    "oracleText": "Flying, first strike\nEach creature you control has ward {1}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nIf Chapel Shieldgeist would be put into a graveyard from anywhere, exile it instead.",
+    "keywords": [
+      "Flying",
+      "FirstStrike"
+    ]
+  }
+}

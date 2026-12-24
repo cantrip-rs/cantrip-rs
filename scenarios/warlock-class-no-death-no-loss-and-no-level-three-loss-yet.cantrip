@@ -1,0 +1,66 @@
+# Warlock Class with no creature dead this turn (CR 603.4): turn 3's end step leaves Bot2 at 20. Level 2 is paid by two Swamps with
+# Mox Ruby kept back. On turn 5 a Bolt takes Bot2 to 17 with the Class still at level 2, so the level 3 end-step ability (not gained
+# yet) loses nothing at Bot1's end step.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Warlock Class
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp
+Ancestral Recall
+Lightning Bolt
+Island
+Swamp x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Warlock Class.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Warlock Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ancestral Recall | Lightning Bolt; Island)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot2.Life = 17
+Bot1.Battlefield.Warlock Class.ClassLevel = 2
+Bot1.Graveyard.Count = 3

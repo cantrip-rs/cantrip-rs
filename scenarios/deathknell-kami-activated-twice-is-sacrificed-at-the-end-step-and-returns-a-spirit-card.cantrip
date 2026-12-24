@@ -1,0 +1,70 @@
+# Deathknell Kami: "{2}: This creature gets +1/+1 until end of turn. Sacrifice it at the beginning of the next end step." One mana does not
+# pay for it. Activated twice it is 2/3 and two delayed triggers wait (CR 603.7). At the end step the first sacrifices it, soulshift returns
+# Lantern Kami, and the second finds it gone.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Sol Ring
+Deathknell Kami
+Entomb
+Black Lotus
+Mox Jet
+Lantern Kami
+Swamp x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deathknell Kami.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Lantern Kami)
+! Bot1.Battlefield.Deathknell Kami.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Deathknell Kami.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deathknell Kami.Power = 1
+? Bot1.Battlefield.Deathknell Kami.Toughness = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Deathknell Kami.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deathknell Kami.Power = 2
+? Bot1.Battlefield.Deathknell Kami.Toughness = 3
+? Delayed.Count = 2
+[T1 Bot1.End]
+Bot1.Triggers(Deathknell Kami; Deathknell Kami)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deathknell Kami = (absent)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Lantern Kami
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Delayed.Count = 0
+Bot1.Hand = Lantern Kami
+Bot1.Graveyard = Deathknell Kami; Black Lotus; Entomb; Black Lotus

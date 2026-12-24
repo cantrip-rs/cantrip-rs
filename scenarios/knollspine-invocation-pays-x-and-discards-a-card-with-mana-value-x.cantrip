@@ -1,0 +1,42 @@
+# Knollspine Invocation, "{X}, Discard a card with mana value X: This enchantment deals X damage to any target": one X is
+# announced for both parts of the cost (CR 107.3a, 601.2b by way of 602.2b). With X = 2 Bot1 pays {2}; Shock (mana value
+# 1) is refused for the discard, Grizzly Bears (2) is discarded and Bot2 is dealt 2.
+
+[Bot1 Deck]
+Black Lotus
+Knollspine Invocation
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Grizzly Bears
+Counterspell
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Knollspine Invocation.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Knollspine Invocation.Activate(Bot2; X: 2)
+! Bot1.Choose(Shock)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Mana =
+? Bot1.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Hand = Counterspell; Shock

@@ -1,0 +1,43 @@
+# Ghost Hounds blocked by two Savannah Lions (white): "becomes blocked by a white creature" triggers once for each white creature
+# that blocks it (CR 509.3d). It gains first strike beside its vigilance.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Ghost Hounds
+Swamp x24
+
+[Bot2 Deck]
+Mox Pearl x2
+Savannah Lions x2
+Island x23
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ghost Hounds.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ghost Hounds > Bot2)
+Bot2.Block(Savannah Lions#1 > Ghost Hounds; Savannah Lions#2 > Ghost Hounds)
+Bot1.Triggers(Ghost Hounds; Ghost Hounds)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ghost Hounds.Keywords = FirstStrike; Vigilance

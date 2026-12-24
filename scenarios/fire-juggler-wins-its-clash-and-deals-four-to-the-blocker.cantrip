@@ -1,0 +1,61 @@
+# Bot2 blocks Fire Juggler with Wall of Bone (1/4), so the becomes-blocked trigger clashes: Bot1 reveals Grizzly Bears (2) against Bot2's Island (0).
+# Bot1 wins, so Fire Juggler deals 4 to the blocker. Bot2's lands are all tapped from casting the Wall, so it cannot regenerate.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Fire Juggler
+Plains x4
+Grizzly Bears
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Wall of Bone
+Island x7
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fire Juggler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wall of Bone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fire Juggler > Bot2)
+Bot2.Block(Wall of Bone > Fire Juggler)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Grizzly Bears
+? Bot1.Sees.Bot2.LibraryTop = Island
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Wall of Bone
+Bot2.Life = 20
+Bot1.Library = Grizzly Bears

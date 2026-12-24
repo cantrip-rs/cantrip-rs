@@ -1,0 +1,98 @@
+# Barbarian Class. Turn 1: the Goblin's d20 is two dice, 4 and 17; the 4 is ignored, so six {R} and not four, and at level 1 no
+# ability triggers. Turn 3, at level 2: 18 and 5 are one roll of 18, and one trigger gives a creature Bot1 controls +2/+0 and
+# menace, so one creature can't block it; the new Goblin has no haste. Turn 5, at level 3: a Memnite attacks as it comes, and on
+# turn 6 Bot2's doesn't.
+
+[Dice]
+4; 17; 18; 5
+
+[Bot1 Deck]
+Mountain
+Barbarian Class
+Mox Ruby
+Black Lotus
+"Name Sticker" Goblin
+"Name Sticker" Goblin
+Memnite
+Mountain x12
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Raging Goblin
+Mox Ruby
+Memnite
+Plains x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Barbarian Class.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand."Name Sticker" Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R}
+? Stack.Count = 0
+Bot1.Battlefield.Barbarian Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Barbarian Class.ClassLevel = 2
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand."Name Sticker" Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}
+! Bot1.Target(Raging Goblin#1)
+Bot1.Target("Name Sticker" Goblin#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield."Name Sticker" Goblin#1.Power = 4
+? Bot1.Battlefield."Name Sticker" Goblin#1.Toughness = 2
+? Bot1.Battlefield."Name Sticker" Goblin#2.Power = 2
+! Bot1.Attack("Name Sticker" Goblin#2 > Bot2)
+Bot1.Attack("Name Sticker" Goblin#1 > Bot2)
+! Bot2.Block(Raging Goblin#1 > "Name Sticker" Goblin#1)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+? Bot1.Battlefield."Name Sticker" Goblin#1.Power = 2
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Barbarian Class.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+[T6 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Raging Goblin#1 > Bot1)
+[T6 Bot2.Main2]
+? Bot1.Life = 19
+
+[Expect]
+Bot1.Battlefield.Barbarian Class.ClassLevel = 3

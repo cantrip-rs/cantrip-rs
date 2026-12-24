@@ -1,0 +1,49 @@
+# Sunbird's Invocation: "Whenever you cast a spell from your hand, reveal the top X cards of your library, where X is that
+# spell's mana value." Bot2's Mox Pearl on turn 2 doesn't trigger it. Bot1's Mox Sapphire on turn 3 does, but with mana
+# value 0 it reveals no card, so the Memnite on top (mana value 0) isn't cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Sunbird's Invocation
+Mox Sapphire
+Swamp x2
+Memnite
+Swamp x11
+
+[Bot2 Deck]
+Mox Pearl
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sunbird's Invocation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Revealed = (absent)
+Bot1.Library.Top = Memnite
+Bot1.Battlefield.Memnite = (absent)
+Stack.Count = 0

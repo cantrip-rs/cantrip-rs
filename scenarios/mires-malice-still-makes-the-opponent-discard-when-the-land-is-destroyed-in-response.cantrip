@@ -1,0 +1,47 @@
+# Mire's Malice for awaken 3: in response Bot2 destroys the target land with Strip Mine. The land target is illegal, the
+# opponent is not, so Bot2 still discards two cards and no other land becomes a creature (CR 608.2b).
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mire's Malice
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mire's Malice.Cast(Ability: Awaken)
+Bot1.Target(Bot1.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Forest; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Island)
+
+[Expect]
+Bot2.Graveyard = Island; Island; Strip Mine
+Bot1.Battlefield.Forest = (absent)
+Bot1.Battlefield.Mountain.Types = Land
+Bot1.Battlefield.Mountain.Counters.PlusOnePlusOne = (absent)

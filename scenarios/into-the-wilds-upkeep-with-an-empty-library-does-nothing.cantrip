@@ -1,0 +1,35 @@
+# Into the Wilds: Bot1's deck is seven cards, so its library is empty. The ability has no card to look at in the turn-3
+# upkeep, and the game goes on.
+
+[Bot1 Deck]
+Into the Wilds
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Into the Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 0
+Bot1.Battlefield.Count = 5

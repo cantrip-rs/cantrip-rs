@@ -1,0 +1,78 @@
+# Level 3 of Monk Class exiles the top card of Bot1's library in its upkeep, and the card itself has "You may cast this card from
+# exile as long as you've cast another spell this turn". Turn 5: Alpha Myr is refused before Bot1
+# has cast another spell, and Bot1 casts only Memnite. Turn 7: Memnite was cast on an earlier turn, and Bot2's Lightning Bolt this turn is not Bot1's spell, so Alpha Myr is refused.
+# Bot1's Disenchant then destroys Monk Class itself: the ability is the card's own and stays, and Alpha Myr is cast for its full
+# {2}. The Forest exiled on turn 7 can't be played, as a land is never cast (CR 305.1).
+
+[Bot1 Deck]
+Island
+Sol Ring
+Mox Pearl
+Mox Sapphire
+Monk Class
+Memnite
+Plains
+Disenchant
+Alpha Myr
+Plains
+Forest
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Monk Class.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Monk Class.Activate(Ability: Level 2)
+Bot1.Target()
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Monk Class.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}
+[T5 Bot1.Main1]
+? Exile = Alpha Myr
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Exile.Alpha Myr.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T7 Bot1.Main1]
+? Exile = Alpha Myr; Forest
+! Bot1.Exile.Alpha Myr.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Monk Class)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Forest.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Exile.Alpha Myr.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana =
+Exile = Forest
+Bot1.Battlefield = Alpha Myr; Island; Memnite; Mox Pearl; Mox Sapphire; Plains; Sol Ring

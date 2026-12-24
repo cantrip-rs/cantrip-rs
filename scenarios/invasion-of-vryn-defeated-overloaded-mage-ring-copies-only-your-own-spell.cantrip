@@ -1,0 +1,71 @@
+# Defeated by Ball Lightning, Invasion of Vryn is cast as Overloaded Mage-Ring. Bot1 casts Lightning Bolt at Bot2 and Bot2
+# answers with Shock at Bot1. The Mage-Ring can't copy Shock, a spell Bot1 does not control; it is tapped and sacrificed to
+# copy Lightning Bolt, and the copy gets a new target, Bot2's Memnite (CR 707.10c).
+
+[Bot1 Deck]
+Invasion of Vryn
+Ball Lightning
+Mox Ruby
+Mountain
+Black Lotus
+Lightning Bolt
+Mox Jet
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Invasion of Vryn.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Jet)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Vryn)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Overloaded Mage-Ring.Activate(Stack.Shock)
+Bot1.Battlefield.Overloaded Mage-Ring.Activate(Stack.Lightning Bolt)
+? Bot1.Mana =
+? Bot1.Battlefield.Overloaded Mage-Ring = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Shock; Memnite
+Bot1.Life = 18
+Bot2.Life = 17

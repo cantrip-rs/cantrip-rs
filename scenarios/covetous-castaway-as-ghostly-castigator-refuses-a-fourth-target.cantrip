@@ -1,0 +1,58 @@
+# Ghostly Castigator's ETB takes "up to three" target cards from the graveyard (CR 603.3d): four are refused. Three Black Lotus are
+# sacrificed for mana, so the graveyard holds Entomb and three Lotus. Bot1 targets three (Entomb and two Lotus) and accepts; one Lotus is left.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus x3
+Entomb
+Island
+Island
+Covetous Castaway
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Covetous Castaway)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Covetous Castaway.Cast(Ability: Disturb)
+? Bot1.Mana = {U}{U}{U}{U}{U}{U}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Entomb; Bot1.Graveyard.Black Lotus#1; Bot1.Graveyard.Black Lotus#2; Bot1.Graveyard.Black Lotus#3)
+Bot1.Target(Bot1.Graveyard.Entomb; Bot1.Graveyard.Black Lotus#1; Bot1.Graveyard.Black Lotus#2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ghostly Castigator.Power = 3
+Bot1.Battlefield.Ghostly Castigator.Toughness = 4
+Bot1.Graveyard = Black Lotus

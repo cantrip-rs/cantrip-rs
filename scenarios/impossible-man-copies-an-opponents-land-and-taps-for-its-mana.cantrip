@@ -1,0 +1,59 @@
+# Impossible Man's target is any permanent. On turn 3 Bot1 has {B}{W}{W} for a cost of {2}{U}, and the ability is refused: it
+# needs blue (the blue Mox is tapped in the upkeep). On turn 5 Impossible Man becomes a copy of Bot2's Mountain, still named
+# Impossible Man: a land, no creature, that taps for {R}. On turn 6 he is a 1/4 creature again.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Impossible Man
+Plains
+Plains
+Plains
+Plains x23
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Impossible Man.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Battlefield.Impossible Man.Activate(Bot2.Battlefield.Mountain; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Impossible Man.Activate(Bot2.Battlefield.Mountain)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Impossible Man.Types = Land
+? Bot1.Battlefield.Impossible Man.Power = (absent)
+Bot1.Battlefield.Impossible Man.Activate
+? Bot1.Mana = {R}
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Impossible Man.Types = Creature
+Bot1.Battlefield.Impossible Man.Power = 1
+Bot1.Battlefield.Impossible Man.Toughness = 4
+Bot2.Battlefield.Mountain.Types = Land

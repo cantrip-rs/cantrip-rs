@@ -1,0 +1,66 @@
+# Popular Entertainer: "commander creatures you own" (CR 903.3, 108.3) says nothing of control. Bot2 takes Bot1's Isamaru with Control
+# Magic, and it keeps the ability, whose "you" is now Bot2: on turn 4 Bot2's Memnite hits Bot1 and Bot2 goads Bot1's Ornithopter. Bot2's
+# own commander is not one Bot1 owns: there is one trigger.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mountain
+Ornithopter
+Popular Entertainer
+Mountain x30
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Memnite
+Control Magic
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Popular Entertainer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Count: 0)
+[T4 Bot2.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.GoadedBy = Bot2
+
+[Expect]
+Turn = 4
+Bot1.Life = 39

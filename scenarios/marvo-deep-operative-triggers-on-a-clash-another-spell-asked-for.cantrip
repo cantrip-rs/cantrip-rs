@@ -1,0 +1,47 @@
+# "Whenever you win a clash" sees the clash of any spell: Release the Ants wins one with Grizzly Bears against a land, so Bot1 draws, and
+# casts the Memnite it drew.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Marvo, Deep Operative
+Release the Ants
+Island x2
+Grizzly Bears
+Memnite
+Plains
+
+[Bot2 Deck]
+Island x8
+Swamp x3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marvo, Deep Operative.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Release the Ants.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Hand = Release the Ants; Island; Island
+Bot1.Library = Plains; Grizzly Bears
+Bot2.Life = 19

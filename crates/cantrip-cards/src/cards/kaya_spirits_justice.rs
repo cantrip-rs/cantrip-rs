@@ -47,12 +47,6 @@ fn surveil_then_exile_a_card_from_a_graveyard(g: &mut dyn Game, item: &StackItem
     Ok(())
 }
 
-/// "Create a 1/1 white and black Spirit creature token with flying."
-fn create_a_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::WHITE_BLACK_FLYING_SPIRIT, 1)?;
-    Ok(())
-}
-
 const FOR_EACH_OTHER_PLAYER: TargetSpec =
     targets::UP_TO_ONE_CREATURE_OF_EACH_OPPONENT.labelled("Exile up to one target creature {player} controls");
 
@@ -77,7 +71,7 @@ pub static CARD: CardDef = CardDef {
         .targets(&[targets::TOKEN_YOU_CONTROL])
         .once_per_batch(),
         ability(loyalty(2), surveil_then_exile_a_card_from_a_graveyard, "+2: Surveil 2, then exile a card from a graveyard."),
-        ability(loyalty(1), create_a_spirit, "+1: Create a 1/1 white and black Spirit creature token with flying."),
+        ability(loyalty(1), tokens::create_a_white_and_black_spirit, "+1: Create a 1/1 white and black Spirit creature token with flying."),
         ability(loyalty(-2), exile_yours_then_theirs, "\u{2212}2: Exile target creature you control. For each other player, exile up to one target creature that player controls.")
             .targets(&[targets::CREATURE_YOU_CONTROL, FOR_EACH_OTHER_PLAYER]),
     ],

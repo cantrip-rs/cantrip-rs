@@ -1,0 +1,8 @@
+{
+  "name": "Borborygmos and Fblthp",
+  "manaCost": "{2}{G}{U}{R}",
+  "type": "Legendary Creature — Cyclops Homunculus",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "Whenever Borborygmos and Fblthp enters or attacks, draw a card, then you may discard any number of land cards. When you discard one or more cards this way, Borborygmos and Fblthp deals twice that much damage to target creature.\n{1}{U}: Put Borborygmos and Fblthp into its owner's library third from the top."
+}

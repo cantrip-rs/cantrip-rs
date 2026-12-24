@@ -1,0 +1,55 @@
+# Two of Invasion of Ergamon: each makes a Treasure, then Bot1 may discard a card and, if so, draws one (CR 111.10a,
+# 701.9a). For the first Bot1 discards Memnite and draws; for the second Bot1 declines and keeps the hand. Two mana with no
+# green do not pay {R}{G}.
+
+[Bot1 Deck]
+Invasion of Ergamon
+Invasion of Ergamon
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Memnite
+Plains
+Swamp
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Invasion of Ergamon.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invasion of Ergamon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Memnite)
+[T1 Bot1.Main2]
+? Bot1.Hand = Invasion of Ergamon; Plains; Swamp
+? Bot1.Battlefield = Invasion of Ergamon; Mox Emerald; Mox Pearl; Mox Ruby; Treasure Token
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invasion of Ergamon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Plains; Swamp
+Bot1.Graveyard = Memnite
+Bot1.Battlefield = Invasion of Ergamon; Invasion of Ergamon; Mox Emerald; Mox Pearl; Mox Ruby; Treasure Token; Treasure Token
+Bot1.Battlefield.Invasion of Ergamon#2.Counters.Defense = 5

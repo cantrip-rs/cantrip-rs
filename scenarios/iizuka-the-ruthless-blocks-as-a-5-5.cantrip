@@ -1,0 +1,58 @@
+# Iizuka the Ruthless has bushido 2 (CR 702.45a): it blocks Bot2's Hill Giant (3/3), triggers once and as a 5/5 survives the
+# 3 damage. On turn 5 it is a 3/3 again.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Iizuka the Ruthless
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Hill Giant
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Iizuka the Ruthless.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Iizuka the Ruthless > Hill Giant)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Iizuka the Ruthless.Power = 5
+? Bot1.Battlefield.Iizuka the Ruthless.Toughness = 5
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Iizuka the Ruthless.Damage = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Iizuka the Ruthless.Power = 3
+Bot1.Battlefield.Iizuka the Ruthless.Toughness = 3
+Bot2.Graveyard = Hill Giant

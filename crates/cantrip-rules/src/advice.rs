@@ -20,7 +20,7 @@ use crate::layers;
 use crate::mana::available::{available, claims_of, Available, replaced_yields, TapFor};
 use crate::mana::search::any_types;
 use crate::mana::yields::advised_productions;
-use crate::pay::mana::{ability_payment, activation_any, mana_cost_share_judged, payment_for, restriction_from};
+use crate::pay::mana::{activation_any_of, activation_payment, mana_cost_share_judged, payment_for, restriction_from};
 use crate::pay::offer::{activating, can_pay_other_now, imposed_payable, Judged};
 use crate::pay::bans::may_sacrifice_for;
 use crate::pay::bans::can_pay_life_for;
@@ -240,7 +240,7 @@ fn cast_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOption, 
         let claimed = if claims.is_empty() { None } else { plain.claiming(cx, player, &claims, spell_may_tap(cx, &plain, player, card, parts.def)) };
         let bent = terms.waterbend.then(|| claimed.as_ref().unwrap_or(&plain).tapping(cx, player, TapFor::bending(total.mana.generic)));
         let a = bent.as_ref().or(claimed.as_ref()).unwrap_or(&plain);
-        let cast = LooksCast { total, way, share, any, routed_x: terms.instead.is_some_and(|c| c.x_defined), owed, overload: option.index == WAY_OVERLOAD };
+        let cast = LooksCast { total, way, share, any, routed_x: terms.instead.is_some_and(|c| c.x_defined) || by.defines_x(), owed, overload: option.index == WAY_OVERLOAD };
         // Judged as the spell it would be (CR 601.2f): what the way gives it as it is cast, read by the cost changes.
         // A cost its one target announced with the cast changes (CR 601.2c, 601.2f: "costs {3} less if it targets a tapped
         // creature") looks payable where it does for some candidate the option names, as its menu row says each.
@@ -310,8 +310,8 @@ fn activation_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOp
         let own = activation_available(cx, player, source, instance, def, bend, || &plain);
         let a = own.as_ref().unwrap_or(&plain);
         let x_cost = def.cost.mana.x > 0;
-        let payment = ability_payment(cx, source, &chars, def.equip, x_cost);
-        let any = activation_any(cx, player, source, def.equip, x_cost, instance);
+        let payment = activation_payment(cx, source, &chars, def, x_cost);
+        let any = activation_any_of(cx, player, source, def, x_cost, instance);
         let totals = totals(&costs);
         ways.iter().any(|way| {
             let with: Vec<(ManaCost, u32)> = totals.iter().map(|&(mana, life)| (mana.plus(way), life)).collect();
@@ -971,7 +971,7 @@ fn describe_cast(cards: &'static CardTable, state: &GameState, log: &[Record], o
             {
                 return format!("{face_label}: cast by waterbending {cost} instead").into();
             }
-            if option.index == 0 && (route.terms.instead.is_some() || route.terms.flashback || route.terms.harmonize) {
+            if option.index == 0 && (route.instead(face).is_some() || route.terms.flashback || route.terms.harmonize) {
                 // A flashback or harmonize granted costs the card's own mana cost unless the grant names another.
                 let cost = route.instead(face).unwrap_or(whole.cost);
                 return if route.terms.flashback {

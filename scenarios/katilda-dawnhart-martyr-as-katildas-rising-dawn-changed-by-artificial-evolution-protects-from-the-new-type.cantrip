@@ -1,0 +1,56 @@
+# Artificial Evolution changes Vampire to Elf in the text of Katilda's Rising Dawn (CR 612.2): the enchanted Memnite has
+# protection from Elves, and not from Vampires.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Memnite
+Entomb
+Artificial Evolution
+Katilda, Dawnhart Martyr
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Katilda, Dawnhart Martyr)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Graveyard.Katilda, Dawnhart Martyr.Cast(Memnite; Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Katilda's Rising Dawn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Elf)
+
+[Expect]
+Bot1.Battlefield.Memnite.ProtectionFromSubtypes = Elf
+Bot1.Battlefield.Memnite.Power = 2

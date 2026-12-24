@@ -1,0 +1,69 @@
+# A second Brine Comber cast with disturb is an Aura spell of mana value 3, and targeting the first makes a Spirit.
+# Countered, that spell is exiled instead of being put into the graveyard (CR 614.1a), and makes no other Spirit.
+
+[Bot1 Deck]
+Gleemox x4
+Brine Comber
+Entomb
+Island
+Brine Comber
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Brine Comber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Brine Comber)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Graveyard.Brine Comber.Cast(Brine Comber; Ability: Disturb)
+? Stack.Brinebound Gift.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Brinebound Gift)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Brine Comber
+Bot1.Battlefield.Brine Comber.Power = 1
+Bot1.Battlefield.Spirit Token#3 = (absent)
+Bot1.Graveyard = Entomb

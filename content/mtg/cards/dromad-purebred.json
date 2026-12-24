@@ -1,0 +1,8 @@
+{
+  "name": "Dromad Purebred",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Camel Beast",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "Whenever this creature is dealt damage, you gain 1 life."
+}

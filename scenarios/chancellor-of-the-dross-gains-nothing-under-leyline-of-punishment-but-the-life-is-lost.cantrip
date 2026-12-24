@@ -1,0 +1,20 @@
+# Bot2 begins the game with Leyline of Punishment on the battlefield (players can't gain life). The ability of Bot1's revealed
+# Chancellor of the Dross still makes Bot2 lose 3 life, and Bot1 gains none.
+
+[Bot1 Deck]
+Chancellor of the Dross
+Plains x20
+
+[Bot2 Deck]
+Leyline of Punishment
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot2.Accept
+[T1 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield = Leyline of Punishment
+Bot1.Life = 20
+Bot2.Life = 17

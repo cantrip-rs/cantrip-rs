@@ -1,0 +1,37 @@
+# Bot1's library holds no land: it is revealed whole, nothing enters, and Bot1 orders it with Shock on top. Shock ties with Bot2's Shock
+# in the clash, so Recross the Paths goes to the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Recross the Paths
+Island x3
+Grizzly Bears
+Shock
+
+[Bot2 Deck]
+Island x7
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Recross the Paths.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Shock; Grizzly Bears)
+Bot1.Decline
+Bot2.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Library = Shock; Grizzly Bears
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard = Recross the Paths

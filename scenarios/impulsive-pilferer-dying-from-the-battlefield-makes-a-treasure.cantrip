@@ -1,0 +1,38 @@
+# Impulsive Pilferer, cast for {R}, dies to Shock and its trigger creates one Treasure under Bot1's control, which is
+# sacrificed for one mana of any color.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Impulsive Pilferer
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Impulsive Pilferer.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Impulsive Pilferer)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Token = true
+? Bot1.Battlefield.Treasure Token#2 = (absent)
+Bot1.Battlefield.Treasure Token.Activate(Color: Green)
+
+[Expect]
+Bot1.Mana = {G}
+Bot1.Battlefield = Mox Ruby; Mox Ruby
+Bot1.Graveyard = Impulsive Pilferer; Shock

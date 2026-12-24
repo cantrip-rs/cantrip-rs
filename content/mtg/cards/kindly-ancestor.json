@@ -1,0 +1,19 @@
+{
+  "name": "Kindly Ancestor",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Lifelink\nDisturb {1}{W} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "keywords": [
+    "Lifelink"
+  ],
+  "backFace": {
+    "name": "Ancestor's Embrace",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Enchantment — Aura",
+    "oracleText": "Enchant creature\nEnchanted creature has lifelink.\nIf Ancestor's Embrace would be put into a graveyard from anywhere, exile it instead."
+  }
+}

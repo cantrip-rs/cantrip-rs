@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{choose, craft};
+use cantrip_mechanics::{choose, craft, protection};
 use cantrip_oracle as oracle;
 
 /// "You may sacrifice a nontoken creature. If you do, draw X cards, then mill X cards, where X is that creature's power."
@@ -48,12 +48,7 @@ fn crafted_keywords(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
                 chars.keywords = chars.keywords.with(k);
             }
         }
-        chars.protection = ColorSet(chars.protection.0 | c.protection.0);
-        chars.protection_colorless |= c.protection_colorless;
-        chars.protection_players |= c.protection_players;
-        chars.protection_types = TypeSet(chars.protection_types.0 | c.protection_types.0);
-        chars.protection_colored_spells |= c.protection_colored_spells;
-        chars.protection_everything |= c.protection_everything;
+        protection::gain_every_protection_of(q, card, chars);
     }
 }
 

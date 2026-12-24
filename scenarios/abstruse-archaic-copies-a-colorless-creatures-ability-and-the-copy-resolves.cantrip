@@ -1,0 +1,62 @@
+# Abstruse Archaic copies the activated ability of Bot1's Myr Propagator, a colorless creature, on turn 5. The copy resolves
+# first, then the Myr's own ability. Each makes a token that is a copy of the Myr, so Bot1 has the Myr and two tokens.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Island
+Myr Propagator
+Abstruse Archaic
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Myr Propagator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Abstruse Archaic.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Myr Propagator.Activate
+Bot1.Battlefield.Abstruse Archaic.Activate(Stack.Myr Propagator)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Abstruse Archaic.Tapped = true
+Bot1.Battlefield.Abstruse Archaic.Power = 3
+Bot1.Battlefield.Abstruse Archaic.Toughness = 4
+Bot1.Battlefield.Myr Propagator#2.Token = true
+Bot1.Battlefield.Myr Propagator#3.Token = true

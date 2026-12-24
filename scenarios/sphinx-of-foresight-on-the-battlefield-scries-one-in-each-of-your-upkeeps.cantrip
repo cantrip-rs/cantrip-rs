@@ -1,0 +1,61 @@
+# Kept hidden, Sphinx of Foresight scries nothing in the first upkeep. Cast for {2}{U}{U}, it does nothing in Bot2's upkeep and
+# scries 1 in Bot1's, turns 3 and 5, each time a Forest or Mountain put on the bottom, and it flies over Memnite for 4.
+
+[Bot1 Deck]
+Sphinx of Foresight
+Black Lotus
+Mox Sapphire
+Plains
+Plains
+Plains
+Plains
+Forest
+Swamp
+Mountain
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Decline
+[T1 Bot1.Upkeep]
+? Stack.Count = 0
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sphinx of Foresight.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+? Stack = Sphinx of Foresight
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+[T3 Bot1.Main1]
+? Bot1.Hand = Plains; Plains; Plains; Plains; Swamp
+Bot1.Attack(Sphinx of Foresight)
+! Bot2.Block(Memnite > Sphinx of Foresight)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Memnite; Plains; Plains; Plains; Plains; Swamp
+Bot2.Life = 16
+Bot1.Battlefield.Sphinx of Foresight.Toughness = 4

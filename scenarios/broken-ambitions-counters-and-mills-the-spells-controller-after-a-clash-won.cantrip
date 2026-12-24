@@ -1,0 +1,66 @@
+# Bot2 can't pay {2} with one Mox, so Broken Ambitions with X = 2 counters Raging Goblin (CR 701.6). In the clash on Bot2's turn Bot2
+# chooses first (CR 701.30c) and keeps Shock on top; Bot1's Grizzly Bears (2) beat it (1). Bot2 then mills four cards, Shock the
+# first. {W}{R}{B} can't pay {X}{U} with X = 2; {W}{R}{U} pays it exactly.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Memnite
+Mox Sapphire
+Broken Ambitions
+Island x2
+Grizzly Bears
+Plains
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Raging Goblin
+Island x6
+Shock
+Swamp
+Plains
+Forest
+Mountain
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Broken Ambitions.Cast(Stack.Memnite; X: 2; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Broken Ambitions.Cast(Stack.Raging Goblin; X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot2.PayCost
+Bot2.Decline
+Bot2.Decline
+Bot1.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Forest; Plains; Swamp; Shock; Raging Goblin
+Bot2.Library = Mountain; Swamp
+Bot1.Library = Plains; Grizzly Bears
+Bot1.Graveyard = Broken Ambitions

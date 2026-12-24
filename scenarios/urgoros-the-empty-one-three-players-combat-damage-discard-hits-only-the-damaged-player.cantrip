@@ -1,0 +1,49 @@
+# Three players: Bot1's Urgoros attacks Bot2 on turn 4 and connects. Only the damaged player, Bot2, discards one card at random;
+# Bot3 keeps its 7 Islands; Bot1 draws nothing, since Bot2 had a card to discard (CR 510.2, 701.9b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Urgoros, the Empty One
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Urgoros, the Empty One.Cast
+[T2 Bot2.Main1]
+[T3 Bot3.Main1]
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Attack(Urgoros, the Empty One > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+? Bot3.Hand.Count = 7
+? Bot1.Hand.Count = 6
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Hand.Count = 6
+Bot3.Hand.Count = 7
+Bot3.Life = 20
+Bot1.Hand.Count = 6

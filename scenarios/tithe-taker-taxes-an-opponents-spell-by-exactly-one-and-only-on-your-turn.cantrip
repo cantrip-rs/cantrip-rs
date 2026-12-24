@@ -1,0 +1,63 @@
+# "During your turn, spells your opponents cast cost {1} more to cast" (CR 601.2f). On Bot1's turn 3 Bot2 has one untapped
+# Mountain: Lightning Bolt ({R}) is one mana short. On Bot2's own turn 4 it is cast for the Mountain alone. On Bot1's turn 7
+# the second Bolt takes Mountain and Island, no less and no more: both are tapped and the pool is empty.
+
+[Bot1 Deck]
+Mox Pearl
+Island
+Tithe Taker
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Tithe Taker.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+? Bot2.Battlefield.Island.Tapped = false
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Island.Activate
+? Bot2.Mana =
+? Turn = 7
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 14
+Bot2.Battlefield.Mountain.Tapped = true
+Bot2.Battlefield.Island.Tapped = true
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Stack.Count = 0

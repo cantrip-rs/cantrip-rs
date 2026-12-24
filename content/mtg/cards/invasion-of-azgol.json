@@ -1,0 +1,21 @@
+{
+  "name": "Invasion of Azgol",
+  "manaCost": "{B}{R}",
+  "type": "Battle — Siege",
+  "defense": 4,
+  "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, target player sacrifices a creature or planeswalker of their choice and loses 1 life.",
+  "backFace": {
+    "name": "Ashen Reaper",
+    "colorIndicator": [
+      "Black",
+      "Red"
+    ],
+    "type": "Creature — Zombie Elemental",
+    "power": 2,
+    "toughness": 1,
+    "oracleText": "Menace\nAt the beginning of your end step, put a +1/+1 counter on this creature if a permanent was put into a graveyard from the battlefield this turn.",
+    "keywords": [
+      "Menace"
+    ]
+  }
+}

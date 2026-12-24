@@ -1,0 +1,40 @@
+# Cabaretti Ascendancy: the top card is a Lightning Bolt, which is not a creature or planeswalker, so the reveal is declined. Bot1
+# also declines the bottom: the Bolt stays on top of the library and the draw step of turn 3 draws it into the hand.
+
+[Bot1 Deck]
+Cabaretti Ascendancy
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Forest
+Forest
+Forest
+Lightning Bolt
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cabaretti Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Cabaretti Ascendancy; Mox Emerald; Mox Pearl; Mox Ruby
+Bot1.Hand = Forest; Forest; Forest; Lightning Bolt

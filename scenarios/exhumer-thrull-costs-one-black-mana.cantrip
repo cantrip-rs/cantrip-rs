@@ -1,0 +1,50 @@
+# Exhumer Thrull costs {5}{B}: six mana without black cannot pay for it. With Mox Jet in place of Mox Pearl it is cast.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Exhumer Thrull
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Exhumer Thrull.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Exhumer Thrull.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Exhumer Thrull.Power = 3
+Bot1.Battlefield.Exhumer Thrull.Toughness = 3
+Bot1.Battlefield.Mox Pearl.Tapped = false

@@ -687,7 +687,8 @@ pub(super) fn announce_symbol_life_as(cx: &mut Cx, player: PlayerId, source: Obj
 /// The optional costs to cast `spell` that its abilities offer (`TriggeredDef::cast_option`), in the order it has them, each
 /// with the object that gave it the ability (`layers::ability_givers`; `ObjectId::NONE` for one of its own): two Silverquills
 /// give it two instances of casualty, each paid or not on its own (CR 702.153b). The givers are worked out only for a spell
-/// that has one.
+/// that has one. A cost equal to the spell's mana cost (`OptionalCost::spells_mana_cost`) is read here, once for the announcement
+/// and the payment alike.
 pub(super) fn cast_options(cx: &Cx, spell: ObjectId) -> Vec<(AbilityRef, ObjectId, OptionalCost)> {
     let chars = cx.chars(spell);
     let offered: Vec<(usize, AbilityRef, OptionalCost)> = (chars.abilities.iter().enumerate())
@@ -701,7 +702,14 @@ pub(super) fn cast_options(cx: &Cx, spell: ObjectId) -> Vec<(AbilityRef, ObjectI
         return Vec::new();
     }
     let givers = layers::ability_givers(cx.cards(), cx.s(), &cx.g.log, spell);
-    offered.into_iter().map(|(slot, a, o)| (a, givers[slot].object, o)).collect()
+    (offered.into_iter())
+        .map(|(slot, a, mut o)| {
+            if o.spells_mana_cost {
+                o.cost.mana = mana_cost_of(&|card| cx.card(card), cx.s().obj(spell), &chars);
+            }
+            (a, givers[slot].object, o)
+        })
+        .collect()
 }
 
 /// The `options` of the cast of `spell` (`Event::SpellCast`): a bit for each optional cost its abilities offer as it becomes
@@ -748,6 +756,13 @@ pub(super) fn announce_optional(cx: &mut Cx, player: PlayerId, spell: ObjectId, 
 /// Announces whether the optional cost an ability the spell has offers is paid (CR 601.2b, 702.153b: casualty another object
 /// gave it), asked as the printed one is and worded by the labels of the card whose ability it is (`card`).
 pub(super) fn announce_cast_option(cx: &mut Cx, player: PlayerId, spell: ObjectId, card: CardId, optional: &OptionalCost) -> R<u32> {
+    // CR 118.6: a spell with no mana cost has an unpayable one, which can't be paid even once.
+    if optional.spells_mana_cost {
+        let chars = cx.chars(spell);
+        if chars.no_cost || !cx.card(chars.card).has_cost {
+            return Ok(0);
+        }
+    }
     if optional.repeatable {
         // CR 702.56a: a cost paid any number of times is announced as a number, as a multikicker's is.
         let most = repeatable_payments(optional.cost.mana);

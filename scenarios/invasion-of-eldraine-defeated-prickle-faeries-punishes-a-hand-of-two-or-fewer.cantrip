@@ -1,0 +1,70 @@
+# Defeated by Ball Lightning, Invasion of Eldraine is cast as Prickle Faeries, 2/2 with flying. At the beginning of each
+# opponent's upkeep it deals 2 damage to them if they have two or fewer cards in hand (CR 603.4): Bot2 has two on turn 4 and
+# three on turn 6. Bot1, with an empty hand in its own upkeep on turn 5, is not hurt.
+
+[Bot1 Deck]
+Invasion of Eldraine
+Ball Lightning
+Mox Ruby
+Mountain
+Black Lotus
+Mox Jet
+Mox Pearl
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Jet
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Invasion of Eldraine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Eldraine)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Prickle Faeries.Power = 2
+? Bot1.Battlefield.Prickle Faeries.Toughness = 2
+? Bot1.Battlefield.Prickle Faeries.Keywords = Flying
+? Bot2.Hand = Island; Island
+? Bot1.Hand =
+[T4 Bot2.Main1]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+? Bot1.Life = 20
+? Bot2.Hand = Island; Island; Island
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18

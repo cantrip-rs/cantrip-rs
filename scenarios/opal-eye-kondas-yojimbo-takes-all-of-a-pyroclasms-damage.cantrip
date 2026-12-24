@@ -1,0 +1,74 @@
+# Opal-Eye, Konda's Yojimbo: the next time the source would deal damage, all of that damage is dealt to Opal-Eye, whoever
+# and however many it was to be dealt to (CR 609.7a, 614.9). Bot2's Pyroclasm would deal 2 to Bot2's Memnite, 2 to Bot1's
+# Ornithopter and 2 to Opal-Eye. Bot1 chooses the spell as the source and has 3 damage prevented: Opal-Eye (1/4) takes 6
+# less 3 and lives, and the Memnite and the Ornithopter take none.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Opal-Eye, Konda's Yojimbo
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Memnite
+Pyroclasm
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Opal-Eye, Konda's Yojimbo.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Battlefield.Opal-Eye, Konda's Yojimbo.Activate(Ability: The next time)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Pyroclasm)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Opal-Eye, Konda's Yojimbo.Activate(Ability: Prevent)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Opal-Eye, Konda's Yojimbo.Activate(Ability: Prevent)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Opal-Eye, Konda's Yojimbo.Activate(Ability: Prevent)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Pyroclasm
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Opal-Eye, Konda's Yojimbo.Damage = 3

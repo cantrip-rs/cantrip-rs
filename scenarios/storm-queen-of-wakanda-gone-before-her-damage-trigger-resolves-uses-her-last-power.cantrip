@@ -1,0 +1,62 @@
+# Storm, Queen of Wakanda (4/5): Bot2's Serra Angel (4/4, flying) attacks Bot1, and Bot2 returns Storm to hand with Unsummon while
+# her trigger is on the stack. The damage is her power as she last was on the battlefield, 4 (CR 608.2h, 113.7a), so the Angel
+# still dies.
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Storm, Queen of Wakanda
+Island x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Black Lotus
+Mox Pearl
+Mox Jet
+Serra Angel
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Serra Angel.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Storm, Queen of Wakanda.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Serra Angel > Bot1)
+? Stack.Count = 1
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Storm, Queen of Wakanda)
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Serra Angel; Unsummon; Black Lotus
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Serra Angel; Unsummon; Black Lotus

@@ -1,0 +1,71 @@
+# Knight of Sorrows can block an additional creature each combat (CR 509.1b): the one Knight blocks two of three Memnites, and a
+# third block by it is refused. The unblocked Memnite deals 1 to Bot1, which goes to 19. Each blocked Memnite deals 1 to the
+# Knight, which survives with 2 damage marked.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Island
+Knight of Sorrows
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Knight of Sorrows.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1)
+! Bot1.Block(Knight of Sorrows > Memnite; Knight of Sorrows > Memnite#2; Knight of Sorrows > Memnite#3)
+Bot1.Block(Knight of Sorrows > Memnite; Knight of Sorrows > Memnite#2)
+[T4 Bot2.DeclareBlockers]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Knight of Sorrows.Damage = 2

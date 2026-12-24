@@ -1,0 +1,8 @@
+{
+  "name": "Graf Reaver",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Exploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a creature, destroy target planeswalker.\nAt the beginning of your upkeep, this creature deals 1 damage to you."
+}

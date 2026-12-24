@@ -1,0 +1,50 @@
+# A player who chose to take the damage did so even if it was prevented (the card's ruling). With the trigger on the stack Bot2 activates Circle of
+# Protection: Red for the Devil, then takes the 4 damage: Bot2 stays at 20 and the Devil is sacrificed all the same.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Vexing Devil
+Mountain x15
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Circle of Protection: Red
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Circle of Protection: Red.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vexing Devil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Circle of Protection: Red.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Vexing Devil)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Vexing Devil
+Bot1.Battlefield = Mountain

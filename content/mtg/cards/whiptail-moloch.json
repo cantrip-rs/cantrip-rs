@@ -1,0 +1,8 @@
+{
+  "name": "Whiptail Moloch",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Lizard",
+  "power": 6,
+  "toughness": 3,
+  "oracleText": "When this creature enters, it deals 3 damage to target creature you control."
+}

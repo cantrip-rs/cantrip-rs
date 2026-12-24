@@ -1,0 +1,74 @@
+# Eumidian Wastewaker attacks Bot2's Karn, Scion of Urza, so Bot2, who controls Karn, is the defending player (CR
+# 508.5) and Bot3 is asked nothing. Bot1 sacrifices the Everywhere land token of Overlord of the Hauntwoods and Bot2
+# sacrifices a Mountain. The token is a land but no card (CR 111.7, 108.2b), so Bot1 draws one card, for the Mountain.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Eumidian Wastewaker
+Black Lotus
+Overlord of the Hauntwoods
+Island x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Mox Pearl
+Karn, Scion of Urza
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eumidian Wastewaker.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Overlord of the Hauntwoods.Cast(Ability: Impending)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Everywhere.Token = true
+[T4 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Eumidian Wastewaker > Bot2.Battlefield.Karn, Scion of Urza)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Sacrifice a permanent)
+Bot1.Choose(Everywhere)
+Bot2.Modes(Sacrifice a permanent)
+Bot2.Choose(Mountain)
+? Bot1.Hand.Count = 5
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Mountain; Black Lotus
+Bot3.Hand.Count = 7
+Bot2.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 1
+Bot1.Battlefield.Everywhere = (absent)

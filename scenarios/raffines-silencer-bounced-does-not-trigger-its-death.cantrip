@@ -1,0 +1,55 @@
+# Raffine's Silencer: its death trigger is "when this creature DIES", so a bounce does not fire it. Bot2 casts Unsummon on the Silencer
+# (a 2/2) on turn 4: it returns to hand, and Bot2's Ornithopter (0/2) is untouched. A trigger would have given -2/-2 and killed it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Raffine's Silencer
+Island
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Unsummon
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raffine's Silencer.Cast
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Raffine's Silencer)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Raffine's Silencer = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Graveyard = Unsummon

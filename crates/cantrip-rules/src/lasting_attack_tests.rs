@@ -87,7 +87,7 @@ fn restrict(g: &mut Game, source: ObjectId, bear: ObjectId, you: PlayerId, walke
         &mut cx(g),
         source,
         bear,
-        EffectKind::CantAttackPlayer { player: you, planeswalkers: walkers },
+        EffectKind::CantAttackPlayer { player: you, planeswalkers: walkers, battles: false },
         Duration::WhileCounter(CounterKind::Vow),
     );
 }

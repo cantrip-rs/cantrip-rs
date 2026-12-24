@@ -1,0 +1,76 @@
+# Curie, Emergent Intelligence's copy ability is activated twice before it resolves: the first activation exiles Alpha Myr (2/1)
+# and the second Memnite (1/1). The second resolves first and she is Memnite, then the first makes her Alpha Myr. Only the last
+# copy counts, with one trigger: her 2 combat damage draws two cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Curie, Emergent Intelligence
+Alpha Myr
+Memnite
+Island
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 14; maximum 14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Curie, Emergent Intelligence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alpha Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Curie, Emergent Intelligence.Activate
+Bot1.Choose(Alpha Myr)
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Battlefield.Curie, Emergent Intelligence.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alpha Myr.Power = 2
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Hand.Count = 6
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Alpha Myr > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 8

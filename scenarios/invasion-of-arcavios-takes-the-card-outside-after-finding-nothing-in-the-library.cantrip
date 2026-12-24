@@ -1,0 +1,57 @@
+# Bot1 first takes nothing from outside the game, searches the library and fails to find there (CR 701.23b), and is then
+# offered the cards outside the game again: Shock is taken. The library was searched, so it is shuffled (fixed here to
+# reverse it, so Memnite is no longer on top) and keeps Brainstorm.
+
+[Bot1 Deck]
+Invasion of Arcavios
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Memnite
+Brainstorm
+Swamp x20
+
+[Bot1 Sideboard]
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Invasion of Arcavios.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invasion of Arcavios.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+Bot1.Accept
+Bot1.Search()
+Bot1.Choose(Shock)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Shock
+Bot1.Revealed = Shock
+Bot1.Library.Count = 22
+Bot1.Library.Top = Swamp
+Bot1.Sideboard.Count = 0

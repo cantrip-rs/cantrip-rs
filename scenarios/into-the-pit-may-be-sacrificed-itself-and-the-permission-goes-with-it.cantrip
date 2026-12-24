@@ -1,0 +1,34 @@
+# Into the Pit: "by sacrificing a nonland permanent" allows Into the Pit itself. On turn 3 it is Bot1's only nonland
+# permanent: it is sacrificed for the Lightning Bolt on top, which still resolves (Bot2 17). The Memnite that is on top
+# afterwards costs nothing but can't be cast any more.
+
+[Bot1 Deck]
+Black Lotus
+Into the Pit
+Mountain
+Island x5
+Lightning Bolt
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Into the Pit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Library.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Library.Memnite.Cast
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Into the Pit; Black Lotus
+Bot1.Battlefield = Mountain

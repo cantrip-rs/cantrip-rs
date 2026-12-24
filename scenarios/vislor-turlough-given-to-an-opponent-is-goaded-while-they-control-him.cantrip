@@ -1,0 +1,39 @@
+# Bot1 gives Vislor to Bot3, chosen as the ability resolves; Bot1 itself is no choice. Bot3 controls him for good, goaded by Bot1
+# past Bot1's next turn, so on turns 3 and 6 alike he must attack, and Bot2 rather than Bot1 (CR 701.15b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Vislor Turlough
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vislor Turlough.Cast
+Bot1.Accept
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+? Bot3.Battlefield = Vislor Turlough
+? Bot3.Battlefield.Vislor Turlough.GoadedBy = Bot1
+[T3 Bot3.DeclareAttackers]
+! Bot3.Attack()
+Bot3.Attack(Vislor Turlough > Bot2)
+[T6 Bot3.DeclareAttackers]
+? Bot3.Battlefield.Vislor Turlough.GoadedBy = Bot1
+! Bot3.Attack()
+! Bot3.Attack(Vislor Turlough > Bot1)
+Bot3.Attack(Vislor Turlough > Bot2)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot3.Battlefield = Vislor Turlough

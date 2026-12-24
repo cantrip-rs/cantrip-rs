@@ -1,0 +1,38 @@
+# Daemogoth Woe-Eater's upkeep trigger lets Bot1 choose any creature it controls. Bot1 sacrifices Ornithopter and keeps the Woe-Eater:
+# its "when you sacrifice this creature" trigger does not follow, so Bot2 keeps its seven cards and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Forest
+Daemogoth Woe-Eater
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Daemogoth Woe-Eater.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Choose(Ornithopter)
+[T5 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 3
+Bot1.Life = 20
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 2

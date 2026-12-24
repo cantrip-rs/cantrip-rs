@@ -1,0 +1,11 @@
+{
+  "name": "Mocking Doppelganger",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Flash\nYou may have this creature enter as a copy of a creature an opponent controls, except it has \"Other creatures with the same name as this creature are goaded.\" (They attack each combat if able and attack a player other than you if able.)",
+  "keywords": [
+    "Flash"
+  ]
+}

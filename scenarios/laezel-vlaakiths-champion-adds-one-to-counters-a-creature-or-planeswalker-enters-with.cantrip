@@ -1,0 +1,48 @@
+# Lae'zel, Vlaakith's Champion: counters a permanent enters with are put there by its controller (CR 122.6a), so Walking Ballista cast for
+# X=1 enters with two +1/+1 counters, and Ajani Resolute (loyalty 2, CR 306.5b) with three loyalty counters. Everflowing Chalice kicked
+# once is neither a creature nor a planeswalker: it enters with its one charge counter.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Lae'zel, Vlaakith's Champion
+Ajani Resolute
+Walking Ballista
+Everflowing Chalice
+Plains
+Plains
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lae'zel, Vlaakith's Champion.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ajani Resolute.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ajani Resolute.Counters.Loyalty = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ajani Resolute.Counters.Loyalty = 3
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1

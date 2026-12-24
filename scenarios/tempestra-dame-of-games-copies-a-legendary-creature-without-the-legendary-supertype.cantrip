@@ -1,0 +1,82 @@
+# Tempestra, Dame of Games copies a legendary creature. Turn 3: Bot1 sacrifices Mox Sapphire (one of three artifacts) and
+# copies Thalia, Guardian of Thraben. The copy isn't legendary, so the legend rule doesn't apply and both Thalias stay. It
+# has first strike and haste, and is sacrificed at the end of turn 3. Turn 5: Tempestra is refused as its own target, as it
+# must be another creature, and so is Bot2's Grizzly Bears, which Bot1 doesn't control.
+
+[Bot1 Deck]
+Tempestra, Dame of Games
+Thalia, Guardian of Thraben
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Plains x4
+Forest x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tempestra, Dame of Games.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thalia, Guardian of Thraben.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Tempestra, Dame of Games.Activate(Ability: {2}{R}; Bot1.Battlefield.Thalia, Guardian of Thraben)
+Bot1.Choose(Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Thalia, Guardian of Thraben#2.Keywords = FirstStrike; Haste
+? Bot1.Battlefield.Thalia, Guardian of Thraben#2.Power = 2
+[T3 Bot1.End]
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = 
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Tempestra, Dame of Games.Activate(Ability: {2}{R}; Bot1.Battlefield.Tempestra, Dame of Games)
+! Bot1.Battlefield.Tempestra, Dame of Games.Activate(Ability: {2}{R}; Bot2.Battlefield.Grizzly Bears)
+[T5 Bot1.End]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mox Pearl; Mox Ruby; Tempestra, Dame of Games; Thalia, Guardian of Thraben
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield = Forest; Forest; Grizzly Bears

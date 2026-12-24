@@ -1,0 +1,8 @@
+{
+  "name": "Grenzo, Havoc Raiser",
+  "manaCost": "{R}{R}",
+  "type": "Legendary Creature — Goblin Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a creature you control deals combat damage to a player, choose one —\n• Goad target creature that player controls.\n• Exile the top card of that player's library. Until end of turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell."
+}

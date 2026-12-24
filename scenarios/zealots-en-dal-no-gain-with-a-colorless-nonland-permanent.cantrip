@@ -1,0 +1,38 @@
+# Zealots en-Dal is cast on turn 1 alongside Mox Jet, a colourless artifact. Mox Jet is a nonland permanent that is not white, so the
+# intervening-if fails at upkeep on turn 4 and Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Black Lotus
+Zealots en-Dal
+Plains x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Zealots en-Dal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+? Bot1.Life = 20
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20

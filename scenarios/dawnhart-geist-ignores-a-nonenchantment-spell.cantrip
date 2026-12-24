@@ -1,0 +1,27 @@
+# Bot1 has Dawnhart Geist and casts Memnite, no enchantment spell: the Geist does not trigger and Bot1 stays at 20.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Dawnhart Geist
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Dawnhart Geist.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20

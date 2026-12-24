@@ -1,0 +1,69 @@
+# Donna is paired with Memnite (soulbond, CR 702.95). Shock on Goblin Piker, another creature of Bot1's, gives nothing. Shock on
+# Memnite deals it 2, all of it though 1 is lethal, and Donna deals 2 to Bot2.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Jet
+Donna Noble
+Mox Ruby
+Mox Pearl
+Goblin Piker
+Swamp x18
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Mox Pearl
+Shock
+Mountain x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Donna Noble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Donna Noble.PairedWith = Memnite
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Goblin Piker)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield = Donna Noble; Mox Jet; Mox Pearl; Mox Ruby

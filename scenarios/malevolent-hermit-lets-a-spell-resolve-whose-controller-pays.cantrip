@@ -1,0 +1,70 @@
+# Malevolent Hermit's ability is on the stack aimed at Mind Stone: Bot2 pays exactly {3}, and Mind Stone resolves.
+
+[Bot1 Deck]
+Gleemox x3
+Malevolent Hermit
+Island x20
+
+[Bot2 Deck]
+Gleemox x5
+Memnite
+Mind Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Malevolent Hermit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+! Bot1.Battlefield.Malevolent Hermit.Activate(Stack.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Battlefield.Malevolent Hermit.Activate(Stack.Mind Stone)
+? Bot1.Mana =
+? Bot1.Graveyard = Malevolent Hermit
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot2.Pass
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Mind Stone.ManaValue = 2
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Malevolent Hermit

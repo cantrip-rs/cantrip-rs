@@ -1,0 +1,50 @@
+# Ronin Cliffrider: the ability is independent of its source (CR 113.7a, 608.2h). Bot2's Lightning Bolt kills the attacking
+# Cliffrider in response; the defending player is still the one it was attacking, and Bot2's Memnite takes the 1 damage and
+# dies.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ronin Cliffrider
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Gleemox
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Ronin Cliffrider.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ronin Cliffrider > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Ronin Cliffrider)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ronin Cliffrider
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Lightning Bolt

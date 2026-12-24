@@ -1,0 +1,31 @@
+# Pulling Teeth targets any player, Bot1 itself here. Bot1 still clashes with an opponent and wins, Grizzly Bears (mana value 2) against Island
+# (0), so Bot1 discards the two cards and Bot2 none.
+
+[Bot1 Deck]
+Mox Jet
+Pulling Teeth
+Island x3
+Mountain
+Swamp
+Grizzly Bears
+
+[Bot2 Deck]
+Island x8
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pulling Teeth.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+Bot1.Choose(Swamp; Mountain)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island
+Bot1.Graveyard = Pulling Teeth; Mountain; Swamp
+Bot2.Hand.Count = 7

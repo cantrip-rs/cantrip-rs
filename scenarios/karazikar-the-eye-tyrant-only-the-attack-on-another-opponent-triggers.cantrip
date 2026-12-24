@@ -1,0 +1,47 @@
+# Karazikar, the Eye Tyrant: "Whenever an opponent attacks another one of your opponents" (CR 508.1m, 603.2). In a game of three, on
+# turn 5 Bot2 declares two attacks at once: its Ornithopter attacks Bot1, Karazikar's controller, and its Grizzly Bears attacks Bot3.
+# Only the attack on Bot3 is on another opponent, so the trigger happens once: Bot1 and Bot2 each draw and lose 1 life, and Bot3 takes
+# the Bears' 2 damage (no blocks). The Ornithopter's attack on Bot1 does not trigger it.
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Karazikar, the Eye Tyrant
+Swamp
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Ornithopter
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Karazikar, the Eye Tyrant.Cast
+[T5 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1; Grizzly Bears > Bot3)
+[T5 Bot2.CombatDamage]
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 6
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot3.Life = 18

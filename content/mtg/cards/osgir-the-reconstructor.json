@@ -1,0 +1,11 @@
+{
+  "name": "Osgir, the Reconstructor",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — Giant Artificer",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Vigilance\n{1}, Sacrifice an artifact: Target creature you control gets +2/+0 until end of turn.\n{X}, {T}, Exile an artifact card with mana value X from your graveyard: Create two tokens that are copies of the exiled card. Activate only as a sorcery.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,69 @@
+# Encircling Fissure targets Bot2 and Fork's copy of it targets Bot3 (CR 707.10c): the combat damage of both opponents'
+# creatures is prevented this turn. Bot1's Memnites attack Bot2 and Bot3, each is blocked by Grizzly Bears, and both live.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Memnite
+Fork
+Black Lotus
+Encircling Fissure
+Mountain
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Plains.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Grizzly Bears.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Encircling Fissure.Cast(Ability: #1; Bot2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Fork.Cast(Stack.Encircling Fissure)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot3)
+Bot2.Block(Grizzly Bears > Memnite#1)
+Bot3.Block(Grizzly Bears > Memnite#2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Damage = 0
+Bot1.Battlefield.Memnite#2.Damage = 0
+Bot2.Battlefield.Grizzly Bears.Damage = 1
+Bot3.Battlefield.Grizzly Bears.Damage = 1

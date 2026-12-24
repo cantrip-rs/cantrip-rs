@@ -1,0 +1,47 @@
+# Goblin Vandal may target Bot2's Memnite, an artifact creature, but not its Crimson Kobolds, which is no artifact.
+# Bot2 returns the Memnite to its hand in response: the only target is illegal, so the ability does not resolve (CR
+# 608.2b), Bot1 is not asked for {R}, and the Vandal deals its 1 damage.
+
+[Bot1 Deck]
+Mountain
+Goblin Vandal
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Memnite
+Crimson Kobolds
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Vandal.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Vandal > Bot2)
+Bot2.Block()
+! Bot1.Target(Bot2.Battlefield.Crimson Kobolds)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Memnite)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Unsummon
+Bot1.Battlefield.Mountain.Tapped = false

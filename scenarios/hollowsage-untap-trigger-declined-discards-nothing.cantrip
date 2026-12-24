@@ -1,0 +1,47 @@
+# Hollowsage: "Whenever this creature becomes untapped, you may have target player discard a card." In a duel Bot1 casts it on turn 1
+# with four Moxen (Bot1 skips its turn-1 draw), attacks on turn 3, and in its turn 5 untap step it becomes untapped. The trigger waits
+# until the upkeep (Stack.Count 1), Bot1 targets Bot2, and declines the "you may": no card is discarded, and Bot2's hand stays at 7
+# (CR 603.5, 608.2d, 701.26b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Hollowsage
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hollowsage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hollowsage > Bot2)
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot2.Hand.Count = 7

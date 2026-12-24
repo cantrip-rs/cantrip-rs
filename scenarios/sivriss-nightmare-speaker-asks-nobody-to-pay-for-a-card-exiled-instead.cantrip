@@ -1,0 +1,50 @@
+# Under Rest in Peace the milled card is exiled instead (CR 614.1a, 701.17c): it is not in Bot1's graveyard to be returned, so Bot2
+# is not asked to pay for it and keeps its life, and the card stays in exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Swamp
+Sivriss, Nightmare Speaker
+Rest in Peace
+Memnite
+Swamp
+Grizzly Bears
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sivriss, Nightmare Speaker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sivriss, Nightmare Speaker.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard =
+? Bot2.Life = 20
+? Exile = Black Lotus; Grizzly Bears; Memnite
+
+[Expect]
+Exile = Black Lotus; Grizzly Bears; Memnite
+Bot1.Graveyard =
+Bot2.Life = 20

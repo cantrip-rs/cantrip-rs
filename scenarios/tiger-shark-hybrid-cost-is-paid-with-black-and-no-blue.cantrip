@@ -1,0 +1,62 @@
+# Tiger Shark, Abyssal Hunter: "{4}{U/B}: can't be blocked this turn". Five sources with no blue pay it: Mox Jet (black) for the hybrid, a
+# Swamp, Mox Pearl, Mox Ruby and Mox Emerald. Mox Sapphire stays untapped. The enter connive draws Lightning Bolt and discards it (a
+# counter: 3/4); on turn 3 the attack connive discards an Island (no counter), and Bot2's Ornithopter cannot block.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Tiger Shark, Abyssal Hunter
+Swamp
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tiger Shark, Abyssal Hunter.Cast
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Tiger Shark, Abyssal Hunter.Activate
+Bot1.Pass
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tiger Shark, Abyssal Hunter > Bot2)
+Bot1.Choose(Island)
+! Bot2.Block(Ornithopter > Tiger Shark, Abyssal Hunter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Tiger Shark, Abyssal Hunter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Tiger Shark, Abyssal Hunter.Power = 3
+Bot1.Graveyard = Island; Lightning Bolt

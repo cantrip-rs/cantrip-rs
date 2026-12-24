@@ -1,0 +1,61 @@
+# Myr Propagator: "{3}, {T}: Create a token that's a copy of this creature." (CR 602.2, 707.2). Turn 1: Mox Jet, Mox Ruby and Plains
+# make exactly {3} for the Myr, and the pool is empty once it resolves. Turn 3: the Myr's ability is paid from Jet, Ruby and Plains and
+# the token it makes is a copy of the Myr. The Myr is then tapped: with three more Moxen untapped a second activation is refused. The
+# token has the ability too, but it came under control this turn, so it cannot be activated (summoning sickness; CR 302.6).
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Myr Propagator
+Plains x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Myr Propagator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield = Mox Jet; Mox Ruby; Myr Propagator; Plains
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Myr Propagator#1.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Myr Propagator#1.Activate(Cost: short)
+! Bot1.Battlefield.Myr Propagator#2.Activate(Cost: short)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Myr Propagator; Myr Propagator; Plains
+Bot1.Battlefield.Count = 8
+Bot1.Hand = Plains

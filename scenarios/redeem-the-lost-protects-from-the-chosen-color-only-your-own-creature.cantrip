@@ -1,0 +1,49 @@
+# Redeem the Lost can't target the opponent's Phyrexian Walker. Bot1's Memnite gains protection from red, so Bot2's Shock can't target it for the
+# rest of the turn (CR 702.16b), while Bot1's Ornithopter is still a legal target and dies. The clash, Plains against Island, is a tie.
+
+[Bot1 Deck]
+Mox Pearl
+Memnite
+Ornithopter
+Redeem the Lost
+Plains x5
+Grizzly Bears
+
+[Bot2 Deck]
+Mox Ruby
+Phyrexian Walker
+Shock
+Island x7
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Redeem the Lost.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Hand.Redeem the Lost.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Decline
+Bot2.Decline
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.ProtectionFrom = Red
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Ornithopter; Redeem the Lost
+Bot2.Graveyard = Shock

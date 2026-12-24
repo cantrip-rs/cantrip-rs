@@ -1,0 +1,52 @@
+# Bot2's Memnite cast puts a -1/-1 counter on Ammit (4/4). Blocked by Memnite, afflict 3 makes Bot2 lose 3 (20 to 17), but no
+# combat damage reaches a player, so the counter stays and Ammit is still 4/4 (CR 122.1).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ammit Eternal
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ammit Eternal.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Ammit Eternal.Power = 4
+Bot1.Attack(Ammit Eternal > Bot2)
+Bot2.Block(Memnite > Ammit Eternal)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield =
+Bot1.Battlefield.Ammit Eternal.Power = 4

@@ -1,0 +1,8 @@
+{
+  "name": "Dimir Doppelganger",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Shapeshifter",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "{1}{U}{B}: Exile target creature card from a graveyard. This creature becomes a copy of that card, except it has this ability."
+}

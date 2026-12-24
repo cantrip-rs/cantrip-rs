@@ -1,0 +1,46 @@
+# Bot2 returns the enchanted Krond to his owner's hand in response. He was enchanted as he last existed on the
+# battlefield, so the ability still exiles its target (CR 113.7a, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Krond the Dawn-Clad
+Plains
+Holy Strength
+Plains x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Krond the Dawn-Clad.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Holy Strength.Cast(Krond the Dawn-Clad)
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Krond the Dawn-Clad > Bot2)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Krond the Dawn-Clad)
+? Bot2.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Island
+Bot1.Hand.Krond the Dawn-Clad.Power = 6
+Bot2.Life = 20

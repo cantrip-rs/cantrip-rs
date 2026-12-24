@@ -1,0 +1,65 @@
+# Encore {6}{B}{B} (CR 702.141a), two players: Entomb puts Lamentation in Bot1's graveyard on turn 1. Bot1 also casts its own Memnite
+# on turn 1, and Bot2 casts two Memnites on turn 2. On turn 3 three Black Lotus make nine black mana, one more than the eight the encore
+# costs, so one black mana is left in the pool. The one token's enters trigger refuses Bot1's own Memnite and destroys one of Bot2's
+# Memnites, then gains Bot1 3 life.
+[Bot1 Deck]
+Mox Jet
+Memnite
+Entomb
+Black Lotus
+Black Lotus
+Black Lotus
+Island x2
+Lamentation
+Island x18
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Lamentation)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Lamentation.Activate(Ability: Encore)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot2.Battlefield = Memnite
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Mox Jet; Memnite
+Exile = Lamentation

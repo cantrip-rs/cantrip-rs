@@ -1,0 +1,60 @@
+# Copycrook: "Whenever this creature attacks, it connives" is not only for an attack alone (the exception's words, CR 707.9a). Bot1 copies Bot2's
+# Guerrilla Gorilla and attacks with the copy and its own Ornithopter (0/2 flier). The attack connive draws Lightning Bolt (drawn on turn 3)
+# and discards it, nonland, so the copy gets a counter: 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Copycrook
+Ornithopter
+Island
+Island
+Island
+Lightning Bolt
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Guerrilla Gorilla
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Guerrilla Gorilla.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Copycrook.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Guerrilla Gorilla > Bot2; Ornithopter > Bot2)
+Bot1.Choose(Lightning Bolt)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Guerrilla Gorilla.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Guerrilla Gorilla.Power = 3
+Bot1.Graveyard = Lightning Bolt; Black Lotus

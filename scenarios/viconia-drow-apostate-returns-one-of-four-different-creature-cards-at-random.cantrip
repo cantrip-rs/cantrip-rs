@@ -1,0 +1,49 @@
+# Viconia, Drow Apostate: the card is chosen at random among the creature cards of the graveyard, fixed here with a die of
+# four sides. Two Thought Scours put Grizzly Bears, Memnite, Ornithopter and Llanowar Elves there, among a Black Lotus and the Scours; the die
+# shows 4: Llanowar Elves, the fourth creature card, returns to Bot1's hand, not the fourth card of the graveyard.
+
+[Dice]
+4
+
+[Bot1 Deck]
+Black Lotus
+Viconia, Drow Apostate
+Mox Sapphire
+Thought Scour
+Thought Scour
+Island
+Island
+Swamp
+Grizzly Bears
+Memnite
+Swamp
+Ornithopter
+Llanowar Elves
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Viconia, Drow Apostate.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+
+[Expect]
+Turn = 5
+Bot1.Hand = Island; Llanowar Elves; Swamp; Swamp; Swamp
+Bot1.Graveyard = Thought Scour; Ornithopter; Thought Scour; Memnite; Grizzly Bears; Black Lotus

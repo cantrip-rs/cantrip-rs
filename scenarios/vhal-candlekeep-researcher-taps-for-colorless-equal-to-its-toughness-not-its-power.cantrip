@@ -1,0 +1,37 @@
+# Vhal, Candlekeep Researcher (2/3): "{T}: Add an amount of {C} equal to Vhal's toughness." On turn 3 Vhal taps for three {C}, its
+# toughness, not two, its power. The mana is restricted: it is {C} that can't be spent to cast spells from hand.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Vhal, Candlekeep Researcher
+Mind Stone
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vhal, Candlekeep Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vhal, Candlekeep Researcher.Activate
+? Bot1.Mana = {C}{C}{C} (NotSpellsFromHand)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Vhal, Candlekeep Researcher.Tapped = true
+Bot1.Battlefield.Vhal, Candlekeep Researcher.Power = 2
+Bot1.Battlefield.Vhal, Candlekeep Researcher.Toughness = 3

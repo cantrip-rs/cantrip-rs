@@ -1,0 +1,43 @@
+# Confessor, "Whenever a player discards a card, you may gain 1 life." Bot1's Cunning Lethemancer makes each player discard at Bot1's
+# turn-5 upkeep: Bot1 discards a Swamp, then Bot2 an Island, and the two discards make two triggers. Bot1 accepts one and declines the
+# other, so Bot1 is at 21. Bot1 holds three cards at its upkeep (Lotus and Confessor are spent on turn 1, Lethemancer cast on turn 3).
+# Bot2 draws to eight and discards to seven on turns 2 and 4, so two Islands are in its graveyard before the upkeep discard, which makes three.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Confessor
+Cunning Lethemancer
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Confessor.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cunning Lethemancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 7
+Bot1.Choose(Swamp)
+Bot2.Choose(Island)
+Bot1.Accept
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot1.Hand.Count = 2
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 3

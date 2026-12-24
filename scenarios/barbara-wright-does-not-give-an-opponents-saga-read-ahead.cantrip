@@ -1,0 +1,37 @@
+# "Sagas you control": Bot2's Amok Time, cast while Bot1 has Barbara Wright and played with no chapter chosen, starts on chapter I and its fight targets.
+
+[Bot1 Deck]
+Black Lotus
+Barbara Wright
+Forest x14
+
+[Bot2 Deck]
+Black Lotus
+Amok Time
+Ornithopter
+Forest x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Barbara Wright.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Amok Time.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Ornithopter)
+
+[Expect]
+Bot2.Battlefield.Amok Time.Counters.Lore = 1
+Bot2.Battlefield.Amok Time.Keywords = (absent)

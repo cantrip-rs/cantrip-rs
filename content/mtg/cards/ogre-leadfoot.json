@@ -1,0 +1,8 @@
+{
+  "name": "Ogre Leadfoot",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Ogre",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature becomes blocked by an artifact creature, destroy that creature."
+}

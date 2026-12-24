@@ -1,0 +1,57 @@
+# The reduction is for your instant and sorcery spells: after the attack Storm Crow ({1}{U}), a creature spell, can't
+# be paid with {U}, and Bot2 can't pay for Lightning Strike ({1}{R}), an instant, with {R}. It takes off generic mana
+# only (CR 118.7a): Bot1's Lightning Bolt still costs {R}.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Spellbinding Soprano
+Mox Sapphire
+Lightning Bolt
+Storm Crow
+Island x20
+
+[Bot2 Deck]
+Lightning Strike
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spellbinding Soprano.Cast
+Bot1.Pass
+? Bot1.Mana = {R}
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spellbinding Soprano > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Strike.Cast(Bot1; Mana: short)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 15
+? Bot1.Mana = {U}
+Bot1.Hand.Storm Crow.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20

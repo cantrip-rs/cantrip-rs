@@ -1,0 +1,46 @@
+# Sivriss in a game of three (ruling 2022-06-10): the ability is carried out for one opponent at a time, in turn order. Bot1
+# sacrifices a Mox, an artifact that is no creature, and mills Bears: Bot2 pays 3 life and they stay in the graveyard. Only then is
+# Think Twice milled: Bot3 does not pay, and it is put into Bot1's hand. A Sivriss without another creature or an artifact beside
+# it can't activate the ability: not itself, nor a land (CR 701.21a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sivriss, Nightmare Speaker
+Mox Ruby
+Swamp
+Swamp x2
+Swamp
+Swamp
+Grizzly Bears
+Think Twice
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sivriss, Nightmare Speaker.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Sivriss, Nightmare Speaker.Activate
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard = Grizzly Bears; Mox Jet; Black Lotus
+Bot2.PayCost
+Bot3.Decline
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 20
+Bot1.Graveyard = Grizzly Bears; Mox Jet; Black Lotus
+Bot1.Hand = Mox Ruby; Swamp; Swamp; Swamp; Swamp; Think Twice

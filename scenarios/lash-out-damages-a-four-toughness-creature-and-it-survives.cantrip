@@ -1,0 +1,58 @@
+# Lash Out deals 3 damage to Bot2's Kraken Hatchling (0/4), which survives with 3 damage marked. Bot1 reveals Plains (mana value 0)
+# against Bot2's Shock (1), so Bot1 loses and deals no damage to Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Island
+Lash Out
+Island
+Island
+Plains
+Swamp
+Forest
+Plains
+Island
+
+[Bot2 Deck]
+Kraken Hatchling
+Island
+Island
+Island
+Island
+Island
+Island
+Shock
+Shock
+Plains
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lash Out.Cast(Bot2.Battlefield.Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Plains
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Kraken Hatchling.Damage = 3
+Bot1.Graveyard = Lash Out
+Bot1.Hand = Forest; Island; Plains; Swamp
+Bot1.Library = Plains; Island
+Bot2.Library = Plains; Shock

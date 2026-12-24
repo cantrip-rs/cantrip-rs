@@ -1,0 +1,49 @@
+# "Remove a +1/+1 counter from it. If you do, it deals 1 damage to any target": Bot2 answers the attack trigger by killing the Hydra with two
+# Lightning Bolts (4 counters, so 6 damage). No counter can then be removed, so "if you do" is false and nothing is dealt to Bot2, which stays
+# at 20 (CR 608.2b, 608.2c, 704.5g). Bot1 has no other source of damage, and the Hydra is gone before combat damage.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Clockwork Hydra
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clockwork Hydra.Cast
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Clockwork Hydra)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Clockwork Hydra)
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Clockwork Hydra)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Clockwork Hydra; Black Lotus

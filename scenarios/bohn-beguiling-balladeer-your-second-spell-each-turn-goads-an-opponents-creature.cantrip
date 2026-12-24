@@ -1,0 +1,64 @@
+# Bohn, Beguiling Balladeer: "whenever you cast your second spell each turn, goad target creature an opponent controls" (CR 603.2,
+# 701.15a). In a game of three, on turn 4 Bot1's first spell triggers nothing, the second goads Bot2's Ornithopter - Bot1's own creature
+# is no legal target - and the third triggers nothing. On turn 5 the Ornithopter must attack, and attack Bot3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mountain
+Bohn, Beguiling Balladeer
+Memnite
+Memnite
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bohn, Beguiling Balladeer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+! Bot1.Target(Bohn, Beguiling Balladeer)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Ornithopter.GoadedBy = Bot1
+? Bot3.Battlefield.Ornithopter.GoadedBy = (absent)
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Ornithopter > Bot1)
+Bot2.Attack(Ornithopter > Bot3)
+
+[Expect]
+Turn = 5

@@ -1,0 +1,33 @@
+# Galedrifter cast from hand for {3}{U} is a 3/2 creature with flying (its printed keyword, not the back face's).
+
+[Bot1 Deck]
+Gleemox x2
+Black Lotus
+Galedrifter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Galedrifter.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Galedrifter.Power = 3
+Bot1.Battlefield.Galedrifter.Toughness = 2
+Bot1.Battlefield.Galedrifter.Keywords = Flying

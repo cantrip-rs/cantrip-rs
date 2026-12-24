@@ -1,0 +1,49 @@
+# Blood Rites, "{1}{R}, Sacrifice a creature: This enchantment deals 2 damage to any target." On turn 1 Bot1 controls
+# artifacts but no creature, and the cost can't be paid (CR 118.3). On turn 3 it sacrifices Memnite and Bot2's Yoked Ox
+# (0/4) is dealt 2.
+
+[Bot1 Deck]
+Black Lotus
+Blood Rites
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blood Rites.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Blood Rites.Activate(Bot2; Cost: short)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Blood Rites.Activate(Bot2.Battlefield.Yoked Ox)
+Bot1.Choose(Memnite)
+? Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 2
+Bot2.Life = 20

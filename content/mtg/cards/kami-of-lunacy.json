@@ -1,0 +1,11 @@
+{
+  "name": "Kami of Lunacy",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Spirit",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "Flying\nSoulshift 5 (When this creature dies, you may return target Spirit card with mana value 5 or less from your graveyard to your hand.)",
+  "keywords": [
+    "Flying"
+  ]
+}

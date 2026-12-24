@@ -1,0 +1,11 @@
+{
+  "name": "Goblin Chainwhirler",
+  "manaCost": "{R}{R}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "First strike\nWhen this creature enters, it deals 1 damage to each opponent and each creature and planeswalker they control.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

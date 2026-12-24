@@ -1,0 +1,6 @@
+{
+  "name": "Redeem the Lost",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Target creature you control gains protection from the color of your choice until end of turn. Clash with an opponent. If you win, return Redeem the Lost to its owner's hand. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)"
+}

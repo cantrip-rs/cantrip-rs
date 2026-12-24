@@ -1,0 +1,47 @@
+# "Clash with an opponent" in a game of three (CR 701.30b): Bot1 chooses the opponent as Release the Ants resolves, not a target, and may
+# not choose itself. It damages Bot2 but clashes with Bot3, whose Swamp loses to Shock; Bot2's Hill Giant would have won. Bot2 reveals
+# nothing and is asked nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Release the Ants
+Island x5
+Shock
+Plains
+
+[Bot2 Deck]
+Island x7
+Hill Giant
+Plains
+
+[Bot3 Deck]
+Island x7
+Swamp
+Plains
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Release the Ants.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+Bot1.Decline
+Bot3.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot3.Life = 20
+Bot1.Graveyard.Count = 0
+Bot2.Revealed = (absent)
+Bot2.Library = Hill Giant; Plains
+Bot3.Library = Plains; Swamp

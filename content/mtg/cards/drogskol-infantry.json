@@ -1,0 +1,16 @@
+{
+  "name": "Drogskol Infantry",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Spirit Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Disturb {3}{W} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "backFace": {
+    "name": "Drogskol Armaments",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Enchantment — Aura",
+    "oracleText": "Enchant creature\nEnchanted creature gets +2/+2.\nIf Drogskol Armaments would be put into a graveyard from anywhere, exile it instead."
+  }
+}

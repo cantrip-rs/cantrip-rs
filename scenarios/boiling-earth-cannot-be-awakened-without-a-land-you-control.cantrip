@@ -1,0 +1,39 @@
+# With no land of its own Bot1 has no target for awaken (CR 702.113b, 601.2c), so Boiling Earth can't be cast for {6}{R}
+# though the mana is there and Bot2 controls a Plains; its printed cost needs no target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Boiling Earth
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Boiling Earth.Cast(Ability: Awaken)
+Bot1.Hand.Boiling Earth.Cast(Ability: #1)
+? Bot1.Mana = {B}{B}{B}{B}{B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Damage = 1
+Bot2.Battlefield.Plains.Types = Land

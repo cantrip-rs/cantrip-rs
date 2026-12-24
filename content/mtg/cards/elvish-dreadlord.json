@@ -1,0 +1,11 @@
+{
+  "name": "Elvish Dreadlord",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Zombie Elf",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Deathtouch\nWhen this creature dies, non-Elf creatures get -3/-3 until end of turn.\nEncore {5}{B}{B} ({5}{B}{B}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

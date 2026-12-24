@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::YOU_ACTIVATE_A_NONMANA_ABILITY;
-use cantrip_mechanics::{craft, mana, statics};
+use cantrip_mechanics::{copy, craft, mana, statics};
 use cantrip_oracle as oracle;
 
 /// "Nonlands with activated abilities" (CR 702.167a-b): another permanent you control or a card in your graveyard that is
@@ -27,15 +27,8 @@ fn once_each_turn(q: &dyn Query, locus: ObjectId, ability: AbilityRef) -> usize 
     craft::used_to_craft(q.state(), locus).into_iter().filter(|&c| q.obj(c).card == ability.card).count()
 }
 
-/// "Whenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy." (CR
-/// 707.10, 707.10c) The ability the trigger is about, copied even if it has left the stack (as it last was there).
-fn copy_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.copy_ability(item.subject, item.controller, true)?;
-    Ok(())
-}
-
 pub static BACK: CardDef = CardDef {
-    abilities: &[triggered(YOU_ACTIVATE_A_NONMANA_ABILITY, copy_it, "Whenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy.")],
+    abilities: &[triggered(YOU_ACTIVATE_A_NONMANA_ABILITY, copy::copy_the_activated_ability, "Whenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy.")],
     statics: &[static_ability(Layer::Ability, statics::itself, crafted_abilities, "Locus of Enlightenment has each activated ability of the exiled cards used to craft it. You may activate each of those abilities only once each turn.")],
     granted_once_each_turn: Some(once_each_turn),
     ..oracle::LOCUS_OF_ENLIGHTENMENT

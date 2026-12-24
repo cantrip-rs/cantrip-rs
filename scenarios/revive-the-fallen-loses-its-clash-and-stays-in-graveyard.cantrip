@@ -1,0 +1,50 @@
+# Same board as the winning scenario, but Bot1's top card is Plains (mana value 0) against Bot2's Shock (1). Bot1 loses the clash, so Revive
+# the Fallen stays in the graveyard, on top of Shock. The Memnite is back in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Memnite
+Shock
+Revive the Fallen
+Swamp
+Island
+Plains
+Grizzly Bears
+
+[Bot2 Deck]
+Island x7
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Revive the Fallen.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Plains
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Memnite
+Bot1.Graveyard = Revive the Fallen; Shock
+Bot1.Library = Plains; Grizzly Bears
+Bot2.Library = Swamp; Shock

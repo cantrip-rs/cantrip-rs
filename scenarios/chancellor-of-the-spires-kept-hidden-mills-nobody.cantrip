@@ -1,0 +1,19 @@
+# Bot1 keeps Chancellor of the Spires hidden, and nobody mills in the first upkeep.
+
+[Bot1 Deck]
+Chancellor of the Spires
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Decline
+[T1 Bot1.Upkeep]
+? Stack.Count = 0
+? Bot1.Revealed = (absent)
+[T1 Bot1.Main1]
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard.Count = 0

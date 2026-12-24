@@ -1,0 +1,39 @@
+# Chilling Apparition (1/1) attacks Bot2 on turn 3 and Bot2's Memnite (1/1) blocks it. Bot1 pays {B} with a Swamp to regenerate
+# the Apparition before combat damage (CR 701.19), so it survives the lethal 1 damage and is tapped. No combat damage reaches
+# a player, so Bot2 discards nothing and keeps its 7 cards at 20 life.
+
+[Bot1 Deck]
+Black Lotus
+Chilling Apparition
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Chilling Apparition.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Chilling Apparition > Bot2)
+Bot2.Block(Memnite > Chilling Apparition)
+Bot1.Battlefield.Chilling Apparition.Activate(Ability: Regenerate)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 7
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Chilling Apparition.Damage = 0
+Bot1.Battlefield.Chilling Apparition.Tapped = true
+Bot2.Life = 20
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Memnite
