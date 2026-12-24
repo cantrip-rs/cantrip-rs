@@ -82,6 +82,14 @@ pub fn enters_with_x_counters<const KIND: usize>(_: &mut dyn Game, entering: &mu
     Ok(())
 }
 
+/// "[This] enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it" (CR 614.1c, 601.2h): all of
+/// the mana spent on the cast, the {X} part and any increase of the cost included. A permanent put onto the battlefield without
+/// being cast has spent none, so it enters with none. Gyrus, Waker of Corpses and Dyadrine, Synthesis Amalgam print it.
+pub fn enters_with_plus_one_counter_per_mana_spent(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    entering.counters[CounterKind::PlusOne as usize] += g.obj(entering.object).spent.total() as i32;
+    Ok(())
+}
+
 /// "As this [permanent] enters, choose a color" (CR 614.12a), any color, kept on the permanent (CR 607.2d); a color chosen for the
 /// mana it will add is `mana::aura_enters_choosing_a_color`'s. Prismatic Ward, Chromatic Armor, Psychic Allergy and Ward Sliver print it.
 pub fn enters_choosing_a_color(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
