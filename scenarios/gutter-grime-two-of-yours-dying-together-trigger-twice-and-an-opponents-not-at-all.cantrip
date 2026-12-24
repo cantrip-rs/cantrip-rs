@@ -1,0 +1,51 @@
+# Bot2's Pyroclasm kills Bot1's Ornithopter and Memnite and Bot2's own Memnite at once. Gutter Grime triggers for each of Bot1's two (CR
+# 603.2c) and not for Bot2's: two slime counters and two 2/2 Oozes.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Gutter Grime
+Ornithopter
+Memnite
+Forest x14
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Pyroclasm
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gutter Grime.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Gutter Grime; Gutter Grime)
+? Stack.Count = 2
+? Bot2.Graveyard = Memnite; Pyroclasm
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Memnite; Ornithopter; Black Lotus
+Bot1.Battlefield.Gutter Grime.Counters.Slime = 2
+Bot1.Battlefield.Ooze Token#1.Power = 2
+Bot1.Battlefield.Ooze Token#2.Toughness = 2
+Bot1.Battlefield.Count = 5

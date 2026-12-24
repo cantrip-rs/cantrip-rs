@@ -1,0 +1,63 @@
+# Gutter Grime is destroyed with its trigger on the stack. No slime counter is put, and the Ooze is still made, 0/0 (the 2011-09-22 ruling).
+# Bot1's Glorious Anthem makes it 1/1, so it lives (CR 613.4a, 613.4c, 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Gutter Grime
+Glorious Anthem
+Forest
+Memnite
+Black Lotus
+Forest x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Lightning Bolt
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gutter Grime.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Gutter Grime)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Gutter Grime = (absent)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Ooze Token.Power = 1
+Bot1.Battlefield.Ooze Token.Toughness = 1
+Bot1.Battlefield.Ooze Token.Colors = Green

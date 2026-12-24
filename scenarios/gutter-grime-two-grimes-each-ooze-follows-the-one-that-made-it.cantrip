@@ -1,0 +1,68 @@
+# Two Gutter Grimes: "each Ooze token remembers which one created it" (the 2011-09-22 ruling, CR 201.5a). Bot2 bolts Ornithopter with one
+# Gutter Grime out, and Memnite with both out: the first has two slime counters and two 2/2 Oozes, the second one counter and a 1/1 Ooze.
+# Disenchant on the first: its two Oozes become 0/0 and die, and the second's Ooze is still 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Gutter Grime
+Gutter Grime
+Ornithopter
+Memnite
+Black Lotus
+Disenchant
+Forest x12
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gutter Grime.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ooze Token.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gutter Grime.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ooze Token.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Battlefield.Mountain.Activate
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Gutter Grime#1.Counters.Slime = 2
+? Bot1.Battlefield.Gutter Grime#2.Counters.Slime = 1
+? Bot1.Battlefield.Ooze Token#1.Power = 2
+? Bot1.Battlefield.Count = 7
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Gutter Grime#1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Gutter Grime.Counters.Slime = 1
+Bot1.Battlefield.Ooze Token.Power = 1
+Bot1.Battlefield.Ooze Token.Toughness = 1
+Bot1.Battlefield.Count = 4
