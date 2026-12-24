@@ -1,0 +1,6 @@
+{
+  "name": "By Force",
+  "manaCost": "{X}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy X target artifacts."
+}
