@@ -1,0 +1,60 @@
+# Second Sight, second mode alone (CR 700.2): {2}{U} on turn 3 looks at the top five cards of Bot1's own library, the Forest through
+# Llanowar Elves, and Bot1 puts them back in a new order. Bot2's library is untouched.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Island
+Second Sight
+Island
+Island
+Island
+Island
+Forest
+Swamp
+Mountain
+Plains
+Llanowar Elves
+Savannah Lions
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Forest
+Swamp
+Mountain
+Plains
+Llanowar Elves
+Savannah Lions
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Second Sight.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Forest; Swamp; Mountain; Plains; Llanowar Elves
+Bot1.Arrange(Llanowar Elves; Plains; Mountain; Swamp; Forest)
+
+[Expect]
+Turn = 3
+Bot1.Library = Llanowar Elves; Plains; Mountain; Swamp; Forest; Savannah Lions
+Bot2.Library = Forest; Swamp; Mountain; Plains; Llanowar Elves; Savannah Lions

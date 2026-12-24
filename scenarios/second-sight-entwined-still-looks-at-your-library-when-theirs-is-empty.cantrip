@@ -1,0 +1,53 @@
+# Entwined, Bot2's library holds no card at all (its eight-card deck is drawn out on turn 2), so the first mode has nothing to look at
+# and does nothing, while the second still looks at Bot1's five cards and puts them back in Bot1's order. A player cannot leave the
+# game, so this is the nearest case to a first-mode target that has gone.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Island
+Second Sight
+Black Lotus
+Island
+Island
+Island
+Forest
+Swamp
+Mountain
+Plains
+Llanowar Elves
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Second Sight.Cast
+Bot1.Modes(Entwine {U})
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest; Swamp; Mountain; Plains; Llanowar Elves)
+
+[Expect]
+Turn = 3
+Bot2.Library =
+Bot1.Library = Forest; Swamp; Mountain; Plains; Llanowar Elves
