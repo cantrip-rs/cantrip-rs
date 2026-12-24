@@ -1,0 +1,72 @@
+# Cyclonus, the Saboteur: "More Than Meets the Eye {5}{U}{B}" (CR 702.162a). With 7 mana but no one of blue, black (a
+# turn for each) it can't be cast that way, nor on turn 1 with only 6 mana of the right colors; with exactly {5}{U}{B}
+# it can, and the pool is empty. The spell is Cyclonus, Cybertronian Fighter, with the front face's mana value of 4 (CR
+# 202.3b), and it enters with that face up. On its caster's turn living metal makes it a 5/5 artifact creature, on
+# Bot2's turn it is an artifact and no creature (CR 702.161a).
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Cyclonus, the Saboteur
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Cyclonus, the Saboteur.Cast(Ability: More Than Meets; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Cyclonus, the Saboteur.Cast(Ability: More Than Meets; Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+! Bot1.Hand.Cyclonus, the Saboteur.Cast(Ability: More Than Meets; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cyclonus, the Saboteur.Cast(Ability: More Than Meets)
+? Bot1.Mana =
+? Stack.Cyclonus, Cybertronian Fighter.ManaValue = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cyclonus, Cybertronian Fighter.Transformed = true
+? Bot1.Battlefield.Cyclonus, Cybertronian Fighter.ManaValue = 4
+? Bot1.Battlefield.Cyclonus, Cybertronian Fighter.Subtypes = Vehicle
+? Bot1.Battlefield.Cyclonus, Cybertronian Fighter.Types = Artifact; Creature
+? Bot1.Battlefield.Cyclonus, Cybertronian Fighter.Power = 5
+? Bot1.Battlefield.Cyclonus, Cybertronian Fighter.Toughness = 5
+? Bot1.Battlefield.Cyclonus, Cybertronian Fighter.Keywords = Flying
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Cyclonus, Cybertronian Fighter.Types = Artifact
+Bot1.Battlefield.Cyclonus, Cybertronian Fighter.Power = (absent)
+Bot1.Battlefield.Cyclonus, Cybertronian Fighter.ManaValue = 4
+Bot1.Life = 20
+Bot2.Life = 20

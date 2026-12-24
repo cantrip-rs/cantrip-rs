@@ -1,0 +1,36 @@
+# Cyclonus, Cybertronian Fighter flies and is blocked by Ornithopter: damage dealt to a creature converts nothing and
+# gives no additional beginning phase.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Cyclonus, the Saboteur
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cyclonus, the Saboteur.Cast(Ability: More Than Meets)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Cyclonus, Cybertronian Fighter)
+! Bot2.Block(Memnite > Cyclonus, Cybertronian Fighter)
+Bot2.Block(Ornithopter > Cyclonus, Cybertronian Fighter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Cyclonus, Cybertronian Fighter.Transformed = true
+Bot1.Battlefield.Cyclonus, Cybertronian Fighter.Tapped = true
