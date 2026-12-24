@@ -1,0 +1,57 @@
+# Incarnation Technique ({4}{B}), demonstrate declined: the five cards milled are all Islands, so there is no creature card in the
+# graveyard. An Island can't be returned; Bot1 can only choose no card, and nothing returns (CR 608.2d). Grizzly Bears, one card
+# below the mill, stays in the library, which goes from 26 to 21.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Incarnation Technique
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Incarnation Technique.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose()
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 5
+
+[Expect]
+Bot1.Graveyard = Incarnation Technique; Island; Island; Island; Island; Island
+Bot1.Library.Count = 21
+Stack.Count = 0

@@ -1,0 +1,74 @@
+# Incarnation Technique with demonstrate accepted (CR 702.144a). Bot2's copy resolves first: "you" is Bot2, which mills five of its own
+# cards and returns the Serra Angel among them. Bot1's copy mills Grizzly Bears, Consider, Hill Giant and two Islands, and Bot1 returns
+# Hill Giant. The original then mills five Islands and returns the Grizzly Bears left in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Incarnation Technique
+Island
+Island
+Grizzly Bears
+Consider
+Hill Giant
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x8
+Serra Angel
+Crimson Kobolds
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Incarnation Technique.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Island)
+Bot2.Choose(Serra Angel)
+? Stack.Count = 2
+? Bot2.Battlefield = Serra Angel
+? Bot1.Library.Count = 25
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+? Stack.Count = 1
+? Bot1.Library.Count = 20
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Tapped = false
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Graveyard = Incarnation Technique; Island; Island; Island; Island; Island; Island; Island; Consider
+Bot1.Library.Count = 15
+Bot2.Library.Count = 17
+Bot2.Battlefield = Serra Angel
+Bot2.Graveyard = Island; Island; Island; Crimson Kobolds; Island
+Stack.Count = 0
