@@ -1,0 +1,59 @@
+# "Creatures you control but don't own ... can't be sacrificed": Bot1's Garland, Royal Kidnapper makes Bot2 the monarch on turn 4 and
+# takes Bot2's Impaler Shrike, a 5/3 under Bot1. On turn 7 the Shrike hits Bot3 (20 -> 15; Bot2 stays the monarch). Its ability is
+# Bot1's, but the Shrike can't be sacrificed, so no sacrifice is offered (CR 701.21a) and nothing is drawn: Bot1's library is 13,
+# draws on turns 1, 4 and 7 make it 10.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Garland, Royal Kidnapper
+Island x17
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Impaler Shrike
+Island x17
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Impaler Shrike.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Garland, Royal Kidnapper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+[T4 Bot1.Main2]
+? Monarch = Bot2
+? Bot1.Battlefield.Impaler Shrike.Power = 5
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Impaler Shrike > Bot3)
+[T7 Bot1.CombatDamage]
+? Bot3.Life = 15
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Accept
+[T7 Bot1.Main2]
+
+[Expect]
+Bot3.Life = 15
+Monarch = Bot2
+Bot1.Battlefield.Impaler Shrike.Power = 5
+Bot1.Library.Count = 10

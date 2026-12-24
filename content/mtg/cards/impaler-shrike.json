@@ -1,0 +1,11 @@
+{
+  "name": "Impaler Shrike",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Phyrexian Bird",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, you may sacrifice it. If you do, draw three cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,40 @@
+# Impaler Shrike: the sacrifice is optional. Same board as the accept scenario; Bot1 declines on turn 3. The Shrike's 3 damage lands
+# (20 -> 17) and the Shrike stays: battlefield Sapphire, Shrike and the Island (3); hand 4 (4 Islands, draw 1, Island played), library 11.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Impaler Shrike
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Impaler Shrike.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Impaler Shrike > Bot2)
+Bot1.Decline
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 11
+Bot1.Battlefield.Count = 3
