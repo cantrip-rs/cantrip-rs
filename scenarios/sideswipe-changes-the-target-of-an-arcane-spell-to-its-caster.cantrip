@@ -1,0 +1,42 @@
+# Sideswipe ({1}{R}): "You may change any targets of target Arcane spell." Bot1 casts Glacial Ray (an Arcane instant) at Bot2 on turn 5;
+# Bot2 answers with Sideswipe aimed at the Ray and gives it a new target, Bot1 (CR 115.7d). The 2 damage lands on Bot1 instead of Bot2.
+[Bot1 Deck]
+Mountain
+Glacial Ray
+Mountain x38
+[Bot2 Deck]
+Mountain
+Sideswipe
+Mountain x38
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Glacial Ray.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Sideswipe.Cast(Stack.Glacial Ray)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1)
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Stack.Count = 0
+Bot1.Graveyard = Glacial Ray
+Bot2.Graveyard = Sideswipe
