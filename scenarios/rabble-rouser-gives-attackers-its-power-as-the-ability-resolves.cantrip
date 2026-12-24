@@ -1,0 +1,68 @@
+# "{R}, {T}: Attacking creatures get +X/+0 until end of turn, where X is this creature's power" (CR 608.2h): refused
+# without red mana. Rabble-Rouser entered after Shock with a +1/+1 counter, a 2/2; Giant Growth in response makes X 5.
+# Memnite, attacking, is 6/1 until the turn ends; Ornithopter, at home, and the Rouser get nothing.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Shock
+Rabble-Rouser
+Memnite
+Giant Growth
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rabble-Rouser.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rabble-Rouser.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Rabble-Rouser.Power = 2
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Battlefield.Rabble-Rouser.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Rabble-Rouser.Activate
+? Bot1.Mana = {U}{G}
+? Bot1.Battlefield.Rabble-Rouser.Tapped = true
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Rabble-Rouser)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rabble-Rouser.Power = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 6
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Rabble-Rouser.Power = 5
+[T5 Bot1.Main2]
+? Bot2.Life = 12
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Rabble-Rouser.Power = 2
