@@ -898,6 +898,11 @@ pub struct TargetSpec {
     /// `Query::slot_opponent`, as Preacher's "target creature of an opponent's choice they control" does. A triggered
     /// ability's slot is chosen the same way as it is put on the stack (CR 603.3d; `TargetSpec::of_an_opponents_choice`).
     pub opponent_chooses: bool,
+    /// "Target [thing] chosen at random" (CR 115.1, 603.3d): as the triggered ability is put on the stack the game chooses one of
+    /// the slot's legal targets, each as likely as another (`Game::choose_at_random`), and asks no player. It is a target all the
+    /// same: it is announced, can be responded to and is judged again as the ability resolves (CR 608.2b). A triggered
+    /// ability's slot of exactly one target (`TargetSpec::chosen_at_random`).
+    pub at_random: bool,
 }
 
 impl TargetSpec {
