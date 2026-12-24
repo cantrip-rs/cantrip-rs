@@ -1,0 +1,57 @@
+# Intimidator Initiate: "Whenever a player casts a red spell, you may pay {1}. If you do, target creature can't block this turn" (CR 603.2).
+# Bot1 casts its own Shock (red) on turn 5; the trigger's target (Bot2's Ornithopter #1) is chosen as it goes on the stack, and Bot1
+# pays {1} with Mountain #2 as the trigger resolves. Intimidator Initiate attacks: Ornithopter #1 is refused as a blocker, and
+# Ornithopter #2 still blocks (no damage to Bot2 from the 1/1). Only the Shock's 2 damage reaches Bot2: 20 -> 18.
+
+[Bot1 Deck]
+Intimidator Initiate
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Intimidator Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Intimidator Initiate > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter#1 > Intimidator Initiate)
+Bot2.Block(Ornithopter#2 > Intimidator Initiate)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

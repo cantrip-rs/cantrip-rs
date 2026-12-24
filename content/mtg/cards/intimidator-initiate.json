@@ -1,0 +1,8 @@
+{
+  "name": "Intimidator Initiate",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a player casts a red spell, you may pay {1}. If you do, target creature can't block this turn."
+}
