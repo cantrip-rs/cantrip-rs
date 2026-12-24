@@ -1,0 +1,41 @@
+# Destroy the Evidence on Bot1's own Island, paid for with Mox Jet (B), Mox Sapphire (U) and Black Lotus (three black): {4}{B}.
+# The destroyed Island goes to the graveyard; then Bot1, its controller, reveals Lightning Bolt, Lightning Bolt, Lightning Bolt and
+# an Island, and all four go to the graveyard. Bot1's library of 13 keeps 9; the graveyard holds Lotus, Destroy, Island and 4 more.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Destroy the Evidence
+Island x3
+Lightning Bolt x3
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Destroy the Evidence.Cast(Bot1.Battlefield.Island)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Island = (absent)
+Bot1.Library.Count = 9
+Bot1.Graveyard.Count = 7
+Bot2.Library.Count = 13

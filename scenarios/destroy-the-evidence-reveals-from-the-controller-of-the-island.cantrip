@@ -1,0 +1,40 @@
+# Destroy the Evidence on Bot2's Island (Bot2 played it on turn 2): the Island goes to Bot2's graveyard, then Bot2, its controller, reveals
+# its top card, an Island, which goes there too. Bot1 pays {4}{B} with Mox Sapphire, Mox Jet and Black Lotus (BBB). Bot1's library
+# at 12 (one card drawn in its own draw step; a reveal from its library would have taken four), so the reveal did not come from it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Destroy the Evidence
+Island x3
+Lightning Bolt x3
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Destroy the Evidence.Cast(Bot2.Battlefield.Island)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Island = (absent)
+Bot1.Library.Count = 12
