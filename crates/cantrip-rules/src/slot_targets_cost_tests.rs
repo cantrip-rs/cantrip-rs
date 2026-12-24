@@ -983,20 +983,24 @@ fn a_triggered_ability_asks_the_slots_after_its_divided_slot_and_keeps_them_thro
     assert_eq!(g.state.player(YOU).life, life + 3);
 }
 
-/// Beside another slot the ordered search judges the offer: an opponent with no target does not stop it either.
+/// Beside another slot, too, every opponent must have a target, or there is no legal announcement (CR 601.2c).
 #[test]
-fn a_target_of_each_opponent_beside_another_slot_is_offered_where_an_opponent_has_none() {
+fn a_target_of_each_opponent_beside_another_slot_is_offered_only_where_every_opponent_has_one() {
     let mut g = game_of(3);
     let card = put(&mut g, &ESCORT, YOU, Zone::hand(YOU));
     assert!(offered(&mut g, card).is_none(), "no permanent for the first slot");
     put(&mut g, &BEAR, YOU, Zone::BATTLEFIELD);
+    assert!(offered(&mut g, card).is_none(), "neither opponent has one");
+    put(&mut g, &BEAR, THEM, Zone::BATTLEFIELD);
+    assert!(offered(&mut g, card).is_none(), "the third player has none");
+    put(&mut g, &BEAR, PlayerId(2), Zone::BATTLEFIELD);
     assert!(offered(&mut g, card).is_some());
 }
 
 /// "For each opponent, target ..." (`TargetSpec::EACH_OPPONENT` of at least 1; CR 601.2c): a target must be chosen for every
-/// opponent who has a legal one, and an opponent with none is passed over without stopping the cast.
+/// opponent, and with an opponent who has no legal one the spell can't be cast at all.
 #[test]
-fn a_target_of_each_opponent_is_chosen_for_all_who_have_one() {
+fn a_target_of_each_opponent_must_be_chosen_for_every_opponent() {
     const THIRD: PlayerId = PlayerId(2);
     let must_choose = |r: &Request, of: PlayerId| matches!(r.kind, RequestKind::ChooseTarget { slot_player, optional: false, least: 1, .. } if slot_player == Some(of));
 
@@ -1012,20 +1016,16 @@ fn a_target_of_each_opponent_is_chosen_for_all_who_have_one() {
     let r = next(&mut g);
     assert!(must_choose(&r, THIRD), "{:?}", r.kind);
     answer(&mut g, &r, Answer::Targets(vec![Target::Object(thirds)]));
-
-    // Only the third player has one: the other is passed over, and the spell costs its {4}.
-    let mut g = game_of(3);
-    let thirds = put(&mut g, &BEAR, THIRD, Zone::BATTLEFIELD);
-    let card = put(&mut g, &ENVOY, YOU, Zone::hand(YOU));
-    assert!(payable_options(&mut cx(&mut g), YOU).iter().all(|o| o.source != Some(card)), "nothing to pay {{4}} with");
-    add_mana(&mut g, 4);
-    assert!(payable_options(&mut cx(&mut g), YOU).iter().any(|o| o.source == Some(card)), "payable with one target");
-    let option = offered(&mut g, card).unwrap();
-    let r = begin(&mut g, &option, &[]);
-    assert!(must_choose(&r, THIRD), "{:?}", r.kind);
-    answer(&mut g, &r, Answer::Targets(vec![Target::Object(thirds)]));
     let life = g.state.player(YOU).life;
     let r = next(&mut g);
     pay_and_resolve(&mut g, r);
     assert_eq!(g.state.player(YOU).life, life + 3);
+
+    // Only the third player has one: there is no legal announcement, whatever could be paid.
+    let mut g = game_of(3);
+    put(&mut g, &BEAR, THIRD, Zone::BATTLEFIELD);
+    let card = put(&mut g, &ENVOY, YOU, Zone::hand(YOU));
+    add_mana(&mut g, 4);
+    assert!(payable_options(&mut cx(&mut g), YOU).iter().all(|o| o.source != Some(card)));
+    assert!(offered(&mut g, card).is_none());
 }

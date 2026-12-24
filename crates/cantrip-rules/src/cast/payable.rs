@@ -484,10 +484,7 @@ impl<K: PartialEq> AnnouncementSearch<'_, K> {
         let candidates = candidates(self.q, self.asker, &spec, earlier, Target::None, [u32::MAX; 2], slot_player, self.q.announced_x(), self.gift, None);
         let (candidates, together) = within_together(self.q, self.asker, &spec, self.counted, candidates);
         let (least, most) = spec.bounds(self.counted);
-        // "For each opponent, target ...": an opponent with no legal target is passed over (`TargetSpec::EACH_OPPONENT`).
-        let passed_over = candidates.is_empty() && slot_player.is_some() && !spec.opponent_chooses;
-        let least = if passed_over { 0 } else { least };
-        if candidates.len() < least as usize || (candidates.is_empty() && spec.required() && !passed_over) {
+        if candidates.len() < least as usize || (candidates.is_empty() && spec.required()) {
             return Found::No;
         }
         let count = most.min(cantrip_state::count_u32(candidates.len())) as usize;
