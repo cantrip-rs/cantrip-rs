@@ -1,0 +1,61 @@
+# Mill three cards, then each opponent in turn order from the next one chooses a creature card in Bot1's graveyard that
+# hasn't been chosen (CR 701.17a, 101.4, 608.2d): all three milled cards are Grizzly Bears, Bot2 takes one, Bot3 takes one
+# of the two left, and those two come back under Bot1's control; the third stays in the graveyard. Bot1 has six mana: three
+# Swamps played on turns 1, 4 and 7 and Black Lotus.
+
+[Bot1 Deck]
+Rejoin the Fight
+Black Lotus
+Swamp x3
+Grizzly Bears x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rejoin the Fight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Grizzly Bears)
+Bot3.Choose(Grizzly Bears)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 3
