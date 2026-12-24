@@ -1,0 +1,43 @@
+# Entwine {3}{R} (CR 702.42a): Bot1 pays {3}{R}{R} and {3}{R} with three Black Lotuses, nine red mana, and must choose
+# both modes: one alone is refused. Bot2's Memnite and Forest are both destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rain of Rust
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rain of Rust.Cast
+Bot1.Modes(Entwine {3}{R})
+! Bot1.Modes(1)
+Bot1.Modes(1; 2)
+Bot1.Target(Memnite)
+Bot1.Target(Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Forest; Memnite

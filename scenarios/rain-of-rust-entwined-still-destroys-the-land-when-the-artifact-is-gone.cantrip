@@ -1,0 +1,50 @@
+# Entwined, Bot2 answers the artifact target with Swords to Plowshares on its Memnite (a creature artifact). The artifact
+# mode does nothing (CR 608.2b), but the land mode still destroys Bot2's Forest.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rain of Rust
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rain of Rust.Cast
+Bot1.Modes(Entwine {3}{R})
+Bot1.Modes(1; 2)
+Bot1.Target(Memnite)
+Bot1.Target(Forest)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Memnite
+Bot2.Graveyard = Forest; Swords to Plowshares
