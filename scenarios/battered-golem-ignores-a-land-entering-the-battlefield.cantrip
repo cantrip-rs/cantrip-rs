@@ -1,0 +1,46 @@
+# Battered Golem: "Whenever an artifact enters, you may untap this creature" (CR 603.6a). Golem attacks on turn 3 and stays tapped.
+# On turn 4 Bot2 plays an Island, a land entering the battlefield that is not an artifact: no trigger, so once both players pass there
+# is no "may" to accept (`! Bot1.Accept` is refused) and Golem stays tapped.
+
+[Bot1 Deck]
+Black Lotus x2
+Battered Golem
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Battered Golem.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Battered Golem > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Battered Golem.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Battered Golem.Tapped = true
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Battered Golem.Tapped = true
