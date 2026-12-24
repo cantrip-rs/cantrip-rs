@@ -1,0 +1,11 @@
+{
+  "name": "Gert and Old Lace, Runaways",
+  "manaCost": "{2}{R/G}",
+  "type": "Legendary Creature — Human Dinosaur Hero",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Trample (This creature can deal excess combat damage to the player they're attacking.)\nWhen Gert and Old Lace enter, you may discard a card. If you do, search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+  "keywords": [
+    "Trample"
+  ]
+}

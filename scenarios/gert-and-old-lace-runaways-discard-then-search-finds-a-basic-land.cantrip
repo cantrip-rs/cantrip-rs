@@ -1,0 +1,38 @@
+# Gert and Old Lace, Runaways: "When this enters, you may discard a card. If you do, search your library for a basic land card,
+# reveal it, put it into your hand, then shuffle." Bot1 casts Gert with three Moxes ({2}{R/G}), accepts, discards Grizzly Bears,
+# and finds a Forest; the other basics stay in the library.
+
+[Bot1 Deck]
+Gert and Old Lace, Runaways
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Grizzly Bears
+Island
+Island
+Forest x3
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gert and Old Lace, Runaways.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Hand.Grizzly Bears)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Hand = Forest; Island; Island
+Bot1.Library.Count = 2
+Bot1.Graveyard.Count = 1
+Bot1.Shuffles = 1
+Bot1.Revealed = Forest
