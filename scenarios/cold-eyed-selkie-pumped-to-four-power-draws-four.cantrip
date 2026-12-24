@@ -1,0 +1,29 @@
+# Cold-Eyed Selkie (1/1): "that many" is the combat damage dealt. On turn 3 Giant Growth makes it 4/4; it hits Bot2 (20 -> 16) and Bot1
+# accepts the draw of four cards. Library 13, turn-3 draw 12, then 8.
+
+[Bot1 Deck]
+Black Lotus
+Cold-Eyed Selkie
+Giant Growth
+Forest
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cold-Eyed Selkie.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Cold-Eyed Selkie)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cold-Eyed Selkie > Bot2)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Library.Count = 8
