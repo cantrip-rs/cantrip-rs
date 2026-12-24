@@ -1,0 +1,60 @@
+# Daemogoth Titan: "Whenever this creature attacks or blocks, sacrifice a creature" (CR 508.1, 509.1, 603.2, 701.21a). Bot1 casts it on
+# turn 5 beside a Memnite. On turn 6 Bot2 attacks with Grizzly Bears and the Titan blocks: Bot1 chooses the Memnite to sacrifice, the
+# Titan survives the Bears' 2 damage, and the Bears die.
+
+[Bot1 Deck]
+Mox Jet
+Memnite
+Swamp
+Swamp
+Daemogoth Titan
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Daemogoth Titan.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Daemogoth Titan > Grizzly Bears)
+? Stack.Count = 1
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Count = 5
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield = Forest; Forest

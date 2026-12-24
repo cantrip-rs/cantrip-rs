@@ -1,0 +1,44 @@
+# Daemogoth Titan: "Whenever this creature attacks or blocks, sacrifice a creature" (CR 508.1, 603.2, 701.21a). Bot1 casts it on turn 5
+# with Mox Jet and three Swamps, beside a Memnite. On turn 7 it attacks: Bot1 chooses the Memnite to sacrifice, so the Titan stays and
+# deals its 11 to Bot2. The Mox and the Swamps are not creatures and stay.
+
+[Bot1 Deck]
+Mox Jet
+Memnite
+Swamp
+Swamp
+Daemogoth Titan
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Daemogoth Titan.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Daemogoth Titan > Bot2)
+? Stack.Count = 1
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Count = 5
+Bot2.Life = 9

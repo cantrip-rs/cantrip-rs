@@ -1,0 +1,8 @@
+{
+  "name": "Daemogoth Titan",
+  "manaCost": "{B/G}{B/G}{B/G}{B/G}",
+  "type": "Creature — Demon",
+  "power": 11,
+  "toughness": 10,
+  "oracleText": "Whenever this creature attacks or blocks, sacrifice a creature."
+}
