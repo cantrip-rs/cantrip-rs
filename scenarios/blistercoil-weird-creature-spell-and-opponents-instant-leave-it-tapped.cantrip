@@ -1,0 +1,44 @@
+# Blistercoil Weird: only "you cast an instant or sorcery spell" triggers it. Bot1 attacks with the tapped 1/1 on turn 3 and then casts
+# Memnite ({0}, a creature spell): the Weird stays tapped and 1/1. On turn 4 Bot2 casts Shock at Bot1: that is not Bot1's spell, so the
+# Weird, still tapped from the attack until Bot1's turn 5 untap step, stays 1/1 on turn 4 (Bot1 takes 2 from Shock).
+
+[Bot1 Deck]
+Island
+Blistercoil Weird
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blistercoil Weird.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Blistercoil Weird > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blistercoil Weird.Tapped = true
+? Bot1.Battlefield.Blistercoil Weird.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Blistercoil Weird.Power = 1
+? Bot1.Battlefield.Blistercoil Weird.Tapped = true
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Battlefield.Blistercoil Weird.Tapped = true
+Bot1.Battlefield.Blistercoil Weird.Power = 1
+Bot1.Life = 18
