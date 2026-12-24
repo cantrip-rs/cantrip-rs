@@ -1,0 +1,11 @@
+{
+  "name": "Pride Guardian",
+  "manaCost": "{W}",
+  "type": "Creature — Cat Monk",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender\nWhenever this creature blocks, you gain 3 life.",
+  "keywords": [
+    "Defender"
+  ]
+}
