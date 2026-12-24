@@ -1,0 +1,74 @@
+# The Skycaptain's ability is controlled by the player who controlled it as it died (CR 603.3a, 603.10a): Bot2 takes it
+# with Control Magic, Bot1 Shocks it on turn 3, and Bot2 bolsters: Bot2's Phyrexian Walker (0/3) gets the two counters
+# though Bot1's Memnite has less toughness. The card goes to its owner's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Abzan Skycaptain
+Memnite
+Shock
+Mox Ruby
+Island
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Phyrexian Walker
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Abzan Skycaptain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Abzan Skycaptain)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Abzan Skycaptain.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Abzan Skycaptain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Power = 2
+Bot2.Battlefield.Phyrexian Walker.Toughness = 5
+Bot2.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard = Abzan Skycaptain; Shock; Black Lotus
+Turn = 3
