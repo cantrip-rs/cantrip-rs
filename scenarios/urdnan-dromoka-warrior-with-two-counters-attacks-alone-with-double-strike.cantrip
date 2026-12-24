@@ -1,0 +1,47 @@
+# Urdnan, Dromoka Warrior: Oran-Rief Ooze's ETB puts a second +1/+1 counter on Urdnan, so Urdnan is a 3/3 with two counters and its attack trigger gives it double strike, dealing 3 twice (Bot2 20 -> 14).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Mox Emerald
+Urdnan, Dromoka Warrior
+Oran-Rief Ooze
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Urdnan, Dromoka Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Oran-Rief Ooze.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Urdnan, Dromoka Warrior)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Urdnan, Dromoka Warrior > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Urdnan, Dromoka Warrior.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Oran-Rief Ooze.Counters.PlusOnePlusOne = (absent)
