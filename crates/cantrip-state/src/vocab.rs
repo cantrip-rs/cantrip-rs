@@ -2347,6 +2347,10 @@ pub enum Keyword {
     /// not their planeswalkers and battles. Where it is no ability of the creature - "it can't attack you" for as long as an
     /// effect lasts - it is `EffectKind::CantAttackPlayer`, which holds whatever abilities it loses.
     CantAttackItsOwner = 94,
+    /// "Untap this land during each other player's untap step" (CR 502.3), granted with "has" (Urban Burgeoning; CR 113.1a), so the
+    /// layers decide whether the permanent has it (CR 613.1f) and "loses all abilities" takes it. A permanent's printed one, and
+    /// a rule about other permanents (Seedborn Muse), is `CardDef::untap_in_others_untap_steps`.
+    UntapsInOthersUntapSteps = 95,
 }
 
 impl Keyword {

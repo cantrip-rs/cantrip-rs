@@ -1089,9 +1089,8 @@ type UntapsInOthers = crate::static_rules::RuleText;
 /// What `active` has untap in their untap step (`untap_step`), and the permanents with a rule that untaps other players' permanents then.
 fn untapping_now(cx: &mut Cx, active: PlayerId) -> R<(Vec<ObjectId>, Vec<UntapsInOthers>)> {
     let mut untapping = Vec::new();
-    // The permanents with an ability that untaps permanents during this untap step, the active player's too (an Aura of theirs
-    // on another player's land, Urban Burgeoning; what the rule is true of is asked only of the other players' permanents, in
-    // `untap_all`): a table lookup per permanent, and nothing more in a game without one.
+    // The permanents with an ability that untaps permanents during this untap step, the active player's too (what the rule is
+    // true of is asked only of the other players' permanents, in `untap_all`): a table lookup per permanent, and nothing more in a game without one.
     let mut others: Vec<UntapsInOthers> = Vec::new();
     for id in cx.s().battlefield().to_vec() {
         let obj = cx.s().obj(id);
@@ -1129,7 +1128,8 @@ fn untapping_now(cx: &mut Cx, active: PlayerId) -> R<(Vec<ObjectId>, Vec<UntapsI
 /// another permanent's `CardDef::untap_bans`, or a resolved effect's, `static_rules::untap_step_skips`); and an effect that
 /// replaces the untap of one that would untap does what it says instead - a stun counter's (CR 122.1d), Freyalise's Winds'
 /// (CR 614.1a) - in the untap step's own untap (`ops::untap_together_in`). With them, the other players' permanents that a static ability of
-/// a permanent untaps "during each other player's untap step" (`CardDef::untap_in_others_untap_steps`).
+/// a permanent untaps "during each other player's untap step" (`CardDef::untap_in_others_untap_steps`), or that were given that
+/// ability themselves (`Keyword::UntapsInOthersUntapSteps`).
 fn untap_all(cx: &mut Cx, active: PlayerId) -> R<()> {
     // CR 502.3: the active player determines which permanents will untap, then they untap together. A permanent whose
     // card says "you may choose not to untap this ... during your untap step" is the active player's to keep tapped:
@@ -1141,17 +1141,18 @@ fn untap_all(cx: &mut Cx, active: PlayerId) -> R<()> {
     // 701.43a); a stun counter still replaces its untap (CR 122.1d, `ops::untap`). A source that has lost all its
     // abilities has no such rule (CR 613.1f).
     others.retain(|t| !cx.lost_all_abilities(t.id));
-    if !others.is_empty() {
-        for id in cx.s().battlefield().to_vec() {
-            let obj = cx.s().obj(id);
-            if obj.controller == active || !obj.tapped || obj.marks.exerted_by & (1 << active.0) != 0 {
-                continue;
-            }
-            if others.iter().any(|t| {
+    // Only their tapped permanents can untap: usually none or a few, whose characteristics are then read for the ability given.
+    for &id in cx.s().battlefield() {
+        let obj = cx.s().obj(id);
+        if obj.controller == active || !obj.tapped || obj.marks.exerted_by & (1 << active.0) != 0 {
+            continue;
+        }
+        if cx.chars_ref(id).has(Keyword::UntapsInOthersUntapSteps)
+            || others.iter().any(|t| {
                 t.def.untap_in_others_untap_steps.iter().enumerate().any(|(k, rule)| rule(&*cx, &t.plain_asker(&*cx, RuleList::UntapInOthersUntapSteps, k), id))
-            }) {
-                untapping.push(id);
-            }
+            })
+        {
+            untapping.push(id);
         }
     }
     ops::untap_together_in(cx, &untapping, Some(active));

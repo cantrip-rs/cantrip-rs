@@ -423,7 +423,7 @@ pub fn hexproof_from_text(qualities: HexproofFrom) -> String {
 }
 
 /// The keywords as a card's text words them, for the ones an effect gave an object or took from it.
-const KEYWORD_WORDS: [(Keyword, &str); 88] = [
+const KEYWORD_WORDS: [(Keyword, &str); 89] = [
     (Keyword::Flying, "Flying"),
     (Keyword::Haste, "Haste"),
     (Keyword::Vigilance, "Vigilance"),
@@ -447,6 +447,7 @@ const KEYWORD_WORDS: [(Keyword, &str); 88] = [
     (Keyword::CantAttackItsOwner, "This creature can't attack its owner."),
     (Keyword::CanBlockOnlyCreaturesWithFlying, "This creature can block only creatures with flying."),
     (Keyword::DoesNotUntap, "This permanent doesn't untap during your untap step."),
+    (Keyword::UntapsInOthersUntapSteps, "Untap this permanent during each other player's untap step."),
     (Keyword::CrewsAsThoughPowerTwoGreater, "This creature crews Vehicles as though its power were 2 greater."),
     (Keyword::CantBeBlocked, "This creature can't be blocked."),
     (Keyword::CantSpendManaToCast, "You can't spend mana to cast this spell."),

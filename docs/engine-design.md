@@ -441,6 +441,8 @@ searches only the values those players have. An activated ability's defined X is
   untap step" is the permanent's own `Keyword::DoesNotUntap` (Mana Vault, Bombur), or another permanent's
   `CardDef::untap_bans` (Intruder Alarm, Infinite Coursework): a rule of that source, no ability of the permanent (CR 113.1a),
   so losing its abilities leaves it and no keyword of the permanent says it ("creatures with no abilities", CR 613.1f).
+  "Untap [these] during each other player's untap step" is `CardDef::untap_in_others_untap_steps` (Seedborn Muse), and as an ability
+  another permanent gives (Urban Burgeoning's "enchanted land has ...") `Keyword::UntapsInOthersUntapSteps`, a layer-6 grant.
   "Can't become untapped" is `CardDef::cant_become_untapped` (Frozen in Ice): the same kind of rule, but it holds in every untap, an
   effect's and a stun counter's too (`ops::untap`, CR 101.2, 122.1d).
   Untapping is one planned simultaneous instruction (`Game::untap_together`, CR 502.3, 701.26b, 603.2c): every
