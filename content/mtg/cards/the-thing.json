@@ -1,0 +1,11 @@
+{
+  "name": "The Thing",
+  "manaCost": "{5}{G}",
+  "type": "Legendary Creature — Human Hero",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nAt the beginning of combat on your turn, if you've cast a noncreature spell this turn, put four +1/+1 counters on The Thing.\nWhenever The Thing attacks, you may pay {R}{G}{W}{U}. When you do, double the number of each kind of counter on any number of target permanents you control.",
+  "keywords": [
+    "Trample"
+  ]
+}
