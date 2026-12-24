@@ -1,0 +1,48 @@
+# Mortipede's "All creatures able to block this creature this turn do so." (CR 509.1c, 611.2c) ends with the turn. Bot1 pays {2}{G} on
+# turn 3 with no attack. On turn 5 Mortipede attacks with no activation, and Bot2 may decline to block with Ornithopter and Phyrexian
+# Walker, so Mortipede's 4 damage goes through.
+
+[Bot1 Deck]
+Mox Jet x2
+Mox Emerald x2
+Mortipede
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Mortipede.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mortipede.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack()
+[T5 Bot1.Main1]
+Bot1.Attack(Mortipede > Bot2)
+Bot2.Block()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
