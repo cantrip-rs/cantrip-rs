@@ -320,7 +320,7 @@ pub const fn survival(effect: Effect, text: &'static str) -> AbilityDef {
 /// An intervening "if you control two or more tapped creatures" (CR 603.4), checked as the ability triggers and again as it
 /// resolves, so it does nothing if they have untapped or died by then. Dawnstrike Vanguard and Flight-Deck Coordinator print it.
 pub fn you_control_two_or_more_tapped_creatures(q: &dyn Query, asker: &Asker) -> bool {
-    q.permanents_of(asker.controller).into_iter().filter(|&id| q.obj(id).tapped && q.chars(id).is(CardType::Creature)).count() >= 2
+    crate::tapped_creatures_you_control(q, asker.controller) >= 2
 }
 
 /// An intervening "if you control two or more [subtype]s" (CR 603.4), as the subtype's number (`lands::sub`), read through the
