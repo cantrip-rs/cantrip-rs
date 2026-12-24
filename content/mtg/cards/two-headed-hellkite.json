@@ -1,0 +1,13 @@
+{
+  "name": "Two-Headed Hellkite",
+  "manaCost": "{1}{W}{U}{B}{R}{G}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, menace, haste\nWhenever this creature attacks, draw two cards.",
+  "keywords": [
+    "Flying",
+    "Menace",
+    "Haste"
+  ]
+}
