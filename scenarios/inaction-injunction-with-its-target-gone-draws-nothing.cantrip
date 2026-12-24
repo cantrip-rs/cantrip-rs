@@ -1,0 +1,52 @@
+# Inaction Injunction {1}{U}: Bot2's only creature is its Ornithopter, so Injunction targets it without a prompt. Bot2 answers
+# with Lightning Bolt on the Ornithopter while Injunction is on the stack. Injunction's only target is then illegal, so it
+# doesn't resolve (CR 608.2b): nothing is detained, and Bot1 draws nothing, with the same 5 cards in hand as after the cast.
+
+[Bot1 Deck]
+Island
+Island
+Inaction Injunction
+Plains
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Ruby
+Ornithopter
+Lightning Bolt
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Inaction Injunction.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Battlefield = Plains; Mox Ruby
+Bot1.Life = 20
+Bot2.Life = 20
