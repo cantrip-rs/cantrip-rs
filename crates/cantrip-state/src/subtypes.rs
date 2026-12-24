@@ -1976,8 +1976,11 @@ impl Subtype {
         Subtype::Edosian,
     ];
 
+    /// The subtype called `name`, in any case and with either apostrophe: the cards' type lines and the
+    /// Comprehensive Rules don't agree on one.
     pub fn named(name: &str) -> Option<Subtype> {
-        Subtype::ALL.iter().copied().find(|s| s.name().eq_ignore_ascii_case(name))
+        let letter = |c: char| if c == '\u{2019}' { '\'' } else { c.to_ascii_lowercase() };
+        Subtype::ALL.iter().copied().find(|s| s.name().chars().map(letter).eq(name.chars().map(letter)))
     }
 }
 
@@ -1995,6 +1998,19 @@ mod card_type_tests {
         assert!(Subtype::Equipment.card_types().has(CardType::Artifact));
         assert!(Subtype::Forest.card_types().has(CardType::Land));
         assert!(Subtype::Lesson.card_types().has(CardType::Sorcery));
+    }
+
+    /// A subtype with an apostrophe is found by either spelling of it, and no two subtypes differ in the apostrophe alone.
+    #[test]
+    fn a_subtype_is_named_with_either_apostrophe() {
+        let with_one: Vec<Subtype> = Subtype::ALL.iter().copied().filter(|s| s.name().contains(['\'', '\u{2019}'])).collect();
+        assert!(with_one.contains(&Subtype::Shiar) && with_one.contains(&Subtype::Urzas));
+        for s in with_one {
+            assert_eq!(Subtype::named(&s.name().replace('\u{2019}', "'")), Some(s));
+            assert_eq!(Subtype::named(&s.name().replace('\'', "\u{2019}")), Some(s));
+        }
+        assert_eq!(Subtype::named("shi'ar"), Some(Subtype::Shiar));
+        assert_eq!(Subtype::named("Shiar"), None);
     }
 
     /// `ALL[n]` is the subtype numbered `n`, which `SubtypeSet::iter` maps each set bit by.
