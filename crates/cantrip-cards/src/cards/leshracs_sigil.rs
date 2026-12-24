@@ -1,22 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, effects, select};
+use cantrip_mechanics::{choose, effects, select, triggers};
 use cantrip_oracle as oracle;
-
-/// "Whenever an opponent casts a green spell" (CR 603.2).
-fn when_opponent_casts_green_spell(
-    q: &dyn Query,
-    asker: &Asker,
-    event: &Event,
-) -> Option<Fired> {
-    let Event::SpellCast { spell, player, .. } = event else { return None };
-    if !q.state().opponents(asker.controller).any(|opponent| opponent == *player) {
-        return None;
-    }
-    if !q.chars(*spell).colors.has(q.words(asker.source).color(Color::Green)) {
-        return None;
-    }
-    Fired::about(Target::Player(*player))
-}
 
 /// "Whenever an opponent casts a green spell, you may pay {B}{B}. If you do, look at that player's hand and choose a card from it. The player discards that card." (CR 608.2, 701.9a, 118.1).
 fn pay_b_b_if_do(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -46,7 +30,7 @@ static PAY_QUESTION: Question = Question::new(
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask::SPELL_CAST, when_opponent_casts_green_spell),
+            when_asked(EventMask::SPELL_CAST, triggers::an_opponent_casts_a_spell_of_color::<{ Color::Green as u8 }>),
             pay_b_b_if_do,
             "Whenever an opponent casts a green spell, you may pay {B}{B}. If you do, look at that player's hand and choose a card from it. The player discards that card.",
         ),
