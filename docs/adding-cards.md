@@ -568,7 +568,8 @@ asked at sorcery speed (it may be paid anyway) and owed without asking when the 
   (`CREATURE_SPELLS_OR_ABILITIES_OF_CREATURES` for Castle Garenbrig, `CREATURE_SPELLS_OR_ABILITIES` for Gwenna's "creature
   sources", `ARTIFACT_SPELLS_OR_ABILITIES_OF_ARTIFACTS`),
   `SPELLS_FROM_EXILE` "spend this mana only to cast spells from exile", `NOT_SPELLS_FROM_HAND` "this mana can't be
-  spent to cast spells from your hand",
+  spent to cast spells from your hand", `SPELLS_NOT_FROM_HAND` "spend this mana only to cast a spell from anywhere other
+  than your hand" (your own: a card cast from an opponent's hand is not from yours),
   `ManaRestriction::Subtypes(..)` "spend this mana only to cast [subtype] [creature] spells" (`SubtypeSpells::of(Dragon)`,
   `::either(Dragon, Omen)`, `SubtypeSpells::CHOSEN_TYPE_CREATURE` for "a creature spell of the chosen type",
   `.uncounterable()` for Cavern of Souls, `.or_abilities()` for "or activate abilities of [subtype] sources",

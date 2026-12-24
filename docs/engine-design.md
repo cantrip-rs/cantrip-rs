@@ -3776,9 +3776,11 @@ card types (Mishra's Workshop, Great Hall of the Biblioplex, Gideon's Memorial),
 (`ManaRestriction::SPELLS`: Klauth, Unrivaled Ancient, Leyline Immersion and Piracy's "only to cast spells" - the total
 cost of casting it, never an ability, a special action or a cost paid as something resolves), `Abilities(types)` only for activating
 an ability whose source has one of them, or any source (Sunken Citadel, Steelswarm Operator, Omen Hawker),
-`SpellsFrom(zone)` only for casting a spell cast from that kind of zone and `NotSpellsFrom(zone)` for anything but that
-(CR 601.2a: `ManaPayment::Spell::from` is the zone the card was in, `Obj::cast_from` once on the stack; Interdimensional Web
-Watch's "spells from exile", Heartwood Crafter's "can't be spent to cast spells from your hand"),
+`SpellsFrom(zone)` only for casting a spell cast from that kind of zone, `NotSpellsFrom(zone)` for anything but one cast from the
+payer's own zone of the kind, and `SpellsNotFrom(zone)` for a spell alone, cast from anywhere but there
+(CR 601.2a: `ManaPayment::Spell::from` is the zone the card was in, `Obj::cast_from` once on the stack, and `own_card` whether
+that hand is the payer's, CR 400.3; Interdimensional Web Watch's "spells from exile", Heartwood Crafter's "can't be spent to cast
+spells from your hand", Mm'menon's "only to cast a spell from anywhere other than your hand"),
 `Subtypes(SubtypeSpells)` only for casting a spell with one of up to two subtypes, a creature spell where it says so,
 uncounterable where it says so, and where it says so also for activating an ability of a source with one of them
 (`SubtypeSpells::abilities`: Flamebraider's Elementals, Eclipsed Realms' chosen type; `ManaPayment::Ability` carries the

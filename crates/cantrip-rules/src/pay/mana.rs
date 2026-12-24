@@ -799,6 +799,7 @@ pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subt
         mana_value: cx.mana_value(spell),
         x: cx.mana_cost(spell).x > 0,
         from: cx.s().obj(spell).cast_from.unwrap_or(ZoneKind::Stack),
+        own_card: cx.s().obj(spell).owner == payer,
         commander: cx.s().obj(spell).commander && cx.s().obj(spell).owner == payer,
         card: cast_card(cx, payer, spell),
         face_down: cx.s().obj(spell).face_down,

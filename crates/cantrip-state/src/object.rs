@@ -3666,11 +3666,14 @@ pub enum ManaRestriction {
     /// cast from exile, its ruling: not only the cards its own ability exiled).
     SpellsFrom(ZoneKind),
     /// "This mana can't be spent to cast spells from your [zone]" (CR 106.6, 601.2a): everything but casting a spell from
-    /// a zone of this kind - an ability, or a spell cast from anywhere else. Only the kind of zone is read: "your hand" is
-    /// the hand, as no card in the engine lets a player cast from another player's hand (Sen Triplets would, and would need
-    /// the hand's owner compared with the payer). From your hand: Heartwood Crafter (its prepare spell's copy is cast from
-    /// exile, CR 723.3).
+    /// the payer's own zone of this kind - an ability, or a spell cast from anywhere else, another player's zone of the kind
+    /// included (CR 109.5, 400.3: Sen Triplets lets its controller cast from an opponent's hand, which is not "your hand").
+    /// From your hand: Heartwood Crafter (its prepare spell's copy is cast from exile, CR 723.3), Vhal, Candlekeep Researcher.
     NotSpellsFrom(ZoneKind),
+    /// "Spend this mana only to cast a spell from anywhere other than your [zone]" (CR 106.6, 601.2a): only on casting a spell,
+    /// one `NotSpellsFrom` of the zone allows - never on an ability, a special action or a cost paid as something resolves.
+    /// From anywhere other than your hand: Mm'menon, the Right Hand.
+    SpellsNotFrom(ZoneKind),
     /// "Spend this mana only to [do this] or [do that]" (CR 106.6): mana that may be spent on whatever any one of these
     /// restrictions allows - a union of restrictions that each stand on their own. Each is one of `NAMED` without an effect
     /// of its own, and the union is one of `ANY_OF` (`is_known`), the wire naming it by its parts. Artifact spells or any
@@ -3856,14 +3859,15 @@ pub enum ManaPayment {
     /// stack (CR 202.3), and `x` whether its mana cost has {X} in it (CR 107.3); for the advice whether a card could be
     /// cast, its mana value with X at 0, which `x` says could be raised.
     /// `from` is the kind of zone it is cast from (CR 601.2a): where the card is, for the advice; where it was, once on
-    /// the stack (`Obj::cast_from`).
+    /// the stack (`Obj::cast_from`). `own_card`: whether the payer owns the spell, and with it whether the hand, library or
+    /// graveyard it is cast from is theirs (CR 109.5, 400.3: a card in one of those is in its owner's).
     /// `commander`: whether the spell is the payer's own commander (CR 903.3, 903.3d) - its card was designated a commander and
     /// the payer owns it.
     /// `card`: the card cast, as the object it was before it was put on the stack (CR 601.2a, 400.7) - the card where it is,
     /// for the advice - which mana limited to one card (`ManaRestriction::Card`) asks; on the stack it is worked out only
     /// where some such mana is at hand, and is `ObjectId::NONE` otherwise.
     /// `face_down`: whether it is a face-down spell (CR 708.4), as it is cast by morph or disguise (CR 702.37c, 702.168b).
-    Spell { types: TypeSet, subtypes: SubtypeSet, colors: ColorSet, legendary: bool, mana_value: u32, x: bool, from: ZoneKind, commander: bool, card: ObjectId, face_down: bool, x_cost: bool },
+    Spell { types: TypeSet, subtypes: SubtypeSet, colors: ColorSet, legendary: bool, mana_value: u32, x: bool, from: ZoneKind, own_card: bool, commander: bool, card: ObjectId, face_down: bool, x_cost: bool },
     /// Activating an ability whose source has these card types, subtypes and colors as it is activated (CR 602.2b, 605.3a):
     /// all always filled, from the source's characteristics. `on_battlefield`: whether the source is a permanent (CR
     /// 109.2), not a card in a hand, a graveyard or exile.
@@ -3957,6 +3961,7 @@ impl ManaRestriction {
         ManaRestriction::SpellsOrAbilities(TypeSet::of(&[CardType::Artifact]), AbilitiesOf::Sources);
     pub const SPELLS_FROM_EXILE: ManaRestriction = ManaRestriction::SpellsFrom(ZoneKind::Exile);
     pub const NOT_SPELLS_FROM_HAND: ManaRestriction = ManaRestriction::NotSpellsFrom(ZoneKind::Hand);
+    pub const SPELLS_NOT_FROM_HAND: ManaRestriction = ManaRestriction::SpellsNotFrom(ZoneKind::Hand);
     /// "Spend this mana only to cast an artifact spell or to activate an ability" (Purple Dragon Punks): an ability of any
     /// source, and artifact spells - not a nonartifact spell, nor "unless ... pays".
     pub const ARTIFACT_SPELLS_OR_ANY_ABILITY: ManaRestriction =
@@ -4002,7 +4007,7 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 32] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 33] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::NotNonartifactSpells, "NotNonartifactSpells"),
@@ -4028,6 +4033,7 @@ impl ManaRestriction {
         (ManaRestriction::CREATURE_ABILITIES, "CreatureAbilities"),
         (ManaRestriction::SPELLS_FROM_EXILE, "SpellsFromExile"),
         (ManaRestriction::NOT_SPELLS_FROM_HAND, "NotSpellsFromHand"),
+        (ManaRestriction::SPELLS_NOT_FROM_HAND, "SpellsNotFromHand"),
         (ManaRestriction::ABILITIES_OF_ARTIFACTS, "AbilitiesOfArtifacts"),
         (ManaRestriction::CREATURE_SPELLS_OR_ABILITIES_OF_CREATURES, "CreatureSpellsOrAbilitiesOfCreatures"),
         (ManaRestriction::CREATURE_SPELLS_OR_ABILITIES, "CreatureSpellsOrAbilities"),
@@ -4058,7 +4064,8 @@ impl ManaRestriction {
             (ManaRestriction::Abilities(a, x), ManaRestriction::Abilities(b, y))
             | (ManaRestriction::SpellsOrAbilities(a, x), ManaRestriction::SpellsOrAbilities(b, y)) => a.0 == b.0 && x as u8 == y as u8,
             (ManaRestriction::SpellsFrom(a), ManaRestriction::SpellsFrom(b))
-            | (ManaRestriction::NotSpellsFrom(a), ManaRestriction::NotSpellsFrom(b)) => a as u8 == b as u8,
+            | (ManaRestriction::NotSpellsFrom(a), ManaRestriction::NotSpellsFrom(b))
+            | (ManaRestriction::SpellsNotFrom(a), ManaRestriction::SpellsNotFrom(b)) => a as u8 == b as u8,
             (ManaRestriction::Card(a), ManaRestriction::Card(b)) => a.0 == b.0,
             (ManaRestriction::AnyOf(a), ManaRestriction::AnyOf(b)) => {
                 if a.len() != b.len() {
@@ -4179,8 +4186,9 @@ impl ManaRestriction {
             (ManaRestriction::NotNonartifactSpells, ManaPayment::Spell { types, .. }) => types.has(CardType::Artifact),
             (ManaRestriction::NotNonartifactSpells, _) => true,
             (ManaRestriction::SpellsFrom(zone), ManaPayment::Spell { from, .. }) => from == zone,
-            // "Can't be spent to cast spells from your hand": everything but casting a spell from the hand.
-            (ManaRestriction::NotSpellsFrom(zone), ManaPayment::Spell { from, .. }) => from != zone,
+            // "Can't be spent to cast spells from your hand": everything but casting a spell from the payer's own hand; "only to
+            // cast a spell from anywhere other than your hand": such a spell alone.
+            (ManaRestriction::NotSpellsFrom(zone) | ManaRestriction::SpellsNotFrom(zone), ManaPayment::Spell { from, own_card, .. }) => !(from == zone && own_card),
             (ManaRestriction::NotSpellsFrom(_), _) => true,
             (ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable, _) => true,
             (ManaRestriction::LegendaryUncounterable | ManaRestriction::LegendarySpells, ManaPayment::Spell { legendary, .. }) => legendary,
@@ -4880,7 +4888,7 @@ mod tests {
             legendary: false,
             mana_value: 2,
             x: false,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander: false,
             card: ObjectId::NONE,
             face_down: false,
@@ -4911,7 +4919,7 @@ mod tests {
             legendary: false,
             mana_value: 1,
             x,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander: false,
             card: ObjectId::NONE,
             face_down: false,
@@ -4977,7 +4985,7 @@ mod tests {
             legendary: false,
             mana_value,
             x,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander: false,
             card: ObjectId::NONE,
             face_down: false,
@@ -5011,7 +5019,7 @@ mod tests {
             legendary,
             mana_value: 2,
             x: false,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander: false,
             card: ObjectId::NONE,
             face_down: false,
@@ -5052,7 +5060,7 @@ mod tests {
             legendary: false,
             mana_value: 3,
             x: false,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander: false,
             card: ObjectId::NONE,
             face_down: false,
@@ -5089,7 +5097,7 @@ mod tests {
             legendary: false,
             mana_value: 4,
             x: false,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander,
             card: ObjectId::NONE,
             face_down: false,
@@ -5125,7 +5133,7 @@ mod tests {
             legendary: false,
             mana_value: 1,
             x: false,
-            from: ZoneKind::Exile,
+            from: ZoneKind::Exile, own_card: true,
             commander: false,
             card,
             face_down: false,
@@ -5163,7 +5171,7 @@ mod tests {
             legendary: false,
             mana_value: 2,
             x: false,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander: false,
             card: ObjectId::NONE,
             face_down: false,
@@ -5183,7 +5191,7 @@ mod tests {
     fn equipment_spells_or_equip_abilities() {
         let restriction = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Equipment).or_equip_abilities());
         let artifact = TypeSet::of(&[CardType::Artifact]);
-        let spell = |subtypes| ManaPayment::Spell { types: artifact, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        let spell = |subtypes| ManaPayment::Spell { types: artifact, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
         let ability = |subtypes, equip| ManaPayment::Ability { source: artifact, subtypes, colors: ColorSet::NONE, on_battlefield: true, equip, class_level: false, x_cost: false };
         let equipment = SubtypeSet::of(&[Subtype::Equipment]);
         assert!(restriction.may_pay(&spell(equipment)));
@@ -5204,7 +5212,7 @@ mod tests {
     fn room_spells_and_unlocking_doors() {
         let restriction = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors());
         let enchantment = TypeSet::of(&[CardType::Enchantment]);
-        let spell = |subtypes| ManaPayment::Spell { types: enchantment, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 3, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        let spell = |subtypes| ManaPayment::Spell { types: enchantment, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 3, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
         let room = SubtypeSet::of(&[Subtype::Room]);
         assert!(restriction.may_pay(&spell(room)));
         assert!(!restriction.may_pay(&spell(SubtypeSet::NONE)), "an enchantment that is no Room");
@@ -5223,7 +5231,7 @@ mod tests {
     #[test]
     fn instant_or_sorcery_spells_and_class_levels() {
         let restriction = ManaRestriction::INSTANT_OR_SORCERY_SPELLS_OR_CLASS_LEVELS;
-        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
         let enchantment = TypeSet::of(&[CardType::Enchantment]);
         let ability = |class_level| ManaPayment::Ability { source: enchantment, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level, x_cost: false };
         for paid in [spell(TypeSet::of(&[CardType::Instant])), spell(TypeSet::of(&[CardType::Sorcery])), ability(true)] {
@@ -5248,7 +5256,7 @@ mod tests {
         let creature = TypeSet::of(&[CardType::Creature]);
         let eldrazi = SubtypeSet::of(&[Subtype::Eldrazi]);
         let green = ColorSet::of(Color::Green);
-        let spell = |subtypes, colors| ManaPayment::Spell { types: creature, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        let spell = |subtypes, colors| ManaPayment::Spell { types: creature, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
         let ability = |subtypes, colors, on_battlefield| ManaPayment::Ability { source: creature, subtypes, colors, on_battlefield, equip: false, class_level: false, x_cost: false };
         assert!(restriction.may_pay(&spell(eldrazi, ColorSet::NONE)), "a colorless Eldrazi spell");
         assert!(!restriction.may_pay(&spell(eldrazi, green)), "a colored Eldrazi spell");
@@ -5280,7 +5288,7 @@ mod tests {
         let restriction = ManaRestriction::COLORLESS_SPELLS;
         let artifact = TypeSet::of(&[CardType::Artifact]);
         let creature = TypeSet::of(&[CardType::Creature]);
-        let spell = |types, subtypes, colors, face_down| ManaPayment::Spell { types, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down, x_cost: false };
+        let spell = |types, subtypes, colors, face_down| ManaPayment::Spell { types, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down, x_cost: false };
         let none = ColorSet::NONE;
         assert!(restriction.may_pay(&spell(artifact, SubtypeSet::NONE, none, false)), "a colorless artifact spell");
         assert!(restriction.may_pay(&spell(creature, SubtypeSet::of(&[Subtype::Eldrazi]), none, false)), "a colorless Eldrazi spell");
@@ -5318,7 +5326,7 @@ mod tests {
             legendary,
             mana_value: 3,
             x: x_cost,
-            from,
+            from, own_card: true,
             commander,
             card: ObjectId::NONE,
             face_down,
@@ -5364,6 +5372,24 @@ mod tests {
         assert_ne!(restriction, ManaRestriction::ARTIFACT_SPELLS);
     }
 
+    /// "Can't be spent to cast spells from your hand" (Heartwood Crafter) and "only to cast a spell from anywhere other than your
+    /// hand" (Mm'menon, the Right Hand; CR 106.6): both refuse a spell cast from the payer's own hand and allow one cast from
+    /// another player's (CR 109.5, 400.3: Sen Triplets) or from any other zone; only the first pays for what is no spell.
+    #[test]
+    fn your_hand_is_the_payers_own_and_only_one_of_the_two_pays_for_abilities() {
+        let spell = |from, own_card| ManaPayment::Spell { types: TypeSet::of(&[CardType::Artifact]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        let ability = ManaPayment::Ability { source: TypeSet::of(&[CardType::Artifact]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, x_cost: false };
+        for (restriction, not_spells) in [(ManaRestriction::NOT_SPELLS_FROM_HAND, true), (ManaRestriction::SPELLS_NOT_FROM_HAND, false)] {
+            assert!(!restriction.may_pay(&spell(ZoneKind::Hand, true)));
+            assert!(restriction.may_pay(&spell(ZoneKind::Hand, false)));
+            assert!(restriction.may_pay(&spell(ZoneKind::Library, true)) && restriction.may_pay(&spell(ZoneKind::Exile, true)));
+            for other in [ability, ManaPayment::OTHER, ManaPayment::UnlockDoor] {
+                assert_eq!(restriction.may_pay(&other), not_spells, "{other:?}");
+            }
+            assert_eq!(ManaRestriction::parse([restriction.name().as_str()].into_iter()), Some(restriction));
+        }
+    }
+
     /// "Abilities of [type]s" are a permanent's only (CR 109.2), "abilities of [type] sources" a source's in any zone (CR
     /// 109.2c): a creature card's cycling in the hand is paid by Gwenna's mana, not by Castle Garenbrig's (its ruling), nor
     /// Soldevi Machinist's by an artifact card's unearth, nor Smokebraider's by an Elemental card's.
@@ -5373,7 +5399,7 @@ mod tests {
         let artifact = TypeSet::of(&[CardType::Artifact]);
         let elemental = || SubtypeSet::of(&[Subtype::Elemental]);
         let ability = |source, subtypes, on_battlefield| ManaPayment::Ability { source, subtypes, colors: ColorSet::NONE, on_battlefield, equip: false, class_level: false, x_cost: false };
-        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
         let castle = ManaRestriction::CREATURE_SPELLS_OR_ABILITIES_OF_CREATURES;
         assert!(castle.may_pay(&spell(creature)));
         assert!(!castle.may_pay(&spell(artifact)));
