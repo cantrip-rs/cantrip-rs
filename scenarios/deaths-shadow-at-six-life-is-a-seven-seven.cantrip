@@ -1,0 +1,28 @@
+# Death's Shadow {B}, 13/13: "This creature gets -X/-X, where X is your life total." At 6 life X is 6, so the Shadow resolves as a
+# 7/7 and survives; the printed 13/13 is the base the subtraction reduces, not the answer.
+
+[Life]
+Bot1: 6
+
+[Bot1 Deck]
+Swamp
+Death's Shadow
+Swamp x18
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Death's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Life = 6
+Bot1.Battlefield.Death's Shadow.Power = 7
+Bot1.Battlefield.Death's Shadow.Toughness = 7
