@@ -1,0 +1,48 @@
+# Sliptide Serpent is a 4/4: Bot2's Lightning Bolt, cast in Bot1's turn 3 after the Serpent resolved, deals 3 and the Serpent survives.
+# Its ability is not used, so it stays on the battlefield with Mox Sapphire and the two Islands; Black Lotus is in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sliptide Serpent
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sliptide Serpent.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sliptide Serpent)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mox Sapphire; Island; Island; Sliptide Serpent
+Bot2.Graveyard = Lightning Bolt
