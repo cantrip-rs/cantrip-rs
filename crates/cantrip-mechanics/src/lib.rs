@@ -229,6 +229,7 @@ pub mod modular;
 pub mod outlast;
 pub mod increment;
 pub mod ingest;
+pub mod champion;
 pub mod provoke;
 pub mod flanking;
 pub mod rampage;

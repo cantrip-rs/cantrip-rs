@@ -4054,6 +4054,17 @@ pub fn tap_and_stun_then_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     draw(g, item, 1)
 }
 
+/// "Tap all lands target player controls" (CR 701.26a, 101.4): every land the first target controls as the effect is carried
+/// out, tapped together; one already tapped stays tapped. Nothing if the target is no longer legal (CR 608.2b). Mana Short and
+/// Mistbind Clique print it.
+pub fn tap_all_lands_first_target_player_controls(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        let lands: Vec<ObjectId> = g.permanents_of(player).into_iter().filter(|&id| g.chars(id).is(CardType::Land)).collect();
+        g.tap_together(&lands);
+    }
+    Ok(())
+}
+
 /// "Tap all creatures your opponents control" (CR 701.26a, 101.4): every creature each opponent of the resolving item's
 /// controller controls as the effect is carried out, tapped together; an already-tapped one stays tapped. Cryptic Command,
 /// Ultimecia, Temporal Threat and Summon: Alexander (Crystal Fragments' back face) print it.
