@@ -1,0 +1,56 @@
+# Tombfire {B}, sorcery: "Target player exiles all cards with flashback from their graveyard." On turn 2 Bot2 casts Black Lotus,
+# sacrifices it for {U}{U}{U} and casts Think Twice ({1}{U}, flashback {2}{U}); the Lotus and then Think Twice go to Bot2's
+# graveyard. Turn 3 Bot3 does the same. On turn 4 Bot1 casts Tombfire at Bot2 with its Swamp. Think Twice has flashback, so it
+# is exiled; Black Lotus has none and stays. Bot3, which Tombfire did not target, keeps its Think Twice in the graveyard.
+
+[Bot1 Deck]
+Swamp
+Tombfire
+Island x20
+
+[Bot2 Deck]
+Think Twice
+Black Lotus
+Island x20
+
+[Bot3 Deck]
+Think Twice
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Think Twice.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Think Twice.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tombfire.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Black Lotus
+Bot2.Exile.Think Twice.Colors.Count = 1
+Bot3.Graveyard = Think Twice; Black Lotus
+Bot1.Graveyard = Tombfire
