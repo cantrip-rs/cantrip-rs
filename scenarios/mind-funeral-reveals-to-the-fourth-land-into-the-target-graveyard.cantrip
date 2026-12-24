@@ -1,0 +1,65 @@
+# Mind Funeral {1}{U}{B}, sorcery: "Target opponent reveals cards from the top of their library until four land cards are
+# revealed. That player puts all cards revealed this way into their graveyard." Bot1 pays with Island (blue) and Black Lotus
+# (black, three mana), leaving one black mana. Bot2's library, after its turn-2 draw, reveals Grizzly Bears, Island, Forest,
+# Grizzly Bears, Plains, Mountain (the fourth land) and stops there; the next card, Island, stays on top. Bot3, not targeted,
+# keeps its library and its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Mind Funeral
+Mountain x20
+
+[Bot2 Deck]
+Swamp x8
+Grizzly Bears
+Island
+Forest
+Grizzly Bears
+Plains
+Mountain
+Island
+Mountain x20
+
+[Bot3 Deck]
+Swamp x8
+Grizzly Bears
+Island
+Forest
+Grizzly Bears
+Plains
+Mountain
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mind Funeral.Cast(Bot2)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 6
+Bot2.Library.Top = Island
+Bot3.Graveyard.Count = 0
+Bot1.Graveyard = Mind Funeral; Black Lotus

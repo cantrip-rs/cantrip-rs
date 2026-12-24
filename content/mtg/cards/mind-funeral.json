@@ -1,0 +1,6 @@
+{
+  "name": "Mind Funeral",
+  "manaCost": "{1}{U}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent reveals cards from the top of their library until four land cards are revealed. That player puts all cards revealed this way into their graveyard."
+}
