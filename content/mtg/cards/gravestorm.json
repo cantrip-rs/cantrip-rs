@@ -1,0 +1,6 @@
+{
+  "name": "Gravestorm",
+  "manaCost": "{B}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, target opponent may exile a card from their graveyard. If that player doesn't, you may draw a card."
+}
