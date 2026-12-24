@@ -1,0 +1,36 @@
+# Rubblebelt Raiders: attacking alone, it is the one attacking creature you control, so it gets one +1/+1 counter and hits for 4 (Bot2 20 -> 16).
+
+[Bot1 Deck]
+Black Lotus
+Rubblebelt Raiders
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Rubblebelt Raiders.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rubblebelt Raiders > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Rubblebelt Raiders.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Rubblebelt Raiders.Power = 4
+Bot1.Battlefield.Grizzly Bears = (absent)

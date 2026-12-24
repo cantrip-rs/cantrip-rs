@@ -1,0 +1,42 @@
+# Rubblebelt Raiders: with Grizzly Bears attacking alongside, two creatures you control attack, so Raiders gets two counters (5/5); Memnite stays home and is not counted. Bears is not given a counter and deals 2 (Bot2 20 -> 13).
+
+[Bot1 Deck]
+Black Lotus
+Rubblebelt Raiders
+Grizzly Bears
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Rubblebelt Raiders.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Memnite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Rubblebelt Raiders > Bot2; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Rubblebelt Raiders.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Rubblebelt Raiders.Power = 5
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
