@@ -1,0 +1,35 @@
+# Zabaz, the Glimmerwasp has no flying of its own; {W} gives it until end of turn, and Bot2's Memnite, without flying or reach, can't block it. Its 1 damage is dealt, and on turn 4
+# it has no flying.
+
+[Bot1 Deck]
+Mox Pearl
+Zabaz, the Glimmerwasp
+Island x12
+
+[Bot2 Deck]
+Memnite
+Swamp x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zabaz, the Glimmerwasp.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Zabaz, the Glimmerwasp.Keywords = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Zabaz, the Glimmerwasp.Activate(Ability: flying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zabaz, the Glimmerwasp.Keywords = Flying
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zabaz, the Glimmerwasp > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Zabaz, the Glimmerwasp.Keywords = (absent)

@@ -1,0 +1,8 @@
+{
+  "name": "Zabaz, the Glimmerwasp",
+  "manaCost": "{1}",
+  "type": "Legendary Artifact Creature — Insect",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Modular 1\nIf a modular triggered ability would put one or more +1/+1 counters on a creature you control, that many plus one +1/+1 counters are put on it instead.\n{R}: Destroy target artifact you control.\n{W}: Zabaz gains flying until end of turn."
+}

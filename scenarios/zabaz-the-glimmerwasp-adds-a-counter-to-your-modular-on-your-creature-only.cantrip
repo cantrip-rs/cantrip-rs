@@ -1,0 +1,57 @@
+# Zabaz, the Glimmerwasp adds one to the +1/+1 counters a modular ability puts "on a creature you control". Bot2 bolts Bot1's two Arcbound Workers, each with one counter:
+# the first's ability puts two on Bot1's Ornithopter, the second's just one on Bot2's Memnite.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Zabaz, the Glimmerwasp
+Arcbound Worker x2
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Memnite
+Lightning Bolt x2
+Swamp x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zabaz, the Glimmerwasp.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arcbound Worker.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Arcbound Worker.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Zabaz, the Glimmerwasp.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Arcbound Worker#2.Counters.PlusOnePlusOne = 1
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Arcbound Worker#1)
+Bot1.Target(Ornithopter)
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Arcbound Worker)
+Bot1.Target(Memnite)
+Bot2.Pass
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Zabaz, the Glimmerwasp.Counters.PlusOnePlusOne = 1
