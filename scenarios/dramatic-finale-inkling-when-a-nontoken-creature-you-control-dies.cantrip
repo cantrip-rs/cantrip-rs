@@ -1,0 +1,48 @@
+# Dramatic Finale ({W/B}{W/B}{W/B}{W/B}): "Creature tokens you control get +1/+1." "Whenever one or more nontoken creatures you control
+# die, create a 2/1 white and black Inkling creature token with flying." Bot1 casts Memnite (cost {0}) and the Finale on turn 1 with
+# Moxen, then on turn 3 Lightning Bolts its own Memnite. The Inkling is 2/1 and the anthem makes it 3/2 (CR 613.4c, 603.10a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Jet
+Mox Ruby
+Dramatic Finale
+Memnite
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Dramatic Finale.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 7
+
+[Expect]
+Bot1.Battlefield.Inkling Token.Token = true
+Bot1.Battlefield.Inkling Token.Power = 3
+Bot1.Battlefield.Inkling Token.Toughness = 2
+Bot1.Battlefield.Inkling Token.Keywords = Flying
