@@ -1,0 +1,43 @@
+# Drown in Filth: "Choose target creature. Mill four cards, then that creature gets -1/-1 until end of turn for each land card in your
+# graveyard." Bot1 casts Brinebarrow Intruder (1/2, {U}) with Mox Sapphire, then Drown in Filth ({B}{G}: Mox Jet and Forest) on it.
+# The top four are Island, Lightning Bolt x3, so one land is milled and the Intruder becomes 0/1 (1/2 with -1/-1). Bot1's
+# library of 13 keeps 9; its graveyard holds four milled cards and Drown in Filth.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Brinebarrow Intruder
+Drown in Filth
+Forest x3
+Island
+Lightning Bolt x3
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brinebarrow Intruder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Drown in Filth.Cast(Bot1.Battlefield.Brinebarrow Intruder)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Brinebarrow Intruder.Power = 0
+Bot1.Battlefield.Brinebarrow Intruder.Toughness = 1
+Bot1.Library.Count = 9
+Bot1.Graveyard.Count = 5

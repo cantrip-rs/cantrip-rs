@@ -1,0 +1,6 @@
+{
+  "name": "Drown in Filth",
+  "manaCost": "{B}{G}",
+  "type": "Sorcery",
+  "oracleText": "Choose target creature. Mill four cards, then that creature gets -1/-1 until end of turn for each land card in your graveyard."
+}
