@@ -1518,6 +1518,30 @@ pub fn you_and_target_player_each_draw(g: &mut dyn Game, item: &StackItem, slot:
     }
 }
 
+/// "You and that player each draw `n` cards" (CR 121.1, 121.2c, 608.2c): the ability's controller and the player the trigger is
+/// about (`StackItem::subject`), in turn order from the active player, who is not always the controller. When both are one
+/// player, that player draws twice (Diviner Spirit's ruling). Black Widow, Intel Expert prints it for two cards;
+/// `you_and_that_player_each_draw_that_many` is the count of the damage.
+pub fn you_and_that_player_each_draw(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
+    let Some(that_player) = item.subject.player() else { return Ok(()) };
+    if that_player == item.controller {
+        g.draw(that_player, 2 * n);
+        return Ok(());
+    }
+    let players: Vec<PlayerId> = g.state().apnap().filter(|&p| p == item.controller || p == that_player).collect();
+    for player in players {
+        g.draw(player, n);
+    }
+    Ok(())
+}
+
+/// "You and that player each draw that many cards" (CR 121.1, 121.2c, 608.2c): `you_and_that_player_each_draw` for as many as the
+/// damage the trigger's event dealt (`matched_damage_amount`). Xyris, the Writhing Storm, Sergeant John Benton and Diviner
+/// Spirit print it.
+pub fn you_and_that_player_each_draw_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    you_and_that_player_each_draw(g, item, item.matched_damage_amount())
+}
+
 /// "You may discard a card. If you do, draw `n` cards" (CR 701.9, 121.1): the controller chooses a card of their hand to
 /// discard or none; the draw follows a card that was actually discarded, and nothing is asked of an empty hand. Melded
 /// Moxite and Bitter Reunion draw two, Giott, King of the Dwarves and Lorehold, the Historian draw one.
