@@ -1,0 +1,50 @@
+# Bloodthirst X (CR 702.54b): X is the total damage your opponents have been dealt this turn. Earthquake deals 1 damage
+# to each of three players; Bot2 then concedes. Petrified Wood-Kin enters with two +1/+1 counters: one for Bot2, who has
+# left (CR 800.4i), one for Bot3, and none for Bot1's own damage.
+
+[Bot1 Deck]
+Gleemox x6
+Black Lotus
+Earthquake
+Petrified Wood-Kin
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Earthquake.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 19
+? Bot2.Life = 19
+? Bot3.Life = 19
+Bot2.Concede
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Petrified Wood-Kin.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Petrified Wood-Kin.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Petrified Wood-Kin.Power = 5
+Bot1.Battlefield.Petrified Wood-Kin.Toughness = 5
