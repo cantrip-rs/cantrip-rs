@@ -1,0 +1,25 @@
+# Cunning Wish with only a sorcery outside the game (Duress): no instant is offered, nothing comes into hand, and Cunning Wish is
+# still exiled as it resolves.
+
+[Bot1 Deck]
+Cunning Wish
+Black Lotus
+Island x20
+
+[Bot1 Sideboard]
+Duress
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Cunning Wish.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Sideboard = Duress
+Exile = Cunning Wish
+Stack.Count = 0
