@@ -1,0 +1,85 @@
+# Vaevictis Asmadi, the Dire: "for each player, choose target permanent that player controls". Bot1 must choose one of its own permanents
+# and one of each opponent's (CR 601.2c): each choice refuses another player's permanent, and none may be left out. All three are
+# sacrificed; then each player reveals the top card of their library. Bot1's Forest and Bot2's Ornithopter are permanent cards and enter,
+# each under its owner's control; Bot3's Lightning Bolt is not and stays on top. This all happens as attackers are declared, so the
+# Ornithopter may block Vaevictis (ruling).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Vaevictis Asmadi, the Dire
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Sol Ring
+Mountain
+Island x5
+Island
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vaevictis Asmadi, the Dire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Sol Ring.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Vaevictis Asmadi, the Dire > Bot2)
+! Bot1.Target(Count: 0)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+! Bot1.Target(Count: 0)
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+! Bot1.Target(Bot3.Battlefield.Sol Ring)
+Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Count: 0)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot3.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard = Mox Jet; Black Lotus
+? Bot2.Graveyard = Memnite
+? Bot3.Graveyard = Mountain
+? Bot1.Battlefield = Forest; Mox Emerald; Mox Ruby; Vaevictis Asmadi, the Dire
+? Bot2.Battlefield = Island; Ornithopter
+? Bot3.Battlefield = Sol Ring
+? Bot3.Revealed = Lightning Bolt
+? Bot3.Library.Count = 21
+Bot2.Block(Ornithopter > Vaevictis Asmadi, the Dire)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter; Memnite
+Bot1.Battlefield.Forest.Tapped = false
