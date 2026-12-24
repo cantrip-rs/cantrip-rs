@@ -1,0 +1,51 @@
+# Whirler Rogue, "Tap two untapped artifacts you control: Target creature can't be blocked this turn." The cost has
+# no tap symbol, so a Memnite and an Ornithopter cast this turn can be tapped for it (CR 302.6). Phyrexian Walker
+# can't block the Rogue, and Bot2 goes 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Whirler Rogue
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Whirler Rogue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Whirler Rogue.Activate(Bot1.Battlefield.Whirler Rogue)
+Bot1.Choose(Memnite; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Thopter Token#1.Tapped = false
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Whirler Rogue > Bot2)
+! Bot2.Block(Phyrexian Walker > Whirler Rogue)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
