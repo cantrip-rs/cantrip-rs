@@ -1,0 +1,48 @@
+# Righteous Aura ({1}{W}): its {W}, Pay 2 life ability is activated on Bot2's turn 4 while Bot2's Shock is on the stack,
+# the Aura chooses Shock as the source, and Shock's 2 damage to Bot1 is prevented. Bot1 pays 2 life for the ability, so it
+# ends at 18 and Bot2 stays at 20 (CR 118.3, 609.7a, 615.8).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Righteous Aura
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Righteous Aura.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Righteous Aura.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Prevented = 2 Shock > Bot1 by Righteous Aura

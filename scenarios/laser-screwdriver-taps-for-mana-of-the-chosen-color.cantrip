@@ -1,0 +1,33 @@
+# Laser Screwdriver: "{T}: Add one mana of any color." (CR 106.1b, 605.1a). Turn 1 Bot1 casts Black Lotus, taps it for three red mana
+# to cast the Screwdriver (cost {3}). On turn 3 the Screwdriver taps for blue, and Bot1's pool holds exactly one {U}.
+
+[Bot1 Deck]
+Black Lotus
+Laser Screwdriver
+Plains
+Island
+Mountain
+Mountain
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Laser Screwdriver.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Laser Screwdriver.Activate(Ability: Add; Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Laser Screwdriver.Tapped = true
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Black Lotus

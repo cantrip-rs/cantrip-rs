@@ -1,0 +1,67 @@
+# Chancellor of the Annex, cast for {4}{W}{W}{W} and not revealed, taxes every spell an opponent
+# casts: Bot2 pays {1} for Memnite and can't for Ornithopter. Its controller's own Ornithopter is free. It is a 5/6 flyer that
+# Memnite can't block.
+
+[Bot1 Deck]
+Chancellor of the Annex
+Black Lotus
+Black Lotus
+Mox Pearl
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Decline
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chancellor of the Annex.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+? Stack = Chancellor of the Annex; Memnite
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+? Stack = Chancellor of the Annex; Ornithopter
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+? Stack = Ornithopter
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Chancellor of the Annex)
+! Bot2.Block(Memnite > Chancellor of the Annex)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Island; Memnite
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield = Chancellor of the Annex; Mox Pearl; Ornithopter
+Bot1.Battlefield.Chancellor of the Annex.Toughness = 6
+Bot2.Life = 15

@@ -1,0 +1,77 @@
+# Sensei Golden-Tail: "{1}{W}, {T}: Put a training counter on target creature. That creature gains bushido 1 and becomes a
+# Samurai in addition to its other creature types. Activate only as a sorcery." Not in the upkeep (CR 602.5d); in the main
+# phase, from {W}{G}{G}, it leaves {G}. The change has no duration (CR 611.2a): Vampire Hexmage takes the counter off on
+# turn 5, and on turn 6 Bot1's Grizzly Bears still trigger as they block Gray Ogre: a 3/3 that kills the 2/2 and lives.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Sensei Golden-Tail
+Grizzly Bears
+Vampire Hexmage
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gray Ogre
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sensei Golden-Tail.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Sensei Golden-Tail.Activate(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Sensei Golden-Tail.Activate(Grizzly Bears)
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Sensei Golden-Tail.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.Training = 1
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Samurai
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.Training = (absent)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Gray Ogre > Bot1)
+Bot1.Block(Grizzly Bears > Gray Ogre)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Gray Ogre
+Bot1.Battlefield.Grizzly Bears.Damage = 2
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Samurai

@@ -1,0 +1,40 @@
+# Research the Deep draws the last card of Bot1's library, so Bot1's library is empty when the clash happens. An empty library reveals
+# nothing and loses to any revealed card (CR 701.30), so Bot1 loses to Bot2's Shock and the spell goes to the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Research the Deep
+Island
+Island
+Island
+Island
+Grizzly Bears
+
+[Bot2 Deck]
+Island x7
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Research the Deep.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 0
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot2.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Island; Island; Island; Island
+Bot1.Graveyard = Research the Deep
+Bot1.Library.Count = 0
+Bot2.Library = Swamp; Shock

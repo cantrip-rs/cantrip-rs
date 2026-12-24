@@ -1,0 +1,11 @@
+{
+  "name": "Esperzoa",
+  "manaCost": "{2}{U}",
+  "type": "Artifact Creature — Jellyfish",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nAt the beginning of your upkeep, return an artifact you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

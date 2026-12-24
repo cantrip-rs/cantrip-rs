@@ -1,0 +1,63 @@
+# Artificial Evolution changes Samurai to Goblin in Iizuka's text (CR 612.1), its type line too: "{2}{R}, Sacrifice a
+# Goblin: Goblin creatures you control gain double strike". Jade Avenger, a Samurai, can't be sacrificed for it and gains
+# nothing; one Raging Goblin is sacrificed, and the other and Iizuka gain double strike.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Iizuka the Ruthless
+Raging Goblin
+Raging Goblin
+Jade Avenger
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Iizuka the Ruthless.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Jade Avenger.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Iizuka the Ruthless)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Samurai)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Iizuka the Ruthless.Activate
+! Bot1.Choose(Jade Avenger)
+Bot1.Choose(Raging Goblin#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Raging Goblin; Artificial Evolution
+Bot1.Battlefield.Raging Goblin.Keywords = DoubleStrike; Haste
+Bot1.Battlefield.Iizuka the Ruthless.Keywords = DoubleStrike
+Bot1.Battlefield.Jade Avenger.Keywords = (absent)

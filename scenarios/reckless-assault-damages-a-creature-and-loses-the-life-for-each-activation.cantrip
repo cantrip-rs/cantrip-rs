@@ -1,0 +1,43 @@
+# Reckless Assault, "{1}, Pay 2 life: This enchantment deals 1 damage to any target": the life is part of the cost (CR
+# 118.3, 119.4), paid as each activation is made. Bot1 targets Bot2's Yoked Ox (0/4) twice: 4 life paid before either
+# resolves, 2 damage after both.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Reckless Assault
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reckless Assault.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Reckless Assault.Activate(Bot2.Battlefield.Yoked Ox)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Reckless Assault.Activate(Bot2.Battlefield.Yoked Ox)
+? Bot1.Life = 16
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Yoked Ox.Damage = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 2
+Bot1.Life = 16
+Bot2.Life = 20

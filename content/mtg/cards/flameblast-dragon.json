@@ -1,0 +1,11 @@
+{
+  "name": "Flameblast Dragon",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target.",
+  "keywords": [
+    "Flying"
+  ]
+}

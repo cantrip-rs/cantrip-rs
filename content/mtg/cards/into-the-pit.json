@@ -1,0 +1,6 @@
+{
+  "name": "Into the Pit",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "You may look at the top card of your library any time.\nYou may cast spells from the top of your library by sacrificing a nonland permanent in addition to paying their other costs."
+}

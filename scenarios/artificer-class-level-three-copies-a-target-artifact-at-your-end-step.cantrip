@@ -1,0 +1,67 @@
+# Artificer Class at level 3 (CR 717.2a): on turn 3 Island and a Swamp pay for level 2 (Sol Ring comes to hand from the trigger). On turn 5
+# Black Lotus is made blue for three mana, and Island, Mox Ruby and a Swamp pay the other three, so {5}{U} is paid exactly. Black Lotus is
+# sacrificed, so Mox Ruby is the only artifact left at your end step: a token copy of Mox Ruby is made (Mox Ruby#2 on the battlefield).
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Artificer Class
+Black Lotus
+Swamp
+Swamp
+Swamp
+Swamp
+Sol Ring
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificer Class.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Artificer Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Artificer Class.ClassLevel = 2
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Artificer Class.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Artificer Class.ClassLevel = 3
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Artificer Class.ClassLevel = 3
+Bot1.Battlefield.Mox Ruby#2.Types = Artifact
+Bot1.Battlefield.Count = 6

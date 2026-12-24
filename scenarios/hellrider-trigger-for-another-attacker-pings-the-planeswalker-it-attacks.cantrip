@@ -1,0 +1,40 @@
+# Hellrider's trigger reads the creature that attacked, not Hellrider: Goblin Javelineer attacks Karn, Scion of Urza and Hellrider attacks Bot2.
+# The Goblin's attack deals 1 to Karn (5 to 4), Hellrider's own attack deals 1 to Bot2, and combat adds 1 to Karn and 3 to Bot2: Karn is at 3
+# and Bot2 at 16 (CR 508.5, 120.3, 120.3c).
+[Bot1 Deck]
+Black Lotus
+Mountain
+Hellrider
+Goblin Javelineer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Karn, Scion of Urza
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hellrider.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Javelineer.Cast
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Hellrider > Bot2; Goblin Javelineer > Bot2.Battlefield.Karn, Scion of Urza)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 3

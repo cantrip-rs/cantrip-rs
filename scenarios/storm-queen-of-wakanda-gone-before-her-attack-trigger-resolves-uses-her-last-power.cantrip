@@ -1,0 +1,65 @@
+# Storm, Queen of Wakanda attacks with Memnite (1/1) and Ornithopter (0/2) and targets Memnite. With the trigger on the stack Bot1
+# casts Giant Growth on Storm (7/8) and then Bot2 returns her to hand with Unsummon. X is her power as she last was on the
+# battlefield, 7, not her printed 4 (CR 608.2h), so Memnite is 8/1 with flying: Bot2's own Memnite can't block it, and Bot2 takes
+# 8 (20 to 12).
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Ornithopter
+Storm, Queen of Wakanda
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Storm, Queen of Wakanda.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Storm, Queen of Wakanda > Bot2; Memnite > Bot2; Ornithopter > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Storm, Queen of Wakanda)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Storm, Queen of Wakanda.Power = 7
+Bot1.Pass
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Storm, Queen of Wakanda)
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 8
+! Bot2.Block(Memnite > Bot1.Battlefield.Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12

@@ -1,0 +1,8 @@
+{
+  "name": "Khenra Eternal",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Jackal Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Afflict 1 (Whenever this creature becomes blocked, defending player loses 1 life.)"
+}

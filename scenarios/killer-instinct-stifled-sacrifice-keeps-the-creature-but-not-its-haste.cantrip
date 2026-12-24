@@ -1,0 +1,57 @@
+# Killer Instinct: "That creature gains haste until end of turn. Sacrifice it at the beginning of the next end step." The
+# turn-3 upkeep puts Juggernaut onto the battlefield and it attacks at once (Bot2 15). Bot1 counters the sacrifice with
+# Stifle in the end step. The delayed ability is gone for good (CR 603.7b), so Juggernaut is still there on turn 4, and
+# haste ended with turn 3.
+
+[Bot1 Deck]
+Killer Instinct
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain
+Juggernaut
+Stifle
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Killer Instinct.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Juggernaut.Keywords = Haste
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Juggernaut > Bot2)
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stifle.Cast(Stack.Killer Instinct)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Juggernaut.Power = 5
+Bot1.Battlefield.Juggernaut.Keywords = (absent)
+Bot1.Graveyard = Stifle

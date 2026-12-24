@@ -1,0 +1,55 @@
+# Chancellor of the Forge, cast for {4}{R}{R}{R}, enters: X is the creatures Bot1 controls, itself and Memnite, so two Goblins; Mox
+# Ruby is no creature, and Bot2's Memnite and Ornithopter don't count. The Goblins have haste and attack at once. Kept hidden before
+# the game, it made none in the first upkeep.
+
+[Bot1 Deck]
+Chancellor of the Forge
+Black Lotus
+Black Lotus
+Mox Ruby
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Decline
+[T1 Bot1.Upkeep]
+? Stack.Count = 0
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chancellor of the Forge.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Chancellor of the Forge; Memnite; Mox Ruby; Phyrexian Goblin Token; Phyrexian Goblin Token
+Bot1.Attack(Phyrexian Goblin Token#1; Phyrexian Goblin Token#2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Chancellor of the Forge.Power = 5
+Bot1.Battlefield.Chancellor of the Forge.Toughness = 5

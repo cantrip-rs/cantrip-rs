@@ -1,0 +1,50 @@
+# Bogardan Hellkite has flying: Bot1 flashes it in at Bot2's end step on turn 2 (its 5 divided damage hits Bot2, 20 -> 15). On turn 3
+# the Hellkite attacks; Bot2's Grizzly Bears (cast on turn 2 off Bot2's own Black Lotus) cannot block a flyer, so the refused block
+# holds and the Hellkite's 5 damage takes Bot2 from 15 to 10. A break that removes flying lets the Bears block.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Bogardan Hellkite
+Mountain
+Mountain x13
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bogardan Hellkite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Divide(Bot2: 5)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bogardan Hellkite > Bot2)
+! Bot2.Block(Grizzly Bears > Bogardan Hellkite)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 10

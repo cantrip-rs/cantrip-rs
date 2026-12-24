@@ -1,0 +1,43 @@
+# Overwhelmed Archivist (front face, 3/2 for {2}{U}): "When this creature enters, draw a card, then discard a card." (CR 603, 701.9, 121.1).
+# Three Gleemox are cast and made blue to pay {2}{U}. The hand then holds Mountain, Plains and Island; the ETB draws the Forest and Bot1
+# chooses the Plains to discard, so the hand ends as Forest, Island, Mountain and the Plains is in the graveyard.
+
+[Bot1 Deck]
+Gleemox x3
+Overwhelmed Archivist
+Mountain
+Plains
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Overwhelmed Archivist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Overwhelmed Archivist.Power = 3
+Bot1.Battlefield.Overwhelmed Archivist.Toughness = 2
+Bot1.Hand = Forest; Island; Mountain
+Bot1.Graveyard = Plains

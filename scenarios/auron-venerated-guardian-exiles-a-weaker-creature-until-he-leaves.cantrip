@@ -1,0 +1,70 @@
+# Auron attacks without tapping (vigilance) and gets a +1/+1 counter, so his power is 3 as the target of the second
+# ability is chosen: Hill Giant (power 3) is refused, as is Bot1's own Memnite; Crimson Kobolds would be legal, and Savannah Lions (power 2) is exiled.
+# On turn 4 Bot2 returns Auron to his owner's hand and the Lions come back (CR 610.3).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Auron, Venerated Guardian
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Mox Pearl
+Hill Giant
+Savannah Lions
+Crimson Kobolds
+Mox Sapphire
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Auron, Venerated Guardian.Cast
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+? Bot2.Mana =
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+? Bot2.Mana =
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Auron, Venerated Guardian > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Hill Giant)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+? Bot1.Battlefield.Auron, Venerated Guardian.Counters.PlusOnePlusOne = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Savannah Lions
+? Bot1.Battlefield.Auron, Venerated Guardian.Tapped = false
+Bot2.Block()
+[T4 Bot2.Main1]
+? Bot2.Life = 17
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Auron, Venerated Guardian)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Savannah Lions.Power = 2

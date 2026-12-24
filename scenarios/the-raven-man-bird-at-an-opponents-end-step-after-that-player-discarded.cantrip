@@ -1,0 +1,31 @@
+# The Raven Man, "at the beginning of each end step, if a player discarded a card this turn": Bot2 discards two cards to
+# its own Faithless Looting on turn 2, so Bot1 gets one Bird at the end step of Bot2's turn.
+
+[Bot1 Deck]
+The Raven Man
+Mox Jet
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Faithless Looting
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.The Raven Man.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Island; Island)
+? Bot1.Battlefield.Count = 4
+[T3 Bot1.Upkeep]
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Mox Jet; The Raven Man; Bird Token

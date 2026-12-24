@@ -1,0 +1,48 @@
+# Puppet Master, String Puller: "Whenever one or more goaded creatures deal combat damage to one of your opponents, create a Treasure
+# token" (CR 510.2, 603.2c). Turn 7 Puppet Master goads Bot2's Grizzly Bears (until Bot1's next turn, CR 701.15a). On turn 8 that goaded
+# creature must attack a player other than Bot1, so it attacks Bot3 (one of Bot1's opponents) and Bot1 gets a Treasure.
+[Bot1 Deck]
+Black Lotus
+Puppet Master, String Puller
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Bot3 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Grizzly Bears.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Puppet Master, String Puller.Cast
+[T7 Bot1.Main1]
+Bot1.Attack(Puppet Master, String Puller > Bot2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+[T8 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot3)
+[T8 Bot2.CombatDamage]
+? Bot3.Life = 18
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Puppet Master, String Puller; Treasure Token
+
+[Expect]
+Bot1.Battlefield = Puppet Master, String Puller; Treasure Token
+Bot3.Life = 18

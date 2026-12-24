@@ -1,0 +1,96 @@
+# Encore {5}{U}{U} (CR 702.141a), three players: Entomb puts Trove Tracker into Bot1's graveyard. Mox Jet pays for Entomb, and the
+# Moxes Sapphire, Ruby, Pearl and Emerald give four mana of four colours: that is refused, then Black Lotus adds three blue and
+# the encore is paid with all seven. Two hasty tokens attack each opponent. At the next end step both are sacrificed together,
+# and each dying draws Bot1 a card.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island x20
+Trove Tracker
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Trove Tracker)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{U}{R}{G}
+Bot1.Graveyard.Trove Tracker.Activate(Ability: Encore; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Mana = {W}{U}{U}{U}{U}{R}{G}
+Bot1.Graveyard.Trove Tracker.Activate(Ability: Encore)
+? Exile = Trove Tracker
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Trove Tracker#1.Token = true
+? Bot1.Battlefield.Trove Tracker#2.Token = true
+? Bot1.Battlefield.Trove Tracker#3 = (absent)
+? Bot1.Battlefield.Trove Tracker#1.Keywords = Haste
+? Bot1.Battlefield.Trove Tracker#2.Keywords = Haste
+? Bot1.Battlefield.Trove Tracker#1.MustAttack = Bot2
+? Bot1.Battlefield.Trove Tracker#2.MustAttack = Bot3
+? Delayed.Count = 1
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack()
+! Bot1.Attack(Trove Tracker#1 > Bot3)
+Bot1.Attack(Trove Tracker#1 > Bot2; Trove Tracker#2 > Bot3)
+[T1 Bot1.Main2]
+? Bot2.Life = 18
+? Bot3.Life = 18
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Trove Tracker = (absent)
+Bot1.Triggers(Trove Tracker; Trove Tracker)
+? Stack.Count = 2
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+? Bot1.Hand.Count = 3
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Delayed.Count = 0
+Exile = Trove Tracker
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Mox Ruby; Mox Pearl; Mox Emerald
+Bot1.Graveyard = Black Lotus; Entomb

@@ -1,0 +1,8 @@
+{
+  "name": "Surgespanner",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes tapped, you may pay {1}{U}. If you do, return target permanent to its owner's hand."
+}

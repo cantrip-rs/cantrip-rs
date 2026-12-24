@@ -1,0 +1,29 @@
+# Darksteel Relic has indestructible, so it is not destroyed (CR 702.12b) and nobody draws.
+
+[Bot1 Deck]
+Black Lotus
+Acolyte Hybrid
+Mox Pearl
+Mountain x30
+
+[Bot2 Deck]
+Darksteel Relic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Acolyte Hybrid.Cast
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Relic.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Acolyte Hybrid > Bot2)
+Bot1.Target(Bot2.Battlefield.Darksteel Relic)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Darksteel Relic.Types = Artifact
+Bot2.Library.Count = 13
+Bot1.Library.Count = 25

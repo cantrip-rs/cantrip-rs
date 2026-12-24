@@ -1,0 +1,55 @@
+# Knollspine Invocation: both parts of the cost must be paid (CR 118.3). Bot1 holds Murder (mana value 3) and an Island
+# (0) and has three Moxen. X = 3 is paid with all three Moxen and Murder, and deals 3 to Bot2's Yoked Ox (0/4). Then X = 0
+# costs no mana and discards the Island (CR 202.3a): 0 damage, so none is dealt (CR 120.8). With the hand empty nothing
+# can be discarded, whatever X is.
+
+[Bot1 Deck]
+Black Lotus
+Knollspine Invocation
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Murder
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Knollspine Invocation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Knollspine Invocation.Activate(Bot2.Battlefield.Yoked Ox; X: 3)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Yoked Ox.Damage = 3
+Bot1.Battlefield.Knollspine Invocation.Activate(Bot2; X: 0)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Knollspine Invocation.Activate(Bot2; Cost: short)
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 3
+Bot2.Life = 20
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Island; Murder; Black Lotus

@@ -1,0 +1,47 @@
+# Covetous Geist (the Covert Cutpurse's disturb back face, 2/2): "Flying, deathtouch." Entomb's search shuffles the library, and the disturb
+# cost {4}{B} is paid by Black Lotus (three black) and two Gleemox (black) on turn 1. The back face has no enter-the-battlefield ability, so
+# the Cutpurse's destroy trigger does not happen; the Geist is 2/2 with Deathtouch and Flying.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Island
+Island
+Covert Cutpurse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Covert Cutpurse)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Graveyard.Covert Cutpurse.Cast(Ability: Disturb)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Covetous Geist.Power = 2
+Bot1.Battlefield.Covetous Geist.Toughness = 2
+Bot1.Battlefield.Covetous Geist.Keywords = Deathtouch; Flying
+Bot2.Life = 20

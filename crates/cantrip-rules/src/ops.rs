@@ -586,6 +586,10 @@ fn move_together_entering_moves(
         if entry.is_some() && (change.regenerated || change.shielded || change.replaced) {
             cx.record(Event::EntryAttemptFailed { entering: m.id });
         }
+        // Destroyed in another way by the same event, it is still saved.
+        if proposed.destruction() && (change.regenerated || change.shielded || change.replaced) {
+            replace::spared(cx, m.id);
+        }
         // A regeneration shield replaced the destruction (CR 701.19a, 614.8): it never happens (CR 614.6), and the permanent
         // is regenerated instead, once every move is worked out.
         if change.regenerated {
@@ -1036,7 +1040,10 @@ fn move_together_entering_moves(
     // come to stand (what a mana ability did, carried over a take-back, `takeback::placed_event`).
     for player in shuffled {
         let back = (cx.g.log.len() - start) as u32;
-        cx.record(Event::Shuffled { player, with_move: Some(back) });
+        let at = cx.g.log.len();
+        let event = Event::Shuffled { player, with_move: Some(back) };
+        cx.record(event);
+        settle::collect_triggers(cx, &event, None, at);
     }
     // What happens instead of the destructions regeneration shields and shield counters replaced (CR 701.19a, 122.1c): with
     // the moves, so nothing that left in them sees a permanent become tapped or a counter removed (CR 603.10), and what entered
@@ -1420,7 +1427,18 @@ pub fn put_onto_battlefield_face_down(cx: &mut Cx, id: ObjectId, controller: Pla
 /// `put_onto_battlefield_face_down` for several objects at once (CR 110.2a): they enter together, each face down, so each
 /// sees the others enter (CR 603.6a). For each object, the permanent it became, or None if it did not enter face down.
 pub fn put_all_onto_battlefield_face_down(cx: &mut Cx, ids: &[ObjectId], controller: PlayerId, how: FaceDown, tapped: bool) -> R<Vec<Option<ObjectId>>> {
-    let values = Copiable::of(cx.cards().face_down_values(how));
+    put_all_onto_battlefield_face_down_as(cx, ids, controller, cx.cards().face_down_values(how), tapped)
+}
+
+/// `put_onto_battlefield_face_down`, the permanent being face down what the effect says it is (CR 708.2a): `values`, a definition
+/// that is `CardDef::face_down`.
+pub fn put_onto_battlefield_face_down_as(cx: &mut Cx, id: ObjectId, controller: PlayerId, values: CardId) -> R<Option<ObjectId>> {
+    debug_assert!(cx.card(values).face_down, "the characteristics of a face-down permanent");
+    Ok(put_all_onto_battlefield_face_down_as(cx, &[id], controller, values, false)?.first().copied().flatten())
+}
+
+fn put_all_onto_battlefield_face_down_as(cx: &mut Cx, ids: &[ObjectId], controller: PlayerId, values: CardId, tapped: bool) -> R<Vec<Option<ObjectId>>> {
+    let values = Copiable::of(values);
     // CR 708.2b: a face-down permanent can't be turned face down; an object that changed zones is no longer the one
     // chosen (CR 400.7).
     let moving: Vec<(ObjectId, Option<Copiable>)> = ids
@@ -3440,6 +3458,17 @@ pub fn create_token_copies_together_tapped(cx: &mut Cx, copies: &[(Copiable, Pla
     create_tokens_onto(cx, &tokens, tapped, Copies::Each(&values), &[], Words::NONE, None, &[], None)
 }
 
+/// `create_token_copies_together`, each token with the place in `copies` of the one it was created for: "for each opponent,
+/// create a token ... that attacks that opponent" (encore, CR 702.141a) has each token attack its own opponent, however many a
+/// replacement makes of it (CR 614.1a). A token made in place of a copy, or added because of it (Doubling Season's, Divine
+/// Visitation's, Chatterfang's), was created for that place; one an effect adds to the whole event (Quina's Frog) for none
+/// (`replace::token_batch`).
+pub fn create_token_copies_for_each(cx: &mut Cx, copies: &[(Copiable, PlayerId)]) -> R<Vec<(ObjectId, Option<usize>)>> {
+    let tokens: Vec<(CardId, PlayerId)> = copies.iter().map(|&(values, controller)| (values.card, controller)).collect();
+    let values: Vec<Copiable> = copies.iter().map(|&(values, _)| values).collect();
+    create_tokens_placed(cx, &tokens, false, Copies::Each(&values), &[], Words::NONE, None, &[], None)
+}
+
 /// One token for each of `entries`, created together as one instruction (CR 101.4, 111.1) and each entering attacking
 /// what its own entry names (CR 508.4): "for each opponent, create a token ... attacking that player". They are one event,
 /// so what watches tokens entering sees them together (CR 603.2c), and each is attacking as its entry is matched
@@ -3584,9 +3613,12 @@ pub(crate) fn departure_known_of(cx: &mut Cx, id: ObjectId) -> LastKnown {
 /// `departure_known_of` with `id`'s characteristics `chars` already worked out.
 fn departure_known_from(cx: &mut Cx, id: ObjectId, chars: &Chars) -> LastKnown {
     let enchanted = cx.battlefield_source_is_enchanted(id);
+    let modified = Query::is_modified(cx, id);
     let mut row = last_known_from(cx, id, chars);
     row.enchanted = enchanted;
+    row.modified = modified;
     row.suspected = Query::is_suspected(cx, id);
+    row.goaded = !Query::goaders(cx, id).is_empty();
     row
 }
 
@@ -3652,6 +3684,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         protection_players: c.protection_players,
         protection_types: c.protection_card_types(),
         protection_subtypes: c.protection_subtypes,
+        protection_creatures_without: c.protection_creatures_without,
         protection_mana_value: c.protection_mana_value,
         spell: c.spell,
         protection_colored_spells: c.protection_colored_spells,
@@ -3662,7 +3695,10 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         attacking: attacker.is_some(),
         attacked: attacker.unwrap_or(Target::None),
         enchanted: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.enchanted),
+        modified: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.modified),
         suspected: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.suspected),
+        goaded: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.goaded),
+        blocking: cx.s().blockers.contains(&id),
         blocked_creatures,
         blocking_creatures,
         banded_creatures,
@@ -3894,6 +3930,23 @@ fn create_tokens_onto(
     hosts: &[ObjectId],
     defender: Option<AttackEntry<'_>>,
 ) -> R<Vec<ObjectId>> {
+    let created = create_tokens_placed(cx, tokens, tapped, copies, with, words, spell, hosts, defender)?;
+    Ok(created.into_iter().map(|(token, _)| token).collect())
+}
+
+/// `create_tokens_onto`, each token created with the place in `tokens` of the one asked for that it stands for, if any.
+#[allow(clippy::too_many_arguments)]
+fn create_tokens_placed(
+    cx: &mut Cx,
+    tokens: &[(CardId, PlayerId)],
+    tapped: bool,
+    copies: Copies,
+    with: &[(CounterKind, i32)],
+    words: Words,
+    spell: Option<&StackItem>,
+    hosts: &[ObjectId],
+    defender: Option<AttackEntry<'_>>,
+) -> R<Vec<(ObjectId, Option<usize>)>> {
     replace::event(cx, |cx| {
         let created = cx.one_event(|cx| create_tokens_entering(cx, tokens, tapped, copies, with, words, spell, hosts, defender));
         if created.is_err() {
@@ -3914,7 +3967,7 @@ fn create_tokens_entering(
     spell: Option<&StackItem>,
     hosts: &[ObjectId],
     defender: Option<AttackEntry<'_>>,
-) -> R<Vec<ObjectId>> {
+) -> R<Vec<(ObjectId, Option<usize>)>> {
     // No token is created under the control of a player who has left the game (CR 800.4b), who would own it too (CR 111.2,
     // 800.4d): there is no creation of theirs for anything to replace. `asked` is the place of each token that is left.
     let asked: Vec<usize> = (0..tokens.len()).filter(|&i| cx.s().in_game(tokens[i].1)).collect();
@@ -3958,7 +4011,7 @@ fn create_tokens_entering(
     // Tokens entering trigger no look-back ability (CR 603.10a).
     let then = crate::settle::Then::none();
     cx.emit_batch(&events, Some(crate::settle::Before { battlefield: &before, then: &then, seen_by_all: &[] }));
-    Ok(created)
+    Ok(created.into_iter().zip(arriving.iter().map(|token| token.asked)).collect())
 }
 
 /// The tokens `arriving`, worked out, enter the battlefield together (CR 111.1), with what is to be announced of it added to
@@ -4212,10 +4265,15 @@ pub fn copy_card(cx: &mut Cx, card: ObjectId, controller: PlayerId) -> Option<Ob
 /// as a token copy does (`create_token_copies`). None for a player who has left the game, who would own it: an object of
 /// theirs isn't created in any zone (CR 800.4d).
 pub fn copy_card_into(cx: &mut Cx, card: ObjectId, controller: PlayerId, zone: Zone) -> Option<ObjectId> {
+    let values = cantrip_api::Query::copiable_values(&*cx, card);
+    copy_values_into(cx, values, controller, zone)
+}
+
+/// `copy_card_into` for copiable values that are no object's: a card an effect names (CR 707.12).
+pub fn copy_values_into(cx: &mut Cx, values: Copiable, controller: PlayerId, zone: Zone) -> Option<ObjectId> {
     if !cx.s().in_game(controller) {
         return None;
     }
-    let values = cantrip_api::Query::copiable_values(&*cx, card);
     let turn = cx.s().turn.number;
     let timestamp = cx.st().timestamp();
     let mut obj = Obj::new(values.card, controller, zone);
@@ -4297,6 +4355,44 @@ pub fn copy_spell(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: b
 /// starting loyalty X"). They are the copy's from the moment it is created, on the stack and as the token a copy of a
 /// permanent spell becomes (CR 707.10f), and a copy of it copies them (CR 707.9b).
 pub fn copy_spell_as(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: bool, values: Option<Copiable>) -> R<Option<ObjectId>> {
+    copy_spell_with(cx, spell, copier, if new_targets { CopyTargets::MayChooseNew } else { CopyTargets::Same }, values)
+}
+
+/// `copy_spell`, the copy targeting `to` ("copy that spell, and the copy targets the chosen player or permanent"): each target
+/// the spell has is `to` for the copy, and none is chosen. No copy is made where `to` isn't a legal target for each of them, one
+/// instance of "target" can't have it twice (CR 115.3), or the spell has no target.
+pub fn copy_spell_targeting(cx: &mut Cx, spell: ObjectId, copier: PlayerId, to: Target) -> R<Option<ObjectId>> {
+    copy_spell_with(cx, spell, copier, CopyTargets::This(to), None)
+}
+
+/// What the copy of a spell targets (CR 707.10, 707.10c).
+#[derive(Clone, Copy)]
+enum CopyTargets {
+    /// What the spell does.
+    Same,
+    /// Its copier may choose new targets.
+    MayChooseNew,
+    /// This, for each target the spell has.
+    This(Target),
+}
+
+/// The targets of `item`, each one it has changed to `to`, if they are then all legal (CR 115.7a judges a change the same way).
+fn all_targets_changed_to(cx: &Cx, item: &StackItem, to: Target) -> Option<Vec<Target>> {
+    let changed: Vec<Target> = cx.s().targets(item).iter().map(|&t| if t == Target::None { t } else { to }).collect();
+    let of = cx.s().spec_of(item);
+    let chosen: Vec<usize> = (0..changed.len()).filter(|&slot| changed[slot] != Target::None).collect();
+    let asker = crate::resolve::item_targeting_asker(cx, item);
+    let legal = chosen.iter().all(|&slot| {
+        crate::resolve::slot_spec(cx.cards(), cx.s(), item, slot).is_some_and(|(spec, slot_player)| {
+            crate::targets::item_target_candidates(cx, &asker, &spec, &changed[..slot], item, slot_player).contains(&to)
+                && fits_together(cx, item, &changed, slot, &spec, to)
+        })
+    });
+    let distinct = chosen.iter().enumerate().all(|(n, &slot)| chosen[..n].iter().all(|&other| of[other] != of[slot]));
+    (!chosen.is_empty() && legal && distinct).then_some(changed)
+}
+
+fn copy_spell_with(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: CopyTargets, values: Option<Copiable>) -> R<Option<ObjectId>> {
     // A spell that has left the stack is copied as it last was on it (CR 707.10, 608.2h): the copy keeps its targets,
     // X and modes.
     let mut item = match cx.s().stack.iter().position(|i| i.kind == StackKind::Spell && i.object == spell) {
@@ -4366,13 +4462,24 @@ pub fn copy_spell_as(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets
     item.since = cx.g.log.len() as u32;
     // A copy is not cast (CR 707.10).
     item.cast_known = u32::MAX;
-    if new_targets {
-        item = retarget(cx, item, spell, copier)?;
-        // A copier who conceded as they were asked has left the game: the copy is not put onto the stack under their control
-        // (CR 800.4b), and one they would own isn't created (CR 800.4d).
-        if !cx.s().in_game(copier) {
-            cx.st().update_obj(copy, |o| o.zone = Zone::GONE);
-            return Ok(None);
+    match new_targets {
+        CopyTargets::Same => {}
+        CopyTargets::MayChooseNew => {
+            item = retarget(cx, item, spell, copier)?;
+            // A copier who conceded as they were asked has left the game: the copy is not put onto the stack under their control
+            // (CR 800.4b), and one they would own isn't created (CR 800.4d).
+            if !cx.s().in_game(copier) {
+                cx.st().update_obj(copy, |o| o.zone = Zone::GONE);
+                return Ok(None);
+            }
+        }
+        CopyTargets::This(to) => {
+            let Some(changed) = all_targets_changed_to(cx, &item, to) else {
+                cx.st().update_obj(copy, |o| o.zone = Zone::GONE);
+                return Ok(None);
+            };
+            let (of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
+            cx.st().set_item_targets(&mut item, &changed, &of, &shares);
         }
     }
     // The copy is put onto the stack only after its targets are chosen (CR 707.10c).
@@ -5916,22 +6023,27 @@ pub(crate) fn together(cx: &mut Cx, parts: &[(Option<&Doing>, Together)]) -> i32
 }
 
 fn together_at_once(cx: &mut Cx, parts: &[(Option<&Doing>, Together)]) -> R<i32> {
-    let (mut changes, mut discards, mut sacrifices, mut hits) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+    let (mut changes, mut discards, mut leaving, mut hits) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
     let mut more = false;
     for &(by, part) in parts {
         match part {
             Together::Life { player, amount } if amount != 0 => changes.push(LifePart { player, amount: i64::from(amount), paid: false, by }),
             Together::Discard { card } => discards.extend(doing(cx, by, |cx| discard_moves(cx, &[card], &[], false))),
-            Together::Sacrifice { player, permanent } => sacrifices.extend(doing(cx, by, |cx| sacrifice_moves(cx, &[(player, permanent)]))),
+            Together::Sacrifice { player, permanent } => leaving.extend(doing(cx, by, |cx| sacrifice_moves(cx, &[(player, permanent)]))),
+            Together::Destroy { permanent, by_rules } if cx.can_destroy(permanent) => {
+                let to = Zone::graveyard(cx.s().obj(permanent).owner);
+                let reason = if by_rules { ZoneReason::StateBased } else { ZoneReason::Destroy };
+                leaving.push(Moving { reason: Some(reason), destroy: true, ..Moving::to(permanent, to) });
+            }
             // Zero damage is no event (CR 120.8).
             Together::Damage { source, to, amount } if amount != 0 => hits.push((source, to, amount)),
-            Together::Life { .. } | Together::Damage { .. } => {}
+            Together::Life { .. } | Together::Damage { .. } | Together::Destroy { .. } => {}
             _ => more = true,
         }
     }
     let discarding = discards.len();
     let mut moves = discards;
-    moves.append(&mut sacrifices);
+    moves.append(&mut leaving);
     if moves.is_empty() && hits.is_empty() && !more {
         return Ok(life_together(cx, &changes));
     }
@@ -5968,7 +6080,7 @@ fn together_at_once(cx: &mut Cx, parts: &[(Option<&Doing>, Together)]) -> R<i32>
             lost
         } else {
             with.dealt = &dealt;
-            let moved = |part: &Together| matches!(part, Together::Sacrifice { .. } | Together::Discard { .. } | Together::ExileFromTop { .. } | Together::Mill { .. });
+            let moved = |part: &Together| matches!(part, Together::Sacrifice { .. } | Together::Destroy { .. } | Together::Discard { .. } | Together::ExileFromTop { .. } | Together::Mill { .. });
             let (_, seen, lost) = as_one(cx, parts, moved, |cx| move_together_in_event(cx, &moves, ZoneReason::Other, with));
             let events = discarded_events(cx, &moves[..discarding], &seen);
             if !events.is_empty() {

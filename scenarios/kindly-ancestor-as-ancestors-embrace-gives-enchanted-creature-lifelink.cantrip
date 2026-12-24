@@ -1,0 +1,58 @@
+# Kindly Ancestor cast with disturb is Ancestor's Embrace on Memnite: the enchanted creature has lifelink, so its 1 combat damage gains Bot1 1 life.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Memnite
+Entomb
+Disenchant
+Island
+Kindly Ancestor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Kindly Ancestor)
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Graveyard.Kindly Ancestor.Cast(Memnite; Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Life = 21
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19

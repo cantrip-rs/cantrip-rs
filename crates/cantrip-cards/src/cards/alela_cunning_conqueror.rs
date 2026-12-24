@@ -3,12 +3,6 @@ use cantrip_mechanics::triggers::{self, subtype_you_control_deal_combat_damage_t
 use cantrip_mechanics::{goad, lands, targets, tokens};
 use cantrip_oracle as oracle;
 
-/// "Create a 1/1 black Faerie Rogue creature token with flying." (CR 111.1, 701.7a)
-fn create_a_faerie_rogue(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::FAERIE_ROGUE, 1)?;
-    Ok(())
-}
-
 /// "Goad target creature that player controls." (CR 701.15a, 603.3d): the player the Faeries dealt damage to is the trigger's
 /// subject; with no creature of theirs to target the trigger is removed from the stack.
 fn goad_the_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -21,7 +15,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             triggers::FIRST_SPELL_YOU_CAST_DURING_AN_OPPONENTS_TURN,
-            create_a_faerie_rogue,
+            tokens::create_faerie_rogues::<1>,
             "Whenever you cast your first spell during each opponent's turn, create a 1/1 black Faerie Rogue creature token with flying.",
         ),
         triggered(

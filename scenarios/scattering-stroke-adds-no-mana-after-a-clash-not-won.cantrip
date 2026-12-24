@@ -1,0 +1,49 @@
+# Bot1 reveals Plains and Bot2 Shock: Bot1 did not win, so Grizzly Bears is countered and nothing happens at the beginning of Bot1's next
+# main phase.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Scattering Stroke
+Island x2
+Plains x3
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x5
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scattering Stroke.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.Decline
+[T3 Bot1.Main1]
+? Stack.Count = 0
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Scattering Stroke
+Bot2.Graveyard = Grizzly Bears

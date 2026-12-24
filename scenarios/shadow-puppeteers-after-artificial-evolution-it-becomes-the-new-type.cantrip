@@ -1,0 +1,45 @@
+# "Dragon" in Shadow Puppeteers' last ability is a creature type word (CR 612.2). Bot1 changes it to "Goblin" with Artificial
+# Evolution; the attacking token becomes a red Goblin, 4/4, and stays a Faerie Rogue.
+
+[Bot1 Deck]
+Black Lotus x2
+Island
+Shadow Puppeteers
+Mox Sapphire
+Artificial Evolution
+Island x21
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Shadow Puppeteers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Shadow Puppeteers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Faerie Rogue Token#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Faerie Rogue Token#1.Colors = Black; Red
+? Bot1.Battlefield.Faerie Rogue Token#1.Subtypes = Faerie; Goblin; Rogue
+? Bot1.Battlefield.Faerie Rogue Token#1.Power = 4
+? Bot1.Battlefield.Faerie Rogue Token#1.Toughness = 4

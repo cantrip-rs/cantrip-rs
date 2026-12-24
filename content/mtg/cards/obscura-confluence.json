@@ -1,0 +1,6 @@
+{
+  "name": "Obscura Confluence",
+  "manaCost": "{1}{W}{U}{B}",
+  "type": "Instant",
+  "oracleText": "Choose three. You may choose the same mode more than once.\n• Until end of turn, target creature loses all abilities and has base power and toughness 1/1.\n• Target creature connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)\n• Target player returns a creature card from their graveyard to their hand."
+}

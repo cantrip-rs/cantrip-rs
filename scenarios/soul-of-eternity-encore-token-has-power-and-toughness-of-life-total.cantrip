@@ -1,0 +1,63 @@
+# Encore {7}{W}{W} (CR 702.141a), two players: Soul of Eternity goes to Bot1's graveyard on turn 1. On turn 3 Mox Ruby makes one red and
+# Lightning Bolt hits Bot1 itself (life 20 to 17), then three white Black Lotus make nine white mana, exactly the encore cost. The token's
+# characteristic-defining power and toughness are Bot1's life total, 17 (CR 613.4a). It attacks Bot2 for 17 (20 to 3), and Bot1 keeps 17 life.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Entomb
+Black Lotus
+Black Lotus
+Black Lotus
+Lightning Bolt
+Island x2
+Soul of Eternity
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Soul of Eternity)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}{W}{W}{W}{W}{W}{W}
+Bot1.Graveyard.Soul of Eternity.Activate(Ability: Encore)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soul of Eternity.Power = 17
+? Bot1.Battlefield.Soul of Eternity.Toughness = 17
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soul of Eternity > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 3
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 3
+Bot1.Battlefield.Soul of Eternity = (absent)
+Exile = Soul of Eternity

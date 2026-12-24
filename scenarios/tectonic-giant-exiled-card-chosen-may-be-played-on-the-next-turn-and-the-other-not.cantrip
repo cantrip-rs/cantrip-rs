@@ -1,0 +1,45 @@
+# Tectonic Giant attacks on turn 3 and Bot1 chooses the exile mode: Lightning Bolt and Memnite are exiled, and Bot1 chooses the
+# Bolt. On turn 5, Bot1's next turn, Memnite, which was not chosen, may not be cast; the Bolt is cast from exile. Bot2 takes 3
+# in combat and 3 from the Bolt.
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Tectonic Giant
+Mountain x4
+Lightning Bolt
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tectonic Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tectonic Giant > Bot2)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+? Exile = Lightning Bolt; Memnite
+? Bot1.Library.Count = 20
+[T5 Bot1.Main1]
+! Bot1.Exile.Memnite.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Exile = Memnite

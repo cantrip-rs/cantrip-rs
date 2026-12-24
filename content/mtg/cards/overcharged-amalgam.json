@@ -1,0 +1,12 @@
+{
+  "name": "Overcharged Amalgam",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Zombie Horror",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nFlying\nExploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a creature, counter target spell, activated ability, or triggered ability.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

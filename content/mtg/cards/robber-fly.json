@@ -1,0 +1,11 @@
+{
+  "name": "Robber Fly",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature becomes blocked, defending player discards all the cards in their hand, then draws that many cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

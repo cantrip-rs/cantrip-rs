@@ -1,0 +1,54 @@
+# Hollow Specter (2/2 flying) attacks Bot2 on turn 3. Bot2 has cast all eight Memnites it drew, so its hand is empty; no Memnite can
+# block a flyer, so the Specter connects. Bot1 pays {X} = 2, but the damaged player has no card to reveal, so nothing is revealed,
+# nothing is discarded, and Bot2 keeps 0 cards at 18 life (CR 107.3f, 118.12, 701.20a).
+
+[Bot1 Deck]
+Black Lotus
+Hollow Specter
+Swamp x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hollow Specter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Hollow Specter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 0

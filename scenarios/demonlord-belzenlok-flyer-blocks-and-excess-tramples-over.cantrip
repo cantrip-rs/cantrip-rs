@@ -1,0 +1,61 @@
+# Demonlord Belzenlok (6/6 flying, trample) attacks on turn 5. Bot2's Memnite cannot block it because it has flying, so the block is refused. Bot2's
+# The Wasp (1/1 flyer) can block it, and trample assigns 1 damage to the Wasp and the other 5 to Bot2: 20 life becomes 15. Belzenlok's ETB first
+# takes Grizzly Bears (1 damage to Bot1, 20 becomes 19), after the Mountains are exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Demonlord Belzenlok
+Mountain
+Mountain
+Grizzly Bears
+Mountain x12
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+The Wasp, Janet Van Dyne
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.The Wasp, Janet Van Dyne.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Demonlord Belzenlok.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Demonlord Belzenlok > Bot2)
+! Bot2.Block(Memnite > Demonlord Belzenlok)
+Bot2.Block(The Wasp, Janet Van Dyne > Demonlord Belzenlok)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 15

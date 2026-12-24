@@ -1,0 +1,156 @@
+# Hot Pursuit: after the goad ends (Destroy Evil on T14) Grizzly Bears is still suspected but not goaded. Hot Pursuit
+# is gone, so its beginning-of-combat trigger does nothing on T17 even with two lost players; Bears stays with Bot2.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Hot Pursuit
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Grizzly Bears
+Plains
+Destroy Evil
+Forest
+Island x13
+
+[Bot3 Deck]
+Island x20
+
+[Bot4 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot4.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot4.Main1]
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot4.Pass
+[T7 Bot3.Main1]
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot4.Main1]
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot4.Pass
+[T11 Bot3.Main1]
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+[T12 Bot4.Main1]
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Hot Pursuit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+! Bot1.Target(Ornithopter)
+Bot1.Target(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+[T14 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Destroy Evil.Cast
+Bot2.Modes(Destroy target enchantment.)
+Bot2.Target(Hot Pursuit)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot4.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+? Bot2.Battlefield.Grizzly Bears.Suspected = true
+[T15 Bot3.Main1]
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+[T16 Bot4.Main1]
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T17 Bot1.Main1]
+Bot3.Concede
+Bot4.Concede
+Bot1.Pass
+Bot2.Pass
+[T17 Bot1.BeginCombat]
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.Keywords = CantBlock; Menace
+? Bot2.Battlefield.Grizzly Bears.Suspected = true
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)

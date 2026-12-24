@@ -1,0 +1,46 @@
+# Bot1 may target its own Memnite as well as Bot2's. It targets Bot2's, which Bot2 returns to its hand in response: the
+# Grenadiers can still be sacrificed, and the Island, the target that is left, is destroyed (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Goblin Grenadiers
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Memnite
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Grenadiers.Cast
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Grenadiers > Bot2)
+Bot2.Block()
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+? Bot2.Mana =
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Island; Unsummon
+Bot1.Graveyard = Goblin Grenadiers; Black Lotus
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 20

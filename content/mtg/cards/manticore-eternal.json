@@ -1,0 +1,8 @@
+{
+  "name": "Manticore Eternal",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Zombie Manticore",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)\nThis creature attacks each combat if able."
+}

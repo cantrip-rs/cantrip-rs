@@ -1,0 +1,44 @@
+# Rabid Wolverines blocked by two Ornithopters: "becomes blocked by a creature" triggers once for each creature that blocks it
+# (CR 509.3d). The first of the two abilities makes it 5/5 and the second 6/6, and it is 4/4 again on the next turn.
+
+[Bot1 Deck]
+Black Lotus x2
+Forest
+Rabid Wolverines
+Forest x23
+
+[Bot2 Deck]
+Ornithopter x2
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rabid Wolverines.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rabid Wolverines > Bot2)
+Bot2.Block(Ornithopter#1 > Rabid Wolverines; Ornithopter#2 > Rabid Wolverines)
+Bot1.Triggers(Rabid Wolverines; Rabid Wolverines)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rabid Wolverines.Power = 5
+? Bot1.Battlefield.Rabid Wolverines.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rabid Wolverines.Power = 6
+? Bot1.Battlefield.Rabid Wolverines.Toughness = 6
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Rabid Wolverines.Power = 4
+? Bot1.Battlefield.Rabid Wolverines.Toughness = 4

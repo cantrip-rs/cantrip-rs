@@ -1,0 +1,11 @@
+{
+  "name": "Vulturous Aven",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Bird Shaman",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nExploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a creature, you draw two cards and you lose 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

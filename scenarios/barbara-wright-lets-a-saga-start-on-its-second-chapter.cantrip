@@ -1,0 +1,51 @@
+# Amok Time has no read ahead of its own. With Barbara its controller starts it on chapter II: one trigger, 3 life, and no fight
+# (CR 702.155a, 702.155b). After the draw step of turn 5 chapter III is next and the Saga is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Barbara Wright
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Amok Time
+Forest x14
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Barbara Wright.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Amok Time.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(2)
+? Bot1.Battlefield.Amok Time.Counters.Lore = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Barbara Wright; Mox Emerald; Mox Pearl; Mox Ruby
+Bot1.Life = 23

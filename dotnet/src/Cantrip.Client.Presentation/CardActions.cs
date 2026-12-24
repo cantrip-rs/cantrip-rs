@@ -733,6 +733,8 @@ public sealed class CardActions
         ManaSpendFilterView.FaceDownSpellsOrTurningCreaturesFaceUp => "face-down spells and turning creatures face up",
         ManaSpendFilterView.ColorlessSpells => "colorless spells",
         ManaSpendFilterView.Spells => "spells",
+        ManaSpendFilterView.GainingClassLevels => "gaining Class levels",
+        ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels => "instant and sorcery spells and gaining Class levels",
         ManaSpendFilterView.SubtypeCreatureSpellsOrAbilities =>
             $"{Subtypes(subtypes)} creature spells and abilities of {Subtypes(subtypes)} creature sources",
         ManaSpendFilterView.CreatureSpells => "creature spells",
@@ -819,6 +821,8 @@ public sealed class CardActions
             (ManaSpendFilterView.FaceDownSpellsOrTurningCreaturesFaceUp, _) => "face-down spells & turning creatures face up",
             (ManaSpendFilterView.ColorlessSpells, _) => "colorless spells",
             (ManaSpendFilterView.Spells, _) => "spells",
+            (ManaSpendFilterView.GainingClassLevels, _) => "Class levels",
+            (ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels, _) => "instants, sorceries & Class levels",
             (_, ManaSpendEffectView.GainsHaste) => "haste",
             (_, ManaSpendEffectView.CantBeCountered) => "uncounterable",
             _ => "restricted",

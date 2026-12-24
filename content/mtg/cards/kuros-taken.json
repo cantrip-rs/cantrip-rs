@@ -1,0 +1,8 @@
+{
+  "name": "Kuro's Taken",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Rat Samurai",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\n{1}{B}: Regenerate this creature."
+}

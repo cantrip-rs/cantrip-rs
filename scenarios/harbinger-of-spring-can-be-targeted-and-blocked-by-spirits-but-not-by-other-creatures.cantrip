@@ -1,0 +1,75 @@
+# Harbinger of Spring: "Protection from non-Spirit creatures" (CR 702.16b, 702.16f). Fogwalker, a Spirit, may target it with its
+# ability; Flametongue Kavu, a Beast, may not and must take Memnite. As it attacks, Flametongue Kavu can't block it and Fogwalker can,
+# and Fogwalker's 1 damage kills it (CR 702.16e does not prevent it).
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Black Lotus
+Harbinger of Spring
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Fogwalker
+Flametongue Kavu
+Mountain
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harbinger of Spring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Fogwalker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Harbinger of Spring)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Flametongue Kavu.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Target(Harbinger of Spring)
+Bot2.Target(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite = (absent)
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Harbinger of Spring.ProtectionFromCreaturesWithout = Spirit
+Bot1.Attack(Harbinger of Spring > Bot2)
+! Bot2.Block(Flametongue Kavu > Harbinger of Spring)
+Bot2.Block(Fogwalker > Harbinger of Spring)
+[T5 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Graveyard = Harbinger of Spring; Memnite; Black Lotus
+Bot2.Battlefield.Fogwalker.Damage = 2

@@ -1,0 +1,47 @@
+# Fathom Fleet Swordjack attacks Bot2's Karn, Scion of Urza (loyalty 5): its trigger deals damage equal to the two
+# artifacts Bot1 controls to Karn, not to Bot2, leaving 3 loyalty; the combat damage then finishes Karn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Fathom Fleet Swordjack
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Karn, Scion of Urza
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fathom Fleet Swordjack.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fathom Fleet Swordjack > Bot2.Battlefield.Karn, Scion of Urza)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Karn, Scion of Urza; Black Lotus

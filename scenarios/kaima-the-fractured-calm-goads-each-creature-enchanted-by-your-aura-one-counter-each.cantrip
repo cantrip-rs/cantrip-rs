@@ -1,0 +1,74 @@
+# Kaima, the Fractured Calm: "Put a +1/+1 counter on Kaima for each creature goaded this way" (CR 122.1, 701.15a).
+# Turn 1: Bot1 plays a Forest. Turn 2: Bot2 casts Llanowar Elves. Turn 3: Bot1 enchants it with Rancor. Turn 4: Bot2 casts a second Elves.
+# Turn 5: Bot1 enchants that second Elves with its second Rancor. Turn 7: Bot1 casts Kaima; at Bot1's end step both Elves, each enchanted by
+# an Aura Bot1 controls, are goaded for Bot1 and Kaima gets two counters, one for each.
+[Bot1 Deck]
+Forest
+Mountain
+Forest
+Mountain
+Rancor
+Rancor
+Kaima, the Fractured Calm
+Mountain
+Plains x13
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Llanowar Elves
+Llanowar Elves
+Island
+Island
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rancor.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Rancor.Cast(Bot2.Battlefield.Llanowar Elves#2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Kaima, the Fractured Calm.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Llanowar Elves#1.GoadedBy = Bot1
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = Bot1
+? Bot1.Battlefield.Kaima, the Fractured Calm.Counters.PlusOnePlusOne = 2

@@ -1,0 +1,8 @@
+{
+  "name": "Rakdos Firewheeler",
+  "manaCost": "{B}{B}{R}{R}",
+  "type": "Creature — Human Rogue",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, it deals 2 damage to target opponent and 2 damage to up to one target creature or planeswalker."
+}

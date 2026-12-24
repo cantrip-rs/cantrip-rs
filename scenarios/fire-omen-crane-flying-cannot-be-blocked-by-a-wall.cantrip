@@ -1,0 +1,39 @@
+# Flying: Wall of Stone has no reach, so Bot2 cannot declare it as a blocker for Fire-Omen Crane; the refusal is checked. The Crane's attack
+# trigger takes the Wall, its only creature, and 3 combat damage gets through: Bot2 goes from 20 to 17 (CR 702.9b, 509.1b, 115.1).
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Fire-Omen Crane
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Fire-Omen Crane.Cast
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Fire-Omen Crane > Bot2)
+! Bot2.Block(Wall of Stone > Fire-Omen Crane)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

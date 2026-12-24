@@ -1,0 +1,23 @@
+# Revealing is a choice (CR 103.6b): Bot1 keeps Chancellor of the Annex hidden, and Bot2's first spell is free.
+
+[Bot1 Deck]
+Chancellor of the Annex
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Decline
+[T1 Bot1.Main1]
+? Bot1.Revealed = (absent)
+? Delayed.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack = Memnite
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Hand.Count = 7

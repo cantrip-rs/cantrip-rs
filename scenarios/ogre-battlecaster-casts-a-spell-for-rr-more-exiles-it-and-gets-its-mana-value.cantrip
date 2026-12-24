@@ -1,0 +1,58 @@
+# Ogre Battlecaster attacks and targets Volcanic Hammer in Bot1's graveyard. Bot1 pays {1}{R} and {R}{R} more, all four
+# of its mana sources. The ability that triggers as the Hammer is cast resolves first: +2/+0, the Hammer's mana value.
+# The Hammer deals 3 and is exiled instead of going to the graveyard: 20 - 3 - 3 - 5 = 9. The Battlecaster is a 3/3
+# again on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Ogre Battlecaster
+Mountain
+Mox Ruby
+Volcanic Hammer
+Mountain
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Volcanic Hammer.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ogre Battlecaster.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ogre Battlecaster > Bot2)
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Ogre Battlecaster.Power = 5
+? Bot1.Battlefield.Ogre Battlecaster.Toughness = 3
+[T3 Bot1.Main2]
+? Bot2.Life = 9
+? Exile = Volcanic Hammer
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ogre Battlecaster.Power = 3
+Bot1.Graveyard = Black Lotus
+Exile.Count = 1

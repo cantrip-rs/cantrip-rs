@@ -64,6 +64,16 @@ pub fn discard_chosen_from_revealed_hand_of_kind(
     Ok(chosen)
 }
 
+/// "Target [player or opponent] reveals their hand. You choose a card from it. That player discards that card." (CR 701.20a, 701.9a):
+/// any card, a land too, of the first target's hand; nothing if that player is no longer a legal target (CR 608.2b). Nightmare Void
+/// (target player) and He Who Hungers (target opponent) print it.
+pub fn first_target_discards_a_card_you_choose(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        discard_chosen_from_revealed_hand(g, item, player, Purpose::TakeFromHand, |_, _| true)?;
+    }
+    Ok(())
+}
+
 /// `choose_from_revealed_hand_of_kind`, then the cards chosen are exiled (CR 701.13), together: "Target opponent reveals their hand.
 /// You choose [a card of `kind`] from it. Exile that card." Nothing is exiled when nothing was chosen. Cruelclaw's Heist,
 /// Intimidation Tactics and Biting-Palm Ninja print it. The cards exiled.
@@ -344,6 +354,26 @@ pub fn look_at_an_opponents_hand_then_choose_a_name(g: &mut dyn Game, entering: 
     if let Answer::Name(name) = g.ask(you, RequestKind::ChooseName { source, looked_at: hand, suggestion: suggestion.map(|s| s.1), kind: NameKind::ANY })? {
         entering.chosen_card = name;
     }
+    Ok(())
+}
+
+/// "Exile all [the] cards from your hand, then draw that many cards. Until the end of your next turn, you may play cards exiled
+/// this way." The hand leaves together (CR 406.2, 101.4), face up; "that many" is the number of cards that really reached exile
+/// (a replacement may send one elsewhere), and each of those may be played - cast, or played as the land for the turn
+/// (CR 305.1) - until the cleanup step of its controller's next turn (CR 514.2). An empty hand exiles nothing and draws nothing.
+/// Hex Magic and Invasion of Kaldheim print it.
+pub fn exile_your_hand_draw_that_many_and_may_play_the_exiled(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let hand = g.state().zone(Zone::hand(you)).to_vec();
+    let grant = PlayGrant { lands: true, expiry: Expiry::EndOfYourNextTurn, ..PlayGrant::CAST };
+    let mut exiled = 0;
+    for card in g.exile_all(&hand) {
+        if g.obj(card).zone.is(ZoneKind::Exile) {
+            g.allow_play(card, you, grant);
+            exiled += 1;
+        }
+    }
+    g.draw(you, exiled);
     Ok(())
 }
 

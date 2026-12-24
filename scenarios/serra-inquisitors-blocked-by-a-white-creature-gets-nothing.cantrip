@@ -1,0 +1,36 @@
+# Serra Inquisitors blocked by Savannah Lions, which are white and not black: the ability does not trigger and it stays 3/3.
+
+[Bot1 Deck]
+Black Lotus x2
+Plains
+Serra Inquisitors
+Plains x23
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Serra Inquisitors.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Serra Inquisitors > Bot2)
+Bot2.Block(Savannah Lions > Serra Inquisitors)
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Serra Inquisitors.Power = 3
+? Bot1.Battlefield.Serra Inquisitors.Toughness = 3

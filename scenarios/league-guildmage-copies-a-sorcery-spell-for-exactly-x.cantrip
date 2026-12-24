@@ -1,0 +1,45 @@
+# League Guildmage copies a sorcery spell too: Bot1's Boltwave has mana value 1, so X is 1 and the ability costs {1}{R}. Two
+# Boltwaves: 20 to 14.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+League Guildmage
+Boltwave
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.League Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Boltwave.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.League Guildmage.Activate(Ability: {X}{R}; X: 1)
+Bot1.Target(Stack.Boltwave)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.League Guildmage.Tapped = true

@@ -1,0 +1,51 @@
+# Storm (4/5 flying) attacks Bot2 on turn 5. Bot2's Savannah Lions has no flying or reach, so it cannot block her (refused with `!`).
+# Bot2 declares no blockers and takes Storm's 4 (20 to 16). Storm's own flying is what this shows.
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Storm, Queen of Wakanda
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Storm, Queen of Wakanda.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Storm, Queen of Wakanda > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Bot2.Battlefield.Savannah Lions > Bot1.Battlefield.Storm, Queen of Wakanda)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20

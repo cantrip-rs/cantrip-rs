@@ -1,0 +1,46 @@
+# Ghirapur Aether Grid ({2}{R}): "Tap two untapped artifacts you control: This enchantment deals 1 damage to any target."
+# Bot1 casts it on turn 1 with three Moxes. On turn 3 Mox Pearl and Mox Jet are tapped as the cost (not for mana), and 1
+# damage goes to Bot2 (20 - 1 = 19). The enchantment stays on the battlefield (CR 602.2, 118.3, 120.3).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Ghirapur Aether Grid
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ghirapur Aether Grid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ghirapur Aether Grid.Activate(Bot2)
+Bot1.Choose(Mox Pearl; Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Ghirapur Aether Grid.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true

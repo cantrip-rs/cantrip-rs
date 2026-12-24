@@ -1,0 +1,42 @@
+# Lae'zel, Vlaakith's Champion: counters on a player get one more only when you put them "on yourself" (CR 122.1, 614.1a). Each player has a
+# Fynn, the Fangbearer, whose combat damage to a player gives that player two poison counters. Bot1, who controls Lae'zel, gives Bot2 two on
+# turn 5, not three; Bot2 gives Bot1 two on turn 6, not three, for it is not Bot1 who puts them.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Lae'zel, Vlaakith's Champion
+Forest
+Fynn, the Fangbearer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Fynn, the Fangbearer
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lae'zel, Vlaakith's Champion.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Fynn, the Fangbearer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fynn, the Fangbearer.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Fynn, the Fangbearer > Bot2)
+[T6 Bot2.Main1]
+? Bot2.Poison = 2
+Bot2.Attack(Fynn, the Fangbearer > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Poison = 2
+Bot2.Poison = 2

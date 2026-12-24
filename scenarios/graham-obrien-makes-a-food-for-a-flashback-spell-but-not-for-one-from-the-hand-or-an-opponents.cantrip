@@ -1,0 +1,72 @@
+# Graham O'Brien: Faithless Looting cast from the hand makes no Food; cast from the graveyard with flashback it makes one, before it
+# resolves. Bot2's Think Twice cast from its graveyard is not a spell Bot1 cast.
+
+[Bot1 Deck]
+Black Lotus
+Graham O'Brien
+Mox Ruby
+Faithless Looting
+Mountain
+Mountain
+Forest
+Mountain x14
+
+[Bot2 Deck]
+Mox Sapphire
+Think Twice
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Graham O'Brien.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain; Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Think Twice.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack = Faithless Looting
+? Bot1.Battlefield.Food Token.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain; Mountain)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Graveyard.Think Twice.Cast(Ability: Flashback)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Food Token; Graham O'Brien; Mountain; Mountain; Mox Ruby

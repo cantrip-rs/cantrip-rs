@@ -1,0 +1,41 @@
+# Puppet Master, String Puller: "Whenever you attack, goad target creature an opponent controls. It can't block this turn" (CR 508.1m,
+# 701.15a, 509.1b). Bot1 attacks on turn 7 with Puppet Master: the trigger's target is one of its opponents' creatures (Bot1's own
+# creature is refused), Bot2's Grizzly Bears is goaded by Bot1 and cannot block that turn, while Bot3's Grizzly Bears is untouched.
+[Bot1 Deck]
+Black Lotus
+Puppet Master, String Puller
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Bot3 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Grizzly Bears.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Puppet Master, String Puller.Cast
+[T7 Bot1.Main1]
+Bot1.Attack(Puppet Master, String Puller > Bot2)
+! Bot1.Target(Bot1.Battlefield.Puppet Master, String Puller)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+[T7 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Puppet Master, String Puller)
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+Bot3.Battlefield.Grizzly Bears.GoadedBy = (absent)

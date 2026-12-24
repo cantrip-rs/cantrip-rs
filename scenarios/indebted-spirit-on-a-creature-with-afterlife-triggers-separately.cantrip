@@ -1,0 +1,64 @@
+# Seraph of the Scales has afterlife 2 and, enchanted by Indebted Spirit, afterlife 1. Each triggers separately (CR
+# 702.135b): three Spirits.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Seraph of the Scales
+Indebted Spirit
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Murder
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Seraph of the Scales.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Indebted Spirit.Cast(Bot1.Battlefield.Seraph of the Scales; Ability: Bestow)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Seraph of the Scales; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Afterlife 2; Afterlife 1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Indebted Spirit; Mox Emerald; Mox Pearl; Mox Sapphire; Omniscience; Spirit Token; Spirit Token; Spirit Token

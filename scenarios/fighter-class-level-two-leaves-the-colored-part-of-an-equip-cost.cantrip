@@ -1,0 +1,50 @@
+# Level 2 of Fighter Class takes {2} off the generic part of an equip cost only (CR 118.7a): Bladehold War-Whip's equip {3}{R}{W}
+# costs {1}{R}{W} on turn 7: of {C}{C}{R}{W} one colorless is left over.
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Mox Ruby
+Mox Pearl
+Fighter Class
+Memnite
+Plains x6
+Bladehold War-Whip
+Plains x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fighter Class.Cast
+Bot1.Search(Bladehold War-Whip)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Fighter Class.Activate(Ability: Level 2)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bladehold War-Whip.Cast
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Bladehold War-Whip.AttachedTo = Rebel Token
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bladehold War-Whip.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana = {C}
+Bot1.Battlefield.Bladehold War-Whip.AttachedTo = Memnite

@@ -1,0 +1,60 @@
+# Safana, Calimport Cutthroat: three Treasures at the end step, not one, once Bot1 has completed a dungeon (CR 111.10a, 309.7).
+# Undermountain Adventurer on turn 1 takes the initiative (Secret Entrance fetches a Plains). Turn 3 upkeep: Lost Well; turn 5 upkeep: Stash,
+# which makes a Treasure; turn 7 upkeep: Catacombs, which makes a 4/1 Skeleton; turn 9 upkeep: Throne of the Dead Three, the last room,
+# completes the dungeon (the top ten cards hold no creature, so nothing enters). Safana is cast on turn 9 with a Swamp and two Moxen.
+# At turn 9's end step, while Bot1 still has the initiative, Safana makes three Treasures. Battlefield at turn 10: Forest, three Moxen,
+# Undermountain Adventurer, Swamp, the Stash Treasure, the Skeleton, Safana and three Treasures: twelve permanents.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Undermountain Adventurer
+Safana, Calimport Cutthroat
+Swamp
+Plains
+Forest x20
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Undermountain Adventurer.Cast
+Bot1.Search(Plains)
+? Bot1.Dungeon = Undercity: Secret Entrance
+[T3 Bot1.Upkeep]
+Bot1.Modes(Lost Well)
+[T3 Bot1.Main1]
+? Bot1.Dungeon = Undercity: Lost Well
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Upkeep]
+Bot1.Modes(Stash)
+[T5 Bot1.Main1]
+? Bot1.Dungeon = Undercity: Stash
+[T9 Bot1.Main1]
+? Bot1.DungeonsCompleted = 1
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Safana, Calimport Cutthroat.Cast
+Bot1.Pass
+[T10 Bot2.Main1]
+? Initiative = Bot1
+? Bot1.Battlefield.Count = 12
+? Bot1.Battlefield = Forest; Mox Emerald; Mox Pearl; Mox Ruby; Safana, Calimport Cutthroat; Skeleton Token; Swamp; Treasure Token; Treasure Token; Treasure Token; Treasure Token; Undermountain Adventurer
+
+[Expect]
+Turn = 10
+Initiative = Bot1
+Bot1.DungeonsCompleted = 1
+Bot1.Battlefield.Count = 12
+Bot2.Life = 20

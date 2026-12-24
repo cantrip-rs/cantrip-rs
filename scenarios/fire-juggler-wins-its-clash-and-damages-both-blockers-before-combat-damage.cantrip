@@ -1,0 +1,62 @@
+# Two creatures block Fire Juggler (2/2), and it wins its clash: Grizzly Bears (mana value 2) against Island (0). The 4 damage is dealt in the
+# declare blockers step, to each of them: Those Who Serve (2/4) dies before it could deal its 2 combat damage, and Wall of Mist (0/5) has
+# 4 damage marked and lives until combat damage. Bot2's Memnite does not block and is not damaged.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Fire Juggler
+Plains x4
+Grizzly Bears
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Those Who Serve
+Wall of Mist
+Memnite
+Island
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fire Juggler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Those Who Serve.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wall of Mist.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fire Juggler > Bot2)
+Bot2.Block(Those Who Serve > Fire Juggler; Wall of Mist > Fire Juggler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+? Step = Blockers
+? Bot2.Graveyard = Those Who Serve
+? Bot2.Battlefield.Wall of Mist.Damage = 4
+? Bot2.Battlefield.Memnite.Damage = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Fire Juggler.Damage = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Life = 20

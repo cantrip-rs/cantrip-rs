@@ -1,0 +1,47 @@
+# Lunarch Veteran cast with disturb is Luminous Phantom. When the Phantom itself dies it is exiled instead of going to the
+# graveyard (EXILE_INSTEAD_OF_GRAVEYARD), and its leaves trigger does not count itself: Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Gleemox x3
+Entomb
+Lightning Bolt
+Island x3
+Lunarch Veteran
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lunarch Veteran)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Lunarch Veteran.Cast(Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Luminous Phantom)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Exile = Lunarch Veteran

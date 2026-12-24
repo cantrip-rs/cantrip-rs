@@ -1,0 +1,82 @@
+# Tiger Shark, Abyssal Hunter: "{4}{U/B}: Tiger Shark can't be blocked this turn". On turn 3 six mana with neither blue nor
+# black among them do not pay it. On turn 5 five Moxen do, but Tiger Shark stays home. On turn 7 that effect is long over: it
+# attacks, Bot2's Ornithopter blocks it, and Bot2 takes nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Tiger Shark, Abyssal Hunter
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tiger Shark, Abyssal Hunter.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Tiger Shark, Abyssal Hunter.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Tiger Shark, Abyssal Hunter.Activate
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Tiger Shark, Abyssal Hunter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter > Tiger Shark, Abyssal Hunter)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Bot2.Battlefield =
+Bot1.Battlefield.Tiger Shark, Abyssal Hunter.Counters.PlusOnePlusOne = (absent)

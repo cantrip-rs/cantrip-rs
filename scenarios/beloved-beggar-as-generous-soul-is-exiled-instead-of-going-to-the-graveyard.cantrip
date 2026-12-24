@@ -1,0 +1,64 @@
+# Beloved Beggar disturbed for {4}{W}{W} on turn 3 (Black Lotus and three Gleemox make six mana) becomes Generous Soul (4/4 flying vigilance).
+# Two Lightning Bolts on turn 5 (3 + 3 damage) kill it, and its back-face replacement exiles it instead of letting it go to the graveyard
+# (CR 614.1a). The Expect checks the exile under the front name.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Beloved Beggar
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Beloved Beggar)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Graveyard.Beloved Beggar.Cast(Ability: Disturb)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Generous Soul)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Generous Soul)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Generous Soul = (absent)
+Exile = Beloved Beggar

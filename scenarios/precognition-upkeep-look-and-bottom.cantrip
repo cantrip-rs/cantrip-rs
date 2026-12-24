@@ -1,0 +1,49 @@
+# Precognition: "At the beginning of your upkeep, you may look at the top card of target opponent's library. If you do, you may put
+# that card on the bottom of that player's library." Bot1 casts Precognition on turn 1 off four moxen and an Island (five mana). On
+# turn 3 the upkeep trigger targets Bot2, looks at Bot2's top card (a Forest) and puts it on the bottom. Bot2's library keeps its 12 cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Precognition
+Island
+Island x14
+
+[Bot2 Deck]
+Island x7
+Juggernaut
+Forest
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Precognition.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Precognition; Mox Sapphire; Mox Ruby; Mox Jet; Mox Pearl; Island
+Bot2.Library.Count = 12
+Bot2.Library.Top = Island
+Bot1.Looked = Forest

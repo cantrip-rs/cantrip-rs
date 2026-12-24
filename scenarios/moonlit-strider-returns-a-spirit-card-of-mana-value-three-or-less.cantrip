@@ -1,0 +1,82 @@
+# Moonlit Strider {3}{W}, "Soulshift 3" (CR 702.46a). Mana with no white in it does not pay for it. As it dies, the Strider
+# itself (mana value 4), another Spirit card of 4, a card that is no Spirit and one in Bot2's graveyard are refused; Drift of Phantasms, of
+# exactly 3, is chosen over Lantern Kami.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Buried Alive
+Sol Ring
+Mox Ruby
+Mox Emerald
+Moonlit Strider
+Plains
+Drift of Phantasms
+Lantern Kami
+Kami of Old Stone
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Swamp
+Swamp
+Murder
+Island
+Island
+Island
+Island
+Wandering Ones
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Kami of Old Stone; Drift of Phantasms; Lantern Kami)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Wandering Ones)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Moonlit Strider.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Moonlit Strider.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moonlit Strider.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Murder.Cast(Moonlit Strider)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Moonlit Strider)
+! Bot1.Target(Bot1.Graveyard.Kami of Old Stone)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Wandering Ones)
+Bot1.Target(Bot1.Graveyard.Drift of Phantasms)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Hand = Drift of Phantasms
+Bot1.Graveyard.Count = 5

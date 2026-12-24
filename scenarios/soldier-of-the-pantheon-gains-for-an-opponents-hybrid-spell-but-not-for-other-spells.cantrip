@@ -1,0 +1,65 @@
+# Bot2 casts Kitchen Finks ({1}{G/W}{G/W}) with green mana alone: it is green and white, so Bot1 gains 1 life (20 to
+# 21). Bot2's Memnite (colorless) and Shock (red) gain nothing, nor does Bot1's own Watchwolf (green and white).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Soldier of the Pantheon
+Watchwolf
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Kitchen Finks
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Soldier of the Pantheon.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Watchwolf.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot2.Hand.Kitchen Finks.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 22

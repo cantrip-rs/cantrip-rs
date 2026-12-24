@@ -1,0 +1,87 @@
+# Encore {7}{G}{G} (CR 702.141a), three players: Mox Jet pays for Entomb, which puts Jubilation into Bot1's graveyard. Four Black Lotus
+# give twelve green mana: one pays for Llanowar Elves (1/1), and eleven are left: the encore costs nine, leaving exactly {G}{G} in the pool. Each of the two tokens enters with the
+# card's ability: creatures Bot1 controls get +2/+2 and trample, so each trigger pumps the Elves and both tokens. The Elves end at 5/5 and
+# each token at 9/9 with trample; the tokens attack each opponent for 9, and the Elves (summoning sick) do not attack.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Llanowar Elves
+Island
+Jubilation
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Jubilation)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Graveyard.Jubilation.Activate(Ability: Encore)
+? Bot1.Mana = {G}{G}
+? Exile = Jubilation
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Triggers(Jubilation; Jubilation)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Jubilation#1.Token = true
+? Bot1.Battlefield.Jubilation#2.Token = true
+? Bot1.Battlefield.Jubilation#1.Power = 9
+? Bot1.Battlefield.Jubilation#2.Power = 9
+? Bot1.Battlefield.Llanowar Elves.Power = 5
+? Bot1.Battlefield.Jubilation#1.Keywords = Haste; Trample
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Jubilation#1 > Bot2; Jubilation#2 > Bot3)
+[T1 Bot1.Main2]
+? Bot2.Life = 11
+? Bot3.Life = 11
+? Bot1.Battlefield.Llanowar Elves.Toughness = 5
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Jubilation = (absent)
+
+[Expect]
+Exile = Jubilation
+Bot2.Life = 11
+Bot3.Life = 11

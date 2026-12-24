@@ -1,0 +1,69 @@
+# Fork copies Cry of Contrition. The copy makes Bot2 discard and has no card to haunt with (CR 707.10a, 702.55a): no
+# ability triggers. The card resolves after it and haunts Memnite, whose death makes Bot2 discard once more: three in
+# all.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Ornithopter
+Cry of Contrition
+Memnite
+Fork
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cry of Contrition.Cast(Bot2; Ability: Without paying)
+Bot1.Hand.Fork.Cast(Stack.Cry of Contrition; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Stack.Count = 1
+? Bot2.Hand.Count = 5
+? Exile =
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Bot2.Hand.Count = 4
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Cry of Contrition
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand.Count = 3

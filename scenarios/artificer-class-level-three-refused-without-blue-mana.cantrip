@@ -1,0 +1,64 @@
+# Artificer Class at level 3 (CR 717.2a): {5}{U} needs one blue mana. On turn 5 Island's blue is spent on Mind Stone (cost {1} with the
+# first-artifact reduction), then Black Lotus is made black and Swamp, Swamp and Mox Ruby add their mana: six mana with no blue. The
+# level 3 ability is refused.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Artificer Class
+Black Lotus
+Swamp
+Swamp
+Mind Stone
+Swamp
+Sol Ring
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificer Class.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Artificer Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Artificer Class.ClassLevel = 2
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Artificer Class.Activate(Ability: Level 3; Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 6

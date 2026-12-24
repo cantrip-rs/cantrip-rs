@@ -1,0 +1,57 @@
+# Lost in the Woods: "Whenever a creature attacks you or a planeswalker you control", and "that creature" is the one that
+# did. In a three-player game Bot2 attacks Bot3 with Llanowar Elves and Bot1 with Grizzly Bears. One card is revealed, a
+# Forest: it goes to the bottom, so the Island under it is on top and not the Mountain after that. The Bears are removed
+# from combat and Bot1 keeps 20 life; the Elves deal 1 to Bot3.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Lost in the Woods
+Swamp x5
+Forest
+Island
+Mountain x9
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Island x15
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lost in the Woods.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot2.BeginCombat]
+Bot2.Attack(Llanowar Elves > Bot3; Grizzly Bears > Bot1)
+? Stack.Count = 1
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot3.Life = 19
+Bot1.Revealed = Forest
+Bot1.Library.Top = Island
+Bot2.Battlefield.Grizzly Bears.Tapped = true

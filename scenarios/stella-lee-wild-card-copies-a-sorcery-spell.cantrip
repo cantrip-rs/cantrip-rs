@@ -1,0 +1,51 @@
+# Stella Lee, Wild Card copies a sorcery spell too. On turn 3 Memnite and Ornithopter are Bot1's first two spells and Boltwave
+# is the third: {T} copies it, and two Boltwaves deal 3 damage each, 20 to 14.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Stella Lee, Wild Card
+Memnite
+Ornithopter
+Boltwave
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stella Lee, Wild Card.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boltwave.Cast
+Bot1.Battlefield.Stella Lee, Wild Card.Activate(Stack.Boltwave)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14

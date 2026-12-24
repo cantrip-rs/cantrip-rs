@@ -1,0 +1,55 @@
+# Gargantuan Slabhorn, "other transformed permanents you control": modal double-faced permanents are never transformed permanents, no
+# matter which face is up (its 2023-04-14 ruling). Bot1's Barkchannel Pathway, played as its back face, Tidechannel Pathway, gets no
+# trample; Insectile Aberration, a Delver of Secrets that transformed, does.
+
+[Bot1 Deck]
+Invasion of Pyrulea
+Ball Lightning
+Black Lotus
+Barkchannel Pathway
+Mox Emerald
+Delver of Secrets
+Mox Sapphire
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Barkchannel Pathway.Play(Ability: back face)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tidechannel Pathway.Activate
+Bot1.Hand.Delver of Secrets.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Pyrulea.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Lightning Bolt; Swamp; Swamp |)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Pyrulea)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Gargantuan Slabhorn.Keywords = Trample
+Bot1.Battlefield.Insectile Aberration.Keywords = Flying; Trample
+Bot1.Battlefield.Tidechannel Pathway.Keywords = (absent)

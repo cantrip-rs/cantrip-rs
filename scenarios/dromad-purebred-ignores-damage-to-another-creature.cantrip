@@ -1,0 +1,46 @@
+# Bot1's Shock deals 2 damage to its own Steel Wall: Dromad Purebred, dealt none, does not trigger. A second Shock, to
+# the Dromad, gains Bot1 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Dromad Purebred
+Steel Wall
+Shock
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Dromad Purebred.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Steel Wall.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T3 Bot1.Main1]
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Steel Wall)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Dromad Purebred)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Graveyard = Shock; Shock; Black Lotus

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library, tokens};
+use cantrip_mechanics::{library, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever a player casts a spell they don't own" (CR 601.2i, 603.2, 108.3): a spell cast (not copied, CR 707.10), by any player,
@@ -20,20 +20,6 @@ fn that_player_creates_a_treasure(g: &mut dyn Game, item: &StackItem) -> Result<
         return Ok(());
     }
     tokens::create_treasure(g, player)
-}
-
-/// "Whenever a creature deals combat damage to one of your opponents" (CR 510.2, 603.2): one trigger for each creature that deals
-/// combat damage above zero to a player who is an opponent of the ability's controller. The creature is the subject ("its
-/// controller") and the damaged player rides along in `data[0]` ("that opponent").
-fn creature_deals_combat_damage_to_one_of_your_opponents(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { source: from, target: Target::Player(p), amount, kind, .. }
-            if kind.is_combat() && *amount > 0 && q.chars(*from).is(CardType::Creature) && q.state().opponents(me.controller).any(|o| o == *p) =>
-        {
-            Some(Fired { subject: Target::Object(*from), data: [u32::from(p.0), 0] })
-        }
-        _ => None,
-    }
 }
 
 /// "Its controller looks at the top card of that opponent's library and exiles it face down. They may play that card for as long as
@@ -58,7 +44,7 @@ pub static CARD: CardDef = CardDef {
             "Whenever a player casts a spell they don't own, that player creates a Treasure token.",
         ),
         triggered(
-            when_asked(EventMask::DAMAGE, creature_deals_combat_damage_to_one_of_your_opponents),
+            when_asked(EventMask::DAMAGE, triggers::creature_deals_combat_damage_to_one_of_your_opponents),
             exile_the_top_card_to_play,
             "Whenever a creature deals combat damage to one of your opponents, its controller looks at the top card of that opponent's library and exiles it face down. They may play that card for as long as it remains exiled. Mana of any type can be spent to cast a spell this way.",
         ),

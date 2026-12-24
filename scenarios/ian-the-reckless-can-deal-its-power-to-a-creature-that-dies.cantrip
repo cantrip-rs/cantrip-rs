@@ -1,0 +1,52 @@
+# Ian the Reckless modified by Bonesplitter (power 4) attacks, and Bot1 targets Bot2's Ornithopter (0/2), a creature. Bot1 accepts:
+# Ornithopter takes 4 and dies, and Bot1 takes 4 too. Bot2 has no creature left to block, so Ian's 4 combat damage hits Bot2 (20 to 16).
+# Expect: Bot1 16, Bot2 16, Bot2 has only the Swamp.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Ian the Reckless
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ian the Reckless.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Ian the Reckless)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ian the Reckless > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+? Bot2.Battlefield = Swamp
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 16
+Bot2.Battlefield = Swamp

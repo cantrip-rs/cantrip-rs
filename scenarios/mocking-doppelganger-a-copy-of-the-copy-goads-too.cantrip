@@ -1,0 +1,49 @@
+# Mocking Doppelganger's exception is part of its copiable values (CR 707.9a). Bot1's copies Bot2's Grizzly Bears; on turn 4 Bot2's own
+# Doppelganger copies Bot1's copy, and has "other creatures with the same name as this creature are goaded" as well. Bot2's first
+# Bears are goaded by both players, each copy by the other's controller alone, for Bot2's goads all the others whoever controls them.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Mocking Doppelganger
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Grizzly Bears
+Mocking Doppelganger
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mocking Doppelganger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Mocking Doppelganger.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Grizzly Bears#1.GoadedBy = Bot1; Bot2
+Bot2.Battlefield.Grizzly Bears#2.GoadedBy = Bot1
+Bot1.Battlefield.Grizzly Bears.GoadedBy = Bot2

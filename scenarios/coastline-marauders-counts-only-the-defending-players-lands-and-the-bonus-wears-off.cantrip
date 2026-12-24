@@ -1,0 +1,40 @@
+# Coastline Marauders ({2}{R}, 0/3 trample), three players. Bot2 has two Islands, Bot3 one and Bot1 none when the Marauders attack Bot2
+# on turn 7: the defending player is Bot2 (CR 508.5), so the Marauders get +2/+0 until end of turn and deal 2. On the next turn they are
+# 0/3 again.
+[Bot1 Deck]
+Black Lotus
+Coastline Marauders
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Coastline Marauders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Coastline Marauders > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Coastline Marauders.Power = 2
+? Bot1.Battlefield.Coastline Marauders.Toughness = 3
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Coastline Marauders.Power = 0
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 20

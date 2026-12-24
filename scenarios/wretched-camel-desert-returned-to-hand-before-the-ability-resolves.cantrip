@@ -1,0 +1,47 @@
+# Wretched Camel dies while Bot1 controls a Desert, and Bot2 returns that Desert to Bot1's hand with Boomerang while the
+# ability is on the stack. As it resolves Bot1 neither controls a Desert nor has one in its graveyard, so it does
+# nothing (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Wretched Camel
+Desert
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mox Sapphire
+Island
+Boomerang
+Island x20
+
+[Actions]
+Bot1.Hand.Desert.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wretched Camel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wretched Camel)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Desert)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Count = 0
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 3
+Bot2.Graveyard = Boomerang; Lightning Bolt

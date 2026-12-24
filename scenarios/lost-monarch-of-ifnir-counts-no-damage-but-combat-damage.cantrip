@@ -1,0 +1,48 @@
+# Arcane Adaptation makes Prodigal Sorcerer a Zombie. Its ability deals 1 damage to Bot2 in the first main phase, which
+# is not combat damage: nothing triggers in the second main phase.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Lost Monarch of Ifnir
+Arcane Adaptation
+Prodigal Sorcerer
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Lost Monarch of Ifnir.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Arcane Adaptation.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Hand.Prodigal Sorcerer.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Prodigal Sorcerer.Subtypes = Human; Sorcerer; Wizard; Zombie
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Show and Tell; Black Lotus

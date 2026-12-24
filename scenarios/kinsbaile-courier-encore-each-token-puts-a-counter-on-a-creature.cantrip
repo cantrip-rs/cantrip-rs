@@ -1,0 +1,77 @@
+# Encore {2}{W} (CR 702.141a), three players: Mox Jet pays for Entomb, which puts Kinsbaile Courier into Bot1's graveyard. Mox Pearl
+# gives the white, Mox Emerald and Mox Ruby the rest. Each of the two tokens enters with the card's ability, and each trigger targets
+# one token: each token gets a +1/+1 counter and is a 3/2 (2/1 printed). The tokens have haste, so they attack Bot2 and Bot3 for three each.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Island
+Island
+Island
+Kinsbaile Courier
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Kinsbaile Courier)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Kinsbaile Courier.Activate(Ability: Encore)
+? Exile = Kinsbaile Courier
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Triggers(Kinsbaile Courier; Kinsbaile Courier)
+Bot1.Target(Kinsbaile Courier#1)
+Bot1.Target(Kinsbaile Courier#2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kinsbaile Courier#1.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Kinsbaile Courier#2.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Kinsbaile Courier#1.Power = 3
+? Bot1.Battlefield.Kinsbaile Courier#2.Power = 3
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Kinsbaile Courier#1 > Bot2; Kinsbaile Courier#2 > Bot3)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+? Bot3.Life = 17
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Kinsbaile Courier = (absent)
+
+[Expect]
+Exile = Kinsbaile Courier
+Bot2.Life = 17
+Bot3.Life = 17

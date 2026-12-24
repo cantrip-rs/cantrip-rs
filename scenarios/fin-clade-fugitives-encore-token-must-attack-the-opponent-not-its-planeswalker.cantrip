@@ -1,0 +1,63 @@
+# Encore's token "attacks that opponent this turn if able": a player, not a planeswalker that player controls (CR
+# 508.1d, 702.141a). Bot2 controls Karn, Scion of Urza; Bot1's Fin-Clade Fugitives token attacking Karn is refused, as
+# is attacking with nothing, and it attacks Bot2 for 7. The cost is paid with exactly {4}{G}.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island x20
+Fin-Clade Fugitives
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Karn, Scion of Urza
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Fin-Clade Fugitives)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Fin-Clade Fugitives.Activate(Ability: Encore)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+! Bot1.Attack(Fin-Clade Fugitives > Bot2.Battlefield.Karn, Scion of Urza)
+Bot1.Attack(Fin-Clade Fugitives > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot2.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 5

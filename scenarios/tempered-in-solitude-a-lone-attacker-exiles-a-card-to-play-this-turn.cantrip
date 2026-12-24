@@ -1,0 +1,47 @@
+# Tempered in Solitude: "Whenever a creature you control attacks alone, exile the top card of your library. You may play that card
+# this turn." (CR 506.5, 508.1m, 305.1). Memnite attacks by itself on turn 3, so the trigger exiles Lightning Bolt (the card on top after the turn-3 draw), and
+# Bot1 casts it from exile in the second main phase, the same turn (CR 514.2): Memnite deals 1 and Bolt 3 to Bot2 (20 to 16).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Tempered in Solitude
+Memnite
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tempered in Solitude.Cast
+Bot1.Hand.Memnite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard = Lightning Bolt

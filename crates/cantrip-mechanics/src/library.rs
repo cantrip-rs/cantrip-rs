@@ -1184,8 +1184,19 @@ pub fn look_at_top_take_some_rest_to_graveyard(g: &mut dyn Game, player: PlayerI
 /// on top in the order the player chooses, the first highest (CR 401.4). "You may put one of those cards back" is `BACK` of 1: Gurmag
 /// Nightwatch, Gutless Plunderer and Sage of Days (3 looked at) print it. Rowan's Grim Search is 4 and 2.
 pub fn look_at_top_put_up_to_back_rest_to_graveyard<const N: usize, const BACK: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    look_at_top_put_up_to_back(g, item, N, BACK, DestinationKind::Graveyard)
+}
+
+/// "Look at the top `N` cards of your library. You may put [up to `BACK`] of those cards back on top of your library. Exile the
+/// rest." (CR 701.20, 701.13a) as an ability's whole effect: `look_at_top_put_up_to_back_rest_to_graveyard` with the rest exiled
+/// together, face up. Devourer of Destiny (4 and 1) prints it.
+pub fn look_at_top_put_up_to_back_rest_exiled<const N: usize, const BACK: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    look_at_top_put_up_to_back(g, item, N, BACK, DestinationKind::Exile)
+}
+
+fn look_at_top_put_up_to_back(g: &mut dyn Game, item: &StackItem, count: usize, back: u32, rest_to: DestinationKind) -> Result<(), Suspend> {
     let player = item.controller;
-    let looked = top_of_library(g, player, N);
+    let looked = top_of_library(g, player, count);
     if looked.is_empty() {
         return Ok(());
     }
@@ -1194,8 +1205,8 @@ pub fn look_at_top_put_up_to_back_rest_to_graveyard<const N: usize, const BACK: 
         source: item.object,
         cards: looked.clone(),
         destinations: vec![
-            Destination { kind: DestinationKind::LibraryTop, min: 0, max: BACK, eligible: looked.clone() },
-            Destination { kind: DestinationKind::Graveyard, min: 0, max: u32::MAX, eligible: looked.clone() },
+            Destination { kind: DestinationKind::LibraryTop, min: 0, max: back, eligible: looked.clone() },
+            Destination { kind: rest_to, min: 0, max: u32::MAX, eligible: looked.clone() },
         ],
         may_shuffle: false,
     };
@@ -1204,7 +1215,11 @@ pub fn look_at_top_put_up_to_back_rest_to_graveyard<const N: usize, const BACK: 
         kept = placements[0].clone();
     }
     let rest: Vec<ObjectId> = looked.into_iter().filter(|c| !kept.contains(c)).collect();
-    g.put_into_graveyard(&rest);
+    if rest_to == DestinationKind::Exile {
+        g.exile_all(&rest);
+    } else {
+        g.put_into_graveyard(&rest);
+    }
     g.arrange_library(player, &kept, &[]);
     Ok(())
 }
@@ -1371,6 +1386,26 @@ pub fn ask_library_order(
         Answer::Placements { placements, .. } if placements.first().is_some_and(|p| p.len() == cards.len()) => placements[0].clone(),
         _ => cards.to_vec(),
     })
+}
+
+/// "Reveal the top [`count`] cards of your library. Put all [`qualifies`] cards revealed this way into your hand and the rest on the
+/// bottom of your library in any order" (CR 701.20a, 401.4), for the controller of the ability: every card revealed is shown, all
+/// that qualify go to the hand together with nothing chosen (none may be left), and the player orders the rest, as
+/// `ask_library_order` does. With fewer cards in the library all of them are revealed. A creature type among the qualities is
+/// read by the caller through the source's words (CR 612.2). Tidal Courier (Merfolk) and Elder Pine of Jukai (land) print it.
+pub fn reveal_top_all_to_hand_rest_to_bottom_in_any_order(
+    g: &mut dyn Game,
+    item: &StackItem,
+    count: usize,
+    qualifies: &dyn Fn(&Chars) -> bool,
+) -> Result<(), Suspend> {
+    let revealed = top_of_library(g, item.controller, count);
+    g.reveal(item.controller, &revealed);
+    let (taken, rest): (Vec<ObjectId>, Vec<ObjectId>) = revealed.iter().partition(|&&c| qualifies(&g.chars(c)));
+    g.return_to_hand_revealed(&taken);
+    let order = ask_library_order(g, item.controller, item.object, &rest, DestinationKind::LibraryBottom)?;
+    g.arrange_library(item.controller, &[], &order);
+    Ok(())
 }
 
 /// "Reveal the top card of your library and put it into your hand" (CR 701.20, 400.3): a move, not a draw. The card's mana
@@ -1845,6 +1880,29 @@ pub fn shuffle_graveyard_into_library(g: &mut dyn Game, player: PlayerId) {
     g.shuffle(player);
 }
 
+const SHUFFLE_TARGETS_IN: Question = Question::new(
+    "ShuffleIntoLibrary",
+    "shuffle the targeted cards from your graveyard into your library?",
+    "If you don't, they stay in your graveyard",
+    "Shuffle them in",
+    "Leave them",
+);
+
+/// "You may shuffle up to [N] target cards from your graveyard into your library": every target from slot `first` on that is
+/// still in the graveyard goes in at once. The "may" is asked as it resolves, and a yes shuffles the library even when none was
+/// targeted or, with another target still legal, none is there any more (CR 701.24c-d). Cathartic Parting and Ghostly
+/// Castigator (the back of Covetous Castaway) print it.
+pub fn may_shuffle_targets_into_your_library(g: &mut dyn Game, item: &StackItem, first: usize) -> Result<(), Suspend> {
+    let you = item.controller;
+    let cards: Vec<ObjectId> = (first..item.target_count as usize).filter_map(|slot| crate::targets::object(g, item, slot)).collect();
+    if !crate::effects::ask_may(g, you, item.object, Purpose::Ask(&SHUFFLE_TARGETS_IN))? {
+        return Ok(());
+    }
+    g.put_into_library(&cards, LibraryPlace::Top);
+    g.shuffle(you);
+    Ok(())
+}
+
 /// "Put target card from a graveyard on the bottom of its owner's library" (CR 400.3): the first target goes there as the
 /// ability resolves, if it is still the card that was targeted (CR 608.2b); the library it joins is its owner's, whatever
 /// graveyard it was in. Paradox Shaper (a card from your graveyard) and Sundering Archaic (from a graveyard) print it, Blade of
@@ -1853,6 +1911,15 @@ pub fn put_first_target_on_the_bottom(g: &mut dyn Game, item: &StackItem) -> Res
     if let Some(card) = crate::targets::object(g, item, 0) {
         g.put_into_library(&[card], LibraryPlace::Bottom);
     }
+    Ok(())
+}
+
+/// "Shuffle target [permanent] into its owner's library" (CR 701.24a, 400.3), or "its owner shuffles it into their library": the
+/// first target, if it is still legal as the ability resolves (CR 608.2b). Ice Magic, Living Library and Teferi Akosa of
+/// Zhalfir print it.
+pub fn shuffle_first_target_in(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.put_into_library(&[permanent], LibraryPlace::ShuffledIn);
     Ok(())
 }
 

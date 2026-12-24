@@ -1,0 +1,81 @@
+# Uyo, Silent Prophet. On turn 1 Bot1 has one land, so the ability, which returns two, can't be paid while Boltwave is on the
+# stack. On turn 3 Uyo copies the second Boltwave for {2} and two Islands, which go to Bot1's hand. She attacks, and Bot2's
+# Memnite can't block her, as she has flying: 20 less 3, 3, 3 and 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Island
+Island
+Uyo, Silent Prophet
+Boltwave
+Boltwave
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Variant]
+Bot1: hand 14; maximum 14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Uyo, Silent Prophet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boltwave.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Uyo, Silent Prophet.Activate(Stack.Boltwave; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boltwave.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Uyo, Silent Prophet.Activate(Stack.Boltwave)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island = (absent)
+? Bot1.Hand.Island#2.Colors.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Uyo, Silent Prophet > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Uyo, Silent Prophet)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 7

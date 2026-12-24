@@ -1,0 +1,66 @@
+# CR 115.1: "Tap another target creature" (Zygon Infiltrator's ability). On turn 9 Bot1 has mana for it, but its only creature is
+# Zygon itself, so the ability is refused when it targets Zygon. Zygon stays a 3/2 and untapped, with no stun counter.
+
+[Bot1 Deck]
+Island x3
+Zygon Infiltrator
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Zygon Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+! Bot1.Battlefield.Zygon Infiltrator.Activate(Zygon Infiltrator)
+? Bot1.Battlefield.Zygon Infiltrator.Tapped = false
+? Bot1.Battlefield.Zygon Infiltrator.Power = 3
+? Bot1.Battlefield.Zygon Infiltrator.Counters.Stun = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0
+Bot1.Battlefield.Zygon Infiltrator.Tapped = false

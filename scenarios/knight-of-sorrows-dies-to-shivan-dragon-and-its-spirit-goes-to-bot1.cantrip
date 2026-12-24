@@ -1,0 +1,45 @@
+# Knight of Sorrows (3/3) is blocked by Shivan Dragon (5/5) and dies. Afterlife 1 (CR 702.135a) gives one Spirit to its
+# controller, Bot1. The Dragon survives 3 damage.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Knight of Sorrows
+Island x20
+
+[Bot2 Deck]
+Shivan Dragon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Shivan Dragon)
+Bot1.Hand.Knight of Sorrows.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Knight of Sorrows > Bot2)
+Bot2.Block(Shivan Dragon > Knight of Sorrows)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield = Shivan Dragon
+Bot1.Battlefield = Omniscience; Spirit Token
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Keywords = Flying

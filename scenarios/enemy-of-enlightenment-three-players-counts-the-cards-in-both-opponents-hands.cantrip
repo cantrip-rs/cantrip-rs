@@ -1,0 +1,80 @@
+# Enemy of Enlightenment, three players: Bot2 holds one card and Bot3 two when Bot1 casts it on turn 4, so the 5/5 gets
+# -3/-3 and is a 2/2. Bot1's own five cards don't count.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Enemy of Enlightenment
+Swamp x20
+
+[Bot2 Deck]
+Memnite x6
+Island x20
+
+[Bot3 Deck]
+Memnite x5
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Enemy of Enlightenment.Cast
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 1
+Bot3.Hand.Count = 2
+Bot1.Battlefield.Enemy of Enlightenment.Power = 2
+Bot1.Battlefield.Enemy of Enlightenment.Toughness = 2

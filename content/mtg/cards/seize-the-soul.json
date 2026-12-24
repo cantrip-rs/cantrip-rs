@@ -1,0 +1,6 @@
+{
+  "name": "Seize the Soul",
+  "manaCost": "{2}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target nonwhite, nonblack creature. Create a 1/1 white Spirit creature token with flying.\nHaunt (When this spell card is put into a graveyard after resolving, exile it haunting target creature.)\nWhen the creature this card haunts dies, destroy target nonwhite, nonblack creature. Create a 1/1 white Spirit creature token with flying."
+}

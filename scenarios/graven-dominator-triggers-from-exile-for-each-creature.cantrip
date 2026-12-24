@@ -1,0 +1,64 @@
+# Graven Dominator haunts Ornithopter. Two turns later Ornithopter dies and the ability triggers from exile: every
+# creature there is, Bot1's Shivan Dragon and Bot2's Sengir Vampire, becomes 1/1 until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Graven Dominator
+Ornithopter
+Shivan Dragon
+Murder
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Sengir Vampire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Sengir Vampire)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shivan Dragon.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Graven Dominator.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Graven Dominator; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Exile = Graven Dominator
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Shivan Dragon.Power = 5
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Shivan Dragon.Power = 1
+Bot1.Battlefield.Shivan Dragon.Toughness = 1
+Bot2.Battlefield.Sengir Vampire.Power = 1
+Bot2.Battlefield.Sengir Vampire.Toughness = 1

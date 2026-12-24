@@ -1,0 +1,59 @@
+# Graven Abomination: "Whenever this creature attacks, exile target card from defending player's graveyard." Bot2 casts a Lightning Bolt
+# at Bot1 on turn 2 (a noncreature card in Bot2's graveyard), and Bot1 bolts Bot2's Memnite on turn 3, so Bot2's graveyard holds a
+# creature card and a noncreature one. The trigger takes the Bolt: the target spec covers any card, not only creatures. Bot1's own
+# Bolt in its graveyard is refused (it is not the defending player's card), the Bolt is exiled, and the 3-power attacker is unblocked.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Graven Abomination
+Mountain
+Lightning Bolt
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Graven Abomination.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Graven Abomination > Bot2)
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt
+Exile.Count = 1
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Lightning Bolt
+Bot2.Life = 17
+Bot1.Life = 17

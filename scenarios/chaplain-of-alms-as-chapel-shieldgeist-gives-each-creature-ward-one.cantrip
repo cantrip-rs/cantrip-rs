@@ -1,0 +1,58 @@
+# Chapel Shieldgeist (the Chaplain's disturb back face, 2/1 flying first strike): "Each creature you control has ward {1}." (CR 613.1f, 702.21a).
+# Entomb's search shuffles the library. Turn 1 Bot1 disturbs the Chaplain for {3}{W} (Black Lotus white and Gleemox#2 white), giving its Memnite
+# ward {1}. On turn 2 Bot2's Mox Ruby pays for its Lightning Bolt aimed at the Memnite, leaves nothing for the ward cost, and the Bolt is countered.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Memnite
+Island
+Chaplain of Alms
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Chaplain of Alms)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Graveyard.Chaplain of Alms.Cast(Ability: Disturb)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Chapel Shieldgeist.Power = 2
+Bot2.Graveyard = Lightning Bolt

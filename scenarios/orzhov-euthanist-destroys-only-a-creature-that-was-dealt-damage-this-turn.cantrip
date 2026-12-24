@@ -1,0 +1,75 @@
+# Lightning Bolt and Shock have dealt damage to Bot2's Sengir Vampire and Bot1's Shivan Dragon, not to Memnite: Orzhov
+# Euthanist can destroy either of the two, not Memnite. It dies haunting Memnite, and as Memnite dies the one damaged
+# creature left, the Dragon, is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Ancestral Recall
+Orzhov Euthanist
+Memnite
+Shivan Dragon
+Lightning Bolt
+Shock
+Murder
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Sengir Vampire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Sengir Vampire)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shivan Dragon.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Sengir Vampire; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Shivan Dragon; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Orzhov Euthanist.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Sengir Vampire)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Sengir Vampire
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Orzhov Euthanist; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Orzhov Euthanist
+Bot1.Battlefield = Omniscience

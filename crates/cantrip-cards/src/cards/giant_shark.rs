@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, history, lands, pump, trample_until_end_of_turn, triggers};
+use cantrip_mechanics::{effects, history, lands, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever this creature blocks or becomes blocked by a creature that has been dealt damage this turn" (CR 603.2, 509.3b, 120.2).
@@ -11,20 +11,11 @@ fn blocks_or_becomes_blocked_by_damaged_creature(q: &dyn Query, asker: &Asker, e
     None
 }
 
-/// "This creature gets +2/+0 and gains trample until end of turn." (CR 608.2, 611.2a).
-fn gets_2_0_and_gains_trample(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    instruction(g, |g| {
-        pump(g, item.object, item.object, 2, 0);
-        trample_until_end_of_turn(g, item.object, item.object);
-    });
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             when_asked(EventMask::BLOCKS, blocks_or_becomes_blocked_by_damaged_creature),
-            gets_2_0_and_gains_trample,
+            effects::this_gets_and_gains_trample::<2, 0>,
             "Whenever this creature blocks or becomes blocked by a creature that has been dealt damage this turn, this creature gets +2/+0 and gains trample until end of turn.",
         ),
         state_triggered(

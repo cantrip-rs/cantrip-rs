@@ -1,0 +1,6 @@
+{
+  "name": "Lion Umbra",
+  "manaCost": "{G}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant modified creature (Equipment, Auras its controller controls, and counters are modifications.)\nEnchanted creature gets +3/+3 and has reach and vigilance.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)"
+}

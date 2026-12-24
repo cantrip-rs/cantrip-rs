@@ -1,0 +1,48 @@
+# Bard Class: "Legendary creatures you control enter with an additional +1/+1 counter on them" (CR 614.1c, 122.6). Ragavan,
+# Nimble Pilferer is a 2/1 legendary creature; cast on turn 3 it enters as a 3/2. The static applies at level 1 already.
+# Grizzly Bears (not legendary) is the turn-3 draw and enters as a 2/2: the counter is for legendary creatures only.
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Bard Class
+Ragavan, Nimble Pilferer
+Forest
+Black Lotus
+Forest
+Grizzly Bears
+Forest x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bard Class.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ragavan, Nimble Pilferer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ragavan, Nimble Pilferer.Power = 3
+Bot1.Battlefield.Ragavan, Nimble Pilferer.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

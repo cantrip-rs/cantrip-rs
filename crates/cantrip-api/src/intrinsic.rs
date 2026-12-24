@@ -66,6 +66,9 @@ pub const PLOT_FROM_LIBRARY: u8 = 18;
 /// The triggered ability associated with rad counters (CR 729.1): no source, controlled by the active player, whose
 /// precombat main phase it is.
 pub const RADIATION: u8 = 19;
+/// Foretell (CR 702.143a, 116.2h) as a rule gives it to a card in its owner's hand (`PlayRule::HandForetell`), for the card's
+/// mana cost reduced by {2}.
+pub const FORETELL_FROM_HAND: u8 = 20;
 /// The highest speed, max speed (CR 702.179e): "once your speed reaches 4 ... [you] can't increase it any higher" (the
 /// Aetherdrift release notes).
 pub const MAX_SPEED: u8 = 4;
@@ -144,6 +147,18 @@ fn right_is_locked(q: &dyn Query, asker: &Asker) -> bool {
 fn plot_from_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let exiled = g.exile(item.object);
     g.become_plotted(exiled);
+    Ok(())
+}
+
+/// Exile the card face down and let its owner cast it on a later turn for its mana cost reduced by {2} (CR 702.143a), generic
+/// mana alone (CR 118.7a): the mana cost of the face cast, read as it is cast (`Foretell::ManaCostLess`). A card with no mana cost
+/// has no such cost, so it is foretold and never cast for it (CR 118.6). The permission is the card's own from here on: what gave it foretell in the hand need not last.
+fn foretell_from_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let exiled = g.exile_face_down(&[item.object], None)[0];
+    if g.obj(exiled).zone.is(ZoneKind::Exile) {
+        let owner = g.obj(exiled).owner;
+        g.allow_play(exiled, owner, PlayGrant { foretell: Foretell::ManaCostLess(2), later_turns: true, ..PlayGrant::CAST });
+    }
     Ok(())
 }
 
@@ -339,6 +354,14 @@ pub static INTRINSIC: CardDef = CardDef {
             radiation,
         )
         .condition(has_rad_counters),
+        ability(
+            Cost::mana(ManaCost { generic: 2, ..ManaCost::ZERO }),
+            foretell_from_hand,
+            "Foretell {2}. Its foretell cost is equal to its mana cost reduced by {2}.",
+        )
+        .timing(Timing::OwnTurn)
+        .from(ZoneKind::Hand)
+        .special_action(),
     ],
     lasting: &[Lasting { text: "you control {source}", holds: caster_controls }],
     labels: &["+1/+1 counter", "Haste"],
@@ -634,6 +657,18 @@ pub static NO_CHARACTERISTICS: CardDef = CardDef { name: "", has_cost: false, ..
 /// mutating face's, `CardDef::spell_targets`). The word "target" is the rule's, not the card's (CR 115.1e), so no
 /// text-changing effect reaches "Human".
 pub static MUTATE_TARGET: TargetSpec = TargetSpec { label: "Non-Human creature with the same owner to mutate onto", ..target(mutate_target) };
+
+/// "Target land you control" (CR 702.113a): the target the awaken ability of a spell has, chosen only where its awaken cost was
+/// paid (CR 702.113b), after the spell's own (`CardTable::spell_targets_by_way`). The word is the rule's, and a land type is
+/// none of it, so no text-changing effect reaches it.
+pub static AWAKEN_TARGET: TargetSpec = TargetSpec { label: "Target land you control to awaken", ..target(awaken_target) };
+
+fn awaken_target(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if q.is_on_battlefield(id)
+        && q.obj(id).became.is_none()
+        && q.controller(id) == asker.controller
+        && q.chars(id).is(CardType::Land))
+}
 
 fn mutate_target(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     let Target::Object(id) = t else { return false };

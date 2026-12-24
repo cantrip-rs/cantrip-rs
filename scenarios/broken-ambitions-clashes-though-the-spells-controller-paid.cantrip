@@ -1,0 +1,46 @@
+# Bot2 pays {1} for Broken Ambitions with X = 1, so Memnite resolves; the clash comes all the same (CR 701.30), Bot1 wins it, and Bot2
+# mills four cards.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Broken Ambitions
+Island x4
+Grizzly Bears
+Plains
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Island x6
+Shock
+Swamp
+Plains
+Forest
+Mountain
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Broken Ambitions.Cast(Stack.Memnite; X: 1)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot2.PayCost
+Bot2.Accept
+Bot1.Decline
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false
+Bot2.Graveyard = Mountain; Forest; Plains; Swamp
+Bot2.Library = Swamp; Shock

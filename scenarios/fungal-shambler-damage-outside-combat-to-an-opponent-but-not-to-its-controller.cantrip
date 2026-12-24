@@ -1,0 +1,66 @@
+# Fungal Shambler, "Whenever this creature deals damage to an opponent": Gravitic Punch has it deal its 6 damage outside
+# combat. On turn 5 the damage is to Bot1, its own controller, and nothing triggers; on turn 7 it is to Bot2: Bot1 draws
+# a card and Bot2 discards one.
+
+[Bot1 Deck]
+Fungal Shambler
+Black Lotus
+Black Lotus
+Mox Sapphire
+Gravitic Punch
+Gravitic Punch
+Sol Ring
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fungal Shambler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Gravitic Punch.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+? Stack.Count = 0
+? Bot1.Hand.Count = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Gravitic Punch.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot2.Choose(Island)
+
+[Expect]
+Bot1.Life = 14
+Bot1.Hand.Count = 1
+Bot1.Graveyard.Count = 4
+Bot2.Life = 14
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Island

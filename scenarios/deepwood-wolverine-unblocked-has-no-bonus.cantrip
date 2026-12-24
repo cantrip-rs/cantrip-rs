@@ -1,0 +1,27 @@
+# Deepwood Wolverine attacks unblocked: it never becomes blocked, so no bonus; it deals its printed 1 combat damage to Bot2 (20 - 1).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Deepwood Wolverine
+Forest x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deepwood Wolverine.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Deepwood Wolverine > Bot2)
+? Bot1.Battlefield.Deepwood Wolverine.Power = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Deepwood Wolverine.Power = 1

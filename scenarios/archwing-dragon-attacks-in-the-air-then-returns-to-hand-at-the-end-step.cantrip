@@ -1,0 +1,44 @@
+# Archwing Dragon's haste lets it attack the turn it is cast (flying, 4 damage with no flier to block it); the end-step trigger
+# returns it to Bot1's hand. {2}{R}{R} is paid from Mox Ruby and the Mountain for the red and Mox Jet and Mox Pearl for the rest.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Archwing Dragon
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archwing Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Archwing Dragon.Power = 4
+[T1 Bot1.BeginCombat]
+Bot1.Attack(Archwing Dragon > Bot2)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Mox Ruby
+? Bot1.Hand.Archwing Dragon.Power = 4
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Hand.Archwing Dragon.Power = 4

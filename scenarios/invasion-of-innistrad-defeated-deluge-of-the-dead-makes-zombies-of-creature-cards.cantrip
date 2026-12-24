@@ -1,0 +1,82 @@
+# Defeated by Ball Lightning, Invasion of Innistrad is cast as Deluge of the Dead, which makes two 2/2 black Zombies. For
+# {2}{B}, which four sources with no black can't pay, Bot1 exiles Ball Lightning, a creature card, and gets a third Zombie;
+# exiling Black Lotus from Bot2's graveyard gives none (CR 608.2c). Only a card in a graveyard can be chosen.
+
+[Bot1 Deck]
+Invasion of Innistrad
+Ball Lightning
+Mox Ruby
+Mountain
+Black Lotus
+Mox Jet
+Mox Pearl
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Invasion of Innistrad.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Innistrad)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Zombie Token#1.Power = 2
+? Bot1.Battlefield.Zombie Token#1.Toughness = 2
+? Bot1.Battlefield.Zombie Token#1.Colors = Black
+? Bot1.Battlefield.Zombie Token#2.Power = 2
+? Bot1.Battlefield.Zombie Token#3 = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Deluge of the Dead.Activate(Bot1.Graveyard.Ball Lightning; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Deluge of the Dead.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Deluge of the Dead.Activate(Bot1.Graveyard.Ball Lightning)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Ball Lightning
+? Bot1.Battlefield.Zombie Token#3.Power = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Deluge of the Dead.Activate(Bot2.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Ball Lightning; Black Lotus
+Bot2.Graveyard = Island
+Bot1.Battlefield.Zombie Token#3.Power = 2
+Bot1.Battlefield.Zombie Token#4 = (absent)

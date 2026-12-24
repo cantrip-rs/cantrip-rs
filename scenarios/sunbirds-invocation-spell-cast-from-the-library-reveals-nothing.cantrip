@@ -1,0 +1,65 @@
+# Sunbird's Invocation: "Whenever you cast a spell from your hand, reveal the top X cards..." A spell cast from the top of the library
+# is not cast from the hand, so the trigger does not happen (CR 603.2). Precognition Field lets Bot1 cast instants from the top of
+# the library. Turn 1 Bot1 casts the Field off four moxen (Sapphire, Ruby, Jet, Pearl). Turn 3 Bot1 draws an Island (line 8), casts
+# Black Lotus and pays for Sunbird's Invocation with the Lotus (red) and three moxen, keeping Ruby and the Island. Then Lightning Bolt
+# on line 9 is cast from the library for {R} (Mox Ruby) at Bot2. No trigger, so nothing is revealed: Bot1.Revealed stays absent.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Precognition Field
+Black Lotus
+Sunbird's Invocation
+Island
+Lightning Bolt
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Precognition Field.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sunbird's Invocation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Library.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 2
+Bot1.Revealed = (absent)

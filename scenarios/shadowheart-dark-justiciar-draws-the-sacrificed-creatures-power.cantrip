@@ -1,0 +1,52 @@
+# Shadowheart, Dark Justiciar: "{1}{B}, {T}, Sacrifice another creature: Draw X cards, where X is that creature's power." Bot1 casts
+# Shadowheart on turn 1 from a Swamp and Black Lotus, then on turn 3 pays {1}{B} with two Swamps and sacrifices its Memnite (power 1):
+# Bot1 draws exactly one card, Shadowheart is tapped, and the Memnite is gone from the battlefield.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Shadowheart, Dark Justiciar
+Memnite
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shadowheart, Dark Justiciar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Shadowheart, Dark Justiciar.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Shadowheart, Dark Justiciar.Tapped = true
+Bot1.Life = 20

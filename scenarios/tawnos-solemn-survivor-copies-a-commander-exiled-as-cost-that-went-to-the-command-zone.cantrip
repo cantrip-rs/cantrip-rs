@@ -1,0 +1,80 @@
+# Tawnos, Solemn Survivor: a commander exiled to pay for the second ability may be put into the command zone before it resolves (CR
+# 903.9a); the token is made all the same, a copy of the card as it last was in exile (CR 608.2h, 707.2). Bot1's commander Impulsive
+# Pilferer was Shocked and left in the graveyard; its Treasure and Thraben Inspector's Clue are the two artifact tokens.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Impulsive Pilferer
+
+[Bot1 Deck]
+Tawnos, Solemn Survivor
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Thraben Inspector
+Shock
+Island x35
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tawnos, Solemn Survivor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Impulsive Pilferer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Impulsive Pilferer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Impulsive Pilferer; Shock
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Tawnos, Solemn Survivor.Activate(Ability: {1}{W}{U}{B})
+Bot1.Accept
+? Bot1.Command = Impulsive Pilferer
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Impulsive Pilferer; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Tawnos, Solemn Survivor; Thraben Inspector
+Bot1.Battlefield.Impulsive Pilferer.Types = Creature; Artifact

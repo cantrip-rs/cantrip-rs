@@ -1,0 +1,11 @@
+{
+  "name": "Colonel Autumn",
+  "manaCost": "{1}{W}{B}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Lifelink\nExploit (When this creature enters, you may sacrifice a creature.)\nOther legendary creatures you control have exploit.\nWhenever a creature you control exploits a creature, put a +1/+1 counter on each creature you control.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

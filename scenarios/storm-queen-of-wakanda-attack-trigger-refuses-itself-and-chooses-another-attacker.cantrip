@@ -1,0 +1,53 @@
+# Storm, Queen of Wakanda attacks with Memnite (1/1) and Ornithopter (0/2). Storm is not "another" creature, so she is refused as the
+# target while Memnite and Ornithopter are the two legal choices. Bot1 chooses Ornithopter: it becomes 4/2 (X is Storm's power, 4), and
+# Memnite stays 1/1. Storm, Memnite and Ornithopter deal 4 + 1 + 4 = 9 to Bot2 (20 to 11).
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Ornithopter
+Storm, Queen of Wakanda
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Storm, Queen of Wakanda.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Storm, Queen of Wakanda > Bot2; Memnite > Bot2; Ornithopter > Bot2)
+! Bot1.Target(Storm, Queen of Wakanda)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Power = 4
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield.Ornithopter.Power = 4

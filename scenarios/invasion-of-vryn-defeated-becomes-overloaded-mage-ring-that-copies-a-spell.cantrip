@@ -1,0 +1,76 @@
+# Invasion of Vryn cast on turn 5 for {3}{U} (Plains, Island, Island, Mox Jet, Mox Sapphire). Bot1's Knight of New Benalia ({1}{W},
+# cast on turn 1) hits the Siege for 3 on turns 5 and 7; the second hit defeats it (CR 310.4b, 310.12b). Bot1 accepts the cast: the
+# Siege comes back as Overloaded Mage-Ring. Memnite is drawn on turn 7, past the Siege's own draw-three. On turn 7 Bot1 casts Memnite
+# and sacrifices the Mage-Ring to copy it, so the copy is a token (CR 707.10a) and the Mage-Ring leaves the battlefield.
+
+[Bot1 Deck]
+Plains
+Knight of New Benalia
+Island
+Mox Jet
+Invasion of Vryn
+Island
+Mox Sapphire
+Island
+Island
+Island
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Knight of New Benalia.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Vryn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Knight of New Benalia > Bot1.Battlefield.Invasion of Vryn)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Invasion of Vryn.Counters.Defense = 1
+[T7 Bot1.Main1]
+Bot1.Attack(Knight of New Benalia > Bot1.Battlefield.Invasion of Vryn)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Overloaded Mage-Ring.Activate(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Overloaded Mage-Ring = (absent)
+Bot1.Battlefield.Memnite#1.Token = true

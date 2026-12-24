@@ -1,0 +1,11 @@
+{
+  "name": "Colossal Whale",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Whale",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nWhenever this creature attacks, you may exile target creature defending player controls until this creature leaves the battlefield. (That creature returns under its owner's control.)",
+  "keywords": [
+    "Islandwalk"
+  ]
+}

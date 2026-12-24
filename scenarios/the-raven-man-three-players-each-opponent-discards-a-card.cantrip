@@ -1,0 +1,46 @@
+# The Raven Man, three players: "each opponent discards a card" takes one from Bot2 and one from Bot3, each choosing its
+# own, and none from Bot1. However many players discarded, the end step makes one Bird.
+
+[Bot1 Deck]
+The Raven Man
+Mox Jet
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Bot3 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.The Raven Man.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.The Raven Man.Activate
+Bot2.Choose(Island)
+Bot3.Choose(Forest)
+? Bot1.Hand.Count = 4
+[T5 Bot2.Upkeep]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Island
+Bot3.Graveyard = Forest
+Bot1.Battlefield = Swamp; Mox Jet; Mox Jet; The Raven Man; Swamp; Bird Token

@@ -1,0 +1,45 @@
+# Discarding a card is part of the cost (CR 601.2h, 602.2b): with Swamp, Swamp, Mox Jet and Mox Pearl untapped but no card in
+# hand, Merciless Eternal's ability cannot be activated.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Swamp
+Merciless Eternal
+Memnite
+Memnite
+Ornithopter
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Merciless Eternal.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Hand.Count = 0
+! Bot1.Battlefield.Merciless Eternal.Activate(Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Merciless Eternal.Power = 2

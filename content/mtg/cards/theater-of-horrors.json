@@ -1,0 +1,6 @@
+{
+  "name": "Theater of Horrors",
+  "manaCost": "{1}{B}{R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, exile the top card of your library.\nDuring your turn, if an opponent lost life this turn, you may play lands and cast spells from among cards exiled with this enchantment.\n{3}{R}: This enchantment deals 1 damage to target opponent or planeswalker."
+}

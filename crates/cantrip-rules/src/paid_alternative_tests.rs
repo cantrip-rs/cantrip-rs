@@ -6,7 +6,7 @@
 
 use crate::{Cx, Game, Setup};
 use cantrip_api::*;
-use cantrip_state::{Frame, FrameKind, WAY_FUSED};
+use cantrip_state::{Frame, FrameKind, WAY_FUSED, WAY_SPLIT_LEFT, WAY_SPLIT_RIGHT};
 
 const YOU: PlayerId = PlayerId(0);
 
@@ -109,7 +109,7 @@ fn cx(game: &mut Game) -> Cx<'_> {
 
 /// Your main phase with priority, an empty stack and no mana.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &INSTANT, &LEFT, &RIGHT, &FUSED, &TEMPEST, &SCROLL, &EXILER, &GIFT, &SORCERY])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &INSTANT, &LEFT, &RIGHT, &FUSED, &TEMPEST, &SCROLL, &EXILER, &GIFT, &SORCERY, &CAT])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -329,4 +329,32 @@ fn a_lasting_alternative_is_for_its_players_spells_only() {
     let card = put(&mut g, &INSTANT, Zone::hand(YOU));
     assert!(casts(&mut g, card).is_empty());
     assert_eq!(lasting_effects(&g), 1);
+}
+
+/// "You may pay {X} rather than pay the mana cost for spells you cast, where X is that spell's mana value".
+static CAT: CardDef = CardDef {
+    name: "Paid Test Cat",
+    types: TypeSet::of(&[CardType::Artifact]),
+    spell_alternatives: &[SpellAlternative { text: "Pay {X}", applies: spells_you_cast, cost: InsteadOfManaCost::XIsManaValue, flash: false, kind: WayKind::Other }],
+    ..CardDef::BLANK
+};
+
+/// CR 202.3d, 709.4b: the mana value is the spell's: a half's as that half, both halves' fused.
+#[test]
+fn an_x_that_is_the_mana_value_is_that_of_the_half_cast_or_of_both_fused() {
+    let offered_with = |n: u32| {
+        let mut g = game();
+        let cat = put(&mut g, &CAT, Zone::BATTLEFIELD);
+        let fused = put(&mut g, &FUSED, Zone::hand(YOU));
+        g.state.add_mana(YOU, Mana::W, n, ObjectId::NONE, None, ManaLasts::Step, false);
+        let mut ways: Vec<_> = casts(&mut g, fused).into_iter().filter(|c| c.2 == Some(cat)).map(|c| c.0).collect();
+        ways.sort_unstable();
+        ways
+    };
+    let mut halves = vec![WAY_SPLIT_LEFT, WAY_SPLIT_RIGHT];
+    halves.sort_unstable();
+    assert_eq!(offered_with(2), Vec::<u8>::new());
+    assert_eq!(offered_with(3), halves);
+    assert_eq!(offered_with(5), halves);
+    assert_eq!(offered_with(6).len(), 3, "and both halves fused");
 }

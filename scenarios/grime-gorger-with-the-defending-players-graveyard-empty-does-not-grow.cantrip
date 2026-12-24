@@ -1,0 +1,33 @@
+# Only the defending player's graveyard counts: Bot2's is empty, and the Black Lotus in Bot1's own is not exiled, so
+# Grime Gorger stays 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Grime Gorger
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grime Gorger.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grime Gorger > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Grime Gorger.Power = 3
+Bot2.Life = 17

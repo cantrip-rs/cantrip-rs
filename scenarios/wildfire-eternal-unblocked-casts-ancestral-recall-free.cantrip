@@ -1,0 +1,46 @@
+# "Whenever this creature attacks and isn't blocked, you may cast an instant or sorcery spell from your hand without paying its
+# mana cost" (CR 118.9): unblocked, Bot1 takes the free Ancestral Recall (target Bot1, draws three), which then goes to the
+# graveyard next to Black Lotus. Wildfire Eternal (1 power) deals 1 to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Wildfire Eternal
+Island
+Ancestral Recall
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wildfire Eternal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wildfire Eternal > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Ancestral Recall)
+Bot1.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Ancestral Recall; Black Lotus
+Bot1.Hand.Count = 7

@@ -1,0 +1,54 @@
+# Crab Umbra on Bot1's Grizzly Bears and Spider Umbra on Bot2's Memnite: Damnation destroys all creatures, which can't be regenerated.
+# Each Aura's umbra armor (CR 702.89a) replaces the destruction of the creature it enchants, so both creatures stay and both Auras go;
+# Elite Vanguard, with none, is destroyed.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Grizzly Bears
+Crab Umbra
+Elite Vanguard
+Forest x14
+[Bot2 Deck]
+Memnite
+Mox Emerald
+Spider Umbra
+Black Lotus
+Damnation
+Swamp x15
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Crab Umbra.Cast(Bot1.Battlefield.Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Spider Umbra.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Damnation.Cast
+[T2 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Elite Vanguard = (absent)
+Bot1.Battlefield.Crab Umbra = (absent)
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Damnation; Spider Umbra; Black Lotus

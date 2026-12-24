@@ -1,0 +1,79 @@
+# Bhaal, Lord of Murder: "As long as your life total is less than or equal to half your starting life total, Bhaal has indestructible."
+# Bot1 starts at 20 (half is 10). Turn 2: Bot2 bolts Bot1 twice, 20 to 14: Bhaal is not indestructible. Turn 5: two Shocks, 14 to 12 to
+# 10: Bhaal is indestructible at exactly half. Both sides of the condition are shown on the same Bhaal (CR 604.2, 613.1f).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Bhaal, Lord of Murder
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Shock
+Shock
+Mountain x20
+
+[Bot3 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bhaal, Lord of Murder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 14
+? Bot1.Battlefield.Bhaal, Lord of Murder.Keywords = (absent)
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 10
+? Bot1.Battlefield.Bhaal, Lord of Murder.Keywords = Indestructible
+
+[Expect]
+Bot1.Life = 10
+Bot1.Battlefield.Bhaal, Lord of Murder.Keywords = Indestructible

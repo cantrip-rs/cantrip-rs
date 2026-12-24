@@ -1,0 +1,50 @@
+# The Sound of Drums: doubles only the combat damage its enchanted creature deals (CR 614.1a). Bot1's Grizzly Bears is enchanted on
+# turn 5, and as it is goaded by Bot1 it must attack Bot2, its only other player (CR 701.15a): its 2 combat damage is doubled to 4.
+# On turn 6 Bot2's own Grizzly Bears (cast on turn 2 with Black Lotus) attacks Bot1 for 2 (CR 120.3), not doubled: it is not the
+# enchanted creature.
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+The Sound of Drums
+Forest
+Mountain
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.The Sound of Drums.Cast(Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareBlockers]
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 16
+[T6 Bot2.Main1]
+Bot2.Attack(Bot2.Battlefield.Grizzly Bears > Bot1)
+[T6 Bot2.DeclareBlockers]
+[T6 Bot2.CombatDamage]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 16

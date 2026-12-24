@@ -1,0 +1,11 @@
+{
+  "name": "Fell Stinger",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Scorpion",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nExploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a creature, target player draws two cards and loses 2 life.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

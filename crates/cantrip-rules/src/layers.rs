@@ -1826,6 +1826,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         protection_players: 0,
         protection_types: TypeSet::NONE,
         protection_subtypes: SubtypeSet::NONE,
+        protection_creatures_without: SubtypeSet::NONE,
         protection_mana_value: None,
         spell: false,
         protection_colored_spells: false,
@@ -3233,7 +3234,7 @@ enum Field {
     Plain(u64),
 }
 
-fn fields(c: &Chars) -> [(&'static str, Field); 23] {
+fn fields(c: &Chars) -> [(&'static str, Field); 24] {
     use std::hash::{Hash, Hasher};
     let plain = |v: &dyn Fn(&mut std::collections::hash_map::DefaultHasher)| {
         let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -3254,6 +3255,7 @@ fn fields(c: &Chars) -> [(&'static str, Field); 23] {
         ("protection sparing Auras", Field::Bits(c.protection_spared.bits())),
         ("protection from types", bits(c.protection_types.0.into())),
         ("protection from subtypes", Field::Bits(c.protection_subtypes.0.to_vec())),
+        ("protection from creatures without", Field::Bits(c.protection_creatures_without.0.to_vec())),
         ("protection from mana value", Field::Number(c.protection_mana_value.map(|v| v as i32))),
         ("protection from players", bits(c.protection_players.into())),
         ("hexproof from", bits(c.hexproof_from.0.into())),
@@ -3401,6 +3403,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protect_sparing(ColorSet::NONE, TypeSet::of(&[CardType::Enchantment]), Spares::Auras));
     vary(&|c| c.protection_types = TypeSet::of(&[CardType::Creature]));
     vary(&|c| c.protection_subtypes = SubtypeSet::of(&[Subtype::Demon]));
+    vary(&|c| c.protection_creatures_without = SubtypeSet::of(&[Subtype::Demon]));
     vary(&|c| c.protection_mana_value = Some(3));
     vary(&|c| c.protection_players = 0b10);
     vary(&|c| c.hexproof_from = HexproofFrom(1));
@@ -3998,6 +4001,7 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::ProtectionFromColorless
         | EffectKind::ProtectionFromTypes(_)
         | EffectKind::ProtectionFromSubtype(_)
+        | EffectKind::ProtectionFromCreaturesWithout(_)
         | EffectKind::ProtectionFromManaValueAtLeast(_)
         | EffectKind::ProtectionFromColoredSpells
         | EffectKind::ProtectionFromMulticolored
@@ -4142,6 +4146,7 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Ability, EffectKind::ProtectionFromColorless) => chars.protection_colorless = true,
             (Layer::Ability, EffectKind::ProtectionFromTypes(types)) => chars.protection_types = TypeSet(chars.protection_types.0 | types.0),
             (Layer::Ability, EffectKind::ProtectionFromSubtype(t)) => chars.protection_subtypes = chars.protection_subtypes.with(t),
+            (Layer::Ability, EffectKind::ProtectionFromCreaturesWithout(t)) => chars.protection_creatures_without = chars.protection_creatures_without.with(t),
             (Layer::Ability, EffectKind::ProtectionFromManaValueAtLeast(least)) => chars.protect_from_mana_value_at_least(least),
             (Layer::Ability, EffectKind::ProtectionFromColoredSpells) => chars.protection_colored_spells = true,
             (Layer::Ability, EffectKind::ProtectionFromMulticolored) => chars.protection_multicolored = true,
@@ -4789,6 +4794,7 @@ mod tests {
             protection_players: 0,
             protection_types: TypeSet::NONE,
             protection_subtypes: SubtypeSet::NONE,
+            protection_creatures_without: SubtypeSet::NONE,
             protection_mana_value: None,
             spell: false,
             protection_colored_spells: false,

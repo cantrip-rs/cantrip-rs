@@ -1,0 +1,11 @@
+{
+  "name": "Riptide Chimera",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment Creature — Chimera",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of your upkeep, return an enchantment you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

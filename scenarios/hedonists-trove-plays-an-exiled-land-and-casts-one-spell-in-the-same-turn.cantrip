@@ -1,0 +1,64 @@
+# Hedonist's Trove: "You may play lands from among cards exiled with this enchantment", and its one spell each turn
+# doesn't count lands. Bot2's graveyard holds Evolving Wilds and a Lightning Bolt when Bot1's Trove exiles it on turn 3.
+# Bot1 casts the exiled Bolt (Bot2 17), then plays the exiled Evolving Wilds: that is its land for the turn, so the
+# Mountain in its hand is refused.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Black Lotus
+Hedonist's Trove
+Mountain
+Island x12
+
+[Bot2 Deck]
+Evolving Wilds
+Mox Ruby
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Evolving Wilds.Play
+Bot2.Battlefield.Evolving Wilds.Activate
+Bot2.Search(Island)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hedonist's Trove.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Evolving Wilds.Play
+! Bot1.Hand.Mountain.Play
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Exile.Count = 0
+Turn = 3
+Bot1.Battlefield.Evolving Wilds.Tapped = false
+Bot2.Graveyard = Lightning Bolt

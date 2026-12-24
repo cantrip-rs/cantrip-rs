@@ -1,0 +1,83 @@
+# Harbinger of Spring {4}{G}, "Soulshift 4" (CR 702.46a). Five mana with no green in it does not pay for it. Its protection is
+# from creatures, so Murder destroys it: the Harbinger itself (mana value 5), another Spirit card of 5, a card that is no Spirit and one
+# in Bot2's graveyard are refused; Kami of Old Stone, of exactly 4, is chosen over Gnarled Mass.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Buried Alive
+Sol Ring
+Mox Pearl
+Mox Ruby
+Harbinger of Spring
+Forest
+Kami of Old Stone
+Gnarled Mass
+Hyalopterous Lemure
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Swamp
+Swamp
+Murder
+Island
+Island
+Island
+Island
+Wandering Ones
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Hyalopterous Lemure; Kami of Old Stone; Gnarled Mass)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Wandering Ones)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Harbinger of Spring.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Harbinger of Spring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Harbinger of Spring.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Murder.Cast(Harbinger of Spring)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Harbinger of Spring)
+! Bot1.Target(Bot1.Graveyard.Hyalopterous Lemure)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Wandering Ones)
+Bot1.Target(Bot1.Graveyard.Kami of Old Stone)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Hand = Kami of Old Stone
+Bot1.Graveyard.Count = 5

@@ -1,0 +1,71 @@
+# Same cast as the winning scenario, but Bot1 reveals Island (mana value 0) against Bot2's Shock (1). Bot1 loses the clash, so only the
+# targeted Propaganda is destroyed and Bot2's Pacifism stays on its Memnite.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Spring Cleaning
+Plains x5
+Island
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Propaganda
+Pacifism
+Memnite
+Shock
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Propaganda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spring Cleaning.Cast(Bot2.Battlefield.Propaganda)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Island
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Propaganda
+Bot1.Graveyard = Spring Cleaning
+Bot1.Library = Island
+Bot2.Library = Shock
