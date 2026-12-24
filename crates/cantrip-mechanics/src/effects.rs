@@ -2073,6 +2073,21 @@ pub fn each_player_discards_hand_then_draws_seven(g: &mut dyn Game, _: &StackIte
     Ok(())
 }
 
+/// "Put the cards in your hand on the bottom of your library in any order, then draw that many cards" (CR 401.4, 121.2a): `player`
+/// orders their whole hand (nobody else is asked, nothing is revealed: CR 400.2), the cards move together to the bottom, and "that
+/// many" is how many moved, a commander put into the command zone instead (CR 903.9b) among them (`moved_this_way`). An empty hand
+/// draws none (so does a player who left the game, whose cards left with them, CR 800.4a), and a library that had fewer cards than
+/// the hand held draws the cards just put there. Teferi's Puzzle Box (each draw step) and Mindmoil (each spell cast) print it.
+pub fn hand_to_library_bottom_then_draw(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<(), Suspend> {
+    let hand = g.state().zone(Zone::hand(player)).to_vec();
+    let order = crate::library::ask_library_order(g, player, source, &hand, DestinationKind::LibraryBottom)?;
+    let moved = moved_this_way(g, &order, |g| {
+        g.put_into_library(&order, LibraryPlace::Bottom);
+    });
+    g.draw(player, moved.len() as u32);
+    Ok(())
+}
+
 /// The discard-and-draw of the wheel for the given `players` (listed in turn order from the active player, CR 101.4): their
 /// hands go together (CR 701.9a), then each draws seven in that order (CR 121.2c). Wheel of Fortune and Reforge the Soul pass
 /// every player, Arc of Fortune those who chose it, Wheel and Deal the opponents it targeted.
