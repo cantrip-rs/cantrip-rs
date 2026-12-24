@@ -492,6 +492,10 @@ shapes have an example:
   effect, text)`, `solved::ability(cost, effect, text)` or, for play rules, `play_rules: &[solved::play_rules(&[..])]`. Solved
   is `Marks::solved` (`q.is_solved(id)`, scenario key `.Solved`). **Suspect** (CR 701.60) is `g.suspect(creature)`
   (`q.is_suspected(id)`, scenario key `.Suspected`).
+- **Renown** (CR 702.112): `renown::renown::<N>(text)` in `abilities`. Renowned is `Marks::renowned` (`q.is_renowned(id)`,
+  scenario key `.Renowned`), given by `g.renown(creature, n)`. "If it's renowned" is `.condition(renown::this_is_renowned)`, "as
+  long as this creature is renowned" a static ability that affects `renown::itself_while_renowned`, and "becomes renowned" a
+  trigger on `EventMask::RENOWNED`.
 - **Revolt** is `cantrip_mechanics::history::permanent_left_battlefield_this_turn(q, p)`. **Harness** (CR 701.64) is an effect:
   `g.add_effect(id, id, EffectKind::Harnessed, Duration::Indefinite)`, read by a static that grants the infinity ability
   (The Mind Stone). `Duration::UntilNextTurnOf(p)` is "until your next turn".
