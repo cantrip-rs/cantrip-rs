@@ -1,0 +1,44 @@
+# Drake Haven ({2}{U}): "Whenever you cycle or discard a card, you may pay {1}. If you do, create a 2/2 blue Drake creature token with
+# flying." Bot1 casts Drake Haven on turn 1 with three Sapphires. On turn 3 it plainscycles Alabaster Host Intercessor for {2} (CR 702.29):
+# the cycle triggers Drake Haven, and the third Sapphire pays {1} (CR 118.12), so a 2/2 blue Drake flyer is made.
+
+[Bot1 Deck]
+Mox Sapphire x3
+Drake Haven
+Alabaster Host Intercessor
+Island
+Island x10
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Drake Haven.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Alabaster Host Intercessor.Activate(Ability: Plainscycling)
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+? Bot1.Battlefield.Count = 5
+
+[Expect]
+Bot1.Battlefield.Drake Token.Power = 2
+Bot1.Battlefield.Drake Token.Toughness = 2
+Bot1.Battlefield.Drake Token.Keywords = Flying
