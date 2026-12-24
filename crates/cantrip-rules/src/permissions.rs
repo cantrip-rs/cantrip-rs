@@ -34,6 +34,23 @@ pub(crate) fn use_up_permission(cx: &mut Cx, card: ObjectId, player: PlayerId, b
     });
 }
 
+/// Uses up the way a resolved spell or ability gave `player` to play one card (`EffectKind::LastingWay { once: true }`), once a
+/// card has been played or cast `by` it (CR 611.2a): one effect of the source's at a time, and only one that gave it to
+/// `player`.
+pub(crate) fn use_up_lasting_way(cx: &mut Cx, by: Option<Grant>, player: PlayerId) {
+    let Some(by) = by else { return };
+    let Some(k) = by.ability.as_lasting_way() else { return };
+    let used = cx.s().effects.iter().position(|e| {
+        matches!(e.kind, EffectKind::LastingWay { card, index, player: p, once: true, .. } if card == by.ability.card && usize::from(index) == k && p == player)
+            && e.source == by.object
+    });
+    if let Some(at) = used {
+        let keep: Vec<bool> = (0..cx.s().effects.len()).map(|i| i != at).collect();
+        cx.st().effects_keep(&keep);
+        cx.state_changed();
+    }
+}
+
 /// Whether a permission lets `player` play its card now, as far as its own terms say (CR 601.3, 305.1): not on the turn it
 /// was given if it is for a later turn (CR 702.185a), only while its condition holds (CR 611.2), and only while a "for as
 /// long as you control" duration does (CR 611.2b; one that lapsed mid-resolution has not been dropped yet).
