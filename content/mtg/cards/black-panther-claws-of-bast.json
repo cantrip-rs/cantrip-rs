@@ -1,0 +1,11 @@
+{
+  "name": "Black Panther, Claws of Bast",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Human Warrior Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nWhenever a creature you control attacks alone, put a +1/+1 counter on it.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
