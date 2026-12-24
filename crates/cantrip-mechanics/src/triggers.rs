@@ -3553,6 +3553,17 @@ pub fn you_discard(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
 
 pub const YOU_DISCARD: Trigger = when_asked(EventMask::DISCARDED, you_discard);
 
+/// "Whenever an opponent discards a card" (CR 701.9a, 603.2): each card of a discard is its own event, so the ability triggers once
+/// for each card an opponent of its controller discards, cleanup-step discards too. The opponent who discarded is what it is about
+/// ("that player", "they"), not the card. Liliana's Caress, Quest for the Nihil Stone and Entropic Battlecruiser print it.
+pub fn an_opponent_discards_about_the_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let Event::Discarded { player, .. } = event else { return None };
+    if q.state().opponents(me.controller).any(|o| o == *player) { Fired::about(Target::Player(*player)) } else { None }
+}
+
+/// "Whenever an opponent discards a card" as a trigger condition: `triggered(AN_OPPONENT_DISCARDS_ABOUT_THE_PLAYER, ..)`.
+pub const AN_OPPONENT_DISCARDS_ABOUT_THE_PLAYER: Trigger = when_asked(EventMask::DISCARDED, an_opponent_discards_about_the_player);
+
 /// "Whenever you discard a creature card" (CR 701.9a, 701.9c, 603.2): each card of a discard is its own event, and the card is a creature
 /// card as it is where it went (a madness card in exile, a card in the graveyard); one a replacement put into a hidden zone unrevealed
 /// has no characteristics, so no type (`hand::discarded_card`). The trigger is about that card (`StackItem::subject`). Hashaton,
