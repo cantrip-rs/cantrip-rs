@@ -1,0 +1,39 @@
+# Flesh Carver (2/2, no counters) dies to Lightning Bolt. Its dies trigger makes an X/X black Horror with X its power as it last was: 2 (CR 603.10a,
+# 608.2h). Cast with Black Lotus for {2}{B}.
+[Bot1 Deck]
+Black Lotus
+Flesh Carver
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Flesh Carver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Flesh Carver)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Flesh Carver; Black Lotus
+Bot1.Battlefield.Horror Token.Token = true
+Bot1.Battlefield.Horror Token.Power = 2
+Bot1.Battlefield.Horror Token.Toughness = 2
+Bot1.Battlefield.Horror Token.Colors = Black
+Bot1.Battlefield.Horror Token#2 = (absent)
+Bot2.Graveyard = Lightning Bolt
