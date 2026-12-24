@@ -1,0 +1,59 @@
+# Minamo Sightbender, "{X}, {T}: Target creature with power X or less can't be blocked this turn." In turn 3, with X
+# = 1, Bot2's Grizzly Bears (power 2) is refused as the target and Memnite (power 1) is taken; the one blue mana is
+# spent. Bot2's Birds of Paradise can't block Memnite, and 1 damage is dealt. In turn 5, with X = 0, Memnite is
+# refused and Bot2's Birds of Paradise (power 0) is taken; turn 3's effect is over and the Bears block Memnite.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Minamo Sightbender
+Memnite
+Island x20
+
+[Bot2 Deck]
+Birds of Paradise
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Minamo Sightbender.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Birds of Paradise.Cast
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Minamo Sightbender.Activate(X: 1)
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Birds of Paradise > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Minamo Sightbender.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Minamo Sightbender.Activate(X: 0)
+! Bot1.Target(Memnite)
+Bot1.Target(Birds of Paradise)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Grizzly Bears > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Graveyard = Memnite

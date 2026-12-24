@@ -1,0 +1,8 @@
+{
+  "name": "Minamo Sightbender",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{X}, {T}: Target creature with power X or less can't be blocked this turn."
+}
