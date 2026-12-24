@@ -1,0 +1,8 @@
+{
+  "name": "Blight Herder",
+  "manaCost": "{5}",
+  "type": "Creature — Eldrazi Processor",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "When you cast this spell, you may put two cards your opponents own from exile into their owners' graveyards. If you do, create three 1/1 colorless Eldrazi Scion creature tokens. They have \"Sacrifice this token: Add {C}.\""
+}
