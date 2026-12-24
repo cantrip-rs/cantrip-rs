@@ -65,7 +65,7 @@ pub type Enters = fn(&mut dyn Game, &mut Entering) -> Result<(), Suspend>;
 /// would be once turned over - so it is that face's (`CardDef::as_transforms` of the back face for "transforms into" the
 /// back), and a permanent that would have lost all its abilities there has none (CR 613.1f) - and applied by the core as
 /// part of the transformation itself, whatever spell, ability or rule made it transform (`Game::transform`,
-/// `transform_by`, day and night). Before the `Event::Transformed` it is part of, so "whenever this transforms" sees what
+/// `transform_by`, `convert`, day and night). Before the `Event::Transformed` or `Event::Converted` it is part of, so "whenever this transforms" sees what
 /// it did. A permanent put onto the battlefield transformed did not transform (CR 712.11a; Sephiroth's ruling): it is
 /// not applied then.
 ///
@@ -2244,9 +2244,18 @@ pub enum WayKind {
     /// Disturb (CR 702.146a): cast for it, the card is cast transformed, a spell with its back face up (CR 712.8a), so
     /// it is that face's characteristics, timing and targets the cast has, and the permanent enters with it up (CR 702.146b).
     Disturb,
+    /// More Than Meets the Eye (CR 702.162a): "You may cast this card converted by paying [cost] rather than its mana cost."
+    /// Cast so, it is a spell with its back face up (CR 712.8a), as a disturbed one is, from wherever the card may be cast.
+    MoreThanMeetsTheEye,
 }
 
 impl WayKind {
+    /// A way that casts the card "transformed" or "converted", a spell with its back face up (CR 712.8a): disturb and More
+    /// Than Meets the Eye.
+    pub const fn casts_back_face(self) -> bool {
+        matches!(self, WayKind::Disturb | WayKind::MoreThanMeetsTheEye)
+    }
+
     /// A way that casts the card face down (CR 702.37c, 702.168b, 708.4): morph, megamorph and disguise.
     pub const fn face_down(self) -> bool {
         matches!(self, WayKind::Morph | WayKind::Megamorph | WayKind::Disguise)

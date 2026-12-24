@@ -3300,14 +3300,28 @@ pub fn could_enter_attached(cx: &mut Cx, object: ObjectId, controller: PlayerId,
 /// `by` is the spell or ability whose instruction this is, when the caller names it (`Game::transform_by`); otherwise the
 /// one resolving (`Cx::resolving`), so the rule below holds for every caller.
 pub fn transform(cx: &mut Cx, id: ObjectId, by: Option<&StackItem>) -> R<()> {
+    turn_over_as_told(cx, id, by, Event::Transformed { object: id }).map(|_| ())
+}
+
+/// Converts a permanent (CR 701.28a): its other face is up, by every rule that transforming follows (CR 701.27a-g, 712.7, 712.15) -
+/// the same turning over (`turn_over_as_told`), another game action to what watches it (`Event::Converted`). Whether it
+/// converted, for "convert it. If you do, ..." (CR 608.2c).
+pub fn convert(cx: &mut Cx, id: ObjectId) -> R<bool> {
+    turn_over_as_told(cx, id, None, Event::Converted { object: id })
+}
+
+/// Carries out an instruction to transform or to convert a permanent, whichever `event` records (CR 701.27, 701.28). What stops
+/// the one stops the other: a permanent that can't transform can't convert (CR 701.28g), and one its own ability would
+/// turn over that has done either since is not turned over again (CR 701.27g, 701.28f). Whether it was turned over.
+fn turn_over_as_told(cx: &mut Cx, id: ObjectId, by: Option<&StackItem>, event: Event) -> R<bool> {
     let by = by.copied().or_else(|| cx.resolving().copied());
     if !live(cx.s(), id)
         || crate::day_night::role(cx.chars(id).keywords).is_some()
         || by.is_some_and(|item| transformed_since(cx, &item, id))
     {
-        return Ok(());
+        return Ok(false);
     }
-    turn_over(cx, id).map(|_| ())
+    turn_over_recording(cx, id, event)
 }
 
 /// CR 701.27g: "If an activated or triggered ability of a permanent that isn't a delayed triggered ability of that
@@ -3315,7 +3329,8 @@ pub fn transform(cx: &mut Cx, id: ObjectId, by: Option<&StackItem>) -> R<()> {
 /// was put onto the stack. If a delayed triggered ability of a permanent tries to transform that permanent, the permanent
 /// does so only if it hasn't transformed or converted since that delayed triggered ability was created." The resolving
 /// ability's `StackItem::since` is the history's head at that moment (`Delayed::since` for a delayed one), so the question
-/// is whether the history has recorded the permanent transforming from there on. An ability of another object, and a
+/// is whether the history has recorded the permanent transforming or converting from there on (CR 701.28f says the same of
+/// converting). An ability of another object, and a
 /// spell, transform it whatever has happened (Tetzin's "transform up to one other target double-faced artifact"). The same
 /// object only: one that left and came back is a new object (CR 400.7), and the instruction finds nothing to transform.
 /// Aang, at the Crossroads's delayed ability (its 2025-10-02 ruling); the activated transforms of the Incubator token,
@@ -3326,10 +3341,16 @@ fn transformed_since(cx: &Cx, item: &StackItem, id: ObjectId) -> bool {
         && item.object == id
         && History::with_receipts(&cx.g.log, cx.s().turn.number, &cx.s().cost_receipts).all()[(item.since as usize).min(cx.g.log.len())..]
             .iter()
-            .any(|r| matches!(r.event, Event::Transformed { object } if object == id))
+            .any(|r| matches!(r.event, Event::Transformed { object } | Event::Converted { object } if object == id))
 }
 
-/// Turns a permanent over (CR 701.27a), once whatever is doing it has established that it may.
+/// Turns a permanent over as day and night do, transforming it (CR 701.27a, 702.145c): `turn_over_recording`.
+pub fn turn_over(cx: &mut Cx, id: ObjectId) -> R<bool> {
+    turn_over_recording(cx, id, Event::Transformed { object: id })
+}
+
+/// Turns a permanent over (CR 701.27a, 701.28a), once whatever is doing it has established that it may, and records `event`:
+/// that it transformed or that it converted.
 ///
 /// CR 701.27i: "If a double-faced permanent would have an 'As [this permanent] transforms . . .' ability after it transforms or
 /// converts, that ability is applied while that permanent is transforming or converting, not afterward." So the ability
@@ -3342,7 +3363,7 @@ fn transformed_since(cx: &Cx, item: &StackItem, id: ObjectId) -> bool {
 /// other face up (CR 707.2); a token made as a copy of a double-faced permanent is double-faced, each face under its
 /// exceptions (CR 707.8a); a token made of one face alone is not, nor is a face-down permanent. Nor does one transform
 /// whose other face is an instant or sorcery face (CR 701.27e). Whether it turned over.
-pub fn turn_over(cx: &mut Cx, id: ObjectId) -> R<bool> {
+fn turn_over_recording(cx: &mut Cx, id: ObjectId, event: Event) -> R<bool> {
     if !live(cx.s(), id) {
         return Ok(false);
     }
@@ -3381,7 +3402,7 @@ pub fn turn_over(cx: &mut Cx, id: ObjectId) -> R<bool> {
             cx.own_text(false, |cx| as_transforms(cx, &asker))?;
         }
     }
-    cx.emit(Event::Transformed { object: id });
+    cx.emit(event);
     Ok(true)
 }
 

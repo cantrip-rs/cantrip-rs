@@ -19,7 +19,7 @@
 //! | `Revealed`                                        | `CardsRevealedEvent`                                |
 //! | `Looked` (those of one player in a row together)  | `CardsLookedAtEvent`, the cards known to the looker alone |
 //! | `CountersPut` (every kind, by its name)           | `CountersPutEvent`                                  |
-//! | `Transformed`                                     | `TransformedEvent`                                  |
+//! | `Transformed`, `Converted`                        | `TransformedEvent`                                  |
 //! | a new activated/triggered item on the stack       | `AbilityActivatedEvent`                             |
 //! | an ability item gone from the stack               | `AbilityResolvedEvent`                              |
 //! | a player's `lost`, the outcome                    | `PlayerLostEvent`, `GameEndedEvent`                 |
@@ -227,7 +227,8 @@ impl Tracker {
             Event::CountersPut { object, kind, amount, .. } => {
                 out.push(Proto::Counters { object, name: kind.name().to_string(), count: i32::from(amount) });
             }
-            Event::Transformed { object } => {
+            // Converting turns the same card over (CR 701.28a): the table is told of it as of a transformation.
+            Event::Transformed { object } | Event::Converted { object } => {
                 let def = game.cards.get(game.state.obj(object).card);
                 let (front, back) = (def.name.to_string(), def.back.map_or(String::new(), |b| b.name.to_string()));
                 let up = game.state.obj(object).transformed;

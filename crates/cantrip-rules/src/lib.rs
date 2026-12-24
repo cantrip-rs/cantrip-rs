@@ -4361,6 +4361,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::transform(self, permanent, Some(item)).map_err(|_| Suspend)
     }
 
+    fn convert(&mut self, permanent: ObjectId) -> Result<bool, Suspend> {
+        ops::convert(self, permanent).map_err(|_| Suspend)
+    }
+
     fn create_emblem(&mut self, def: CardId, player: PlayerId) -> Option<ObjectId> {
         ops::create_emblem(self, def, player, None, None)
     }

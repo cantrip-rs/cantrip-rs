@@ -359,11 +359,11 @@ impl<'a> Ways<'a> {
             let face_down_face = face_down_values_of(def, (n + 1) as u8);
             let face_down = face_down_face.is_some();
             // Cast for its mutate cost, it is the mutating creature spell (CR 702.140a), which needs a creature to target.
-            // Cast for its disturb cost, it is its back face (CR 702.146a): only that face says whether and when it may be
-            // cast (CR 712.8c).
+            // Cast for its disturb or More Than Meets the Eye cost, it is its back face (CR 702.146a, 702.162a): only that
+            // face, with the ability that casts it so, says whether and when it may be cast (CR 712.8c-d).
             let back = back_face_of(def, (n + 1) as u8);
             let face = face_down_face.or(back).or_else(|| mutating_face_of(def, (n + 1) as u8)).unwrap_or(def);
-            if face_down && !matches!(route.allows, Allows::Any) && !route.allows.face(&AsFace { cx, spell: card, face: cx.card_id(face) }, card, player) {
+            if (face_down || back.is_some()) && !matches!(route.allows, Allows::Any) && !route.allows.face(&AsFace { cx, spell: card, face: cx.card_id(face) }, card, player) {
                 continue;
             }
             // Sneak and the like may be used whenever an instant could be cast, whatever the card is (CR 702.190a), unless
@@ -437,9 +437,10 @@ impl<'a> Ways<'a> {
             self.offer_costs(card, face, way, route, instant, || speed.ask(way, face), out);
         }
         // A way that casts the card face down is allowed by what the permission allows of the face-down spell (CR 601.3e,
-        // 708.4), judged as it is offered; every other way by what it allows of the card.
+        // 708.4), and one that casts it transformed or converted by what it allows of the back face (CR 712.8c), each judged
+        // as it is offered; every other way by what it allows of the card.
         if !route.imposes() && route.kind != RouteKind::Prepared {
-            self.offer_ways(card, def, route, |way| (whole_allowed || way.kind.face_down()) && ways(way), out);
+            self.offer_ways(card, def, route, |way| (whole_allowed || way.kind.face_down() || way.kind.casts_back_face()) && ways(way), out);
             if whole_allowed {
                 self.overload(card, def, route, out);
             }
@@ -731,7 +732,7 @@ fn face_may_be_cast(cx: &Cx, whole: &'static CardDef, face_index: u8, asker: &As
     if face_down_values_of(whole, face_index).is_some() {
         return true;
     }
-    // A card cast transformed is its back face alone (CR 712.8a, 712.8c), as its own disturb casts it (CR 702.146a) too.
+    // A card cast transformed is its back face alone (CR 712.8a, 712.8c), as its own disturb or More Than Meets the Eye casts it (CR 702.146a, 702.162a) too.
     let face = back_face_of(whole, face_index).or_else(|| faces_to_cast(whole).find(|&(way, _)| way == face_index).map(|(_, face)| face)).unwrap_or(whole);
     face.cast_only_if.is_none_or(|only_if| only_if(cx, asker))
 }
