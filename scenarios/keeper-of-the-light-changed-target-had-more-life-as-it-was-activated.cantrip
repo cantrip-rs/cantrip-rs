@@ -1,0 +1,47 @@
+# Keeper of the Light: "target opponent who has more life than you do as you activate this ability". Bot1 has 20 life, Bot2 25, Bot3 and
+# Bot4 20. Bot2's Bolt Bend can change the target only to another legal one (CR 115.7a), and neither Bot3 nor Bot4 had more life
+# than Bot1 as the ability was activated: nothing is asked, the target stays Bot2, and Bot1 gains 3.
+
+[Life]
+Bot2: 25
+
+[Bot1 Deck]
+Keeper of the Light
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Bolt Bend
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Bot4 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Keeper of the Light.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Keeper of the Light.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Bolt Bend.Cast(Stack.Keeper of the Light)
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+! Bot2.Target
+
+[Expect]
+Bot1.Life = 23

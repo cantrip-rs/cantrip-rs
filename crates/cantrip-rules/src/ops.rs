@@ -4590,8 +4590,9 @@ fn copy_ability_with(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets
     if cx.s().player(copier).lost {
         return Ok(None);
     }
+    // It keeps the copied ability's serial until it has one of its own, so its targets are judged as that activation's
+    // (`resolve::judged_data`).
     item.controller = copier;
-    item.serial = 0;
     item.copied = true;
     // A copy is put onto the stack as it is created (CR 707.10).
     item.since = cx.g.log.len() as u32;

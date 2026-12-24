@@ -895,7 +895,10 @@ pub trait Query {
 
     /// What the event a triggered ability triggered on carried (`Fired::data`, `StackItem::data`), for the filter of its targets:
     /// "destroy up to one target artifact or enchantment with mana value X" on "when you cycle this card", where X is the X of
-    /// the cycling cost paid (CR 702.29c, 107.3a). `[u32::MAX; 2]` outside a trigger's target filter.
+    /// the cycling cost paid (CR 702.29c, 107.3a). For an activated ability on the stack, whose targets are judged again or changed
+    /// (CR 608.2b, 115.7), the first is the history's head as it was activated: "who has more life than you do as you activate
+    /// this ability" (Keeper of the Light) reads the events since from there. `[u32::MAX; 2]` elsewhere, and while an
+    /// activated ability's targets are first chosen.
     fn event_data(&self) -> [u32; 2] {
         [u32::MAX; 2]
     }

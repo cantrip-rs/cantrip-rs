@@ -358,7 +358,7 @@ fn legal_alone(cards: &'static CardTable, state: &GameState, events: &[Record], 
     let earlier = if item.target_count > 1 { &targets[..slot] } else { &[][..] };
     // An ability's targets are judged by its own text, as it was put on the stack (CR 113.7a, `StackItem::words`).
     let text = item_text(item);
-    let given = Given { q: &q, earlier, subject: item.subject, slot_player, gift: false, x: announced_x(item), data: item.data, text, chosen: item.chosen };
+    let given = Given { q: &q, earlier, subject: item.subject, slot_player, gift: false, x: announced_x(item), data: judged_data(state, events, item), text, chosen: item.chosen };
     ((spec.filter)(&given, &asker, target) && layers::can_target(cards, state, events, &asker, target)).then_some(spec)
 }
 
@@ -391,6 +391,28 @@ pub fn item_text(item: &StackItem) -> Option<(ObjectId, Words)> {
 /// judged with as they are changed or chosen anew (CR 115.7, 601.2c).
 pub fn as_item<'a>(q: &'a dyn Query, item: &StackItem) -> Given<'a> {
     Given { q, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text: item_text(item), chosen: item.chosen }
+}
+
+/// What `item` carried, as its targets are judged (`Query::event_data`): a triggered ability's event's (`StackItem::data`); for
+/// an activated ability, the history's head as it was activated (`activated_at`) first.
+pub(crate) fn judged_data(state: &GameState, events: &[Record], item: &StackItem) -> [u32; 2] {
+    if item.kind == StackKind::Activated { [activated_at(state, events, item), item.data[1]] } else { item.data }
+}
+
+/// The history's head as an activated ability on the stack was put there by its activation (CR 602.2a, `StackItem::since`). A
+/// copy was not activated (CR 707.10): it is that of the activation it is a copy of, however many copies ago.
+fn activated_at(state: &GameState, events: &[Record], item: &StackItem) -> u32 {
+    if !item.copied {
+        return item.since;
+    }
+    let mut serial = item.serial;
+    while let Some(original) = events.iter().rev().find_map(|r| match r.event {
+        Event::AbilityCopied { copy, original } if copy == serial && copy != original => Some(original),
+        _ => None,
+    }) {
+        serial = original;
+    }
+    state.stack.iter().find(|i| i.kind == StackKind::Activated && i.serial == serial).or_else(|| state.left_ability(serial)).map_or(item.since, |i| i.since)
 }
 
 /// The X announced for a spell or an activated ability on the stack (CR 107.3a, 601.2b, 602.2b), its own (CR 107.3k): what

@@ -53,7 +53,8 @@ pub fn target_candidates_with_text(
 /// `earlier`, as its targets are changed or chosen anew (CR 115.7, 707.10c): judged by its own text - an ability's as it was
 /// put on the stack (`resolve::item_text`, CR 113.7a) - with what it triggered on and the X it was announced with.
 pub fn item_target_candidates(cx: &Cx, asker: &Asker, spec: &TargetSpec, earlier: &[Target], item: &StackItem, slot_player: Option<PlayerId>) -> Vec<Target> {
-    candidates(cx, asker, spec, earlier, item.subject, item.data, slot_player, crate::resolve::announced_x(item), false, crate::resolve::item_text(item))
+    let data = crate::resolve::judged_data(cx.s(), &cx.g.log, item);
+    candidates(cx, asker, spec, earlier, item.subject, data, slot_player, crate::resolve::announced_x(item), false, crate::resolve::item_text(item))
 }
 
 #[allow(clippy::too_many_arguments)]
