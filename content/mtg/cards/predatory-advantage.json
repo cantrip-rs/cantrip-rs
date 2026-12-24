@@ -1,0 +1,6 @@
+{
+  "name": "Predatory Advantage",
+  "manaCost": "{3}{R}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each opponent's end step, if that player didn't cast a creature spell this turn, create a 2/2 green Lizard creature token."
+}
