@@ -1,0 +1,37 @@
+# Willie Lumpkin, Postman hits Bot2 on turn 3 (20 -> 19). Bot1 draws whatever Bot2 answers (library 13, turn-3 draw 12, Willie 11). Bot2
+# declines its card ("if they do" is not met, CR 118.12), so on turn 4 its Memnite may attack Bot1 (20 -> 19). Bot2's library is 13,
+# turn-2 draw 12, turn-4 draw 11.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Willie Lumpkin, Postman
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Willie Lumpkin, Postman.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Willie Lumpkin, Postman > Bot2)
+Bot2.Decline
+? Bot2.Life = 19
+? Bot1.Library.Count = 11
+? Bot2.Library.Count = 12
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Library.Count = 11
+Bot2.Library.Count = 11

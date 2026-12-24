@@ -1,0 +1,50 @@
+# Willie Lumpkin, Postman (1/3, can't be blocked) hits Bot2 on turn 3 (20 -> 19); Bot2's Crazed Goblin may not block it. Bot1
+# draws and Bot2 accepts the draw, so Bot2's creatures can't attack Bot1 on turn 4, its next turn (CR 508.1c, 508.1d): the Goblin,
+# which attacks each combat if able, stays home. The rule is over on Bot2's turn after that, turn 6, when the same Goblin attacks and
+# hits (20 -> 19). Bot1's library: 13, turn-3 draw 12, Willie 11, turn-5 draw 10. Bot2's: 13, turn-2 draw 12, Willie 11, turn-4 draw
+# 10, turn-6 draw 9.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Willie Lumpkin, Postman
+Island x17
+
+[Bot2 Deck]
+Mountain
+Crazed Goblin
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Willie Lumpkin, Postman.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Crazed Goblin.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Willie Lumpkin, Postman > Bot2)
+! Bot2.Block(Crazed Goblin > Willie Lumpkin, Postman)
+Bot2.Accept
+? Bot2.Life = 19
+? Bot1.Library.Count = 11
+? Bot2.Library.Count = 11
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Crazed Goblin > Bot1)
+Bot1.Block(Count: 0)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Library.Count = 10
+Bot2.Library.Count = 9
