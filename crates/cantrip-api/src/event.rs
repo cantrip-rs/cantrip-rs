@@ -263,10 +263,11 @@ pub enum Event {
     /// a prevention effect is applied to a damage event and prevents some or all of it, before what is left is dealt;
     /// what "if damage is prevented this way" (CR 615.5) would ask. `combat` says whether it would have been combat damage.
     DamagePrevented { source: ObjectId, target: Target, amount: u32, combat: bool, by: ObjectId },
-    /// A player's life total changed (CR 119.3): `delta` is above zero for life gained, below for life lost. `paid` when the
-    /// change is of life the player paid (CR 119.4, 118.3), for a cost or as a resolving instruction asked: "whenever you pay life"
-    /// is about such a loss alone, "whenever you lose life" about every loss, a payment among them.
-    LifeChange { player: PlayerId, delta: i32, paid: bool },
+    /// A player's life total changed (CR 119.3): `delta` is above zero for life gained, below for life lost. `paid` is how much life
+    /// the player paid by it (CR 119.4, 118.3), for a cost or as a resolving instruction asked, and zero of any other change:
+    /// "whenever you pay life" is about such a loss alone, "whenever you lose life" about every loss, a payment among them. It is
+    /// the amount the payment was of, whatever an effect made of the loss (CR 118.11: "they lose twice that much life instead").
+    LifeChange { player: PlayerId, delta: i32, paid: u32 },
     Drew { player: PlayerId, card: ObjectId },
     /// A card was discarded (CR 701.9a): `card` is the object it became where it went. `undefined` when a replacement put it
     /// into a hidden zone instead of its owner's graveyard without its being revealed (Library of Leng): every value of its

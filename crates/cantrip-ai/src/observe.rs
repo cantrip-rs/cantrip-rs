@@ -525,7 +525,7 @@ mod tests {
             game.log.push(Record { serial, turn: 1, step: Step::PrecombatMain, active: PlayerId(0), cause: Cause::Rules, event });
         };
         for delta in 1..=(EVENTS as i32 + 4) {
-            push(&mut game, Event::LifeChange { player: PlayerId(1), delta: -delta, paid: false });
+            push(&mut game, Event::LifeChange { player: PlayerId(1), delta: -delta, paid: 0 });
         }
         let seat = PlayerId(0);
         let window = |game: &Game| {

@@ -5611,7 +5611,7 @@ pub(crate) fn damage_source_order(cx: &mut Cx, hits: &[DamageEvent], chooser: Pl
 /// The results of one damage event, prepared and not yet applied (`DamageBatch::prepare_results`, CR 120.4c): the changes
 /// of life, and the counters.
 struct DamageResults {
-    changes: Vec<(PlayerId, i32, bool)>,
+    changes: Vec<(PlayerId, i32, u32)>,
     counters: counters::Batch,
 }
 
@@ -5784,7 +5784,7 @@ impl DamageBatch {
         }
         // A concession may have changed a recipient or a prohibition. Judge all of them against the same state, before any of the
         // original life, counter or marked-damage results applies.
-        let mut changes = changes.into_iter().map(|(player, delta)| (player, delta, false)).collect(); // no result of damage is life paid
+        let mut changes = changes.into_iter().map(|(player, delta)| (player, delta, 0)).collect(); // no result of damage is life paid
         retain_life_changes(cx, &mut changes);
         counters.retain_allowed(cx);
         DamageResults { changes, counters }
@@ -6189,8 +6189,8 @@ struct Alongside<'a> {
     dealt: &'a [Event],
     /// The changes of life whose replacements are still to be worked out, with the moves' (`replace::mixed_life_and_zone`).
     changes: Vec<LifePart<'a>>,
-    /// Those worked out, each with whether it is life paid.
-    life: Vec<(PlayerId, i32, bool)>,
+    /// Those worked out, each with the life paid by it (`Event::LifeChange::paid`).
+    life: Vec<(PlayerId, i32, u32)>,
     tokens: Vec<TokenEntry>,
     counters: Vec<counters::Batch>,
     /// The counters removed, each with who removes them.
@@ -6341,8 +6341,8 @@ fn as_one<T>(cx: &mut Cx, parts: &[(Option<&Doing>, Together)], theirs: impl Fn(
 /// results are one loss for each player merges them first (`lose_life_together`); damage's are one loss for each player and
 /// one lifelink gain for each source (CR 119.9-10, 702.15e). Replacements run in APNAP order, each player's results in the
 /// order given, before any original life update, including when a replacement changes a result's sign. Each is given back with
-/// whether it is life paid (CR 119.4).
-fn prepare_life_changes(cx: &mut Cx, changes: &[LifePart]) -> Vec<(PlayerId, i32, bool)> {
+/// how much life was paid by it (CR 119.4), whatever the effects made of it.
+fn prepare_life_changes(cx: &mut Cx, changes: &[LifePart]) -> Vec<(PlayerId, i32, u32)> {
     let mut prepared = Vec::with_capacity(changes.len());
     if changes.is_empty() {
         return prepared;
@@ -6356,11 +6356,11 @@ fn prepare_life_changes(cx: &mut Cx, changes: &[LifePart]) -> Vec<(PlayerId, i32
 }
 
 /// `prepare_life_changes` for the changes of `player`'s life among `changes`.
-fn prepare_life_changes_of(cx: &mut Cx, player: PlayerId, changes: &[LifePart], prepared: &mut Vec<(PlayerId, i32, bool)>) {
+fn prepare_life_changes_of(cx: &mut Cx, player: PlayerId, changes: &[LifePart], prepared: &mut Vec<(PlayerId, i32, u32)>) {
     for &LifePart { amount, paid, by, .. } in changes.iter().filter(|c| c.player == player) {
         let delta = doing(cx, by, |cx| prepare_life_change(cx, player, amount, paid));
         if delta != 0 {
-            prepared.push((player, delta, paid));
+            prepared.push((player, delta, if paid { amount.unsigned_abs() as u32 } else { 0 }));
         }
     }
 }
@@ -6378,7 +6378,7 @@ fn prepare_damage_life(cx: &mut Cx, player: PlayerId, results: &[(i64, bool)], c
     }
     let mut proposals: Vec<Proposal> = results.iter().filter_map(|&(amount, damage)| {
         let amount = amount as i32;
-        allowed(cx, amount).then_some(Proposal::LifeChange(LifeChange { player, amount, damage, alongside: 0, paid: false }))
+        allowed(cx, amount).then_some(Proposal::LifeChange(LifeChange { player, amount, damage, alongside: 0, paid: 0 }))
     }).collect();
     replace::damage_life_results(cx, &mut proposals);
     changes.extend(proposals.into_iter().filter_map(|p| match p {
@@ -6389,14 +6389,14 @@ fn prepare_damage_life(cx: &mut Cx, player: PlayerId, results: &[(i64, bool)], c
 
 /// A concession at a later change's question may remove a player or change a prohibition. Judge every final prohibition
 /// before applying any original result, including the counter results of damage (CR 101.2, 120.4c-d).
-fn retain_life_changes(cx: &Cx, changes: &mut Vec<(PlayerId, i32, bool)>) {
+fn retain_life_changes(cx: &Cx, changes: &mut Vec<(PlayerId, i32, u32)>) {
     changes.retain(|&(player, delta, _)| cx.s().in_game(player) && !life_total_cant_change(cx.s(), player) && !blocked(cx, player, delta));
 }
 
 /// Apply prepared, allowed life results through the journal, returning the life actually lost and leaving their
 /// announcements with the caller. Damage announces them with its other results, an explicit loss instruction on its own
 /// (CR 603.2c). No replacement or prohibition is judged against a partially applied simultaneous event.
-fn apply_life_changes(cx: &mut Cx, changes: Vec<(PlayerId, i32, bool)>, events: &mut Vec<Event>) -> i32 {
+fn apply_life_changes(cx: &mut Cx, changes: Vec<(PlayerId, i32, u32)>, events: &mut Vec<Event>) -> i32 {
     let mut total = 0i64;
     for (player, delta, paid) in changes {
         cx.st().update_player(player, |p| p.life += delta);
@@ -6433,15 +6433,16 @@ pub fn pay_life(cx: &mut Cx, player: PlayerId, amount: i32) {
 }
 
 fn change_life_as(cx: &mut Cx, player: PlayerId, delta: impl Into<i64>, paid: bool) {
+    let amount: i64 = delta.into();
     replace::event(cx, |cx| {
-        let delta = prepare_life_change(cx, player, delta, paid);
+        let delta = prepare_life_change(cx, player, amount, paid);
         if delta == 0 {
             return;
         }
         cx.st().update_player(player, |p| p.life += delta);
         // CR 702.179d: an opponent losing life during the turn of a player with speed triggers its inherent ability
         // (`designations::inherent_triggers`).
-        cx.emit(Event::LifeChange { player, delta, paid });
+        cx.emit(Event::LifeChange { player, delta, paid: if paid { amount.unsigned_abs() as u32 } else { 0 } });
     });
 }
 

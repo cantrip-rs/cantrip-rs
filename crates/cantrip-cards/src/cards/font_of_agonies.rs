@@ -3,11 +3,11 @@ use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
 /// "Whenever you pay life" (CR 119.4, 603.2): life its controller paid, for a cost or as a resolving spell or ability asked, never
-/// life lost another way. `data[0]` is how much.
+/// life lost another way. `data[0]` is how much was paid, which is not what was lost where an effect replaced the loss (CR 118.11).
 fn you_pay_life(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::LifeChange { player, delta, paid: true } if *player == me.controller => {
-            Some(Fired { subject: Target::None, data: [delta.unsigned_abs(), 0] })
+        Event::LifeChange { player, paid, .. } if *player == me.controller && *paid > 0 => {
+            Some(Fired { subject: Target::None, data: [*paid, 0] })
         }
         _ => None,
     }

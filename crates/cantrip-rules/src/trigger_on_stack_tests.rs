@@ -89,7 +89,7 @@ fn cx(game: &mut Game) -> Cx<'_> {
 fn an_ability_triggering_on_a_trigger_going_on_the_stack_is_about_that_trigger_and_above_it() {
     let mut game = game(&[&WATCHER]);
     let watcher = enter(&mut game, &WATCHER);
-    cx(&mut game).emit(Event::LifeChange { player: YOU, delta: -1, paid: false });
+    cx(&mut game).emit(Event::LifeChange { player: YOU, delta: -1, paid: 0 });
     game.run();
     let stack = &game.state.stack;
     assert_eq!(stack.len(), 2, "the first ability, and the second above it, and nothing more");
@@ -104,7 +104,7 @@ fn an_ability_triggering_on_a_trigger_going_on_the_stack_is_about_that_trigger_a
 fn an_ability_removed_for_want_of_a_target_still_triggered() {
     let mut game = game(&[&AIMLESS]);
     let aimless = enter(&mut game, &AIMLESS);
-    cx(&mut game).emit(Event::LifeChange { player: YOU, delta: -1, paid: false });
+    cx(&mut game).emit(Event::LifeChange { player: YOU, delta: -1, paid: 0 });
     game.run();
     let stack = &game.state.stack;
     assert_eq!(stack.len(), 1, "the targeting ability was removed; the watcher's is on the stack");
@@ -125,14 +125,14 @@ fn it_is_recorded_only_while_an_object_in_the_game_listens() {
     let mut quiet = game(&[&WATCHER, &BEAR]);
     assert!(quiet.cards.trigger_on_stack.any, "the table holds a listener");
     enter(&mut quiet, &BEAR);
-    cx(&mut quiet).emit(Event::LifeChange { player: YOU, delta: -1, paid: false });
+    cx(&mut quiet).emit(Event::LifeChange { player: YOU, delta: -1, paid: 0 });
     quiet.run();
     assert_eq!(quiet.state.stack.len(), 1);
     assert_eq!(recorded(&quiet), 0, "no object in the game listens: nothing is recorded");
 
     let mut loud = game(&[&WATCHER, &BEAR]);
     enter(&mut loud, &WATCHER);
-    cx(&mut loud).emit(Event::LifeChange { player: YOU, delta: -1, paid: false });
+    cx(&mut loud).emit(Event::LifeChange { player: YOU, delta: -1, paid: 0 });
     loud.run();
     assert_eq!(loud.state.stack.len(), 2, "the watcher's first, and its second about it");
     assert_eq!(recorded(&loud), 2, "each going on the stack is recorded while the watcher is on the battlefield");
@@ -145,7 +145,7 @@ fn a_phased_out_listener_listens_for_nothing() {
     enter(&mut game, &BEAR);
     let watcher = game.state.push_obj(Obj::new(game.cards.id_of(&WATCHER), YOU, Zone::PHASED_OUT));
     game.state.zone_push(Zone::PHASED_OUT, watcher);
-    cx(&mut game).emit(Event::LifeChange { player: YOU, delta: -1, paid: false });
+    cx(&mut game).emit(Event::LifeChange { player: YOU, delta: -1, paid: 0 });
     game.run();
     assert_eq!(game.state.stack.len(), 1);
     assert_eq!(recorded(&game), 0);
@@ -158,7 +158,7 @@ fn a_given_listener_listens() {
     let bear = enter(&mut game, &BEAR);
     let given = AbilityRef { card: game.cards.id_of(&WATCHER), index: 1 };
     cantrip_api::Game::add_effect(&mut cx(&mut game), bear, bear, EffectKind::AddAbility(given), Duration::Indefinite);
-    cx(&mut game).emit(Event::LifeChange { player: YOU, delta: -1, paid: false });
+    cx(&mut game).emit(Event::LifeChange { player: YOU, delta: -1, paid: 0 });
     game.run();
     let stack = &game.state.stack;
     assert_eq!(stack.len(), 2, "the bear's first, and the given one above it about it");

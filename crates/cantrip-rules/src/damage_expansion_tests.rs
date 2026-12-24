@@ -2054,7 +2054,7 @@ fn printed_bloodthirsty_conqueror_gains_life_from_opponents_loss() {
         let mut g = Game::new(cards, &Setup { decks: vec![vec![cards.id_of(conqueror); 20]; 2], ..Default::default() });
         let creature = put(&mut g, conqueror, YOU);
         let source = creature;
-        let event = Event::LifeChange { player: THEM, delta: if amount == i32::MAX as u32 + 1 { i32::MIN } else { -(amount as i32) }, paid: false };
+        let event = Event::LifeChange { player: THEM, delta: if amount == i32::MAX as u32 + 1 { i32::MIN } else { -(amount as i32) }, paid: 0 };
         cx(&mut g, source).emit_batch(&[event], None);
         let trigger = *g.state.triggers.iter().find(|t| t.source == creature).unwrap();
         assert_eq!(trigger.data[0], amount);
