@@ -18,12 +18,21 @@ pub fn may_put_card_into_hand(g: &mut dyn Game, player: PlayerId, source: Object
 /// "You may reveal a [quality] card you own from outside the game and put it into your hand" (CR 400.11b, 701.20a): `player`
 /// looks at the cards they own outside the game and may choose up to one that `selection` allows (one card or none); it is
 /// revealed and put into their hand. The caption of the choice is `purpose`. Vivien, Arkbow Ranger's minus five and learn
-/// (CR 701.48a) print it, and so do Burning Wish, Cunning Wish, Golden Wish, Glittering Wish and Living Wish.
+/// (CR 701.48a) print it, and so do the Wishes, by `may_reveal_card_into_hand_and_exile_this`.
 pub fn may_reveal_card_into_hand(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: Purpose, selection: Selection) -> Result<(), Suspend> {
     let outside = g.outside_the_game(player);
     if let Some(&card) = choose::select(g, player, source, purpose, outside, selection)?.first() {
         g.reveal(player, &[card]);
         g.bring_into_hand_revealed(&[card]);
     }
+    Ok(())
+}
+
+/// "You may reveal a [quality] card you own from outside the game and put it into your hand. Exile [this spell]." (CR 400.11b,
+/// 608.2n): the spell is exiled as it resolves whether or not a card is taken. Burning Wish, Cunning Wish, Golden Wish and
+/// Glittering Wish print it.
+pub fn may_reveal_card_into_hand_and_exile_this(g: &mut dyn Game, item: &StackItem, selection: Selection) -> Result<(), Suspend> {
+    may_reveal_card_into_hand(g, item.controller, item.object, Purpose::PutIntoHand, selection)?;
+    g.exile(item.object);
     Ok(())
 }
