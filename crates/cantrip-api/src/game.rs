@@ -2073,6 +2073,12 @@ pub trait Game: Query {
     /// One extra turn for `player` after the current one (CR 500.7), and the number naming it, for an ability that says
     /// "that turn" (`DelayedWhen::ExtraTurnStep`); none for a player who has left the game (CR 800.4a).
     fn add_extra_turn(&mut self, player: PlayerId) -> Option<u32>;
+    /// "[player] skips their next [untap step / combat phase]" (CR 500.11, 614.10), said by the resolving spell or ability
+    /// `item`: the next one that would begin, this turn's if it is still to come; one already begun is not skipped, and two
+    /// such effects skip two (CR 614.10a).
+    fn skip_next(&mut self, item: &StackItem, player: PlayerId, part: SkippedPart) {
+        self.add_player_effect(item.controller, item.object, EffectKind::SkipNext { player, part }, Duration::Indefinite);
+    }
     /// "[player] skips their next `count` turns" (CR 500.11, 614.10), from `source`: a replacement effect for each turn,
     /// applied as each of that player's turns would begin and used up by it; a turn already begun is not skipped, and
     /// two such effects skip a turn each (CR 614.10a). Nothing for a count of zero. The effect is the player's, not the
