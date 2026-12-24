@@ -1,0 +1,44 @@
+# Oath of Liliana with no planeswalker: Bot1 casts Oath on turn 3 with Mox Jet, Mox Ruby and Mox Emerald (Bot2's Memnite is
+# sacrificed) and no planeswalker enters under its control this turn, so the end-step trigger's "if" is false and no Zombie is
+# created (CR 603.4).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Oath of Liliana
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Oath of Liliana.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Zombie Token = (absent)
+Bot1.Battlefield.Oath of Liliana.Types = Enchantment
