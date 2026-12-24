@@ -1,0 +1,64 @@
+# Both Merfolk words of Wanderwine Prophets follow a text change (CR 612.2). Artificial Evolution makes the spell read Goblin: it
+# champions Raging Goblin though Bot1 has Merfolk of the Pearl Trident, and that Merfolk is not offered to sacrifice, while
+# the Prophets, a Goblin now, is. Raging Goblin returns, and turn 4 is Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Merfolk of the Pearl Trident
+Raging Goblin
+Wanderwine Prophets
+Artificial Evolution
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wanderwine Prophets.Cast
+Bot1.Hand.Artificial Evolution.Cast(Wanderwine Prophets)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Merfolk)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Raging Goblin)
+? Exile = Raging Goblin
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wanderwine Prophets > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Merfolk of the Pearl Trident)
+Bot1.Choose(Wanderwine Prophets)
+[T4 Bot1.Main1]
+? ActivePlayer = Bot1
+
+[Expect]
+Turn = 4
+Exile =
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 1

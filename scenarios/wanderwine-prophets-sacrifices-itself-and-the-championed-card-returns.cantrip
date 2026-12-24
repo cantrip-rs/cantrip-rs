@@ -1,0 +1,62 @@
+# The Merfolk sacrificed may be Wanderwine Prophets itself: the extra turn is Bot1's all the same (CR 500.7), and the Merfolk it
+# championed returns to the battlefield (CR 702.72a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Merfolk of the Pearl Trident
+Coral Merfolk
+Wanderwine Prophets
+Memnite
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wanderwine Prophets.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Memnite)
+Bot1.Choose(Merfolk of the Pearl Trident)
+? Exile = Merfolk of the Pearl Trident
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wanderwine Prophets > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wanderwine Prophets)
+[T4 Bot1.Main1]
+? ActivePlayer = Bot1
+
+[Expect]
+Turn = 4
+Exile =
+Bot1.Graveyard.Wanderwine Prophets.Power = 4
+Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 1
+Bot1.Battlefield.Coral Merfolk.Power = 2

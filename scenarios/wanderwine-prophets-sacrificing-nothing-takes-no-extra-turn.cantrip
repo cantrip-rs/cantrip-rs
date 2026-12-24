@@ -1,0 +1,61 @@
+# The sacrifice is a "may" (CR 608.2c): Bot1 sacrifices nothing, keeps both Merfolk, and turn 4 is Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Merfolk of the Pearl Trident
+Coral Merfolk
+Wanderwine Prophets
+Memnite
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wanderwine Prophets.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Memnite)
+Bot1.Choose(Merfolk of the Pearl Trident)
+? Exile = Merfolk of the Pearl Trident
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wanderwine Prophets > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T4 Bot2.Main1]
+? ActivePlayer = Bot2
+
+[Expect]
+Turn = 4
+Bot2.Life = 16
+Exile = Merfolk of the Pearl Trident
+Bot1.Battlefield.Wanderwine Prophets.Power = 4
+Bot1.Battlefield.Coral Merfolk.Power = 2
