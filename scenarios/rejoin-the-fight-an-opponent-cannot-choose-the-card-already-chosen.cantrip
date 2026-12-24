@@ -1,0 +1,46 @@
+# Rejoin the Fight {4}{B}{B}: "Mill three cards. Then starting with the next opponent in turn order, each opponent chooses a creature card
+# in your graveyard that hasn't been chosen. Return each card chosen this way to the battlefield under your control." Bot2 chooses first,
+# then Bot3, to whom the Memnite Bot2 chose is not offered. Elite Vanguard, in the graveyard from Entomb before the mill, may be chosen too.
+
+[Bot1 Deck]
+Rejoin the Fight
+Black Lotus x2
+Entomb
+Swamp
+Island x3
+Memnite
+Grizzly Bears
+Lightning Bolt
+Elite Vanguard
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Elite Vanguard)
+[T1 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rejoin the Fight.Cast
+! Bot2.Choose(Lightning Bolt)
+Bot2.Choose(Memnite)
+! Bot3.Choose(Memnite)
+Bot3.Choose(Elite Vanguard)
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Battlefield = Swamp; Memnite; Elite Vanguard
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Rejoin the Fight; Lightning Bolt; Grizzly Bears; Black Lotus; Black Lotus; Entomb
