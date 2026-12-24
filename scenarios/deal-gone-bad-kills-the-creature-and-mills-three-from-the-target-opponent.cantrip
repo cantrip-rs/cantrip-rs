@@ -1,0 +1,45 @@
+# Deal Gone Bad: "Target creature gets -3/-3 until end of turn. Target player mills three cards." Bot1 casts Brinebarrow Intruder (1/2)
+# with Mox Sapphire, then Deal Gone Bad ({3}{B}: Mox Jet and Black Lotus, three black) targets it and Bot2. The Intruder dies, and
+# Bot2's library of 13 loses three to its graveyard and keeps 10. Bot1's graveyard holds Black Lotus, Deal Gone Bad and the Intruder.
+
+[Bot1 Deck]
+Black Lotus
+Deal Gone Bad
+Mox Sapphire
+Mox Jet
+Brinebarrow Intruder
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brinebarrow Intruder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deal Gone Bad.Cast
+Bot1.Target(Bot1.Battlefield.Brinebarrow Intruder)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Brinebarrow Intruder = (absent)
+Bot2.Library.Count = 10
+Bot2.Graveyard.Count = 3
+Bot1.Library.Count = 13
+Bot1.Graveyard.Count = 3

@@ -1,0 +1,46 @@
+# Deal Gone Bad: "Target creature gets -3/-3" on Dour Port-Mage (1/3): its toughness drops to 0 and it dies; a -2/-2 would leave it 1/1.
+# Bot1 pays {3}{B} with Black Lotus (BBB) and Mox Jet; the second target, Bot2, mills three from its library of 13 (keeps 10).
+
+[Bot1 Deck]
+Black Lotus
+Deal Gone Bad
+Mox Sapphire
+Mox Jet
+Dour Port-Mage
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dour Port-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deal Gone Bad.Cast
+Bot1.Target(Bot1.Battlefield.Dour Port-Mage)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Dour Port-Mage = (absent)
+Bot2.Library.Count = 10
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard.Count = 3

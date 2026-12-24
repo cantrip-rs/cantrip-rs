@@ -1,0 +1,6 @@
+{
+  "name": "Deal Gone Bad",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -3/-3 until end of turn. Target player mills three cards. (They put the top three cards of their library into their graveyard.)"
+}

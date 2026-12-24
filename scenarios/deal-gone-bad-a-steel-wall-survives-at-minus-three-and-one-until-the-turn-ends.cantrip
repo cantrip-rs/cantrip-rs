@@ -1,0 +1,36 @@
+# Deal Gone Bad {3}{B}: "Target creature gets -3/-3 until end of turn." A 0/4 Steel Wall survives as a -3/1, so both numbers are read
+# exactly, and on the next turn it is a 0/4 again (CR 514.2). Bot2, the target player, mills three of its 13 cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Steel Wall
+Deal Gone Bad
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Steel Wall.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deal Gone Bad.Cast
+Bot1.Target(Bot1.Battlefield.Steel Wall)
+Bot1.Target(Bot2)
+[T1 Bot1.End]
+? Bot1.Battlefield.Steel Wall.Power = -3
+? Bot1.Battlefield.Steel Wall.Toughness = 1
+? Bot2.Graveyard.Count = 3
+[T2 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Steel Wall.Power = 0
+Bot1.Battlefield.Steel Wall.Toughness = 4
+Bot2.Library.Count = 10
