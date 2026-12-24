@@ -1,0 +1,42 @@
+# Cold-Eyed Selkie (1/1 islandwalk, {1}{G/U}{G/U}): islandwalk makes it unblockable while the defending player controls an Island (CR 702.14c).
+# Bot2 plays an Island on turn 2 and casts Memnite, which cannot block the Selkie. The Selkie hits for 1 (20 -> 19); Bot1 accepts and draws one.
+# Hand: 5 after turn 1 (Islands), +1 draw step, Island played = 5, +1 from the Selkie = 6; library 13 -> 12 -> 11.
+
+[Bot1 Deck]
+Black Lotus
+Cold-Eyed Selkie
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cold-Eyed Selkie.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cold-Eyed Selkie > Bot2)
+! Bot2.Block(Memnite > Cold-Eyed Selkie)
+Bot1.Accept
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 11

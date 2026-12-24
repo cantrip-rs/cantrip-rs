@@ -1,0 +1,37 @@
+# Cold-Eyed Selkie (1/1 islandwalk, {1}{G/U}{G/U}): "whenever this creature deals combat damage to a player, you may draw that many
+# cards" (CR 510.2, 121.1). Bot1 casts it on turn 1 with Black Lotus (blue). On turn 3 it hits Bot2 for 1 (20 -> 19); Bot1 accepts and
+# draws one. Turn 3 draw step + Island played: 5 + 1 -> 6 in hand; library 13 -> 12 -> 11. Islandwalk does nothing here: Bot2 has no
+# creature to block with, so the attack is unblocked anyway.
+
+[Bot1 Deck]
+Black Lotus
+Cold-Eyed Selkie
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cold-Eyed Selkie.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cold-Eyed Selkie > Bot2)
+Bot1.Accept
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 11

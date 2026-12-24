@@ -1,0 +1,35 @@
+# Cold-Eyed Selkie: the draw is optional ("you may draw that many cards"). Same board as the accept scenario, but Bot1 declines on
+# turn 3: the 1 damage still lands (20 -> 19), and Bot1 keeps the 5 cards it had after the Island (hand 5, library 12).
+
+[Bot1 Deck]
+Black Lotus
+Cold-Eyed Selkie
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cold-Eyed Selkie.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cold-Eyed Selkie > Bot2)
+Bot1.Decline
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 12
