@@ -3578,8 +3578,7 @@ fn cease_together_as(cx: &mut Cx, objects: &[(Zone, ObjectId)], then: Option<&cr
         .iter()
         .map(|&(zone, id)| match then.and_then(|then| then.known(id).map(|(chars, controller)| (chars, controller, then.producible(id)))) {
             Some((chars, controller, producible)) => {
-                let row = departure_known_from(cx, id, chars);
-                LastKnown { controller, producible: producible.or(row.producible), ..row }
+                LastKnown { controller, ..departure_known_from(cx, id, chars, producible) }
             }
             None if zone.is(ZoneKind::Battlefield) => departure_known_of(cx, id),
             None => last_known_of(cx, id),
@@ -3633,11 +3632,12 @@ pub fn last_known_of(cx: &mut Cx, id: ObjectId) -> LastKnown {
 /// Only actual battlefield exits pay for this scan; entries, attacks, and damage snapshots do not.
 pub(crate) fn departure_known_of(cx: &mut Cx, id: ObjectId) -> LastKnown {
     let chars = layers::source_chars(cx.cards(), cx.s(), &cx.g.log, id);
-    departure_known_from(cx, id, &chars)
+    departure_known_from(cx, id, &chars, None)
 }
 
-/// `departure_known_of` with `id`'s characteristics `chars` already worked out.
-fn departure_known_from(cx: &mut Cx, id: ObjectId, chars: &Chars) -> LastKnown {
+/// `departure_known_of` with `id`'s characteristics `chars` already worked out, and what it could produce where that was judged
+/// before the event that takes it (`settle::BeforeLoss`): the board since isn't asked again (CR 608.2h).
+fn departure_known_from(cx: &mut Cx, id: ObjectId, chars: &Chars, producible: Option<(ColorSet, bool)>) -> LastKnown {
     let enchanted = cx.battlefield_source_is_enchanted(id);
     let modified = Query::is_modified(cx, id);
     let mut row = last_known_from(cx, id, chars);
@@ -3645,7 +3645,7 @@ fn departure_known_from(cx: &mut Cx, id: ObjectId, chars: &Chars) -> LastKnown {
     row.modified = modified;
     row.suspected = Query::is_suspected(cx, id);
     row.goaded = !Query::goaders(cx, id).is_empty();
-    row.producible = crate::mana::yields::producible_as_it_leaves(cx, id);
+    row.producible = producible.or_else(|| crate::mana::yields::producible_as_it_leaves(cx, id));
     row
 }
 
@@ -8106,7 +8106,7 @@ fn nowhere(cx: &mut Cx, left: ObjectId) -> ObjectId {
 /// An object in no zone that keeps the permanent `id` as it is now, with the characteristics `chars` (CR 608.2h), in what its
 /// controller had as they leave the game (`Had`, CR 800.4i): the permanent itself goes on being its owner's, who stays.
 pub(crate) fn as_it_was(cx: &mut Cx, id: ObjectId, chars: &Chars) -> ObjectId {
-    let row = departure_known_from(cx, id, chars);
+    let row = departure_known_from(cx, id, chars, None);
     cx.st().push_as_it_was(id, row)
 }
 
