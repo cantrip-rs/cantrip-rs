@@ -1,0 +1,58 @@
+# Tori D'Avenant, Fury Rider attacks with Raging Goblin (red) and Savannah Lions (white). The Goblin gains trample and stays tapped; the
+# Lions untap and gain no trample, so Bot2's Memnite blocking the Lions (3/2) lets nothing through (CR 608.2c, 702.19b). Bot1's
+# Ornithopter, at home, is not pumped, and the Lions are 2/1 again on turn 6 (CR 611.2a). 3 + 2 damage to Bot2.
+
+[Bot1 Deck]
+Tori D'Avenant, Fury Rider
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Plains
+Savannah Lions
+Ornithopter
+Mox Ruby
+Raging Goblin
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tori D'Avenant, Fury Rider.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Tori D'Avenant, Fury Rider > Bot2; Raging Goblin > Bot2; Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Tapped = true
+? Bot1.Battlefield.Raging Goblin.Keywords = Haste; Trample
+? Bot1.Battlefield.Savannah Lions.Tapped = false
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Savannah Lions)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Raging Goblin.Keywords = Haste
+
+[Expect]
+Turn = 6
+Bot2.Life = 15
