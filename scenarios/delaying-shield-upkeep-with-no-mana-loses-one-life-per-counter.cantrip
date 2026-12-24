@@ -1,0 +1,55 @@
+# Bot1 has only one untapped Plains at upkeep, so {1}{W} can't be paid for any of the 3 counters: each counter is an unpaid 1 life
+# (20 -> 17), and the counters are removed (CR 118.3, 119.4: an unpayable cost is not paid).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Delaying Shield
+Plains
+Plains
+Plains
+Plains x33
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x33
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Delaying Shield.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+! Bot1.PayCost
+Bot1.Decline
+Bot1.Decline
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot1.Battlefield.Delaying Shield.Types = Enchantment

@@ -1,0 +1,57 @@
+# Bot2's Memnite (1/1, {0}) attacks Bot1 on turn 4 and deals 1 combat damage: replaced by one delay counter on the Shield (CR 614.1a,
+# 510.2). At Bot1's turn-5 upkeep that one counter is removed and asked once; Bot1 declines and loses 1 life (20 -> 19).
+# The counter came off at turn 5, so the turn-7 upkeep asks nothing and the life stays 19 (a counter left on the Shield would be asked again).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Delaying Shield
+Plains
+Plains
+Plains
+Plains x33
+
+[Bot2 Deck]
+Memnite
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x33
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Delaying Shield.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19
+Bot1.Battlefield.Delaying Shield.Types = Enchantment

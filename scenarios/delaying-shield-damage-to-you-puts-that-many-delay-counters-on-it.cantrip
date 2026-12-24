@@ -1,0 +1,47 @@
+# Delaying Shield ({3}{W} enchantment): "If damage would be dealt to you, put that many delay counters on this enchantment instead."
+# Bot2's Lightning Bolt (3 damage) at Bot1 is replaced: Bot1 stays on 20 and the Shield gets 3 delay counters (CR 614.1a, 614.6).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Delaying Shield
+Plains
+Plains
+Plains
+Plains x33
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x33
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Delaying Shield.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Delaying Shield.Counters.Delay = 3

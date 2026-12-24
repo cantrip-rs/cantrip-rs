@@ -1,0 +1,48 @@
+# With no damage dealt to Bot1, the Shield has no delay counters at Bot1's upkeep: the trigger removes none, so nothing is asked and
+# nothing is lost (CR 503.1a; "for each delay counter removed this way" counts zero). Bot2 casts no spell; Bot1 stays on 20.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Delaying Shield
+Plains
+Plains
+Plains
+Plains x33
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x33
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Delaying Shield.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Delaying Shield.Types = Enchantment

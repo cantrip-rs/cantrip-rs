@@ -1,0 +1,6 @@
+{
+  "name": "Delaying Shield",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "If damage would be dealt to you, put that many delay counters on this enchantment instead.\nAt the beginning of your upkeep, remove all delay counters from this enchantment. For each delay counter removed this way, you lose 1 life unless you pay {1}{W}."
+}
