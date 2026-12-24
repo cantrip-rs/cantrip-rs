@@ -1,0 +1,6 @@
+{
+  "name": "Tombfire",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player exiles all cards with flashback from their graveyard."
+}

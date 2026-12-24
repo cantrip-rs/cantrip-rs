@@ -1,0 +1,54 @@
+# Tombfire {B}, sorcery, targeting its own caster: "Target player exiles all cards with flashback from their graveyard." On
+# turn 1 Bot1 casts Black Lotus, sacrifices it for {U}{U}{U} and casts Think Twice, so Think Twice (flashback) and the Lotus (none)
+# are in its graveyard. On turn 4 it casts Tombfire at itself with its Swamp: Think Twice is exiled, the Lotus stays. Bot2's
+# Think Twice from turn 2 stays too: Tombfire did not target Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Think Twice
+Tombfire
+Swamp
+Island x20
+
+[Bot2 Deck]
+Think Twice
+Black Lotus
+Island x20
+
+[Bot3 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Think Twice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Think Twice.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tombfire.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+
+[Expect]
+Stack.Count = 0
+Bot1.Exile.Think Twice.Colors.Count = 1
+Bot1.Graveyard = Tombfire; Black Lotus
+Bot2.Graveyard = Think Twice; Black Lotus
