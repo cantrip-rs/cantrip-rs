@@ -1,0 +1,46 @@
+# Yotia Declares War read ahead choosing chapter III (CR 702.155a-b): chapters I and II, skipped, do nothing. Chapter III makes Mox Pearl
+# (up to one target artifact you control) a 4/4 artifact creature until end of turn (CR 611.2a, 613.1d). With its last chapter
+# resolved the Saga is sacrificed (CR 715.4). Mox Ruby is not targeted and is not changed.
+# On turn 4 the effect has ended and Mox Pearl is an artifact only.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mountain
+Island
+Yotia Declares War
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Yotia Declares War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+! Bot1.Target(Mox Pearl; Mox Ruby)
+Bot1.Target(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Power = 4
+? Bot1.Battlefield.Mox Pearl.Toughness = 4
+? Bot1.Battlefield.Mox Pearl.Types = Artifact; Creature
+? Bot1.Battlefield.Mox Ruby.Types = Artifact
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Graveyard = Yotia Declares War

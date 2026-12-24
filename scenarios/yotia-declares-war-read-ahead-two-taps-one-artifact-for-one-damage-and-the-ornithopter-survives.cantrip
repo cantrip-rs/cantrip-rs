@@ -1,0 +1,48 @@
+# Yotia Declares War read ahead, multi-turn: chapter I (turn 3, Number(1)) makes the 0/2 Ornithopter. On turn 5 Yotia gets its second
+# lore counter at the precombat main phase and chapter II triggers: Bot1 taps only the Ornithopter (CR 701.26a), and the reflexive "When
+# you do" ability (CR 603.12) deals that much damage, 1, to the only creature on the battlefield, the Ornithopter. A 0/2 with 1 damage
+# survives (CR 704.5g), so it is still on the battlefield and tapped. Mox Ruby is an untapped artifact and is not chosen.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Island
+Yotia Declares War
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Yotia Declares War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Types = Artifact; Creature
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Yotia Declares War.Counters.Lore = 2

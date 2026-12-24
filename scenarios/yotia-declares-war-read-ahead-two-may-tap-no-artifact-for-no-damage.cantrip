@@ -1,0 +1,36 @@
+# Yotia Declares War read ahead choosing chapter II: "Tap any number of untapped artifacts you control." The Mox Ruby is tapped
+# already and the Memnite is Bot2's, so neither can be chosen. Bot1 taps none (CR 107.1c). The "when you do" ability still
+# triggers and targets Bot2's Memnite, and deals it 0 damage, which is none at all (CR 120.8).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mountain
+Yotia Declares War
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yotia Declares War.Cast
+Bot1.Number(2)
+! Bot1.Choose(Mox Ruby)
+! Bot1.Choose(Memnite)
+Bot1.Choose()
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Yotia Declares War.Counters.Lore = 2

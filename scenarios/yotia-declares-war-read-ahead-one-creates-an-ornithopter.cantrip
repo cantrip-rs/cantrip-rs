@@ -1,0 +1,43 @@
+# Yotia Declares War read ahead choosing chapter I (CR 702.155a-b): chapter I creates a 0/2 colorless Thopter artifact creature token
+# with flying named Ornithopter (CR 111.1, 111.4). The Saga keeps one lore counter and is not sacrificed until chapter III.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Island
+Yotia Declares War
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Yotia Declares War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Token = true
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Ornithopter.Types = Artifact; Creature
+Bot1.Battlefield.Ornithopter.Subtypes = Thopter
+Bot1.Battlefield.Ornithopter.Colors = (absent)
+Bot1.Battlefield.Yotia Declares War.Counters.Lore = 1
