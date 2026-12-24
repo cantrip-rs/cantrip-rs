@@ -1,0 +1,59 @@
+# Majestic Myriarch: its power and toughness are defined by a characteristic-defining ability, and once that ability is lost the
+# P/T are worth 0/0 (`lost_pt(0, 0)`, CR 208.2a, 208.5). Bot1 casts Majestic Myriarch on turn 3 (alone, so 2/2). On turn 6 Bot2 casts
+# Frozen in Ice on it: "Enchanted creature loses all abilities" takes the ability away, so the Myriarch is 0/0 and dies. A (0, 1)
+# lost value would leave it alive as a 0/1, so its absence from the battlefield is what this scenario checks. The next
+# scenario shows the lost power.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Majestic Myriarch
+Forest
+Island
+Island
+Island
+Forest x13
+
+[Bot2 Deck]
+Frozen in Ice
+Island
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Majestic Myriarch.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Majestic Myriarch.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Frozen in Ice.Cast(Bot1.Battlefield.Majestic Myriarch)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Majestic Myriarch = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 6

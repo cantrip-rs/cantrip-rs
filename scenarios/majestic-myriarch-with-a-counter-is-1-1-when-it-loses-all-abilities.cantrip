@@ -1,0 +1,62 @@
+# Majestic Myriarch: its printed power and toughness are both *, worth 0 once the ability that defines them is lost (CR 208.2a, 208.5).
+# Fleeting Flight puts a +1/+1 counter on it on turn 5 (3/3), so when Frozen in Ice takes its abilities on turn 6 it is 1/1 and stays.
+# Having lost its trigger too, it puts nothing on the stack at turn 6's combat.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Majestic Myriarch
+Forest
+Plains
+Fleeting Flight
+Island
+Forest x13
+
+[Bot2 Deck]
+Frozen in Ice
+Island x6
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Majestic Myriarch.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Fleeting Flight.Cast(Bot1.Battlefield.Majestic Myriarch)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Majestic Myriarch.Power = 3
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Frozen in Ice.Cast(Bot1.Battlefield.Majestic Myriarch)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Majestic Myriarch.Power = 1
+? Bot1.Battlefield.Majestic Myriarch.Toughness = 1
+[T6 Bot2.BeginCombat]
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Majestic Myriarch.Power = 1
+Bot1.Battlefield.Majestic Myriarch.Toughness = 1
