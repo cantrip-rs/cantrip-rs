@@ -3328,6 +3328,17 @@ pub fn target_player_mills<const N: u32>(g: &mut dyn Game, item: &StackItem) -> 
     Ok(())
 }
 
+/// "Target player mills half their library, rounded down" (CR 701.17a, 107.1a): half the library as the spell resolves, so
+/// cards drawn or added in response count; nothing if the player is no longer a legal target (CR 608.2b). Traumatize and the
+/// Adventure Overture of Jidoor, Aristocratic Capital print it.
+pub fn target_player_mills_half_rounded_down(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        let half = g.state().zone(Zone::library(player)).len() as u32 / 2;
+        g.mill(player, half);
+    }
+    Ok(())
+}
+
 /// "Mill N cards" (CR 701.17a): the top `N` cards of the controller's library, together; fewer from a smaller library, none from an
 /// empty one. Aftermath Analyst, Dark Matter Manipulator, Paramecia Coloniex and Seedship Broodtender (when they enter), Awaken the
 /// Honored Dead (chapter II) and Billowing Shriekmass print it (three).
