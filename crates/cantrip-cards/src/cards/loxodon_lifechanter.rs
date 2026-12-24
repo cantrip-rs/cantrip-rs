@@ -20,9 +20,10 @@ fn may_have_your_life_total_become_total_toughness(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
-/// "This creature gets +X/+X until end of turn, where X is your life total" (CR 608.2h): X is read as the ability resolves.
+/// "This creature gets +X/+X until end of turn, where X is your life total" (CR 608.2h): X is read as the ability resolves,
+/// and is 0 where the life total is below 0 (CR 107.1b).
 fn grow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let x = g.state().player(item.controller).life;
+    let x = g.state().player(item.controller).life.max(0);
     instruction(g, |g| {
         pump(g, item.object, item.object, x, x);
     });
