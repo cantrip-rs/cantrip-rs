@@ -1,0 +1,11 @@
+{
+  "name": "Labyrinth Raptor",
+  "manaCost": "{B}{R}",
+  "type": "Creature — Nightmare Dinosaur",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Menace\nWhenever a creature you control with menace becomes blocked, defending player sacrifices a creature of their choice that's blocking it.\n{B}{R}: Creatures you control with menace get +1/+0 until end of turn.",
+  "keywords": [
+    "Menace"
+  ]
+}

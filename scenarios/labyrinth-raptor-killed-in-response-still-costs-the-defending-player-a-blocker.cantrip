@@ -1,0 +1,49 @@
+# Labyrinth Raptor: Bot2 blocks the Raptor with Ornithopter and Memnite and kills it with Lightning Bolt while the trigger waits. The
+# creatures that were blocking it as it left are still the ones Bot2 chooses from (CR 608.2h): it may not give up its Phyrexian Walker,
+# which did not block, and sacrifices Memnite.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Labyrinth Raptor
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Phyrexian Walker
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Labyrinth Raptor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Labyrinth Raptor > Bot2)
+Bot2.Block(Ornithopter > Labyrinth Raptor; Memnite > Labyrinth Raptor)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Labyrinth Raptor)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Labyrinth Raptor
+? Stack.Count = 1
+! Bot2.Choose(Phyrexian Walker)
+Bot2.Choose(Memnite)
+
+[Expect]
+Bot2.Battlefield = Mountain; Ornithopter; Phyrexian Walker
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot2.Life = 20
