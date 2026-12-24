@@ -1,0 +1,52 @@
+# CR 115.1, 708.2. Break Open's target is a face-down creature an opponent controls. Bot2's face-up Memnite is refused as the target
+# (not face down), and the face-down Towering Baloth of Bot2 is then the target and is turned face up.
+
+[Bot1 Deck]
+Break Open
+Mountain
+Mountain
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Towering Baloth
+Memnite
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Towering Baloth.Cast(Ability: Morph)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield..FaceDown = true
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Break Open.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Break Open.Cast(Bot2.Battlefield.#1)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Towering Baloth.Power = 7
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Break Open
+Stack.Count = 0
