@@ -1,0 +1,37 @@
+# Rampaging Geoderm: attacking with its own Memnite, Bot1 targets the Memnite with its "you attack" trigger, which is 2/2 until end of turn. Geoderm (3) and the Memnite (2) deal 5 (Bot2 20 -> 15).
+
+[Bot1 Deck]
+Black Lotus
+Rampaging Geoderm
+Memnite
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Rampaging Geoderm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rampaging Geoderm > Bot2; Memnite > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Rampaging Geoderm.Power = 3

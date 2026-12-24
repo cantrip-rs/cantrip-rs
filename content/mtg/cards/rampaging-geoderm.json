@@ -1,0 +1,12 @@
+{
+  "name": "Rampaging Geoderm",
+  "manaCost": "{2}{R}{G}",
+  "type": "Creature — Dinosaur Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample, haste\nWhenever you attack, target attacking creature gets +1/+1 until end of turn. If it's attacking a battle, put a +1/+1 counter on it instead.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}
