@@ -1,0 +1,38 @@
+# Amugaba's "Discard a card" cannot be paid with an empty hand: the return is refused though Island, Mox Emerald and Mox Ruby could
+# pay {2}{U}.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Amugaba
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Amugaba.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand =
+! Bot1.Battlefield.Amugaba.Activate(Cost: short)
+? Turn = 1
+? Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {U}{R}{G}
+
+[Expect]
+Bot1.Battlefield.Amugaba.Power = 6
