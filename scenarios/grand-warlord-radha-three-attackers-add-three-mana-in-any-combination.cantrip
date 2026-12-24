@@ -1,0 +1,37 @@
+# Grand Warlord Radha: "Whenever one or more creatures you control attack, add that much mana in any combination of {R} and/or
+# {G}. Until end of turn, you don't lose this mana as steps and phases end." On turn 3 Radha and two Memnites attack together:
+# one trigger (CR 603.2c), three mana, two red and one green, all of it still there in the second main phase.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite x2
+Grand Warlord Radha
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Grand Warlord Radha.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grand Warlord Radha > Bot2; Memnite#1 > Bot2; Memnite#2 > Bot2)
+? Stack.Count = 1
+Bot1.Colors(Red; Green; Red)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Mana = {R}{R}{G} lasting {R}{R}{G}
+
+[Expect]
+Bot2.Life = 15
