@@ -1,0 +1,48 @@
+# Healing Technique's copy keeps its target, the Shivan Dragon, and returns it first (6 life). The spell's only target is gone, so
+# it does not resolve (CR 608.2b): no more life, and it is put into the graveyard rather than exiled. Bot2's copy can't have Bot1's
+# card as a legal target either and does nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Shivan Dragon
+Island
+Healing Technique
+Black Lotus
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shivan Dragon; Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Healing Technique.Cast(Bot1.Graveyard.Shivan Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Graveyard.Shivan Dragon)
+? Stack.Count = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 20
+Bot1.Graveyard = Healing Technique; Black Lotus; Faithless Looting; Island
+Exile.Count = 0
+Stack.Count = 0
