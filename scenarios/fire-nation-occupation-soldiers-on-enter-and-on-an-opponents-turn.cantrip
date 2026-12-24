@@ -1,0 +1,42 @@
+# Fire Nation Occupation ({2}{B}): "When this enchantment enters, create a 2/2 red Soldier creature token with firebending 1" and
+# "Whenever you cast a spell during an opponent's turn, create a 2/2 red Soldier creature token with firebending 1." Bot1 casts it on
+# turn 1 with three Moxen (one Soldier). On turn 2, in Bot2's turn, Bot1 casts Healing Salve (an instant) with Mox Pearl: a second
+# Soldier is made, and Bot1 gains 3 from the Salve (CR 603.2, 117.1a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Fire Nation Occupation
+Mox Pearl
+Healing Salve
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Fire Nation Occupation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 7
+
+[Expect]
+Bot1.Life = 23
