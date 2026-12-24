@@ -1,0 +1,52 @@
+# Spiteful Banditry with X of 0: "This ability triggers only once each turn." Bot2's Memnite and then its Ornithopter die to Lightning Bolts on turn 3:
+# one Treasure.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Spiteful Banditry
+Lightning Bolt
+Lightning Bolt
+Forest x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Spiteful Banditry.Cast(X: 0)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter; Memnite
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Treasure Token.Token = true
