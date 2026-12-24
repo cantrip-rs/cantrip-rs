@@ -3410,6 +3410,14 @@ pub fn put_this_into_library_below<const ABOVE: usize>(g: &mut dyn Game, item: &
     Ok(())
 }
 
+/// "Put this [creature or card] on top of its owner's library" (CR 400.3, 401.4): the ability's own source, from the battlefield or
+/// a graveyard. Nothing if it is no longer the object it was by the time the ability resolves (CR 400.7). Thalakos Mistfolk ("this
+/// creature") and Champion of Stray Souls ("this card from your graveyard") print it.
+pub fn put_this_on_top_of_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.put_into_library(&[item.object], LibraryPlace::Top);
+    Ok(())
+}
+
 const MAY_RETURN_THIS_TO_HAND: Question = Question::new("ReturnThis", "return {subject} to its owner's hand?", "", "Return", "Keep");
 
 /// "You may return this [permanent] to its owner's hand" (CR 400.3, 603.5) as the ability resolves: asked only while it is still
