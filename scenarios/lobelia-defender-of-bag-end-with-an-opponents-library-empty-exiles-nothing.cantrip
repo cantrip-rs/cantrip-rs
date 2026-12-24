@@ -1,0 +1,33 @@
+# Lobelia, Defender of Bag End entering while Bot2's library is empty (it drew its eighth and last card on turn 2): nothing
+# is looked at or exiled and the game goes on.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ornithopter
+Lobelia, Defender of Bag End
+Island x16
+
+[Bot2 Deck]
+Island x8
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lobelia, Defender of Bag End.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lobelia, Defender of Bag End.Power = 2
+Bot1.Battlefield.Lobelia, Defender of Bag End.Toughness = 2
+Bot2.Library.Count = 0
+Exile.Count = 0
+Result = InProgress

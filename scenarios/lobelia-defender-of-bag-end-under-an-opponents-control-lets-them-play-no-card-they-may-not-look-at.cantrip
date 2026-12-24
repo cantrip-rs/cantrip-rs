@@ -1,0 +1,50 @@
+# Lobelia, Defender of Bag End taken with Act of Treason: Bot2, who now controls Lobelia, uses the first mode, but Bot2 may
+# not look at the Serra Angel she exiled and is not told what it is, so no cast is offered: the Angel stays in exile face
+# down.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ornithopter
+Lobelia, Defender of Bag End
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Act of Treason
+Island x4
+Serra Angel
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lobelia, Defender of Bag End.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Lobelia, Defender of Bag End)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Lobelia, Defender of Bag End.Activate(Sacrifice: Mox Jet)
+Bot2.Modes(Until end of turn)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Sees.Bot2.FaceDownExile.Count = 0
+! Bot2.Exile.Serra Angel.Cast
+
+[Expect]
+Exile.FaceDown = Serra Angel
+Bot2.Graveyard = Mox Jet; Act of Treason; Black Lotus

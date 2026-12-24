@@ -1,0 +1,40 @@
+# Lobelia, Defender of Bag End: "Until end of turn, you may play a card exiled with Lobelia". Bot1 uses the ability on turn
+# 3 and casts nothing; on turn 5, its next turn, Serra Angel is refused and still in exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ornithopter
+Lobelia, Defender of Bag End
+Island x16
+
+[Bot2 Deck]
+Island x7
+Serra Angel
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lobelia, Defender of Bag End.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lobelia, Defender of Bag End.Activate(Sacrifice: Ornithopter)
+Bot1.Modes(Until end of turn)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+! Bot1.Exile.Serra Angel.Cast
+
+[Expect]
+Turn = 5
+Exile.FaceDown = Serra Angel
+Bot1.Battlefield.Count = 2

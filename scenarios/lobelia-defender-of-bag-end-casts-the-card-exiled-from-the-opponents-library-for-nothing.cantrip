@@ -1,0 +1,50 @@
+# Lobelia, Defender of Bag End: "When Lobelia enters, look at the top card of each opponent's library and exile those cards
+# face down." Bot1 looks at Bot2's Serra Angel, first on the library and then, as it may go on doing, in exile; Bot2, its
+# owner, may not. "{T}, Sacrifice an artifact: Until end of turn, you may play a card exiled with Lobelia without paying its
+# mana cost": on turn 3 the Angel can't be cast before the ability, and after it Bot1 casts her with no mana.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ornithopter
+Lobelia, Defender of Bag End
+Island x16
+
+[Bot2 Deck]
+Island x7
+Serra Angel
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lobelia, Defender of Bag End.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Serra Angel; Serra Angel
+? Exile = (face down)
+? Bot1.Sees.Bot2.FaceDownExile = Serra Angel
+? Bot2.Sees.Bot2.FaceDownExile.Count = 0
+[T3 Bot1.Main1]
+! Bot1.Exile.Serra Angel.Cast
+Bot1.Battlefield.Lobelia, Defender of Bag End.Activate(Sacrifice: Ornithopter)
+Bot1.Modes(Until end of turn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lobelia, Defender of Bag End.Tapped = true
+Bot1.Exile.Serra Angel.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Serra Angel.Power = 4
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot2.Life = 20
+Exile.Count = 0

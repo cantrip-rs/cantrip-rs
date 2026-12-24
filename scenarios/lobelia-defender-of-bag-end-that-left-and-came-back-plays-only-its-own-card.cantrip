@@ -1,0 +1,62 @@
+# Lobelia, Defender of Bag End returned to hand and cast again is a new object (CR 400.7): the cards exiled with the first
+# Lobelia are not exiled with the second. The first exiled Serra Angel, the second Grizzly Bears; on turn 5 Bot1 may cast
+# the Bears and not the Angel.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ornithopter
+Lobelia, Defender of Bag End
+Unsummon
+Black Lotus
+Mox Sapphire
+Island x13
+
+[Bot2 Deck]
+Island x7
+Serra Angel
+Island
+Grizzly Bears
+Island x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lobelia, Defender of Bag End.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Lobelia, Defender of Bag End)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lobelia, Defender of Bag End.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.FaceDown = Grizzly Bears; Serra Angel
+[T5 Bot1.Main1]
+Bot1.Battlefield.Lobelia, Defender of Bag End.Activate(Sacrifice: Ornithopter)
+Bot1.Modes(Until end of turn)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Serra Angel.Cast
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Exile.FaceDown = Serra Angel
