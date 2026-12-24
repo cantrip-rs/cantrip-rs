@@ -1,0 +1,51 @@
+# Katara, Waterbending Master: a spell Bot1 casts on its own turn is not "during an opponent's turn", so no experience counter.
+# With no counter, the attack trigger asks nothing: no draw and no discard. Bot1 casts Lightning Bolt in its own main phase (turn 3).
+# Hand: Bolt, Bolt after turn 1 -> turn 3 draw Island (3) -> Bolt cast (2) -> attack with no ask (2). Bot2: 20 -> 17 (Bolt) -> 16 (Katara).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Katara, Waterbending Master
+Lightning Bolt
+Lightning Bolt
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Katara, Waterbending Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Katara, Waterbending Master > Bot2)
+Bot1.Pass
+Bot2.Pass
+!Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot2.Life = 16
