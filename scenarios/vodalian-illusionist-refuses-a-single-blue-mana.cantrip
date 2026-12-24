@@ -1,0 +1,40 @@
+# Vodalian Illusionist's ability costs {U}{U} (CR 602.2b). On Bot1's turn 3 the only blue source is one Mox Sapphire, so after
+# it is tapped the ability is refused: the Mox Pearl and Plains cannot pay blue (CR 107.4). Bot2's Ornithopter is not
+# phased out, and the Illusionist stays untapped.
+
+[Bot1 Deck]
+Vodalian Illusionist
+Mox Sapphire
+Mox Pearl
+Plains
+Plains x18
+
+[Bot2 Deck]
+Ornithopter
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vodalian Illusionist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Vodalian Illusionist.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+? Bot2.PhasedOut.Count = 0
+? Bot1.Battlefield.Vodalian Illusionist.Tapped = false
+
+[Expect]
+Bot2.PhasedOut.Count = 0
+Bot1.Battlefield.Vodalian Illusionist.Tapped = false

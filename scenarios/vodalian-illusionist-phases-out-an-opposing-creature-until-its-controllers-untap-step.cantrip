@@ -1,0 +1,50 @@
+# Vodalian Illusionist costs {U}{U}, {T}: Bot1 pays it from two Mox Sapphires (CR 602.2b) on its own turn 3, once the
+# Illusionist is no longer summoning sick (CR 302.6). A land is refused as the target; Bot2's Ornithopter phases
+# out (CR 702.26b). It stays out through the rest of Bot1's turn, then phases in before Bot2 untaps during its turn 4
+# untap step (CR 502.1, 702.26b).
+
+[Bot1 Deck]
+Vodalian Illusionist
+Mox Sapphire x2
+Island
+Island x18
+
+[Bot2 Deck]
+Ornithopter
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vodalian Illusionist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+! Bot1.Battlefield.Vodalian Illusionist.Activate(Bot1.Battlefield.Island)
+Bot1.Battlefield.Vodalian Illusionist.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Ornithopter
+? Bot2.Battlefield = Mountain
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Ornithopter
+[T4 Bot2.Upkeep]
+? Bot2.PhasedOut.Count = 0
+? Bot2.Battlefield = Mountain; Ornithopter
+
+[Expect]
+Bot2.PhasedOut.Count = 0
+Bot1.Battlefield.Vodalian Illusionist.Tapped = true
