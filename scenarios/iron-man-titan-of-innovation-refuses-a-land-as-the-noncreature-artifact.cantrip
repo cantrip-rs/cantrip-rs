@@ -1,0 +1,47 @@
+# Iron Man, Titan of Innovation: the sacrifice is of a noncreature ARTIFACT. Bot1 has an Island in play, a land that is not an artifact,
+# so choosing it is refused; the Treasure is then sacrificed and Sol Ring (mana value 1) enters tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Iron Man, Titan of Innovation
+Island
+Island
+Sol Ring
+Island x8
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Iron Man, Titan of Innovation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Iron Man, Titan of Innovation > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot1.Battlefield.Island)
+Bot1.Choose(Bot1.Battlefield.Treasure Token)
+Bot1.Search(Sol Ring)
+
+[Expect]
+Bot1.Battlefield = Iron Man, Titan of Innovation; Island; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Sol Ring
+Bot1.Battlefield.Sol Ring.Tapped = true
+Bot1.Shuffles = 1
