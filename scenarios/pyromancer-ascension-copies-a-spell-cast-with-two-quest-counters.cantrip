@@ -1,0 +1,74 @@
+# Shock resolves on T1 and Pyromancer Ascension comes down on T3. On T5 three Shocks are cast with three Mountains:
+# the second gets a quest counter (one counter, so no copy: one short of two), the third gets the second (two counters:
+# Bot1 may copy the fourth Shock), and the fourth Shock is cast with two quest counters on Pyromancer Ascension, so Bot1
+# says yes and the copy deals 2 more. Shock 1 through 4 deal 8, the copy 2: Bot2 ends at 10.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Pyromancer Ascension
+Shock
+Shock
+Shock
+Shock
+Mountain x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pyromancer Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pyromancer Ascension.Counters.Quest = 3
+Bot2.Life = 10
