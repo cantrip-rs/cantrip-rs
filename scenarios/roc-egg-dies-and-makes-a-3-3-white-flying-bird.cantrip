@@ -1,0 +1,50 @@
+# Roc Egg {2}{W} (0/3 Defender): "When this creature dies, create a 3/3 white Bird creature token with flying." Bot1 casts it on turn 1 with Mox Pearl,
+# Mox Jet and Mox Ruby. Bot2's Lightning Bolt (3 damage) kills the 0/3 on turn 2. Bot1 gets one 3/3 white Bird with flying (CR 111.1, 111.4).
+
+[Bot1 Deck]
+Roc Egg
+Mox Pearl
+Mox Jet
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Roc Egg.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Roc Egg.Keywords = Defender
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Roc Egg)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Roc Egg
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Bird Token
+Bot1.Battlefield.Bird Token.Token = true
+Bot1.Battlefield.Bird Token.Power = 3
+Bot1.Battlefield.Bird Token.Toughness = 3
+Bot1.Battlefield.Bird Token.Colors = White
+Bot1.Battlefield.Bird Token.Subtypes = Bird
+Bot1.Battlefield.Bird Token.Keywords = Flying
+Bot2.Battlefield = Mountain
+Stack.Count = 0
