@@ -1,0 +1,52 @@
+# Ashad, the Lone Cyberman gives casualty 2 to the first nonlegendary artifact spell you cast each turn (CR 702.153a, 611.3a), counting
+# the spells cast before Ashad entered. On turn 1 Bot1 casts four Moxes, then Ashad, then Ornithopter: the Ornithopter is not
+# the first, so Bot1 is asked nothing (`! Bot1.Modes`), though Ashad (power 3) could be sacrificed. On turn 3 Memnite is the first
+# of a new turn: Bot1 is asked and declines, so nothing is sacrificed and there is one Memnite.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Ashad, the Lone Cyberman
+Ornithopter
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ashad, the Lone Cyberman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Modes
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Modes(Cast without casualty)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Ashad, the Lone Cyberman; Memnite; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ornithopter

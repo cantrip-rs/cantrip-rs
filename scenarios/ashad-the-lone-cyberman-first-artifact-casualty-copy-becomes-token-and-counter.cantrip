@@ -1,0 +1,73 @@
+# Ashad, the Lone Cyberman on turn 3 (cast with no casualty) gives the first nonlegendary artifact spell each turn casualty 2. Bot1
+# casts Ornithopter (an artifact, power 0) and pays casualty by sacrificing Gray Ogre (power 2). Ashad (power 3) is also a creature
+# of power 2 or more, so Bot1 chooses Gray Ogre. Sacrificing another creature puts a +1/+1 counter on Ashad (4/4). The copy (CR 707.10)
+# of the permanent spell becomes a token (CR 707.10f), so Bot1 has an Ornithopter and an Ornithopter token.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Gray Ogre
+Ornithopter
+Ashad, the Lone Cyberman
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ashad, the Lone Cyberman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Modes(Casualty 2)
+Bot1.Choose(Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Ashad, the Lone Cyberman; Mountain; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ornithopter; Ornithopter
+Stack.Count = 0
+Bot1.Battlefield.Ashad, the Lone Cyberman.Power = 4
+Bot1.Battlefield.Ashad, the Lone Cyberman.Toughness = 4
+Bot1.Graveyard = Gray Ogre
+Bot1.Life = 20
