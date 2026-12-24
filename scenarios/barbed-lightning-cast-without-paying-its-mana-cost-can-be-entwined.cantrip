@@ -1,0 +1,40 @@
+# A spell cast without paying its mana cost can still be entwined for the entwine cost (CR 118.9d, 601.2b): under
+# Omniscience Bot1 pays {2} alone, so one {R} of the Black Lotus is left, and both modes are followed: 3 damage to the
+# Craw Wurm (6/4) and to Bot2.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Show and Tell
+Omniscience
+Barbed Lightning
+Island
+Island x20
+
+[Bot2 Deck]
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Craw Wurm)
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbed Lightning.Cast(Ability: Without paying)
+Bot1.Modes(Entwine {2})
+Bot1.Modes(1; 2)
+Bot1.Target(Craw Wurm)
+Bot1.Target(Bot2)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Battlefield.Craw Wurm.Damage = 3
+Bot2.Life = 17

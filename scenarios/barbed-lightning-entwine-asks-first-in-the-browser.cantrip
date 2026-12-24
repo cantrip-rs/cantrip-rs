@@ -1,0 +1,42 @@
+# Browser
+# Bot1 casts Barbed Lightning in the browser. Entwine is asked before the modes, each answer saying how many modes it
+# leaves; entwined, the modes question says "choose both" and wants two.
+
+[Bot1 Deck]
+Mox Ruby
+Sol Ring
+Black Lotus
+Barbed Lightning
+Memnite
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbed Lightning.Cast
+? Client.Bot1.Prompt.Title = Barbed Lightning: choose an additional cost to pay
+? Client.Bot1.Prompt.Modes = Cast without entwine (choose one); Entwine {2} (choose both)
+Bot1.Modes(Entwine {2})
+? Client.Bot1.Prompt.Title = Barbed Lightning: choose both
+? Client.Bot1.Prompt.Detail = 0 of 2 chosen
+Bot1.Modes(1; 2)
+Bot1.Target(Memnite)
+Bot1.Target(Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Memnite; Barbed Lightning; Black Lotus

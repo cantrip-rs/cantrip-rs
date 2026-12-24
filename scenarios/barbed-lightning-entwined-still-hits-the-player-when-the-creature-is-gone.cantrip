@@ -1,0 +1,58 @@
+# One target of an entwined spell is gone as it resolves, Bot2's Grizzly Bears exiled by Bot2's own Swords to
+# Plowshares: only that mode does nothing (CR 608.2b), and Bot2 is still dealt 3 damage (20 + 2 - 3).
+
+[Bot1 Deck]
+Mox Ruby
+Sol Ring
+Black Lotus
+Barbed Lightning
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Mox Pearl
+Swords to Plowshares
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbed Lightning.Cast
+Bot1.Modes(Entwine {2})
+Bot1.Modes(1; 2)
+Bot1.Target(Grizzly Bears)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Grizzly Bears
+Bot2.Life = 19

@@ -1,0 +1,6 @@
+{
+  "name": "Barbed Lightning",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Barbed Lightning deals 3 damage to target creature.\n• Barbed Lightning deals 3 damage to target player or planeswalker.\nEntwine {2} (Choose both if you pay the entwine cost.)"
+}
