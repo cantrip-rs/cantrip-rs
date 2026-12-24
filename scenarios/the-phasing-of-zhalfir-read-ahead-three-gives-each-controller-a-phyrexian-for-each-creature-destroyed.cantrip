@@ -1,0 +1,67 @@
+# The Phasing of Zhalfir read ahead choosing chapter III. Bot1 controls a Memnite; Bot2 controls a Memnite, a Darksteel Myr
+# (indestructible) and Bot1's Ornithopter, taken with Control Magic. All but the Myr are destroyed, each in its owner's
+# graveyard. Each destroyed creature's controller, not its owner, creates a 2/2 black Phyrexian: one for Bot1 and two for Bot2,
+# none for the Myr (CR 608.2h, 702.12b). The Moxen are no creatures and stay.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+The Phasing of Zhalfir
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island
+Sol Ring
+Black Lotus
+Mox Jet
+Control Magic
+Darksteel Myr
+Memnite
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Phasing of Zhalfir.Cast
+Bot1.Number(3)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire; Mox Jet; Mox Ruby; Phyrexian Token
+Bot2.Battlefield = Island; Sol Ring; Mox Jet; Mox Ruby; Darksteel Myr; Phyrexian Token; Phyrexian Token
+Bot1.Battlefield.Phyrexian Token.Power = 2
+Bot1.Battlefield.Phyrexian Token.Toughness = 2
+Bot1.Battlefield.Phyrexian Token.Colors = Black
+Bot1.Battlefield.Phyrexian Token.Types = Creature
+Bot1.Battlefield.Phyrexian Token.Subtypes = Phyrexian
+Bot1.Battlefield.Phyrexian Token.Token = true
+Bot1.Graveyard = The Phasing of Zhalfir; Ornithopter; Memnite
+Bot2.Graveyard = Control Magic; Memnite; Black Lotus

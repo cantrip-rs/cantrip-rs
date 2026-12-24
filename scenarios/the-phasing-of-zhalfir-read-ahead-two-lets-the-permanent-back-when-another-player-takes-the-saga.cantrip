@@ -1,0 +1,56 @@
+# The Phasing of Zhalfir read ahead choosing chapter II: "for as long as you control this Saga". Turn 3: Bot2's Memnite phases
+# out. Turn 4: it stays out through Bot2's untap step, and Bot2 takes control of the Saga with Confiscate. The Saga is still on
+# the battlefield, but Bot1 doesn't control it any more, so the Memnite phases in during Bot2's turn 6 untap step (CR 611.2b).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+The Phasing of Zhalfir
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Black Lotus
+Mox Jet
+Mox Ruby
+Confiscate
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Phasing of Zhalfir.Cast
+Bot1.Number(2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+[T4 Bot2.Main1]
+? Bot2.PhasedOut = Memnite
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.The Phasing of Zhalfir)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.The Phasing of Zhalfir.Counters.Lore = 2
+? Bot2.PhasedOut = Memnite
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot2.PhasedOut.Count = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.The Phasing of Zhalfir.Counters.Lore = 2

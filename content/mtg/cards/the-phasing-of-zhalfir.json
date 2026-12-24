@@ -1,0 +1,9 @@
+{
+  "name": "The Phasing of Zhalfir",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment — Saga",
+  "oracleText": "Read ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\nI, II — Another target nonland permanent phases out. It can't phase in for as long as you control this Saga.\nIII — Destroy all creatures. For each creature destroyed this way, its controller creates a 2/2 black Phyrexian creature token.",
+  "keywords": [
+    "ReadAhead"
+  ]
+}

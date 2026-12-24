@@ -1,0 +1,66 @@
+# The Phasing of Zhalfir read ahead from chapter I, a chapter each turn (CR 702.155, 702.26). Turn 3: "Another target nonland
+# permanent" can be neither Bot2's Forest nor the Saga itself; Bot2's Memnite phases out. It doesn't phase in during Bot2's
+# turn 4 untap step, as it otherwise would. Turn 5: chapter II takes Bot1's own Mox Jet, which stays out as well. Turn 7:
+# chapter III has no creature to destroy, creates no token, and the Saga is sacrificed. The two permanents don't come back at
+# once but in their controllers' next untap steps: the Memnite on turn 8 and the Mox on turn 9.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+The Phasing of Zhalfir
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Phasing of Zhalfir.Cast
+Bot1.Number(1)
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot1.Battlefield.The Phasing of Zhalfir)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Memnite
+[T4 Bot2.Main1]
+? Bot2.PhasedOut = Memnite
+[T5 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Mox Jet
+[T6 Bot2.Main1]
+? Bot2.PhasedOut = Memnite
+[T7 Bot1.Main1]
+? Bot1.PhasedOut = Mox Jet
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = The Phasing of Zhalfir
+? Bot1.PhasedOut = Mox Jet
+? Bot2.PhasedOut = Memnite
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.PhasedOut = Mox Jet
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.PhasedOut.Count = 0
+Bot2.PhasedOut.Count = 0
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield = Island; Mox Sapphire; Mox Jet; Mox Ruby
