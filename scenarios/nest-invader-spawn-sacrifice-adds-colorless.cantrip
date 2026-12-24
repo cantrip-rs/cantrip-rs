@@ -1,0 +1,30 @@
+# Nest Invader's Spawn "Sacrifice this token: Add {C}." (CR 605.1a, 111.4): the one Spawn is sacrificed for {C} in the main phase,
+# so the pool holds {C} and the board has no Spawn left.
+
+[Bot1 Deck]
+Gleemox x6
+Nest Invader
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Nest Invader.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Eldrazi Spawn Token = (absent)
