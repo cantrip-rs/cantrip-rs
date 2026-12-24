@@ -1,0 +1,69 @@
+# Elder Brain: "Whenever this creature attacks a player, exile all cards from that player's hand, then they draw that many cards."
+# (CR 508.1, 406.3, 121.1, 603.2). Bot1 casts seven Gleemox on turn 1 and draws Elder Brain on turn 3 (the eighth card), paying its
+# seven mana with the Gleemox. On turn 5 Elder Brain attacks Bot2 unblocked: Bot2's seven cards (two Memnite, five Forest) are
+# exiled, and Bot2 draws seven. Bot1 may then cast an exiled Memnite (cost {0}) and play an exiled Forest as its land drop, since
+# both were exiled by the attack and stay playable for as long as they remain exiled. Bot2 ends at 14 life with seven cards in hand.
+
+[Bot1 Deck]
+Gleemox x7
+Elder Brain
+Swamp x20
+
+[Bot2 Deck]
+Memnite x2
+Forest x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Elder Brain.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Elder Brain > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 7
+? Bot2.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Exile.Memnite.Cast
+Bot1.Exile.Forest.Play
+? Exile.Count = 5
+
+[Expect]
+Bot2.Life = 14
+Bot2.Library.Count = 16
+Bot2.Hand.Count = 7
+Exile.Count = 5
