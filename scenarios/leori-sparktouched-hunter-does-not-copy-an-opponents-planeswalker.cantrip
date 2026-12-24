@@ -1,0 +1,51 @@
+# Leori's damage makes Bot1 choose Jace on turn 3. Later that turn Bot2 casts Jace's Machinations and activates its Jace token:
+# the effect is Bot1's, so Bot2's ability is not copied. Leori has vigilance, so it is untapped after attacking.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Leori, Sparktouched Hunter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Jace's Machinations
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Leori, Sparktouched Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Leori, Sparktouched Hunter > Bot2)
+! Bot2.Block(Memnite > Leori, Sparktouched Hunter)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Jace)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Leori, Sparktouched Hunter.Tapped = false
+? Delayed.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace's Machinations.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Battlefield.Jace Token.Activate(Ability: Surveil)
+? Stack.Count = 1
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Jace Token.Counters.Loyalty = 7
