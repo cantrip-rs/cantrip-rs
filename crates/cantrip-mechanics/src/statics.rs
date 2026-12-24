@@ -1240,6 +1240,14 @@ pub fn plus_one_plus_one_per_charge_counter_on_this(q: &dyn LayerQuery, source: 
     chars.toughness = chars.toughness.map(|v| v + n);
 }
 
+/// "[Gets] +1/+0 for each [KIND] counter on this" (CR 613.4c, 122.1), as the `apply` of a `Layer::PtModify` static: the source's
+/// counters are counted each time the layer is, and the toughness is left alone. `KIND` is the counter's place in
+/// `CounterKind::ALL`. Infinite Hourglass (time) and Crescendo of War (strife) print it.
+pub fn plus_one_power_per_counter_on_this<const KIND: usize>(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let n = q.state().obj(source).counters(CounterKind::ALL[KIND]);
+    chars.power = chars.power.map(|v| v + n);
+}
+
 /// "Creatures you control get +1/+1." (CR 613.4c, layer 7c): every creature its controller controls, itself among them once
 /// it is one (an Opalescence-animated Glorious Anthem pumps itself), judged on what the earlier layers made each object.
 /// Glorious Anthem, Warleader's Call and Cosmium Kiln (Clay-Fired Bricks' back face) print it.

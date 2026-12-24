@@ -650,6 +650,15 @@ pub fn double_that_damage(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     }
 }
 
+/// "If ... would deal damage ..., [do something] instead" (CR 614.1a, 614.6): the damage is not dealt, so there is no lifelink and no
+/// damage trigger. It is replaced, not prevented, so damage that can't be prevented is replaced all the same (CR 615.12). What is
+/// done instead is the replacement's `then`. Soul-Scar Mage and Force Bubble (counters instead) print it.
+pub fn damage_is_not_dealt(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::Damage(d) = proposal {
+        d.amount = 0;
+    }
+}
+
 /// "The next time [this creature] would deal combat damage this turn" (CR 510.2, 614.1a): a lasting replacement effect made about
 /// that creature applies to the combat damage it deals, whomever it is dealt to; the card makes it `.once()`. Goblin Psychopath
 /// and Impulsive Maneuvers print it.
