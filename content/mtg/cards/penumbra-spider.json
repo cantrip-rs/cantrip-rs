@@ -1,0 +1,11 @@
+{
+  "name": "Penumbra Spider",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Spider",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Reach\nWhen this creature dies, create a 2/4 black Spider creature token with reach.",
+  "keywords": [
+    "Reach"
+  ]
+}
