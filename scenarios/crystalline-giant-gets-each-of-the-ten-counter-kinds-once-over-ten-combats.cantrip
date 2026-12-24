@@ -1,0 +1,92 @@
+# Crystalline Giant: each combat it puts a counter of a kind it does not yet have (CR 122.1). Two players. Bot1 casts the Giant on
+# turn 5 and it gets one counter at each of Bot1's ten beginning-of-combat steps, turns 5 through 23. There are ten kinds, so after the
+# tenth combat the Giant has every one of them: nine keyword counters (its keywords) and one +1/+1 counter (power 3 + 1 = 4). No kind is
+# repeated, and none is missing, whichever order the random choices come in.
+# On turn 25 it has every kind, so its trigger resolves and puts nothing on it.
+
+[Bot1 Deck]
+Crystalline Giant
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x26
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Crystalline Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T17 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T19 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T21 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T23 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crystalline Giant.Power = 4
+? Bot1.Battlefield.Crystalline Giant.Keywords = Deathtouch; FirstStrike; Flying; Hexproof; Lifelink; Menace; Reach; Trample; Vigilance
+[T25 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 25
+Bot1.Battlefield.Crystalline Giant.Power = 4
+Bot1.Battlefield.Crystalline Giant.Keywords = Deathtouch; FirstStrike; Flying; Hexproof; Lifelink; Menace; Reach; Trample; Vigilance
+Bot1.Life = 20
+Bot2.Life = 20

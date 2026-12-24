@@ -1,0 +1,63 @@
+# Crystalline Giant: "At the beginning of combat on your turn, choose a kind of counter at random that this creature doesn't have on it
+# from among flying, first strike, deathtouch, hexproof, lifelink, menace, reach, trample, vigilance, and +1/+1. Put a counter of that
+# kind on this creature." (CR 603.2, 122.1). Two players. Bot1 casts the Giant on turn 5 and gets one counter at the beginning of
+# turn 5's combat and a second at turn 7's combat, each a kind it does not yet have. Bot2's combat on turn 6 gets no counter.
+
+[Bot1 Deck]
+Crystalline Giant
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x26
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Crystalline Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crystalline Giant.Keywords = FirstStrike
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.BeginCombat]
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crystalline Giant.Keywords = FirstStrike; Flying
+
+[Expect]
+Turn = 7
+Bot1.Life = 20
+Bot2.Life = 20
