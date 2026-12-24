@@ -1,0 +1,60 @@
+# One Dozen Eyes: mode two alone creates five 1/1 green Insect creature tokens for Bot1 and no Beast. Bot1 pays {5}{G} from
+# two Forests and four Moxes, as in the Beast scenario.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Black Lotus
+One Dozen Eyes
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+
+Bot1.Hand.One Dozen Eyes.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Insect Token#1.Power = 1
+Bot1.Battlefield.Insect Token#5.Power = 1
+Bot1.Battlefield.Insect Token#1.Toughness = 1
+Bot1.Battlefield.Insect Token#1.Colors = Green
+Bot1.Battlefield.Count = 11
+Bot1.Hand.Count = 1
