@@ -1,0 +1,8 @@
+{
+  "name": "Martyred Rusalka",
+  "manaCost": "{W}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, Sacrifice a creature: Target creature can't attack this turn."
+}
