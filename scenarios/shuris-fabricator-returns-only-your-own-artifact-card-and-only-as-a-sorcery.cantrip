@@ -1,0 +1,74 @@
+# Shuri's Fabricator: "{6}, {T}: Return target artifact card from your graveyard to the battlefield with a finality
+# counter on it. Activate only
+# as a sorcery." Refused: in Bot1's upkeep; for Grizzly Bears, no artifact card; for Bot2's Black Lotus; with
+# Bonesplitter on the stack; with
+# five mana left; and in Bot2's turn. On turn 5 four Moxen and the two Vibranium tokens pay {6}, since only spells are
+# barred to that mana.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Shuri's Fabricator
+Mox Ruby
+Faithless Looting
+Grizzly Bears
+Island
+Mox Jet
+Mox Pearl
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shuri's Fabricator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Island)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Shuri's Fabricator.Activate(Bot1.Graveyard.Black Lotus)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Shuri's Fabricator.Activate(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Battlefield.Shuri's Fabricator.Activate(Bot2.Graveyard.Black Lotus)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonesplitter.Cast
+! Bot1.Battlefield.Shuri's Fabricator.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Shuri's Fabricator.Activate(Bot1.Graveyard.Black Lotus; Mana: short)
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Shuri's Fabricator.Activate(Bot1.Graveyard.Black Lotus)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Vibranium Token#1.Activate
+Bot1.Battlefield.Vibranium Token#2.Activate
+Bot1.Battlefield.Shuri's Fabricator.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Black Lotus.Counters.Finality = 1
+Bot1.Battlefield.Shuri's Fabricator.Tapped = true
+Bot1.Graveyard = Faithless Looting; Island; Grizzly Bears

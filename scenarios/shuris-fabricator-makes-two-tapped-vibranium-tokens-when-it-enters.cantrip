@@ -1,0 +1,41 @@
+# Shuri's Fabricator costs {4}: Bot1 pays it with four Moxen on turn 1 (Moxen are reusable and cost nothing to cast).
+# "When this artifact enters, create two tapped Vibranium tokens" (CR 603.6a, 111.1): the trigger resolves after the
+# Fabricator does, and both Vibranium tokens are tapped as they are created, so they stay tapped until Bot1's next untap.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Shuri's Fabricator
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Shuri's Fabricator.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shuri's Fabricator.Counters.Finality = (absent)
+Bot1.Battlefield.Vibranium Token#1.Tapped = true
+Bot1.Battlefield.Vibranium Token#2.Tapped = true
+Bot1.Battlefield.Vibranium Token#2.Token = true
+Bot1.Battlefield.Count = 7
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Vibranium Token#1.Colors = (absent)
+Bot1.Battlefield.Vibranium Token#1.Types = Artifact
+Bot1.Battlefield.Vibranium Token#1.Keywords = Indestructible
+Bot1.Battlefield.Vibranium Token#1.Subtypes = Vibranium
