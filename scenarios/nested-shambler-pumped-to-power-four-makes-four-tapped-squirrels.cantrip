@@ -1,0 +1,44 @@
+# Giant Growth in response to Murder makes Nested Shambler 4/4, and X is its power as it last was (CR 603.10a, 608.2h): four tapped
+# Squirrels.
+
+[Bot1 Deck]
+Mox Jet
+Nested Shambler
+Mox Emerald
+Giant Growth
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nested Shambler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Nested Shambler)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Nested Shambler)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Emerald; Squirrel Token; Squirrel Token; Squirrel Token; Squirrel Token
+Bot1.Battlefield.Squirrel Token#4.Tapped = true
+Bot1.Battlefield.Squirrel Token#4.Colors = Green
+Bot1.Battlefield.Squirrel Token#4.Subtypes = Squirrel
