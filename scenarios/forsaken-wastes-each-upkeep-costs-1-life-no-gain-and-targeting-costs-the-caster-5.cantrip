@@ -1,0 +1,79 @@
+# Forsaken Wastes: "Players can't gain life. At the beginning of each player's upkeep, that player loses 1 life. Whenever this enchantment
+# becomes the target of a spell, that spell's controller loses 5 life."
+# Bot1 casts it on turn 1 with Black Lotus. Each player loses 1 at their own upkeep: Bot2 on turns 2, 5 and 8, Bot3 on turns 3 and 6,
+# Bot1 on turns 4 and 7. On turn 5 Bot2 casts Sun's Bounty (gain 4) and stays at 18 (no gain). On turn 8 Bot2 casts Disenchant on the
+# enchantment: the spell's controller (Bot2) loses 5 when it targets (17 to 12) and then Disenchant destroys Forsaken Wastes.
+
+[Bot1 Deck]
+Black Lotus
+Forsaken Wastes
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Sun's Bounty
+Disenchant
+Island
+Island
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Forsaken Wastes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+? Bot2.Life = 19
+? Bot1.Life = 20
+Bot2.Hand.Plains.Play
+[T3 Bot3.Main1]
+? Bot3.Life = 19
+[T4 Bot1.Main1]
+? Bot1.Life = 19
+[T5 Bot2.Main1]
+? Bot2.Life = 18
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Sun's Bounty.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Life = 18
+[T6 Bot3.Main1]
+? Bot3.Life = 18
+[T7 Bot1.Main1]
+? Bot1.Life = 18
+[T8 Bot2.Main1]
+? Bot2.Life = 17
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Forsaken Wastes)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Life = 12
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 12
+Bot3.Life = 18
+Bot1.Battlefield.Forsaken Wastes = (absent)
+Stack.Count = 0
