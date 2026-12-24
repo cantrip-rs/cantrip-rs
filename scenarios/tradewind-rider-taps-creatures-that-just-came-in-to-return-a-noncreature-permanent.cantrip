@@ -1,0 +1,42 @@
+# Tradewind Rider's other cost, "Tap two untapped creatures you control", takes Memnite and Ornithopter cast this turn: it has no {T} symbol,
+# so they need not have been under control since the turn began (CR 602.5a). It returns Bot2's Island, then cannot be paid again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Tradewind Rider
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tradewind Rider.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tradewind Rider.Activate(Bot2.Battlefield.Island; Cost: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tradewind Rider.Activate(Bot2.Battlefield.Island)
+Bot1.Choose(Memnite; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true
