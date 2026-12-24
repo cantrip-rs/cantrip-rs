@@ -1,0 +1,70 @@
+# Baneful Omen: the same board as the accept scenario, but Bot1 declines the reveal at its turn-7 end step. Nothing is revealed and nothing is lost, so Bot2 and Bot3 stay at 20 through turn 8.
+
+[Bot1 Deck]
+Baneful Omen
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Swamp
+Swamp
+Swamp
+Swamp
+Liliana's Caress x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Baneful Omen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T8 Bot2.End]
+
+[Expect]
+Turn = 8
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0
