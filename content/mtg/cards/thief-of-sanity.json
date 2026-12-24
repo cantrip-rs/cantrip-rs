@@ -1,0 +1,11 @@
+{
+  "name": "Thief of Sanity",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Specter",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, look at the top three cards of that player's library, exile one of them face down, then put the rest into their graveyard. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.",
+  "keywords": [
+    "Flying"
+  ]
+}

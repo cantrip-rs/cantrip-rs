@@ -1,0 +1,54 @@
+# Thief of Sanity: "Flying" (CR 702.9b). Bot2 casts Memnite (no flying) and Ornithopter (flying) on turn 2. On turn 5 a Memnite block on
+# the 2/2 flyer is refused. The allowed version follows in the same game: Ornithopter blocks, so the attack deals no combat damage to
+# Bot2 and the Thief trigger never happens. Bot2 stays at 20 and keeps its library. Without flying the Memnite block would be accepted.
+
+[Bot1 Deck]
+Gleemox x7
+Thief of Sanity
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest x28
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Thief of Sanity.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Thief of Sanity > Bot2)
+! Bot2.Block(Memnite > Thief of Sanity)
+Bot2.Block(Ornithopter > Thief of Sanity)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Exile.Count = 0
