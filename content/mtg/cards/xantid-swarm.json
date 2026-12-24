@@ -1,0 +1,11 @@
+{
+  "name": "Xantid Swarm",
+  "manaCost": "{G}",
+  "type": "Creature — Insect",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature attacks, defending player can't cast spells this turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
