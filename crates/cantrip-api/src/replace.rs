@@ -158,7 +158,7 @@ pub struct CounterPlacement {
     pub effect: bool,
 }
 
-/// Counters that would be put on a player (CR 122.1, 122.6): poison, energy, experience and rad counters, which a player
+/// Counters that would be put on a player (CR 122.1, 122.6): poison, energy, experience, rad and contract counters, which a player
 /// has rather than an object.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct PlayerCounters {
@@ -171,6 +171,8 @@ pub struct PlayerCounters {
     pub experience: u32,
     /// Rad counters (CR 122.1i, 729).
     pub rad: u32,
+    /// Contract counters (CR 122.1).
+    pub contract: u32,
 }
 
 /// An instruction to draw cards, before any of the individual draws (CR 121.2a).

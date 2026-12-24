@@ -162,7 +162,8 @@ impl Batch {
         match self.player_pending.iter_mut().find(|p| p.player == placement.player && p.by == placement.by) {
             Some(same) => {
                 let (c, more) = (&mut same.counts, placement.counts);
-                (c.poison, c.energy, c.experience, c.rad) = (c.poison + more.poison, c.energy + more.energy, c.experience + more.experience, c.rad + more.rad);
+                (c.poison, c.energy, c.experience) = (c.poison + more.poison, c.energy + more.energy, c.experience + more.experience);
+                (c.rad, c.contract) = (c.rad + more.rad, c.contract + more.contract);
             }
             None => self.player_pending.push(placement),
         }
@@ -601,13 +602,14 @@ pub(crate) fn hypothetical(o: &mut Obj, counts: &[i32; CounterKind::COUNT]) {
     o.put_path_add(&counts);
 }
 
-/// Counters of a player's kinds (CR 122.1): poison, energy, experience, rad (CR 122.1i).
+/// Counters of a player's kinds (CR 122.1): poison, energy, experience, rad (CR 122.1i), contract.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct PlayerCounts {
     pub poison: u32,
     pub energy: u32,
     pub experience: u32,
     pub rad: u32,
+    pub contract: u32,
 }
 
 /// Counters given to a player as one result (CR 122.6): all one player gives them in one event (`Batch::push_player`), the
@@ -665,6 +667,9 @@ pub(crate) fn retain_players_allowed(cx: &Cx, placements: &mut [PlayerPlacement]
         if banned(counts.rad, PlayerCounter::Rad) {
             counts.rad = 0;
         }
+        if banned(counts.contract, PlayerCounter::Contract) {
+            counts.contract = 0;
+        }
     }
 }
 
@@ -675,18 +680,19 @@ pub(crate) fn retain_players_allowed(cx: &Cx, placements: &mut [PlayerPlacement]
 pub(crate) fn place_players_prepared(cx: &mut Cx, placements: &[PlayerPlacement]) -> Vec<Event> {
     let mut events = Vec::new();
     for placement in placements {
-        let PlayerCounts { poison, energy, experience, rad } = placement.counts;
+        let PlayerCounts { poison, energy, experience, rad, contract } = placement.counts;
         if placement.counts == PlayerCounts::default() {
             continue;
         }
         let player = placement.player;
-        cx.st().update_player(player, |p| p.put_path_add(poison, energy, experience, rad));
+        cx.st().update_player(player, |p| p.put_path_add(poison, energy, experience, rad, contract));
         let p = cx.s().player(player);
         for (kind, amount, total) in [
             (PlayerCounter::Poison, poison, p.poison()),
             (PlayerCounter::Energy, energy, p.energy()),
             (PlayerCounter::Experience, experience, p.experience()),
             (PlayerCounter::Rad, rad, p.rad()),
+            (PlayerCounter::Contract, contract, p.contract()),
         ] {
             if amount > 0 {
                 events.push(Event::PlayerCountersPut { player, kind, amount, total, by: placement.by });
@@ -703,6 +709,7 @@ pub fn player_has(player: &cantrip_state::Player, kind: PlayerCounter) -> u32 {
         PlayerCounter::Energy => player.energy(),
         PlayerCounter::Experience => player.experience(),
         PlayerCounter::Rad => player.rad(),
+        PlayerCounter::Contract => player.contract(),
     }
 }
 
@@ -716,7 +723,8 @@ pub fn remove_from_player(cx: &mut Cx, player: PlayerId, kind: PlayerCounter, am
     }
     let one = |k: PlayerCounter| if k == kind { off } else { 0 };
     let (poison, energy, experience, rad) = (one(PlayerCounter::Poison), one(PlayerCounter::Energy), one(PlayerCounter::Experience), one(PlayerCounter::Rad));
-    cx.st().update_player(player, |p| p.take_off(poison, energy, experience, rad));
+    let contract = one(PlayerCounter::Contract);
+    cx.st().update_player(player, |p| p.take_off(poison, energy, experience, rad, contract));
     off
 }
 

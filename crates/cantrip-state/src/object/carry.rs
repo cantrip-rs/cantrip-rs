@@ -115,7 +115,7 @@ impl Player {
         carried!(Player, from, to, here, {
             signed: life;
             ManaPool::carried: pool, lasting;
-            count: lands_played, poison, energy, experience, rad;
+            count: lands_played, poison, energy, experience, rad, contract;
             // The card on top of a library is revealed as the board says (CR 401.5); what a part does is shuffle it, which conceals it.
             set: drew_from_empty, revealed_library_top, lost, kept, monarch, initiative, companion, companion_to_reveal, manual_mana;
             mark: starting_life, starting_hand_size, maximum_hand_size, mulligans, turn_began, room, speed;
@@ -150,7 +150,7 @@ mod tests {
                 o.counters.set(kind, n as i32);
             }
             let mut p = Player::starting(n as i32);
-            (p.lands_played, p.poison, p.energy, p.experience, p.rad) = (n, n, n, n, n);
+            (p.lands_played, p.poison, p.energy, p.experience, p.rad, p.contract) = (n, n, n, n, n, n);
             (p.pool, p.lasting) = (ManaPool([n; 6]), ManaPool([n; 6]));
             (o, p)
         };
@@ -158,7 +158,7 @@ mod tests {
         let o = Obj::carried(&from, &to, &here);
         assert_eq!((o.damage, o.counters), (sum.damage, sum.counters));
         let p = Player::carried(&player_from, &player_to, &player_here);
-        assert_eq!((p.life, p.lands_played, p.poison, p.energy, p.experience, p.rad), (7, 7, 7, 7, 7, 7));
+        assert_eq!((p.life, p.lands_played, p.poison, p.energy, p.experience, p.rad, p.contract), (7, 7, 7, 7, 7, 7, 7));
         assert_eq!((p.pool, p.lasting), (player_sum.pool, player_sum.lasting));
     }
 }

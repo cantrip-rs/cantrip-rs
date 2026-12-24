@@ -43,7 +43,7 @@ pub fn plus_one_counters_applies(
 pub fn double_counters_applies(proposal: &Proposal, asker: &Asker) -> bool {
     match proposal {
         Proposal::Counters(c) => c.putter == asker.controller && c.counts.iter().any(|&n| n > 0),
-        Proposal::PlayerCounters(c) => c.putter == asker.controller && (c.poison > 0 || c.energy > 0 || c.experience > 0 || c.rad > 0),
+        Proposal::PlayerCounters(c) => c.putter == asker.controller && (c.poison > 0 || c.energy > 0 || c.experience > 0 || c.rad > 0 || c.contract > 0),
         _ => false,
     }
 }
@@ -61,6 +61,7 @@ pub fn double_counters_apply(proposal: &mut Proposal) {
             c.energy *= 2;
             c.experience *= 2;
             c.rad *= 2;
+            c.contract *= 2;
         }
         _ => {}
     }
