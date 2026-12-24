@@ -17,7 +17,7 @@ Each item carries the values its template abstracted away, in order (`ability-in
 number word and mana run, one slot each, as `FEATS` numbers (`value_features`). The slot count is the largest any
 item of the content has, so no value is ever left out.
 
-A name's text is its own face's, as `embed.texts` reads it: a card's front, each back face, adventure, prepare and
+A name's text is its own face's, as `embed.texts` reads it: a card's front, each back face, flipped half, adventure, prepare and
 omen face and half by its own name, and a split card's whole name with both halves; a card's own names read as ~.
 A name with no text (a token, an emblem) has no items. The network learns an embedding per item and a map from it
 and its values to the card's vector (`model.Net.card_table`); export folds that into one row per card, so nothing
@@ -45,7 +45,7 @@ VERSION = 1
 MODEL = f"templates-{VERSION}"
 REPO = Path(__file__).resolve().parents[2]
 TOOLS = REPO / "tools" / "maintenance"
-FACES = ("backFace", "adventure", "prepare", "omen")
+FACES = ("backFace", "flip", "adventure", "prepare", "omen")
 
 # A value slot: present, the number (signed log1p), variable (X), a mana run, its mana value / 4, its W U B R G C
 # symbols (a hybrid symbol shared among its colours), a tap or untap symbol, and any other symbol (energy, snow ...).

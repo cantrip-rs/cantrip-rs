@@ -119,9 +119,9 @@ def faces(card, alone):
     # which there is only when it was printed as a card of its own.
     halves = card.get("halves") or []
     names = [half["name"] for half in halves] if halves else [card["name"]]
-    for key in ("backFace", "prepare"):
+    for key in ("backFace", "flip", "prepare"):
         face = card.get(key)
-        if isinstance(face, dict) and face.get("name") and (key == "backFace" or face["name"] in alone):
+        if isinstance(face, dict) and face.get("name") and (key != "prepare" or face["name"] in alone):
             names.append(face["name"])
     # A meld card (CR 713.1) is drawn with its own art, the halves of it printed on the backs of its pair.
     meld = (card.get("meld") or {}).get("into")

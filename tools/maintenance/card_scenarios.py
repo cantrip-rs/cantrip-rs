@@ -69,12 +69,12 @@ def _card(path):
 
 
 def _faces(card):
-    """The names a card's content deals it by - its own, then its back face's (CR 711.1) or its halves' (a split card has
+    """The names a card's content deals it by - its own, then its back face's (CR 711.1), its flipped half's (CR 710.1) or its halves' (a split card has
     both, CR 709.4a) - or none. An Adventure's, an Omen's, a prepare spell's or a meld card's combined back face's name
     deals nothing: none is a card (`cantrip_engine::decklist_card`)."""
     if not card:
         return []
-    back = (card.get("backFace") or {}).get("name")
+    back = (card.get("backFace") or card.get("flip") or {}).get("name")
     halves = [h["name"] for h in card.get("halves") or [] if isinstance(h, dict) and h.get("name")]
     return [card["name"]] + ([back] if back else []) + halves
 

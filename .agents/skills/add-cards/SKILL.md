@@ -97,7 +97,7 @@ calling, means it was not the same thing. Leave that in its own card.
 2. **The card's content file.** If it does not exist, write `content/<dataset>/cards/<card-name>.json` with the
    characteristics only: `name`, `manaCost`, `type`, `power`/`toughness`, `loyalty` or `defense`, `oracleText` exactly
    as current Oracle text, core `keywords` (`Flying`, `FirstStrike`, ... - the list is in
-   `crates/cantrip-oracle/build.rs`), `colorIndicator`, `convoke`/`delve`/`improvise`, and faces (`backFace`,
+   `crates/cantrip-oracle/build.rs`), `colorIndicator`, `convoke`/`delve`/`improvise`, and faces (`backFace`, `flip`,
    `adventure`, `halves`, `aftermath`). Nothing else: what a card does is Rust. The build generates its constant;
    there is no generator to run and no shared file to edit. A card whose Oracle text is only core keywords needs no
    Rust file.

@@ -32,7 +32,7 @@ VERSION = 1
 MODEL = f"tfidf-svd-{VERSION}"
 REPO = Path(__file__).resolve().parents[2]
 PLACEHOLDER = "cardname"
-FACES = ("backFace", "adventure", "prepare", "omen")
+FACES = ("backFace", "flip", "adventure", "prepare", "omen")
 
 
 def face_text(face: dict, names: list) -> str:
