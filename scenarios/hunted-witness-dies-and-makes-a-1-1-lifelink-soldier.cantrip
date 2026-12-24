@@ -1,0 +1,39 @@
+# Hunted Witness {W} (1/1 Human): "When this creature dies, create a 1/1 white Soldier creature token with lifelink." Bot1 casts it with a
+# Plains on turn 1; Bot2's Lightning Bolt kills it on turn 2. It goes to Bot1's graveyard (CR 700.4) and Bot1 controls one 1/1 white
+# Soldier token with lifelink (CR 111.1, 111.4).
+
+[Bot1 Deck]
+Hunted Witness
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hunted Witness.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hunted Witness)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Hunted Witness
+Bot1.Battlefield = Plains; Soldier Token
+Bot1.Battlefield.Soldier Token.Token = true
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Battlefield.Soldier Token.Colors = White
+Bot1.Battlefield.Soldier Token.Subtypes = Soldier
+Bot1.Battlefield.Soldier Token.Keywords = Lifelink
+Bot2.Battlefield = Mountain
+Stack.Count = 0
