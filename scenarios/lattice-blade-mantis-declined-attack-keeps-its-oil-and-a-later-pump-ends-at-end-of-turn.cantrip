@@ -1,0 +1,46 @@
+# Bot1 declines the "may" on the first attack: the Mantis stays tapped with both oil counters and deals 4. On the next turn it
+# accepts: one counter goes, it untaps and deals 5. On the turn after, the +1/+1 has ended (CR 514.2) and only the counter count is left.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Lattice-Blade Mantis
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lattice-Blade Mantis.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lattice-Blade Mantis > Bot2)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Lattice-Blade Mantis.Counters.Oil = 2
+? Bot1.Battlefield.Lattice-Blade Mantis.Tapped = true
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Lattice-Blade Mantis > Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Lattice-Blade Mantis.Power = 5
+? Bot1.Battlefield.Lattice-Blade Mantis.Counters.Oil = 1
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Lattice-Blade Mantis.Power = 4
+
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield.Lattice-Blade Mantis.Power = 4
+Bot1.Battlefield.Lattice-Blade Mantis.Counters.Oil = 1
+Bot1.Battlefield.Lattice-Blade Mantis.Toughness = 3

@@ -1,0 +1,37 @@
+# Lattice-Blade Mantis enters with two oil counters (CR 122.1, 614.1c). Attacking with it, Bot1 accepts the "may": one oil counter
+# goes, the Mantis untaps and gets +1/+1, so it deals 5 (4 base + 1) and is untapped after combat (CR 510.1, 701.26b).
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Lattice-Blade Mantis
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lattice-Blade Mantis.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Lattice-Blade Mantis.Counters.Oil = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lattice-Blade Mantis > Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Lattice-Blade Mantis.Counters.Oil = 1
+? Bot1.Battlefield.Lattice-Blade Mantis.Tapped = false
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Lattice-Blade Mantis.Power = 5
+Bot1.Battlefield.Lattice-Blade Mantis.Toughness = 4
