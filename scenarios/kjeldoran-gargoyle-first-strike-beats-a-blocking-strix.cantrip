@@ -1,0 +1,59 @@
+# Kjeldoran Gargoyle (3/3, first strike) is blocked by Bot2's Parasitic Strix (2/2). The Gargoyle's 3 first-strike damage kills the Strix before it
+# deals damage (CR 510.4), so the Gargoyle has Damage 0. Its trigger still gains Bot1 3 (20 -> 23) for damage to a creature.
+
+[Bot1 Deck]
+Kjeldoran Gargoyle
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Gleemox
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Parasitic Strix
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kjeldoran Gargoyle.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Parasitic Strix.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kjeldoran Gargoyle)
+Bot2.Block(Parasitic Strix > Kjeldoran Gargoyle)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield.Kjeldoran Gargoyle.Damage = 0
+Bot2.Battlefield.Parasitic Strix = (absent)
