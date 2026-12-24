@@ -1,0 +1,58 @@
+# Ogre Marauder: Bot2 is the defending player with Birds of Paradise (not an artifact) and Ornithopter (an artifact creature). It
+# sacrifices Birds of Paradise to the "unless" (Choose(Birds of Paradise)), so Ogre Marauder does not gain can't-be-blocked, and
+# Ornithopter (power 0) may block it. Bot2 keeps Ornithopter; Birds of Paradise is in its graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Ogre Marauder
+Swamp x20
+
+[Bot2 Deck]
+Birds of Paradise
+Ornithopter
+Forest x3
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Birds of Paradise.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Ogre Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Ogre Marauder > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+! Bot2.Choose(Birds of Paradise; Ornithopter)
+! Bot2.Choose(Forest)
+Bot2.Choose(Birds of Paradise)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Block(Ornithopter > Ogre Marauder)
+
+[Expect]
+Bot2.Graveyard = Birds of Paradise
+Bot2.Battlefield = Ornithopter; Forest; Forest

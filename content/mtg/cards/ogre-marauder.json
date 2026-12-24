@@ -1,0 +1,8 @@
+{
+  "name": "Ogre Marauder",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Ogre Warrior",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, it gains \"this creature can't be blocked\" until end of turn unless defending player sacrifices a creature of their choice."
+}
