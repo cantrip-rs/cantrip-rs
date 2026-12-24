@@ -2998,6 +2998,17 @@ pub fn dying(q: &dyn Query, source: ObjectId, which: Which, event: &Event, of_ki
     }
 }
 
+/// "Whenever this creature or another creature you control with power N or greater dies" (CR 700.4, 603.10a, 700.7): this creature
+/// whatever its power, as it last was (`Which::ThisOrAnother` admits the source without asking); another creature only when it
+/// was a creature with power N or more as it last was on the battlefield, and its controller then was the source's controller.
+/// Warbeast of Gorgoroth (N = 4) and Mycoid Shepherd (N = 5) print it.
+pub fn this_or_creature_you_control_with_power_at_least<const N: i32>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let old = dying(q, me.source, Which::ThisOrAnother, event, |q, id| {
+        q.chars(id).is(CardType::Creature) && q.chars(id).power.is_some_and(|power| power >= N)
+    })?;
+    if q.controller(old) == me.controller { Fired::PLAIN } else { None }
+}
+
 /// `dying` for "put into your graveyard from the battlefield" (CR 603.10a, 400.3): the permanent as it last was on the battlefield, when
 /// it went to the graveyard of the ability's controller. A permanent goes to its owner's graveyard, so one the controller only had
 /// control of is not put into theirs, and one of theirs an opponent controlled is. Enduring Renewal, Guan Yu, Sainted Warrior and

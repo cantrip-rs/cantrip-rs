@@ -1780,6 +1780,14 @@ pub const fn dies_gain_life<const N: i32>(text: &'static str) -> AbilityDef {
     triggered(crate::triggers::THIS_DIES, gain_life_amount::<N>, text)
 }
 
+/// "You gain life equal to its power" (CR 119.3, 608.2h, 113.7a): the power the object had as the ability resolves, or as it
+/// last was on the battlefield when it has left; a power of 0 or less gains nothing (CR 107.1b). Sunscourge Champion's enters
+/// trigger and the death triggers of Willow Geist, Bottle Golems and Conclave Mentor print it.
+pub fn gain_life_equal_to_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let life = crate::targets::power_or_last_known(g, item.object).max(0);
+    gain_life(g, item, life)
+}
+
 /// "Whenever this creature attacks, you gain N life" (CR 508.1m, 603.2, 119.3). Shopkeeper's Bane and Herald of Faith print
 /// two; Teacher's Pest and the Equipment and spell that grant it print one.
 pub const fn attacks_gain_life<const N: i32>(text: &'static str) -> AbilityDef {
@@ -1886,6 +1894,16 @@ pub fn may_gain_1_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     const ASK: Question = Question::new("GainLife", "gain 1 life?", "", "Gain 1 life", "Don't gain life").amount(1);
     if ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
         g.gain_life(item.controller, 1);
+    }
+    Ok(())
+}
+
+/// "You may gain `N` life" (CR 119.3, 608.2d) with the number printed on the card, asked of the ability's controller as it resolves
+/// and only of one who can gain life (CR 119.7). Centaur Safeguard, Goldenglow Moth, Mycoid Shepherd and Perimeter Captain print it;
+/// `may_gain_1_life` is the one of 1, with a question of its own.
+pub fn may_gain_life_amount<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if g.can_gain_life(item.controller) && ask_may(g, item.controller, item.object, Purpose::Optional)? {
+        gain_life(g, item, N)?;
     }
     Ok(())
 }
@@ -3421,6 +3439,13 @@ pub fn may_return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(),
     Ok(())
 }
 
+/// "Shuffle it into its owner's library" of the ability's own source: the card goes there if it is still where it was put (CR
+/// 400.7), and the library is shuffled either way (CR 701.24c). Serra Avatar and Worldspine Wurm print it.
+pub fn shuffle_this_into_its_owners_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.put_into_library(&[item.object], LibraryPlace::ShuffledIn);
+    Ok(())
+}
+
 /// "Return it [that card] to its owner's hand" (CR 400.3) for a dies or put-into-graveyard ability: the card the permanent
 /// became, if it is still where it went (CR 400.7e), every card of a merged permanent together (CR 731.3c). The permanent is
 /// the one the trigger is about, as it was on the battlefield (its subject: Ares, God of War), or the ability's own source for
@@ -3883,6 +3908,16 @@ pub fn damage_that_player(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<
 pub fn target_player_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
     g.lose_life(player, N);
+    Ok(())
+}
+
+/// "When this creature leaves the battlefield, that player gains `N` life" (CR 119.3, 607.1): "that player" is the target of the
+/// source's enters ability (`targets::players_its_linked_ability_targeted`), whether or not that ability has resolved. Soul
+/// Scourge (3) and Laquatus's Champion (6) print it.
+pub fn that_targeted_player_gains_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let gains: Vec<Together> =
+        crate::targets::players_its_linked_ability_targeted(g, item).into_iter().map(|player| Together::Life { player, amount: N }).collect();
+    g.together(&gains);
     Ok(())
 }
 
