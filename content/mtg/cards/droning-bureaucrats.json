@@ -1,0 +1,8 @@
+{
+  "name": "Droning Bureaucrats",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Advisor",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{X}, {T}: Each creature with mana value X can't attack or block this turn."
+}
