@@ -1,0 +1,8 @@
+{
+  "name": "Kozilek's Predator",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, create two 0/1 colorless Eldrazi Spawn creature tokens. They have \"Sacrifice this token: Add {C}.\""
+}
