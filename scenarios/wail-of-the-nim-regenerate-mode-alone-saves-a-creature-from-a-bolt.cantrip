@@ -1,0 +1,57 @@
+# Wail of the Nim, regenerate mode alone (CR 700.2): {2}{B} from three Swamps on turn 5 gives Bot1's Crimson Kobolds a regeneration shield.
+# Bot2's Lightning Bolt then deals 3 to the Crimson Kobolds (0/1), which would be destroyed; the shield replaces that, so it survives tapped
+# with its damage removed (CR 701.19a). Bolt goes to Bot2's graveyard, and Wail of the Nim to Bot1's.
+# Bot2 has eight cards at the end of its turn 4 (it has played only its Mountain), so it discards an Island; that Island is in its graveyard too.
+
+[Bot1 Deck]
+Crimson Kobolds
+Wail of the Nim
+Swamp x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Wail of the Nim.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Crimson Kobolds)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Crimson Kobolds.Power = 0
+Bot1.Battlefield.Crimson Kobolds.Tapped = true
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 1

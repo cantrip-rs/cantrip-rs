@@ -1,0 +1,49 @@
+# Wail of the Nim, damage mode alone (CR 700.2): {2}{B} from three Swamps on turn 5 deals 1 damage to each creature and each player.
+# Bot1's Memnite (1/1) dies and goes to the graveyard; Bot2's Ornithopter (0/2) survives with 1 damage; both players go to 19.
+
+[Bot1 Deck]
+Memnite
+Wail of the Nim
+Swamp x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Wail of the Nim.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Graveyard.Count = 2
