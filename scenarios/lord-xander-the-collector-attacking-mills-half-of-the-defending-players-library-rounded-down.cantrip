@@ -1,0 +1,54 @@
+# Lord Xander, the Collector: "Whenever Lord Xander attacks, defending player mills half their library, rounded down." In a game of three
+# Bot1 attacks Bot3 (CR 508.5a), whose library has 13 cards by then: six are milled and seven stay (CR 107.1a). Bot2 mills nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Island
+Lord Xander, the Collector
+Village Rites
+Island x20
+
+[Bot2 Deck]
+Island x21
+
+[Bot3 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lord Xander, the Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+? Bot3.Library.Count = 13
+? Bot3.Graveyard.Count = 0
+Bot1.Attack(Lord Xander, the Collector > Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot3.Library.Count = 7
+Bot3.Graveyard.Count = 6
+Bot2.Library.Count = 13
+Bot2.Graveyard.Count = 3
