@@ -1,0 +1,44 @@
+# "Choose two" without entwine (CR 700.2d): one mode and three modes are refused. The Spirit and the 4 life are chosen,
+# so Bot2's Memnite and its graveyard stay.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Kaya's Guile
+Island x3
+Island x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kaya's Guile.Cast
+Bot1.Modes(Cast without)
+! Bot1.Modes(4)
+! Bot1.Modes(1; 3; 4)
+Bot1.Modes(3; 4)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Spirit Token
+Bot1.Life = 24
+Bot2.Battlefield = Memnite
+Bot2.Graveyard = Black Lotus

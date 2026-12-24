@@ -1,0 +1,67 @@
+# Entwine {3} chooses all four modes for {1}{W}{B} and {3}, the six mana Bot1 has. In the order printed (CR 702.42b)
+# Bot2 sacrifices the creature of its choice, Memnite, and Bot3 its only one; then both opponents' graveyards are
+# exiled, those cards with them; then Bot1, whose Memnite and graveyard stay, creates a 1/1 white and black Spirit with
+# flying and gains 4 life.
+
+[Bot1 Deck]
+Mox Jet
+Sol Ring
+Black Lotus
+Memnite
+Kaya's Guile
+Island x2
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kaya's Guile.Cast
+Bot1.Modes(Entwine {3})
+! Bot1.Modes(1; 2)
+Bot1.Modes(1; 2; 3; 4)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite)
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield = Ornithopter
+Bot3.Battlefield.Count = 0
+Exile = Memnite; Memnite
+Bot1.Battlefield = Mox Jet; Sol Ring; Memnite; Spirit Token
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Colors = Black; White
+Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot1.Graveyard = Kaya's Guile; Black Lotus
+Bot1.Life = 24
+Bot2.Life = 20

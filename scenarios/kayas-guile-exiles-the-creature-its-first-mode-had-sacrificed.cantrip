@@ -1,0 +1,44 @@
+# The first two modes: Bot2's only creature is sacrificed without a question, and its card is in the graveyard that is
+# exiled next, with the Black Lotus (CR 608.2c). Bot1 creates no Spirit, gains no life and keeps its creature.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Kaya's Guile
+Ornithopter
+Island x2
+Island x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kaya's Guile.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Memnite; Black Lotus
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Ornithopter
+Bot1.Life = 20
