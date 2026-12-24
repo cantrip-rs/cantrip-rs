@@ -1,0 +1,65 @@
+# Ghor-Clan Savage, bloodthirst 3 (CR 702.54a). Turn 1: Shock deals 2 damage to Bot2. Turn 3: no opponent has been dealt
+# damage this turn, so the Savage enters with no counters, a 2/3. Turn 5: it attacks for 2 combat damage, and the second
+# Savage, cast after combat, enters with three +1/+1 counters. The first gets none. {3}{G}{G} is refused with one green
+# and four red mana.
+
+[Bot1 Deck]
+Gleemox x4
+Shock
+Ghor-Clan Savage x2
+Gleemox x2
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Life = 18
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Ghor-Clan Savage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghor-Clan Savage.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Ghor-Clan Savage.Power = 2
+? Bot1.Battlefield.Ghor-Clan Savage.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Attack(Ghor-Clan Savage > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Hand.Ghor-Clan Savage.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Ghor-Clan Savage.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ghor-Clan Savage#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ghor-Clan Savage#1.Power = 2
+Bot1.Battlefield.Ghor-Clan Savage#2.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Ghor-Clan Savage#2.Power = 5
+Bot1.Battlefield.Ghor-Clan Savage#2.Toughness = 6

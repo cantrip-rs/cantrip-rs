@@ -1,0 +1,38 @@
+# Bloodthirst asks about the opponents of the player the permanent enters under (CR 702.54a). Shock deals 2 damage to Bot2, Thought
+# Scour mills Bot2's Ghor-Clan Savage, and Bot1 reanimates it: it enters under Bot1 with three +1/+1 counters, though its owner's
+# opponent was dealt no damage (Reanimate's 5 is life lost).
+
+[Bot1 Deck]
+Gleemox x3
+Shock
+Thought Scour
+Reanimate
+Island x14
+
+[Bot2 Deck]
+Island x7
+Ghor-Clan Savage
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Reanimate.Cast(Bot2.Graveyard.Ghor-Clan Savage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 18
+Bot1.Battlefield.Ghor-Clan Savage.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Ghor-Clan Savage.Power = 5

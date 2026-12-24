@@ -1,0 +1,39 @@
+# CR 800.4i: an effect that asks about the past finds what happened to a player who has left. Scorching Spear deals 1
+# damage to Bot2, who then concedes; Bot3 was dealt none, and Ghor-Clan Savage still enters with three +1/+1 counters
+# (CR 702.54a: any damage at all is enough).
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Scorching Spear
+Ghor-Clan Savage
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+Bot2.Concede
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ghor-Clan Savage.Cast
+Bot1.Pass
+Bot3.Pass
+
+[Expect]
+Bot3.Life = 20
+Bot1.Battlefield.Ghor-Clan Savage.Counters.PlusOnePlusOne = 3
