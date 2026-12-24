@@ -1,0 +1,79 @@
+# Disturbing Plot ({1}{B}): "Return target creature card from a graveyard to its owner's hand." Memnite lies in Bot2's graveyard and
+# Ornithopter in Bot1's, both discarded to Faithless Looting. Bot1 conspires with two black creatures (CR 702.78a): the copy takes
+# Ornithopter to Bot1's hand, the spell itself Memnite to Bot2's - its owner's (CR 400.3). A noncreature card is no target, and one
+# mana does not pay for it.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Ornithopter
+Shock
+Black Lotus
+Gravecrawler
+Diregraf Ghoul
+Disturbing Plot
+Island
+Mox Jet
+Memnite
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Faithless Looting
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter; Shock)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Hand.Diregraf Ghoul.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite; Shock)
+[T3 Bot1.Main1]
+! Bot1.Hand.Disturbing Plot.Cast(Bot2.Graveyard.Memnite; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Disturbing Plot.Cast(Bot2.Graveyard.Shock)
+Bot1.Hand.Disturbing Plot.Cast(Bot2.Graveyard.Memnite)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Gravecrawler; Diregraf Ghoul)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus; Faithless Looting; Shock
+? Bot2.Graveyard = Faithless Looting; Shock; Memnite
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Disturbing Plot; Black Lotus; Faithless Looting; Shock
+Bot2.Graveyard = Faithless Looting; Shock
+Bot1.Battlefield.Gravecrawler.Tapped = true
+Bot1.Battlefield.Diregraf Ghoul.Tapped = true
+Stack.Count = 0
