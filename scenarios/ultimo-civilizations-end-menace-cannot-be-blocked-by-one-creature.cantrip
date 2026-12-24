@@ -1,0 +1,48 @@
+# Ultimo (6/5 menace) cast on turn 3 with Black Lotus, Mox Jet, Sol Ring and a Swamp (7 mana, BB paid), attacking on turn 5.
+# Bot2 has one creature, Memnite, and may not block with that alone (CR 702.111b). Ultimo's enters edict finds nothing to
+# take, since Bot2 has no creature when it resolves. Bot2 takes 6: 20 down to 14.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Mox Jet
+Black Lotus
+Ultimo, Civilization's End
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Ultimo, Civilization's End.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ultimo, Civilization's End.Power = 6
+? Bot1.Battlefield.Ultimo, Civilization's End.Toughness = 5
+? Bot1.Battlefield.Ultimo, Civilization's End.Keywords = Menace
+Bot1.Attack(Ultimo, Civilization's End > Bot2)
+! Bot2.Block(Memnite > Ultimo, Civilization's End)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
