@@ -1,0 +1,62 @@
+# Stadium Vendors: "When this creature enters, choose a player. That player adds two mana of any one color they choose." Bot1 casts it on
+# turn 7 with its four lands and chooses Bot2, which picks red as the ability resolves: Bot2's pool holds two red mana, not one, and Bot1's
+# pool is empty (the chosen player receives the mana, not the controller).
+
+[Bot1 Deck]
+Mountain
+Plains
+Mountain
+Plains
+Stadium Vendors
+Plains x2
+Plains x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Stadium Vendors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Colors(Red)
+? Bot2.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Stadium Vendors.Power = 3
+Bot2.Life = 20
