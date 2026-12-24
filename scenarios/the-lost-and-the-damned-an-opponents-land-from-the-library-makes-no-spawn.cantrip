@@ -1,0 +1,57 @@
+# The Lost and the Damned: "a land you control". Bot2's Rampant Growth puts a Forest onto the battlefield from its library: nothing for Bot1. Bot1's
+# own makes one 3/3 red Spawn.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+The Lost and the Damned
+Rampant Growth
+Forest x15
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Rampant Growth
+Forest x17
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.The Lost and the Damned.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Forest)
+? Bot2.Battlefield.Count = 3
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Spawn Token.Token = true
+Bot1.Battlefield.Spawn Token.Power = 3
+Bot1.Battlefield.Spawn Token.Toughness = 3
+Bot1.Battlefield.Spawn Token.Colors = Red
+Bot1.Battlefield.Spawn Token.Subtypes = Spawn
