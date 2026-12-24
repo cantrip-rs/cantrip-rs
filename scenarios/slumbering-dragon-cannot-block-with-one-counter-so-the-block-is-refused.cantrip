@@ -1,0 +1,40 @@
+# Slumbering Dragon: Bot2's Savannah Lions attacks Bot1, so the Dragon gets one +1/+1 counter. With one counter it still can't block (it needs five), so blocking with the Dragon is refused. Bot1's Memnite blocks instead, and Bot1 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Slumbering Dragon
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Slumbering Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+! Bot1.Block(Slumbering Dragon > Savannah Lions)
+Bot1.Block(Memnite > Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Slumbering Dragon.Counters.PlusOnePlusOne = 1
