@@ -1,0 +1,8 @@
+{
+  "name": "Diviner Spirit",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever this creature deals combat damage to a player, you and that player each draw that many cards."
+}

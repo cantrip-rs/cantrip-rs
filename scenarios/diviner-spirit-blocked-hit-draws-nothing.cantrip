@@ -1,0 +1,47 @@
+# Diviner Spirit (2/4, {4}{U}): "whenever this creature deals combat damage to a player, you and that player each draw that many cards"
+# (CR 510.2). Bot1 casts Diviner on turn 1. Bot2 casts Memnite (1/1) on turn 2 and blocks the Diviner on turn 3: no combat damage
+# reaches a player, so no trigger fires and neither player draws. Bot2 stays at 20.
+# Bot1 hand: 7 opening - 4 casts = 3, +1 draw step, Island played = 3; library 13 -> 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Diviner Spirit
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Diviner Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Diviner Spirit > Bot2)
+Bot2.Block(Memnite > Diviner Spirit)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 12

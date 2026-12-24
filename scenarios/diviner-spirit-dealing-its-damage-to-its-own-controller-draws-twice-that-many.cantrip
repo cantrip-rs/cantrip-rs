@@ -1,0 +1,52 @@
+# Diviner Spirit (2/4) attacks on turn 3 and Bot2's Ornithopter blocks it. Bot1's Jade Monolith redirects the Spirit's combat damage to
+# Bot1 (CR 614.9), so the Spirit deals 2 combat damage to a player who is its own controller (20 -> 18). "You and that player each draw
+# that many": Bot1 is both and draws twice as many, 4 (ruling). Library 13, turn-3 draw 12, then 8; Bot2's stays 13 less its turn-2 draw.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Diviner Spirit
+Jade Monolith
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diviner Spirit.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jade Monolith.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Diviner Spirit > Bot2)
+Bot2.Block(Ornithopter > Diviner Spirit)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Jade Monolith.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Diviner Spirit)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Library.Count = 8
+Bot2.Library.Count = 12
