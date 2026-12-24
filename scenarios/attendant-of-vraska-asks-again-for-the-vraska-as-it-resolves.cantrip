@@ -1,0 +1,57 @@
+# Attendant of Vraska dies while Bot1 controls Vraska, Golgari Queen, so its ability triggers. In response two Bolts put Vraska (loyalty 4) in the
+# graveyard: the "if" is false as the ability resolves, and Bot1 gains nothing (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Attendant of Vraska
+Vraska, Golgari Queen
+Sol Ring
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Attendant of Vraska.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vraska, Golgari Queen.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Attendant of Vraska)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vraska, Golgari Queen)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vraska, Golgari Queen)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Vraska, Golgari Queen = (absent)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
