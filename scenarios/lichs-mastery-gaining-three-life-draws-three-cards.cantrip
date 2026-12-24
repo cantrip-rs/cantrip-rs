@@ -1,0 +1,60 @@
+# Lich's Mastery: "Whenever you gain life, draw that many cards." Bot1 casts Lich's Mastery on turn 1 and plays Plains. On turn 4
+# it plays Mountain and casts Lightning Helix at Bot2: 3 damage to Bot2 (17), and Bot1 gains 3 (23), so Lich's Mastery draws
+# three cards. Bot1 draws Mountain on turn 1 and Island on turn 4 and plays the Mountain, so after Helix its hand holds four cards: one Island and
+# the three Islands the draws give. Bot2's life lost is not Bot1's life gained, so nothing else is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Lich's Mastery
+Lightning Helix
+Plains
+Mountain
+Island x10
+
+[Bot2 Deck]
+Plains x20
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lich's Mastery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+? Bot1.Life = 23
+? Bot2.Life = 17
+? Bot1.Hand.Count = 4
+? Bot1.Graveyard = Lightning Helix; Black Lotus
+? Result = InProgress
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Lightning Helix; Black Lotus
+Result = InProgress
