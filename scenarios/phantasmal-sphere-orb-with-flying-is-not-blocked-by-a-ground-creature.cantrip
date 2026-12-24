@@ -1,0 +1,44 @@
+# Phantasmal Sphere is sacrificed at Bot1's upkeep when Bot1 declines to pay {1}, so Bot2 (the target opponent) makes a 1/1 blue Orb with
+# flying (CR 701.21a, 603.10a). On turn 4 the Orb attacks Bot1. Bot1's Memnite has neither flying nor reach, so it cannot block the Orb
+# (CR 509.1b), and Bot1 takes 1.
+[Bot1 Deck]
+Mox Sapphire
+Phantasmal Sphere
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Phantasmal Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Orb Token > Bot1)
+! Bot1.Block(Memnite > Bot2.Battlefield.Orb Token)
+[T4 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Phantasmal Sphere
+Bot1.Life = 19

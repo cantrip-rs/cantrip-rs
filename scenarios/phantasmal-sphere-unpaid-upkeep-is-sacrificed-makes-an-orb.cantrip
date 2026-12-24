@@ -1,0 +1,41 @@
+# Phantasmal Sphere gets its counter at Bot1's upkeep and Bot1 declines to pay {1}: it is sacrificed (CR 701.21a). It leaves the battlefield with one
+# +1/+1 counter, so the target opponent (Bot2) makes a 1/1 blue Orb with flying (CR 603.10a, 608.2h). Bot1 pays nothing.
+[Bot1 Deck]
+Mox Sapphire
+Phantasmal Sphere
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Phantasmal Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Phantasmal Sphere
+Bot2.Battlefield.Orb Token.Token = true
+Bot2.Battlefield.Orb Token.Power = 1
+Bot2.Battlefield.Orb Token.Toughness = 1
+Bot2.Battlefield.Orb Token.Colors = Blue
+Bot2.Battlefield.Orb Token#2 = (absent)

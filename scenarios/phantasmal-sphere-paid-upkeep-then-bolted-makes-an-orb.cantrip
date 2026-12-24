@@ -1,0 +1,56 @@
+# Phantasmal Sphere: at Bot1's upkeep it gets a +1/+1 counter (1 now) and Bot1 pays {1} to keep it. Bot2 Bolts it on turn 4; the leaves trigger makes
+# Bot2 (the target opponent) a 1/1 blue Orb with flying, X = the one counter it had as it last was (CR 503.1a, 118.12a, 603.10a, 608.2h). Bot2 passes its T2 turn with 8 cards, so its cleanup discards a Plains.
+[Bot1 Deck]
+Mox Sapphire
+Phantasmal Sphere
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Phantasmal Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phantasmal Sphere.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phantasmal Sphere)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Phantasmal Sphere
+Bot2.Battlefield.Orb Token.Token = true
+Bot2.Battlefield.Orb Token.Power = 1
+Bot2.Battlefield.Orb Token.Toughness = 1
+Bot2.Battlefield.Orb Token.Colors = Blue
+Bot2.Battlefield.Orb Token#2 = (absent)
+Bot2.Graveyard = Lightning Bolt; Plains
