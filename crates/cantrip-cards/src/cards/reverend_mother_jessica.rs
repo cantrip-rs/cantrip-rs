@@ -18,7 +18,9 @@ const FOR_EACH_OPPONENT: TargetSpec = target(creature_the_slots_opponent_control
     .labelled("Creature {player} controls with lesser power than Reverend Mother Jessica");
 
 pub static CARD: CardDef = CardDef {
+    // "Prowess, prowess": each instance triggers separately (CR 702.108b).
     abilities: &[
+        triggers::PROWESS,
         triggers::PROWESS,
         triggered(
             triggers::THIS_ATTACKS,
