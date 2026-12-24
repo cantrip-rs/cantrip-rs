@@ -1,0 +1,44 @@
+# Memnite dies to Lightning Bolt while Grakmaw, Skyclave Ravager (3/3) is on the battlefield. Memnite had no +1/+1 counter, so Grakmaw gets none
+# and stays 3/3; no Hydra is made because Grakmaw does not die (CR 700.4, 603.4). Paid by Mox Jet (B), Mox Emerald (G), Plains.
+[Bot1 Deck]
+Memnite
+Mox Jet
+Mox Emerald
+Grakmaw, Skyclave Ravager
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grakmaw, Skyclave Ravager.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Grakmaw, Skyclave Ravager.Power = 3
+Bot1.Battlefield.Hydra Token = (absent)
+Bot2.Graveyard = Lightning Bolt
