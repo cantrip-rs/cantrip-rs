@@ -1,0 +1,54 @@
+# Angel of Destiny's end-step trigger is put on the stack at 17 above its starting life total (33 -> 37 after its double strike); Bot2 then
+# Bolts Bot1 for 3 in response, taking it to 14 above before the trigger resolves. The intervening "if" is checked again as the trigger
+# resolves (CR 603.4), so the trigger does nothing and the game goes on (Result = InProgress), although Angel attacked Bot2 this turn.
+
+[Life]
+Bot1: 33
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Angel of Destiny
+Plains x16
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Angel of Destiny)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Life = 34
+Bot2.Life = 20

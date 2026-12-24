@@ -1,0 +1,55 @@
+# Angel of Destiny attacks Bot2, and Bot3 in the additional combat phase Waves of Aggression makes. Its four hits gain Bot1 8 (31 -> 39, 19
+# above the starting 20). "Each player this creature attacked this turn" is both of them, so Bot1 wins (CR 104.2a).
+
+[Life]
+Bot1: 31
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Angel of Destiny
+Black Lotus
+Waves of Aggression
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Angel of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Angel of Destiny > Bot2)
+[T4 Bot1.Main2]
+? Bot1.Life = 35
+? Bot2.Life = 20
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Waves of Aggression.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Angel of Destiny > Bot3)
+[T4 Bot1.End]
+? Result = InProgress
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Result = Bot1 won
+Bot1.Life = 39

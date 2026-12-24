@@ -1,0 +1,49 @@
+# Jade Monolith makes Angel of Destiny deal its first-strike damage to Bot1 instead of the Ornithopter that blocks it. "You and that player" are
+# both Bot1, who gains twice that much (the 2020-09-25 ruling): 20 - 2 + 4 = 22.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Angel of Destiny
+Black Lotus
+Mox Jet
+Jade Monolith
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Angel of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jade Monolith.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Angel of Destiny > Bot2)
+Bot2.Block(Ornithopter > Angel of Destiny)
+[T3 Bot1.DeclareBlockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Jade Monolith.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Angel of Destiny)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter

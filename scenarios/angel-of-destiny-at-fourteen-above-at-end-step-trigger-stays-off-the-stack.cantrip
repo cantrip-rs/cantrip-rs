@@ -1,0 +1,42 @@
+# Angel of Destiny at 14 above its starting life total (CR 603.4, 603.3): the end-step trigger needs "at least 15" so no trigger goes on the
+# stack. Bot1 starts at 34 (starting life 20) and Angel stays home, so nothing changes the life total; the stack is empty after Bot1 passes
+# at the beginning of its end step.
+
+[Life]
+Bot1: 34
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Angel of Destiny
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Life = 34
+Bot2.Life = 20
