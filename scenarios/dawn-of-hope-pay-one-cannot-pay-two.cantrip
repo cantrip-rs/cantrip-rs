@@ -1,0 +1,44 @@
+# Dawn of Hope: "you may pay {2}" cannot be paid with one mana. Bot1 gains 3 from Healing Salve on turn 3 with Mox Pearl's W, then has only Mox
+# Emerald's G left (one mana). Bot1 is asked, but paying is not offered; it declines and draws nothing (CR 118.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Dawn of Hope
+Healing Salve
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dawn of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.PayCost
+Bot1.Decline
+
+[Expect]
+Bot1.Hand.Count = 3
