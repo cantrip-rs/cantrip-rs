@@ -1,0 +1,8 @@
+{
+  "name": "Perimeter Patrol",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever an artifact you control enters, this creature gets +1/+0 until end of turn."
+}
