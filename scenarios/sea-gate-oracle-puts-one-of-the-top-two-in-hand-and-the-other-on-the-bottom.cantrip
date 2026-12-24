@@ -1,0 +1,41 @@
+# Sea Gate Oracle ({2}{U}, paid by Mox Sapphire, Mox Pearl and Mox Ruby): its enters trigger looks at the top two cards (Lightning Bolt,
+# Grizzly Bears). Bot1 takes the Bolt; the Bears go to the bottom, under the four Forests (CR 701.20e, 401.4).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Sea Gate Oracle
+Island
+Island
+Island
+Lightning Bolt
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sea Gate Oracle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Grizzly Bears)
+
+[Expect]
+Result = InProgress
+Bot1.Looked = Lightning Bolt; Grizzly Bears
+Bot1.Hand = Island; Island; Island; Lightning Bolt
+Bot1.Library = Forest; Forest; Forest; Forest; Grizzly Bears
+Bot1.Library.Count = 5
