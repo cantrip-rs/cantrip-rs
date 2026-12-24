@@ -1,0 +1,35 @@
+# Shadow Guildmage ({B}, 1/1; {U}, {T}: Put target creature you control on top of its owner's library. {R}, {T}: This creature deals 1 damage to
+# any target and 1 damage to you.): cast on turn 1 with Mox Jet (B). On turn 3 Bot1 taps a Mountain (R) and pings Bot2, so both players go
+# to 19 (CR 120.3a).
+
+[Bot1 Deck]
+Mox Jet
+Shadow Guildmage
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadow Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Shadow Guildmage.Activate(Bot2; Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
