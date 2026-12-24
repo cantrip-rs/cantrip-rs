@@ -1,0 +1,6 @@
+{
+  "name": "Broken Dam",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Tap one or two target creatures without horsemanship."
+}
