@@ -1,0 +1,59 @@
+# Author of Shadows: "When this creature enters, exile all opponents' graveyards. Choose a nonland card exiled this way. You may
+# cast that card for as long as it remains exiled" (CR 406.3, 601.3). Bot2 casts Black Lotus and sacrifices it on turn 2, so its
+# graveyard holds only the Lotus. Bot1 pays Author of Shadows' five mana with five Gleemox on turn 3, exiles the Lotus, and then
+# casts it from exile for {0}. Bot2's graveyard is empty afterwards, and nothing is left in exile.
+
+[Bot1 Deck]
+Gleemox x5
+Swamp x2
+Author of Shadows
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Forest x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Author of Shadows.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Choose(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 1
+Bot1.Exile.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Exile.Count = 0
+Bot2.Graveyard.Count = 0
