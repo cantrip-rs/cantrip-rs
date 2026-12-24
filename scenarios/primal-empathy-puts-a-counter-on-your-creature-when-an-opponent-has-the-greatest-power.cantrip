@@ -1,0 +1,50 @@
+# Primal Empathy with Bot1's Llanowar Elves (1/1) against Bot2's Grizzly Bears (2/2): Bot1 does not control the greatest power,
+# so at Bot1's upkeep on turn 3 the "Otherwise" branch puts a +1/+1 counter on the one creature Bot1 controls. Bot2's Bears
+# keep their 2 power.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Llanowar Elves
+Primal Empathy
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Primal Empathy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand.Count = 4
