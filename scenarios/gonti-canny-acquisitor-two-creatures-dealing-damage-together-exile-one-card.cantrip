@@ -1,0 +1,41 @@
+# Gonti, Canny Acquisitor: "Whenever one or more creatures you control deal combat damage to a player" (CR 603.2c): Bot1's two
+# Memnites deal combat damage to Bot2 at the same time on turn 3, which is one event and one trigger, so one card is exiled.
+# Bot1 may look at it, Bot2 may not (CR 406.3).
+
+[Bot1 Deck]
+Gleemox x5
+Memnite x2
+Gonti, Canny Acquisitor
+Swamp x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Gonti, Canny Acquisitor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Exile.Count = 1
+? Bot1.Sees.Bot2.FaceDownExile = Forest
+? Bot2.Sees.Bot2.FaceDownExile =
+
+[Expect]
+Exile.Count = 1
+Bot2.Library.Count = 21
