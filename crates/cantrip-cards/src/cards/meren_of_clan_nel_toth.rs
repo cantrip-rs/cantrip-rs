@@ -1,13 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::{ANOTHER_CREATURE_YOU_CONTROL_DIES, YOUR_END_STEP};
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
-
-/// "You get an experience counter" (CR 122.1): one for each creature that died, Meren leaving with them included (CR 603.10a).
-fn experience(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.give_experience(item.controller, 1);
-    Ok(())
-}
 
 /// "Choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of
 /// experience counters you have, return it to the battlefield. Otherwise, put it into your hand." Both are read as the
@@ -26,7 +20,8 @@ fn return_by_experience(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(ANOTHER_CREATURE_YOU_CONTROL_DIES, experience, "Whenever another creature you control dies, you get an experience counter."),
+        // Once for each creature that died, those that died together with Meren included (CR 603.10a).
+        triggered(ANOTHER_CREATURE_YOU_CONTROL_DIES, effects::get_an_experience_counter, "Whenever another creature you control dies, you get an experience counter."),
         triggered(
             YOUR_END_STEP,
             return_by_experience,
