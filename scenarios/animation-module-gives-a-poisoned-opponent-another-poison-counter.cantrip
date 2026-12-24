@@ -1,0 +1,50 @@
+# Animation Module: "Choose a counter on target permanent or player" with an opponent as the target. On turn 1 two Moxen
+# are left, one short of
+# {3}. On turn 3 Glistener Elf's infect gives Bot2 one poison counter, and in the second main phase the Module gives it
+# another: poison is
+# the only kind Bot2 has, so nothing is asked. A counter on a player is no +1/+1 counter on a permanent, so the first
+# ability stays quiet.
+
+[Bot1 Deck]
+Animation Module
+Glistener Elf
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Animation Module.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Animation Module.Activate(Bot2; Mana: short)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Glistener Elf > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Poison = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Animation Module.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Poison = 2
+Bot2.Life = 20
+Bot1.Poison = 0
