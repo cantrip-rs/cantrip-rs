@@ -1,0 +1,50 @@
+# Twisted Reflection entwined (CR 702.42a): {1}{U} plus entwine {B} is three mana, paid on turn 3 by Black Lotus (three blue) and the Swamp
+# (black). Both modes happen in order (CR 702.42b): Memnite gets -6/-0 (power -5), then the Ornithopter (0/2) is switched to 2/0 and dies.
+# Refusing one mode is not allowed (CR 702.42a): "! Bot1.Modes(1)" is refused, and one blue mana is left.
+
+[Bot1 Deck]
+Black Lotus
+Twisted Reflection
+Swamp
+Island
+Island
+Island
+Island
+Island x14
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Twisted Reflection.Cast
+Bot1.Modes(Entwine {B})
+! Bot1.Modes(1)
+Bot1.Modes(1; 2)
+Bot1.Target(Memnite)
+Bot1.Target(Ornithopter)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = -5
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard.Count = 2

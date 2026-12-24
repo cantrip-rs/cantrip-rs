@@ -1,0 +1,45 @@
+# Twisted Reflection, second mode alone (CR 700.2): {1}{U} on turn 3 paid by Black Lotus (three blue). The switch of power and toughness
+# (CR 611.2a) turns Bot2's Ornithopter (0/2) into a 2/0, and a creature with toughness 0 is put into the graveyard (CR 704.5f). Memnite is untouched.
+
+[Bot1 Deck]
+Black Lotus
+Twisted Reflection
+Swamp
+Island
+Island
+Island
+Island
+Island x14
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Twisted Reflection.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Count = 2
