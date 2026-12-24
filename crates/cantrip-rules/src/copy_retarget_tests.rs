@@ -734,3 +734,63 @@ fn a_copy_made_to_target_something_has_it_for_each_of_its_targets() {
     g.state.stack_set(at, item);
     assert_eq!(copy_targeting(&mut g, object, Target::Object(mine)), None);
 }
+
+/// CR 115.1, 601.2c, 707.10: what else a spell could target is judged as the spell's own - its controller, its color - and
+/// leaves out what it targets; the copy made for one of them targets it, under the copier, and the original keeps its own.
+#[test]
+fn a_copy_is_made_for_another_thing_the_spell_could_target() {
+    let mut g = game();
+    let current = put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
+    let other = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let own_hexproof = put(&mut g, &HEXPROOF, THEM, Zone::BATTLEFIELD);
+    put(&mut g, &HEXPROOF, YOU, Zone::BATTLEFIELD);
+    put(&mut g, &CREATURE, YOU, Zone::graveyard(YOU));
+    let spell = on_stack(&mut g, &SPELL, THEM, current);
+    let mut c = cx(&mut g);
+    assert_eq!(ops::other_things_it_could_target(&c, Target::Object(spell)), [Target::Object(other), Target::Object(own_hexproof)]);
+    ops::copy_targeting(&mut c, Target::Object(spell), YOU, Target::Object(other)).unwrap();
+    let stack = c.s().stack.clone();
+    assert_eq!(stack.len(), 2);
+    assert_eq!((c.s().targets(&stack[0]), c.s().targets(&stack[1])), (&[Target::Object(current)][..], &[Target::Object(other)][..]));
+    assert_eq!((stack[0].controller, stack[1].controller), (THEM, YOU));
+    assert_eq!(ops::other_things_it_could_target(&c, Target::Object(current)), [], "a permanent is no spell on the stack");
+}
+
+/// A spell whose two slots both target one artifact creature could target only what is legal for both (CR 601.2c), and the
+/// copy's two targets are both the new one. An ability's copy is made the same way.
+#[test]
+fn a_copy_for_another_thing_changes_every_slot() {
+    let table = Box::leak(Box::new(CardTable::new([&CREATURE, &ARTIFACT_CREATURE, &ARTIFACT_AND_CREATURE, &COPIER])));
+    let mut g = Game::new(table, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+    g.state.frame_push(Frame::new(FrameKind::Resolve { serial: 1 }));
+    let first = Target::Object(put(&mut g, &ARTIFACT_CREATURE, THEM, Zone::BATTLEFIELD));
+    let second = Target::Object(put(&mut g, &ARTIFACT_CREATURE, THEM, Zone::BATTLEFIELD));
+    put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
+    let spell = put(&mut g, &ARTIFACT_AND_CREATURE, THEM, Zone::STACK);
+    let mut item = stack_item(StackKind::Spell, spell, AbilityRef { card: g.cards.id_of(&ARTIFACT_AND_CREATURE), index: u8::MAX }, THEM, &[first, first]);
+    item.inline_spec_of[1] = 1;
+    g.state.stack_push(item);
+    let mut c = cx(&mut g);
+    assert_eq!(ops::other_things_it_could_target(&c, Target::Object(spell)), [second], "the creature is no artifact");
+    ops::copy_targeting(&mut c, Target::Object(spell), YOU, second).unwrap();
+    assert_eq!(c.s().targets(&c.s().stack[1]), &[second, second]);
+
+    let source = put(&mut g, &COPIER, YOU, Zone::BATTLEFIELD);
+    let ability = AbilityRef { card: g.cards.id_of(&COPIER), index: 0 };
+    let serials: Vec<Target> = [None, None, Some(0)]
+        .into_iter()
+        .scan(Vec::new(), |made: &mut Vec<Target>, named: Option<usize>| {
+            let targets: Vec<Target> = named.iter().map(|&n| made[n]).collect();
+            g.state.stack_push(stack_item(StackKind::Activated, source, ability, YOU, &targets));
+            made.push(Target::Ability(g.state.stack.last().unwrap().serial));
+            made.last().copied()
+        })
+        .collect();
+    let mut c = cx(&mut g);
+    assert_eq!(ops::other_things_it_could_target(&c, serials[2]), [], "an ability on the stack is neither permanent nor player");
+    ops::copy_targeting(&mut c, serials[2], YOU, first).unwrap();
+    assert_eq!(c.s().stack.len(), 5, "no copy with a creature as the target of \"target ability\"");
+    ops::copy_targeting(&mut c, serials[2], YOU, serials[1]).unwrap();
+    let copy = c.s().stack[5];
+    assert_eq!((copy.kind, copy.controller, copy.copied, c.s().targets(&copy)), (StackKind::Activated, YOU, true, &[serials[1]][..]));
+}

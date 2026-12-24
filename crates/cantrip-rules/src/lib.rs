@@ -4223,6 +4223,14 @@ impl cantrip_api::Game for Cx<'_> {
         ops::create_token_copies_tapped(self, values, controller, count, tapped).map_err(|_| Suspend)
     }
 
+    fn create_token_copies_attached(&mut self, copies: &[(Copiable, PlayerId, ObjectId)]) -> Result<Vec<ObjectId>, Suspend> {
+        ops::create_token_copies_attached(self, copies).map_err(|_| Suspend)
+    }
+
+    fn create_token_copies_with_counters(&mut self, values: Copiable, controller: PlayerId, count: u32, counters: &[(CounterKind, i32)]) -> Result<Vec<ObjectId>, Suspend> {
+        ops::create_token_copies_with_counters(self, values, controller, count, counters).map_err(|_| Suspend)
+    }
+
     fn create_token_copies_attacking(&mut self, values: Copiable, controller: PlayerId, count: u32, tapped: bool, defender: Option<Target>) -> Result<Vec<ObjectId>, Suspend> {
         ops::create_token_copies_attacking(self, values, controller, count, tapped, defender).map_err(|_| Suspend)
     }
@@ -4309,6 +4317,14 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn copy_ability(&mut self, ability: Target, copier: PlayerId, new_targets: bool) -> Result<Option<u32>, Suspend> {
         ops::copy_ability(self, ability, copier, new_targets).map_err(|_| Suspend)
+    }
+
+    fn other_things_it_could_target(&self, of: Target) -> Vec<Target> {
+        ops::other_things_it_could_target(self, of)
+    }
+
+    fn copy_targeting(&mut self, of: Target, copier: PlayerId, to: Target) -> Result<(), Suspend> {
+        ops::copy_targeting(self, of, copier, to).map_err(|_| Suspend)
     }
 
     fn delayed_trigger_about(&mut self, when: DelayedWhen, source: ObjectId, controller: PlayerId, ability: AbilityRef, objects: &[ObjectId]) {

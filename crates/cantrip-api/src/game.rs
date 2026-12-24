@@ -1813,6 +1813,12 @@ pub trait Game: Query {
     /// declaration-only untapped eligibility, costs and requirements are not imposed. General Jarkeld and Sorrow's Path
     /// explicitly ask this before changing their blocks. The query changes no state and asks no player a question.
     fn block_reassignment_allowed(&self, ending: &[(ObjectId, ObjectId)], starting: &[(ObjectId, ObjectId)]) -> bool;
+    /// `create_token_copies_together`, each token "attached to" its own host as `create_tokens_attached` makes one (CR 303.4,
+    /// 707.2): `(values, controller, host)` for each. A copy of an Aura that can't enchant its host is not created (CR
+    /// 303.4i), and one of an Equipment that can't equip it is created unattached (CR 301.5e). Arna Kennerüd, Skycaptain.
+    fn create_token_copies_attached(&mut self, copies: &[(Copiable, PlayerId, ObjectId)]) -> Result<Vec<ObjectId>, Suspend>;
+    /// `create_token_copies_of`, each token entering with these counters (CR 122.6), not given them afterwards. Ochre Jelly.
+    fn create_token_copies_with_counters(&mut self, values: Copiable, controller: PlayerId, count: u32, counters: &[(CounterKind, i32)]) -> Result<Vec<ObjectId>, Suspend>;
     /// Creates token copies entering attacking (CR 508.4, 707.2), tapped only when `tapped`. If `defender` is absent,
     /// each token's controller chooses what it attacks as it enters. Attacking state is visible to ETB abilities.
     fn create_token_copies_attacking(&mut self, values: Copiable, controller: PlayerId, count: u32, tapped: bool, defender: Option<Target>) -> Result<Vec<ObjectId>, Suspend>;
@@ -1884,6 +1890,13 @@ pub trait Game: Query {
     /// 707.10), with the original's source; an activated one that has left the stack is copied as it last was there. With
     /// `new_targets` the copier may choose new targets (CR 707.10c). The copy's serial, or nothing.
     fn copy_ability(&mut self, ability: Target, copier: PlayerId, new_targets: bool) -> Result<Option<u32>, Suspend>;
+    /// "Each other permanent or player the spell or ability could target" (CR 115.1, 601.2c): the permanents and players that
+    /// are not targets of the spell (`Target::Object`) or ability (`Target::Ability`) on the stack that `of` names, and that
+    /// would be legal for every target it has, judged as its own. Radiant Performer.
+    fn other_things_it_could_target(&self, of: Target) -> Vec<Target>;
+    /// Copies the spell or ability on the stack that `of` names for `copier` (CR 707.10), every target of the copy being `to`,
+    /// one of `other_things_it_could_target`: "Each copy targets a different one of those permanents and players".
+    fn copy_targeting(&mut self, of: Target, copier: PlayerId, to: Target) -> Result<(), Suspend>;
     /// A reflexive triggered ability (CR 603.12): "when you do, ...", triggered as the effect that made it resolves and
     /// put on the stack, targets chosen, the next time a player would receive priority. `ability` is one of the
     /// source card's `delayed` abilities.

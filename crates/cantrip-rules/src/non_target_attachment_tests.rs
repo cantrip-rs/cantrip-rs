@@ -533,3 +533,31 @@ fn tokens_attached_each_to_its_own_host_and_an_aura_whose_host_is_gone_is_not_cr
     assert_eq!(g.state.obj(created[0]).attached_to, Some(first));
     assert_eq!(g.state.obj(created[1]).attached_to, Some(second));
 }
+
+/// `create_token_copies_attached` (CR 303.4i, 301.5e, 707.2): each token is a copy of its own values and enters attached to its
+/// own host; a copy of an Aura whose host is gone is not created, and one of an Equipment enters unattached.
+#[test]
+fn token_copies_attached_each_to_its_own_host() {
+    let mut g = game();
+    let (first, second) = (put(&mut g, &PLAIN, 0), put(&mut g, &PLAIN, 0));
+    let hand = Zone::hand(PlayerId(0));
+    let gone = g.state.push_obj(Obj::new(g.cards.id_of(&PLAIN), PlayerId(0), hand));
+    g.state.zone_push(hand, gone);
+    let (aura, equipment) = (Copiable::of(g.cards.id_of(&ARTIFACT_AURA)), Copiable::of(g.cards.id_of(&EQUIPMENT)));
+    let copies = [(aura, PlayerId(0), first), (aura, PlayerId(0), gone), (equipment, PlayerId(0), second), (equipment, PlayerId(0), gone)];
+    let created = crate::ops::create_token_copies_attached(&mut cx(&mut g), &copies).unwrap();
+    let made: Vec<_> = created.iter().map(|&t| (g.chars(t).name, g.state.obj(t).attached_to)).collect();
+    assert_eq!(made, [(ARTIFACT_AURA.name, Some(first)), (EQUIPMENT.name, Some(second)), (EQUIPMENT.name, None)]);
+}
+
+/// `create_token_copies_with_counters` (CR 122.6): the tokens enter with the counters, so a copy of a 0/0 is never seen without them.
+#[test]
+fn token_copies_enter_with_counters() {
+    let mut g = game();
+    let values = Copiable::of(g.cards.id_of(&PLAIN));
+    let created = crate::ops::create_token_copies_with_counters(&mut cx(&mut g), values, PlayerId(0), 2, &[(CounterKind::PlusOne, 3)]).unwrap();
+    assert_eq!(created.len(), 2);
+    for token in created {
+        assert_eq!(g.state.obj(token).counters(CounterKind::PlusOne), 3);
+    }
+}

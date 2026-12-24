@@ -3499,6 +3499,12 @@ pub fn create_token_copies(cx: &mut Cx, values: Copiable, controller: PlayerId, 
     create_tokens_as(cx, values.card, controller, count, false, Some(values), &[])
 }
 
+/// `create_token_copies`, each token entering with these counters (CR 122.6, 614.1c): "create a token that's a copy of this
+/// creature. The token enters with that many +1/+1 counters on it" (Ochre Jelly).
+pub fn create_token_copies_with_counters(cx: &mut Cx, values: Copiable, controller: PlayerId, count: u32, with: &[(CounterKind, i32)]) -> R<Vec<ObjectId>> {
+    create_tokens_as(cx, values.card, controller, count, false, Some(values), with)
+}
+
 /// `create_token_copies`, tapped as they enter when `tapped` (CR 110.5b, 614.1c): myriad's "token copy that's tapped and
 /// attacking" (CR 702.116a) is created tapped, not tapped afterwards.
 pub fn create_token_copies_tapped(cx: &mut Cx, values: Copiable, controller: PlayerId, count: u32, tapped: bool) -> R<Vec<ObjectId>> {
@@ -3883,6 +3889,15 @@ pub fn create_tokens_attached(cx: &mut Cx, tokens: &[(CardId, PlayerId, ObjectId
     let made: Vec<(CardId, PlayerId)> = tokens.iter().map(|&(card, controller, _)| (card, controller)).collect();
     let hosts: Vec<ObjectId> = tokens.iter().map(|&(_, _, host)| host).collect();
     create_tokens_onto(cx, &made, false, Copies::All(None), &[], words, None, &hosts, None)
+}
+
+/// `create_tokens_attached` for token copies (CR 707.2), each of its own values: "for each ... attached to it, create a token
+/// that's a copy of that permanent attached to that creature" (Arna Kennerüd, Skycaptain; Three Dog, Galaxy News DJ).
+pub fn create_token_copies_attached(cx: &mut Cx, copies: &[(Copiable, PlayerId, ObjectId)]) -> R<Vec<ObjectId>> {
+    let made: Vec<(CardId, PlayerId)> = copies.iter().map(|&(values, controller, _)| (values.card, controller)).collect();
+    let values: Vec<Copiable> = copies.iter().map(|&(values, ..)| values).collect();
+    let hosts: Vec<ObjectId> = copies.iter().map(|&(.., host)| host).collect();
+    create_tokens_onto(cx, &made, false, Copies::Each(&values), &[], Words::NONE, None, &hosts, None)
 }
 
 /// `create_tokens_worded`, each token an effect says is created attached to a host entering so (CR 303.4): `hosts` are
@@ -4322,7 +4337,7 @@ pub fn copy_spell_targeting(cx: &mut Cx, spell: ObjectId, copier: PlayerId, to: 
     copy_spell_with(cx, spell, copier, CopyTargets::This(to), None)
 }
 
-/// What the copy of a spell targets (CR 707.10, 707.10c).
+/// What the copy of a spell or ability targets (CR 707.10, 707.10c).
 #[derive(Clone, Copy)]
 enum CopyTargets {
     /// What the spell does.
@@ -4347,6 +4362,37 @@ fn all_targets_changed_to(cx: &Cx, item: &StackItem, to: Target) -> Option<Vec<T
     });
     let distinct = chosen.iter().enumerate().all(|(n, &slot)| chosen[..n].iter().all(|&other| of[other] != of[slot]));
     (!chosen.is_empty() && legal && distinct).then_some(changed)
+}
+
+/// "Each other permanent or player the spell or ability could target" (Radiant Performer, CR 115.1, 601.2c): the permanents
+/// and players other than its present targets that would be legal for every target of the spell (`Target::Object`) or
+/// ability (`Target::Ability`) `of` names on the stack, judged as that spell's or ability's own (its controller and source).
+/// Nothing for one that is not there, or that has no target.
+pub fn other_things_it_could_target(cx: &Cx, of: Target) -> Vec<Target> {
+    let Some(at) = named_on_stack(cx.s(), of) else { return Vec::new() };
+    let item = cx.s().stack[at];
+    let current = cx.s().targets(&item).to_vec();
+    let Some(first) = current.iter().position(|&t| t != Target::None) else { return Vec::new() };
+    let Some((spec, slot_player)) = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, first) else { return Vec::new() };
+    let asker = crate::resolve::item_targeting_asker(cx, &item);
+    crate::targets::item_target_candidates(cx, &asker, &spec, &current[..first], &item, slot_player)
+        .into_iter()
+        .filter(|&t| match t {
+            Target::Player(_) => true,
+            Target::Object(id) => cx.s().obj(id).zone.is(ZoneKind::Battlefield),
+            _ => false,
+        })
+        .filter(|t| !current.contains(t) && all_targets_changed_to(cx, &item, *t).is_some())
+        .collect()
+}
+
+/// `copy_spell_targeting` for the spell (`Target::Object`) or ability (`Target::Ability`) on the stack that `of` names.
+pub fn copy_targeting(cx: &mut Cx, of: Target, copier: PlayerId, to: Target) -> R<()> {
+    match of {
+        Target::Object(spell) => copy_spell_targeting(cx, spell, copier, to).map(|_| ()),
+        Target::Ability(_) => copy_ability_with(cx, of, copier, CopyTargets::This(to)).map(|_| ()),
+        _ => Ok(()),
+    }
 }
 
 fn copy_spell_with(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: CopyTargets, values: Option<Copiable>) -> R<Option<ObjectId>> {
@@ -4462,6 +4508,10 @@ fn copy_spell_with(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: 
 /// Strionic Resonator target one. The copy's serial, or nothing if no such ability is to be found or `copier` has left the
 /// game.
 pub fn copy_ability(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets: bool) -> R<Option<u32>> {
+    copy_ability_with(cx, ability, copier, if new_targets { CopyTargets::MayChooseNew } else { CopyTargets::Same })
+}
+
+fn copy_ability_with(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets: CopyTargets) -> R<Option<u32>> {
     let Target::Ability(serial) = ability else { return Ok(None) };
     let mut item = match cx.s().stack.iter().position(|i| i.kind != StackKind::Spell && i.serial == serial) {
         Some(at) => cx.s().stack[at],
@@ -4484,17 +4534,27 @@ pub fn copy_ability(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets:
     // A copy is put onto the stack as it is created (CR 707.10).
     item.since = cx.g.log.len() as u32;
     item.tapped_since = item.since;
+    // A copy that would target something it can't is not made, so nothing is recorded of one.
+    let (mut changed, of, shares) = (Vec::new(), cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
+    if let CopyTargets::This(to) = new_targets {
+        let Some(targets) = all_targets_changed_to(cx, &item, to) else { return Ok(None) };
+        changed = targets;
+    }
     // Reserve the copy's identity without putting an incompletely retargeted item on the stack. Cost queries made
     // while choosing targets follow the original activation, and the original ability remains a distinct candidate.
     item.serial = cx.st().timestamp();
     cx.record(Event::AbilityCopied { copy: item.serial, original: serial });
 
-    if new_targets {
-        item = retarget(cx, item, item.object, copier)?;
-        // As for a spell's copy (CR 800.4b, 800.4d): its copier left as they were asked.
-        if !cx.s().in_game(copier) {
-            return Ok(None);
+    match new_targets {
+        CopyTargets::Same => {}
+        CopyTargets::MayChooseNew => {
+            item = retarget(cx, item, item.object, copier)?;
+            // As for a spell's copy (CR 800.4b, 800.4d): its copier left as they were asked.
+            if !cx.s().in_game(copier) {
+                return Ok(None);
+            }
         }
+        CopyTargets::This(_) => cx.st().set_item_targets(&mut item, &changed, &of, &shares),
     }
     item.since = cx.g.log.len() as u32;
     item.tapped_since = item.since;
