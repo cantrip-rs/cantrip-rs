@@ -1,0 +1,47 @@
+# Cellar Door: Bot1 activates it on turn 3 targeting Bot2. Bot2's library bottom is Savannah Lions, a creature card, so it goes to
+# Bot2's graveyard and Bot1 creates a 2/2 black Zombie. Bot2 takes no damage and loses no life.
+# Bot2 draws on turn 2 and plays nothing, so it discards one Island to hand size at cleanup: that is the second graveyard card.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Cellar Door
+Plains x20
+
+[Bot2 Deck]
+Island x20
+Savannah Lions
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cellar Door.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Cellar Door.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Cellar Door.Tapped = true
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot2.Graveyard = Savannah Lions; Island
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Battlefield.Zombie Token.Types = Creature
+Bot1.Battlefield.Zombie Token.Subtypes = Zombie

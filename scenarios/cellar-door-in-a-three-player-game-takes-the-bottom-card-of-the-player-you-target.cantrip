@@ -1,0 +1,63 @@
+# Cellar Door in a three-player game: "Target player puts the bottom card of their library into their graveyard. If it's
+# a creature card, you
+# create a 2/2 black Zombie". On turn 1 only two mana are left, one short of {3}. On turn 4 Bot1 targets Bot3, whose
+# bottom card is Savannah
+# Lions: Bot1 gets the Zombie, and Bot2's library is untouched. On turn 7 Bot1 targets itself, and its own Grizzly Bears
+# make a second one.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Cellar Door
+Island x20
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+Hill Giant
+
+[Bot3 Deck]
+Island x20
+Savannah Lions
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cellar Door.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Cellar Door.Activate(Bot3; Mana: short)
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Cellar Door.Activate(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Graveyard = Savannah Lions; Island
+? Bot1.Battlefield.Zombie Token#2 = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Cellar Door.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Zombie Token#2.Power = 2
+Bot2.Library.Hill Giant.Power = 3
+Bot2.Library.Count = 12
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield.Count = 0
