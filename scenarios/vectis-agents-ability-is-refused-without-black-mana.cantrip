@@ -1,0 +1,52 @@
+# Vectis Agents, "{U}{B}: This creature gets -2/-0 until end of turn and can't be blocked this turn." In turn 3 a Mox
+# Sapphire and a Mox Pearl make {U}{W}, which can't pay {U}{B}, and the Agents stay 4/3. A Mox Jet then pays the
+# black mana: the Phyrexian Walker can't block the 2/3 Agents, and Bot2 goes 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Vectis Agents
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vectis Agents.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Vectis Agents.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vectis Agents.Power = 4
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Vectis Agents.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vectis Agents > Bot2)
+! Bot2.Block(Phyrexian Walker > Vectis Agents)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Vectis Agents.Power = 2
