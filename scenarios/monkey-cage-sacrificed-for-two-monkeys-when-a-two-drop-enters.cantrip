@@ -1,0 +1,46 @@
+# Monkey Cage: "When a creature enters, sacrifice this artifact and create X 2/2 green Monkey creature tokens, where X is that
+# creature's mana value." Bot2 casts Grizzly Bears (mana value 2) on turn 2 with Black Lotus. Bot1's Cage is sacrificed and makes
+# two Monkeys under Bot1's control (CR 603.6a, 111.1, 701.21a). Bot1 pays {5} with Mox Ruby, Mox Sapphire and Black Lotus.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Monkey Cage
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Monkey Cage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Monkey Token#1.Power = 2
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Monkey Token#1.Toughness = 2
+Bot1.Battlefield.Monkey Token#1.Colors = Green
+Bot1.Battlefield.Monkey Token#1.Types = Creature
+Bot1.Battlefield.Monkey Token#1.Subtypes = Monkey
+Bot1.Battlefield.Monkey Token#1.Keywords = (absent)
+Bot1.Graveyard = Monkey Cage; Black Lotus
+Turn = 2

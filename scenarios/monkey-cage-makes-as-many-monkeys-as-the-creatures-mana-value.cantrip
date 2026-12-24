@@ -1,0 +1,40 @@
+# Monkey Cage: X is "that creature's mana value". Bot2 casts Drover Grizzly ({2}{G}, mana value 3) on turn 2 with Black Lotus.
+# The Cage makes three Monkeys, not two: X is the entering creature's mana value, not a fixed count (CR 603.6a, 111.1).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Monkey Cage
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Drover Grizzly
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Monkey Cage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Drover Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Monkey Token#1.Power = 2
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard = Monkey Cage; Black Lotus
+Turn = 2
