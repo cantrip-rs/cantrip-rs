@@ -1,0 +1,53 @@
+# Hands of Binding can't target Bot1's own creature. It taps Bot2's Llanowar Elves and is encoded on Bot1's; when those deal combat damage, Bot1
+# casts a copy for nothing (CR 702.99a), which taps Bot2's Memnite. On Bot2's turn 4 neither has untapped (CR 502.3).
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Sapphire
+Hands of Binding
+Island
+Island x20
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Hands of Binding.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Hand.Hands of Binding.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot2.Block()
+Bot1.Accept
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = true
+Exile = Hands of Binding

@@ -1,0 +1,47 @@
+# Bot2 kills its own Llanowar Elves with Lightning Bolt in response to Hands of Binding. Its only target is gone, so the spell doesn't resolve
+# (CR 608.2b): Bot1 isn't asked about a creature to encode it on, though it has one, and the card goes to the graveyard.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Sapphire
+Hands of Binding
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hands of Binding.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+
+[Expect]
+Bot1.Graveyard = Hands of Binding
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Exile.Count = 0
+Stack.Count = 0
