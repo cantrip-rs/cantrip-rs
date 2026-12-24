@@ -1,0 +1,35 @@
+# Hands of Binding taps an opponent's creature, which does not untap during its controller's next untap step (CR 502.3).
+# Bot2's Llanowar Elves is tapped on turn 3; Bot2's turn-4 untap step leaves it tapped. Bot1 has no creature, so nothing is encoded.
+[Bot1 Deck]
+Island
+Mox Sapphire
+Hands of Binding
+Island x20
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hands of Binding.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Graveyard.Count = 1
