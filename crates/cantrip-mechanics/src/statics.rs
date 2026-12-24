@@ -1386,6 +1386,31 @@ pub fn instant_or_sorcery_spell_you_cast(view: &dyn LayerQuery, source: ObjectId
     (chars.is(CardType::Instant) || chars.is(CardType::Sorcery)) && spell_you_cast(view, source, affected)
 }
 
+/// "The first [kind] spell you cast each turn" of a static ability that gives it something (CR 611.3a, 601.2i): `affected`, a
+/// `spell_you_cast` the caller has found to be of the kind, is the first of that kind its controller cast this turn. `kind` judges
+/// an earlier cast as it was cast (`supertypes_as_cast`), and the casts made before `source` came to the battlefield count. While it
+/// is being cast the spell is in no history yet, so it is the first if no other is there; it stays the first once a later
+/// spell is cast. `cost_reduction::first_spell_you_cast_this_turn` asks the same of a cost. Elda, Conjurer of Spectacle and The
+/// Twelfth Doctor print it.
+pub fn first_such_spell_you_cast_this_turn(
+    view: &dyn LayerQuery,
+    source: ObjectId,
+    affected: ObjectId,
+    kind: fn(&dyn LayerQuery, &Cast, PlayerId) -> bool,
+) -> bool {
+    let mine = view.state().obj(source).controller;
+    spell_you_cast(view, source, affected)
+        && view.history().casts_by(mine).find(|cast| kind(view, cast, mine)).is_none_or(|cast| cast.spell == affected)
+}
+
+/// The supertypes a spell had as it became cast (CR 601.2i, 205.4a), from its last-known row, for a static ability's layer
+/// function, which has no `Query` for `Cast::chars`.
+pub fn supertypes_as_cast(view: &dyn LayerQuery, cast: &Cast) -> Supertypes {
+    let s = view.state();
+    let item = s.stack.iter().rev().find(|i| i.kind == StackKind::Spell && i.object == cast.spell).or_else(|| s.left_stack(cast.spell));
+    item.and_then(|i| s.last_known.get(i.cast_known as usize)).map_or(Supertypes::default(), |row| row.supertypes)
+}
+
 /// "Activated abilities of sources with the chosen name can't be activated unless they're mana abilities." (CR 602.5, 605.1a) as a
 /// `CardDef::activation_rules` entry: a source is anything with the name (`library::object_has_name`), in any zone it has the
 /// ability in. It binds every player, the permanent's controller too; with no name chosen it stops nothing. Petrified Hamlet (a

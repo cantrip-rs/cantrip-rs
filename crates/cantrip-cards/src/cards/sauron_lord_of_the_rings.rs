@@ -2,21 +2,14 @@ use cantrip_api::*;
 use cantrip_mechanics::amass::amass_orcs;
 use cantrip_mechanics::the_ring::the_ring_tempts_you;
 use cantrip_mechanics::triggers::{self, Which, dying};
-use cantrip_mechanics::{choose, select, tokens};
+use cantrip_mechanics::{library, tokens};
 use cantrip_oracle as oracle;
 
 /// "Amass Orcs 5, mill five cards, then return a creature card from your graveyard to the battlefield." (CR 701.47a, 701.17a, 608.2c):
 /// the creature card does not target and need not be one of the milled ones (the ruling); one must be chosen if there is any.
 fn amass_mill_and_return_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
     amass_orcs::<5>(g, item)?;
-    g.mill(you, 5);
-    let graveyard = g.state().graveyard_cards(you).collect();
-    let rule = select::creature_cards(select::as_many_as_can(1));
-    if let Some(&card) = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, graveyard, rule)?.first() {
-        g.put_onto_battlefield(card, you, false)?;
-    }
-    Ok(())
+    library::you_mill_then_return_a_creature_card_to_the_battlefield::<5>(g, item)
 }
 
 /// "Whenever a commander an opponent controls dies" (CR 700.4, 603.10a, 903.3): any player's commander, controlled by an opponent as

@@ -107,6 +107,7 @@ pub mod evoke;
 pub mod for_mirrodin;
 pub mod forage;
 pub mod delayed;
+pub mod demonstrate;
 pub mod effects;
 pub mod foretell;
 pub mod freerunning;

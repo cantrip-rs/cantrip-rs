@@ -1285,6 +1285,28 @@ pub static SATYR: CardDef = CardDef {
     ..token!(Satyr)
 };
 
+/// The 1/1 red and green Goblin Warrior creature token (CR 111.4). Wort, the Raidmother makes it.
+pub static RED_GREEN_GOBLIN_WARRIOR: CardDef = CardDef {
+    // Red (bit 3) and green (bit 4).
+    colors: Some(ColorSet(0b11000)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Goblin Warrior)
+};
+
+/// The 4/4 red and green Giant Warrior creature token with haste (CR 111.4, 702.10). Giantbaiting makes it.
+pub static GIANT_WARRIOR: CardDef = CardDef {
+    // Red (bit 3) and green (bit 4).
+    colors: Some(ColorSet(0b11000)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(4),
+    keywords: Keywords::of(&[Keyword::Haste]),
+    text: "Haste",
+    ..token!(Giant Warrior)
+};
+
 /// The 1/1 red Phyrexian Goblin creature token. Charforger, Chimney Rabble and Gleeful Demolition make it.
 pub static PHYREXIAN_GOBLIN: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),

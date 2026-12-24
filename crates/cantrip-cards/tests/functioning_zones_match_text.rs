@@ -10,8 +10,8 @@
 use cantrip_api::*;
 
 /// The keyword abilities whose trigger is "when you cast this spell" (CR 702.40a storm, 702.56a replicate, 702.60a ripple,
-/// 702.78a conspire, 702.85a cascade, 702.153a casualty), whose ability text may be the keyword alone.
-const CAST_KEYWORDS: [&str; 6] = ["storm", "replicate", "ripple", "conspire", "cascade", "casualty"];
+/// 702.78a conspire, 702.85a cascade, 702.144a demonstrate, 702.153a casualty), whose ability text may be the keyword alone.
+const CAST_KEYWORDS: [&str; 7] = ["storm", "replicate", "ripple", "conspire", "cascade", "demonstrate", "casualty"];
 
 /// A printed keyword, with its parameter if any, rather than the beginning of a card name such as Storm Seeker.
 fn starts_with_cast_keyword(text: &str) -> bool {
