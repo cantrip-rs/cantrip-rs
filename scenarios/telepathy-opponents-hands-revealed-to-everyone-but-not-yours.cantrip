@@ -1,0 +1,31 @@
+# Telepathy reveals each opponent's hand to every player, and not the hand of its controller (CR 604.1): Bot2 and Bot3 see each other's hands, but neither sees Bot1's six Islands.
+
+[Bot1 Deck]
+Telepathy
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+? Bot2.Sees.Bot3.Hand.Count = 0
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Telepathy.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[Expect]
+Bot1.Battlefield = Island; Telepathy
+Bot1.Sees.Bot2.Hand = Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot1.Sees.Bot3.Hand = Forest; Forest; Forest; Forest; Forest; Forest; Forest
+Bot2.Sees.Bot3.Hand = Forest; Forest; Forest; Forest; Forest; Forest; Forest
+Bot3.Sees.Bot2.Hand = Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Sees.Bot1.Hand.Count = 0
+Bot3.Sees.Bot1.Hand.Count = 0
