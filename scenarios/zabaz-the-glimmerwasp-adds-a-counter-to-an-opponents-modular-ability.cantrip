@@ -1,0 +1,41 @@
+# "If a modular triggered ability would put ...": any player's. Bot1's Lightning Bolt kills Bot2's Arcbound Worker, and Bot2 has to target one of Bot1's artifact creatures,
+# the only ones left. It is Bot2's ability and Bot2's choice, but Ornithopter is a creature Bot1 controls, so it gets two counters for the Worker's one.
+
+[Bot1 Deck]
+Mox Pearl
+Mountain
+Zabaz, the Glimmerwasp
+Ornithopter
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Arcbound Worker
+Swamp x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zabaz, the Glimmerwasp.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Arcbound Worker.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Arcbound Worker.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Arcbound Worker)
+Bot2.Target(Ornithopter)
+Bot1.Pass
+Bot2.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Arcbound Worker
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Zabaz, the Glimmerwasp.Counters.PlusOnePlusOne = 1

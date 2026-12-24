@@ -1,0 +1,54 @@
+# Zabaz, the Glimmerwasp changes only what a modular ability puts: Arcbound Ravager's own ability, on a creature with modular, puts one counter and not two. Zabaz's {R}
+# ability takes an artifact its controller controls, so Bot2's Steel Wall is refused; it destroys Zabaz itself, and as Zabaz is no longer on the battlefield when
+# its own modular ability resolves, Ornithopter gets one counter for its one.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Zabaz, the Glimmerwasp
+Arcbound Ravager
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Steel Wall
+Swamp x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zabaz, the Glimmerwasp.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arcbound Ravager.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arcbound Ravager.Activate(Sacrifice: Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arcbound Ravager.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Zabaz, the Glimmerwasp.Activate(Bot2.Battlefield.Steel Wall; Ability: Destroy)
+Bot1.Battlefield.Zabaz, the Glimmerwasp.Activate(Bot1.Battlefield.Zabaz, the Glimmerwasp; Ability: Destroy)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Zabaz, the Glimmerwasp; Mox Pearl
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Steel Wall.Counters.PlusOnePlusOne = (absent)
