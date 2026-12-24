@@ -1,0 +1,35 @@
+# Erithizon: attacking alone, the only creature on the battlefield is Erithizon itself, so the counter lands on it (5/5). Erithizon's 5 damage takes Bot2 20 -> 15.
+
+[Bot1 Deck]
+Black Lotus
+Erithizon
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Erithizon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Erithizon > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Erithizon.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Erithizon.Power = 5
