@@ -1,0 +1,6 @@
+{
+  "name": "Birthing Boughs",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{4}, {T}: Create a 2/2 colorless Shapeshifter creature token with changeling. (It is every creature type.)"
+}
