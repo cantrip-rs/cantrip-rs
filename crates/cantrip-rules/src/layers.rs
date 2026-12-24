@@ -3712,6 +3712,12 @@ pub(crate) fn exile_on_leave_given_possible(cards: &CardTable, state: &GameState
     given_possible(cards, state, &cards.grants_exile_on_leave, |a| matches!(a, AbilityDef::ExileOnLeave(_)))
 }
 
+/// Whether an object could now have an "enters with ... counters" it was given (`AbilityDef::EntersWith`, CR 613.1f), an effect on a
+/// spell among what gives one (CR 400.7a). The guard of `ops::enters_with`'s look at what the entering permanent would have.
+pub(crate) fn enters_with_given_possible(cards: &CardTable, state: &GameState) -> bool {
+    given_possible(cards, state, &cards.grants_enters_with, |a| matches!(a, AbilityDef::EntersWith(_)))
+}
+
 /// Whether an ability in the game could now trigger on an event of the kind `of` is about (CR 603.2): the guard of an event few
 /// cards listen for, so a game with none (nearly every one) doesn't look for what it triggers - a triggered ability being put
 /// on the stack (`Event::TriggerOnStack`, CR 603.3b), which is recorded too only while one could, and a spell or ability
