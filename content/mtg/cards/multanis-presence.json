@@ -1,0 +1,6 @@
+{
+  "name": "Multani's Presence",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a spell you've cast is countered, draw a card."
+}
