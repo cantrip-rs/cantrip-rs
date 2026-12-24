@@ -1,0 +1,41 @@
+# Murasa Rootgrazer's first {T} ability is optional ("you may"): on turn 5 the controller chooses none, the Plains stays in hand, and
+# the battlefield gains nothing.
+
+[Bot1 Deck]
+Forest
+Plains
+Murasa Rootgrazer
+Forest
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Murasa Rootgrazer.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Murasa Rootgrazer.Activate(Ability: You may put)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Plains; Murasa Rootgrazer
