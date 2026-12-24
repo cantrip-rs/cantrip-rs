@@ -1,0 +1,31 @@
+# Nest Invader: "When this creature enters, create a 0/1 colorless Eldrazi Spawn creature token." (CR 603.6a, 111.1). Bot1 casts two
+# Gleemox and taps them for {1}{G}. The enters trigger makes exactly one Spawn: the board is two Gleemox, the Invader and one Spawn.
+
+[Bot1 Deck]
+Gleemox x6
+Nest Invader
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Nest Invader.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
+Bot1.Battlefield.Eldrazi Spawn Token.Toughness = 1
+Bot1.Battlefield.Eldrazi Spawn Token.Colors = (absent)
+Bot1.Battlefield.Nest Invader.Power = 2

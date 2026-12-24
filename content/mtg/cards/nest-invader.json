@@ -1,0 +1,8 @@
+{
+  "name": "Nest Invader",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create a 0/1 colorless Eldrazi Spawn creature token. It has \"Sacrifice this token: Add {C}.\""
+}
