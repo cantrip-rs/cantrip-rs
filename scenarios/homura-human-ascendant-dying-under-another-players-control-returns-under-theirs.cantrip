@@ -1,0 +1,60 @@
+# Bot2 takes Bot1's Homura, Human Ascendant with Control Magic and it dies under Bot2's control: "return it to the battlefield flipped"
+# names no other player, so the player who controlled the ability puts it onto the battlefield under their control (CR 110.2a,
+# 603.3a). Homura's Essence is Bot2's, which Bot1 still owns: Bot2's Memnite is a 3/3 and Bot1's a 1/1.
+
+[Bot1 Deck]
+Black Lotus x2
+Homura, Human Ascendant
+Memnite
+Lightning Bolt x2
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Homura, Human Ascendant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Homura, Human Ascendant)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Homura, Human Ascendant.Power = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Homura, Human Ascendant)
+Bot1.Hand.Lightning Bolt.Cast(Homura, Human Ascendant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+
+[Expect]
+Bot2.Battlefield.Homura's Essence.Flipped = true
+Bot2.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Homura's Essence = (absent)
