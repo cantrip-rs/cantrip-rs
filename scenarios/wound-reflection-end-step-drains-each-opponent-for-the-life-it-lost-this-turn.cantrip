@@ -1,0 +1,68 @@
+# Wound Reflection {5}{B}: "At the beginning of each end step, each opponent loses life equal to the life they lost this turn" (CR 119.3,
+# 603.2b, 608.2h). Turn 1: Bot1 pays {5}{B} with Black Lotus (BBB), Mox Jet, Mox Emerald, Mox Sapphire and bolts Bot2 for 3 with Mox Ruby.
+# Bot2 lost 3 this turn, so at the end step it loses 3 more (17 -> 14); Bot3 lost nothing and stays 20. On turn 2 Bot2 lost nothing this
+# turn, so its end step takes nothing even though it lost 3 on turn 1 (CR 119.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Wound Reflection
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wound Reflection.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+? Bot3.Life = 20
+[T2 Bot2.Main1]
+? Bot2.Life = 14
+[T3 Bot3.Main1]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 14
+Bot3.Life = 20
+Bot1.Battlefield.Wound Reflection.Types = Enchantment
