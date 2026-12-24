@@ -1,0 +1,8 @@
+{
+  "name": "Sabertooth Alley Cat",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Cat",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature attacks each combat if able.\n{1}{R}: Creatures without defender can't block this creature this turn."
+}
