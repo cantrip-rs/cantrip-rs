@@ -1,0 +1,43 @@
+# Doomed Dissenter {1}{B} (1/1): "When this creature dies, create a 2/2 black Zombie creature token." Bot1 casts it off two Moxen on
+# turn 1; Bot2's Lightning Bolt kills it on turn 2. It goes to Bot1's graveyard (CR 700.4) and Bot1 controls one 2/2 black Zombie
+# token (CR 111.1, 111.4) that is no card in a graveyard, and no other token.
+
+[Bot1 Deck]
+Doomed Dissenter
+Mox Jet
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doomed Dissenter.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Doomed Dissenter)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Doomed Dissenter
+Bot1.Battlefield = Mox Jet; Mox Pearl; Zombie Token
+Bot1.Battlefield.Zombie Token.Token = true
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Battlefield.Zombie Token.Subtypes = Zombie
+Bot2.Battlefield = Mountain
+Stack.Count = 0
