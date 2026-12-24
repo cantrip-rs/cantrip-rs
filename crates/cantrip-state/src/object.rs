@@ -2267,6 +2267,11 @@ pub enum EffectKind {
     /// the ones before it have not skipped (CR 614.10a). About the player, so it outlives its `affected` object, which is
     /// only the source.
     SkipNextTurn(PlayerId),
+    /// "[This player] skips all combat phases" of a turn (CR 500.11, 614.10), the one its duration names: a replacement
+    /// effect of the beginning of each combat phase of that player's while it applies, additional ones included (CR 500.8),
+    /// which none of them uses up. About the player, so it outlives its `affected` object, which is only the source. False
+    /// Peace, Empty City Ruse.
+    SkipCombatPhases(PlayerId),
     /// "[The effect's controller] controls [player] during that player's next turn" (CR 724.1), or "during their next combat
     /// phase" (`ControlWindow`), waiting for it: the next turn or combat phase `player` actually takes, so a skipped one
     /// leaves it waiting (724.1b, Secret of Bloodbending's ruling). As it begins every such effect on the player for it is
@@ -2397,6 +2402,7 @@ impl EffectKind {
                 | EffectKind::NextSpellCantBeCountered
                 | EffectKind::ManaCostRuleForOneSpell { .. }
                 | EffectKind::SkipNextTurn(_)
+                | EffectKind::SkipCombatPhases(_)
                 | EffectKind::ControlNext { window: ControlWindow::Turn { .. } | ControlWindow::CombatPhase, .. }
                 | EffectKind::ControlsPlayer(_)
                 | EffectKind::LandManaOnly { .. }
@@ -2504,6 +2510,12 @@ pub enum Duration {
     /// who has left the game would have begun it and the effect ends then (CR 800.4k, 800.4m). Evil's Thrall's "gain control of
     /// that creature until the end of your next turn".
     EndOfNextTurnOf(PlayerId),
+    /// "During [this player]'s next turn" (CR 611.2a): the effect applies to nothing until this player's next turn begins -
+    /// the turn it was made in is never that turn, and a skipped turn never begins (CR 614.10a) - and then to that whole turn:
+    /// it becomes `EndOfTurn` as the turn begins. For a player who has left the game it ends as the turn would have begun
+    /// (CR 800.4m). Only a reader that passes over an effect still waiting makes it wait, so only an effect such a reader
+    /// reads may last so: a rule `static_rules::lasting_rules_on` reads (Taunt), and `EffectKind::SkipCombatPhases`.
+    DuringNextTurnOf(PlayerId),
     /// "During that turn" (CR 500.7, 611.2a): an effect made before an extra turn that is about that turn only, the one with this
     /// id (`ExtraTurn::id`, `Turn::extra`), and about the whole of it, its cleanup step's priority included. It applies to nothing
     /// before that turn, nor in any other extra turn or the turn it was made in, and ends as the next turn begins - or as it would

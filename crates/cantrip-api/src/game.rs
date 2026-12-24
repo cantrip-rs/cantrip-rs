@@ -2087,6 +2087,12 @@ pub trait Game: Query {
             Ok(())
         });
     }
+    /// "[Player] skips all combat phases of their next turn" (CR 500.11, 614.10), made by the resolving spell or ability
+    /// `item`: the next turn `player` actually takes (CR 614.10a), never the one now, has no combat phase, not even an
+    /// additional one. Two such effects name the same turn. False Peace, Empty City Ruse.
+    fn skip_combat_phases_of_next_turn(&mut self, item: &StackItem, player: PlayerId) {
+        self.add_player_effect(item.controller, item.object, EffectKind::SkipCombatPhases(player), Duration::DuringNextTurnOf(player));
+    }
     /// "You control target player during that player's next turn" (CR 724.1), made by the resolving spell or ability `item`:
     /// its controller makes every choice and decision `player` would make during the next turn `player` actually takes
     /// (724.5; a skipped turn is not it, 724.1b), or during the next combat phase they take (`ControlWindow::CombatPhase`,

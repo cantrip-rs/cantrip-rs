@@ -478,7 +478,7 @@ pub(crate) fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
 /// next turn".
 fn turn_would_have_begun(s: &mut GameState, p: PlayerId) {
     // "During that player's next untap step" too: the untap step would have been that turn's first step.
-    let waits = |e: &ContinuousEffect| matches!(e.duration, Duration::UntilNextTurnOf(q) | Duration::EndOfNextTurnOf(q) | Duration::DuringNextUntapStepOf(q) if q == p)
+    let waits = |e: &ContinuousEffect| matches!(e.duration, Duration::UntilNextTurnOf(q) | Duration::EndOfNextTurnOf(q) | Duration::DuringNextTurnOf(q) | Duration::DuringNextUntapStepOf(q) if q == p)
         || matches!(e.duration, Duration::UntilNextStepOf { player: Some(q), .. } | Duration::UntilEndOfNextStepOf { player: Some(q), .. } if q == p);
     if s.effects.iter().any(waits) {
         s.effects_retain(|e| !waits(e));
@@ -691,6 +691,13 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
         {
             return Ok(Flow::Done);
         }
+        // CR 500.11, 614.10: a combat phase that would begin may be skipped whole. None of its steps begins, as when an effect
+        // has ended the phase, and what waits for the player's next combat phase waits on (CR 614.10a); one already begun is
+        // not skipped.
+        if turn.step().phase() == Phase::Combat && !turn.combat_began && skips_combat_phases(cx, active) {
+            cx.st().update_turn(|t| t.combat_ending = true);
+            return Ok(Flow::Done);
+        }
         // The first step of a combat phase that is not skipped begins it (CR 507.1, 724.1b): the player is controlled during it
         // from here, its beginning-of-combat triggers included. A control made once it has begun waits for the next one.
         if turn.step().phase() == Phase::Combat && !turn.combat_began {
@@ -752,9 +759,10 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
                     cx.st().delayed_remove(at);
                 }
             }
-            // "Until the end of your next turn" is this turn from here on: it ends in the cleanup step (CR 514.2, 611.2a).
+            // "Until the end of your next turn" and "during that player's next turn" are this turn from here on: they end in
+            // the cleanup step (CR 514.2, 611.2a).
             for at in 0..cx.s().effects.len() {
-                if cx.s().effects[at].duration == Duration::EndOfNextTurnOf(active) {
+                if matches!(cx.s().effects[at].duration, Duration::EndOfNextTurnOf(p) | Duration::DuringNextTurnOf(p) if p == active) {
                     let effect = ContinuousEffect { duration: Duration::EndOfTurn, ..cx.s().effects[at] };
                     cx.st().effect_set(at, effect);
                 }
@@ -827,6 +835,12 @@ fn take_controlled_turn(cx: &mut Cx, player: PlayerId) {
             cantrip_api::Game::add_extra_turn(cx, player);
         }
     }
+}
+
+/// Whether an effect that applies to this turn has `player` skip each of its combat phases (`EffectKind::SkipCombatPhases`):
+/// one about their next turn only waits (`Duration::DuringNextTurnOf`).
+fn skips_combat_phases(cx: &Cx, player: PlayerId) -> bool {
+    cx.s().effects.iter().any(|e| e.kind == EffectKind::SkipCombatPhases(player) && !matches!(e.duration, Duration::DuringNextTurnOf(_)))
 }
 
 /// The combat phase `player` takes now is their "next combat phase" for every effect waiting to control them during it

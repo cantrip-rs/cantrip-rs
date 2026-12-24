@@ -533,6 +533,13 @@ impl StateDump {
             if skips > 0 {
                 d.set(format!("{b}.TurnsToSkip"), skips);
             }
+            // "Skips all combat phases of their next turn" (CR 500.11, 614.10): which turn, the next one or this one.
+            let skips = |waiting: bool| {
+                s.effects.iter().any(|e| e.kind == EffectKind::SkipCombatPhases(p) && matches!(e.duration, Duration::DuringNextTurnOf(_)) == waiting)
+            };
+            if skips(true) || skips(false) {
+                d.set(format!("{b}.SkipsCombat"), if skips(false) { "this turn" } else { "next turn" });
+            }
             // The control of a player (CR 724): who controls them now, and the effects waiting for their next turn, each
             // its controller, oldest first ("Bot1+extra" for one that gives an extra turn after it, "Bot1+combat" for one that
             // controls only the next combat phase, "Bot1+resolving" for one that waits for a spell on the stack to resolve).

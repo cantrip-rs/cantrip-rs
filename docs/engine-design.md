@@ -2012,7 +2012,9 @@ opponent] would begin an extra turn, that player skips that turn instead" (Troub
 turn (`TurnBeginning::extra`, from `Turn::extra` - the rotation's turn taken because an extra turn was skipped is not
 one), and is never used up. The permanent's abilities are read as the turn would begin, so one that left after the extra
 turn was created skips nothing. With two or more that apply, the player whose turn it is chooses which (CR 616.1), and
-one not chosen skips nothing: a "skips their next turn" waits on (614.10a). A skipped turn never began: it is not counted,
+one not chosen skips nothing: a "skips their next turn" waits on (614.10a). "Skips all combat phases of their next turn"
+(False Peace) is `EffectKind::SkipCombatPhases` for `Duration::DuringNextTurnOf`: it waits for that turn to begin, then each
+combat phase of the turn is passed over whole as its first step would begin (`turn::begin_step`). A skipped turn never began: it is not counted,
 nothing "at the beginning of" it triggers, nothing waiting for that player's "next turn" is used up, and the next turn
 takes its place, under its number. What the skip does instead (Time Vault's "If you do, untap this artifact") happens in no
 step of the skipped turn - it had no untap step, so the untap is none "during your untap step" (The Millennium Calendar) -

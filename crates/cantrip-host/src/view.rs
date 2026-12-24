@@ -831,6 +831,17 @@ impl<'a> Projector<'a> {
             let turns = if skips == 1 { "turn".to_string() } else { format!("{skips} turns") };
             summary.pending_effects.push(format!("{who} skip {whose} next {turns}."));
         }
+        // "Target player skips all combat phases of their next turn" (CR 500.11, 614.10): said once however many effects say
+        // it of the same turn, about the player and on no object.
+        let mut skipped: Vec<&str> = Vec::new();
+        let (who, whose) = if p == self.viewer { ("You", "your") } else { ("They", "their") };
+        for e in s.effects.iter().filter(|e| e.kind == EffectKind::SkipCombatPhases(p)) {
+            let of = if matches!(e.duration, Duration::DuringNextTurnOf(_)) { "next turn" } else { "turn" };
+            if !skipped.contains(&of) {
+                skipped.push(of);
+                summary.pending_effects.push(format!("{who} skip all combat phases of {whose} {of}."));
+            }
+        }
         // "You control target player during that player's next turn" (CR 724.1): the control now, and each effect still
         // waiting for the player's next turn, about the player and on no object. The last created is the one that will work
         // (724.1a); each that gives an extra turn after it gives it whichever works.
@@ -1287,6 +1298,8 @@ impl<'a> Projector<'a> {
             Duration::DuringControllersNextUntapSteps(n) => format!(" during its controller's next {n} untap steps"),
             Duration::UntilNextTurnOf(q) if q == self.viewer => " until your next turn".to_string(),
             Duration::UntilNextTurnOf(q) => format!(" until {}'s next turn", self.names.get(q.index()).cloned().unwrap_or_default()),
+            Duration::DuringNextTurnOf(q) if q == self.viewer => " during your next turn".to_string(),
+            Duration::DuringNextTurnOf(q) => format!(" during {}'s next turn", self.names.get(q.index()).cloned().unwrap_or_default()),
             Duration::DuringControllersNextTurn(_) => " during its controller's next turn".to_string(),
             Duration::DuringItsControllersNextUntapStep => " during its controller's next untap step".to_string(),
             Duration::UntilItsControllersNextUntapStep => " until its controller's next untap step".to_string(),
