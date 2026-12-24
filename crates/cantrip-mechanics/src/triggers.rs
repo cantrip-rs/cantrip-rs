@@ -30,6 +30,28 @@ pub fn this_enters_untapped(q: &dyn Query, source: ObjectId, event: &Event) -> O
     if this_enters(q, source, event).is_some() && !q.obj(source).tapped { Fired::PLAIN } else { None }
 }
 
+/// "Whenever a card is put into an opponent's graveyard from anywhere" (CR 603.2, 603.2c): each card of its own, by any zone change
+/// into the graveyard of an opponent of the ability's controller, who is the subject ("that player"). Not a leaves-the-battlefield
+/// trigger (CR 603.6c, 603.10a), so a card that goes together with the source is not looked back at. A token is no card, and neither
+/// is a copy of a spell or of a card (CR 111.7, 707.10).
+fn card_put_into_an_opponents_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. }
+            if to.is(ZoneKind::Graveyard)
+                && !q.obj(*new).token
+                && !q.obj(*new).card_copy
+                && q.state().opponents(me.controller).any(|p| p == to.player) =>
+        {
+            Fired::about(Target::Player(to.player))
+        }
+        _ => None,
+    }
+}
+
+/// `card_put_into_an_opponents_graveyard` as a trigger. Bloodchief Ascension, Nihilith (from exile) and Duskmantle Guildmage ("this
+/// turn", as a delayed trigger) print it.
+pub const CARD_PUT_INTO_AN_OPPONENTS_GRAVEYARD: Trigger = when_asked(EventMask::ZONE_CHANGE, card_put_into_an_opponents_graveyard);
+
 /// "Whenever this creature becomes tapped" (CR 701.26a, 603.2): by any path that taps it, a tap for mana or a cost included.
 /// Gran-Gran and Hawkeye, Master Marksman print it.
 pub fn this_becomes_tapped(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
