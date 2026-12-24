@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::effects;
 use cantrip_oracle as oracle;
 
 /// "End the turn." (CR 725.1), then "At the beginning of your next end step, you lose the game.": the spell's later
@@ -17,14 +18,8 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "You lose the game" (CR 104.3e).
-fn lose(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.lose_game(item.controller);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     spell: spell(&[], effect),
-    delayed: &[delayed_trigger(lose, "At the beginning of your next end step, you lose the game.")],
+    delayed: &[delayed_trigger(effects::you_lose_the_game, "At the beginning of your next end step, you lose the game.")],
     ..oracle::GLORIOUS_END
 };

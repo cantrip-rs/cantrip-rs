@@ -430,14 +430,8 @@ pub fn extra_turn_then_lose(g: &mut dyn Game, item: &StackItem, ability: u8) {
     );
 }
 
-/// "You lose the game" (CR 104.3e): the body of `LOSE_AT_THAT_END_STEP`.
-fn lose_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.lose_game(item.controller);
-    Ok(())
-}
-
 /// The delayed ability `extra_turn_then_lose` sets up; a card lists it among its `delayed` abilities.
-pub const LOSE_AT_THAT_END_STEP: AbilityDef = delayed_trigger(lose_the_game, "At the beginning of that turn's end step, you lose the game.");
+pub const LOSE_AT_THAT_END_STEP: AbilityDef = delayed_trigger(crate::effects::you_lose_the_game, "At the beginning of that turn's end step, you lose the game.");
 
 /// `at_next_end_step_about` for "at the beginning of the [step] on your next turn" (CR 603.7): that step of the ability's
 /// controller's first turn to begin after this one, never this turn's, even when this turn is theirs. If that turn ends
