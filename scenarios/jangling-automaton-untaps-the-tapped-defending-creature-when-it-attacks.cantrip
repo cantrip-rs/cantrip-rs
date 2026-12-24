@@ -1,0 +1,47 @@
+# Jangling Automaton attacks on turn 7; its attack trigger untaps all creatures Bot2 controls (CR 508.1, 701.26b). Bot2's Grizzly Bears attacked Bot1 on turn 6 and is still tapped on turn 7 (no untap step until turn 8), so it is untapped by the trigger and stays untapped after combat.
+[Bot1 Deck]
+Jangling Automaton
+Mox Pearl
+Plains x20
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Jangling Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T6 Bot2.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Jangling Automaton > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareBlockers]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main2]
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = false
