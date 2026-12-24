@@ -12,13 +12,13 @@ fn an_opponent_casts_their_first_spell(q: &dyn Query, me: &Asker, event: &Event)
 }
 
 /// "That player exiles the top card of their library. If it's a nonland card, you may cast it without paying its mana cost."
-/// It is cast as this ability resolves (CR 608.2g); one that isn't cast stays in exile. A land has no way to be cast, so
-/// nothing is asked about it, nor about a card that went somewhere other than exile.
+/// It is cast as this ability resolves (CR 608.2g); one that isn't cast stays in exile. Nothing is asked about a land
+/// card, one with an Adventure too (it is a land card in exile, CR 716.4), nor about a card that went somewhere other than exile.
 fn exile_their_top_card_and_may_cast_it_free(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Player(caster) = item.subject else { return Ok(()) };
     let Some(&top) = top_of_library(g, caster, 1).first() else { return Ok(()) };
     let exiled = g.exile(top);
-    if g.obj(exiled).zone.is(ZoneKind::Exile) {
+    if g.obj(exiled).zone.is(ZoneKind::Exile) && !g.chars(exiled).is(CardType::Land) {
         effects::may_cast_without_paying(g, item.controller, exiled)?;
     }
     Ok(())
