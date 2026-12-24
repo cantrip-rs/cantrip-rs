@@ -1,0 +1,33 @@
+# Prized Statue: "When this artifact enters or is put into a graveyard from the battlefield, create a Treasure token."
+# (CR 603.6a): it enters on turn 3 off two Islands, and the enters trigger creates one Treasure token under Bot1's
+# control. Bot1 keeps the token untapped.
+
+[Bot1 Deck]
+Prized Statue
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Prized Statue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Prized Statue.Tapped = false
+Bot1.Battlefield.Treasure Token.Colors = (absent)
+Bot1.Battlefield.Treasure Token.Types = Artifact
+Bot1.Battlefield.Treasure Token.Subtypes = Treasure
+Bot1.Battlefield.Treasure Token#2 = (absent)
