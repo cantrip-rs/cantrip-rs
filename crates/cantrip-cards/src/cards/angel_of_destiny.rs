@@ -33,9 +33,7 @@ fn each_player_it_attacked_this_turn_loses(g: &mut dyn Game, item: &StackItem) -
             }
         }
     }
-    for player in attacked {
-        g.lose_game(player);
-    }
+    g.lose_game_together(&attacked);
     Ok(())
 }
 

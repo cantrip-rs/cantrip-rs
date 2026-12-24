@@ -4552,6 +4552,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::lose_game(self, player);
     }
 
+    fn lose_game_together(&mut self, players: &[PlayerId]) {
+        ops::lose_game_together(self, players);
+    }
+
     fn draw_game(&mut self) {
         ops::draw_game(self);
     }

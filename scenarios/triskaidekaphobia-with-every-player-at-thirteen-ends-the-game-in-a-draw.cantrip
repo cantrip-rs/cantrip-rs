@@ -1,5 +1,5 @@
 # Triskaidekaphobia's ruling: "If each player has 13 life as Triskaidekaphobia's ability resolves, the game ends in a draw."
-# All who have 13 lose at the same time (CR 104.4a), so the last one looked at is no winner.
+# All who have 13 lose at the same time (CR 104.4a), so the last one looked at is no winner, and each has lost.
 
 [Life]
 Bot1: 13
@@ -31,5 +31,5 @@ Bot2.Pass
 
 [Expect]
 Result = Draw
-Bot1.LostTo = (absent)
-Bot2.LostTo = (absent)
+Bot1.LostTo = Effect
+Bot2.LostTo = Effect

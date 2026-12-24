@@ -2054,6 +2054,9 @@ pub trait Game: Query {
     fn win_game(&mut self, player: PlayerId);
     /// An effect states that `player` loses the game (CR 104.3e): they are out at once, and the last one left has won.
     fn lose_game(&mut self, player: PlayerId);
+    /// `lose_game` of several players at once ("each player with exactly 13 life loses the game"): they leave together, those who
+    /// can't lose staying in, and if it is every player left the game is a draw (CR 104.4a).
+    fn lose_game_together(&mut self, players: &[PlayerId]);
     /// An effect states that the game is a draw (CR 104.4c): it ends at once, no player having won or lost. A player who
     /// "can't lose the game" or whose opponents "can't win the game" (Platinum Angel) does not stop it: nobody wins or loses.
     fn draw_game(&mut self);

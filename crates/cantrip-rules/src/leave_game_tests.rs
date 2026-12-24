@@ -757,3 +757,29 @@ fn the_equipment_last_attached_to_a_permanent_is_what_was_on_it_as_it_left() {
     crate::ops::exile_all(&mut cx, &[with, bear]);
     assert_eq!(equipment_last_attached_to(&cx, bear), vec![with, stays]);
 }
+
+/// "Each player ... loses the game" is one loss for all of them (CR 104.3e): who can't lose is asked of the game before any of them has
+/// lost, so P3, kept in it by an artifact P2 owns, stays though P2 leaves with that artifact. P1 and P2 are recorded one after the other
+/// with nothing between, and the game goes on without them.
+#[test]
+fn players_who_lose_together_are_judged_on_the_game_before_any_has_left() {
+    static KEEPER: CardDef = CardDef {
+        name: "Leave Test Keeper",
+        types: TypeSet::of(&[CardType::Artifact]),
+        loss_rules: &[cantrip_mechanics::statics::you_cant_lose_the_game],
+        ..CardDef::BLANK
+    };
+    let table = Box::leak(Box::new(CardTable::new([&KEEPER, &BEAR])));
+    let deck = vec![table.id_of(&BEAR); 10];
+    let mut game = Game::new(table, &Setup { decks: vec![deck; 4], ..Default::default() });
+    let keeper = put(&mut game, &KEEPER, P2, P3);
+    let mut cx = cx(&mut game);
+    crate::ops::lose_game_together(&mut cx, &[P1, P2, P3]);
+    assert!(cx.s().player(P1).lost && cx.s().player(P2).lost && !cx.s().player(P3).lost);
+    assert!(!cx.s().is_over() && !cx.s().battlefield().contains(&keeper));
+    let first = cx.g.log.iter().position(|r| matches!(r.event, Event::GameLost { player: P1, .. })).unwrap();
+    assert!(matches!(cx.g.log[first + 1].event, Event::GameLost { player: P2, reason: LossReason::Effect, .. }));
+    crate::ops::lose_game_together(&mut cx, &[P3, PlayerId(3)]);
+    assert!(cx.s().outcome == Outcome::Draw);
+    assert!(cx.g.log.iter().any(|r| matches!(r.event, Event::GameDrawn { reason: DrawReason::AllLost })));
+}

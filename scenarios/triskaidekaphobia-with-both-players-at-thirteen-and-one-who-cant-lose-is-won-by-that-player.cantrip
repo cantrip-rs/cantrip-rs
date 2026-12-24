@@ -1,0 +1,62 @@
+# Both players have 13 life as Triskaidekaphobia's ability resolves, and Bot2 has Platinum Angel. Each player with exactly 13
+# life loses the game, which Bot2 can't: only Bot1 loses, and Bot2 wins (CR 104.2a, 104.3e). The draw of the card's ruling is
+# what every player losing at once makes (CR 104.4a), not something the card does.
+
+[Life]
+Bot1: 13
+Bot2: 13
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Triskaidekaphobia
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Platinum Angel
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Triskaidekaphobia.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot2.Hand.Platinum Angel.Cast
+[T3 Bot1.Upkeep]
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot2 won

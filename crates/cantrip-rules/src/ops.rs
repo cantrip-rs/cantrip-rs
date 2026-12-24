@@ -7901,10 +7901,24 @@ fn become_copy_of(cx: &mut Cx, source: ObjectId, id: ObjectId, values: Copiable,
 /// has won (CR 104.2a).
 /// A player who "can't lose the game" (Platinum Angel, CR 104.3) does not.
 pub fn lose_game(cx: &mut Cx, player: PlayerId) {
-    if cx.s().player(player).lost || cx.s().is_over() || crate::static_rules::doesnt_lose(&*cx, cx.cards(), player, LossReason::Effect) {
+    lose_game_together(cx, &[player]);
+}
+
+/// `lose_game` of several players at once: who can't lose is asked of the game before any of them has lost, and the rest leave
+/// it together. If that is every player left, the game is a draw (CR 104.4a).
+pub fn lose_game_together(cx: &mut Cx, players: &[PlayerId]) {
+    if cx.s().is_over() {
         return;
     }
-    leaves_having_lost(cx, player, LossReason::Effect);
+    let losses: Vec<(PlayerId, LossReason)> = players
+        .iter()
+        .copied()
+        .filter(|&p| !cx.s().player(p).lost && !crate::static_rules::doesnt_lose(&*cx, cx.cards(), p, LossReason::Effect))
+        .map(|p| (p, LossReason::Effect))
+        .collect();
+    if !losses.is_empty() {
+        leave_having_lost(cx, &losses);
+    }
 }
 
 /// An effect states that the game is a draw (CR 104.4c): it ends at once, with no winner and no loser. Nothing stops it:
@@ -7929,17 +7943,19 @@ pub fn concede(cx: &mut Cx, player: PlayerId) {
     cx.st().update_turn(|t| t.passes = 0);
     // What leaving does is no part of a spell being cast, or of paying for it (`Cx::still_casting`).
     let casting = cx.g.casting.take();
-    leaves_having_lost(cx, player, LossReason::Conceded);
+    leave_having_lost(cx, &[(player, LossReason::Conceded)]);
     cx.g.casting = casting;
 }
 
-/// `player` has lost for `reason` and leaves the game; the game ends if one or no player is left (CR 104.2a, 104.4a).
-fn leaves_having_lost(cx: &mut Cx, player: PlayerId, reason: LossReason) {
+/// The players of `losses` have lost, each for its reason, and leave the game together; the game ends if one or no player is left
+/// (CR 104.2a, 104.4a).
+fn leave_having_lost(cx: &mut Cx, losses: &[(PlayerId, LossReason)]) {
     // The board just before the loss, which an ability that triggers on it looks back on (CR 603.10f).
-    let losses = [(player, reason)];
-    let before = crate::settle::BeforeLoss::now(cx, &losses);
-    cx.st().update_player(player, |pl| pl.lost = true);
-    crate::settle::lost_the_game(cx, &losses, &before);
+    let before = crate::settle::BeforeLoss::now(cx, losses);
+    for &(player, _) in losses {
+        cx.st().update_player(player, |pl| pl.lost = true);
+    }
+    crate::settle::lost_the_game(cx, losses, &before);
     let left: Vec<PlayerId> = cx.s().apnap().collect();
     match left.len() {
         0 => {
