@@ -1,0 +1,8 @@
+{
+  "name": "King Crab",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Crab",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "{1}{U}, {T}: Put target green creature on top of its owner's library."
+}
