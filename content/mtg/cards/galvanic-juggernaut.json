@@ -1,0 +1,8 @@
+{
+  "name": "Galvanic Juggernaut",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Juggernaut",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "This creature attacks each combat if able.\nThis creature doesn't untap during your untap step.\nWhenever another creature dies, untap this creature."
+}
