@@ -1,0 +1,35 @@
+# Arcbound Slasher's riot answered with haste: it enters with modular's four +1/+1 counters only, attacks the turn it came and deals 4 damage.
+
+[Bot1 Deck]
+Ancient Tomb
+Mox Jet
+Mox Ruby
+Sol Ring
+Arcbound Slasher
+Island x12
+
+[Bot2 Deck]
+Swamp x12
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arcbound Slasher.Cast
+Bot1.Pass
+Bot1.Name(Haste)
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Arcbound Slasher > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Arcbound Slasher.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Arcbound Slasher.Keywords = Haste
