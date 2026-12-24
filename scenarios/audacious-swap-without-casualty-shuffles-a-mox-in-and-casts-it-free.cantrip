@@ -1,0 +1,45 @@
+# A seven-card deck (the opening hand is all of it, so the library is empty and holds only the shuffled Pearl). Audacious Swap {3}{R} with no casualty (CR 701.24a, 118.9): Bot1 targets its own Mox Pearl. The owner shuffles it into the library,
+# which held nothing else, so the Pearl is the top card; it is exiled, is not a land, and Bot1 may cast it without paying its mana
+# cost (a Mox costs nothing), so it returns to the battlefield. The four Moxen pay the {3}{R}.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Audacious Swap
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Audacious Swap.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Audacious Swap
+Bot1.Library.Count = 0
+Stack.Count = 0
