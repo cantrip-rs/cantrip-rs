@@ -1,0 +1,8 @@
+{
+  "name": "Gix, Yawgmoth Praetor",
+  "manaCost": "{1}{B}{B}",
+  "type": "Legendary Creature — Phyrexian Praetor",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever a creature deals combat damage to one of your opponents, its controller may pay 1 life. If they do, they draw a card.\n{4}{B}{B}{B}, Discard X cards: Exile the top X cards of target opponent's library. You may play lands and cast spells from among cards exiled this way without paying their mana costs."
+}

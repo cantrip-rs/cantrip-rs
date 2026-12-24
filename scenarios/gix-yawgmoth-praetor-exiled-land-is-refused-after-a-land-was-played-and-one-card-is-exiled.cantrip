@@ -1,0 +1,89 @@
+# Gix, Yawgmoth Praetor's ability on turn 4 (Bot1's second turn; three players). Bot1 holds Black Lotus, Swamp and Island after turn 1
+# (its first-turn draw is kept in a three-player game), and its turn-4 draw adds one more. Casting Lotus leaves three cards; playing the
+# Swamp leaves two. Lotus and four Moxen make seven mana: {4}{B}{B}{B} with X = 1 discards one card (the Island), which leaves one card in
+# hand. It exiles Bot2's top card, Plains (13 -> 12, since Bot2 drew on turn 2). Bot1 has already played a land this turn, so the exiled
+# Plains can't be played (refused, CR 305.1), and it stays in exile. The Lotus and the Island are in Bot1's graveyard: 2 cards.
+# X can be no more than the cards in hand (CR 107.3a, 601.2h): with two cards, X = 3 is refused. Bot1 is not its own opponent: refused.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Gix, Yawgmoth Praetor
+Black Lotus
+Swamp
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x8
+Plains
+Lightning Helix
+Island x11
+
+[Bot3 Deck]
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Gix, Yawgmoth Praetor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Swamp.Play
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+! Bot1.Battlefield.Gix, Yawgmoth Praetor.Activate(X: 1; Target: Bot1)
+Bot1.Battlefield.Gix, Yawgmoth Praetor.Activate(X: 1; Target: Bot2)
+! Bot1.Battlefield.Gix, Yawgmoth Praetor.Activate(X: 3; Target: Bot2)
+Bot1.Choose(Island)
+? Bot1.Mana =
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Library.Count = 12
+! Bot1.Exile.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Library.Count = 12
+Exile.Count = 1
+Bot1.Graveyard.Count = 2

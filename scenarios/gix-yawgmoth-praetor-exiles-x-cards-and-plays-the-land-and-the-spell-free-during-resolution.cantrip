@@ -1,0 +1,96 @@
+# Gix, Yawgmoth Praetor's ability, "{4}{B}{B}{B}, Discard X cards: Exile the top X cards of target opponent's library. You may play lands
+# and cast spells from among cards exiled this way without paying their mana costs." Three players: Bot1 draws on turn 1 (the first
+# draw is skipped only in two-player games), so after four Mox Jets and Gix it holds Black Lotus, Swamp and Island. Its
+# turn-4 draw adds one card, and casting Black Lotus leaves three. Turn 4 is Bot1's second turn (turn 3 is Bot3's).
+# Four Moxen and Lotus make seven black mana, which pays {4}{B}{B}{B} with X = 2: the Swamp and the Island are discarded (the discard is
+# the cost, chosen as it is paid) and one card stays in hand. Bot2 drew on turn 2, so its library is 13; its top two cards, Plains and
+# Lightning Helix, leave it (13 -> 11). During the ability's resolution Bot1 plays the Plains as its land (no land played yet this turn)
+# and casts the Helix for {0} at Bot3 (20 -> 17), gaining 3 (20 -> 23). The Lotus and the two discarded cards
+# are in Bot1's graveyard: 3 cards. The Helix is Bot2's card, so it goes to Bot2's graveyard. The Plains stays on the battlefield untapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Gix, Yawgmoth Praetor
+Black Lotus
+Swamp
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x8
+Plains
+Lightning Helix
+Island x11
+
+[Bot3 Deck]
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Gix, Yawgmoth Praetor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+? Bot1.Battlefield = Mox Jet; Mox Jet; Mox Jet; Mox Jet; Gix, Yawgmoth Praetor
+? Bot1.Hand.Count = 3
+? Bot2.Library.Count = 13
+Bot1.Battlefield.Gix, Yawgmoth Praetor.Activate(X: 2; Target: Bot2)
+Bot1.Choose(Swamp; Island)
+? Bot1.Mana =
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 2
+Bot1.Choose(Plains)
+Bot1.Choose(Lightning Helix)
+Bot1.Exile.Lightning Helix.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot3.Life = 17
+Bot2.Library.Count = 11
+Bot1.Graveyard.Count = 3
+Exile.Count = 0
+Bot1.Battlefield.Plains.Tapped = false
