@@ -1,0 +1,45 @@
+# Mindmoil enters on turn 1 (Black Lotus's three red, then Mox Sapphire and Mox Jet for {4}{R}). On turn 3 Bot1 plays Island and
+# casts Mox Emerald: the cast trigger puts the two cards in hand (Forest, Swamp) on the bottom in the order Bot1 chose (Swamp on
+# top of Forest), then draws two from the top of the library: Plains and Mountain. The library keeps 22 cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mindmoil
+Mox Emerald
+Island
+Forest
+Swamp
+Plains
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mindmoil.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Arrange(Swamp; Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Mountain
+Bot1.Library.Count = 22
