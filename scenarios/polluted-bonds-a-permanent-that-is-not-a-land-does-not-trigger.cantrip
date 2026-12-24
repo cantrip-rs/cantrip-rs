@@ -1,0 +1,59 @@
+# Polluted Bonds: only a land triggers it. Bot2 casts Mox Sapphire (an artifact, not a land) on its turn 2: nothing triggers, and
+# every life total stays at 20 (CR 603.6a).
+
+[Bot1 Deck]
+Polluted Bonds
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mox Sapphire
+Plains x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Polluted Bonds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0
