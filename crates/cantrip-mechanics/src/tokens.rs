@@ -1469,6 +1469,15 @@ pub static WALL_0_2_ARTIFACT_DEFENDER: CardDef = CardDef {
     ..token!(Wall)
 };
 
+/// A 2/2 blue Homunculus creature token (CR 111.1). Stitcher's Apprentice makes it; the card file lists it in its `EXTRA`.
+pub static HOMUNCULUS_2_2_BLUE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Homunculus)
+};
+
 /// The 1/1 white Soldier creature token. Hero of Bladehold, Elspeth, Storm Slayer and Torsten, Founder of Benalia make
 /// it. (Third Path Iconoclast's is an artifact Soldier of the same name.)
 pub static SOLDIER: CardDef = CardDef {
