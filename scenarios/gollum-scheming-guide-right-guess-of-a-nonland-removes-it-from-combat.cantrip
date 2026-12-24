@@ -1,0 +1,39 @@
+# Gollum, Scheming Guide: "look at the top two cards of your library, put them back in any order, then choose land or
+# nonland. An opponent guesses whether the top card of your library is the chosen kind. Reveal that card." Bot1 leaves
+# Memnite on top and chooses nonland. Bot2 guesses that it is a nonland card and is right: Gollum is removed from
+# combat, still tapped, deals no damage (CR 506.4), and no card is drawn, though Memnite was revealed.
+
+[Bot1 Deck]
+Black Lotus
+Gollum, Scheming Guide
+Island x6
+Memnite
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gollum, Scheming Guide.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gollum, Scheming Guide > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Memnite; Swamp)
+Bot1.Name(Nonland)
+Bot2.Accept
+? Bot1.Revealed = Memnite
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot2.Life = 20
+Bot1.Battlefield.Gollum, Scheming Guide.Tapped = true
+Bot1.Battlefield.Gollum, Scheming Guide.CantBeBlocked = (absent)

@@ -1,0 +1,32 @@
+# Gollum, Scheming Guide: "look at the top two cards of your library, put them back in any order, then choose land or
+# nonland. An opponent guesses whether the top card of your library is the chosen kind. Reveal that card." Bot1 drew the
+# last card on turn 3. There is no top card, so Bot2's guess is not right, and Bot1 has to draw from an empty library
+# and loses (CR 121.4, 704.5b).
+
+[Bot1 Deck]
+Black Lotus
+Gollum, Scheming Guide
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gollum, Scheming Guide.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Library.Count = 0
+Bot1.Attack(Gollum, Scheming Guide > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Land)
+Bot2.Decline
+
+[Expect]
+Bot1.LostTo = EmptyLibrary
+Result = Bot2 won
