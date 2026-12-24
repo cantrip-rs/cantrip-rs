@@ -1,0 +1,77 @@
+# Three players. Nezumi Shortfang's target opponent discards a card, and it flips only if that player then has no cards in hand
+# (CR 608.2c): aimed at Bot3, who has one card left, it stays the Shortfang though Bot2's hand is empty; aimed at Bot2 a turn
+# later, who has only the card drawn since to discard, it flips. Stabwhisker the Odious triggers at each opponent's upkeep
+# about that player: Bot2 has none in hand and loses 3 life, and Bot3, with two, loses 1.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Nezumi Shortfang
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Island x20
+
+[Bot3 Deck]
+Memnite x5
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nezumi Shortfang.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+? Bot2.Hand.Count = 0
+? Bot3.Hand.Count = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Nezumi Shortfang.Activate(Bot1)
+Bot1.Battlefield.Nezumi Shortfang.Activate(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Island)
+? Bot3.Hand.Count = 1
+? Bot1.Battlefield.Nezumi Shortfang.Flipped = (absent)
+? Bot1.Battlefield.Nezumi Shortfang.Tapped = true
+[T7 Bot1.Main1]
+? Bot2.Hand.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Nezumi Shortfang.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Island)
+? Bot1.Battlefield.Stabwhisker the Odious.Flipped = true
+[T8 Bot2.Draw]
+? Bot2.Life = 17
+? Bot3.Life = 20
+[T9 Bot3.Main1]
+? Bot3.Life = 19
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 19

@@ -1,0 +1,81 @@
+# Flipped is a status (CR 110.5), no copiable value (CR 707.2): Clone entering as a copy of Stabwhisker the Odious is a flip card
+# that is not flipped, so it is Nezumi Shortfang, a 1/1 that is not legendary (CR 707.3), and Bot1 keeps both. Aimed at a Bot2 with no
+# cards in hand, the copy's own ability flips it too (CR 710.4): two legendary Stabwhiskers of one name, of which Bot1 keeps one (CR
+# 704.5j). The other is in the graveyard as Clone. The first Stabwhisker, returned to its owner's hand by Unsummon, is
+# Nezumi Shortfang there (CR 710.2).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Mox Sapphire
+Nezumi Shortfang
+Clone
+Unsummon
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nezumi Shortfang.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Nezumi Shortfang.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stabwhisker the Odious.Flipped = true
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nezumi Shortfang.Flipped = (absent)
+? Bot1.Battlefield.Nezumi Shortfang.Power = 1
+? Bot1.Battlefield.Nezumi Shortfang.Supertypes = (absent)
+? Bot1.Battlefield.Nezumi Shortfang.ManaValue = 2
+? Bot1.Battlefield.Stabwhisker the Odious.Power = 3
+[T5 Bot1.Main1]
+? Bot2.Hand.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Nezumi Shortfang.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Choose(Stabwhisker the Odious#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nezumi Shortfang = (absent)
+? Bot1.Battlefield.Stabwhisker the Odious.Power = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Stabwhisker the Odious)
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+
+[Expect]
+Bot1.Battlefield.Stabwhisker the Odious = (absent)
