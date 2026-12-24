@@ -1,0 +1,8 @@
+{
+  "name": "Lattice-Blade Mantis",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Phyrexian Insect",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "This creature enters with two oil counters on it.\nWhenever this creature attacks, you may remove an oil counter from it. If you do, untap it and it gets +1/+1 until end of turn."
+}
