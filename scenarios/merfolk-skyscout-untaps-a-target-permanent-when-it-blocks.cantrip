@@ -1,0 +1,48 @@
+# Merfolk Skyscout (2/3 flier) blocks Bot2's Grizzly Bears on turn 6; its block trigger targets Bot1's Mox Sapphire, still tapped from paying for the Skyscout on turn 5, and untaps it before Bot1's untap step on turn 7 (CR 509.1, 701.26b).
+[Bot1 Deck]
+Merfolk Skyscout
+Mox Sapphire
+Island x20
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Merfolk Skyscout.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T6 Bot2.DeclareBlockers]
+Bot1.Block(Merfolk Skyscout > Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.End]
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Mox Sapphire.Tapped = false
