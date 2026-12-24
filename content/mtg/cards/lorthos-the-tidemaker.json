@@ -1,0 +1,8 @@
+{
+  "name": "Lorthos, the Tidemaker",
+  "manaCost": "{5}{U}{U}{U}",
+  "type": "Legendary Creature — Octopus",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Whenever Lorthos attacks, you may pay {8}. If you do, tap up to eight target permanents. Those permanents don't untap during their controllers' next untap steps."
+}

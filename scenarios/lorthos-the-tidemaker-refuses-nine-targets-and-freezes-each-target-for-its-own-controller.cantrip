@@ -1,0 +1,76 @@
+# Lorthos, the Tidemaker: "up to eight target permanents", so nine are refused and eight allowed (CR 115.1): Bot2's Island and seven of
+# Bot1's permanents, its Forest among them. Each doesn't untap in its own controller's next untap step (CR 502.3): the Island is tapped on
+# turn 8 and untapped on turn 10, the Forest tapped on turn 9 and untapped on turn 11.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Lorthos, the Tidemaker
+Island
+Island
+Island
+Forest
+Mountain x10
+
+[Bot2 Deck]
+Island
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Lorthos, the Tidemaker.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Lorthos, the Tidemaker > Bot2)
+! Bot1.Target(Bot2.Battlefield.Island; Bot1.Battlefield.Forest; Bot1.Battlefield.Mox Sapphire; Bot1.Battlefield.Mox Emerald; Bot1.Battlefield.Mox Pearl; Bot1.Battlefield.Mox Jet; Bot1.Battlefield.Mox Ruby; Bot1.Battlefield.Island#1; Bot1.Battlefield.Island#2)
+Bot1.Target(Bot2.Battlefield.Island; Bot1.Battlefield.Forest; Bot1.Battlefield.Mox Sapphire; Bot1.Battlefield.Mox Emerald; Bot1.Battlefield.Mox Pearl; Bot1.Battlefield.Mox Jet; Bot1.Battlefield.Mox Ruby; Bot1.Battlefield.Island#1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Battlefield.Forest.Tapped = true
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Island.Tapped = true
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Mox Ruby.Tapped = true
+? Bot1.Battlefield.Island#1.Tapped = true
+? Bot1.Battlefield.Island#3.Tapped = false
+[T10 Bot2.Main1]
+? Bot2.Battlefield.Island.Tapped = false
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Forest.Tapped = false
+
+[Expect]
+Turn = 11

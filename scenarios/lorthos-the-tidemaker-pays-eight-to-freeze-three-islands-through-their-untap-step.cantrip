@@ -1,0 +1,74 @@
+# Lorthos, the Tidemaker attacks Bot2 on turn 7 with eight mana sources untapped and targets Bot2's three Islands. Bot1 pays {8} as the
+# trigger resolves (CR 118.12, 603.5): the Islands are tapped, stay tapped through Bot2's untap step on turn 8 (CR 502.3) and untap on
+# turn 10. Lorthos is unblocked for 8.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Lorthos, the Tidemaker
+Island
+Island
+Island
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Lorthos, the Tidemaker.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Lorthos, the Tidemaker > Bot2)
+Bot1.Target(Bot2.Battlefield.Island#1; Bot2.Battlefield.Island#2; Bot2.Battlefield.Island#3)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana = 
+? Bot2.Battlefield.Island#1.Tapped = true
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Island#1.Tapped = true
+? Bot2.Battlefield.Island#2.Tapped = true
+? Bot2.Battlefield.Island#3.Tapped = true
+[T10 Bot2.Main1]
+? Bot2.Battlefield.Island#1.Tapped = false
+? Bot2.Battlefield.Island#2.Tapped = false
+? Bot2.Battlefield.Island#3.Tapped = false
+
+[Expect]
+Turn = 10
+Bot2.Life = 12
