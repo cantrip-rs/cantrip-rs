@@ -997,6 +997,16 @@ pub fn distribute_plus_one_counters(g: &mut dyn Game, item: &StackItem) -> Resul
     Ok(())
 }
 
+/// "Turn target face-down creature face up" (CR 708.2, 708.7, 708.8): the controller of the spell or ability turns it up, even
+/// where the creature is an opponent's; a manifested or cloaked instant or sorcery card is revealed and stays face down (CR
+/// 701.40g, 701.58g). Nothing happens if the target is no longer legal, one already turned up included (CR 608.2b). Break Open
+/// and Expose the Culprit print it.
+pub fn turn_first_target_face_up(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.turn_face_up(permanent, item.controller);
+    Ok(())
+}
+
 /// "Put a +1/+1 counter on [this permanent]" (CR 122.1), the ability's source: none once it has left the battlefield, as a
 /// new object it is another (CR 400.7). The whole effect of a trigger or ability of Essence Channeler, Ajani Resolute's
 /// Ajani's Pridemate token, Leonardo, Cutting Edge, Blood Hustler, Cryptic Trilobite, Gau, Feral Youth, Hired Claw, Ivora,
