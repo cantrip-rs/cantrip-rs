@@ -1,0 +1,45 @@
+# The Toymaker's Trap: at Bot1's upkeep Bot1 secretly chooses 3, then which opponent guesses (Bot3). Nothing of it is told before the
+# guess is made. Bot3 guesses 5: wrong, so Bot3 loses 5 (20 to 15) and Bot1 draws a card. On turn 7 the 3 has been chosen, so the
+# third number offered is the 4; Bot2 guesses 4 and the Trap is sacrificed: no life lost and no card drawn.
+
+[Bot1 Deck]
+Black Lotus
+The Toymaker's Trap
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Toymaker's Trap.Cast
+Bot1.Hand.Island.Play
+[T4 Bot1.Upkeep]
+? Bot1.Library.Count = 14
+Bot1.Modes(3)
+? Bot1.Chose =
+Bot1.ChoosePlayer(Bot3)
+? Bot1.Chose =
+Bot3.Modes(Guess 5)
+? Bot1.Chose = 3; Bot3
+? Bot3.Chose = Guess 5
+? Bot3.Life = 15
+? Bot1.Library.Count = 13
+[T7 Bot1.Upkeep]
+? Bot1.Library.Count = 12
+Bot1.Modes(3)
+Bot1.ChoosePlayer(Bot2)
+Bot2.Modes(Guess 4)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = The Toymaker's Trap; Black Lotus
+Bot1.Library.Count = 11
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 15
+Stack.Count = 0
