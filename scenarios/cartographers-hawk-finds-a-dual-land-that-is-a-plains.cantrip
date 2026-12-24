@@ -1,0 +1,34 @@
+# A Plains card need not be basic (CR 305.6): an Island is refused, two Plains are one too many, and Tundra enters tapped and
+# unrevealed.
+
+[Bot1 Deck]
+Gleemox x2
+Cartographer's Hawk
+Island x5
+Tundra
+Plains x2
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Cartographer's Hawk.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Cartographer's Hawk > Bot2)
+Bot1.Accept
+! Bot1.Search(Island)
+! Bot1.Search(Plains; Plains)
+Bot1.Search(Tundra)
+
+[Expect]
+Bot1.Battlefield.Tundra.Tapped = true
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)

@@ -1,0 +1,47 @@
+# Cartographer's Hawk: the damaged player must control more lands than Bot1. Bot1 plays a Plains on turn 1 and casts the Hawk with it and
+# a Mox; Bot2 plays one Swamp on turn 2. Equal land counts, so the Hawk deals its 2 combat damage and stays on the battlefield, and no
+# search or shuffle happens.
+
+[Bot1 Deck]
+Cartographer's Hawk
+Plains
+Mox Pearl
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Plains x9
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cartographer's Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Cartographer's Hawk > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Cartographer's Hawk; Mox Pearl; Plains
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 9
+Bot1.Shuffles = 0
