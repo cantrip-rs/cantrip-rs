@@ -1,0 +1,42 @@
+# Decimator Beetle in a three-player game: it attacks Bot2, so only Bot2 is the defending player (CR 508.5a). Bot3's Ornithopter is
+# refused as the second target, and Bot2's Walker as the first. The counter leaves the Beetle and goes on Bot2's Phyrexian Walker.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Decimator Beetle
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Decimator Beetle.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Decimator Beetle.Counters.MinusOneMinusOne = 1
+Bot1.Attack(Decimator Beetle > Bot2)
+! Bot1.Target(Phyrexian Walker)
+Bot1.Target(Decimator Beetle)
+! Bot1.Target(Ornithopter)
+Bot1.Target(Phyrexian Walker)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 20
+Bot2.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 1
+Bot3.Battlefield.Ornithopter.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Decimator Beetle.Counters.MinusOneMinusOne = (absent)
