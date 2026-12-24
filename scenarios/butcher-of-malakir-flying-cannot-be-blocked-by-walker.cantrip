@@ -1,0 +1,47 @@
+# Butcher of Malakir (5/4 flying) cast on turn 3 with Black Lotus, Mox Jet, Sol Ring and a Swamp (7 mana, BB paid), attacking
+# on turn 5. Bot2's only creature is a Phyrexian Walker (0/3, no flying or reach), which may not block it (CR 702.9b).
+# Bot2 takes 5: 20 down to 15.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Mox Jet
+Black Lotus
+Butcher of Malakir
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Butcher of Malakir.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Butcher of Malakir.Power = 5
+? Bot1.Battlefield.Butcher of Malakir.Keywords = Flying
+Bot1.Attack(Butcher of Malakir > Bot2)
+! Bot2.Block(Phyrexian Walker > Butcher of Malakir)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
