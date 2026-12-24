@@ -1,0 +1,60 @@
+# False Peace: "skips all combat phases" (CR 500.8, 500.11). Bot2 casts it at Bot1 on turn 2. On turn 3 Bot1's first main phase is followed
+# by the second, with no combat. Bot1 then activates Aggravated Assault, "after this main phase, there is an additional combat phase followed by
+# an additional main phase": that combat phase is skipped as well, the additional main phase is not, and Fanatical Firebrand never attacks.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Sol Ring
+Fanatical Firebrand
+Aggravated Assault
+Mountain x20
+
+[Bot2 Deck]
+Plains
+False Peace
+Plains x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Aggravated Assault.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.False Peace.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Aggravated Assault.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Step = End
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Fanatical Firebrand.Tapped = false
