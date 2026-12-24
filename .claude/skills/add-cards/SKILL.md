@@ -236,12 +236,12 @@ its own code decides. The report gives that `status` output in place of a retell
 
 1. **`python tools\maintenance\new-card.py "Card Name"` first.** For a card new to content it writes the content JSON
    from Scryfall's current characteristics (one face; a transform or modal double-faced card's `backFace`, with
-   `backFacePlayableAsLand` for a modal one whose back is a land; an adventure; the Oracle keywords the core plays as
+   `backFacePlayableAsLand` for a modal one whose back is a land; an adventure; a flip card's `flip` half; the Oracle keywords the core plays as
    `keywords`) - check it, and add any core keyword its text implies
    beyond Oracle's keywords (`CantBeBlocked`, ...); any other layout it prints, and you write
    `content/<dataset>/cards/<card-name>.json` by hand (characteristics only: `name`, `manaCost`, `type`,
    `power`/`toughness`, `loyalty`/`defense`, `oracleText`, core `keywords` from `crates/cantrip-oracle/build.rs`,
-   `colorIndicator`, `convoke`/`delve`/`improvise`, faces `backFace`/`adventure`/`omen`/`halves`/`aftermath`). It
+   `colorIndicator`, `convoke`/`delve`/`improvise`, faces `backFace`/`flip`/`adventure`/`omen`/`halves`/`aftermath`). It
    then prints the owner's design for the card if one is left in `docs/card-notes/<card_name>.md` (it is followed,
    and the file deleted in the card's commit), whether the Oracle text is still Scryfall's (fix a "DIFFERS" in the
    JSON first), the official rulings, the CR rule of each keyword and keyword action (the number and where the engine does it, or the whole rule when

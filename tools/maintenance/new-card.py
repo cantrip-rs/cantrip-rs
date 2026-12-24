@@ -3,8 +3,8 @@
     python tools/maintenance/new-card.py "Mind Stone" [--no-write]
     python tools/maintenance/new-card.py "Mind Stone" --scenario [what-it-shows]
 
-Writes the card's content JSON from Scryfall when content/ has none (a single face, a double-faced card, an adventure, a
-prototype card;
+Writes the card's content JSON from Scryfall when content/ has none (a single face, a double-faced card, a flip card, an
+adventure, a prototype card;
 any other layout is written by hand), then prints the card's content JSON, the scenarios that use it and, for each of its abilities, the implemented cards that
 already do it (ability-index.py), and writes
 crates/cantrip-cards/src/cards/<card_name>.rs over the card's generated constant if the
@@ -257,7 +257,7 @@ def cr_report(card, abilities, index):
     return "\n".join(lines) or "  none"
 
 
-# Scryfall layouts a content file says as one face, a back face or an adventure; the rest are written by hand.
+# Scryfall layouts a content file says as one face, a back face, a flipped half or an adventure; the rest are written by hand.
 SINGLE = {"normal", "leveler", "class", "saga", "case", "mutate"}
 COLOR_NAMES = {"W": "White", "U": "Blue", "B": "Black", "R": "Red", "G": "Green"}
 
@@ -336,6 +336,10 @@ def draft_content(name, index):
         if layout == "modal_dfc" and "Land" in faces[1]["type_line"].split(" — ")[0].split():
             card["backFacePlayableAsLand"] = True  # CR 712.9: a modal double-faced card may be played as its back face
         card["backFace"] = _face(faces[1], names, index, core)
+    elif layout == "flip" and len(faces) == 2:
+        # A flip card (CR 710): the flipped half has the card's own mana cost and colors (CR 710.1c), so its block says neither.
+        half = _face(faces[1], names, index, core)
+        card = _face(faces[0], names, index, core) | {"flip": {k: v for k, v in half.items() if k not in ("manaCost", "colorIndicator")}}
     elif layout == "prototype" and len(faces) == 1:
         # A prototype card (CR 719): its inset frame's mana cost, power and toughness are printed only in its keyword line,
         # "Prototype {2}{R} — 3/2", which crates/cantrip-oracle/build.rs checks the block against.
@@ -474,10 +478,10 @@ def write_scenario(card, what):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if args and " // " in args[0] and find_card(args[0]) is None:
-        # A double-faced card's content file is named for its front face: "Front // Back" means that card.
+        # A double-faced or flip card's content file is named for its front face: "Front // Back" means that card.
         front = args[0].split(" // ")[0]
         printed = scryfall.card(args[0])
-        if find_card(front) is not None or (printed and printed.get("layout") in ("transform", "modal_dfc")):
+        if find_card(front) is not None or (printed and printed.get("layout") in ("transform", "modal_dfc", "flip")):
             args[0] = front
     if "--scenario" in sys.argv:
         found = find_card(args[0]) if args else None
