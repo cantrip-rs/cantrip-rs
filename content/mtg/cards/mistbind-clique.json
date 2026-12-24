@@ -1,0 +1,12 @@
+{
+  "name": "Mistbind Clique",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Faerie Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flash\nFlying\nChampion a Faerie (When this enters, sacrifice it unless you exile another Faerie you control. When this leaves the battlefield, that card returns to the battlefield.)\nWhen a Faerie is championed with this creature, tap all lands target player controls.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

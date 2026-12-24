@@ -417,6 +417,7 @@ mod tests {
             "Ice Magic | {5}{U} | rules text",
             "Kastral, the Windcrested | Whenever one or more Birds you control deal combat damage to a player, choose one | rules text",
             "Lizard, Connors's Curse | Lizard Formula | label",
+            "Mistbind Clique | Champion a Faerie | rules text",
             "Paladin's Arms | Lightbringer and Hero's Shield | label",
             "Quistis Trepe | Blue Magic | label",
             "Red Death, Shipwrecker | Alluring Eyes | label",

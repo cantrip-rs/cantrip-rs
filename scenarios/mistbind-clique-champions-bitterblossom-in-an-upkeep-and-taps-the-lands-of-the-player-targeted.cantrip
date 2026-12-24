@@ -1,0 +1,69 @@
+# Mistbind Clique has flash: Bot1 casts it in Bot2's upkeep. "Champion a Faerie" is any permanent with that type (CR 702.72a), so
+# Bitterblossom, a kindred enchantment, is exiled and the Faerie Rogue token stays. That championed a Faerie with the Clique
+# (CR 702.72c): Bot1 targets Bot3, whose two lands are tapped while its Mox and Bot2's Island are not.
+
+[Bot1 Deck]
+Black Lotus
+Bitterblossom
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mistbind Clique
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Jet
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bitterblossom.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Mox Jet.Cast
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T8 Bot2.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mistbind Clique.Cast
+? Turn = 8
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Choose(Bitterblossom)
+Bot1.Target(Bot3)
+? Exile = Bitterblossom
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Turn = 8
+? Step = Upkeep
+
+[Expect]
+Turn = 8
+Exile = Bitterblossom
+Bot3.Battlefield.Island#1.Tapped = true
+Bot3.Battlefield.Island#2.Tapped = true
+Bot3.Battlefield.Mox Jet.Tapped = false
+Bot2.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Mistbind Clique.Power = 4
