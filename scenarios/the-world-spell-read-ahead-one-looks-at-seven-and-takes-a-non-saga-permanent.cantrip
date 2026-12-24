@@ -60,5 +60,7 @@ Bot1.Choose(Llanowar Elves)
 
 [Expect]
 Bot1.Hand = Llanowar Elves
+Bot1.Revealed = Llanowar Elves
+Bot2.Looked = (absent)
 Bot1.Library.Count = 9
 Bot1.Battlefield.The World Spell.Counters.Lore = 1

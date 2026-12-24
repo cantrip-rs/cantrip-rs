@@ -11,11 +11,11 @@ fn non_saga_permanent_card(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
 }
 
 /// I and II: "Look at the top seven cards of your library. You may reveal a non-Saga permanent card from among them and put it into
-/// your hand. Put the rest on the bottom of your library in a random order." (CR 701.20a, 401.4): the one card chosen, none if the
-/// seven hold none, and the rest on the bottom in a random order whatever is chosen.
+/// your hand. Put the rest on the bottom of your library in a random order." (CR 701.20a, 701.20e, 401.4): only its controller
+/// sees the seven, and only the card taken is revealed; none if the player takes none, and the rest on the bottom in a random order whatever is chosen.
 fn look_at_top_seven(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let rule = select::cards(select::up_to(1)).with(part(&(non_saga_permanent_card as SelectFn), 0, "")).called("non-Saga permanent card");
-    library::reveal_top_select_to_hand_rest_to_bottom_in_random_order(g, item.controller, item.object, 7, rule)?;
+    library::look_at_top_select(g, item.controller, item.object, 7, rule, true, library::Rest::BottomRandom)?;
     Ok(())
 }
 
