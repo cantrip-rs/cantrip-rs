@@ -1,0 +1,30 @@
+# Exemplar of Strength's enters trigger puts three -1/-1 counters on the creature Bot1 chooses, here Exemplar itself: a 4/4 becomes
+# a 1/1 (CR 122.1a). The counters are placed on the one chosen, not on Memnite, which stays a 1/1 with no counters.
+[Bot1 Deck]
+Black Lotus
+Memnite
+Exemplar of Strength
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Exemplar of Strength.Cast
+Bot1.Target(Exemplar of Strength)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Exemplar of Strength.Counters.MinusOneMinusOne = 3
+
+[Expect]
+Bot1.Battlefield.Exemplar of Strength.Power = 1
+Bot1.Battlefield.Exemplar of Strength.Toughness = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

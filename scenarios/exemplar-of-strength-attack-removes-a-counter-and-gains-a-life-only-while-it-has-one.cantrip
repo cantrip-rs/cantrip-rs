@@ -1,0 +1,53 @@
+# Exemplar of Strength attacks four times. Each attack removes one -1/-1 counter and gains Bot1 1 life while it has one; on the
+# fourth attack it has none, so nothing is removed and no life is gained (CR 608.2c). Its power grows with each counter removed,
+# so the damage is 2 + 3 + 4 + 4 = 13.
+[Bot1 Deck]
+Black Lotus
+Exemplar of Strength
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exemplar of Strength.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Exemplar of Strength > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Exemplar of Strength.Counters.MinusOneMinusOne = 2
+? Bot1.Life = 21
+? Bot2.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Exemplar of Strength > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Exemplar of Strength.Counters.MinusOneMinusOne = 1
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Exemplar of Strength > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Exemplar of Strength.Counters.MinusOneMinusOne = (absent)
+? Bot1.Life = 23
+? Bot2.Life = 11
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Exemplar of Strength > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[T9 Bot1.Main2]
+? Bot2.Life = 7
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 7
+Bot1.Battlefield.Exemplar of Strength.Power = 4
