@@ -1,0 +1,51 @@
+# Hulk, Brutal Brawler: "Hulk attacks each combat if able." On turn 5 Hulk can attack and Elvish Mystic can too, so an empty
+# declaration is refused for Hulk's sake alone (CR 508.1d). The declaration of Hulk alone is then legal and deals 4 to Bot2.
+# The Mystic, which may stay home, gets no reason to attack; it attacks nowhere in this script.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Ruby
+Elvish Mystic
+Hulk, Brutal Brawler
+Island
+Forest x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Hulk, Brutal Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Hulk, Brutal Brawler > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Elvish Mystic.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hulk, Brutal Brawler.Counters.PlusOnePlusOne = (absent)

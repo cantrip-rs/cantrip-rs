@@ -1,0 +1,50 @@
+# Hulk, Brutal Brawler: the counter goes on an other creature that is itself attacking. Turn 5 Hulk and Elvish Mystic attack
+# together: the Mystic's counter comes before damage, so it deals 2, and Hulk deals 4: 6 damage (Bot2 20 -> 14).
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Ruby
+Elvish Mystic
+Hulk, Brutal Brawler
+Island
+Forest x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Hulk, Brutal Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hulk, Brutal Brawler > Bot2; Elvish Mystic > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Elvish Mystic.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Elvish Mystic.Power = 2
+Bot1.Battlefield.Hulk, Brutal Brawler.Counters.PlusOnePlusOne = (absent)

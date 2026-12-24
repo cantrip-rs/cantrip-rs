@@ -1,0 +1,54 @@
+# Hulk, Brutal Brawler: "Whenever Hulk attacks, put a +1/+1 counter on each other creature you control." Turn 3 Bot1 pays {2}{G}{G}
+# with Mox Ruby, Mox Emerald and two Forests for Hulk, with Elvish Mystic already out. Turn 5 Hulk attacks alone (4 damage): the
+# Mystic gets one counter (2/2, CR 122.1), Hulk itself gets none, and Bot2's Llanowar Elves gets none (not "you control").
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Ruby
+Elvish Mystic
+Hulk, Brutal Brawler
+Island
+Forest x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Hulk, Brutal Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hulk, Brutal Brawler > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Hulk, Brutal Brawler.Power = 4
+Bot1.Battlefield.Hulk, Brutal Brawler.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Elvish Mystic.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Elvish Mystic.Power = 2
+Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 1

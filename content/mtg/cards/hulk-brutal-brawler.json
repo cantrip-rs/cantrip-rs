@@ -1,0 +1,8 @@
+{
+  "name": "Hulk, Brutal Brawler",
+  "manaCost": "{2}{G}{G}",
+  "type": "Legendary Creature — Gamma Berserker Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Hulk attacks each combat if able.\nWhenever Hulk attacks, put a +1/+1 counter on each other creature you control."
+}
