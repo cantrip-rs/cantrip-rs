@@ -1,0 +1,38 @@
+# Selective Obliteration (CR 105.2b): "it's only the color its controller chose". Bot1 chooses Green; its Watchwolf is green and white, so it
+# is exiled. The colorless Moxen, Sol Ring and Island stay. Sol Ring and Black Lotus pay {3}{C}{C}.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Mox Emerald
+Mox Pearl
+Black Lotus
+Watchwolf
+Selective Obliteration
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Watchwolf.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Selective Obliteration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot2.Colors(Green)
+[T1 Bot1.Main2]
+
+[Expect]
+Exile = Watchwolf
+Bot1.Battlefield = Island; Sol Ring; Mox Emerald; Mox Pearl

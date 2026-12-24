@@ -1,0 +1,61 @@
+# Selective Obliteration (CR 108.3, 105.2): Bot2 owns Llanowar Elves (green); Bot1 steals it with Control Magic on turn 3. Bot1 chooses Blue
+# and Bot2 chooses Green. The green Elves are judged by the color their controller, Bot1, chose, so they are exiled, though their owner
+# chose Green. Moxen are colorless, so Mox Ruby and Mox Sapphire, the Islands, Sol Ring and the Forest stay. Control Magic's
+# {2}{U}{U} is paid by Black Lotus (Color: Blue) and Mox Sapphire; Selective Obliteration's {3}{C}{C} by Sol Ring, Mox Ruby and two Islands.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Sol Ring
+Control Magic
+Island
+Island
+Selective Obliteration
+Island x20
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Selective Obliteration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot2.Colors(Green)
+[Bot1.Main2]
+
+[Expect]
+Exile.Count = 1
+Bot2.Battlefield = Forest
+Bot1.Battlefield.Count = 5
