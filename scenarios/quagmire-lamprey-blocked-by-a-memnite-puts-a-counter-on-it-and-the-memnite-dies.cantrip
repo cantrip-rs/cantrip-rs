@@ -1,0 +1,36 @@
+# Quagmire Lamprey: Bot2's Memnite (1/1) blocks it, and the trigger puts a -1/-1 counter on the Memnite before damage, so it is 0/0 and dies. No damage reaches the Lamprey, which stays a 1/1 with no counter. Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Quagmire Lamprey
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Quagmire Lamprey.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Quagmire Lamprey > Bot2)
+Bot2.Block(Memnite > Quagmire Lamprey)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Quagmire Lamprey.Counters.MinusOneMinusOne = (absent)
