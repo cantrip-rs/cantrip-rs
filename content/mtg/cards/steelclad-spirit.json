@@ -1,0 +1,11 @@
+{
+  "name": "Steelclad Spirit",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Defender\nWhenever an enchantment you control enters, this creature can attack this turn as though it didn't have defender.",
+  "keywords": [
+    "Defender"
+  ]
+}
