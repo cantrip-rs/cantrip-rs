@@ -1,0 +1,8 @@
+{
+  "name": "Constable of the Realm",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Giant Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Renown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 counters on it and it becomes renowned.)\nWhenever one or more +1/+1 counters are put on this creature, exile up to one other target nonland permanent until this creature leaves the battlefield."
+}
