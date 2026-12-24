@@ -1,0 +1,11 @@
+{
+  "name": "Karametra, God of Harvests",
+  "manaCost": "{3}{G}{W}",
+  "type": "Legendary Enchantment Creature — God",
+  "power": 6,
+  "toughness": 7,
+  "oracleText": "Indestructible\nAs long as your devotion to green and white is less than seven, Karametra isn't a creature.\nWhenever you cast a creature spell, you may search your library for a Forest or Plains card, put it onto the battlefield tapped, then shuffle.",
+  "keywords": [
+    "Indestructible"
+  ]
+}
