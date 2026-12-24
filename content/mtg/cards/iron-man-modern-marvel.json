@@ -1,0 +1,11 @@
+{
+  "name": "Iron Man, Modern Marvel",
+  "manaCost": "{2}{U}{U}",
+  "type": "Legendary Artifact Creature — Human Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nOther artifact creatures you control get +1/+1.\nWhenever Iron Man attacks, if you control another artifact creature, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
