@@ -1,0 +1,69 @@
+# Animation Module: "Choose a counter on target permanent or player. Give that permanent or player another counter of
+# that kind." Bot1 has one
+# energy counter (Greenbelt Rampager, whose {E}{E} it can't pay) and one rad counter (Contaminated Drink for X = 1), so
+# it chooses: on turn
+# 3 the rad counter, on turn 5 the energy counter. The rad counters mill only lands, so none is lost.
+
+[Bot1 Deck]
+Animation Module
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Greenbelt Rampager
+Contaminated Drink
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Animation Module.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Greenbelt Rampager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Contaminated Drink.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Rad = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Animation Module.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rad counter)
+? Bot1.Rad = 2
+? Bot1.Energy = 1
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Rad = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Animation Module.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Energy counter)
+
+[Expect]
+Turn = 5
+Bot1.Energy = 2
+Bot1.Rad = 2
+Bot1.Battlefield.Servo Token = (absent)

@@ -1,0 +1,49 @@
+# Animation Module: {3},{T} targets Chronomaton, which already has a counter from its own {1},{T}; the {3} puts one more of the only kind it has
+# (CR 122.1, 608.2d). Bot1 pays {1} for the first trigger, then declines the second. Mana: 4 Moxes, a Plains; 1 + 1 + 3 spent.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Animation Module
+Chronomaton
+Plains
+Plains x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Animation Module.Cast
+Bot1.Hand.Chronomaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Chronomaton.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.PayCost
+Bot1.Battlefield.Animation Module.Activate(Chronomaton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Animation Module.Tapped = true
+Bot1.Battlefield.Chronomaton.Power = 3
+Bot1.Battlefield.Servo Token.Power = 1
