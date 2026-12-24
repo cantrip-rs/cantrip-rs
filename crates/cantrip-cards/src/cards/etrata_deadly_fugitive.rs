@@ -4,12 +4,6 @@ use cantrip_mechanics::triggers::subtype_you_control_deal_combat_damage_to_playe
 use cantrip_mechanics::{choose, effects, lands, statics};
 use cantrip_oracle as oracle;
 
-/// "Face-down creatures you control" (CR 613.1f, 708.2): the face-down permanents under the source's controller's control that
-/// are creatures as the earlier layers made them (a face-down permanent is a 2/2 creature).
-fn face_down_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    q.state().obj(affected).face_down && statics::your_creatures(q, source, affected, so_far)
-}
-
 /// "{2}{U}{B}: Turn this creature face up. If you can't, exile it, then you may cast the exiled card without paying its mana
 /// cost." (CR 701.40b, 701.58, 708.2, 608.2g, 118.9): the creature the ability was activated from, as it is when the ability resolves,
 /// is turned up by its controller. A card that stays face down (a manifested or cloaked instant or sorcery card, which is only
@@ -64,7 +58,7 @@ pub static CARD: CardDef = CardDef {
     )],
     statics: &[static_ability(
         Layer::Ability,
-        face_down_creatures_you_control,
+        statics::face_down_creatures_you_control,
         statics::grant_delayed_ability,
         "Face-down creatures you control have \"{2}{U}{B}: Turn this creature face up. If you can't, exile it, then you may cast the exiled card without paying its mana cost.\"",
     )],
