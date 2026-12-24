@@ -1,0 +1,62 @@
+# Within Range: "When this enchantment enters, create two 1/1 red Warrior creature tokens." The tokens are red 1/1 Warriors with no
+# abilities, and Bot1 passing its turn without attacking drains nobody (the attack trigger needs an attack).
+
+[Bot1 Deck]
+Within Range
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Swamp
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Within Range.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0
+Bot1.Battlefield.Warrior Token#1.Token = true
+Bot1.Battlefield.Warrior Token#1.Power = 1
+Bot1.Battlefield.Warrior Token#1.Toughness = 1
+Bot1.Battlefield.Warrior Token#1.Colors = Red
+Bot1.Battlefield.Warrior Token#1.Types = Creature
+Bot1.Battlefield.Warrior Token#1.Subtypes = Warrior
+Bot1.Battlefield.Warrior Token#2.Colors = Red
+Bot1.Battlefield.Count = 8
