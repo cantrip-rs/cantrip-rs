@@ -1,0 +1,6 @@
+{
+  "name": "Nest of Scarabs",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you put one or more -1/-1 counters on a creature, create that many 1/1 black Insect creature tokens."
+}
