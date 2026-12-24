@@ -1,0 +1,65 @@
+# The copy's 1 damage is noncombat damage dealt this turn (CR 120.2b), so when it is left on the original's target the original deals
+# 3. Bot1 pays casualty 1 with Gray Ogre and leaves the copy on its own Ornithopter (0/2), though Memnite could be chosen: 1 damage and 1 life, then 3 damage and 3
+# life. The Ornithopter dies and Bot1 is at 24.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Gray Ogre
+Ornithopter
+Grisly Sigil
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grisly Sigil.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Modes(Casualty 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot1.Battlefield.Ornithopter.Damage = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot1.Graveyard = Ornithopter; Grisly Sigil; Gray Ogre
+Bot2.Battlefield = Memnite
