@@ -1,0 +1,8 @@
+{
+  "name": "Phyrexian War Beast",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Phyrexian Beast",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature leaves the battlefield, sacrifice a land and this creature deals 1 damage to you."
+}
