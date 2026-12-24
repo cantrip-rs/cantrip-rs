@@ -1222,6 +1222,24 @@ pub static SOLDIER: CardDef = CardDef {
     ..token!(Soldier)
 };
 
+/// The 1/1 white Soldier creature token with lifelink (CR 111.4, 702.15). Merry, Warden of Isengard and Haazda Marshal make it
+/// (`create_a_soldier_with_lifelink`).
+pub static SOLDIER_LIFELINK: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Lifelink]),
+    text: "Lifelink",
+    ..token!(Soldier)
+};
+
+/// "Create a 1/1 white Soldier creature token with lifelink" (CR 111.1): one `SOLDIER_LIFELINK` under the ability's controller.
+/// Merry, Warden of Isengard and Haazda Marshal print it; each lists `tokens::SOLDIER_LIFELINK` in its `EXTRA`.
+pub fn create_a_soldier_with_lifelink(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SOLDIER_LIFELINK, 1).map(drop)
+}
+
 /// The 1/1 colorless Soldier artifact creature token (CR 111.4). Scrapwork Cohort ("When this creature enters, create a 1/1
 /// colorless Soldier artifact creature token") and Platoon Dispenser ("{3}{W}: Create a 1/1 colorless Soldier artifact creature
 /// token") and Third Path Iconoclast make it; each card file lists it in its `EXTRA`.
