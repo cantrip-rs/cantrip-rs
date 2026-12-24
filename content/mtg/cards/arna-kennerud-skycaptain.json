@@ -1,0 +1,12 @@
+{
+  "name": "Arna Kennerüd, Skycaptain",
+  "manaCost": "{2}{W}{U}{B}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, lifelink\nWard—Discard a card.\nWhenever a modified creature you control attacks, double the number of each kind of counter on it. Then for each nontoken permanent attached to it, create a token that's a copy of that permanent attached to that creature.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}

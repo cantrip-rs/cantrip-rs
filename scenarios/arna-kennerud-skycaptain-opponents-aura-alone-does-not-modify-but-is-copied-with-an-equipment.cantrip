@@ -1,0 +1,71 @@
+# An Aura modifies a creature only if the creature's controller controls it (CR 700.9). Bot2 enchants Bot1's Arna Kennerüd with
+# Holy Strength (+1/+2), and on turn 3 Arna attacks unmodified: nothing triggers, and Bot2 goes from 100 (a [Life] line) to 95. On
+# turn 5 Bot1's Bonesplitter (+2/+0) is attached to Arna, so it is modified, and "each nontoken permanent attached to it" is
+# copied whoever controls it: Bot1 gets a Holy Strength token and a Bonesplitter token. Power 4 + 2 x 1 + 2 x 2 = 10: Bot2 is at
+# 85, Bot1 at 35 (lifelink).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Arna Kennerüd, Skycaptain
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Holy Strength
+Island x20
+
+[Life]
+Bot2: 100
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arna Kennerüd, Skycaptain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot1.Battlefield.Arna Kennerüd, Skycaptain)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arna Kennerüd, Skycaptain > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 95
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Arna Kennerüd, Skycaptain)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Arna Kennerüd, Skycaptain > Bot2)
+? Stack.Count = 1
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Arna Kennerüd, Skycaptain.Power = 10
+Bot1.Battlefield.Holy Strength.Token = true
+Bot1.Battlefield.Holy Strength.AttachedTo = Arna Kennerüd, Skycaptain
+Bot2.Battlefield.Holy Strength.Token = (absent)
+Bot1.Battlefield.Bonesplitter#2.Token = true
+Bot2.Life = 85
+Bot1.Life = 35
