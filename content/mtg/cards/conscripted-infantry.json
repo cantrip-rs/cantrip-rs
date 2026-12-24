@@ -1,0 +1,8 @@
+{
+  "name": "Conscripted Infantry",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "When this creature dies, create a 1/1 colorless Soldier artifact creature token."
+}
