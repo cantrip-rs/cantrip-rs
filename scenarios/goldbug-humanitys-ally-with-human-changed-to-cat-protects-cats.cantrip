@@ -1,0 +1,64 @@
+# Artificial Evolution changes Human to Cat in Goldbug's text (CR 612.2). Attacking Savannah Lions, a Cat, take no
+# combat damage from the Grizzly Bears that block them, and Elite Vanguard, a Human, dies to the Bears that block it.
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Elite Vanguard
+Savannah Lions
+Goldbug, Humanity's Ally
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Goldbug, Humanity's Ally.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Goldbug, Humanity's Ally)
+Bot1.Modes(Human)
+Bot1.Modes(Cat)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elite Vanguard; Savannah Lions)
+Bot2.Block(Grizzly Bears#1 > Elite Vanguard; Grizzly Bears#2 > Savannah Lions)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Goldbug, Humanity's Ally.Transformed = (absent)
+? Bot1.Battlefield.Savannah Lions.Damage = 0
+? Bot1.Battlefield.Elite Vanguard = (absent)
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Damage = 0
+Bot1.Graveyard = Elite Vanguard; Artificial Evolution

@@ -1,0 +1,47 @@
+# Turn 3: Goldbug, Scrappy Scout attacks with Savannah Lions, no Human: nothing triggers. Turn 5: Elite Vanguard, a
+# Human, attacks without Goldbug: nothing again. Turn 7: both attack, and Bot1 draws a card and converts Goldbug.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Elite Vanguard
+Savannah Lions
+Goldbug, Humanity's Ally
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Goldbug, Humanity's Ally.Cast(Ability: More Than Meets)
+[T3 Bot1.Main1]
+Bot1.Attack(Goldbug, Scrappy Scout; Savannah Lions)
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Elite Vanguard)
+[T5 Bot1.Main2]
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Goldbug, Scrappy Scout.Transformed = true
+[T7 Bot1.Main1]
+Bot1.Attack(Goldbug, Scrappy Scout; Elite Vanguard)
+[T7 Bot1.DeclareBlockers]
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Goldbug, Humanity's Ally.Transformed = (absent)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Life = 10

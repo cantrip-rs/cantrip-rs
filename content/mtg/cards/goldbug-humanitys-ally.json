@@ -1,0 +1,19 @@
+{
+  "name": "Goldbug, Humanity's Ally",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Artifact Creature — Robot",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "More Than Meets the Eye {W}{U} (You may cast this card converted for {W}{U}.)\nPrevent all combat damage that would be dealt to attacking Humans you control.\nWhenever you cast your second spell each turn, convert Goldbug.",
+  "backFace": {
+    "name": "Goldbug, Scrappy Scout",
+    "colorIndicator": [
+      "Blue",
+      "White"
+    ],
+    "type": "Legendary Artifact — Vehicle",
+    "power": 1,
+    "toughness": 3,
+    "oracleText": "Living metal (During your turn, this Vehicle is also a creature.)\nHuman spells you control can't be countered.\nWhenever Goldbug and at least one Human attack, draw a card and convert Goldbug."
+  }
+}

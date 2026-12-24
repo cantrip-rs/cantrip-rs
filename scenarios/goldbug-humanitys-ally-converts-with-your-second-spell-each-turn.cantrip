@@ -1,0 +1,44 @@
+# Goldbug stays as it is for the first spell Bot1 casts on turn 3 and for the two Bot2 casts on turn 2. Bot1's second
+# spell of turn 3 converts it, and the third does nothing more.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Goldbug, Humanity's Ally
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Goldbug, Humanity's Ally.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goldbug, Humanity's Ally.Transformed = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goldbug, Scrappy Scout.Transformed = true
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Goldbug, Scrappy Scout.Transformed = true
+Bot1.Battlefield.Goldbug, Scrappy Scout.Power = 1
