@@ -374,7 +374,7 @@ fn expire_combat_watchers(cx: &mut Cx) {
 
 /// Who takes the next turn: the most recently created extra turn first (CR 500.7), skipping a player who has left the
 /// game (CR 800.4k), else the next player in turn order.
-fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
+pub(crate) fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
     let mut queue = s.extra_turns.clone();
     let mut taker = None;
     while let Some(t) = queue.pop() {
@@ -430,7 +430,11 @@ fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
         DelayedWhen::NextTurnStep { player, after, .. } => s.turn.active == player && s.player(player).turn_began > after,
         // "Until the end of your next turn" ends with that turn, cleanup step and all (CR 514.2, 611.2a).
         DelayedWhen::ThroughNextTurnOf { player, after } => s.turn.active == player && s.player(player).turn_began > after,
-        DelayedWhen::WhenEvent => s.obj(d.watched()).became.is_some(),
+        // One about a player goes on whatever becomes of its source, until that player has left (CR 603.7c, 800.4a).
+        DelayedWhen::WhenEvent => match d.watched_player() {
+            Some(p) => s.player(p).lost,
+            None => s.obj(d.watched()).became.is_some(),
+        },
         // These exact identities cannot leave again once all have changed zones. A phased-out object retains its
         // identity and remains watched (CR 702.26d); the creating source is independent of the watched group.
         DelayedWhen::AnyOfObjectsLeaves => s.members(d.members).iter().all(|&id| s.obj(id).became.is_some()),

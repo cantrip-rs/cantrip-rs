@@ -2003,9 +2003,9 @@ fn that_mana_spent(cx: &Cx, rider: u32, event: &Event) -> u32 {
 /// Every triggered ability this event triggers (CR 603.2).
 /// Ask the event of the watched object, but ask the creating ability's conditions of its actual source. A "whenever [event] this
 /// turn" ability (`ThisTurn`) made about a player or object (Great Train Heist's "that player") tells its `matches` which, as
-/// the `event_subject` (CR 603.7c).
+/// the `event_subject` (CR 603.7c), and so does a "when [event]" one (`WhenEvent`) made about a player.
 pub(crate) fn delayed_fires(q: &dyn Query, d: &cantrip_state::Delayed, t: &TriggeredDef, asker: &Asker, event: &Event) -> Option<Fired> {
-    let about = if d.when == DelayedWhen::ThisTurn { d.subject } else { Target::None };
+    let about = if d.when == DelayedWhen::ThisTurn || d.watched_player().is_some() { d.subject } else { Target::None };
     let own = crate::resolve::Given { q, earlier: &[], subject: about, slot_player: None, gift: false, x: None, data: [u32::MAX; 2],
         text: d.words.map(|w| (d.watched(), w)), chosen: d.chosen };
     if d.when.watching() {
@@ -2211,9 +2211,11 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                                 // carries (`delayed_trigger_about`) go with it; so is any delayed ability made about one: a step
                                 // beginning is about no object, so a "next combat" ability keeps the creature it was made for.
                                 // One watching an object for the turn, or until a player's next turn, is about what its event
-                                // is about, else that object.
+                                // is about, else that object; and so is a "when [event]" one about a player.
                                 subject: if d.when.watching() {
                                     if fired.subject == Target::None { Target::Object(d.watched()) } else { fired.subject }
+                                } else if d.watched_player().is_some() && fired.subject != Target::None {
+                                    fired.subject
                                 } else if matches!(d.when, DelayedWhen::UntilEvent | DelayedWhen::WhenEvent) || d.subject != Target::None {
                                     d.subject
                                 } else {

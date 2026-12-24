@@ -2971,7 +2971,10 @@ pub enum DelayedWhen {
     /// looks back (CR 603.10a); its source is the spell or the source of the ability that created it, and its controller the
     /// player who controlled that spell or ability (CR 603.7d-e), whoever controls the watched object by then. Being a
     /// triggered ability, it is stopped as any other is (Hushbringer, CR 603.2), and nothing the watched object loses or
-    /// gains changes it (CR 603.7c). Earthbend's "when that land dies or is put into exile, return it" (CR 701.66a).
+    /// gains changes it (CR 603.7c). Earthbend's "when that land dies or is put into exile, return it" (CR 701.66a). One made
+    /// about a player (`Delayed::watched_player`) tells its `matches` which, as the `event_subject`, is about what its event is
+    /// about, and waits whatever becomes of its source: Chancellor of the Annex's "when each opponent casts their first spell
+    /// of the game", one for each opponent.
     WhenEvent,
     /// "When you next [event] this turn" (CR 603.7b): triggers once, the first time its `listens`/`matches` accept an event
     /// this turn, and is then used up; one that never triggers ends with the turn, as `ThisTurn` does. Each is its own
@@ -3059,6 +3062,14 @@ impl Delayed {
         match self.subject {
             Target::Object(id) if self.when == DelayedWhen::WhenEvent || self.when.watching() => id,
             _ => self.source,
+        }
+    }
+
+    /// The player a "when [event]" ability (`DelayedWhen::WhenEvent`) was made about, its `subject`; None for one about an object.
+    pub fn watched_player(&self) -> Option<PlayerId> {
+        match self.subject {
+            Target::Player(p) if self.when == DelayedWhen::WhenEvent => Some(p),
+            _ => None,
         }
     }
 }
