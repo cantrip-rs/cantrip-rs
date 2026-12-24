@@ -1,0 +1,35 @@
+# Silkenfist Fighter (cast turn 1) attacks on turn 3 and Bot2's Birds of Paradise (0 power, so the Fighter survives) blocks it: it becomes blocked, so its own trigger untaps it while it stays in combat, and the Fighter's one damage kills the 1-toughness Birds (CR 509.3c, 701.26b, 510.2).
+[Bot1 Deck]
+Silkenfist Fighter
+Mox Pearl
+Plains
+Plains x20
+[Bot2 Deck]
+Birds of Paradise
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Silkenfist Fighter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Birds of Paradise.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Silkenfist Fighter > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Birds of Paradise > Silkenfist Fighter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Silkenfist Fighter.Tapped = false
+Bot2.Graveyard = Birds of Paradise
