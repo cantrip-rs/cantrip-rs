@@ -1,0 +1,50 @@
+# Neheb, Dreadhorde Champion: "Trample" (CR 702.19c). On turn 3 Neheb (5 power) is blocked by Bot2's Ornithopter (0/2). Two damage is
+# assigned to the blocker and the other three trample over to Bot2, which goes to 17. Without trample nothing reaches the player and
+# the combat damage trigger never happens. Bot1 then discards Ornithopter and Memnite and draws two Islands, as in the other scenario.
+
+[Bot1 Deck]
+Gleemox x4
+Neheb, Dreadhorde Champion
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Neheb, Dreadhorde Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Neheb, Dreadhorde Champion > Bot2)
+Bot2.Block(Ornithopter > Neheb, Dreadhorde Champion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Life = 17
+Bot1.Choose(Ornithopter; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Memnite; Ornithopter
