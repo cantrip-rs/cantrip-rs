@@ -1,0 +1,52 @@
+# Ultra Magnus, Tactician has ward {2} (CR 702.21a). Bot2's first Shock is countered as only one mana is left to pay
+# with; for the second Bot2 pays exactly {2} and 2 damage is dealt.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ultra Magnus, Tactician
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ultra Magnus, Tactician.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ultra Magnus, Tactician)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Decline
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Ultra Magnus, Tactician.Damage = 0
+? Bot2.Graveyard = Shock
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ultra Magnus, Tactician)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.PayCost
+? Bot2.Mana =
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Ultra Magnus, Tactician.Damage = 2
+Bot2.Graveyard = Shock; Shock
