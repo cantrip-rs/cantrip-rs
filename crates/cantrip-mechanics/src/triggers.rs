@@ -3280,6 +3280,26 @@ pub fn multicolored_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> 
 }
 pub const MULTICOLORED_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, multicolored_spell_you_cast);
 
+/// "Whenever you cast a spell that's both [color] and [color]" (CR 603.2, 105.2b, 601.2i): a spell its controller casts that has
+/// both colors, judged on the spell as it stands on the stack once cast. A hybrid spell counts as each of its colors (CR 105.2),
+/// and a spell with a third color still triggers. The two colors are words of this permanent's own text (CR 612.2). Battlegate
+/// Mimic (red and white), Nightsky Mimic (white and black), Shorecrasher Mimic (green and blue) and Woodlurker Mimic (black and
+/// green) print it.
+pub fn you_cast_a_spell_of_both_colors<const A: u8, const B: u8>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. } if *player == me.controller => {
+            let words = q.words(me.source);
+            let colors = q.chars(*spell).colors;
+            if colors.has(words.color(Color::ALL[A as usize])) && colors.has(words.color(Color::ALL[B as usize])) {
+                Fired::PLAIN
+            } else {
+                None
+            }
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever you cast a [subtype] spell" (CR 603.2), `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): its controller's spells
 /// only, judged on the spell as it is on the stack (CR 601.2i), the type read through the words of the source's text
 /// (CR 612). Gev, Scaled Scorch (Lizards) and Madame Hydra (Villains) print it.
