@@ -1,0 +1,73 @@
+# In a game of three, Shredder attacks Bot2 on turn 4 (Bot1's second turn): one token for the other opponent, Bot3, tapped and
+# attacking Bot3, "that player" (CR 508.4, 707.2). Shredder deals five to Bot2 and the token five to Bot3, and each of them, at 15, loses
+# half its life rounded up, eight: 7 each. The token is sacrificed at end of combat.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Shredder, Shadow Master
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shredder, Shadow Master.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Shredder, Shadow Master > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Combat.Attackers = Shredder, Shadow Master > Bot2; Shredder, Shadow Master > Bot3
+? Bot1.Battlefield.Shredder, Shadow Master#2.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 7
+Bot3.Life = 7
+Bot1.Battlefield.Shredder, Shadow Master.Power = 5
+Bot1.Battlefield.Shredder, Shadow Master.Token = (absent)
+Bot1.Battlefield.Shredder, Shadow Master#2 = (absent)
