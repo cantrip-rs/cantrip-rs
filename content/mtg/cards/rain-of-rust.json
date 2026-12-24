@@ -1,0 +1,6 @@
+{
+  "name": "Rain of Rust",
+  "manaCost": "{3}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Destroy target artifact.\n• Destroy target land.\nEntwine {3}{R} (Choose both if you pay the entwine cost.)"
+}

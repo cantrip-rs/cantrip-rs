@@ -1,0 +1,40 @@
+# Land mode alone (CR 700.2): Bot1 pays {3}{R}{R} with two Black Lotuses and destroys Bot2's Forest. Bot2's Memnite, an
+# artifact and no land, is refused as the target and stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rain of Rust
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rain of Rust.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+! Bot1.Target(Memnite)
+Bot1.Target(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Forest
+Bot2.Battlefield = Memnite
