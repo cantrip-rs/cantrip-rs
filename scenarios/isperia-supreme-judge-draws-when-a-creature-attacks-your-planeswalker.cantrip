@@ -1,0 +1,45 @@
+# Isperia, Supreme Judge: "Whenever a creature attacks you or a planeswalker you control, you may draw a card." Bot2's
+# Memnite attacks Liliana of the Veil, which Bot1 controls: the ability triggers and Bot1 draws (library 13 -> 12 on
+# turn 3 -> 11). Liliana goes from loyalty 3 to 2.
+
+[Bot1 Deck]
+Black Lotus x3
+Isperia, Supreme Judge
+Liliana of the Veil
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Isperia, Supreme Judge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Liliana of the Veil)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Library.Count = 11
+Bot1.Life = 20
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
