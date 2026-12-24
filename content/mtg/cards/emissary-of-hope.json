@@ -1,0 +1,11 @@
+{
+  "name": "Emissary of Hope",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, you gain 1 life for each artifact that player controls.",
+  "keywords": [
+    "Flying"
+  ]
+}
