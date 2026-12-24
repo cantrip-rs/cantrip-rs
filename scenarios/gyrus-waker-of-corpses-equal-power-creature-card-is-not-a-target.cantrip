@@ -1,0 +1,100 @@
+# Gyrus, Waker of Corpses is cast with X = 0 for {B}{R}{G}, paid with three Moxes, so it enters with three +1/+1 counters: a 3/3 (CR
+# 614.1c, 601.2h). Two Llanowar Elves (power 1) and Rogue Refiner (a 3/2, power 3) are in Bot1's graveyard, each shocked. "Lesser
+# power" is strictly less (CR 115.1): the Refiner has the same power as Gyrus, so it is not a legal target, but the two Elves are,
+# so the target question is asked. It is refused the Refiner by name. On turn 9 Gyrus attacks Bot2 and deals its three: Bot2 is at 17.
+# The "you may" declines by default, so nothing is exiled and the Refiner stays in the graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Llanowar Elves
+Shock
+Llanowar Elves
+Shock
+Rogue Refiner
+Shock
+Gyrus, Waker of Corpses
+Island x20
+
+[Bot2 Deck]
+Island x20
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rogue Refiner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Rogue Refiner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gyrus, Waker of Corpses.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gyrus, Waker of Corpses.Counters.PlusOnePlusOne = 3
+[T7 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Gyrus, Waker of Corpses > Bot2)
+! Bot1.Target(Rogue Refiner)
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Gyrus, Waker of Corpses.Power = 3
+Bot1.Battlefield.Gyrus, Waker of Corpses.Counters.PlusOnePlusOne = 3
+Exile =
