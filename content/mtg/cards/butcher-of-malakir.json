@@ -1,0 +1,11 @@
+{
+  "name": "Butcher of Malakir",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Vampire Warrior",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature or another creature you control dies, each opponent sacrifices a creature of their choice.",
+  "keywords": [
+    "Flying"
+  ]
+}

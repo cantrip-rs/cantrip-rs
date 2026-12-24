@@ -1,0 +1,98 @@
+# Butcher of Malakir with Memnite, both dying to one Pyroclasm: Lightning Bolt (in response) puts 3 on the Butcher, then the
+# Pyroclasm's 2 kills it (5 damage on 4 toughness) alongside Memnite. Two triggers, each opponent sacrifices one creature of
+# their choice per trigger: Bot2 and Bot3 each sacrifice two Phyrexian Walkers (Bot2 has two, Bot3 has three). Bot2's
+# Ornithopter and Bot3's Ornithopter die to the Pyroclasm too, which is no trigger ("you control").
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Mox Jet
+Black Lotus
+Butcher of Malakir
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Pyroclasm
+Lightning Bolt
+Mountain
+Phyrexian Walker
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Phyrexian Walker
+Phyrexian Walker
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Phyrexian Walker.Cast
+Bot3.Hand.Phyrexian Walker.Cast
+Bot3.Hand.Phyrexian Walker.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Butcher of Malakir.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Hand.Lightning Bolt.Cast(Butcher of Malakir)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Choose(Phyrexian Walker)
+Bot3.Choose(Phyrexian Walker)
+Bot1.Pass
+Bot3.Choose(Phyrexian Walker)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Butcher of Malakir; Memnite; Black Lotus
+Bot2.Battlefield = Mountain; Mox Jet; Mox Ruby
+Bot3.Battlefield = Phyrexian Walker
+Bot2.Graveyard = Phyrexian Walker; Phyrexian Walker; Ornithopter; Pyroclasm; Lightning Bolt
+Bot3.Graveyard = Phyrexian Walker; Phyrexian Walker; Ornithopter
