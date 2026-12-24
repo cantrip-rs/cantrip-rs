@@ -1,0 +1,47 @@
+# The second mode alone, for {1}{B}: Bot1 can't pay more life than it has (21 of 20). It pays 4 and looks at the top
+# four cards, must take one of them, the Memnite, and exiles the other three; the next card stays on top of its library.
+# Its creature is not sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Plunge into Darkness
+Island x4
+Lightning Bolt
+Memnite
+Craw Wurm
+Hill Giant
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plunge into Darkness.Cast
+Bot1.Modes(Cast without)
+! Bot1.Modes(1; 2)
+Bot1.Modes(2)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Number(21)
+Bot1.Number(4)
+! Bot1.Choose()
+! Bot1.Choose(Plains)
+Bot1.Choose(Memnite)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Life = 16
+Bot1.Looked = Lightning Bolt; Memnite; Craw Wurm; Hill Giant
+Bot1.Hand = Island; Island; Island; Island; Memnite
+Exile = Lightning Bolt; Craw Wurm; Hill Giant
+Bot1.Library.Count = 11
+Bot1.Battlefield = Ornithopter
