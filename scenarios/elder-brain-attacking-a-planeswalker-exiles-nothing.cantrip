@@ -1,0 +1,63 @@
+# Elder Brain: "Whenever this creature attacks a player" (CR 508.1, 508.5). Bot2 casts Jace, the Mind Sculptor on turn 2 (Black Lotus
+# and Mox Sapphire pay for it). Elder Brain is cast on turn 3 with seven Gleemox and attacks Jace on turn 5: the trigger does not
+# fire, so no card is exiled and Bot2 keeps its hand. Jace (3 loyalty) takes 6 damage and dies; Bot2 stays at 20.
+
+[Bot1 Deck]
+Gleemox x7
+Elder Brain
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Jace, the Mind Sculptor
+Forest x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Jace, the Mind Sculptor.Counters.Loyalty = 3
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Elder Brain.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Elder Brain > Jace, the Mind Sculptor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Exile.Count = 0
+Bot2.Graveyard = Jace, the Mind Sculptor; Black Lotus

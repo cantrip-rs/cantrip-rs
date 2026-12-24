@@ -1,0 +1,11 @@
+{
+  "name": "Elder Brain",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Horror",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Menace\nWhenever this creature attacks a player, exile all cards from that player's hand, then they draw that many cards. You may play lands and cast spells from among the exiled cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though it were mana of any color to cast it.",
+  "keywords": [
+    "Menace"
+  ]
+}
