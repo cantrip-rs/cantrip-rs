@@ -1,0 +1,35 @@
+# Deep-Slumber Titan: "This creature enters tapped." and "This creature doesn't untap during your untap step." Two Black Lotuses
+# pay {2}{R}{R}; the Titan enters tapped (CR 614.1d) and is still tapped at Bot1's turn-3 untap step (CR 502.3).
+
+[Bot1 Deck]
+Black Lotus x2
+Deep-Slumber Titan
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Deep-Slumber Titan.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deep-Slumber Titan.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Deep-Slumber Titan.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Deep-Slumber Titan.Tapped = true
+Bot2.Life = 20

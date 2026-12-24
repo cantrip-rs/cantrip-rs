@@ -1,0 +1,8 @@
+{
+  "name": "Deep-Slumber Titan",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Giant Warrior",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "This creature enters tapped.\nThis creature doesn't untap during your untap step.\nWhenever this creature is dealt damage, untap it."
+}
