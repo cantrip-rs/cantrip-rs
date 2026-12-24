@@ -1,0 +1,6 @@
+{
+  "name": "Liliana's Caress",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent discards a card, that player loses 2 life."
+}
