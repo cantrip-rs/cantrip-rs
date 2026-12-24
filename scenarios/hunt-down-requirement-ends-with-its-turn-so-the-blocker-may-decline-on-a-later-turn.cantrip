@@ -1,0 +1,45 @@
+# Hunt Down (CR 509.1c, 611.2a): the block requirement is "this turn" only. The turn-3 setup is as in the sibling scenario; on turn 5 Bot1
+# attacks with the Elves again and Bot2's Ornithopter may decline the block (Count: 0 is accepted), so Bot2 takes the Elves' 1 damage.
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Hunt Down
+Forest x20
+[Bot2 Deck]
+Ornithopter
+Forest x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Hunt Down.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot2.Block(Ornithopter > Llanowar Elves)
+[T3 Bot1.Main2]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot2.Block(Count: 0)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Hunt Down

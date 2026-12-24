@@ -1,0 +1,6 @@
+{
+  "name": "Hunt Down",
+  "manaCost": "{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature blocks target creature this turn if able."
+}
