@@ -1,0 +1,47 @@
+# Rhox Maulers: trample and "Renown 2" (CR 702.19, 702.112a). On turn 3 Bot2's Ornithopter blocks it: 2 of its 4 damage kill
+# the Ornithopter, the other 2 are dealt to Bot2, so its renown triggers and puts two +1/+1 counters on it. On turn 5 the 6/6
+# deals 6 and gets no more.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Rhox Maulers
+Forest x16
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rhox Maulers.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Rhox Maulers > Bot2)
+Bot2.Block(Ornithopter > Rhox Maulers)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot2.Graveyard = Ornithopter
+? Bot1.Battlefield.Rhox Maulers.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Rhox Maulers.Renowned = true
+[T5 Bot1.Main1]
+Bot1.Attack(Rhox Maulers > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 12
+Bot1.Battlefield.Rhox Maulers.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Rhox Maulers.Power = 6
+Bot1.Battlefield.Rhox Maulers.Toughness = 6
