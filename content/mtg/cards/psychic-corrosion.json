@@ -1,0 +1,6 @@
+{
+  "name": "Psychic Corrosion",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you draw a card, each opponent mills two cards."
+}
