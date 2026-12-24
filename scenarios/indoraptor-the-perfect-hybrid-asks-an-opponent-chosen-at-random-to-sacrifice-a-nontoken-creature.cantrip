@@ -1,0 +1,89 @@
+# Indoraptor, the Perfect Hybrid in a three-player game. Shock dealt Bot2 2 damage, so it enters with two +1/+1 counters
+# (CR 702.54b). Enrage: Shock deals it 2, and the die (2) chooses Bot3, who may not sacrifice a Goblin token, and
+# sacrifices Memnite, not Ornithopter. A second Shock kills it; the die (1) chooses Bot2, who keeps their Memnite and is
+# dealt 5, its power as it last existed (CR 608.2h).
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Shock x3
+Indoraptor, the Perfect Hybrid
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Gleemox x2
+Memnite
+Ornithopter
+Dragon Fodder
+Island x20
+
+[Dice]
+2
+1
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Battlefield.Gleemox.Activate(Color: Red)
+Bot3.Battlefield.Gleemox.Activate(Color: Red)
+Bot3.Hand.Dragon Fodder.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Indoraptor, the Perfect Hybrid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Indoraptor, the Perfect Hybrid.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Indoraptor, the Perfect Hybrid.Power = 5
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Indoraptor, the Perfect Hybrid)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot3.Choose(Goblin Token)
+! Bot3.Choose(Memnite; Ornithopter)
+Bot3.Choose(Memnite)
+? Bot3.Life = 20
+? Bot3.Graveyard = Memnite; Dragon Fodder
+? Stack.Count = 0
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Indoraptor, the Perfect Hybrid)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Indoraptor, the Perfect Hybrid = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose()
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 13
+Bot3.Life = 20
+Bot2.Battlefield.Memnite.Power = 1
