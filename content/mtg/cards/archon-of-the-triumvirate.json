@@ -1,0 +1,11 @@
+{
+  "name": "Archon of the Triumvirate",
+  "manaCost": "{5}{W}{U}",
+  "type": "Creature — Archon",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever this creature attacks, detain up to two target nonland permanents your opponents control. (Until your next turn, those permanents can't attack or block and their activated abilities can't be activated.)",
+  "keywords": [
+    "Flying"
+  ]
+}
