@@ -1,17 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{effects, source_is_untapped, triggers};
 use cantrip_oracle as oracle;
-
-/// The intervening condition is checked at the step and on resolution, using the source's last status if it left (CR 603.4, 608.2h).
-fn this_is_untapped(q: &dyn Query, asker: &Asker) -> bool {
-    !q.obj(asker.source).tapped
-}
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when(EventMask::STEP_BEGAN, triggers::each_players_draw_step),
         effects::that_player_draws_an_additional_card,
         "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.",
-    ).condition(this_is_untapped)],
+    ).condition(source_is_untapped)],
     ..oracle::HOWLING_MINE
 };
