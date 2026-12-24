@@ -1,0 +1,42 @@
+# Each card of "draw three cards" is drawn on its own (the ruling, 2022-10-07). With one card left in the library Bot1's Ancestral
+# Recall draws it, and then returns Memnite and Grizzly Bears for the second and third cards.
+
+[Bot1 Deck]
+Black Lotus
+Out of the Tombs
+Ancestral Recall
+Island x4
+Memnite
+Grizzly Bears
+Swamp
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Out of the Tombs.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 1
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Turn = 3
+Result = InProgress
+Bot1.Hand = Island; Island; Island; Mountain; Swamp
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Ancestral Recall; Black Lotus
