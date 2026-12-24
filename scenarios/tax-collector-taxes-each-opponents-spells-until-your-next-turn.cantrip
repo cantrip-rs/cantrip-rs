@@ -1,0 +1,81 @@
+# Tax Collector in a game of three, choosing Tax: until Bot1's next turn each opponent's spells cost {1} more (CR
+# 601.2f). Two Moxen without white can't pay for the Collector. On turn 2 Bot2's Mox Sapphire needs {1}; Bot1's own
+# Swords to Plowshares still costs just {W}, and exiles the Collector, which changes nothing. On turn 3 Bot3's
+# Ornithopter needs {1}, and Bot2, with one Mox untapped, can't pay for Unsummon. On turn 4, Bot1's, it can.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Plains
+Tax Collector
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Unsummon
+Island x20
+
+[Bot3 Deck]
+Mountain
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Tax Collector.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tax Collector.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+! Bot2.Hand.Mox Sapphire.Cast(Mana: short)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mox Sapphire.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Tax Collector)
+? Bot1.Mana =
+[T3 Bot3.Main1]
+? Bot1.Life = 22
+! Bot3.Hand.Ornithopter.Cast(Mana: short)
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Ornithopter.Cast
+? Bot3.Mana =
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot2.Hand.Unsummon.Cast(Bot3.Battlefield.Ornithopter; Mana: short)
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot3.Battlefield.Ornithopter)
+? Bot2.Mana =
+? Step = Upkeep
+
+[Expect]
+Turn = 4
+Bot3.Battlefield = Mountain
+Bot2.Graveyard = Unsummon
