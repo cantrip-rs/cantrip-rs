@@ -1,0 +1,44 @@
+# Academy Raider (1/1, intimidate): "Whenever this creature deals combat damage to a player, you may discard a card. If you do,
+# draw a card." Cast on turn 1 with three Moxen (Ruby, Sapphire, Pearl), attacks on turn 3 and nothing blocks it: 1 damage to
+# Bot2, then the Plains is chosen for the "you may discard a card" and, discarded, one card is drawn (CR 510.2, 603.2, 701.9, 121.1).
+# Hand: 7 - 3 Moxen - Raider = 3 (Plains, Swamp, Mountain); turn-3 draw Island = 4; discard Plains = 3; draw = 4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Academy Raider
+Plains
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Academy Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Academy Raider > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Plains

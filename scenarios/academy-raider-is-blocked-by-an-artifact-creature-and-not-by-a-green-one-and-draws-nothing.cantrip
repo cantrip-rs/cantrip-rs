@@ -1,0 +1,58 @@
+# Academy Raider has intimidate (CR 702.13b): it can't be blocked except by artifact creatures and/or creatures that share a color
+# with it (red). Bot2's Grizzly Bears (green, not an artifact) is refused as its blocker; Ornithopter (a colorless artifact
+# creature, 0/2 flying) may block it. Blocked, the Raider deals its 1 damage to the Ornithopter, not to Bot2, so no
+# combat damage to a player and no trigger: nothing is drawn or discarded (CR 510.1, 603.2).
+# Bot2's Black Lotus makes {G} for the Bears on turn 2; the Ornithopter costs nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Academy Raider
+Plains
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Academy Raider.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Academy Raider > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Academy Raider)
+Bot2.Block(Ornithopter > Academy Raider)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 0
+Bot2.Battlefield.Ornithopter.Damage = 1
