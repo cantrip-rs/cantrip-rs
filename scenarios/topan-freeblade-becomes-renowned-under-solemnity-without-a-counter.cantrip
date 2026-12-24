@@ -1,0 +1,45 @@
+# Solemnity keeps counters off creatures, but "it becomes renowned" is an instruction of its own (CR 702.112a, 101.3): on turn
+# 3 Topan Freeblade gets no counter and is renowned all the same, so on turn 5 its combat damage triggers nothing.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Topan Freeblade
+Black Lotus
+Solemnity
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Topan Freeblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Topan Freeblade > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Topan Freeblade.Renowned = true
+? Bot1.Battlefield.Topan Freeblade.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Topan Freeblade > Bot2)
+[T5 Bot1.CombatDamage]
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Bot1.Battlefield.Topan Freeblade.Renowned = true
+Bot1.Battlefield.Topan Freeblade.Counters.PlusOnePlusOne = (absent)

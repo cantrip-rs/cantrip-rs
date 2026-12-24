@@ -1,0 +1,46 @@
+# Topan Freeblade: "Renown 1" (CR 702.112a). On turn 3 it deals 2 combat damage to Bot2 and its ability triggers: it gets a
+# +1/+1 counter and becomes renowned. On turn 5 it deals 3, and as it is renowned nothing triggers (the intervening "if", CR
+# 603.4): it still has one counter. Vigilance: it is untapped after each attack.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Topan Freeblade
+Plains x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Topan Freeblade.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Topan Freeblade.Renowned = (absent)
+Bot1.Attack(Topan Freeblade > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 18
+? Stack.Count = 1
+? Bot1.Battlefield.Topan Freeblade.Renowned = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Topan Freeblade.Renowned = true
+? Bot1.Battlefield.Topan Freeblade.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Topan Freeblade.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Attack(Topan Freeblade > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 15
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot1.Battlefield.Topan Freeblade.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Topan Freeblade.Power = 3
+Bot1.Battlefield.Topan Freeblade.Toughness = 3
+Bot1.Battlefield.Topan Freeblade.Renowned = true
+Bot1.Battlefield.Topan Freeblade.Tapped = false

@@ -1,0 +1,51 @@
+# Renown watches combat damage to a player alone (the 2015-06-22 ruling). On turn 3 Topan Freeblade deals 2 combat damage to
+# Bot2's Jace, the Mind Sculptor (3 loyalty, 1 left) and on turn 5 to the Ornithopter that blocks it: nothing triggers either
+# time. On turn 7 it is unblocked, deals damage to Bot2 and becomes renowned.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Topan Freeblade
+Plains x17
+
+[Bot2 Deck]
+Island
+Ornithopter
+Black Lotus
+Jace, the Mind Sculptor
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Topan Freeblade.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Topan Freeblade > Jace, the Mind Sculptor)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 0
+? Bot2.Battlefield.Jace, the Mind Sculptor.Counters.Loyalty = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Topan Freeblade > Bot2)
+Bot2.Block(Ornithopter > Topan Freeblade)
+[T5 Bot1.CombatDamage]
+? Stack.Count = 0
+? Bot1.Battlefield.Topan Freeblade.Renowned = (absent)
+[T7 Bot1.Main1]
+Bot1.Attack(Topan Freeblade > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter; Black Lotus
+Bot1.Battlefield.Topan Freeblade.Renowned = true
+Bot1.Battlefield.Topan Freeblade.Counters.PlusOnePlusOne = 1
