@@ -1,0 +1,50 @@
+# Entwine {2}: {5}{U}{U} and {2} are the nine mana of three Black Lotuses. Each of the three players shuffles their hand
+# and graveyard into their library, then each draws seven cards (CR 702.42b). Only Temporal Cascade itself, still on the
+# stack as it resolved, is in Bot1's graveyard afterwards (CR 608.2n).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Temporal Cascade
+Island x3
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x6
+Island x20
+
+[Bot3 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Temporal Cascade.Cast
+Bot1.Modes(Entwine {2})
+Bot1.Modes(1; 2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Temporal Cascade
+Bot1.Hand.Count = 7
+Bot1.Library.Count = 19
+Bot2.Graveyard.Count = 0
+Bot2.Hand.Count = 7
+Bot2.Library.Count = 20
+Bot3.Hand.Count = 7
+Bot3.Library.Count = 20

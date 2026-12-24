@@ -1,0 +1,6 @@
+{
+  "name": "Temporal Cascade",
+  "manaCost": "{5}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Each player shuffles their hand and graveyard into their library.\n• Each player draws seven cards.\nEntwine {2} (Choose both if you pay the entwine cost.)"
+}
