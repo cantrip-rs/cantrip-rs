@@ -1,0 +1,67 @@
+# Xira, the Golden Sting: "When that creature dies, if it has an egg counter on it, draw a card and create a 1/1 black
+# Insect creature token with flying." Xira's attack puts the egg counter on Savannah Lions, Vampire Hexmage removes it,
+# and Lightning Bolt kills Savannah Lions: it had no egg counter as it died, so nothing triggers (CR 603.4, 603.10a) and
+# no card is drawn (library 12).
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Ruby
+Mox Emerald
+Xira, the Golden Sting
+Black Lotus
+Vampire Hexmage
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Xira, the Golden Sting.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Xira, the Golden Sting > Bot2)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Savannah Lions.Counters.Egg = 1
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Counters.Egg = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Savannah Lions
+? Stack.Count = 0
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Plains; Xira, the Golden Sting
