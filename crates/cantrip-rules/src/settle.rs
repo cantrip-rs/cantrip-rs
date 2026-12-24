@@ -2637,6 +2637,16 @@ pub(crate) fn expire_step_deadlines(cx: &mut Cx, step: Step) {
 
 /// A step has begun: its "at the beginning of" abilities trigger, and so do the delayed abilities waiting for it,
 /// which are used up (CR 603.7c) unless they wait for each such step for the rest of the game.
+/// Whether a delayed triggered ability whose step begins triggers (CR 603.4): its intervening "if", asked as the event-based
+/// ones' is (`delayed_fires`) - of its source, by its controller, in the words of the text that created it - and told the
+/// object or player it is about (`Query::event_subject`).
+fn delayed_step_triggers(cx: &Cx, d: &cantrip_state::Delayed) -> bool {
+    let AbilityDef::Triggered(TriggeredDef { condition: Some(condition), .. }) = cx.cards().ability(d.ability) else { return true };
+    let asker = Asker { asks: Asking::Ability(AbilityInstance::new(d.ability, d.acquired)), source: d.source, controller: d.controller, by: delayed_link(cx, d) };
+    let worded = crate::resolve::Given::worded(cx, d.words.map(|w| (d.source, w)));
+    condition(&crate::resolve::Given { subject: d.subject, chosen: d.chosen, ..worded }, &asker)
+}
+
 pub fn step_began(cx: &mut Cx, step: Step) {
     let active = cx.s().turn.active;
     expire_step_deadlines(cx, step);
@@ -2674,7 +2684,9 @@ pub fn step_began(cx: &mut Cx, step: Step) {
             } else {
                 at += 1;
             }
-            cx.st().trigger_push(PendingTrigger { cause: None, event_amount: None, source: d.source, ability: d.ability, controller: d.controller, subject: d.subject, data: [0; 2], members: d.members, count: None, since: Some(d.since), acquired: d.acquired, instance: d.acquired, words: d.words, chosen: d.chosen });
+            if delayed_step_triggers(cx, &d) {
+                cx.st().trigger_push(PendingTrigger { cause: None, event_amount: None, source: d.source, ability: d.ability, controller: d.controller, subject: d.subject, data: [0; 2], members: d.members, count: None, since: Some(d.since), acquired: d.acquired, instance: d.acquired, words: d.words, chosen: d.chosen });
+            }
         } else {
             at += 1;
         }
@@ -2684,11 +2696,13 @@ pub fn step_began(cx: &mut Cx, step: Step) {
     cx.emit(Event::StepBegan { step });
 }
 
-/// Whether a triggered ability's intervening "if" still holds as it resolves (CR 603.4).
+/// Whether a triggered ability's intervening "if" still holds as it resolves (CR 603.4), told what the ability is about and the
+/// value it carries as it was as it triggered.
 pub fn still_holds(cx: &Cx, item: &StackItem) -> bool {
     match cx.cards().ability(item.ability) {
         AbilityDef::Triggered(TriggeredDef { condition: Some(condition), .. }) => {
-            condition(cx, &Asker { asks: Asking::Ability(item.asked()), source: item.object, controller: item.controller, by: cx.link_of(item) })
+            let given = crate::resolve::Given { subject: item.subject, ..crate::resolve::as_item(cx, item) };
+            condition(&given, &Asker { asks: Asking::Ability(item.asked()), source: item.object, controller: item.controller, by: cx.link_of(item) })
         }
         _ => true,
     }

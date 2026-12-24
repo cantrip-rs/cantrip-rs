@@ -886,8 +886,9 @@ pub trait Query {
     }
 
     /// The subject of the event a triggered ability triggered on (`Fired::subject`), for the filter of its targets: "target
-    /// planeswalker that player controls", where the player is the one the damage was dealt to (CR 603.3d). `Target::None`
-    /// outside a trigger's target filter.
+    /// planeswalker that player controls", where the player is the one the damage was dealt to (CR 603.3d). For the
+    /// intervening "if" of a delayed ability of a step ("if you haven't played it", CR 603.4), what the ability is about
+    /// (`Delayed::subject`), as it would trigger and as it resolves. `Target::None` elsewhere.
     fn event_subject(&self) -> Target {
         Target::None
     }
