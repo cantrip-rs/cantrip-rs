@@ -1,0 +1,52 @@
+# Dormant Gomazoa: "Whenever you become the target of a spell": an ability is not a spell (CR 113.1a, 115.1). On turn 2 Bot2's
+# Blasting Station deals 1 damage to Bot1 with its activated ability. Nothing triggers, Bot1 is not asked, and the Gomazoa stays tapped.
+
+[Bot1 Deck]
+Black Lotus
+Dormant Gomazoa
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Blasting Station
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dormant Gomazoa.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Blasting Station.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Blasting Station.Activate(Bot1)
+Bot2.Choose(Ornithopter)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Dormant Gomazoa.Tapped = true
