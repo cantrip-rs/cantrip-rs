@@ -2347,9 +2347,13 @@ pub fn you_play_a_land(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired
 
 /// "Whenever you play a card" (CR 701.18b, 603.2): "to play a card means to play that card as a land or to cast that card as
 /// a spell, whichever is appropriate", so a land its controller played (`you_play_a_land`) or a spell they cast
-/// (`you_cast_a_spell`). Recycle and Null Profusion print it exactly.
+/// (`you_cast_a_spell`) that is a card: a copy of a card cast as a spell is none (CR 108.2, 707.12; the rulings). Recycle and
+/// Null Profusion print it exactly.
 pub fn you_play_a_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    you_play_a_land(q, me, event).or_else(|| you_cast_a_spell(q, me, event))
+    match event {
+        Event::SpellCast { spell, .. } if !q.obj(*spell).is_card() => None,
+        _ => you_play_a_land(q, me, event).or_else(|| you_cast_a_spell(q, me, event)),
+    }
 }
 
 /// "Whenever an opponent plays a land" (`land_played_by`; CR 102.2): played by an opponent of the ability's controller. The
