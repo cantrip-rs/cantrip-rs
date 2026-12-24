@@ -1,0 +1,59 @@
+# Wail of the Nim entwined, with no creature left to regenerate: Bot2 answers with Lightning Bolt on Bot1's only creature, Memnite. The spell
+# has no target, so it resolves all the same, and its second mode deals 1 damage to Ornithopter, which survives, and to each player.
+
+[Bot1 Deck]
+Memnite
+Wail of the Nim
+Black Lotus
+Swamp x20
+[Bot2 Deck]
+Ornithopter
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wail of the Nim.Cast
+Bot1.Modes(Entwine {B})
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 1
