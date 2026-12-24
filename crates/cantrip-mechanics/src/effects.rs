@@ -2814,6 +2814,17 @@ pub fn exile_target_then_return_with_a_plus_one_counter(g: &mut dyn Game, item: 
     Ok(())
 }
 
+/// "You may untap this [permanent]", asked as the ability resolves (CR 608.2d, 701.26): a question the controller answers yes or
+/// no, and a yes untaps the source. Nothing is asked while it can't be untapped - already untapped, or gone. Nettle
+/// Sentinel and Merrow Levitator print it.
+pub fn may_untap_this_if_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    static QUESTION: Question = Question::new("Untap", "untap it?", "", "Untap", "Leave it tapped");
+    if g.can_untap(item.object) && ask_may(g, item.controller, item.object, Purpose::Ask(&QUESTION))? {
+        g.untap(item.object);
+    }
+    Ok(())
+}
+
 /// "You may pay [cost]. If you do, untap this [permanent]" (CR 608.2c, 701.26).
 /// Brass Man and Mana Vault print this; the payment is offered even if the source has left.
 pub fn may_pay_to_untap_self(g: &mut dyn Game, item: &StackItem, payment: Cost) -> Result<(), Suspend> {
