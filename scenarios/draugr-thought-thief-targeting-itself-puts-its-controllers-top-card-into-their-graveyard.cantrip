@@ -1,0 +1,46 @@
+# Draugr Thought-Thief's enters trigger targets Bot1, its own controller: Bot1 looks at Bot1's top card, Lightning Bolt (Bot1's turn-3 draw took
+# a Forest), and accepts the may, so the Bolt goes to Bot1's graveyard and Grizzly Bears becomes the top card (CR 701.20a, 115.1).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Plains
+Draugr Thought-Thief
+Forest
+Forest
+Forest
+Forest
+Lightning Bolt
+Grizzly Bears
+
+[Bot2 Deck]
+Forest x7
+Lightning Bolt
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Draugr Thought-Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Result = InProgress
+Bot1.Looked = Lightning Bolt
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Top = Grizzly Bears
+Bot1.Library.Count = 1
