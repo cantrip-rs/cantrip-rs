@@ -1,0 +1,39 @@
+# Traumatize: "Target player mills half their library, rounded down." Cast on Bot2 on turn 1, paid for with Mox Sapphire, Black Lotus
+# (three blue) and Mox Jet: {3}{U}{U} exactly. Bot2's library of 13 loses 13 / 2 = 6 (rounded down, not 7) and keeps 7. The Moxen tap
+# for mana and stay on the battlefield; Black Lotus is sacrificed. Bot1's graveyard holds the Lotus and Traumatize: two cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Traumatize
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Traumatize.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Library.Count = 7
+Bot2.Graveyard.Count = 6
+Bot1.Library.Count = 13
+Bot1.Graveyard.Count = 2
