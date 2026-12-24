@@ -60,6 +60,14 @@ pub fn you_cast_it_from_your_hand(q: &dyn Query, id: ObjectId, player: PlayerId)
     cast_of(q, id).is_some_and(|cast| cast.player == player && from_your_hand(q, &cast, player))
 }
 
+/// "When this creature enters, if you cast it from your hand, ..." (CR 603.4, 601.2a, 109.5) as a triggered ability's `condition`, asked as
+/// it triggers and again as it resolves: `you_cast_it_from_your_hand` of the ability's source and controller. One put onto the
+/// battlefield without being cast or cast from the command zone does nothing; a Clone cast from your hand as a copy of it was cast so,
+/// and its copy of the ability does it (Wakening Sun's Avatar's rulings). Wakening Sun's Avatar and Radiant Performer print it.
+pub fn if_you_cast_it_from_your_hand(q: &dyn Query, asker: &Asker) -> bool {
+    you_cast_it_from_your_hand(q, asker.source, asker.controller)
+}
+
 /// "If you've cast two or more spells this turn" (CR 601.2i): whether `player` has cast at least two spells this turn, whichever
 /// zone they were cast from and however they ended up (a countered spell, or one still on the stack, was cast; a copy is not, CR
 /// 707.10). A permanent spell that has since entered counts, so a creature that was itself the second spell cast sees that. Loan
