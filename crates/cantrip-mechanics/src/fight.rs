@@ -56,12 +56,20 @@ const THIS_MAY_FIGHT: Question = Question::new("Fight", "have {source} fight tha
 
 /// "You may have [this creature] fight [that creature]" (CR 701.14a-b, 608.2d): the source's controller chooses as the ability
 /// resolves, and only on a yes do the source and `prey` fight; the fight does nothing unless both are still creatures on the
-/// battlefield (CR 701.14b). Affectionate Indrik and Kraul Harpooner print it.
+/// battlefield (CR 701.14b). Kraul Harpooner and Skophos Maze-Warden print it about a creature found another way.
 pub fn may_have_this_fight(g: &mut dyn Game, item: &StackItem, prey: ObjectId) -> Result<(), Suspend> {
     if crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&THIS_MAY_FIGHT))? {
         g.fight(item.object, prey);
     }
     Ok(())
+}
+
+/// "[When this creature enters,] you may have it fight [another] target creature [you don't control]" (CR 701.14a-b, 608.2b, 608.2d): the
+/// target is chosen as the ability goes on the stack and the fight as it resolves; with the target illegal by then the ability does not
+/// resolve, and with the source gone neither creature fights. Affectionate Indrik, Somberwald Stag, Atzocan Archer and Foe-Razer Regent print it.
+pub fn may_have_this_fight_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(prey) = targets::object(g, item, 0) else { return Ok(()) };
+    may_have_this_fight(g, item, prey)
 }
 
 /// "[This creature] fights [up to one] target creature [an opponent controls / you don't control]. If that creature would die this turn,
