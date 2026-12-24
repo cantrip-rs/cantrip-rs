@@ -1,0 +1,8 @@
+{
+  "name": "Blockade Runner",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Merfolk",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{U}: This creature can't be blocked this turn."
+}
