@@ -1,0 +1,58 @@
+# Demonic Rising ({3}{B}{B}): "At the beginning of your end step, if you control exactly one creature". Turn 1: two creatures, no trigger. Turn 2:
+# one creature, but it is Bot2's end step. Turn 3: it triggers, and Bot2 bolts the one creature with the trigger on the stack: asked again as it
+# resolves (CR 603.4), it does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Demonic Rising
+Memnite
+Ornithopter
+Forest x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Demonic Rising.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Demon Token = (absent)

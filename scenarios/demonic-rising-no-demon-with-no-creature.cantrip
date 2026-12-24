@@ -1,0 +1,36 @@
+# Demonic Rising ({3}{B}{B}): "At the beginning of your end step, if you control exactly one creature, create a 5/5 black Demon
+# creature token with flying." Bot1 casts it on turn 1 and controls no creature at its end step, so the condition fails and no
+# Demon is made (CR 603.4). The battlefield holds five Moxen and Demonic Rising: six permanents.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Pearl
+Demonic Rising
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Demonic Rising.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 6
+
+[Expect]
+Bot1.Battlefield.Demon Token = (absent)

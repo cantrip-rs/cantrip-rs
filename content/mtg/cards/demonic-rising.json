@@ -1,0 +1,6 @@
+{
+  "name": "Demonic Rising",
+  "manaCost": "{3}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your end step, if you control exactly one creature, create a 5/5 black Demon creature token with flying."
+}
