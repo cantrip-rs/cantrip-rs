@@ -1,0 +1,51 @@
+# Samut, Vizier of Naktamun (2/3 first strike, vigilance, haste): first strike deals its 2 damage before the blocker, so Lightning Elemental
+# (4/1, {3}{R}) dies and deals no damage (CR 510.4). Samut survives with power 2. Bot2 pays {3}{R} on turn 2 with Black Lotus (red) and
+# Mox Ruby; the blocked attack deals no damage to Bot2 (stays at 20).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Samut, Vizier of Naktamun
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Lightning Elemental
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Samut, Vizier of Naktamun.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Elemental.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Samut, Vizier of Naktamun > Bot2)
+Bot2.Block(Lightning Elemental > Samut, Vizier of Naktamun)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Samut, Vizier of Naktamun.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20

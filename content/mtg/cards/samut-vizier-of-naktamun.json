@@ -1,0 +1,13 @@
+{
+  "name": "Samut, Vizier of Naktamun",
+  "manaCost": "{1}{R}{G}",
+  "type": "Legendary Creature — Human Warrior Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "First strike, vigilance, haste\nWhenever a creature you control deals combat damage to a player, if that creature entered this turn, draw a card.",
+  "keywords": [
+    "FirstStrike",
+    "Vigilance",
+    "Haste"
+  ]
+}
