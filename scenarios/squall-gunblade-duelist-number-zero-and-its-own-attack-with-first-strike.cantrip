@@ -1,0 +1,62 @@
+# Squall, Gunblade Duelist: Bot1 chooses 0, the least number there is (CR 107.1b). Ornithopter (0/2) attacks beside Squall
+# on turn 3: its power is 0, so Squall deals 3 to Bot2. Bot2's Grizzly Bears block Squall, die to first strike and deal it
+# nothing. On turn 5 Squall (3/2) attacks alone: neither number is 0, no trigger, and Bot2 takes the 3 combat damage only.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Squall, Gunblade Duelist
+Ornithopter
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Squall, Gunblade Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Squall, Gunblade Duelist > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot2.Block(Grizzly Bears > Squall, Gunblade Duelist)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Grizzly Bears; Black Lotus
+? Bot1.Battlefield.Squall, Gunblade Duelist.Damage = 0
+? Bot2.Life = 17
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Squall, Gunblade Duelist > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
