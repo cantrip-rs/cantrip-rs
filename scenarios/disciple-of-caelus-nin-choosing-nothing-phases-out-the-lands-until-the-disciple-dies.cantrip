@@ -1,0 +1,75 @@
+# Disciple of Caelus Nin: "up to five" may be none (CR 608.2d), and "all permanents other than this creature" keeps the Disciple
+# itself. On turn 3 Bot1 pays {4}{W} with a Black Lotus (white), a Mox and an Island and chooses nothing: its Islands and Mox
+# phase out, the Disciple stays. Bot2 keeps its Swamp and loses two Moxes. Nothing phases in on turn 4 or in Bot1's own untap step
+# of a turn on which the Disciple is still there (turn 5). On turn 6 Bot2 Terrors the Disciple; "permanents can't phase in" ends
+# with it, so Bot1's three come back in its untap step of turn 7 and Bot2's two in its untap step of turn 8 (CR 502.1, 702.26a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Island
+Disciple of Caelus Nin
+Plains x2
+Plains x15
+
+[Bot2 Deck]
+Swamp
+Mox Ruby
+Mox Pearl
+Terror
+Swamp
+Swamp
+Swamp x15
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Disciple of Caelus Nin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot2.Choose(Swamp)
+? Stack.Count = 0
+? Bot1.Battlefield = Disciple of Caelus Nin
+? Bot1.PhasedOut.Count = 3
+? Bot2.Battlefield = Swamp
+? Bot2.PhasedOut = Mox Pearl; Mox Ruby
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+? Bot2.PhasedOut.Count = 2
+[T5 Bot1.Main1]
+? Bot1.PhasedOut.Count = 3
+[T6 Bot2.Main1]
+? Bot2.PhasedOut.Count = 2
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Disciple of Caelus Nin)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Disciple of Caelus Nin; Black Lotus
+? Bot1.PhasedOut.Count = 3
+[T7 Bot1.Upkeep]
+? Bot1.PhasedOut.Count = 0
+? Bot1.Battlefield.Count = 3
+? Bot2.PhasedOut.Count = 2
+[T8 Bot2.Upkeep]
+? Bot2.PhasedOut.Count = 0
+
+[Expect]
+Turn = 8
+Bot2.Battlefield.Count = 4
