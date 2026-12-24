@@ -1,0 +1,48 @@
+# "More cards in hand than each opponent" (CR 102.3): Bot1 holds six. Bot2 is down to four, but Bot3 still holds six, so the Descendant is
+# its printed 2/3; once Bot3 plays another card it is 3/5.
+
+[Bot1 Deck]
+Black Lotus
+Descendant of Kiyomaro
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Descendant of Kiyomaro.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+? Bot2.Hand.Count = 4
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+? Bot3.Hand.Count = 6
+? Bot1.Battlefield.Descendant of Kiyomaro.Power = 2
+? Bot1.Battlefield.Descendant of Kiyomaro.Toughness = 3
+Bot3.Hand.Memnite.Cast
+
+[Expect]
+Bot3.Hand.Count = 5
+Bot1.Battlefield.Descendant of Kiyomaro.Power = 3
+Bot1.Battlefield.Descendant of Kiyomaro.Toughness = 5
