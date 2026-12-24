@@ -1,0 +1,50 @@
+# Subversion triggers only "at the beginning of your upkeep" (CR 603.2): Bot2's upkeep of turn 2 and Bot3's upkeep of turn 3
+# pass with Bot1's Subversion in play and no trigger, so every life total stays at 20 through turn 3.
+
+[Bot1 Deck]
+Subversion
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Subversion.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Upkeep]
+? Bot2.Life = 20
+? Bot1.Life = 20
+[T3 Bot3.Upkeep]
+? Bot3.Life = 20
+? Bot1.Life = 20
+[T3 Bot3.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0
