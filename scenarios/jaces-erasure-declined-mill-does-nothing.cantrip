@@ -1,0 +1,35 @@
+# Jace's Erasure's "you may": on turn 3 Bot1's draw triggers it, targeting Bot2, and Bot1 declines as it resolves, so Bot2 mills nothing (CR 608.2d).
+
+[Bot1 Deck]
+Jace's Erasure
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jace's Erasure.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot2.Graveyard.Count = 0
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard.Count = 0
