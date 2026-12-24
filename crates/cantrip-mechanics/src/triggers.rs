@@ -5045,6 +5045,33 @@ fn you_cast_your_nth_spell<const N: u32>(q: &dyn Query, source: ObjectId, event:
     }
 }
 
+/// "Whenever the Nth spell of a turn is cast" (CR 601.2i, 603.2): the turn's casts of every player counted together, those made
+/// before this permanent was on the battlefield among them; a copy of a spell is not cast (CR 707.10). Which one it was is read
+/// from the spell's own place among them, so spells cast one after another within one resolution are told apart. The trigger is
+/// about the spell.
+fn nth_spell_of_a_turn_is_cast<const N: usize>(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, .. } if q.history().casts().position(|cast| cast.spell == *spell) == Some(N - 1) => Fired::about(Target::Object(*spell)),
+        _ => None,
+    }
+}
+
+/// "Whenever the fourth spell of a turn is cast" (CR 601.2i, 603.2), whoever cast it and the three before. Erayo, Soratami Ascendant
+/// prints it.
+pub const FOURTH_SPELL_OF_A_TURN_IS_CAST: Trigger = when(EventMask::SPELL_CAST, nth_spell_of_a_turn_is_cast::<4>);
+
+fn an_opponent_casts_their_first_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, nth: 1, .. } if an_opponent_casts_a_spell(q, me, event).is_some() => Fired::about(Target::Object(*spell)),
+        _ => None,
+    }
+}
+
+/// "Whenever an opponent casts their first spell each turn" (CR 601.2i, 603.2): the first one that opponent casts in a turn, each
+/// opponent's own and in anyone's turn, whether or not this permanent was there to see it - after one it missed, no other of theirs
+/// that turn is their first. The trigger is about the spell ("that spell"). Erayo's Essence prints it.
+pub const AN_OPPONENT_CASTS_THEIR_FIRST_SPELL: Trigger = when_asked(EventMask::SPELL_CAST, an_opponent_casts_their_first_spell);
+
 pub const YOU_CAST_YOUR_SECOND_SPELL: Trigger = when(EventMask::SPELL_CAST, you_cast_your_nth_spell::<2>);
 pub const YOU_CAST_YOUR_THIRD_SPELL: Trigger = when(EventMask::SPELL_CAST, you_cast_your_nth_spell::<3>);
 

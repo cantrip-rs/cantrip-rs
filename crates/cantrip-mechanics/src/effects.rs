@@ -3949,6 +3949,44 @@ pub fn transform_self(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     g.transform_by(item.object, item)
 }
 
+/// "Flip [this permanent]" (CR 710.4) as an ability's effect: a one-way process, so one that is flipped already stays as it is, and
+/// one that has left the battlefield is a new object (CR 400.7) the ability doesn't flip. Rune-Tail, Kitsune Ascendant and Erayo,
+/// Soratami Ascendant print it.
+pub fn flip_self(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.flip(item.object);
+    Ok(())
+}
+
+const MAY_FLIP_THIS: Question = Question::new("Flip", "flip this creature?", "", "Flip it", "Leave it");
+
+/// "You may flip [this creature]" (CR 608.2d, 710.4): asked of the ability's controller as it resolves, and only while the source is
+/// the permanent that triggered (CR 400.7) and is not flipped, as nothing would come of a yes. Faithful Squire, Cunning Bandit,
+/// Budoka Pupil, Callow Jushi and Hired Muscle print it with `triggers::EACH_END_STEP` and
+/// `two_or_more_counters_on_this::<{ CounterKind::Ki as usize }>` as its condition.
+pub fn may_flip_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if !g.obj(item.object).flipped && ask_may_this_card(g, item, Purpose::Ask(&MAY_FLIP_THIS))? {
+        g.flip(item.object);
+    }
+    Ok(())
+}
+
+/// "If there are two or more [kind] counters on [this creature]" (CR 122.1, 603.4), `KIND` being `CounterKind::X as usize`: a
+/// triggered ability's intervening "if", asked as it would trigger and again as it resolves, then of the source as it last
+/// existed on the battlefield (CR 608.2h). The flip cards that gain ki counters print it.
+pub fn two_or_more_counters_on_this<const KIND: usize>(q: &dyn Query, asker: &Asker) -> bool {
+    q.obj(asker.source).counters(CounterKind::ALL[KIND]) >= 2
+}
+
+/// "When [this] dies, return it to the battlefield flipped" (CR 110.5b, 710.2, 603.10a): the card it became in the graveyard, if it is
+/// still there (CR 400.7e), under the control of the ability's controller, as the text names nobody else (CR 110.2a) - each card of a
+/// merged permanent (CR 731.3c). Homura, Human Ascendant prints it.
+pub fn return_it_flipped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    for card in g.found_all_after_move(item.object) {
+        g.put_onto_battlefield_flipped(card, item.controller)?;
+    }
+    Ok(())
+}
+
 /// "When [this] dies, return it to the battlefield tapped and transformed under its owner's control" (CR 712.11a): the card
 /// it became in the graveyard, if it is still there (CR 400.7e); a permanent that is not a double-faced card (a copy of one)
 /// has no back face and stays in the graveyard. The trigger looks back (CR 603.10a). Aclazotz, Deepest Betrayal and Ojer
