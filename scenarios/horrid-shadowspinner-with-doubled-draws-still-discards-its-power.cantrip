@@ -1,0 +1,50 @@
+# Horrid Shadowspinner: "Whenever this creature attacks, you may draw cards equal to its power. If you do, discard that
+# many cards." With Thought Reflection each draw is two cards: Bot1 draws four on the way (library 12 -> 8). "That many"
+# is the number the ability said to draw, its power, so Bot1 discards two (the ruling on cards that replace the draws):
+# hand 2 + 4 - 2 = 4.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Horrid Shadowspinner
+Thought Reflection
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Horrid Shadowspinner.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Reflection.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+? Bot1.Library.Count = 12
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Horrid Shadowspinner > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 8
+Bot1.Hand.Count = 4
+Bot2.Life = 18
