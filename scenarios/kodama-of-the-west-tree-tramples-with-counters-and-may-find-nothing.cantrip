@@ -1,0 +1,47 @@
+# A creature with a counter on it is modified (CR 700.9): Bot1's Purestrain Genestealer, 3/3 with its two +1/+1 counters, has
+# trample from Kodama, and 2 of its damage goes past a blocking Memnite. Kodama's search is not a "may", but it may find no card
+# with a stated quality (CR 701.23b), and Bot1 still shuffles.
+
+[Bot1 Deck]
+Gleemox x6
+Kodama of the West Tree
+Island
+Purestrain Genestealer
+Island
+Forest x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Kodama of the West Tree.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Purestrain Genestealer.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T7 Bot1.Main1]
+Bot1.Attack(Purestrain Genestealer > Bot2)
+Bot1.Decline
+Bot2.Block(Memnite > Purestrain Genestealer)
+Bot1.Search()
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Count = 0
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)
+Bot1.Battlefield.Purestrain Genestealer.Counters.PlusOnePlusOne = 2

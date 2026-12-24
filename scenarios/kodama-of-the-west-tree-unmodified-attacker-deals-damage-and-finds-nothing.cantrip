@@ -1,0 +1,53 @@
+# Kodama of the West Tree: its trigger needs a modified creature you control. Kodama has no counter and no Equipment or Aura, so it is
+# not modified: it has no trample, and when it deals combat damage to Bot2 on turn 3 nothing triggers and nothing is searched.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Kodama of the West Tree
+Island
+Island
+Forest x3
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kodama of the West Tree.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Kodama of the West Tree.Keywords = Reach
+Bot1.Attack(Kodama of the West Tree > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Kodama of the West Tree.Keywords = Reach
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0

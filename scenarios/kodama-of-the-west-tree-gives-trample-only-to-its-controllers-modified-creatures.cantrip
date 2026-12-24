@@ -1,0 +1,79 @@
+# Kodama of the West Tree: "Modified creatures you control have trample." Bot1's Kodama does not give Bot2's modified creature trample:
+# Bot2's Memnite, equipped with Basilisk Collar on turn 4, is modified and has deathtouch and lifelink but not trample. Bot1 does not
+# block it, so Bot1 takes one damage and Bot2 gains one life; Bot2's creature is not one Bot1 controls, so nothing is searched.
+
+[Bot1 Deck]
+Forest
+Kodama of the West Tree
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Memnite
+Basilisk Collar
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kodama of the West Tree.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Basilisk Collar.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Basilisk Collar.Activate(Ability: Equip; Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = Deathtouch; Lifelink
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block()
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 21
+Bot2.Battlefield.Memnite.Keywords = Deathtouch; Lifelink
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
