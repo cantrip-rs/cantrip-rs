@@ -1,0 +1,11 @@
+{
+  "name": "Book Devourer",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Trample\nWhenever this creature deals combat damage to a player, you may discard all the cards in your hand. If you do, draw that many cards.",
+  "keywords": [
+    "Trample"
+  ]
+}
