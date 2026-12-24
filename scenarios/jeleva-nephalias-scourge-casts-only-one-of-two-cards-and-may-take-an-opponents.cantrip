@@ -38,7 +38,6 @@ Bot1.Attack(Jeleva, Nephalia's Scourge > Bot2)
 ! Bot1.Choose(Lightning Bolt; Shock)
 ! Bot1.Choose(Grizzly Bears)
 Bot1.Choose(Shock)
-Bot1.Accept
 Bot1.Target(Bot2)
 [T3 Bot1.Main2]
 ? Exile.Count = 7

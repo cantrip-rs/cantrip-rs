@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, effects, select, triggers::{THIS_ATTACKS, THIS_ENTERS}};
+use cantrip_mechanics::{choose, triggers::{THIS_ATTACKS, THIS_ENTERS}};
 use cantrip_oracle as oracle;
 
 /// "When Jeleva enters, each player exiles the top X cards of their library, where X is the amount of mana spent to cast Jeleva"
@@ -21,20 +21,17 @@ fn each_player_exiles_top_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
 }
 
 /// "Whenever Jeleva attacks, you may cast an instant or sorcery spell from among cards exiled with Jeleva without paying its mana
-/// cost" (CR 601.2, 118.9): the instant or sorcery card chosen, up to one, from the cards linked to this ability (CR 607.2a), and cast
-/// as the ability resolves or not at all (CR 608.2g), its timing waived and X 0 (CR 107.3b).
+/// cost" (CR 601.2, 118.9): up to one of the cards linked to this ability (CR 607.2a), cast as it resolves or not at all (CR
+/// 608.2g), its timing waived and X 0 (CR 107.3b). The spell is what must be an instant or sorcery (CR 601.3e), so a creature
+/// card's Adventure may be (CR 716.3a).
 fn cast_one_instant_or_sorcery_free(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let eligible: Vec<ObjectId> = g
-        .exiled_with(g.linked(item))
-        .into_iter()
-        .filter(|&card| g.chars(card).is(CardType::Instant) || g.chars(card).is(CardType::Sorcery))
-        .collect();
-    let chosen = choose::select(g, you, item.object, Purpose::CastFree, eligible, select::cards(select::up_to(1)))?;
-    if let Some(&card) = chosen.first() {
-        effects::may_cast_without_paying(g, you, card)?;
-    }
-    Ok(())
+    let exiled = g.exiled_with(g.linked(item));
+    let free = CastTerms { instead: Some(ManaCost::ZERO), ..CastTerms::default() };
+    choose::cast_up_to_among(g, you, item.object, Purpose::CastFree, &exiled, 1, free, |g, card, way| {
+        let spell = g.chars_as_cast(card, way.way, you);
+        spell.is(CardType::Instant) || spell.is(CardType::Sorcery)
+    })
 }
 
 pub static CARD: CardDef = CardDef {

@@ -56,7 +56,6 @@ Bot2.Pass
 [T9 Bot1.DeclareAttackers]
 Bot1.Attack(Jeleva, Nephalia's Scourge > Bot2)
 Bot1.Choose(Divination)
-Bot1.Accept
 [T9 Bot1.Main2]
 
 [Expect]

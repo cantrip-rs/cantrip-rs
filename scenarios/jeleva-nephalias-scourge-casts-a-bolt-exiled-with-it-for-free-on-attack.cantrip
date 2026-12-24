@@ -57,7 +57,6 @@ Bot2.Pass
 [T9 Bot1.DeclareAttackers]
 Bot1.Attack(Jeleva, Nephalia's Scourge > Bot2)
 Bot1.Choose(Lightning Bolt)
-Bot1.Accept
 Bot1.Target(Bot2)
 Bot1.Pass
 Bot2.Pass
