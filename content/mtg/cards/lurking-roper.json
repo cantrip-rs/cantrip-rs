@@ -1,0 +1,8 @@
+{
+  "name": "Lurking Roper",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Horror",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "This creature doesn't untap during your untap step.\nWhenever you gain life, untap this creature."
+}

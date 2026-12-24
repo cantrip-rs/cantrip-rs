@@ -1,0 +1,41 @@
+# Lurking Roper: "This creature doesn't untap during your untap step." Bot1 casts it on turn 1 with three Moxen and attacks on turn 3
+# (4 damage, 20 -> 16). Bot1 gains no life in the game, so the Roper is still tapped at its controller's untap steps on turns 5 and 7.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Lurking Roper
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lurking Roper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Lurking Roper > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Lurking Roper.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Lurking Roper.Tapped = true
+? Bot2.Life = 16
+
+[Expect]
+Bot1.Battlefield.Lurking Roper.Tapped = true
+Bot2.Life = 16

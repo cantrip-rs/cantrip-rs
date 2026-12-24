@@ -1,0 +1,38 @@
+# Lurking Roper: "This creature doesn't untap during your untap step." and "Whenever you gain life, untap this creature." On turn 3 it
+# attacks (tapped). In the second main phase Bot1 casts Memnite, a spell, without gaining life, so the Roper stays tapped and Bot2 goes
+# 20 -> 16 (CR 603.2, 502.3).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Lurking Roper
+Memnite
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lurking Roper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Lurking Roper > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lurking Roper.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Lurking Roper.Tapped = true
+Bot2.Life = 16
