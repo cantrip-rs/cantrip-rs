@@ -1,0 +1,55 @@
+# The World Spell read ahead from chapter I, a chapter each turn. Turn 1: Bot1 takes Memnite from the seven. Turn 3: it draws
+# Shock, and chapter II finds Llanowar Elves. Turn 5: it draws The Elder Dragon War. Chapter III puts up to two non-Saga
+# permanent cards from the hand onto the battlefield: the Saga and the Shock can't be chosen, nor three cards at once, and Bot1
+# chooses only the Memnite. The World Spell is sacrificed after it (CR 715.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+The World Spell
+Ornithopter
+Memnite
+Island x6
+Shock
+Llanowar Elves
+Island x6
+The Elder Dragon War
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The World Spell.Cast
+Bot1.Number(1)
+Bot1.Choose(Memnite)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+? Bot1.Battlefield.The World Spell.Counters.Lore = 2
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(The Elder Dragon War)
+! Bot1.Choose(Shock)
+! Bot1.Choose(Ornithopter; Memnite; Llanowar Elves)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Hand = Ornithopter; Shock; Llanowar Elves; The Elder Dragon War
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Ruby; Mox Jet; Memnite
+Bot1.Graveyard = The World Spell; Black Lotus
