@@ -1,0 +1,11 @@
+{
+  "name": "Anhelo, the Painter",
+  "manaCost": "{U}{B}{R}",
+  "type": "Legendary Creature — Vampire Assassin",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Deathtouch\nThe first instant or sorcery spell you cast each turn has casualty 2. (As you cast that spell, you may sacrifice a creature with power 2 or greater. When you do, copy the spell and you may choose new targets for the copy.)",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

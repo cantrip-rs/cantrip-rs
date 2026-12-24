@@ -1,0 +1,60 @@
+# Anhelo, the Painter gives the first instant or sorcery each turn casualty 2. On turn 5 Bot1 casts Act of Treason (a sorcery with no
+# printed casualty, so the option can only come from Anhelo) at Anhelo, the first sorcery this turn, and sacrifices Hill Giant (power 3).
+# A sorcery that is not offered casualty would make "Bot1.Modes(Casualty 2)" impossible and fail this scenario.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Anhelo, the Painter
+Hill Giant
+Act of Treason
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Anhelo, the Painter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Act of Treason.Cast(Bot1.Battlefield.Anhelo, the Painter)
+Bot1.Modes(Casualty 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Act of Treason; Hill Giant
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
