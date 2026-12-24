@@ -1,0 +1,52 @@
+# Cut of the Profits with X = 1 and casualty 3, sacrificing Hill Giant (power 3, the lowest power that qualifies). The copy (CR 707.2)
+# carries X = 1 too: the copy and the original each draw one card and lose one life. Turn 3 draw is Lightning Bolt; the copy draws Counterspell,
+# the original draws Ornithopter. Life 20 to 18.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Hill Giant
+Cut of the Profits
+Lightning Bolt
+Counterspell
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cut of the Profits.Cast(X: 1)
+Bot1.Modes(Casualty 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp
+Bot1.Graveyard = Cut of the Profits; Hill Giant
+Bot1.Hand = Counterspell; Lightning Bolt; Ornithopter
+Bot1.Life = 18
