@@ -1,0 +1,41 @@
+# Metathran Aerostat with X = 0: Bot1 pays {U} from Mox Sapphire and puts Memnite (mana value 0) from hand onto the battlefield. The
+# Aerostat then returns itself to its owner's hand, since a creature card was put (its "If you do").
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Metathran Aerostat
+Memnite
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Metathran Aerostat.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Metathran Aerostat.Activate(X: 0)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Island; Memnite
+Bot1.Hand = Metathran Aerostat; Island; Island; Island
