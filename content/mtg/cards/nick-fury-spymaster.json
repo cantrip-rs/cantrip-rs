@@ -1,0 +1,11 @@
+{
+  "name": "Nick Fury, Spymaster",
+  "manaCost": "{4}{W}",
+  "type": "Legendary Creature — Human Spy Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "First strike\nWhenever a creature you control attacks alone, draw a card. Then you may put a creature card with mana value 3 or less from your hand onto the battlefield. It enters tapped and attacking and gains indestructible until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

@@ -1,0 +1,60 @@
+# Nick Fury, Spymaster: "Whenever a creature you control attacks alone": Memnite attacks and Nick stays home, and the
+# trigger happens. It draws Ornithopter, which is in the hand by the time a creature card is chosen ("Then", CR 608.2c),
+# and that Ornithopter is put attacking and tapped, indestructible until end of turn. Memnite deals 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains
+Nick Fury, Spymaster
+Memnite
+Lightning Bolt
+Island
+Ornithopter
+Island x18
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Nick Fury, Spymaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Indestructible
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Nick Fury, Spymaster.Tapped = false
+Bot1.Library.Count = 18
