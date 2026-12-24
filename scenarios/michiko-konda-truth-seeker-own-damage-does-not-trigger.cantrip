@@ -1,0 +1,54 @@
+# Michiko Konda, Truth Seeker: Bot1 Lightning Bolts itself. The source is controlled by Bot1, not an opponent, so Michiko does not trigger
+# and Bot2 sacrifices nothing (Bot2 keeps its Forest; no choice is offered).
+
+[Bot1 Deck]
+Michiko Konda, Truth Seeker
+Sol Ring
+Lightning Bolt
+Plains
+Plains
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Michiko Konda, Truth Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Michiko Konda, Truth Seeker.Power = 2
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield.Count = 1

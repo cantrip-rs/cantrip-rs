@@ -1,0 +1,50 @@
+# Michiko Konda, Truth Seeker: Bot2's Memnite (1/1) deals 1 combat damage to Bot1. Any nonzero amount triggers, so Bot2 sacrifices a
+# permanent of its choice: it picks its Forest and keeps the Memnite.
+
+[Bot1 Deck]
+Michiko Konda, Truth Seeker
+Sol Ring
+Lightning Bolt
+Plains
+Plains
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Michiko Konda, Truth Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Choose(Forest)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Count = 1
