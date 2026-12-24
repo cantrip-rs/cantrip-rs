@@ -1,0 +1,86 @@
+# Hired Torturer in a game of three: target opponent loses 2 life and reveals a card at random (CR 701.9b, 701.20a). Bot1 is no target; Bot3 is
+# chosen. With defender it can't attack beside Memnite. Of the seven cards in its hand the third is revealed, and it stays there. Jet, Pearl, Ruby and Emerald pay {3}{B} exactly.
+
+[Bot1 Deck]
+Hired Torturer
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Hill Giant
+Grizzly Bears
+Island
+Forest
+Mountain
+Swamp x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hired Torturer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Hired Torturer.Activate(Bot3; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+? Bot3.Hand.Count = 8
+Bot3.Hand.Swamp.Play
+[T4 Bot1.Main1]
+! Bot1.Attack(Hired Torturer > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Hired Torturer.Activate(Bot1)
+Bot1.Battlefield.Hired Torturer.Activate(Bot3)
+? Bot1.Mana =
+? Bot1.Battlefield.Hired Torturer.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Revealed = Hill Giant
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 18
+Bot3.Hand.Count = 7
