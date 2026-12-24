@@ -1,0 +1,68 @@
+# Grim Reaper's Scythe: "Whenever one or more creature cards leave your graveyard" is one trigger for the batch (CR 603.2c, 603.10a),
+# so the Scythe makes exactly one 2/2 Zombie when two creature cards leave together. Turn 1: Black Lotus (BBB) pays the Scythe; Mox
+# Ruby pays Faithless Looting, which draws and discards Hero of Bladehold and Llanowar Elves. Turn 5: Bite Down on Crime collects
+# evidence 6 - Hero, Elves and Looting leave the graveyard together - and the Scythe makes one Zombie (the battlefield count is 6,
+# not 7, so there is no second Zombie).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Grim Reaper's Scythe
+Faithless Looting
+Grizzly Bears
+Bite Down on Crime
+Hero of Bladehold
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grim Reaper's Scythe.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Hero of Bladehold; Llanowar Elves)
+? Bot1.Graveyard.Count = 4
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bite Down on Crime.Cast(Looks: unpayable)
+Bot1.Modes(Collect evidence)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Wall of Stone)
+Bot1.Choose(Hero of Bladehold; Llanowar Elves; Faithless Looting)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot2.Battlefield.Wall of Stone.Damage = 4
+Bot1.Graveyard = Bite Down on Crime; Black Lotus
+Exile.Count = 3
