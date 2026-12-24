@@ -1,0 +1,43 @@
+# Brindle Shoat {1}{G} (1/1): "When this creature dies, create a 3/3 green Boar creature token." Bot1 casts it on turn 1 with Mox Emerald and
+# Mox Pearl. Bot2's Lightning Bolt kills it on turn 2. Bot1 gets one 3/3 green Boar (CR 111.1, 111.4).
+
+[Bot1 Deck]
+Brindle Shoat
+Mox Emerald
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brindle Shoat.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brindle Shoat)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Brindle Shoat
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Boar Token
+Bot1.Battlefield.Boar Token.Token = true
+Bot1.Battlefield.Boar Token.Power = 3
+Bot1.Battlefield.Boar Token.Toughness = 3
+Bot1.Battlefield.Boar Token.Colors = Green
+Bot1.Battlefield.Boar Token.Subtypes = Boar
+Bot2.Battlefield = Mountain
+Stack.Count = 0
