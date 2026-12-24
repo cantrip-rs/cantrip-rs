@@ -1,0 +1,47 @@
+# Gisa, Glorious Resurrector: the replacement covers only creatures an opponent controls (CR 614.1a). Bot1's own Memnite, killed by
+# Bot1's Cut Down on turn 3, goes to its graveyard as usual, and Gisa's upkeep trigger on turn 5 has no creature cards exiled with it
+# to put onto the battlefield.
+
+[Bot1 Deck]
+Memnite
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Gisa, Glorious Resurrector
+Cut Down
+Island
+Island x20
+[Bot2 Deck]
+Island x26
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gisa, Glorious Resurrector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cut Down.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Cut Down; Memnite
+Exile.Count = 0
