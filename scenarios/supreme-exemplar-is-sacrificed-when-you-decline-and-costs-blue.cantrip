@@ -1,0 +1,56 @@
+# Supreme Exemplar costs {6}{U}: seven red mana do not cast it. "Sacrifice it unless you exile another Elemental you control"
+# (CR 702.72a, 118.12a): its controller may decline though Flamekin Brawler could be exiled, and the Exemplar is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Sapphire
+Flamekin Brawler
+Supreme Exemplar
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flamekin Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R}
+! Bot1.Hand.Supreme Exemplar.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Supreme Exemplar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Turn = 1
+
+[Expect]
+Turn = 1
+Exile =
+Bot1.Battlefield.Flamekin Brawler.Power = 0
+Bot1.Battlefield.Supreme Exemplar = (absent)
+Bot1.Graveyard = Supreme Exemplar; Black Lotus; Black Lotus

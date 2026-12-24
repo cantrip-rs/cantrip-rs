@@ -1,0 +1,52 @@
+# With no other Elemental under its controller's control there is nothing to exile, so Supreme Exemplar is sacrificed and nobody is
+# asked (CR 702.72a, 118.12a). Bot1's Memnite is no Elemental and Bot2's Akoum Hellhound is not Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Supreme Exemplar
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Akoum Hellhound
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Akoum Hellhound.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Supreme Exemplar.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Supreme Exemplar = (absent)
+
+[Expect]
+Turn = 3
+Exile =
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Akoum Hellhound.Power = 0
+Bot1.Graveyard = Supreme Exemplar; Black Lotus; Black Lotus; Black Lotus

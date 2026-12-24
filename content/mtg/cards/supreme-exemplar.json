@@ -1,0 +1,11 @@
+{
+  "name": "Supreme Exemplar",
+  "manaCost": "{6}{U}",
+  "type": "Creature — Elemental",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "Flying\nChampion an Elemental (When this enters, sacrifice it unless you exile another Elemental you control. When this leaves the battlefield, that card returns to the battlefield.)",
+  "keywords": [
+    "Flying"
+  ]
+}
