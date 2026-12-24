@@ -1,0 +1,40 @@
+# Leonin Battlemage, declined: the same turn-3 line. The Battlemage taps to pump itself, then Bot1 casts Memnite ({0}, a spell) and
+# declines "you may untap this creature" on resolution, so the Battlemage stays tapped (CR 603.3, 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Leonin Battlemage
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Leonin Battlemage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Leonin Battlemage.Activate(Bot1.Battlefield.Leonin Battlemage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leonin Battlemage.Tapped = true
+[T3 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leonin Battlemage.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Leonin Battlemage.Tapped = true
+Bot1.Battlefield.Leonin Battlemage.Power = 3
