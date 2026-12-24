@@ -1,0 +1,43 @@
+# Deep-Slumber Titan: "Whenever this creature is dealt damage, untap it." Titan enters tapped and stays tapped through turn 3's
+# untap step; Bot1's own Shock deals 2 damage to it, and the trigger untaps it as it resolves (CR 120.3, 603.2). Titan has
+# 7 toughness, so it survives the Shock.
+
+[Bot1 Deck]
+Black Lotus x2
+Deep-Slumber Titan
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Deep-Slumber Titan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Deep-Slumber Titan.Tapped = true
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Deep-Slumber Titan)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deep-Slumber Titan.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Deep-Slumber Titan.Tapped = false
+Bot2.Life = 20
