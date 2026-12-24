@@ -1,0 +1,61 @@
+# Isperia's Skywatch {5}{U} (3/3 flying): the flying keyword stops Bot2's Llanowar Elves (no flying or reach) from blocking it
+# (CR 702.9b). Bot1 gets six mana on turn 3 from Black Lotus (blue), an Island, Mox Sapphire and Mox Pearl. The trigger refuses
+# the Forest and detains Bot2's Ornithopter, leaving the Elves free. On turn 5 the Skywatch attacks, the Elves' block
+# is refused, and the Skywatch deals 3 damage.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Isperia's Skywatch
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Isperia's Skywatch.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Isperia's Skywatch > Bot2)
+! Bot2.Block(Llanowar Elves > Isperia's Skywatch)
+? Turn = 5
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 17

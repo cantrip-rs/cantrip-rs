@@ -1,0 +1,11 @@
+{
+  "name": "Isperia's Skywatch",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Vedalken Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)",
+  "keywords": [
+    "Flying"
+  ]
+}
