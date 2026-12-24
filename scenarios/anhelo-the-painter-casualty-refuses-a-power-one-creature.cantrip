@@ -1,0 +1,50 @@
+# Anhelo, the Painter on turn 1 is Bot1's only creature, and it has power 1. Its granted casualty 2 needs a creature with power 2 or
+# greater to sacrifice, so Lightning Bolt cast at Bot2 is offered no casualty (CR 702.153a) and deals its 3 to Bot2 (20 to 17).
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Lightning Bolt
+Anhelo, the Painter
+Island x10
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Anhelo, the Painter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Modes(Casualty 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Anhelo, the Painter; Mountain; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Anhelo, the Painter.Keywords = Deathtouch
+Bot1.Life = 20
+Bot2.Life = 17

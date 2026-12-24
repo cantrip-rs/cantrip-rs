@@ -1,0 +1,62 @@
+# Anhelo, the Painter gives casualty 2 to "the first instant or sorcery spell you cast each turn" (CR 702.153a, 611.3a), counting the
+# spells cast before Anhelo entered. On turn 5 Bot1 casts Chain Lightning, a sorcery, then Anhelo, then Lightning Bolt: the Bolt is the
+# second instant or sorcery spell of the turn, so Bot1 is asked nothing (`! Bot1.Modes`), though Gray Ogre (power 2) is there to
+# sacrifice. Bot2 takes 3 twice.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Gray Ogre
+Chain Lightning
+Anhelo, the Painter
+Mountain
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Chain Lightning.Cast(Bot2)
+! Bot1.Modes
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Anhelo, the Painter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Modes
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Anhelo, the Painter; Gray Ogre; Mountain; Mountain; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Lightning Bolt; Chain Lightning
+Bot2.Life = 14
