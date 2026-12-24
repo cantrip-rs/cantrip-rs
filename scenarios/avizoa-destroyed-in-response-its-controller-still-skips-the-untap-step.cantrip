@@ -1,0 +1,45 @@
+# Avizoa's ability is used on Bot2's turn 2 and Lightning Bolt destroys Avizoa in response. The ability still resolves (CR
+# 113.7a): there is nothing left to grow, and Bot1 still skips the untap step of turn 3. Only that one is skipped: the Island
+# tapped on turn 1 untaps on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Avizoa
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Avizoa.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Battlefield.Avizoa.Activate
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Avizoa)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Avizoa; Black Lotus
+? Stack.Count = 1
+? Bot1.UntapStepsToSkip = (absent)
+Bot2.Pass
+Bot1.Pass
+? Bot1.UntapStepsToSkip = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = true
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Island.Tapped = false

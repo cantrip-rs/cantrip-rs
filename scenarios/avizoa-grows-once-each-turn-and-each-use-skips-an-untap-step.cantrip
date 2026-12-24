@@ -1,0 +1,54 @@
+# Avizoa: "{0}: This creature gets +2/+2 until end of turn. You skip your next untap step. Activate only once each turn" (CR
+# 602.5b, 614.10). It is used on turn 1 (the second use that turn is refused) and again on Bot2's turn 2, so Bot1 skips two untap
+# steps (CR 614.10a): the Island tapped on turn 1 stays tapped on turns 3 and 5 and untaps on turn 7. Bot2's untap steps are
+# untouched.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Avizoa
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Avizoa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Avizoa.Activate
+! Bot1.Battlefield.Avizoa.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Avizoa.Power = 4
+? Bot1.Battlefield.Avizoa.Toughness = 4
+? Bot1.Battlefield.Avizoa.Keywords = Flying
+? Bot1.UntapStepsToSkip = 1
+! Bot1.Battlefield.Avizoa.Activate
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Avizoa.Power = 2
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Battlefield.Avizoa.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.UntapStepsToSkip = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.UntapStepsToSkip = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Island.Tapped = false
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.UntapStepsToSkip = (absent)
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Avizoa.Power = 2
