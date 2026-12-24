@@ -1,0 +1,41 @@
+# Heckling Fiends, a 2/2: "{2}{R}: Target creature attacks this turn if able." Turn 1: Bot1 casts three Mox Rubies, then Heckling
+# Fiends ({2}{R}). Turn 3: Bot1 pays {2}{R} from three Mox Rubies to make the Fiends itself attack. Declaring no attackers is refused
+# (CR 508.1d), and the Fiends attacks Bot2 for 2.
+
+[Bot1 Deck]
+Mox Ruby x3
+Heckling Fiends
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Heckling Fiends.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Heckling Fiends.Activate(Bot1.Battlefield.Heckling Fiends)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Heckling Fiends > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Heckling Fiends.Tapped = true
