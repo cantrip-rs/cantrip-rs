@@ -1,0 +1,56 @@
+# Kotose, the Silent Spider: "exile target card other than a basic land card" and "you may play one of the exiled cards" (CR
+# 305.1). Bot2 discards a Tranquil Cove (a nonbasic land, so a legal target) at its turn-2 and turn-4 cleanups, so two Coves in
+# its graveyard make the target a real choice; its third Cove stays in hand. On turn 5 Bot1 casts Kotose, targets one Cove in
+# the graveyard, and searches Bot2's hand for the Cove there too. Bot1 plays one of the two exiled Coves as its land for the
+# turn. On turn 7, with another land drop, the other is refused: one card was the whole of the permission.
+
+[Bot1 Deck]
+Gleemox x7
+Kotose, the Silent Spider
+Swamp x20
+
+[Bot2 Deck]
+Tranquil Cove x3
+Forest x27
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Cleanup]
+Bot2.Discard(Tranquil Cove)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Cleanup]
+Bot2.Discard(Tranquil Cove)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kotose, the Silent Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Graveyard.Tranquil Cove#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bot2.Hand.Tranquil Cove)
+? Exile.Count = 2
+Bot1.Exile.Tranquil Cove.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Exile.Tranquil Cove.Play
+
+[Expect]
+Exile.Count = 1
+Bot2.Graveyard.Count = 1
+Bot2.Shuffles = 1

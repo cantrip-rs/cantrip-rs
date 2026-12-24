@@ -1,0 +1,50 @@
+# Kotose, the Silent Spider: "For as long as you control Kotose, you may play one of the exiled cards, and you may spend mana as
+# though it were mana of any color to cast it." (CR 611.2b). On turn 3 Bot1 exiles the Ornithopter Bot2 discarded and the one in
+# its hand, and casts neither. On turn 4 Bot2's Swords to Plowshares exiles Kotose, so on turn 5 neither can be cast, though
+# each costs {0}.
+
+[Bot1 Deck]
+Gleemox x7
+Kotose, the Silent Spider
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter x2
+Swords to Plowshares
+Plains x27
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kotose, the Silent Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bot2.Hand.Ornithopter)
+? Exile = Ornithopter; Ornithopter
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Kotose, the Silent Spider)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Exile.Ornithopter.Cast
+
+[Expect]
+Bot1.Life = 24
+Exile.Count = 3
