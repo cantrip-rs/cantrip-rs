@@ -1,0 +1,11 @@
+{
+  "name": "Harrier Griffin",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Griffin",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nAt the beginning of your upkeep, tap target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
