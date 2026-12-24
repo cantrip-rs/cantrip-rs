@@ -1,0 +1,48 @@
+# Teferi's Imp phases out in Bot1's untap step on turn 3: in the upkeep Bot1 discards a card of its choice. It phases in on turn 5:
+# in the upkeep Bot1 draws a card, before the draw step. Bot2 draws only in its own draw steps.
+
+[Bot1 Deck]
+Black Lotus
+Teferi's Imp
+Forest
+Mountain
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Teferi's Imp.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T3 Bot1.Upkeep]
+? Bot1.PhasedOut = Teferi's Imp
+? Stack.Count = 1
+? Bot1.Graveyard = Black Lotus
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest; Mountain)
+Bot1.Choose(Mountain)
+? Bot1.Graveyard = Mountain; Black Lotus
+? Bot1.Hand.Count = 4
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield = Teferi's Imp
+? Bot1.Battlefield.Teferi's Imp.Keywords = Flying; Phasing
+? Stack.Count = 1
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Step = Upkeep
+Stack.Count = 0
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 12
+Bot2.Library.Count = 11
