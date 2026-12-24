@@ -1,0 +1,68 @@
+# Twenty-Toed Toad: "you win the game if there are twenty or more counters on it". Invigorating Surge puts one +1/+1 counter on the Toad
+# and then doubles them: 2, then 3 after an attack with two creatures, 8, 18, and 19 on turn 5. Its attack on turn 7 with nineteen
+# does not win. On turn 9 Memnite and Ornithopter attack without it and give it the twentieth, and on turn 11 its attack wins.
+
+[Life]
+Bot2: 200
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Twenty-Toed Toad
+Memnite
+Black Lotus
+Invigorating Surge
+Invigorating Surge
+Black Lotus
+Invigorating Surge
+Black Lotus
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twenty-Toed Toad.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Invigorating Surge.Cast(Twenty-Toed Toad)
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Twenty-Toed Toad.Counters.PlusOnePlusOne = 2
+Bot1.Attack(Twenty-Toed Toad > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Twenty-Toed Toad.Counters.PlusOnePlusOne = 3
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Invigorating Surge.Cast(Twenty-Toed Toad)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Invigorating Surge.Cast(Twenty-Toed Toad)
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Twenty-Toed Toad.Counters.PlusOnePlusOne = 18
+Bot1.Attack(Twenty-Toed Toad > Bot2; Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Twenty-Toed Toad.Counters.PlusOnePlusOne = 19
+Bot1.Hand.Ornithopter.Cast
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Twenty-Toed Toad > Bot2)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Twenty-Toed Toad.Counters.PlusOnePlusOne = 19
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Twenty-Toed Toad.Counters.PlusOnePlusOne = 20
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Twenty-Toed Toad > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won
+Turn = 11
