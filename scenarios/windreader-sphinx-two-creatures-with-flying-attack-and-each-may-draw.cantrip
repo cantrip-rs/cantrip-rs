@@ -1,0 +1,42 @@
+# Windreader Sphinx: "Whenever a creature with flying attacks, you may draw a card." The Sphinx and Ornithopter attack
+# together, and the ability triggers once for each of them (CR 603.2c): Bot1 draws for one and declines for the other,
+# so the library goes 12 -> 11.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Windreader Sphinx
+Ornithopter
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Windreader Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Windreader Sphinx > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 11
+Bot2.Life = 17
