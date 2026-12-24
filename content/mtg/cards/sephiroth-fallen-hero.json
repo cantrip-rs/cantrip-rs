@@ -1,0 +1,8 @@
+{
+  "name": "Sephiroth, Fallen Hero",
+  "manaCost": "{3}{R}{W}",
+  "type": "Legendary Creature — Human Avatar Soldier",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "Jenova Cells — Whenever Sephiroth attacks, you may put a cell counter on target creature. Until end of turn, each modified creature you control has base power and toughness 7/5. (Equipment, Auras you control, and counters are modifications.)\nThe Reunion — {3}, Sacrifice a modified creature: Return this card from your graveyard to the battlefield tapped."
+}
