@@ -1,0 +1,55 @@
+# Smuggler's Copter, a Vehicle and no creature, has modular 1 from Blaster: Bot2's Shatter destroys it and Bot1 puts its
+# one +1/+1 counter on Memnite (CR 702.43a), which then has two. Blaster, which got no counter, isn't converted.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Mox Emerald
+Mox Emerald
+Blaster, Combat DJ
+Memnite
+Smuggler's Copter
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blaster, Combat DJ.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Smuggler's Copter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Memnite)
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Smuggler's Copter; Black Lotus
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Blaster, Combat DJ.Transformed = (absent)

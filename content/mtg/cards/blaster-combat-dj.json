@@ -1,0 +1,17 @@
+{
+  "name": "Blaster, Combat DJ",
+  "manaCost": "{3}{R}{G}",
+  "type": "Legendary Artifact Creature — Robot",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "More Than Meets the Eye {1}{R}{G} (You may cast this card converted for {1}{R}{G}.)\nOther nontoken artifact creatures and Vehicles you control have modular 1. (They enter with an additional +1/+1 counter on them. When they die, you may put their +1/+1 counters on target artifact creature.)\nWhenever you put one or more +1/+1 counters on Blaster, convert it.",
+  "backFace": {
+    "name": "Blaster, Morale Booster",
+    "colorIndicator": [
+      "Green",
+      "Red"
+    ],
+    "type": "Legendary Artifact",
+    "oracleText": "Modular 3\n{X}, {T}: Move X +1/+1 counters from Blaster onto another target artifact. That artifact gains haste until end of turn. If Blaster has no +1/+1 counters on it, convert it. Activate only as a sorcery."
+  }
+}

@@ -1,0 +1,74 @@
+# Blaster, Morale Booster enters with three +1/+1 counters. X = 2 puts two on Memnite, which attacks at once with haste
+# as a 3/3; Blaster, with one left, stays converted. Neither Blaster nor Grizzly Bears, no artifact, can be the target.
+# On turn 3 the haste is gone; X = 2 moves the one counter there is and Blaster converts. In combat the ability can't be
+# activated.
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Blaster, Combat DJ
+Memnite
+Grizzly Bears
+Mox Emerald
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blaster, Combat DJ.Cast(Ability: More Than Meets)
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blaster, Morale Booster.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Blaster, Morale Booster.Activate(Blaster, Morale Booster; X: 2)
+! Bot1.Battlefield.Blaster, Morale Booster.Activate(Grizzly Bears; X: 2)
+Bot1.Battlefield.Blaster, Morale Booster.Activate(Memnite; X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blaster, Morale Booster.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Attack(Memnite)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Blaster, Morale Booster.Transformed = true
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Blaster, Morale Booster.Activate(Memnite; X: 2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Blaster, Morale Booster.Activate(Memnite; X: 2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Blaster, Combat DJ.Transformed = (absent)
+Bot1.Battlefield.Blaster, Combat DJ.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Bot2.Life = 14

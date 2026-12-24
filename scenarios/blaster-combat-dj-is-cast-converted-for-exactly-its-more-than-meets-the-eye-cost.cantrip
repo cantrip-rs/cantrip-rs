@@ -1,0 +1,55 @@
+# Blaster, Combat DJ: "More Than Meets the Eye {1}{R}{G}" (CR 702.162a). With 3 mana but no one of red, green (a turn
+# for each) it can't be cast that way, nor on turn 1 with only 2 mana of the right colors; with exactly {1}{R}{G} it
+# can, and the pool is empty. The spell is Blaster, Morale Booster, with the front face's mana value of 5 (CR 202.3b),
+# and it enters with that face up. It is a legendary artifact and no creature.
+
+[Variant]
+Bot1: hand 5
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Blaster, Combat DJ
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Blaster, Combat DJ.Cast(Ability: More Than Meets; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Blaster, Combat DJ.Cast(Ability: More Than Meets; Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T5 Bot1.Main1]
+! Bot1.Hand.Blaster, Combat DJ.Cast(Ability: More Than Meets; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blaster, Combat DJ.Cast(Ability: More Than Meets)
+? Bot1.Mana =
+? Stack.Blaster, Morale Booster.ManaValue = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blaster, Morale Booster.Transformed = true
+? Bot1.Battlefield.Blaster, Morale Booster.ManaValue = 5
+? Bot1.Battlefield.Blaster, Morale Booster.Types = Artifact
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Blaster, Morale Booster.Types = Artifact
+Bot1.Battlefield.Blaster, Morale Booster.Power = (absent)
+Bot1.Battlefield.Blaster, Morale Booster.ManaValue = 5
+Bot1.Life = 20
+Bot2.Life = 20
