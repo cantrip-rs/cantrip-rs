@@ -152,7 +152,7 @@ pub fn cast_of(q: &dyn Query, id: ObjectId) -> Option<Cast> {
 pub fn cast_paid_for<'a>(q: &'a dyn Query, id: ObjectId) -> Option<(Cast, &'a Record)> {
     let mut spell = id;
     loop {
-        let is_it = |s: ObjectId| s == spell || q.obj(s).became == Some(spell);
+        let is_it = |s: ObjectId| is_spell_or_its_permanent(q, s, spell);
         let found = q.history().all().iter().rev().find_map(|r| match &r.event {
             Event::Cast(c) if is_it(c.spell) => Some(Ok((*c, r))),
             Event::Copied { copy, original, .. } if is_it(*copy) => Some(Err(*original)),
