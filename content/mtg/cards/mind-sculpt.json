@@ -1,0 +1,6 @@
+{
+  "name": "Mind Sculpt",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent mills seven cards."
+}
