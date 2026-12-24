@@ -204,6 +204,16 @@ pub const fn remove_kind_counters_among(kind: CounterKind, n: u32, filter: Objec
     Cost { parts: crate::pay::PayParts::of(part), ..Cost::NONE }
 }
 
+/// "Remove one or more [kind] counters from among [permanents you control that pass the filter]": how many is announced with the
+/// activation, and is the ability's X (`StackItem::x`), which its effect reads (CR 107.3a, 118.3, 122.1;
+/// `pay::chosen::REMOVE_X_COUNTERS_AMONG_ONE_OR_MORE`). "Remove one or more +1/+1 counters from among artifacts you control"
+/// (Jetfire, Ingenious Scientist).
+pub const fn remove_one_or_more_kind_counters_among(kind: CounterKind, filter: ObjectFilter) -> Cost {
+    let rule = &crate::pay::chosen::REMOVE_X_COUNTERS_AMONG_ONE_OR_MORE;
+    let part = crate::pay::PayPart { x: true, kind: Some(kind), filter: Some(filter), ..crate::pay::PayPart::new(rule, 0) };
+    Cost { parts: crate::pay::PayParts::of(part), ..Cost::NONE }
+}
+
 /// "Put N [kind] counters on this [permanent]" as a cost (CR 118.3, 602.2b): Mazemind Tome's page counter.
 pub const fn put_counters(kind: CounterKind, n: u32) -> Cost {
     Cost { parts: crate::pay::PayParts::one_of(&crate::pay::source::PUT_COUNTERS, n, kind), ..Cost::NONE }

@@ -365,6 +365,19 @@ pub static REMOVE_COUNTERS_AMONG: PayRule = PayRule {
     ..PayRule::NOTHING
 };
 
+/// "Remove one or more [kind] counters from among [permanents you control]" (CR 118.3, 122.1; Jetfire, Ingenious Scientist):
+/// `REMOVE_COUNTERS_AMONG` with the number announced as the ability's X (CR 107.3a, 601.2b by way of 602.2b), one at least
+/// (`PayRule::least`), up to the counters there are on all of them together (`most`); which come off is chosen as it is paid.
+pub static REMOVE_X_COUNTERS_AMONG_ONE_OR_MORE: PayRule = PayRule {
+    least: 1,
+    governs: "the number of counters you remove",
+    most: Some(|q, p, eligible| {
+        let counters: i64 = eligible.iter().map(|&id| i64::from(counters_on(q, p, id))).sum();
+        Some(u32::try_from(counters).unwrap_or(u32::MAX))
+    }),
+    ..REMOVE_COUNTERS_AMONG
+};
+
 /// "Blight N" (CR 701.68a): N -1/-1 counters put on a creature the payer controls, chosen as the cost is paid (CR 601.2h) and put
 /// by the payer (CR 118.3, 122.6a); `cantrip_mechanics::blight::cost` gives it, its kind -1/-1 (`PayPart::kind`), which is what
 /// the core judges a creature by that can't have them put on it (Melira, from `does`). With no creature to choose it can't be
