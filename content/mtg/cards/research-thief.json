@@ -1,0 +1,12 @@
+{
+  "name": "Research Thief",
+  "manaCost": "{4}{U}",
+  "type": "Artifact Creature — Moonfolk Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nFlying\nWhenever an artifact creature you control deals combat damage to a player, draw a card.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
