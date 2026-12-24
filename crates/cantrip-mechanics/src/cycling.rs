@@ -21,8 +21,9 @@ pub const fn cost(mana: ManaCost) -> Cost {
     Cost::mana(mana).and(part(&DISCARD, 1))
 }
 
-/// "A card with a cycling ability" (CR 702.29a, 702.29f: typecycling is one): the card's own abilities, as it is where it is.
+/// "A card with a cycling ability" (CR 702.29a, 702.29f: typecycling is one): the abilities the card has
+/// where it is, so none while an effect has it lose them (Yixlid Jailer, CR 613.1f).
 /// Spellpyre Phoenix prints it of an instant or sorcery card, Sacred Excavation, Rooting Moloch and Zenith Flare of others.
 pub fn has_cycling(q: &dyn Query, card: ObjectId) -> bool {
-    q.card(q.chars(card).card).abilities.iter().any(|a| matches!(a, AbilityDef::Activated(def) if def.cycling))
+    q.chars(card).abilities().any(|a| q.activated_ability(a).is_some_and(|def| def.cycling))
 }
