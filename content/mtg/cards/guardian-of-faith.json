@@ -1,0 +1,12 @@
+{
+  "name": "Guardian of Faith",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Spirit Knight",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flash\nVigilance\nWhen this creature enters, any number of other target creatures you control phase out. (Treat them and anything attached to them as though they don't exist until their controller's next turn.)",
+  "keywords": [
+    "Flash",
+    "Vigilance"
+  ]
+}
