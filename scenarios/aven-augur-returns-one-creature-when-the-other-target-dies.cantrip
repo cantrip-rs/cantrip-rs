@@ -1,0 +1,45 @@
+# Aven Augur targets Bot1's and Bot2's Memnites in Bot1's upkeep, and Bot2 kills its own with Shock in response: the other target
+# still returns (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Aven Augur
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aven Augur.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Aven Augur.Activate
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Memnite; Shock
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Jet
+Bot1.Hand.Memnite.Power = 1
+Bot2.Graveyard = Memnite; Shock

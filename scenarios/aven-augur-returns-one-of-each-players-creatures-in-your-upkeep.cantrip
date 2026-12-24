@@ -1,0 +1,47 @@
+# Aven Augur's sacrifice returns up to two target creatures: in Bot1's upkeep on turn 3 Bot1 names its own Memnite and Bot2's
+# Ornithopter, and a third creature (Bot2's Memnite) is refused with three names (CR 601.2c). Both named creatures go back to
+# their owners' hands; the Augur is in the graveyard, and Bot2's Memnite stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Aven Augur
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aven Augur.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Aven Augur.Activate
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Aven Augur; Black Lotus
+Bot1.Battlefield = Mox Sapphire
+Bot1.Hand = Memnite; Plains; Plains; Plains
+Bot2.Battlefield = Memnite
