@@ -1,0 +1,51 @@
+# Broken Dam (CR 702.31, 115.1): a creature with horsemanship can't be targeted by it. Bot2's Yellow Scarves Cavalry (1/1,
+# horsemanship) is named in a refusal once Broken Dam is cast; the second target, Bot2's Memnite, is then legal and is the one tapped.
+# The refusal names the one near-miss, and the real target line is a legal creature.
+
+[Bot1 Deck]
+Island
+Broken Dam
+Island x18
+
+[Bot2 Deck]
+Mountain
+Memnite
+Yellow Scarves Cavalry
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Yellow Scarves Cavalry.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Broken Dam.Cast
+! Bot1.Target(Bot2.Battlefield.Yellow Scarves Cavalry)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Yellow Scarves Cavalry.Tapped = false
+Bot1.Life = 20
