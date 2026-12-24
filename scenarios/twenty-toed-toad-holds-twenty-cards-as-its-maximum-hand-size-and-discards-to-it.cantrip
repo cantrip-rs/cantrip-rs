@@ -1,0 +1,57 @@
+# Twenty-Toed Toad's static makes the maximum hand size twenty (CR 402.2). Bot1 casts Toad on turn 3 and draws on every odd turn
+# from 3 to 39: 21 cards in hand at the cleanup step of turn 39, so Bot1 discards one Island and keeps 20 (CR 514.1).
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Sol Ring
+Twenty-Toed Toad
+Island x30
+
+[Bot2 Deck]
+Island x60
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Twenty-Toed Toad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+[T7 Bot1.Main1]
+[T9 Bot1.Main1]
+[T11 Bot1.Main1]
+[T13 Bot1.Main1]
+[T15 Bot1.Main1]
+[T17 Bot1.Main1]
+[T19 Bot1.Main1]
+[T21 Bot1.Main1]
+[T23 Bot1.Main1]
+[T25 Bot1.Main1]
+[T27 Bot1.Main1]
+[T29 Bot1.Main1]
+[T31 Bot1.Main1]
+[T33 Bot1.Main1]
+[T35 Bot1.Main1]
+[T37 Bot1.Main1]
+[T39 Bot1.Main2]
+Bot1.Discard(Island)
+[T40 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 20
+Bot1.Battlefield.Twenty-Toed Toad.Power = 3
