@@ -1,0 +1,39 @@
+# Escape Artist ({U}, Discard a card: Return this creature to its owner's hand; CR 602.2b): with only a Mox Jet to tap
+# the return is refused; then Bot1 pays {U} from a Mox Sapphire, discards an Island from hand, and the Artist is back in its
+# owner's hand. The Artist can't be blocked (its printed keyword); the discard is part of the cost.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Escape Artist
+Mox Sapphire
+Mox Jet
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Escape Artist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Escape Artist.Power = 1
+? Bot1.Hand.Count = 4
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Escape Artist.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Escape Artist.Activate
+Bot1.Choose(Island)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot1.Hand.Escape Artist.Power = 1
+Bot1.Battlefield.Escape Artist = (absent)
