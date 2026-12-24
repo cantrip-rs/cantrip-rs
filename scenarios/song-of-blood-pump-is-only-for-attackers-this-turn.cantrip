@@ -1,0 +1,72 @@
+# Song of Blood: as in the attacker scenario (Mountain x6), Bot1 mills two creatures and its Raging Goblin attacks Bot2 on turn 4 as a 3/1.
+# On turn 5 Bot2 casts its own Raging Goblin and attacks Bot1 with it: the delayed ability ended with turn 4, so that goblin
+# is not pumped and deals one damage.
+
+[Bot1 Deck]
+Song of Blood
+Black Lotus
+Raging Goblin
+Mountain x6
+Grizzly Bears
+Island
+Memnite
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Raging Goblin
+Mountain x26
+
+[Bot3 Deck]
+Swamp x8
+Grizzly Bears
+Island
+Forest
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Song of Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+[T5 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 6
+Bot2.Life = 17
+Bot1.Life = 19

@@ -1,0 +1,36 @@
+# Song of Blood {1}{R}: only the creature cards "put into your graveyard this way" count. With Rest in Peace on the battlefield the four
+# milled Grizzly Bears are exiled instead (CR 614.6), so the attacking Memnite gets +0/+0 and deals 1.
+
+[Bot1 Deck]
+Black Lotus
+Rest in Peace
+Memnite
+Mountain x3
+Song of Blood
+Island
+Grizzly Bears x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Song of Blood.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Exile = Black Lotus; Grizzly Bears; Grizzly Bears; Grizzly Bears; Grizzly Bears; Song of Blood
+Bot2.Life = 19
