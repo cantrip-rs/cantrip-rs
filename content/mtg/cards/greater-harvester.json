@@ -1,0 +1,8 @@
+{
+  "name": "Greater Harvester",
+  "manaCost": "{2}{B}{B}{B}",
+  "type": "Creature — Horror",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "At the beginning of your upkeep, sacrifice a permanent.\nWhenever this creature deals combat damage to a player, that player sacrifices two permanents of their choice."
+}
