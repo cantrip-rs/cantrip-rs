@@ -1,0 +1,6 @@
+{
+  "name": "Glimpse the Unthinkable",
+  "manaCost": "{U}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player mills ten cards."
+}
