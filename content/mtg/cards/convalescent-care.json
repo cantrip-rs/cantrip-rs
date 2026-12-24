@@ -1,0 +1,6 @@
+{
+  "name": "Convalescent Care",
+  "manaCost": "{1}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, if you have 5 or less life, you gain 3 life and draw a card."
+}
