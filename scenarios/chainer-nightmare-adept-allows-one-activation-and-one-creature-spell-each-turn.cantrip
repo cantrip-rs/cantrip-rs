@@ -1,0 +1,71 @@
+# Chainer, Nightmare Adept: "You may cast a creature spell from your graveyard this turn. Activate only once each turn." (CR 601.3,
+# 602.5b). On turn 9 Bot1 activates it (discarding an Island), and a second activation is refused. Memnite and Ornithopter reach the
+# graveyard only afterwards, by Faithless Looting: the permission is for a spell cast later, so Ornithopter is cast, and Memnite, a second
+# one, is refused. On turn 11 Memnite is refused until Bot1 activates Chainer again; then it is cast and gains haste.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Island
+Island
+Chainer, Nightmare Adept
+Memnite
+Ornithopter
+Faithless Looting
+Island x20
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chainer, Nightmare Adept.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Chainer, Nightmare Adept.Keywords = (absent)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Chainer, Nightmare Adept.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Chainer, Nightmare Adept.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Memnite; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+! Bot1.Graveyard.Memnite.Cast
+[T11 Bot1.Main1]
+! Bot1.Graveyard.Memnite.Cast
+Bot1.Battlefield.Chainer, Nightmare Adept.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Memnite.Keywords = Haste

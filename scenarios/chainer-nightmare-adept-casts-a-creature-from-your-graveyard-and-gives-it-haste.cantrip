@@ -1,0 +1,57 @@
+# Chainer, Nightmare Adept: "Discard a card: You may cast a creature spell from your graveyard this turn. Activate only once each
+# turn." and "Whenever a nontoken creature you control enters, if you didn't cast it from your hand, it gains haste until your next
+# turn" (CR 601.3, 603.2, 611.2a). On turn 9 Bot1 discards Gravecrawler to Chainer's ability, casts it from the graveyard, and it
+# gains haste: it has haste on turn 10 and not on turn 11, when the grant has ended.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Island
+Island
+Chainer, Nightmare Adept
+Gravecrawler
+Island x20
+[Bot2 Deck]
+Island x26
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chainer, Nightmare Adept.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Chainer, Nightmare Adept.Activate
+Bot1.Choose(Gravecrawler)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gravecrawler.Keywords = CantBlock; Haste
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Gravecrawler.Keywords = CantBlock; Haste
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Gravecrawler.Keywords = CantBlock
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Gravecrawler.Keywords = CantBlock

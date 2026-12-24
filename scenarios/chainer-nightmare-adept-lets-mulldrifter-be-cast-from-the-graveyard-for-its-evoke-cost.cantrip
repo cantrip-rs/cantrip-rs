@@ -1,0 +1,51 @@
+# Chainer, Nightmare Adept: "You may cast a creature spell from your graveyard this turn" is a permission, not a cost of its own
+# (CR 601.3), so an alternative cost the card has may be paid (CR 118.9). On turn 9 Bot1 discards Mulldrifter to the ability and, with
+# four lands, can't pay its {4}{U} but casts it from the graveyard for its evoke cost, {2}{U}. It enters, draws two cards and is
+# sacrificed.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Island
+Island
+Chainer, Nightmare Adept
+Mulldrifter
+Island x22
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chainer, Nightmare Adept.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Chainer, Nightmare Adept.Keywords = (absent)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Chainer, Nightmare Adept.Activate
+Bot1.Choose(Mulldrifter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Graveyard.Mulldrifter.Cast(Ability: Evoke {2}{U})
+? Bot1.Mana =
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Mulldrifter
+Bot1.Hand.Count = 7
