@@ -19,6 +19,10 @@ pub fn is_basic_land_card(q: &dyn Query, card: ObjectId) -> bool {
     chars.is(CardType::Land) && chars.supertypes.basic
 }
 
+/// The basic land types (CR 305.6), in the order they are printed: "each basic land type", "a basic land type" (Sundering Titan, Mind Bend,
+/// Boseiju, Who Endures). The words name no one type, so a text change does not touch them (CR 612.2).
+pub const BASIC_LAND_TYPES: [Subtype; 5] = [Subtype::Plains, Subtype::Island, Subtype::Swamp, Subtype::Mountain, Subtype::Forest];
+
 /// A subtype as the number the generic land templates take: `sub(Subtype::Island)`.
 pub const fn sub(subtype: Subtype) -> u16 {
     subtype as u16

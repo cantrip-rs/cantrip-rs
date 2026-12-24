@@ -265,10 +265,8 @@ pub const fn basic_land_of_types<const A: u16, const B2: u16, const C: u16>() ->
     part(&(basic_land_of_types_rule::<A, B2, C> as SelectFn), 0, "")
 }
 
-const BASIC_LAND_TYPES: [Subtype; 5] = [Subtype::Plains, Subtype::Island, Subtype::Swamp, Subtype::Mountain, Subtype::Forest];
-
 fn land_with_a_basic_land_type_rule(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
-    let types = BASIC_LAND_TYPES.map(|t| crate::lands::word(q, choice.source, crate::lands::sub(t)));
+    let types = crate::lands::BASIC_LAND_TYPES.map(|t| crate::lands::word(q, choice.source, crate::lands::sub(t)));
     Verdict::each(choice, |card| {
         let chars = q.chars(card);
         chars.is(CardType::Land) && types.into_iter().any(|t| chars.has_subtype(t))
