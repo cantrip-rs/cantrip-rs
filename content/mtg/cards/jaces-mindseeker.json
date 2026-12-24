@@ -1,0 +1,11 @@
+{
+  "name": "Jace's Mindseeker",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Fish Illusion",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, target opponent mills five cards. You may cast an instant or sorcery spell from among them without paying its mana cost.",
+  "keywords": [
+    "Flying"
+  ]
+}
