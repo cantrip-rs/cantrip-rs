@@ -1,0 +1,41 @@
+# Vulture, Feathered Fiend (2/4 flying) stays home. On turn 3 Bot1's Memnite, which has no flying, hits Bot2 (20 -> 19); on turn 4 Bot2's
+# Cloud Sprite, a flier Bot1 does not control, hits Bot1 (20 -> 19). Neither triggers the Vulture: no counter goes on either creature and
+# Bot1 draws nothing. Library 13, turn-3 draw 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Vulture, Feathered Fiend
+Memnite
+Island x16
+
+[Bot2 Deck]
+Cloud Sprite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vulture, Feathered Fiend.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Cloud Sprite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Library.Count = 12
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Cloud Sprite > Bot1)
+Bot1.Block(Count: 0)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Library.Count = 12
+Bot2.Battlefield.Cloud Sprite.Power = 1

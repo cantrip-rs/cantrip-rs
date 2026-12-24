@@ -1,0 +1,11 @@
+{
+  "name": "Vulture, Feathered Fiend",
+  "manaCost": "{2}{U}{U}",
+  "type": "Legendary Creature — Human Artificer Villain",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever one or more creatures you control with flying deal combat damage to a player, put a +1/+1 counter on each of those creatures and draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
