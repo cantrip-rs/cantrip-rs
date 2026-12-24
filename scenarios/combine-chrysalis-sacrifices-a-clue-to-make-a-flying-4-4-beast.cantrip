@@ -1,0 +1,59 @@
+# Combine Chrysalis: "Creature tokens you control have flying." Thraben Inspector (a nontoken creature) makes a Clue on turn 1. On turn 5
+# Chrysalis is cast with Forest and Island. On turn 7 Plains, Forest, Island and Forest#2 pay {2}{G}{U}, Chrysalis taps, and the Clue is
+# sacrificed to create a 4/4 green Beast creature token, which has flying. Thraben Inspector does not gain flying.
+
+[Bot1 Deck]
+Plains
+Thraben Inspector
+Forest
+Island
+Combine Chrysalis
+Forest
+Island
+Forest
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Combine Chrysalis.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Combine Chrysalis.Activate(Sacrifice: Clue Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Beast Token.Power = 4
+Bot1.Battlefield.Beast Token.Toughness = 4
+Bot1.Battlefield.Beast Token.Colors = Green
+Bot1.Battlefield.Beast Token.Types = Creature
+Bot1.Battlefield.Beast Token.Keywords = Flying
+Bot1.Battlefield.Thraben Inspector.Keywords = (absent)
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Battlefield.Combine Chrysalis.Tapped = true
+Bot1.Battlefield.Count = 7
+Bot1.Life = 20
