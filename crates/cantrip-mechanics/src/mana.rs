@@ -432,6 +432,17 @@ pub fn you_tap_a_land_for_mana(q: &dyn Query, source: ObjectId, event: &Event) -
     you_tap_for_mana(q, source, event, CardType::Land)
 }
 
+/// "Whenever you tap a land for mana, add one mana of any type that land produced" (CR 106.12, 106.12a, 605.1b): a land tapped
+/// for mana by the ability's controller, whoever controls the land, handed to `that_land_produced` for the types of mana its
+/// ability produced - nothing produced triggers nothing. Zendikar Resurgent and Vorinclex, Voice of Hunger print it.
+pub fn you_tap_a_land_for_its_produced_types(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    let (land, player, produced) = land_tapped_for_mana(q, event)?;
+    if player != q.controller(source) {
+        return None;
+    }
+    that_land_produced(land, player, produced)
+}
+
 /// "{T}: Choose a color. Add one mana of that color for each charge counter on this [permanent]" (CR 605.1a, 106.3, 122.6):
 /// the mana ability's effect, for the color the player chose. Astral Cornucopia and Queen's Diamond print it.
 pub fn one_of_the_chosen_color_per_charge_counter(g: &mut dyn Game, asker: &Asker, chosen: Option<Color>) -> Result<(), Suspend> {
