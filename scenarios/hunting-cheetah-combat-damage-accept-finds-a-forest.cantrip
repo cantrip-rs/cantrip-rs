@@ -1,0 +1,41 @@
+# Hunting Cheetah: "Whenever this creature deals damage to an opponent, you may search your library for a Forest card, reveal that card,
+# put it into your hand, then shuffle." Cheetah is cast on turn 1 with Mox Emerald (G), Mox Pearl and Island; it attacks on turn 3 for 2
+# unblocked combat damage. Bot1 accepts and finds the Forest from the library.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Hunting Cheetah
+Island x5
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hunting Cheetah.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hunting Cheetah > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Forest)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Hunting Cheetah; Island; Mox Emerald; Mox Pearl
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1
+Bot1.Revealed = Forest
