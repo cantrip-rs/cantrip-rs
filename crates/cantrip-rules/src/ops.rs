@@ -7087,7 +7087,8 @@ pub fn unsuspect(cx: &mut Cx, id: ObjectId) {
 
 /// Two creatures fight (CR 701.14a): each deals damage equal to its power to the other, at once, as one event (CR 120.2;
 /// not combat damage, CR 701.14d). A creature that fights itself deals damage to itself equal to twice its power (CR
-/// 701.14c). Nothing happens unless both are creatures on the battlefield (CR 701.14b).
+/// 701.14c). Nothing happens unless both are creatures on the battlefield (CR 701.14b). That each of them fought is told first
+/// (`Event::Fought`), while both are still there.
 pub fn fight(cx: &mut Cx, first: ObjectId, second: ObjectId) {
     let fights = |cx: &Cx, id: ObjectId| {
         live(cx.s(), id)
@@ -7100,9 +7101,11 @@ pub fn fight(cx: &mut Cx, first: ObjectId, second: ObjectId) {
     let power = |cx: &Cx, id: ObjectId| layers::chars(cx.cards(), cx.s(), &cx.g.log, id).power.unwrap_or(0).max(0) as u32;
     let (a, b) = (power(cx, first), power(cx, second));
     if first == second {
+        cx.emit(Event::Fought { creature: first, other: first });
         damage(cx, first, Target::Object(first), a.saturating_mul(2), false);
         return;
     }
+    cx.emit_batch(&[Event::Fought { creature: first, other: second }, Event::Fought { creature: second, other: first }], None);
     damage_together(cx, &[(first, Target::Object(second), a), (second, Target::Object(first), b)]);
 }
 
