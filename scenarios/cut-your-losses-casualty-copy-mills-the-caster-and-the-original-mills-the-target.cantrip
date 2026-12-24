@@ -1,0 +1,63 @@
+# Cut Your Losses with casualty 2 (CR 702.153a): Bot1 sacrifices Grizzly Bears (power 2) as the spell is cast. The copy (CR 707.10)
+# targets Bot1 itself (a new target, CR 707.10c): Bot1's library holds 3 cards, so the copy mills 1 (half of 3, rounded down).
+# The original targets Bot2 and mills 5 of its 11 cards (Bot2 also discards 2 to hand size at the ends of its turns 2 and 4).
+# The copy is not a card: only the original goes to the graveyard.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Grizzly Bears
+Cut Your Losses
+Island
+Island
+Forest
+Forest
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Cut Your Losses.Cast(Bot2)
+Bot1.Modes(Casualty 2)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 2
+Bot1.Graveyard.Count = 3
+Bot2.Library.Count = 6
+Bot2.Graveyard.Count = 7
+Bot1.Battlefield = Forest; Island; Island; Mox Jet; Mox Pearl; Mox Sapphire
+Stack.Count = 0
