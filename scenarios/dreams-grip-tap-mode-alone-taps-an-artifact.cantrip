@@ -1,0 +1,42 @@
+# Tap mode alone (CR 700.2): "target permanent" is any permanent. Bot1 casts Dream's Grip for {U} without entwine and taps Bot2's Mox
+# Sapphire. Only the tap happens: the Forest stays tapped, and the Llanowar Elves stays untapped.
+
+[Bot1 Deck]
+Island
+Dream's Grip
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dream's Grip.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(1)
+Bot1.Target(Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Mox Sapphire.Tapped = true
+Bot2.Battlefield.Llanowar Elves.Tapped = false
+Bot2.Battlefield.Forest.Tapped = true
