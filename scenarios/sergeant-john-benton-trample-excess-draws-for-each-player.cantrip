@@ -1,0 +1,45 @@
+# Sergeant John Benton (2/4 trample, {1}{G}{W}): Memnite (1/1) blocks; trample sends 1 damage to Bot2 (20 -> 19). That is combat
+# damage to a player, so "you and that player each draw that many cards" draws one for each player. Bot1 starts with 4 Islands: draw
+# step and the Sergeant's draw give hand 5 (after the Island played); library 12 -> 11 -> 10.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sergeant John Benton
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sergeant John Benton.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sergeant John Benton > Bot2)
+Bot2.Block(Memnite > Sergeant John Benton)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 10
+Bot2.Library.Count = 11

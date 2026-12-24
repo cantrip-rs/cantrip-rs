@@ -1,0 +1,12 @@
+{
+  "name": "Sergeant John Benton",
+  "manaCost": "{1}{G}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Trample, haste\nShare Intelligence — Whenever Sergeant John Benton deals combat damage to a player, you and that player each draw that many cards.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}
