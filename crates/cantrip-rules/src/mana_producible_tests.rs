@@ -963,6 +963,17 @@ fn actual_name_sticker_goblin_and_shared_firebending_keep_their_ordinary_trigger
 }
 
 
+/// CR 106.7 against CR 605.1b: Sakiko's trigger adds {G}, so the question what mana it could produce must see it, but it triggers on
+/// damage, so it is no mana ability and goes on the stack.
+#[test]
+fn actual_sakiko_adds_mana_with_a_trigger_that_is_no_mana_ability() {
+    let g = printed_game();
+    let kinds: Vec<_> = printed(&g, "Sakiko, Mother of Summer").abilities.iter()
+        .filter_map(|a| match a { AbilityDef::Triggered(d) => Some((d.produces_mana, d.mana_ability)), _ => None }).collect();
+    assert_eq!(kinds, [(true, false)]);
+}
+
+
 // Preserved rules-correct current printed counterexample, deliberately not ignored or changed to expect a panic.
 #[test]
 fn actual_wizards_rockets_includes_unbounded_announced_x_without_requiring_any_payment() {

@@ -1,0 +1,47 @@
+# Sakiko, Mother of Summer: "Whenever a creature you control deals combat damage to a player, add that much {G}" (CR 603.2).
+# Sakiko (3 damage) and Memnite (1 damage) both hit Bot2 on turn 5: one trigger for each, on the stack like any other, since a
+# trigger on damage is no mana ability (CR 605.1b), and four green mana once both have resolved.
+
+[Bot1 Deck]
+Gleemox x6
+Sakiko, Mother of Summer
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sakiko, Mother of Summer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sakiko, Mother of Summer > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Sakiko, Mother of Summer; Sakiko, Mother of Summer)
+? Stack.Count = 2
+? Bot1.Mana =
+[T5 Bot1.Main2]
+? Bot1.Mana = {G}{G}{G}{G} lasting {G}{G}{G}{G}
+
+[Expect]
+Bot2.Life = 16
