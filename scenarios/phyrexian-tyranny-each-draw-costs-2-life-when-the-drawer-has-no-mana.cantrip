@@ -1,0 +1,47 @@
+# Phyrexian Tyranny: whenever a player draws a card, that player loses 2 life unless they pay {2} (CR 118.12a, 608.2d, 603.2).
+# Bot1 casts it on turn 1 with three moxen. Bot2's turn-2 draw step has no mana, so the payment is not offered and Bot2 loses 2.
+# Bot3's turn-3 draw step has no mana either, so Bot3 loses 2. Bot1 draws on turn 1 before the enchantment is out, so stays at 20.
+# Phyrexian Tyranny {U}{B}{R}: Enchantment
+#   Whenever a player draws a card, that player loses 2 life unless they pay {2}.
+[Bot1 Deck]
+Phyrexian Tyranny
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+[Bot2 Deck]
+Island x20
+[Bot3 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Phyrexian Tyranny.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+[T3 Bot3.Main1]
+? Bot3.Life = 18
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield.Phyrexian Tyranny.Types = Enchantment
