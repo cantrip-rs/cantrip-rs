@@ -1,0 +1,6 @@
+{
+  "name": "Splendid Agony",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Distribute two -1/-1 counters among one or two target creatures."
+}

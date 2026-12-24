@@ -1,0 +1,30 @@
+# Splendid Agony distributes its counters among one or two target creatures (CR 115.1): with no creature in play, Bot1 has the mana
+# ({2}{B}: Black Lotus) but cannot cast it, so it stays in hand with the five Islands and the one drawn on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Splendid Agony
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Splendid Agony.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot1.Graveyard = Black Lotus
+Stack.Count = 0
+Bot1.Life = 20
