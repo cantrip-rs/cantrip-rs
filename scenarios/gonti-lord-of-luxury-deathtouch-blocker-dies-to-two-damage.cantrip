@@ -1,0 +1,66 @@
+# Gonti, Lord of Luxury: "Deathtouch" (CR 702.2b). Gonti (2/3) attacks on turn 5. Bot2's Albino Troll (3/3, cast on turn 4) blocks.
+# Gonti deals 2 damage, which is not lethal to a 3/3, so the Troll dies only because of deathtouch. The Troll's 3 damage also kills
+# Gonti (toughness 3). Without deathtouch the Troll would survive and stay out of the graveyard.
+# The Forest Gonti exiled on turn 3 can't be played: "you may cast that card", and a land card is not cast (CR 305.1).
+
+[Bot1 Deck]
+Gleemox x7
+Gonti, Lord of Luxury
+Swamp x20
+
+[Bot2 Deck]
+Forest x2
+Albino Troll
+Forest x17
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Gonti, Lord of Luxury.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Exile.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Albino Troll.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gonti, Lord of Luxury > Bot2)
+Bot2.Block(Albino Troll > Gonti, Lord of Luxury)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Albino Troll
+Bot2.Life = 20
