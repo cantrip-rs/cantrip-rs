@@ -1,0 +1,11 @@
+{
+  "name": "Rat King, Pale Piper",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Creature — Rat Avatar",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Menace\nWhenever Rat King or another nontoken creature you control leaves the battlefield, create a 1/1 black Rat creature token.\n{2}, Sacrifice a token: Draw a card.",
+  "keywords": [
+    "Menace"
+  ]
+}
