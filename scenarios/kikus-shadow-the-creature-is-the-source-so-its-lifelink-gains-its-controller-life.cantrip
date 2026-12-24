@@ -1,0 +1,32 @@
+# The creature, not the spell, is the source of the damage (CR 120.3): Bot1 casts Kiku's Shadow on Bot2's Healer's Hawk (1/1,
+# flying, lifelink). The Hawk deals itself 1, dies, and its controller Bot2 gains 1; Bot1, the spell's controller, gains nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Kiku's Shadow
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Healer's Hawk
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healer's Hawk.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Kiku's Shadow.Cast(Bot2.Battlefield.Healer's Hawk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Healer's Hawk
+Bot2.Life = 21
+Bot1.Life = 20
