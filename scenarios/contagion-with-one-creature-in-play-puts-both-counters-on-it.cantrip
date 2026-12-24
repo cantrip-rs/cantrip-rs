@@ -1,0 +1,34 @@
+# Contagion (CR 601.2c): one target is enough. Bot2's Aegis Turtle is the only creature on the battlefield and gets both -2/-1 counters:
+# 0/5 becomes -4/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Contagion
+Island x20
+
+[Bot2 Deck]
+Island
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Contagion.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Aegis Turtle.Power = -4
+Bot2.Battlefield.Aegis Turtle.Toughness = 3
+Bot1.Graveyard = Contagion; Black Lotus
