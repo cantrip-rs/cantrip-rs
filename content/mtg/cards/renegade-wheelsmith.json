@@ -1,0 +1,8 @@
+{
+  "name": "Renegade Wheelsmith",
+  "manaCost": "{1}{R}{W}",
+  "type": "Creature — Dwarf Pilot",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes tapped, target creature can't block this turn."
+}
