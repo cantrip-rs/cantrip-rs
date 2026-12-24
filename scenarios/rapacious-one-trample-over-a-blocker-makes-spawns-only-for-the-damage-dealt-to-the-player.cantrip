@@ -1,0 +1,53 @@
+# Rapacious One has trample: Bot2 blocks with Llanowar Elves (1/1), so Bot1 assigns 1 damage to the Elves and 4 to Bot2. The trigger
+# counts the damage dealt to the player, not the 5 power: Bot2 goes to 16 and Bot1 gets four 0/1 Eldrazi Spawn tokens, not five.
+
+[Bot1 Deck]
+Gleemox x6
+Rapacious One
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Rapacious One.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Rapacious One > Bot2)
+Bot2.Block(Llanowar Elves > Rapacious One)
+Bot1.AssignDamage(Rapacious One > Llanowar Elves: 1; Rapacious One > Bot2: 4)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Count = 11
+Bot1.Battlefield.Eldrazi Spawn Token#4.Power = 0
+Bot1.Battlefield.Eldrazi Spawn Token#4.Toughness = 1

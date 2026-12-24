@@ -1,0 +1,52 @@
+# Rapacious One: the trigger needs combat damage dealt to a player (CR 120.3). Bot2 blocks with Llanowar Elves, and Bot1 assigns all 5
+# damage to the Elves (more than lethal is allowed), so no damage reaches Bot2: Bot2 stays at 20 and Bot1 creates no Spawns.
+
+[Bot1 Deck]
+Gleemox x6
+Rapacious One
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Rapacious One.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Rapacious One > Bot2)
+Bot2.Block(Llanowar Elves > Rapacious One)
+Bot1.AssignDamage(Rapacious One > Llanowar Elves: 5)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Eldrazi Spawn Token = (absent)
