@@ -1,0 +1,46 @@
+# Urdnan, Dromoka Warrior: turn 3, Urdnan (one counter), Clockwork Beetle (two) and Memnite (none) attack. Memnite, which has no counter,
+# and the second Beetle, which stayed home, are refused. The attacking Beetle gains double strike and not first strike: 2 + 4 + 1 damage.
+# Turn 5: that Beetle has one counter left, so it gains first strike, and last turn's double strike is gone.
+
+[Bot1 Deck]
+Black Lotus
+Urdnan, Dromoka Warrior
+Mox Ruby
+Clockwork Beetle
+Clockwork Beetle
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Urdnan, Dromoka Warrior.Cast
+Bot1.Hand.Clockwork Beetle.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clockwork Beetle.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Urdnan, Dromoka Warrior.Counters.PlusOnePlusOne = 1
+Bot1.Attack(Urdnan, Dromoka Warrior > Bot2; Clockwork Beetle#1 > Bot2; Memnite > Bot2)
+! Bot1.Target(Memnite)
+! Bot1.Target(Clockwork Beetle#2)
+Bot1.Target(Clockwork Beetle#1)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Clockwork Beetle#1.Keywords = DoubleStrike
+? Bot2.Life = 13
+? Bot1.Battlefield.Clockwork Beetle#1.Counters.PlusOnePlusOne = 1
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Clockwork Beetle#1.Keywords = (absent)
+Bot1.Attack(Urdnan, Dromoka Warrior > Bot2; Clockwork Beetle#1 > Bot2)
+Bot1.Target(Clockwork Beetle#1)
+[T5 Bot1.CombatDamage]
+? Bot1.Battlefield.Clockwork Beetle#1.Keywords = FirstStrike
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Bot1.Battlefield.Urdnan, Dromoka Warrior.Keywords = (absent)
