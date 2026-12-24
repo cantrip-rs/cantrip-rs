@@ -1,0 +1,40 @@
+# Saproling Infestation: "whenever a player kicks a spell" needs a kick. Bot1 casts Saproling Infestation on turn 1, then on
+# turn 3 casts its Everflowing Chalice without paying the kicker ({2} from two Gleemox). It is not kicked, so no Saproling.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Saproling Infestation
+Everflowing Chalice
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Saproling Infestation.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Everflowing Chalice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+# Five permanents: two Gleemox, Saproling Infestation, the Chalice and one Island. A Saproling would make six.
+? Bot1.Battlefield.Count = 5
