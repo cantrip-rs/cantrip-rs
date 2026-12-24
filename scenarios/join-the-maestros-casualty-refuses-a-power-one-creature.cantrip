@@ -1,0 +1,48 @@
+# Join the Maestros with casualty 2 and only Llanowar Elves (power 1) on the battlefield: the Elves are not a legal sacrifice, so
+# casualty is refused (! refusal). The spell resolves once: one Ogre Warrior token, and the Elves stay on the battlefield.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Join the Maestros
+Llanowar Elves
+Ornithopter
+Lightning Bolt
+Black Lotus
+Counterspell
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Join the Maestros.Cast
+! Bot1.Modes(Casualty 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Join the Maestros
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Ogre Warrior Token.Power = 4
+Stack.Count = 0
