@@ -1,0 +1,32 @@
+# Golden Wish with only instants outside the game (Lightning Bolt, Counterspell): no artifact or enchantment is offered, so nothing
+# comes into hand, and Golden Wish is exiled as it resolves.
+
+[Bot1 Deck]
+Golden Wish
+Black Lotus
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot1 Sideboard]
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Golden Wish.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Sideboard = Lightning Bolt; Counterspell
+Exile = Golden Wish
+Stack.Count = 0
