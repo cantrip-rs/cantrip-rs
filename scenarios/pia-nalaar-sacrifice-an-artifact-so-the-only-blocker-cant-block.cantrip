@@ -1,0 +1,53 @@
+# Pia Nalaar: "{1}, Sacrifice an artifact: Target creature can't block this turn." Bot2's Ornithopter (0/2 flying
+# artifact creature) is the only creature Bot2 has. Turn 3: Bot1 pays {1} with a Mox Ruby and sacrifices its Thopter
+# token (an artifact) to stop the Ornithopter blocking; Pia attacks alone and is unblocked (Bot2 goes 20 to 18). The
+# Thopter is gone from the battlefield. In turn 5 the effect is over and the Ornithopter blocks Pia Nalaar. Using the
+# ability again after that doesn't undo the block, so Bot2 stays at 18.
+
+[Bot1 Deck]
+Mox Ruby x3
+Pia Nalaar
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Pia Nalaar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Pia Nalaar.Activate(Ability: {1}, Sacrifice an artifact; Sacrifice: Thopter Token; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Pia Nalaar > Bot2)
+! Bot2.Block(Ornithopter > Pia Nalaar)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Thopter Token = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Pia Nalaar > Bot2)
+Bot2.Block(Ornithopter > Pia Nalaar)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Pia Nalaar.Activate(Ability: {1}, Sacrifice an artifact; Sacrifice: Mox Ruby; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
