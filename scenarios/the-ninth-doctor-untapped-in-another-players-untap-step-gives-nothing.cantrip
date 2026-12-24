@@ -1,0 +1,50 @@
+# The Ninth Doctor's ability looks at its controller's own untap step (CR 502.3). It attacks on turn 1 and Seedborn Muse untaps it
+# during Bot2's untap step of turn 2: nothing triggers, and turn 2 has one upkeep step. On turn 3 it is untapped already, so
+# nothing triggers either.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Black Lotus x2
+The Ninth Doctor
+Seedborn Muse
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Seedborn Muse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Ninth Doctor.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(The Ninth Doctor > Bot2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.The Ninth Doctor.Tapped = true
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.The Ninth Doctor.Tapped = false
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+? Step = Draw
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Step = Draw
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
