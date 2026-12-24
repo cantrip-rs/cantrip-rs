@@ -1,0 +1,44 @@
+# Fleeting Image in response to Bot2's Lightning Bolt: Bot1 pays {1}{U} with Island and Mox Sapphire (left untapped on turn 1), and the
+# Image returns to hand before the Bolt resolves, so the Bolt has no target and fizzles (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Fleeting Image
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fleeting Image.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Fleeting Image)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Fleeting Image.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Island
+Bot1.Hand = Fleeting Image; Island; Island; Island
+Bot2.Graveyard = Lightning Bolt
