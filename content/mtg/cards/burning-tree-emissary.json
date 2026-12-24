@@ -1,0 +1,8 @@
+{
+  "name": "Burning-Tree Emissary",
+  "manaCost": "{R/G}{R/G}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, add {R}{G}."
+}
