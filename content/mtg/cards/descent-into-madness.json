@@ -1,0 +1,6 @@
+{
+  "name": "Descent into Madness",
+  "manaCost": "{3}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, put a despair counter on this enchantment, then each player exiles X permanents they control and/or cards from their hand, where X is the number of despair counters on this enchantment."
+}

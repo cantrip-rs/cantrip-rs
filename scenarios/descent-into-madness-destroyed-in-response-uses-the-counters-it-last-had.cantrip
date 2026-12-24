@@ -1,0 +1,48 @@
+# Bot2 destroys Descent into Madness with its turn-5 trigger on the stack. No counter can be put on it, and X is the one despair counter it
+# left with (the rulings, 2012-05-01): each player exiles one, not two.
+
+[Bot1 Deck]
+Black Lotus x2
+Descent into Madness
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Descent into Madness.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp#1)
+Bot2.Choose(Plains#1)
+? Exile.Count = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Descent into Madness)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Swamp#1; Swamp#2)
+Bot1.Choose(Swamp#1)
+Bot2.Choose(Mox Pearl)
+
+[Expect]
+Turn = 5
+Exile = Mox Pearl; Plains; Swamp; Swamp
