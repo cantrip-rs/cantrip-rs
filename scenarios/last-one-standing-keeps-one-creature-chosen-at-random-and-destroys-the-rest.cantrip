@@ -1,0 +1,46 @@
+# Last One Standing (CR 608.2c): "Choose a creature at random, then destroy the rest." Bot1's Llanowar Elves (cast first) and
+# Bot2's Savannah Lions are the two creatures on the battlefield. The random choice uses the game's own generator (library::random_of),
+# so the one kept is fixed for this game; the other is destroyed. Mana: Mox Emerald (G) casts the Elves, Mox Jet (B), Mox Ruby (R) and
+# Mox Emerald (generic) pay for Last One Standing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Last One Standing
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Last One Standing.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Savannah Lions
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard = Last One Standing; Llanowar Elves
+Stack.Count = 0
