@@ -1,0 +1,70 @@
+# Giantbaiting {2}{R/G} conspired: "Create a 4/4 red and green Giant Warrior creature token with haste. Exile it at the beginning of the
+# next end step." Both tokens attack on the turn they are made (CR 702.10b) and deal 8. They are still there in the second main phase,
+# and in Bot2's turn both are gone: the spell and its copy each exile their own token in the end step (CR 603.7).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Grizzly Bears
+Balduvian Bears
+Forest
+Giantbaiting
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Giantbaiting.Cast
+Bot1.Modes(Conspire:)
+Bot1.Choose(Grizzly Bears; Balduvian Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Giant Warrior Token#1 > Bot2; Giant Warrior Token#2 > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Battlefield = Balduvian Bears; Forest; Giant Warrior Token; Giant Warrior Token; Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Life = 12
+Bot1.Battlefield = Balduvian Bears; Forest; Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl
