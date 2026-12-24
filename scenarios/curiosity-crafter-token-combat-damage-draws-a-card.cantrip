@@ -1,0 +1,53 @@
+# Curiosity Crafter (3/3 flying, {3}{U}): "whenever a creature token you control deals combat damage to a player, draw a card" (CR 111.1,
+# 510.2, 121.1). Bot1 casts the Crafter on turn 1 with Black Lotus (blue) and Mox Sapphire. On turn 3 it casts Otterball Antics ({1}{U}
+# sorcery: a 1/1 blue and red Otter token with prowess; cast from hand, so no counter) with the Island and Mox Sapphire. The token cannot
+# attack that turn (summoning sickness). On turn 5 the Otter attacks alone for 1 (20 -> 19) and Bot1 draws one from the Crafter.
+# Hand: 4 after turn 1 (Otterball + 3 Islands); turn 3 draw step 5, Island played 4, Otterball cast 3; turn 5 draw 4, Island 3, +1 = 4.
+# Library 13 -> 12 (T3) -> 11 (T5) -> 10.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Otterball Antics
+Curiosity Crafter
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Curiosity Crafter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Otterball Antics.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Otter Token > Bot2)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 10

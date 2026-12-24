@@ -1,0 +1,44 @@
+# Curiosity Crafter (3/3 flying, {3}{U}): Bot2's Memnite has no flying and cannot block it (CR 702.9b). The refused block leaves no legal
+# block, so the Crafter hits for 3 (20 -> 17). Its draw trigger is for token attackers only, so Bot1 draws nothing.
+# Hand: 4 after turn 1 (Islands), +1 draw step, Island played = 4; library 13 -> 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Curiosity Crafter
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Curiosity Crafter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Curiosity Crafter > Bot2)
+! Bot2.Block(Memnite > Curiosity Crafter)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12
