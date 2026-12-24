@@ -1,0 +1,59 @@
+# Thalia and The Gitrog Monster (4/4 first strike, deathtouch, {1}{W}{B}{G}): once it is out, its controller may play an additional
+# land each turn, so on turn 5 Bot1 plays two Islands. When it attacks, Bot1 sacrifices one creature or land of its choice (a Forest)
+# and then draws a card. The attack deals 4 to Bot2.
+
+[Bot1 Deck]
+Thalia and The Gitrog Monster
+Mox Pearl
+Mox Jet
+Sol Ring
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thalia and The Gitrog Monster.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+Bot1.Attack(Thalia and The Gitrog Monster > Bot2)
+Bot1.Choose(Forest)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Forest
+Bot1.Battlefield = Forest; Island; Island; Mox Jet; Mox Pearl; Sol Ring; Thalia and The Gitrog Monster

@@ -1,0 +1,54 @@
+# Thalia and The Gitrog Monster: "You may play an additional land on each of your turns." On turn 5 Bot1 has a normal land drop
+# plus one additional land drop, so two Islands are played and a third is refused. Every card drawn is an Island, so a third
+# Island is in hand to be refused.
+
+[Bot1 Deck]
+Thalia and The Gitrog Monster
+Mox Pearl
+Mox Jet
+Sol Ring
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thalia and The Gitrog Monster.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+! Bot1.Hand.Island.Play
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Count = 7
