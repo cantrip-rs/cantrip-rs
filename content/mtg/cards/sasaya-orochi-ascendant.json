@@ -1,0 +1,13 @@
+{
+  "name": "Sasaya, Orochi Ascendant",
+  "manaCost": "{1}{G}{G}",
+  "type": "Legendary Creature — Snake Monk",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Reveal your hand: If you have seven or more land cards in your hand, flip Sasaya.",
+  "flip": {
+    "name": "Sasaya's Essence",
+    "type": "Legendary Enchantment",
+    "oracleText": "Whenever a land you control is tapped for mana, add an additional one mana of any type that land produced for each other land you control with the same name as it."
+  }
+}
