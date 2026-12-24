@@ -284,6 +284,14 @@ pub fn cast_from_graveyard_as_it_entered<'a>(history: History<'a>, permanent: Ob
         .and_then(|spell| cast_from_graveyard(history, spell))
 }
 
+/// Whether `player` played `card`, the object it was before (CR 400.7): the object it became is a spell that player cast, or,
+/// with `EventMask::LAND_PLAYED` in `how`, a land they played (CR 701.18b). A card that left its zone any other way was not
+/// played, whatever became of it. Grinning Totem's "if you haven't played it" and Planeswalker's Mischief's "if you haven't cast
+/// it" ask it of the card they exiled.
+pub fn played_card(q: &dyn Query, card: ObjectId, player: PlayerId, how: EventMask) -> bool {
+    q.obj(card).became.is_some_and(|new| q.history().any(EventQuery::kind(how).player(player).object(new)))
+}
+
 /// The zone a land was played from (CR 305.1, 400.7), `land` the object `Event::LandPlayed` names: what the play moved it out of,
 /// whatever zone it reached (a replacement may have sent it elsewhere than the battlefield, CR 614.1) and wherever it has gone
 /// since. None for a land that wasn't played. Whose hand or graveyard it was is the zone's player (CR 400.3). Ghost-Spider ("from

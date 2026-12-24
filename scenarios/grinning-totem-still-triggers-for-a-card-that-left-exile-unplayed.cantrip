@@ -1,0 +1,54 @@
+# Grinning Totem: "At the beginning of your next upkeep, if you haven't played it, put it into its owner's graveyard." Bot1's Ruin
+# Processor puts the exiled Island into Bot2's graveyard. Bot1 hasn't played it, so the ability triggers (CR 603.4), and finds
+# nothing in exile to move (CR 400.7). Bot2 has discarded two more Islands to hand size.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Grinning Totem
+Black Lotus
+Black Lotus
+Ruin Processor
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grinning Totem.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Grinning Totem.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+? Exile = Island
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ruin Processor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Exile.Count = 0
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 3
+Turn = 5

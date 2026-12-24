@@ -1,7 +1,7 @@
 # Grinning Totem, three players. Bot1 activates the Totem on turn 4 against Bot2 and searches Bot2's library for an Island; the
 # Island is exiled and Bot1, who has not played a land this turn, plays it from exile at once (the play permission lasts
 # until the next upkeep, and a land may be played from exile). The Island has been played, so at
-# Bot1's next upkeep it stays on the battlefield: only an unplayed card is put into a graveyard.
+# Bot1's next upkeep nothing triggers (CR 603.4) and it stays on the battlefield.
 
 [Bot1 Deck]
 Mox Pearl
@@ -71,6 +71,7 @@ Bot3.Pass
 [T5 Bot2.Main1]
 [T6 Bot3.Main1]
 [T7 Bot1.Upkeep]
+? Stack.Count = 0
 Bot1.Pass
 Bot2.Pass
 Bot3.Pass

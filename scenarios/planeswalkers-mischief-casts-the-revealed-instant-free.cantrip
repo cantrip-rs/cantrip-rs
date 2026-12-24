@@ -1,6 +1,6 @@
 # Planeswalker's Mischief: "Target opponent reveals a card at random from their hand. If it's an instant or sorcery card, exile it. You may cast it
 # without paying its mana cost for as long as it remains exiled" (CR 118.9, 701.20a). Lightning Bolt is the only card in Bot2's hand; Bot1 casts
-# it with no mana left, and it goes to its owner's graveyard. At the end step nothing is returned, as it was cast.
+# it with no mana left, and it goes to its owner's graveyard. At the end step nothing triggers, as it was cast (CR 603.4).
 
 [Bot1 Deck]
 Island
@@ -55,6 +55,8 @@ Bot2.Pass
 Bot1.Exile.Lightning Bolt.Cast(Bot2)
 Bot1.Pass
 Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 0
 [T4 Bot2.Upkeep]
 
 [Expect]

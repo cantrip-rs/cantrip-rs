@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{cards_at_random_from_hand, delayed, library, targets};
+use cantrip_mechanics::{cards_at_random_from_hand, delayed, history, library, targets};
 use cantrip_oracle as oracle;
 
 /// "Target opponent reveals a card at random from their hand. If it's an instant or sorcery card, exile it. You may cast it without
@@ -18,20 +18,22 @@ fn reveal_at_random_and_exile(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     let moved = g.exile_all(&[card]);
     let exiled = library::still_exiled(g, &moved);
     g.end_sentence();
-    if exiled.is_empty() {
-        return Ok(());
-    }
-    for &card in &exiled {
+    if let Some(&card) = exiled.first() {
         g.allow_play(card, item.controller, PlayGrant { instead: Some(ManaCost::ZERO), expiry: Expiry::Never, ..PlayGrant::CAST });
+        delayed::at_next_end_step(g, item, 0, Target::Object(card));
     }
-    delayed::at_next_end_step_about(g, item, 0, &exiled);
     Ok(())
 }
 
-/// "If you haven't cast it, return it to its owner's hand" (CR 400.7): a card cast since has left exile and is a new object, so only one
-/// that is still the card exiled goes back.
+/// "If you haven't cast it" (CR 603.4): asked of the card exiled as the end step begins and again as the ability resolves. A card that
+/// left exile some other way hasn't been cast.
+fn you_havent_cast_it(q: &dyn Query, asker: &Asker) -> bool {
+    q.event_subject().object().is_some_and(|card| !history::played_card(q, card, asker.controller, EventMask::SPELL_CAST))
+}
+
+/// "Return it to its owner's hand" (CR 603.7c, 400.7): if it is still the card exiled.
 fn return_uncast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let uncast = library::still_exiled(g, g.event_objects(item));
+    let uncast = library::still_exiled(g, item.subject.object().as_slice());
     g.return_to_hand(&uncast);
     Ok(())
 }
@@ -44,6 +46,6 @@ pub static CARD: CardDef = CardDef {
     )
     .targets(&[targets::OPPONENT])
     .sorcery_speed()],
-    delayed: &[delayed_trigger(return_uncast, "At the beginning of the next end step, if you haven't cast it, return it to its owner's hand.")],
+    delayed: &[delayed_trigger(return_uncast, "At the beginning of the next end step, if you haven't cast it, return it to its owner's hand.").condition(you_havent_cast_it)],
     ..oracle::PLANESWALKERS_MISCHIEF
 };
