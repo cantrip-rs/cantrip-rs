@@ -43,6 +43,15 @@ pub fn this_fights_first_target(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
+/// "Whenever a creature you control fights" (CR 701.14a, 603.2): once for each of your creatures that fights, that creature the subject;
+/// with `once_per_batch`, "whenever one or more creatures you control fight". Foe-Razer Regent and Neyith of the Dire Hunt print it.
+pub fn creature_you_control_fights(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Fought { creature, .. } if q.controller(*creature) == me.controller => Fired::about(Target::Object(*creature)),
+        _ => None,
+    }
+}
+
 const THIS_MAY_FIGHT: Question = Question::new("Fight", "have {source} fight that creature?", "Chosen as the ability resolves", "Fight", "Don't");
 
 /// "You may have [this creature] fight [that creature]" (CR 701.14a-b, 608.2d): the source's controller chooses as the ability
