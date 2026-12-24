@@ -1,0 +1,45 @@
+# Slogurk, the Overslime: its "remove three +1/+1 counters" ability cannot be paid with no counters on it, so on turn 7 Bot1 cannot
+# return Slogurk to hand and it stays on the battlefield as a 3/3.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Forest
+Slogurk, the Overslime
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Slogurk, the Overslime.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Slogurk, the Overslime.Activate(Cost: short)
+? Bot1.Battlefield.Slogurk, the Overslime.Power = 3
+
+[Expect]
+Bot1.Battlefield = Island; Island; Forest; Slogurk, the Overslime

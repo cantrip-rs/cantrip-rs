@@ -1,0 +1,55 @@
+# Slogurk leaves with four Islands in Bot1's graveyard: "up to three target land cards" refuses all four, and the three chosen return
+# to Bot1's hand.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Slogurk, the Overslime
+Thought Scour x2
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Slogurk, the Overslime.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Slogurk, the Overslime.Power = 7
+Bot1.Battlefield.Slogurk, the Overslime.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Island#1; Bot1.Graveyard.Island#2; Bot1.Graveyard.Island#3; Bot1.Graveyard.Island#4)
+Bot1.Target(Bot1.Graveyard.Island#1; Bot1.Graveyard.Island#2; Bot1.Graveyard.Island#3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Thought Scour; Thought Scour; Island
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Island; Island
+Bot1.Hand.Slogurk, the Overslime.Power = 3

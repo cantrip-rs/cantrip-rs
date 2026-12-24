@@ -1,0 +1,94 @@
+# Slogurk, the Overslime: each Island Tolarian Sentinel discards goes to the graveyard and puts a +1/+1 counter on Slogurk. With only two
+# counters (turn 11) removing three is refused; with three (turn 13) Slogurk returns to hand, and its leave trigger returns the three
+# discarded Islands from the graveyard to hand.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Forest
+Slogurk, the Overslime
+Tolarian Sentinel
+Memnite
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Slogurk, the Overslime.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Tolarian Sentinel.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Tolarian Sentinel.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Tolarian Sentinel.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+! Bot1.Battlefield.Slogurk, the Overslime.Activate(Cost: short)
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Tolarian Sentinel.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Slogurk, the Overslime.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Island#1; Bot1.Graveyard.Island#2; Bot1.Graveyard.Island#3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard =
+Bot1.Battlefield = Island; Island; Island; Island; Island; Forest; Tolarian Sentinel
