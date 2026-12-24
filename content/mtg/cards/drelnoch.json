@@ -1,0 +1,8 @@
+{
+  "name": "Drelnoch",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Yeti Mutant",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature becomes blocked, you may draw two cards."
+}
