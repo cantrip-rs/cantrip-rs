@@ -1,0 +1,8 @@
+{
+  "name": "Gilded Cerodon",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, if you control a Desert or there is a Desert card in your graveyard, target creature can't block this turn."
+}

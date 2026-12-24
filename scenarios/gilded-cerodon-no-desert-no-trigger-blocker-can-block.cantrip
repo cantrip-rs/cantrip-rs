@@ -1,0 +1,52 @@
+# Gilded Cerodon {4}{R} (CR 603.4): with no Desert on the battlefield and none in the graveyard the intervening "if" is false, so the
+# attack trigger does not go on the stack and no target is asked. Bot2's Ornithopter (flying 0/2) blocks Cerodon normally, so Bot2
+# stays at 20 and Ornithopter dies to the 4 damage.
+
+[Bot1 Deck]
+Gilded Cerodon
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gilded Cerodon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Life = 20
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gilded Cerodon > Bot2)
+Bot2.Block(Ornithopter > Gilded Cerodon)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Gilded Cerodon.Tapped = true
