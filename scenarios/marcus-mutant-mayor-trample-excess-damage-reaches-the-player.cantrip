@@ -1,0 +1,48 @@
+# Marcus, Mutant Mayor (4/4 vigilance trample, {3}{G}{U}): trample sends the damage Memnite (1/1) does not absorb to Bot2 (CR 702.19b): 3 (20 -> 17).
+# Marcus has no +1/+1 counter, so the hit puts one on it and draws nothing. Same turn-1 cast as the first-hit scenario.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Marcus, Mutant Mayor
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Marcus, Mutant Mayor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Marcus, Mutant Mayor > Bot2)
+Bot2.Block(Memnite > Marcus, Mutant Mayor)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 12
+Bot1.Battlefield.Marcus, Mutant Mayor.Counters.PlusOnePlusOne = 1
