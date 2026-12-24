@@ -1,0 +1,46 @@
+# Three players: Starscream, Seeker Leader deals combat damage to Bot2 while there is no monarch, so Bot2 becomes it, not
+# Bot3. The 2 damage to Bot3 on turn 4 crowns nobody (there is a monarch), and Bot2's draw as the monarch drains nobody.
+# On turn 7 Bot1 takes the crown from Bot2 (CR 726.2), and for the card drawn at the end step only the opponent it targets,
+# Bot3, loses 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Starscream, Power Hungry
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Bot3 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Starscream, Power Hungry.Cast(Ability: More Than Meets)
+Bot1.Attack(Starscream, Seeker Leader > Bot2)
+[T1 Bot1.Main2]
+? Monarch = Bot2
+[T4 Bot1.Main1]
+? Bot3.Life = 20
+Bot1.Attack(Starscream, Seeker Leader > Bot3)
+[T4 Bot1.Main2]
+? Bot3.Life = 18
+? Monarch = Bot2
+? Bot1.Battlefield.Starscream, Seeker Leader.Transformed = true
+[T7 Bot1.Main1]
+Bot1.Attack(Starscream, Seeker Leader > Bot2)
+[T7 Bot1.Main2]
+? Monarch = Bot1
+[T7 Bot1.End]
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot3.Life = 16
+Bot1.Battlefield.Starscream, Power Hungry.Transformed = (absent)
