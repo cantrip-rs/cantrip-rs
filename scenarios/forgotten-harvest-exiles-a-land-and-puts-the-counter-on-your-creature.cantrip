@@ -1,0 +1,56 @@
+# Forgotten Harvest: at Bot1's upkeep it may exile a land card from its graveyard; Bot2's Stone Rain destroyed Bot1's Forest on
+# turn 2, so that Forest is the one land card there. Bot1 targets its own Memnite (Bot2's Memnite is a legal target too, and a
+# noncreature Mox Pearl is refused), accepts, and chooses the Forest: the Forest is exiled and the Memnite gets one counter.
+[Bot1 Deck]
+Forest
+Mox Pearl
+Memnite
+Forgotten Harvest
+Island x30
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Stone Rain
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Forgotten Harvest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T3 Bot1.Upkeep]
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+[T3 Bot1.Draw]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Exile.Count = 1
