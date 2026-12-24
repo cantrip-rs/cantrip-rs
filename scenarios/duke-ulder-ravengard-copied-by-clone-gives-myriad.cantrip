@@ -1,0 +1,75 @@
+# Three players. Bot1's Clone enters as a copy of Bot2's Duke Ulder Ravengard and has its ability (CR 707.2): Savannah Lions gains haste
+# and myriad (CR 702.116a), and attacking Bot2 it makes a copy attacking Bot3.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Mox Ruby
+Savannah Lions
+Mox Pearl
+Clone
+Island x30
+[Bot2 Deck]
+Black Lotus x2
+Duke Ulder Ravengard
+Plains x40
+[Bot3 Deck]
+Plains x40
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Duke Ulder Ravengard.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Duke Ulder Ravengard.Tapped = false
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Duke Ulder Ravengard)
+[T4 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Haste
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Combat.Attackers = Savannah Lions > Bot2; Savannah Lions > Bot3
+[Expect]
+Turn = 4

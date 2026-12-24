@@ -10,7 +10,7 @@ fn gains_haste_and_myriad(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     g.one_instruction(&mut |g| {
         effects::first_target_gains_until_end_of_turn::<{ Keywords::of(&[Keyword::Haste]).0 }>(g, item)?;
         let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-        let this = g.obj(item.object).card;
+        let this = g.card_id(&CARD);
         g.add_effect(item.object, creature, EffectKind::AddAbility(AbilityRef::delayed(this, 1)), Duration::EndOfTurn);
         Ok(())
     })
