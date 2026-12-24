@@ -1,0 +1,8 @@
+{
+  "name": "Rassilon, the War President",
+  "manaCost": "{3}{U}{B}",
+  "type": "Legendary Creature — Time Lord Noble",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, you lose 2 life and exile the top card of your library. You may play that card for as long as it remains exiled.\nEach noncreature spell you cast from exile has conspire. (As you cast that spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose new targets for the copy.)"
+}

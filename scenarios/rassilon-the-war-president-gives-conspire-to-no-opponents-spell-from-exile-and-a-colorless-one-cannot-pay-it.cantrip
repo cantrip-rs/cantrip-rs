@@ -1,0 +1,73 @@
+# Rassilon, the War President: "Each noncreature spell you cast from exile has conspire." On turn 3 Bot1 casts Mox Pearl from exile. It
+# is colorless, so no creature shares a color with it, colorless ones neither (CR 105.2c), and conspire cannot be paid (CR 702.78a).
+# Reckless Impulse lets Bot2 cast Shock from exile on turn 4: that is no spell of Bot1's, so Bot2, with two red Kobolds, is asked
+# nothing (CR 109.5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Rassilon, the War President
+Memnite
+Ornithopter
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Crimson Kobolds
+Crookshank Kobolds
+Reckless Impulse
+Island
+Island
+Island
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rassilon, the War President.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Crookshank Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Reckless Impulse.Cast
+Bot2.Pass
+Bot1.Pass
+? Exile = Shock; Island
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+? Exile = Shock; Island; Mox Pearl
+Bot1.Exile.Mox Pearl.Cast
+! Bot1.Modes(Conspire:)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Exile.Shock.Cast(Bot1)
+! Bot2.Modes
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Memnite; Ornithopter; Rassilon, the War President; Mox Pearl
+Bot2.Battlefield.Crimson Kobolds.Tapped = false
+Exile = Island
+Stack.Count = 0

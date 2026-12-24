@@ -1,0 +1,76 @@
+# Rassilon, the War President ({3}{U}{B}): "At the beginning of your upkeep, you lose 2 life and exile the top card of your library.
+# You may play that card for as long as it remains exiled. Each noncreature spell you cast from exile has conspire." On turn 3
+# Ancestral Recall is exiled. Opt, cast from hand, has no conspire (CR 702.78a); the Recall, cast from exile, is conspired by
+# Rassilon and Flying Men, both blue, and its copy gives Bot2 three cards. Bot2's upkeep costs nobody life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Rassilon, the War President
+Flying Men
+Island
+Swamp
+Ancestral Recall
+Opt
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Rassilon, the War President.Cast(; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rassilon, the War President.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flying Men.Cast
+[T2 Bot2.Main1]
+? Bot1.Life = 20
+? Bot2.Life = 20
+? Exile.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+? Exile = Ancestral Recall
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+! Bot1.Modes
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+? Bot1.Library.Count = 20
+Bot1.Exile.Ancestral Recall.Cast(Bot1)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Rassilon, the War President; Flying Men)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 9
+? Bot1.Library.Count = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 17
+
+[Expect]
+Bot1.Battlefield.Rassilon, the War President.Tapped = true
+Bot1.Battlefield.Flying Men.Tapped = true
+Bot1.Life = 18
+Exile.Count = 0
+Bot1.Graveyard = Ancestral Recall; Opt; Black Lotus
+Stack.Count = 0
