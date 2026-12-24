@@ -1,0 +1,65 @@
+# Chakra Meditation: "unless three or more Lesson cards are in your graveyard", counted after the draw (CR 608.2c). Each Lightning Bolt cast draws a
+# card, then Bot1 discards unless three Lessons are there. Turn 3 and turn 5: Bot1 discards an Earthbending Lesson each time (0, then 1 Lesson).
+# Turn 7: two Lessons are in the graveyard, so Bot1 still discards (two is not three): it discards the drawn Island and keeps the Mountain.
+# A threshold of two would discard nothing and leave Bot1 with two cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Chakra Meditation
+Earthbending Lesson
+Earthbending Lesson
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chakra Meditation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Earthbending Lesson)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Earthbending Lesson)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Graveyard.Count = 6
