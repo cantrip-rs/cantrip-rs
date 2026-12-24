@@ -1,0 +1,8 @@
+{
+  "name": "Thundersong Trumpeter",
+  "manaCost": "{R}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: Target creature can't attack or block this turn."
+}
