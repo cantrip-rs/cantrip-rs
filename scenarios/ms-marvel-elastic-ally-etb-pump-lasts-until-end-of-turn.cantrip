@@ -1,0 +1,35 @@
+# Ms. Marvel, Elastic Ally (2/2 reach, {2}{G/W}): "When Ms. Marvel enters, target creature gets +2/+0 until end of turn" (CR 611.2).
+# Bot1 casts Ms. Marvel on turn 1 with Black Lotus (green) and Mox Emerald. Her only creature is herself, so the trigger targets her
+# and no target prompt appears. After the trigger resolves her power is 4; on turn 2 the effect has ended and her power is 2.
+# Hand: 4 Islands after turn 1; library 13.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Ms. Marvel, Elastic Ally
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ms. Marvel, Elastic Ally.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ms. Marvel, Elastic Ally.Power = 4
+? Bot1.Battlefield.Ms. Marvel, Elastic Ally.Toughness = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Ms. Marvel, Elastic Ally.Power = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 13

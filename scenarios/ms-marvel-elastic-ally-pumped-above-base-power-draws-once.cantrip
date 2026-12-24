@@ -1,0 +1,46 @@
+# Ms. Marvel, Elastic Ally (2/2 reach, {2}{G/W}): "whenever a creature you control with power greater than its base power deals combat
+# damage to a player, draw a card. This ability triggers only once each turn" (CR 510.2, 121.1). Bot1 casts Ms. Marvel on turn 1 with
+# Black Lotus (green); its enters trigger gives +2/+0 until end of turn to itself (that wears off). On turn 3 Bot1 casts Giant Growth
+# (+3/+3) on Ms. Marvel: power 5 is above its base 2 when it hits Bot2 (20 -> 15), and Bot1 draws one. Hand: Giant Growth + 3 Islands
+# = 4; draw step +1, Island played, Giant Growth cast -> 3, +1 -> 4; library 13 -> 12 -> 11.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Ms. Marvel, Elastic Ally
+Giant Growth
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ms. Marvel, Elastic Ally.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Ms. Marvel, Elastic Ally)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ms. Marvel, Elastic Ally > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 11
