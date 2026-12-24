@@ -2091,6 +2091,7 @@ impl<'a> Projector<'a> {
                     EffectKind::CantBeSacrificed => "Can't be sacrificed",
                     EffectKind::CantPhaseOut => "Can't phase out",
                     EffectKind::CantBecomeUntapped => "Can't become untapped",
+                    EffectKind::CantPhaseIn => "Can't phase in",
                     EffectKind::CantBeRegenerated => "Can't be regenerated",
                     EffectKind::RegenerationShield => "Regenerate instead of the next destruction",
                     // "Doesn't untap during its controller's next untap step." (CR 502.3); for another duration, "during its
