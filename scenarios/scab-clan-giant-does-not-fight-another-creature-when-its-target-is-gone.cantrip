@@ -1,0 +1,65 @@
+# Scab-Clan Giant's random target, Hill Giant (the die shows 2), is returned to hand with Unsummon in response: the target
+# is illegal and nothing fights (CR 608.2b, 701.14b). No other target is picked, so Bot2's Memnite survives and Scab-Clan
+# Giant is undamaged.
+
+[Dice]
+2
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Scab-Clan Giant
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Memnite
+Hill Giant
+Mox Sapphire
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scab-Clan Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 3
+
+[Expect]
+Bot2.Hand.Hill Giant.Power = 3
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Scab-Clan Giant.Damage = 0
