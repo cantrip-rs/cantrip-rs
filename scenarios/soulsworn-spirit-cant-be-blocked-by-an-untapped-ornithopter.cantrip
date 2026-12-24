@@ -1,0 +1,59 @@
+# Soulsworn Spirit {3}{U} (2/1, can't be blocked): with Bot2's untapped Ornithopter (a flying creature, which could block it) on the
+# battlefield, Bot2 can't block Soulsworn Spirit on turn 5. The turn-3 trigger refuses the Forest and detains the Elves, leaving the
+# Ornithopter free and untapped (Bot2 doesn't attack on turn 4). Soulsworn Spirit deals 2 damage.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Soulsworn Spirit
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soulsworn Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Soulsworn Spirit > Bot2)
+! Bot2.Block(Ornithopter > Soulsworn Spirit)
+? Turn = 5
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 18

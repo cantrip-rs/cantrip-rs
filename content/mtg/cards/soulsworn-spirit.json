@@ -1,0 +1,11 @@
+{
+  "name": "Soulsworn Spirit",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature can't be blocked.\nWhen this creature enters, detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}
