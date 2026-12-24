@@ -1,0 +1,37 @@
+# "Target opponent" (CR 115.1): in a three-player game the chosen opponent loses 3 life and the other opponent does not.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Llanowar Elves
+Shadow Slice
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Bot3 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shadow Slice.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+Bot3.Life = 17
+Bot2.Life = 20
+Exile = Shadow Slice
