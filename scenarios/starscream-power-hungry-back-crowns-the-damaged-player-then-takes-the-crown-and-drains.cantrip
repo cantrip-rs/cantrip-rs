@@ -1,0 +1,38 @@
+# Starscream, Seeker Leader has haste and hits Bot2 for 2 on turn 1: there is no monarch, so Bot2 becomes the monarch.
+# On turn 3 there is one, so only the game's own rule applies (CR 726.2): Bot1 becomes the monarch and Starscream
+# converts. The card Bot1 draws as the monarch at its end step has Bot2 lose 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Starscream, Power Hungry
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Starscream, Power Hungry.Cast(Ability: More Than Meets)
+Bot1.Attack(Starscream, Seeker Leader)
+[T1 Bot1.Main2]
+? Monarch = Bot2
+? Bot2.Life = 18
+? Bot1.Battlefield.Starscream, Seeker Leader.Transformed = true
+[T3 Bot1.Main1]
+Bot1.Attack(Starscream, Seeker Leader)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+[T3 Bot1.Main2]
+? Monarch = Bot1
+? Bot2.Life = 16
+? Bot1.Battlefield.Starscream, Power Hungry.Power = 2
+? Bot1.Battlefield.Starscream, Power Hungry.Keywords = Flying
+[T3 Bot1.End]
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 20
+Monarch = Bot1
+Bot1.Battlefield.Starscream, Power Hungry.Transformed = (absent)

@@ -1,0 +1,56 @@
+# Starscream, Power Hungry: "More Than Meets the Eye {2}{B}" (CR 702.162a). With 3 mana but no black it can't be cast
+# that way, nor on turn 1 with only 2 mana of the right colors; with exactly {2}{B} it can, and the pool is empty. The
+# spell is Starscream, Seeker Leader, with the front face's mana value of 4 (CR 202.3b), and it enters with that face
+# up. On its caster's turn living metal makes it a 2/3 artifact creature, on Bot2's turn it is an artifact and no
+# creature (CR 702.161a).
+
+[Variant]
+Bot1: hand 5
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Starscream, Power Hungry
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Starscream, Power Hungry.Cast(Ability: More Than Meets; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Starscream, Power Hungry.Cast(Ability: More Than Meets; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Starscream, Power Hungry.Cast(Ability: More Than Meets)
+? Bot1.Mana =
+? Stack.Starscream, Seeker Leader.ManaValue = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Starscream, Seeker Leader.Transformed = true
+? Bot1.Battlefield.Starscream, Seeker Leader.ManaValue = 4
+? Bot1.Battlefield.Starscream, Seeker Leader.Subtypes = Vehicle
+? Bot1.Battlefield.Starscream, Seeker Leader.Types = Artifact; Creature
+? Bot1.Battlefield.Starscream, Seeker Leader.Power = 2
+? Bot1.Battlefield.Starscream, Seeker Leader.Toughness = 3
+? Bot1.Battlefield.Starscream, Seeker Leader.Keywords = Flying; Haste; Menace
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Starscream, Seeker Leader.Types = Artifact
+Bot1.Battlefield.Starscream, Seeker Leader.Power = (absent)
+Bot1.Battlefield.Starscream, Seeker Leader.ManaValue = 4
+Bot1.Life = 20
+Bot2.Life = 20

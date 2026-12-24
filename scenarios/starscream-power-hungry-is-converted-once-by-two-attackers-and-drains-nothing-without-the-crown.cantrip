@@ -1,0 +1,42 @@
+# Bot1 isn't the monarch, so the cards it draws have nobody lose life. Bot2's Shock deals no combat damage and converts
+# nothing. Bot2's two Memnites then deal combat damage to Bot1 together: Starscream's ability triggers once (CR 603.2c)
+# and converts it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Starscream, Power Hungry
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Starscream, Power Hungry.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Starscream, Power Hungry.Transformed = (absent)
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1; Memnite#2)
+[T4 Bot2.CombatDamage]
+? Stack.Count = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 20
+Bot1.Battlefield.Starscream, Seeker Leader.Transformed = true
