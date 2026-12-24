@@ -1,0 +1,44 @@
+# Merrow Bonegnawer: the same black-spell trigger, declined. Merrow taps for its ability on turn 3, Bot1 casts Disfigure (black),
+# and Bot1 declines the "you may untap this creature" on resolution, so Merrow stays tapped (CR 603.3, 608.2d).
+
+[Bot1 Deck]
+Black Lotus x2
+Merrow Bonegnawer
+Disfigure
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Merrow Bonegnawer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Merrow Bonegnawer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Disfigure.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merrow Bonegnawer.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Merrow Bonegnawer.Tapped = true
+Bot2.Life = 20

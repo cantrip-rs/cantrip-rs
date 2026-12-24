@@ -1,0 +1,39 @@
+# Merrow Bonegnawer: "{T}: Target player exiles a card from their graveyard." Bot2's Black Lotus and Lotus Petal are in its graveyard.
+# Bot2, not Bot1, chooses which one (CR 608.2d), and must choose one: the Lotus Petal is exiled and the Black Lotus stays.
+
+[Bot1 Deck]
+Merrow Bonegnawer
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Lotus Petal
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Merrow Bonegnawer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Merrow Bonegnawer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merrow Bonegnawer.Tapped = true
+! Bot2.Choose()
+Bot2.Choose(Lotus Petal)
+
+[Expect]
+Exile = Lotus Petal
+Bot2.Graveyard = Black Lotus
+Bot1.Battlefield.Merrow Bonegnawer.Tapped = true
