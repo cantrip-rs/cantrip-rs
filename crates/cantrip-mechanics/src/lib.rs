@@ -93,6 +93,7 @@ pub mod empower;
 pub mod endure;
 pub mod enduring;
 pub mod enlist;
+pub mod entwine;
 pub mod escalate;
 pub mod fabricate;
 pub mod fading;
