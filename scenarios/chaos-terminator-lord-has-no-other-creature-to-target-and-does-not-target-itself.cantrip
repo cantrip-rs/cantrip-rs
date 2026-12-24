@@ -1,0 +1,49 @@
+# Chaos Terminator Lord's trigger reads "another target creature you control" (CR 115.1, the "another" restriction): with the Lord as
+# Bot1's only creature, the beginning-of-combat trigger has no legal target on turns 3 and 5, so it is not put on the stack and the Lord
+# is never given double strike. On turn 5 the Lord attacks alone for 3: Bot2 goes from 20 to 17, not to 14 (which double strike would
+# give).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Pearl
+Mox Ruby
+Chaos Terminator Lord
+Plains
+Plains
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Chaos Terminator Lord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Chaos Terminator Lord > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot2.Life = 17
