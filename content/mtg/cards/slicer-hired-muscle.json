@@ -1,0 +1,26 @@
+{
+  "name": "Slicer, Hired Muscle",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Artifact Creature — Robot",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "More Than Meets the Eye {2}{R} (You may cast this card converted for {2}{R}.)\nDouble strike, haste\nAt the beginning of each opponent's upkeep, you may have that player gain control of Slicer until end of turn. If you do, untap Slicer, goad it, and it can't be sacrificed this turn. If you don't, convert it.",
+  "keywords": [
+    "DoubleStrike",
+    "Haste"
+  ],
+  "backFace": {
+    "name": "Slicer, High-Speed Antagonist",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Legendary Artifact — Vehicle",
+    "power": 3,
+    "toughness": 2,
+    "oracleText": "Living metal (During your turn, this Vehicle is also a creature.)\nFirst strike, haste\nWhenever Slicer deals combat damage to a player, convert it at end of combat.",
+    "keywords": [
+      "FirstStrike",
+      "Haste"
+    ]
+  }
+}

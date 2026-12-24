@@ -1,0 +1,61 @@
+# Slicer hits for 6 with haste and double strike on turn 1. At Bot2's upkeep Bot1 lends it: Bot2 controls it until end
+# of turn, untapped and goaded, so it must attack (CR 701.15b), and Bot2 can't sacrifice it to Fling though Ornithopter
+# could be. Bot1 has it back on turn 3. At the next upkeep Bot1 declines and it converts.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Slicer, Hired Muscle
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Ornithopter
+Memnite
+Fling
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Slicer, Hired Muscle.Cast
+Bot1.Attack(Slicer, Hired Muscle)
+[T1 Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Battlefield.Slicer, Hired Muscle.Tapped = true
+[T2 Bot2.Upkeep]
+Bot1.Accept
+[T2 Bot2.Main1]
+? Bot2.Battlefield.Slicer, Hired Muscle.Tapped = false
+? Bot2.Battlefield.Slicer, Hired Muscle.GoadedBy = Bot1
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Fling.Cast(Bot1)
+! Bot2.Choose(Slicer, Hired Muscle)
+Bot2.Choose(Ornithopter)
+[T2 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Slicer, Hired Muscle)
+[T2 Bot2.Main2]
+? Bot1.Life = 14
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Slicer, Hired Muscle.Transformed = (absent)
+[T4 Bot2.Upkeep]
+Bot1.Decline
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Slicer, High-Speed Antagonist.Transformed = true
+Bot1.Battlefield.Slicer, High-Speed Antagonist.Types = Artifact

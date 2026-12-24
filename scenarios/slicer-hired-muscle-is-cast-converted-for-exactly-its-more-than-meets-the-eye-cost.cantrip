@@ -1,0 +1,56 @@
+# Slicer, Hired Muscle: "More Than Meets the Eye {2}{R}" (CR 702.162a). With 3 mana but no red it can't be cast that
+# way, nor on turn 1 with only 2 mana of the right colors; with exactly {2}{R} it can, and the pool is empty. The spell
+# is Slicer, High-Speed Antagonist, with the front face's mana value of 5 (CR 202.3b), and it enters with that face up.
+# On its caster's turn living metal makes it a 3/2 artifact creature, on Bot2's turn it is an artifact and no creature
+# (CR 702.161a).
+
+[Variant]
+Bot1: hand 5
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Slicer, Hired Muscle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Slicer, Hired Muscle.Cast(Ability: More Than Meets; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Slicer, Hired Muscle.Cast(Ability: More Than Meets; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Slicer, Hired Muscle.Cast(Ability: More Than Meets)
+? Bot1.Mana =
+? Stack.Slicer, High-Speed Antagonist.ManaValue = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Slicer, High-Speed Antagonist.Transformed = true
+? Bot1.Battlefield.Slicer, High-Speed Antagonist.ManaValue = 5
+? Bot1.Battlefield.Slicer, High-Speed Antagonist.Subtypes = Vehicle
+? Bot1.Battlefield.Slicer, High-Speed Antagonist.Types = Artifact; Creature
+? Bot1.Battlefield.Slicer, High-Speed Antagonist.Power = 3
+? Bot1.Battlefield.Slicer, High-Speed Antagonist.Toughness = 2
+? Bot1.Battlefield.Slicer, High-Speed Antagonist.Keywords = FirstStrike; Haste
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Slicer, High-Speed Antagonist.Types = Artifact
+Bot1.Battlefield.Slicer, High-Speed Antagonist.Power = (absent)
+Bot1.Battlefield.Slicer, High-Speed Antagonist.ManaValue = 5
+Bot1.Life = 20
+Bot2.Life = 20
