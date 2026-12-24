@@ -1,0 +1,6 @@
+{
+  "name": "Desecrated Tomb",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Whenever one or more creature cards leave your graveyard, create a 1/1 black Bat creature token with flying."
+}
