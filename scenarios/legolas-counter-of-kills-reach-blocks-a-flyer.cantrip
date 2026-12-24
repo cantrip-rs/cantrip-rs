@@ -1,0 +1,45 @@
+# Legolas, Counter of Kills (2/3 reach). Bot2 casts Mirran Spy (1/3 flying) on turn 2 from Black Lotus and an Island and attacks Bot1 on
+# turn 4. Legolas, untapped, blocks the flyer: only reach allows that block (CR 702.17b). No damage reaches Bot1 (20 stays 20).
+
+[Bot1 Deck]
+Black Lotus
+Legolas, Counter of Kills
+Island
+Mountain
+Opt
+Island
+Forest
+Mountain x5
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mirran Spy
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Legolas, Counter of Kills.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mirran Spy.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Mirran Spy > Bot1)
+Bot1.Block(Legolas, Counter of Kills > Mirran Spy)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

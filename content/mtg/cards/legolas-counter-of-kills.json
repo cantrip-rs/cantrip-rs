@@ -1,0 +1,11 @@
+{
+  "name": "Legolas, Counter of Kills",
+  "manaCost": "{2}{G}{U}",
+  "type": "Legendary Creature — Elf Archer",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Reach\nWhenever you scry, if Legolas is tapped, you may untap it. Do this only once each turn.\nWhenever a creature an opponent controls dies, put a +1/+1 counter on Legolas.",
+  "keywords": [
+    "Reach"
+  ]
+}
