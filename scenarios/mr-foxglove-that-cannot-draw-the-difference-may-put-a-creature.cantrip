@@ -1,0 +1,54 @@
+# Mr. Foxglove: "draw cards equal to the number of cards in defending player's hand minus the number of cards in your
+# hand. If you didn't draw cards this way, you may put a creature card from your hand onto the battlefield." What counts
+# is whether cards were drawn, not the difference. Bot1 has drawn for turn 3 and controls Spirit of the Labyrinth, so
+# none of the difference of 6 (7 against 1) can be drawn (CR 121.3), and Bot1 may put Savannah Lions onto the
+# battlefield. It is not attacking: Bot2 takes 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mr. Foxglove
+Mox Pearl
+Plains
+Spirit of the Labyrinth
+Savannah Lions
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mr. Foxglove.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spirit of the Labyrinth.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mr. Foxglove > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah Lions)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Savannah Lions.Tapped = false
+Bot2.Life = 17
