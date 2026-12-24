@@ -1,0 +1,62 @@
+# The Flood of Mars's copy has Islandwalk (CR 702.14a): it can't be blocked while the defending player controls an Island. Turn 1
+# Bot1 plays an Island, and on turn 3 its Flood attacks; Bot2's Llanowar Elves becomes a copy of it (see the copy scenario). On
+# turn 6 Bot2 attacks Bot1 with the copy while Bot1's own untapped Flood could block it. Bot1 controls an Island, so the block
+# is refused and Bot1 goes from 20 to 17.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Ruby
+The Flood of Mars
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Forest
+Island x4
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Flood of Mars.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Flood of Mars > Bot2)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(The Flood of Mars > Bot1)
+! Bot1.Block(The Flood of Mars > The Flood of Mars)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
