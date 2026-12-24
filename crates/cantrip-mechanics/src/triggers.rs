@@ -4061,6 +4061,18 @@ pub const CREATURE_DIES: Trigger = when(EventMask::ZONE_CHANGE, creature_dies);
 /// "Whenever this creature or another creature dies" (CR 700.7): Blood Artist.
 pub const THIS_OR_ANOTHER_CREATURE_DIES: Trigger = when(EventMask::ZONE_CHANGE, this_or_another_of_types_dies::<{ types::CREATURE }>);
 
+/// "Whenever an opponent searches their library" (CR 701.23): a search of their own library by a player other than this
+/// permanent's controller, whether or not it finds anything. That opponent is the subject ("that player"). Ob Nixilis, Unshackled,
+/// Archivist of Oghma and Wan Shi Tong, Librarian print it.
+pub fn an_opponent_searches_their_library(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Searched { player, library } if player == library && *player != q.controller(source) => Fired::about(Target::Player(*player)),
+        _ => None,
+    }
+}
+/// "Whenever an opponent searches their library" (CR 701.23): see `an_opponent_searches_their_library`.
+pub const AN_OPPONENT_SEARCHES_THEIR_LIBRARY: Trigger = when(EventMask::SEARCHED, an_opponent_searches_their_library);
+
 /// A different creature dies, using the characteristics it last had on the battlefield.
 pub const ANOTHER_CREATURE_DIES: Trigger = when(EventMask::ZONE_CHANGE, another_creature_dies);
 pub const CREATURE_AN_OPPONENT_CONTROLS_DIES: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_an_opponent_controls_dies);

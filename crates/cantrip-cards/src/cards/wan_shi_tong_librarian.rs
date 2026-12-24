@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::THIS_ENTERS;
+use cantrip_mechanics::triggers::{AN_OPPONENT_SEARCHES_THEIR_LIBRARY, THIS_ENTERS};
 use cantrip_oracle as oracle;
 
 /// "Put X +1/+1 counters on him. Then draw half X cards, rounded down." X is the one the spell was cast with
@@ -16,14 +16,6 @@ fn enters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Whenever an opponent searches their library" (CR 701.23): whether or not the search finds anything.
-fn opponent_searches(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Searched { player, library } if player == library && *player != q.controller(source) => Fired::PLAIN,
-        _ => None,
-    }
-}
-
 fn grow_and_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_counters(item.object, CounterKind::PlusOne, 1);
     g.draw(item.controller, 1);
@@ -33,7 +25,7 @@ fn grow_and_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(THIS_ENTERS, enters, "When Wan Shi Tong enters, put X +1/+1 counters on him. Then draw half X cards, rounded down."),
-        triggered(when(EventMask::SEARCHED, opponent_searches), grow_and_draw, "Whenever an opponent searches their library, put a +1/+1 counter on Wan Shi Tong and draw a card."),
+        triggered(AN_OPPONENT_SEARCHES_THEIR_LIBRARY, grow_and_draw, "Whenever an opponent searches their library, put a +1/+1 counter on Wan Shi Tong and draw a card."),
     ],
     ..oracle::WAN_SHI_TONG_LIBRARIAN
 };
