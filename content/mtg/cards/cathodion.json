@@ -1,0 +1,8 @@
+{
+  "name": "Cathodion",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature dies, add {C}{C}{C}."
+}
