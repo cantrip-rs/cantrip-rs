@@ -1,0 +1,52 @@
+# Niv-Mizzet, Dracogenius ({2}{U}{U}{R}{R} 5/5 flying): "{U}{R}: Niv-Mizzet deals 1 damage to any target" (CR 120.2b, 115.1) and
+# "Whenever Niv-Mizzet deals damage to a player, you may draw a card" (CR 120.2, 603.2, 121.1). Cast on turn 1 with Black Lotus (red,
+# three mana), Mox Sapphire, Mox Pearl and an Island (the pool empty after: Lotus red RRR covers RR and a generic, Sapphire and Island
+# UU, Pearl the last generic). Turn 3: Island (U) and Mountain (R), played turn 3, pay {U}{R}; the ability is noncombat damage to Bot2,
+# which goes to 19, and Bot1 accepts the draw. Hand: 7 - Island - Lotus - Sapphire - Pearl - Niv = 2 (Island, Island); turn-3 draw
+# Mountain = 3; Mountain played = 2; accepted draw = 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+Niv-Mizzet, Dracogenius
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Niv-Mizzet, Dracogenius.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Niv-Mizzet, Dracogenius.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Life = 19
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 3

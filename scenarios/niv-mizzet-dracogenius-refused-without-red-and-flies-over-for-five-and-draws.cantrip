@@ -1,0 +1,68 @@
+# Niv-Mizzet, Dracogenius (5/5 flying): its {U}{R} ping is refused with only an Island in play on turn 3 (CR 602.2b, 601.2g): it is
+# offered but unpayable, so it is refused with Mana: short. It then attacks on turn 3 (cast on turn 1). Bot2's Grizzly Bears (cast on
+# turn 2 with Black Lotus for Green) cannot block a flyer (CR 702.9b), so Bot2 is never asked to block: the bare `! Bot2.Block` is refused.
+# 5 combat damage to Bot2 (CR 510.2), 20 to 15, and the "deals damage to a player" trigger offers a draw that Bot1 accepts
+# (CR 603.5, 121.1). Hand: 7 - Island - Lotus - Sapphire - Pearl - Niv = 2; turn-3 draw Mountain = 3 (not played); accepted draw = 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+Niv-Mizzet, Dracogenius
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Niv-Mizzet, Dracogenius.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Niv-Mizzet, Dracogenius.Activate(Mana: short)
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Niv-Mizzet, Dracogenius > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Life = 15
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Count = 4

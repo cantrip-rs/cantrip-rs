@@ -1,0 +1,56 @@
+# Niv-Mizzet, Dracogenius's {U}{R} ability aimed at a creature (CR 115.4, 120.3): the 1 damage lands on Bot2's Ornithopter (0/2),
+# which survives with 1 damage, and the "deals damage to a player" trigger does not happen, so Bot1 is offered no draw and keeps its
+# hand. Bot2 stays at 20. Setup as the ping scenario: Niv cast on turn 1; turn 3 Island (U) and Mountain (R) pay {U}{R}.
+# Hand: 2 after turn 1 (Island, Island); turn-3 draw Mountain = 3; Mountain played = 2 and it stays 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+Niv-Mizzet, Dracogenius
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Niv-Mizzet, Dracogenius.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Niv-Mizzet, Dracogenius.Activate(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Bot2.Life = 20
+? Bot1.Hand.Count = 2
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Hand.Count = 2
