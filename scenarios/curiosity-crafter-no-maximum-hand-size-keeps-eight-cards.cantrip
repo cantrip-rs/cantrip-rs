@@ -1,0 +1,56 @@
+# Curiosity Crafter (3/3 flying, {3}{U}): "You have no maximum hand size" (CR 402.2). Bot1 casts the Crafter on turn 1 with Black Lotus
+# (blue) and Mox Sapphire, then plays no lands and draws on turns 3, 5, 7 and 9. Hand after turn 1: 4 Islands; each later draw adds one,
+# so the hand is 8 at the end of turn 9. Without the play rule Bot1 would discard to seven in that cleanup step. Turn 10 (Bot2's turn)
+# still shows 8 cards, and the library is 8 (19 cards: 7 opening, 4 draws).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Curiosity Crafter
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Curiosity Crafter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+? Bot1.Hand.Count = 8
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Library.Count = 8

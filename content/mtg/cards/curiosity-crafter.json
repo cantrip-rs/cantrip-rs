@@ -1,0 +1,11 @@
+{
+  "name": "Curiosity Crafter",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Bird Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nYou have no maximum hand size.\nWhenever a creature token you control deals combat damage to a player, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
