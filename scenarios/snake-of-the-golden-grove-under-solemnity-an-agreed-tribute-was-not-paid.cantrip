@@ -1,0 +1,42 @@
+# Snake of the Golden Grove under Solemnity, with which counters can't be put on creatures: Bot2 is asked and agrees to pay, but
+# the Snake does not enter with the counters, so tribute wasn't paid (CR 702.104b) and Bot1 gains 4 life.
+
+[Bot1 Deck]
+Solemnity
+Black Lotus
+Snake of the Golden Grove
+Black Lotus
+Mox Emerald
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Snake of the Golden Grove.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Snake of the Golden Grove.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Snake of the Golden Grove.Power = 4

@@ -1,0 +1,36 @@
+# Snake of the Golden Grove put onto the battlefield from Bot1's hand by Bot2's Show and Tell in a game of three: it enters
+# under Bot1's control, so Bot1 chooses an opponent, Bot3, though the spell is Bot2's. Bot3 pays.
+
+[Bot1 Deck]
+Snake of the Golden Grove
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Show and Tell
+Island x14
+
+[Bot3 Deck]
+Island x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Show and Tell.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Choose()
+Bot3.Choose()
+Bot1.Choose(Snake of the Golden Grove)
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+Bot3.Accept
+? Turn = 2
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield = Snake of the Golden Grove
+Bot1.Battlefield.Snake of the Golden Grove.Counters.PlusOnePlusOne = 3

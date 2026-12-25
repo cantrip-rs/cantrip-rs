@@ -1,0 +1,44 @@
+# Snake of the Golden Grove under Bot1's Doubling Season, which doubles counters put on Bot1's permanents whoever puts them: the
+# three counters Bot2 pays become six, a 10/10, and no life is gained.
+
+[Bot1 Deck]
+Doubling Season
+Black Lotus
+Mox Emerald
+Forest
+Snake of the Golden Grove
+Black Lotus
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Snake of the Golden Grove.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+? Stack.Count = 0
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Snake of the Golden Grove.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Snake of the Golden Grove.Power = 10
+Bot1.Life = 20

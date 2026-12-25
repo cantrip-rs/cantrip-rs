@@ -1,0 +1,11 @@
+use cantrip_api::*;
+use cantrip_mechanics::{effects, triggers::THIS_ENTERS, tribute};
+use cantrip_oracle as oracle;
+
+pub static CARD: CardDef = CardDef {
+    abilities: &[triggered(THIS_ENTERS, effects::gain_life_amount::<4>, "When this creature enters, if tribute wasn't paid, you gain 4 life.")
+        .condition(tribute::was_not_paid)],
+    enters: Some(tribute::enters::<3>),
+    labels: tribute::LABELS,
+    ..oracle::SNAKE_OF_THE_GOLDEN_GROVE
+};
