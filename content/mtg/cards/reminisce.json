@@ -1,0 +1,6 @@
+{
+  "name": "Reminisce",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player shuffles their graveyard into their library."
+}

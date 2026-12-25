@@ -1,0 +1,36 @@
+# Reminisce {2}{U} (CR 701.24c): "Target player shuffles their graveyard into their library." Bot1 targets Bot2, whose graveyard is empty. Bot2 still
+# shuffles its library once; Bot1 does not shuffle and keeps its 15 library cards. Bot1's sacrificed Black Lotus stays in its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Reminisce
+Island x5
+Island
+Mountain x15
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reminisce.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Shuffles = 1
+? Bot2.Library.Count = 14
+? Bot1.Shuffles = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Reminisce; Black Lotus
+Bot2.Shuffles = 1
+Bot2.Library.Count = 14
+Bot1.Shuffles = 0
