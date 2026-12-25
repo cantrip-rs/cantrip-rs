@@ -1,0 +1,40 @@
+# Skullslither Worm, three players: Bot2 and Bot3 each discard a card, so there is no opponent who can't (CR 608.2c), and the Worm stays 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Skullslither Worm
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Forest
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skullslither Worm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite)
+Bot3.Choose(Ornithopter)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot2.Graveyard = Memnite
+Bot3.Graveyard = Ornithopter
+Bot1.Battlefield.Skullslither Worm.Power = 3
+Bot1.Battlefield.Skullslither Worm.Toughness = 3

@@ -1,0 +1,44 @@
+# Skullslither Worm, three players: neither Bot2 nor Bot3 has a card to discard, so two +1/+1 counters for each of them, four, are put on
+# the Worm together (CR 122.6): Hardened Scales adds one, for five (3/3 -> 8/8), not one for each pair.
+
+[Variant]
+Bot2: hand 0
+Bot3: hand 0
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Hardened Scales
+Skullslither Worm
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skullslither Worm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Skullslither Worm.Power = 8
