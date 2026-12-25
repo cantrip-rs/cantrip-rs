@@ -1,0 +1,8 @@
+{
+  "name": "Auriok Siege Sled",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Juggernaut",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "{1}: Target artifact creature blocks this creature this turn if able.\n{1}: Target artifact creature can't block this creature this turn."
+}
