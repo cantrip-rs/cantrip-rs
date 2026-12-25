@@ -1,0 +1,69 @@
+# Beacon of Destiny (1/3) takes the damage that would be dealt "to you" (CR 609.7a). Bot2's Pyrohemia deals 1 to each
+# creature and each player at one time, and Bot1 chooses it: Bot1's 1 is dealt to the Beacon beside its own 1. Bot1's
+# Memnite and Bot2 are dealt theirs.
+
+[Bot1 Deck]
+Mox Pearl x2
+Beacon of Destiny
+Memnite
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x5
+Pyrohemia
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Beacon of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyrohemia.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Pyrohemia.Activate
+Bot2.Pass
+Bot1.Battlefield.Beacon of Destiny.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Pyrohemia)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Beacon of Destiny.Damage = 2
+Bot1.Graveyard = Memnite
+Bot1.Life = 20
+Bot2.Life = 19

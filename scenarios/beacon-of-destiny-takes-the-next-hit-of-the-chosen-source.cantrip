@@ -1,0 +1,66 @@
+# Beacon of Destiny (1/3): "{T}: The next time a source of your choice would deal damage to you this turn, that damage
+# is dealt to this creature instead" (CR 609.7a, 614.9). {1}{W} can't be paid with red mana. Bot2's Fencing Ace (1/1
+# double strike) and Memnite attack Bot1, and Bot1 chooses the Ace: its first-strike damage is dealt to the Beacon;
+# Memnite's damage and the Ace's second hit are dealt to Bot1. The Beacon is tapped and can't be activated again.
+
+[Bot1 Deck]
+Mox Ruby x2
+Beacon of Destiny
+Mox Pearl
+Island x25
+
+[Bot2 Deck]
+Mox Pearl x2
+Memnite
+Fencing Ace
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Beacon of Destiny.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Beacon of Destiny.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Fencing Ace.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Fencing Ace > Bot1; Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Beacon of Destiny.Activate
+? Bot1.Battlefield.Beacon of Destiny.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fencing Ace)
+! Bot1.Battlefield.Beacon of Destiny.Activate(Cost: short)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Beacon of Destiny.Damage = 1
+Bot1.Life = 18
