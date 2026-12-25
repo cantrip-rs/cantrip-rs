@@ -1,0 +1,50 @@
+# See Double: "eight or more cards". Wheel of Fortune has put seven cards into Bot2's graveyard, so Bot1 may not choose both
+# modes, and makes only the token copy of Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Memnite
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Lightning Bolt
+See Double
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Variant]
+Bot1: hand 3
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 7
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.See Double.Cast
+! Bot1.Modes(1; 2)
+Bot1.Modes(2)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Memnite#2.Token = true
