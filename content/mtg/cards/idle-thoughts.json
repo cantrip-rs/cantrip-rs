@@ -1,0 +1,6 @@
+{
+  "name": "Idle Thoughts",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "{2}: Draw a card if you have no cards in hand."
+}
