@@ -1,0 +1,20 @@
+use cantrip_api::*;
+use cantrip_mechanics::{pump, targets};
+use cantrip_oracle as oracle;
+
+/// "Target creature you control gets +2/+1 until end of turn. Each other creature you control gets +1/+1 until end of turn." "Other"
+/// leaves out the target, and the others are the creatures you control as the spell resolves (CR 611.2c). Nothing happens, to the others
+/// either, if the target is no longer legal (CR 608.2b).
+fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(target) = targets::object(g, item, 0) else { return Ok(()) };
+    let others: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| id != target && g.chars(id).is(CardType::Creature)).collect();
+    instruction(g, |g| {
+        pump(g, item.object, target, 2, 1);
+        for id in others {
+            pump(g, item.object, id, 1, 1);
+        }
+    });
+    Ok(())
+}
+
+pub static CARD: CardDef = CardDef { spell: spell(&[targets::CREATURE_YOU_CONTROL], effect), ..oracle::PHALANX_TACTICS };
