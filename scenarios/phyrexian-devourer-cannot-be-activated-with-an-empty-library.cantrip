@@ -1,0 +1,37 @@
+# Phyrexian Devourer's cost is to exile the top card of your library. Bot1's library holds one card: the first activation exiles it,
+# and the second is refused, since there is no card to pay with (CR 118.3).
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Phyrexian Devourer
+Island
+Island
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Phyrexian Devourer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 0
+! Bot1.Battlefield.Phyrexian Devourer.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Phyrexian Devourer.Power = 3
+Exile = Grizzly Bears
+Stack.Count = 0
