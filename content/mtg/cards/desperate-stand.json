@@ -1,0 +1,6 @@
+{
+  "name": "Desperate Stand",
+  "manaCost": "{R}{W}",
+  "type": "Sorcery",
+  "oracleText": "Strive — This spell costs {R}{W} more to cast for each target beyond the first.\nAny number of target creatures each get +2/+0 and gain first strike and vigilance until end of turn."
+}

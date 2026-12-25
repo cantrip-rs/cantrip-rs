@@ -1,0 +1,39 @@
+# Choosing no targets (any number, CR 115.6) leaves Desperate Stand at its base cost {R}{W}: Black Lotus (red) and one Plains
+# pay it, and Memnite is never pumped, so its attack deals one.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Plains
+Memnite
+Ornithopter
+Desperate Stand
+Mountain
+Mountain x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Desperate Stand.Cast
+Bot1.Target()
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Desperate Stand; Black Lotus
