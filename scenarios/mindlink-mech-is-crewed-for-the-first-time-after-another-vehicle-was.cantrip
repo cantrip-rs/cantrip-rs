@@ -1,0 +1,56 @@
+# Mindlink Mech: its crew ability, paid by Llanowar Elves, is on the stack when Smuggler's Copter, crewed by Memnite in response,
+# becomes crewed first. That triggers nothing, though the Elves crewed the Mech already (CR 702.122c). Then the Mech becomes crewed for
+# the first time and triggers (CR 603.2): the untapped Copter and Memnite, which crewed the Copter, are no targets.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Smuggler's Copter
+Mindlink Mech
+Memnite
+Llanowar Elves
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mindlink Mech.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mindlink Mech.Activate(Ability: Crew)
+Bot1.Choose(Llanowar Elves)
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Llanowar Elves; Llanowar Elves; Memnite; Smuggler's Copter
+Bot1.Battlefield.Llanowar Elves#1.Power = 4
+Bot1.Battlefield.Llanowar Elves#1.Keywords = Flying
+Stack.Count = 0
