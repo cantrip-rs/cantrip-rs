@@ -1,0 +1,59 @@
+# Uba Mask, three players: Bot3 controls nothing. On turn 3 its draw step exiles a Mountain, and Ancestral Recall exiles three more, one for
+# each draw (CR 121.2). It plays the Mountain and casts Mox Ruby from exile. Then it destroys the Mask with Shatter: the Shock and the Mox
+# Jet still in exile can no longer be cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Uba Mask
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Bot3 Deck]
+Ancestral Recall
+Mox Sapphire
+Shatter
+Black Lotus
+Plains x3
+Mountain
+Mox Ruby
+Mox Jet
+Shock
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Uba Mask.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Ancestral Recall.Cast(Bot3)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Mountain; Mox Jet; Mox Ruby; Plains; Shock
+? Bot3.Hand.Count = 5
+Bot3.Exile.Mountain.Play
+Bot3.Exile.Mox Ruby.Cast
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Hand.Shatter.Cast(Bot1.Battlefield.Uba Mask)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Pearl
+? Bot3.Mana = {R}
+! Bot3.Exile.Shock.Cast(Bot1)
+! Bot3.Exile.Mox Jet.Cast
+
+[Expect]
+Exile = Mox Jet; Plains; Shock
+Bot3.Battlefield = Mountain; Mox Ruby; Mox Sapphire

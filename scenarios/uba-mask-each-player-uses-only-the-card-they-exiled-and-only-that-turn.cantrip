@@ -1,0 +1,80 @@
+# Uba Mask: "If a player would draw a card, that player exiles that card face up instead. Each player may play lands and cast spells from
+# among cards they exiled with this artifact this turn." Bot2 exiles a Shock on turn 2 and casts it from exile, paying {R} ({W} can't pay for it). Bot1 exiles an
+# Island on turn 3 and plays it. Bot2 exiles a Forest on turn 4 and doesn't play it: Bot1 can't on turn 5, nor can Bot2 on turn 6.
+# Bot1 can't cast the Shock with {R} of its own on turn 2, nor the Memnite that Swords to Plowshares, not the Mask, exiles on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Uba Mask
+Mox Ruby
+Memnite
+Swords to Plowshares
+Plains
+Island
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Plains x5
+Shock
+Forest
+Swamp
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Uba Mask.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Draw]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Shock.Cast(Bot2)
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 7
+? Exile = Shock
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+! Bot2.Exile.Shock.Cast(Bot1; Mana: short)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Exile.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T3 Bot1.Main1]
+? Exile = Island
+Bot1.Exile.Island.Play
+! Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+! Bot1.Exile.Memnite.Cast
+[T4 Bot2.Main1]
+? Exile = Forest; Memnite
+[T5 Bot1.Main1]
+? Exile = Forest; Memnite; Swamp
+! Bot1.Exile.Forest.Play
+Bot1.Exile.Swamp.Play
+[T6 Bot2.Main1]
+! Bot2.Exile.Forest.Play
+Bot2.Exile.Swamp.Play
+
+[Expect]
+Bot1.Battlefield = Island; Mox Pearl; Mox Ruby; Swamp; Uba Mask
+Bot2.Battlefield = Mox Ruby; Plains; Swamp
+Exile = Forest; Memnite
+Bot1.Hand.Count = 1

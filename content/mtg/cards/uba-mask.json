@@ -1,0 +1,6 @@
+{
+  "name": "Uba Mask",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "If a player would draw a card, that player exiles that card face up instead.\nEach player may play lands and cast spells from among cards they exiled with this artifact this turn."
+}
