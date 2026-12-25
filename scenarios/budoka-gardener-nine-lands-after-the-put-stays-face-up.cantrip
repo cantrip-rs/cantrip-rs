@@ -1,0 +1,61 @@
+# Budoka Gardener at the threshold: the same T3-T9 build reaches eight lands by T9. On T11 Bot1 does not make its land drop, so the Gardener's put is the
+# ninth land and the count is nine, which is not ten or more; Bot2's Island is not Bot1's. Gardener stays face up as a tapped 2/1 (CR 710.4).
+
+[Bot1 Deck]
+Budoka Gardener
+Forest x26
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Budoka Gardener.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Budoka Gardener.Flipped = (absent)
+Bot1.Battlefield.Budoka Gardener.Tapped = true
+Bot1.Battlefield.Budoka Gardener.Power = 2

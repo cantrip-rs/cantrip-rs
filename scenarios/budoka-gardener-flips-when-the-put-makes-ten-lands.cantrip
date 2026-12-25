@@ -1,0 +1,63 @@
+# Budoka Gardener (2/1): "{T}: You may put a land card from your hand onto the battlefield. If you control ten or more lands, flip this creature."
+# Bot1 casts it on T3 with two Forests, then from T5 on puts one Forest from hand on each activation along with its land drop (one a turn). The land count is
+# 1, 2, 3+1, 5+1, 7+1, 9+1 = ten after the put on T11, so Gardener flips into Dokai, Weaver of Life (3/3). The T9 soft check sees eight lands and no flip.
+
+[Bot1 Deck]
+Budoka Gardener
+Forest x26
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Budoka Gardener.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Budoka Gardener.Flipped = (absent)
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dokai, Weaver of Life.Flipped = true
+Bot1.Battlefield.Dokai, Weaver of Life.Power = 3
+Bot1.Battlefield.Dokai, Weaver of Life.Toughness = 3
