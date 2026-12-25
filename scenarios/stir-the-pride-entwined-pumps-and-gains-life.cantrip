@@ -1,0 +1,61 @@
+# Stir the Pride entwined ({4}{W} plus {1}{W}: exactly the seven mana of the pool). Both modes are chosen, and a single-mode choice
+# is refused first. Savannah Lions attacks as a 4/3 and deals 4 to Bot2; Bot1 gains 4 from its damage trigger.
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Mox Pearl
+Black Lotus
+Stir the Pride
+Savannah Lions
+Plains
+Plains x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Stir the Pride.Cast
+Bot1.Modes(Entwine {1}{W})
+! Bot1.Modes(1)
+Bot1.Modes(1; 2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot1.Battlefield.Savannah Lions.Toughness = 3
+[T3 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Life = 24
+Bot1.Graveyard.Count = 2
