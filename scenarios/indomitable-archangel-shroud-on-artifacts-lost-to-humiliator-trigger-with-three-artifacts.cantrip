@@ -1,0 +1,73 @@
+# Indomitable Archangel (2WW, 4/4 flier; metalcraft: artifacts its controller controls have shroud while that player controls three or more artifacts). Bot2 has
+# Mox Pearl, Mox Emerald and Memnite (an artifact creature) on turn 2 and casts the Archangel on turn 4 with two Plains and the two moxen, so Memnite has
+# shroud. Bot1's Vedalken Humiliator (three artifacts) attacks on turn 5: its trigger removes all abilities from Bot2's creatures in layer 6 with a later
+# timestamp, so Memnite loses the shroud the Archangel granted in layer 6 (CR 613.1f, 613.7), and the Archangel itself becomes a 1/1 with no flying.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Sol Ring
+Memnite
+Ornithopter
+Vedalken Humiliator
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Memnite
+Indomitable Archangel
+Plains
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Vedalken Humiliator.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Indomitable Archangel.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Keywords = Shroud
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Vedalken Humiliator > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Indomitable Archangel.Power = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Turn = 5
