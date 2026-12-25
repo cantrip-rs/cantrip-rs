@@ -1,0 +1,38 @@
+# Frontline Medic ({2}{W}, 3/3): turn 3 it attacks with two Memnites. Every creature Bot1 controls gains indestructible, the Memnite that
+# stays home too, and Bot2's Memnite does not. The next turn it is gone. Damage 3 + 1 + 1 = 5, Bot2 20 -> 15.
+
+[Bot1 Deck]
+Frontline Medic
+Black Lotus
+Memnite x3
+Plains x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Frontline Medic.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Frontline Medic > Bot2; Bot1.Battlefield.Memnite#1 > Bot2; Bot1.Battlefield.Memnite#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frontline Medic.Keywords = Indestructible
+? Bot1.Battlefield.Memnite#1.Keywords = Indestructible
+? Bot1.Battlefield.Memnite#3.Keywords = Indestructible
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Frontline Medic.Keywords = (absent)
+Bot1.Battlefield.Memnite#3.Keywords = (absent)
+Bot2.Life = 15

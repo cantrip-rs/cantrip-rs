@@ -1,0 +1,28 @@
+# Frontline Medic needs two other attackers: with one Memnite nothing triggers. Damage 3 + 1 = 4, Bot2 20 -> 16.
+
+[Bot1 Deck]
+Frontline Medic
+Black Lotus
+Memnite x3
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Frontline Medic.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Frontline Medic > Bot2; Memnite#1 > Bot2)
+? Stack.Count = 0
+? Bot1.Battlefield.Frontline Medic.Keywords = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
