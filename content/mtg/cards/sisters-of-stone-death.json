@@ -1,0 +1,8 @@
+{
+  "name": "Sisters of Stone Death",
+  "manaCost": "{4}{B}{B}{G}{G}",
+  "type": "Legendary Creature — Gorgon",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "{G}: Target creature blocks Sisters of Stone Death this turn if able.\n{B}{G}: Exile target creature blocking or blocked by Sisters of Stone Death.\n{2}{B}: Put a creature card exiled with Sisters of Stone Death onto the battlefield under your control."
+}
