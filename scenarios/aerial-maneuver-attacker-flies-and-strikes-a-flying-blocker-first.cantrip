@@ -1,0 +1,56 @@
+# Aerial Maneuver ({1}{W}): Bot1's Memnite (1/1) is 2/2 with flying and first strike until end of turn. It attacks: Bot2's
+# Phyrexian Walker cannot block it (CR 702.9b), the flying Wind Drake (2/2) does, and dies to first strike before it deals damage
+# (CR 702.7b), so the Memnite takes none.
+
+[Bot1 Deck]
+Memnite
+Aerial Maneuver
+Mox Sapphire
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Wind Drake
+Black Lotus
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aerial Maneuver.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Memnite)
+Bot2.Block(Wind Drake > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Damage = 0
+? Bot2.Battlefield.Wind Drake = (absent)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Wind Drake; Black Lotus
+Bot1.Battlefield.Memnite.Power = 1
