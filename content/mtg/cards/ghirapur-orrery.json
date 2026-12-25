@@ -1,0 +1,6 @@
+{
+  "name": "Ghirapur Orrery",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "Each player may play an additional land on each of their turns.\nAt the beginning of each player's upkeep, if that player has no cards in hand, that player draws three cards."
+}

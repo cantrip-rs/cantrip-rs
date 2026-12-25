@@ -1,0 +1,42 @@
+# Ghirapur Orrery's first ability is each player's (CR 305.2): Bot1 plays a second land on turn 1 once the Orrery is out, and a third
+# is refused. Bot2 plays two lands on its turn 2 and a third is refused. Bot1 on turn 3 also plays two and refuses a third.
+# Black Lotus (three mana, sacrificed) and the first Forest pay the {4} of the Orrery on turn 1.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Forest
+Forest
+Ghirapur Orrery
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ghirapur Orrery.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+? Bot1.LandsPlayed = 2
+! Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Island.Play
+? Bot2.LandsPlayed = 2
+! Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+? Bot1.LandsPlayed = 2
+! Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield.Count = 2
