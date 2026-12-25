@@ -1,0 +1,6 @@
+{
+  "name": "Awe for the Guilds",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Monocolored creatures can't block this turn."
+}
