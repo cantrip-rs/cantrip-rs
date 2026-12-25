@@ -3053,6 +3053,11 @@ pub enum LastingRuleKind {
     /// among them (CR 611.2c). It is no ability, unlike `Keyword::CantBeBlocked`, and it is about a set, unlike
     /// `EffectKind::CantBeBlocked`. Veiling Oddity's "creatures can't be blocked this turn".
     CantBeBlocked,
+    /// "Can't be blocked except by [color] creatures" (CR 509.1b): only a creature of one of these colors may block an attacker the
+    /// rule takes in, one that entered after it was made among them (CR 611.2c). The blocker's colors are read as it blocks, and the
+    /// color words in the words of the spell or ability that made the rule (CR 612.1). Dread Charge's "black creatures you control
+    /// can't be blocked this turn except by black creatures".
+    CantBeBlockedExceptByColors(ColorSet),
     /// The affected set can block this many additional attackers; u32::MAX means any number.
     AdditionalBlocks(u32),
     /// "Attacks [this turn] if able" (CR 508.1d): one requirement for each such effect. The creature's controller still

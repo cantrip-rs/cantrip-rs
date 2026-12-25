@@ -58,9 +58,34 @@ const fn creature(name: &'static str, keywords: Keywords) -> CardDef {
 }
 static BEAR: CardDef = creature("Lasting Rule Test Bear", Keywords::NONE);
 static FLYER: CardDef = creature("Lasting Rule Test Flyer", Keywords::of(&[Keyword::Flying]));
+const fn colored(name: &'static str, colors: ColorSet) -> CardDef {
+    CardDef { colors: Some(colors), ..creature(name, Keywords::NONE) }
+}
+static BLACK: CardDef = colored("Lasting Rule Test Black", ColorSet::of(Color::Black));
+static RED: CardDef = colored("Lasting Rule Test Red", ColorSet::of(Color::Red));
+static BLACK_RED: CardDef = colored("Lasting Rule Test Black Red", ColorSet(ColorSet::of(Color::Black).0 | ColorSet::of(Color::Red).0));
+
+/// "Black creatures you control."
+fn black_of_yours(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
+    q.chars(id).colors.has(q.words(asker.source).color(Color::Black)) && q.controller(id) == asker.controller
+}
+const ONLY_BLACK_MAY_BLOCK: u8 = 0;
+
+static KEPT_RULES: CardDef = CardDef {
+    name: "Lasting Rule Test Kept Rules",
+    types: TypeSet::of(&[CardType::Sorcery]),
+    lasting_rules: &[
+        LastingRule {
+            text: "Black creatures you control can't be blocked this turn except by black creatures.",
+            rule: LastingRuleKind::CantBeBlockedExceptByColors(ColorSet::of(Color::Black)),
+            applies: black_of_yours,
+        },
+    ],
+    ..CardDef::BLANK
+};
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&RULES, &FILLER, &BEAR, &FLYER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&RULES, &FILLER, &BEAR, &FLYER, &BLACK, &RED, &BLACK_RED, &KEPT_RULES])));
     let deck = vec![table.id_of(&FILLER); 30];
     let mut g = Game::new(table, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
     g.verify = true;
@@ -168,6 +193,75 @@ fn a_rule_that_creatures_cant_be_blocked_reaches_one_that_arrives_later_and_none
     assert_eq!(attackers, vec![flyer]);
     let (attackers, all) = set_up(true);
     assert_eq!(attackers, all.to_vec());
+}
+
+/// The `index`th rule of `KEPT_RULES`, the effect a spell of it makes: `RULES`' own, of the other card.
+fn kept_rule(g: &mut Game, index: u8) -> EffectKind {
+    rule(g, index, Target::None, Duration::EndOfTurn);
+    let mut kind = g.state.effects.iter().max_by_key(|e| e.timestamp).expect("just made").kind;
+    g.state.effects_retain(|e| e.kind != kind);
+    if let EffectKind::LastingRule { card, .. } = &mut kind {
+        *card = g.cards.id_of(&KEPT_RULES);
+    }
+    kind
+}
+
+/// A `KEPT_RULES` of P0's in `zone`.
+fn spell_in(g: &mut Game, zone: Zone) -> ObjectId {
+    let spell = g.state.push_obj(Obj::new(g.cards.id_of(&KEPT_RULES), P0, zone));
+    g.state.zone_push(zone, spell);
+    spell
+}
+
+/// "Can't be blocked except by black creatures" of a set (Dread Charge): only a blocker of the color, one of several colors among
+/// them, may block an attacker in the set, whenever that attacker arrived; one outside the set anyone may block, and so
+/// anything once the rule has ended.
+#[test]
+fn a_rule_that_only_a_color_may_block_reaches_one_that_arrives_later_and_none_outside_its_set() {
+    for ended in [false, true] {
+        let mut g = game();
+        let early = permanent(&mut g, &BLACK, P0);
+        let (spell, kind) = (spell_in(&mut g, Zone::graveyard(P0)), kept_rule(&mut g, ONLY_BLACK_MAY_BLOCK));
+        let timestamp = g.state.timestamp();
+        g.state.effect_push(ContinuousEffect { source: spell, controller: P0, timestamp, affected: spell, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+        let late = permanent(&mut g, &BLACK_RED, P0);
+        let outside = permanent(&mut g, &RED, P0);
+        let blockers = [&BLACK, &BLACK_RED, &RED, &BEAR].map(|def| permanent(&mut g, def, P1));
+        effect(&mut g, early, EffectKind::LoseAllAbilities, Duration::EndOfTurn);
+        if ended {
+            g.state.effects_retain(|e| !matches!(e.kind, EffectKind::LastingRule { .. }));
+        }
+        let (_, blocks) = combat(&mut g, |_| [early, late, outside].map(|id| (id, Target::Player(P1))).to_vec());
+        let RequestKind::DeclareBlockers { allowed, .. } = blocks.expect("asked").kind else { unreachable!() };
+        let who = |attacker: ObjectId| blockers.into_iter().filter(|&by| allowed.contains(&(by, attacker))).collect::<Vec<_>>();
+        let black = if ended { blockers.to_vec() } else { blockers[..2].to_vec() };
+        assert_eq!([who(early), who(late), who(outside)], [black.clone(), black, blockers.to_vec()]);
+    }
+}
+
+/// Both color words are read in the words the spell had as it made the rule (CR 612.1): changed to red, it takes in red
+/// attackers, which only red creatures may block.
+#[test]
+fn a_rule_that_only_a_color_may_block_keeps_the_words_it_was_made_with() {
+    let mut g = game();
+    let (black, red) = (permanent(&mut g, &BLACK, P0), permanent(&mut g, &RED, P0));
+    let (by_black, by_red) = (permanent(&mut g, &BLACK, P1), permanent(&mut g, &RED, P1));
+    let (source, kind) = (permanent(&mut g, &KEPT_RULES, P0), kept_rule(&mut g, ONLY_BLACK_MAY_BLOCK));
+    {
+        let mut cx = Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        let change = |cx: &mut Cx, from, to| {
+            let kind = EffectKind::ChangeText { from: Word::Color(from), to: Word::Color(to) };
+            cantrip_api::Game::add_effect(cx, source, source, kind, Duration::Indefinite);
+        };
+        change(&mut cx, Color::Black, Color::Red);
+        cantrip_api::Game::add_player_effect(&mut cx, P0, source, kind, Duration::EndOfTurn);
+        change(&mut cx, Color::Red, Color::Green);
+    }
+    let (_, blocks) = combat(&mut g, |_| [black, red].map(|id| (id, Target::Player(P1))).to_vec());
+    let RequestKind::DeclareBlockers { allowed, .. } = blocks.expect("asked").kind else { unreachable!() };
+    let mut allowed = allowed.to_vec();
+    allowed.sort_unstable();
+    assert_eq!(allowed, vec![(by_black, black), (by_red, black), (by_red, red)]);
 }
 
 /// Goblin Diplomats: each creature that arrives later, and one that has lost its abilities, must attack - one requirement
