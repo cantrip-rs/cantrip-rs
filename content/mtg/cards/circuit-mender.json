@@ -1,0 +1,8 @@
+{
+  "name": "Circuit Mender",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Insect",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you gain 2 life.\nWhen this creature leaves the battlefield, draw a card."
+}
