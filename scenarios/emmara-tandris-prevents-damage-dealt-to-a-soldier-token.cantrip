@@ -1,0 +1,52 @@
+# Emmara Tandris: "Prevent all damage that would be dealt to creature tokens you control." (CR 615.1). Bot1 casts Emmara on turn 1 with seven
+# mana (Black Lotus, two Moxes, a Forest, a Mox Emerald). On turn 3 Recruit the Worthy makes a 1/1 Soldier token; on turn 4 Bot2's
+# Goblin Piker is blocked by the token: the token takes no damage, and the Piker dies to its 1.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Forest
+Emmara Tandris
+Recruit the Worthy
+Plains x20
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Emmara Tandris.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Recruit the Worthy.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Goblin Piker > Bot1)
+Bot1.Block(Soldier Token > Goblin Piker)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Soldier Token.Damage = 0
+Bot2.Graveyard = Goblin Piker
+Bot1.Life = 20

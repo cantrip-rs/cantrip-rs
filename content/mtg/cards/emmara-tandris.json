@@ -1,0 +1,8 @@
+{
+  "name": "Emmara Tandris",
+  "manaCost": "{5}{G}{W}",
+  "type": "Legendary Creature — Elf Shaman",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "Prevent all damage that would be dealt to creature tokens you control."
+}
