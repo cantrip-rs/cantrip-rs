@@ -1,0 +1,44 @@
+# Kimoyo Beads: Bot1 chooses the AV Bead on turn 1 and Bot2 takes the Beads with Steal Artifact on turn 2. They are the same object, so the
+# AV Bead stays chosen for Bot2 as well. Bot2 chooses the Prime Bead: Bot2 gains the 3 life, and the Beads return under their owner's
+# control, Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Kimoyo Beads
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Steal Artifact
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kimoyo Beads.Cast
+[T1 Bot1.End]
+Bot1.Modes(AV Bead)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Steal Artifact.Cast(Bot1.Battlefield.Kimoyo Beads)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Kimoyo Beads; Mox Sapphire; Steal Artifact
+[T2 Bot2.End]
+! Bot2.Modes(AV Bead)
+Bot2.Modes(Prime Bead)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 23
+Bot1.Life = 20
+Bot1.Battlefield = Kimoyo Beads; Mox Pearl
+Bot2.Battlefield = Mox Sapphire

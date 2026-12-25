@@ -1,0 +1,60 @@
+# Kimoyo Beads: "At the beginning of your end step, choose one that hasn't been chosen". Bot1 takes the AV Bead on turn 1 (a card), nothing
+# happens at Bot2's end step, and on turn 3 the AV Bead is refused and the Communication Bead makes two 1/1 white Soldiers. On turn 5
+# only the Prime Bead is left and nothing is asked: 3 life, and the Beads are exiled and return as a new object (CR 400.7), so on turn 7 the AV Bead can be
+# chosen again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Kimoyo Beads
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kimoyo Beads.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T1 Bot1.End]
+Bot1.Modes(AV Bead)
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.End]
+! Bot1.Modes(AV Bead)
+Bot1.Modes(Communication Bead)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Kimoyo Beads; Mox Pearl; Soldier Token; Soldier Token
+? Bot1.Battlefield.Soldier Token#1.Power = 1
+? Bot1.Battlefield.Soldier Token#2.Toughness = 1
+? Bot1.Battlefield.Soldier Token#1.Colors = White
+? Bot1.Battlefield.Kimoyo Beads.ChosenModes = 1, 2
+? Bot1.Hand.Count = 6
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Exile.Count = 0
+? Bot1.Battlefield.Kimoyo Beads.ChosenModes = (absent)
+? Bot1.Hand.Count = 7
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.End]
+Bot1.Modes(AV Bead)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Hand.Count = 8
+Bot1.Battlefield.Kimoyo Beads.ChosenModes = 1
