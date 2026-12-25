@@ -353,13 +353,8 @@ pub fn add_phases(cx: &mut Cx, after: PhaseAnchor, phases: &[PhaseSpec]) -> Vec<
     let anchor = match after {
         PhaseAnchor::Current => Some(0),
         PhaseAnchor::Id(id) => schedule.iter().position(|p| p.id == id),
-        PhaseAnchor::Main(n) => {
-            let occurred = cx.history().this_turn().iter().filter(|r| matches!(r.event, Event::StepBegan { step } if step.is_main())).count();
-            let mut ordinal = occurred.saturating_sub(usize::from(turn.step().is_main()));
-            schedule.iter().position(|p| {
-                if p.spec.phase() == Phase::Main { ordinal += 1; ordinal == n as usize } else { false }
-            })
-        }
+        PhaseAnchor::Main(n) => numbered(cx, &schedule, Phase::Main, n),
+        PhaseAnchor::Combat(n) => numbered(cx, &schedule, Phase::Combat, n),
     };
     let Some(anchor) = anchor else { return Vec::new() };
     let added: Vec<_> = phases.iter().map(|&spec| cantrip_state::ScheduledPhase { id: cx.st().timestamp(), spec, additional: true }).collect();
@@ -372,6 +367,18 @@ pub fn add_phases(cx: &mut Cx, after: PhaseAnchor, phases: &[PhaseSpec]) -> Vec<
     });
     cx.st().set_phase_schedule(schedule);
     ids
+}
+
+/// Where in `schedule`, the current phase and those to come, the `n`th main or combat phase of this turn is (CR 500.8, 505.1b):
+/// those that have begun are counted from the history, by the step each begins with. None once it is over.
+fn numbered(cx: &Cx, schedule: &[cantrip_state::ScheduledPhase], phase: Phase, n: u32) -> Option<usize> {
+    let begins_one = |step: Step| if phase == Phase::Main { step.is_main() } else { step == Step::BeginCombat };
+    let begun = cx.history().this_turn().iter().filter(|r| matches!(r.event, Event::StepBegan { step } if begins_one(step))).count();
+    let mut ordinal = begun.saturating_sub(usize::from(cx.s().turn.step().phase() == phase));
+    schedule.iter().position(|p| {
+        ordinal += usize::from(p.spec.phase() == phase);
+        p.spec.phase() == phase && ordinal == n as usize
+    })
 }
 
 fn first_step(spec: PhaseSpec, main_seen: bool) -> Step {
