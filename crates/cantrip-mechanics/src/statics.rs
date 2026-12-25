@@ -94,6 +94,14 @@ pub fn other_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affecte
     affected != source && your_creatures(q, source, affected, so_far)
 }
 
+/// "A transformed permanent" (CR 701.27h): a double-faced permanent with its back face up, however it came to show it, a modal
+/// double-faced one included: the 2023-04-14 rulings, that those never are, are of the rules before modal double-faced cards could
+/// transform (the 2025-09-19 rulings: "a change from previous rules"). A melded or merged permanent is none, whatever its
+/// components are. Oculus Whelp and Gargantuan Slabhorn (Invasion of Pyrulea) print it.
+pub fn is_a_transformed_permanent(state: &GameState, permanent: ObjectId) -> bool {
+    state.obj(permanent).transformed && state.merge_of(permanent).is_none()
+}
+
 /// "Other permanents you control" (CR 613.1f, layer 6): every permanent under the source's controller's control but the source
 /// itself, of any type, by control and not ownership, read through the view (`LayerQuery::controller`, CR 613.1b). A Realm
 /// Reborn and Lecture Hall use it as `StaticDef::affects`.

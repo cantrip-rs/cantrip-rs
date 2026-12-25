@@ -2,15 +2,13 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, statics, triggers};
 use cantrip_oracle as oracle;
 
-/// "As long as you control a transformed permanent" (CR 712.8, 613.1f): a permanent its controller controls whose face is
-/// transformed (`ObjectState::transformed`), asked of the layers each time they compute this creature's abilities.
+/// "As long as you control a transformed permanent" (CR 701.27h, 613.1f), asked each time the layers compute this
+/// creature's abilities.
 fn you_control_a_transformed_permanent(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
     source == affected && {
         let you = view.state().obj(source).controller;
-        view.state().battlefield().iter().any(|&id| {
-            let permanent = view.state().obj(id);
-            permanent.controller == you && permanent.transformed
-        })
+        let state = view.state();
+        state.battlefield().iter().any(|&id| state.obj(id).controller == you && statics::is_a_transformed_permanent(state, id))
     }
 }
 
