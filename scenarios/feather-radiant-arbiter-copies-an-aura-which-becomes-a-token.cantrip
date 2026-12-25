@@ -1,0 +1,59 @@
+# Feather, Radiant Arbiter: Rancor, a noncreature spell that targets only Feather, is copied for Memnite at {2}. The copy of the
+# Aura spell becomes a token attached to Memnite (CR 707.10f): 1 + 2 power. The card goes onto Feather.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Feather, Radiant Arbiter
+Memnite
+Sol Ring
+Mox Emerald
+Rancor
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Feather, Radiant Arbiter.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Feather, Radiant Arbiter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.PayCost
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rancor#1.Token = true
+Bot1.Battlefield.Rancor#1.AttachedTo = Memnite
+Bot1.Battlefield.Rancor#2.Token = (absent)
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Feather, Radiant Arbiter.Power = 6
