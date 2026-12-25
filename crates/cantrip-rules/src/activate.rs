@@ -797,7 +797,8 @@ fn own_ways_of_paying(cx: &Cx, player: PlayerId, source: ObjectId, instance: Abi
 /// card is revealed as it is announced; any other ability's as the activation is committed (`Later::Reveal`, the owner's
 /// ruling of 2026-11-21), first of what its payment makes known, so a cost that discards or exiles the card (cycling,
 /// channel, a Spirit Guide's) is paid after it is shown. The reveal is this one event: the card is not kept
-/// revealed while the ability is on the stack (CR 701.20a's lasting reveal is RX-7 in `docs/rules-exceptions.md`).
+/// revealed while the ability is on the stack (CR 701.20a's lasting reveal is RX-7 in `docs/rules-exceptions.md`), but by a
+/// forecast ability's own rule (CR 702.57b, `hand_visibility`).
 /// A special action is no activation (CR 116.2: foretell, plot, suspend reveal nothing by this rule), and a spell cast from a
 /// hand is moved to the stack (CR 601.2a), where all see it.
 pub(crate) fn reveal_if_hidden(cx: &mut Cx, player: PlayerId, source: ObjectId) {

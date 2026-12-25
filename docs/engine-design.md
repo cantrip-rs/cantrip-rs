@@ -4603,6 +4603,10 @@ public for the look-back of a move (CR 603.10a), `hand_visibility::sync` records
 and a move out of the hand says it left a public hand (`from_revealed_hand`). Firestorm Phoenix
 makes both from its replacement effect, about "that card": its open set asks the history for the one object the Phoenix became
 in a hand (CR 400.7), so no flag or record follows the card.
+A forecast ability (CR 702.57, `ActivatedDef::forecast`, `cantrip_mechanics::forecast`) keeps its card public the same way "until
+it leaves the player's hand or until a step or phase that isn't an upkeep step begins": `hand_visibility::cards` finds during an
+upkeep the activation recorded since the last step that isn't one began, so nothing is kept in the state. The reveal its cost
+names is the one every activation from a hand makes (CR 602.2a), no part of its `Cost`.
 Island Sanctuary's islandwalk exception thus survives a later Magical Hack of the enchantment. A set the words fix as
 the effect resolves ("each attacking creature doesn't untap during its controller's next untap step", Tangle;
 "those creatures", Frost Breath) is an effect on each object instead:

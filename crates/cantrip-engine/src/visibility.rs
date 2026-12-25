@@ -124,7 +124,8 @@ pub fn observable(game: &Game, viewer: PlayerId, extra: &HashSet<ObjectId>) -> H
     visible.extend(s.battlefield().iter().copied());
     visible.extend(s.zone(Zone::PHASED_OUT).iter().copied());
     visible.extend(s.zone(Zone::COMMAND).iter().copied());
-    // The cards of hands a rule keeps public one by one, beside the whole hands above (Firestorm Phoenix's "that card").
+    // The cards of hands a rule keeps public one by one, beside the whole hands above (Firestorm Phoenix's "that card"), or
+    // a forecast ability does for the rest of the upkeep (CR 702.57b).
     visible.extend(game.revealed_hand_cards());
     visible.extend(stack_entries(s).iter().map(StackEntry::key));
     // A card in a hand or a library while a reveal of it is in effect: what the cost or announcement of a spell or ability
