@@ -1,0 +1,12 @@
+{
+  "name": "Living Lightning, Charged Up",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Creature — Elemental Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nHaste (This creature can attack and {T} as soon as he comes under your control.)\nAt the beginning of combat on your turn, another target creature you control gets +1/+0 and gains haste until end of turn.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
