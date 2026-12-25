@@ -1,0 +1,59 @@
+# Balduvian Fallen (3/5) gets +1/+0 for each {B} or {R} spent on its cumulative upkeep: nothing for {G}, +2 for {B}{R}, +2 of
+# {G}{B}{R}, and only until end of turn.
+
+[Bot1 Deck]
+Balduvian Fallen
+Gleemox x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Balduvian Fallen.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Balduvian Fallen.Power = 3
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+? Bot1.Battlefield.Balduvian Fallen.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Balduvian Fallen.Power = 5
+? Bot1.Battlefield.Balduvian Fallen.Toughness = 5
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Balduvian Fallen.Power = 3
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Balduvian Fallen.Power = 5
+Bot1.Battlefield.Balduvian Fallen.Counters.Age = 3
