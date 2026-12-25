@@ -3875,6 +3875,10 @@ pub type WinRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
 /// that player now. Phyrexian Unlife.
 pub type InfectDamageRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
 
+/// A static ability under which all damage is dealt as though its source had wither (CR 702.80a): true while it says so.
+/// Everlasting Torment.
+pub type WitherDamageRule = fn(&dyn Query, &Asker) -> bool;
+
 /// A static ability under which a source is colorless as a source of damage, without being colorless (CR 604.1, 609.7,
 /// 702.16e): true for a source whose own colors are `colors` and which is, or last was, in the zone `zone` -
 /// `ZoneKind::Battlefield` for a permanent (one phased out included, as it last existed phased in, CR 702.26b),
@@ -4969,6 +4973,10 @@ pub struct CardDef {
     /// Its static abilities that make damage dealt to a player be dealt as though its source had infect (CR 702.90b, 120.3b),
     /// while it is on the battlefield with its abilities: Phyrexian Unlife's "as long as you have 0 or less life".
     pub infect_damage_to: &'static [InfectDamageRule],
+    /// Its static abilities that make all damage be dealt as though its source had wither (CR 702.80a, 120.3d), whatever the
+    /// source is and wherever it is, while it is on the battlefield with its abilities: Everlasting Torment. The source has no
+    /// wither for it.
+    pub wither_damage: &'static [WitherDamageRule],
     /// Its static abilities that make sources colorless as sources of damage (CR 609.7, 702.16e), while it is on the
     /// battlefield with its abilities: Ghostly Flame's "Black and/or red permanents and spells are colorless sources of
     /// damage". The objects keep their colors (the rulings); what looks at a source of damage sees none.
@@ -5307,6 +5315,7 @@ impl CardDef {
         loss_rules: &[],
         win_rules: &[],
         infect_damage_to: &[],
+        wither_damage: &[],
         colorless_damage_sources: &[],
         dice_rules: &[],
         counter_bans: &[],
@@ -5819,6 +5828,7 @@ rule_lists! {
         ManaCostSpendRules => |d| d.mana_cost_spend_rules.len(),
         Companion => |d| usize::from(d.companion.is_some()),
         CostChanges => |d| d.cost_changes.len(),
+        WitherDamage => |d| d.wither_damage.len(),
         AttackingPlayerChoosesBlocks => |d| usize::from(d.attacking_player_chooses_blocks),
     }
 }
@@ -5962,6 +5972,8 @@ pub struct CardTable {
     pub attack_rules: Vec<bool>,
     /// Which cards goad creatures with a static ability (CR 701.15a).
     pub goads: Vec<bool>,
+    /// Which cards make all damage be dealt as though its source had wither (CR 702.80a).
+    pub wither_damage: Vec<bool>,
     /// Per card: it has a targeting rule. Read to find the few battlefield sources of one, never to ask the table.
     pub targeting_rules: Vec<bool>,
     /// Per card: the kinds of rules it lists beside its abilities (`RuleList::of`), a bit each. Read to find the few
@@ -6878,6 +6890,7 @@ impl CardTable {
             cards.iter().map(|c| !c.block_rules.is_empty() || !c.landwalk_exceptions.is_empty() || !c.blocker_limits.is_empty() || !c.block_capacities.is_empty() || !c.additional_blocks.is_empty()).collect();
         let attack_rules: Vec<bool> = cards.iter().map(|c| !c.attack_rules.is_empty()).collect();
         let goads: Vec<bool> = cards.iter().map(|c| !c.goads.is_empty()).collect();
+        let wither_damage: Vec<bool> = cards.iter().map(|c| !c.wither_damage.is_empty()).collect();
         let targeting_rules: Vec<bool> = cards.iter().map(|c| !c.targeting_rules.is_empty()).collect();
         let rule_lists: Vec<u64> = cards.iter().map(|c| RuleList::of(c)).collect();
         // Each card's rules beside its abilities, numbered through the kinds in order (`CardTable::rule`); the kinds with a
@@ -7033,6 +7046,7 @@ impl CardTable {
             block_rules,
             attack_rules,
             goads,
+            wither_damage,
             targeting_rules,
             rule_lists,
             rule_base,

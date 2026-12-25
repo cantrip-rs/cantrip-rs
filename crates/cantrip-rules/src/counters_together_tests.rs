@@ -45,6 +45,14 @@ static BEAR: CardDef = CardDef {
 
 static BLIGHTER: CardDef = CardDef { name: "Counters Together Blighter", keywords: Keywords::of(&[Keyword::Infect]), ..BEAR };
 
+/// "All damage is dealt as though its source had wither."
+static WITHERING: CardDef = CardDef {
+    name: "Counters Together Withering",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    wither_damage: &[|_, _| true],
+    ..CardDef::BLANK
+};
+
 /// "If one or more counters would be put on a permanent an opponent controls, twice that many are put on it instead."
 fn on_theirs(_: &dyn Query, me: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::Counters(c) if c.controller != me.controller)
@@ -87,7 +95,7 @@ static PLUS_ONE: CardDef = CardDef {
 };
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&WATCHER, &BEAR, &BLIGHTER, &DOUBLER, &PLUS_ONE])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&WATCHER, &BEAR, &BLIGHTER, &DOUBLER, &PLUS_ONE, &WITHERING])));
     let mut g = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -189,6 +197,27 @@ fn infect_damage_to_two_creatures_puts_its_counters_on_once() {
     ops::damage_together(&mut cx(&mut g), &[(blighter, Target::Object(a), 1), (blighter, Target::Object(b), 1)]);
     assert_eq!(waiting(&g, watcher), vec![vec![a, b]]);
     assert_eq!([a, b].map(|id| g.state.obj(id).counters(CounterKind::MinusOne)), [1, 1]);
+}
+
+/// Under "all damage is dealt as though its source had wither" (`CardDef::wither_damage`, CR 702.80a, 120.3d), whoever controls it,
+/// a source without wither deals creatures damage as -1/-1 counters, one event for both, and a player life loss; the source
+/// itself has no wither, and a permanent that has lost its abilities says nothing (CR 613.1f).
+#[test]
+fn damage_dealt_as_though_its_source_had_wither_puts_counters_on_creatures_alone() {
+    let mut g = game();
+    let withering = put(&mut g, &WITHERING, THEM);
+    let watcher = put(&mut g, &WATCHER, THEM);
+    let source = put(&mut g, &BEAR, YOU);
+    let (a, b) = (put(&mut g, &BEAR, THEM), put(&mut g, &BEAR, THEM));
+    let life = g.state.player(THEM).life;
+    ops::damage_together(&mut cx(&mut g), &[(source, Target::Object(a), 1), (source, Target::Object(b), 1), (source, Target::Player(THEM), 2)]);
+    assert_eq!(waiting(&g, watcher), vec![vec![a, b]]);
+    assert_eq!([a, b].map(|id| (g.state.obj(id).counters(CounterKind::MinusOne), g.state.obj(id).damage)), [(1, 0), (1, 0)]);
+    assert_eq!(g.state.player(THEM).life, life - 2);
+    assert!(!g.chars(source).has(Keyword::Wither));
+    cantrip_api::Game::add_effect(&mut cx(&mut g), source, withering, EffectKind::LoseAllAbilities, Duration::Indefinite);
+    ops::damage_together(&mut cx(&mut g), &[(source, Target::Object(a), 1)]);
+    assert_eq!((g.state.obj(a).counters(CounterKind::MinusOne), g.state.obj(a).damage), (1, 1));
 }
 
 /// A replacement effect of counters being put applies to the objects it applies to, and only to them (CR 614.1a): of a

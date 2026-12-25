@@ -5832,6 +5832,9 @@ pub struct DamageBatch {
     /// long as you have 0 or less life"): judged once, as the event begins for that player, since all of it is dealt at once
     /// (CR 120.2, 510.2) - a life total the event itself takes to 0 makes none of it poison.
     as_infect: Vec<(PlayerId, bool)>,
+    /// Whether its damage is dealt as though every source had wither (Everlasting Torment), judged once, as the event begins, the
+    /// first time a creature is dealt damage in it: all of it is dealt at once (CR 120.2, 510.2).
+    as_wither: Option<bool>,
     /// The permanent and player counters damage produces (CR 120.3b, 120.3d, 120.3g): what one player puts on one recipient,
     /// one placement however many sources' damage it is of (`counters::Batch::push`).
     /// The shared counter batch prepares them alongside this damage's life results and applies them only afterward.
@@ -5924,6 +5927,12 @@ impl DamageBatch {
         let infect = crate::static_rules::damage_as_though_infect(cx, cx.cards(), player);
         self.as_infect.push((player, infect));
         infect
+    }
+
+    /// Whether this event's damage is dealt as though its source had wither (CR 702.80a): asked of the static abilities the first
+    /// time the event deals a creature damage from a source without infect or wither, before anything of the event is done.
+    fn as_though_wither(&mut self, cx: &Cx) -> bool {
+        *self.as_wither.get_or_insert_with(|| crate::static_rules::damage_as_though_wither(cx, cx.cards()))
     }
 
     /// Finish and announce one damage event. First finalize the actual damage and collect its triggers (CR 120.4b),
@@ -6123,7 +6132,7 @@ fn apply_damage_with(cx: &mut Cx, event: DamageEvent, view: Option<DamageView>, 
             // CR 120.4a: any damage beyond 1 dealt to a creature by a source with deathtouch is excess, combat or not.
             batch.dealt[at].deathtouch |= deathtouch;
             if target_chars.is(CardType::Creature) {
-                if source_chars.has(Keyword::Infect) || source_chars.has(Keyword::Wither) {
+                if source_chars.has(Keyword::Infect) || source_chars.has(Keyword::Wither) || batch.as_though_wither(cx) {
                     // Damage from a source with infect or wither is dealt to a creature as that many -1/-1 counters (CR
                     // 702.90c, 702.80a, 120.3d), which "that source's controller" puts on it, whoever's turn or spell it is; it is still
                     // damage dealt, so deathtouch counts (CR 702.2b). Put as an effect's: infect and wither are static abilities (CR
