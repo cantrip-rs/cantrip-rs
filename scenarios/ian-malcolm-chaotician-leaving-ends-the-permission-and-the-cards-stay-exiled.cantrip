@@ -1,0 +1,51 @@
+# Ian Malcolm, Chaotician: "During each player's turn, that player may cast a spell from among the cards they don't own exiled
+# with Ian Malcolm" is a static ability (CR 604.2). On turn 2 Bot2's Opt has it exile a Lightning Bolt; on turn 4 its Swords to
+# Plowshares exiles Ian Malcolm. The Bolt stays exiled, and on turn 5 Bot1 can't cast it.
+
+[Bot1 Deck]
+Gleemox x4
+Ian Malcolm, Chaotician
+Island x20
+
+[Bot2 Deck]
+Opt
+Swords to Plowshares
+Plains
+Island x6
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Ian Malcolm, Chaotician.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island)
+Bot2.Pass
+Bot1.Pass
+? Exile = Lightning Bolt
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Ian Malcolm, Chaotician)
+Bot2.Pass
+Bot1.Pass
+? Exile = Lightning Bolt; Ian Malcolm, Chaotician
+[T5 Bot1.Main1]
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 20
+Exile = Lightning Bolt; Ian Malcolm, Chaotician
