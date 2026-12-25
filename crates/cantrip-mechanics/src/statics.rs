@@ -130,6 +130,15 @@ pub fn attacking_creatures(q: &dyn LayerQuery, _: ObjectId, affected: ObjectId, 
     so_far.is(CardType::Creature) && q.state().attackers.iter().any(|a| a.id == affected)
 }
 
+/// "Creatures attacking your opponents", "each creature that's attacking one of your opponents" (CR 506.4, 508.5, 613.1f) as
+/// `StaticDef::affects`: a creature, whoever controls it, attacking a player who is an opponent of the source's controller
+/// (`combat::attacking_one_of_your_opponents`: not a planeswalker, not a battle and not you). Re-asked on every pass, so a creature put
+/// onto the battlefield attacking has what it gives and one removed from combat loses it. Oviya, Automech Artisan (trample) and
+/// Blast-Furnace Hellkite (double strike) print it.
+pub fn creatures_attacking_your_opponents(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Creature) && crate::combat::attacking_one_of_your_opponents(q.state(), q.controller(source), affected)
+}
+
 /// "Creatures you control" while "you control a [land type]" (CR 613.1f) as `StaticDef::affects`, `SUBTYPE` a `Subtype` as `u16`
 /// (`lands::sub`), for a card whose static ability functions only from its owner's graveyard (CR 113.6b, 604.1). A card in a
 /// graveyard has no controller, so "you" is its owner (CR 109.5, 108.4a) - never the affected creature's controller: a creature
