@@ -1,0 +1,55 @@
+# The Face of Boe lets Bot1 cast one spell with suspend each time (CR 118.9, 702.62a). On turn 5 Rift Bolt ({2}{R}, suspend 1 for {R}) is
+# cast for one Mountain; Lightning Bolt has no suspend and can't be chosen, and Lotus Bloom stays in hand, for the ability is about a single spell.
+# On turn 7 Lotus Bloom, whose suspend cost is {0}, could be cast, and Bot1 declines.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+The Face of Boe
+Rift Bolt
+Lotus Bloom
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.The Face of Boe.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.The Face of Boe.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Rift Bolt; Lotus Bloom)
+Bot1.Choose(Rift Bolt)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Stack.Count = 0
+? Bot1.Graveyard = Rift Bolt
+? Bot1.Hand = Lotus Bloom; Lightning Bolt; Mountain
+[T7 Bot1.Main1]
+Bot1.Battlefield.The Face of Boe.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Hand = Lotus Bloom; Lightning Bolt; Mountain; Mountain
+Exile.Count = 0

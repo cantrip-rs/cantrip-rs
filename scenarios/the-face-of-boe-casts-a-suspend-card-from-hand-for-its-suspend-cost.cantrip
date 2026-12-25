@@ -1,0 +1,53 @@
+# The Face of Boe: its {T} ability lets Bot1 cast Ancestral Vision from hand for its suspend cost {U} rather than its mana cost
+# (it has none). The opening hand is Island x3, Mountain, Plains, The Face of Boe, Ancestral Vision; one land each turn gives four
+# lands on turn seven, enough for the Face's {1}{U}{R}{W}. On turn nine the Face taps, and Ancestral Vision is cast for {U}, which
+# targets Bot1 and draws three cards: the hand is five before the draw and eight after. The spell is not exiled with time
+# counters, it goes to the graveyard as it resolves.
+
+[Bot1 Deck]
+Island x3
+Mountain
+Plains
+The Face of Boe
+Ancestral Vision
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.The Face of Boe.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+! Bot1.Battlefield.The Face of Boe.Activate
+[T9 Bot1.Main1]
+Bot1.Battlefield.The Face of Boe.Activate
+Bot1.Choose(Ancestral Vision)
+Bot1.Target(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Hand.Count = 8
+Bot1.Graveyard = Ancestral Vision
+Bot1.Battlefield.The Face of Boe.Tapped = true
