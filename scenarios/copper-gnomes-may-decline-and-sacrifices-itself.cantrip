@@ -1,0 +1,42 @@
+# Copper Gnomes, "you may put an artifact card": with the {4} and the sacrifice paid, Mountain, no artifact card, is refused, and
+# Bot1 puts none though Mox Sapphire is in hand: both cards stay there, and the Gnomes are still sacrificed.
+
+[Bot1 Deck]
+Copper Gnomes
+Mox Jet
+Mox Ruby
+Forest
+Island
+Mountain
+Mox Sapphire
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Copper Gnomes.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Copper Gnomes.Activate
+! Bot1.Choose(Mountain)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Copper Gnomes = (absent)
+Bot1.Graveyard = Copper Gnomes
+Bot1.Hand = Island; Mountain; Mox Sapphire

@@ -1,0 +1,41 @@
+# Copper Gnomes: "{4}, Sacrifice this creature: You may put an artifact card from your hand onto the battlefield." Cast on turn
+# 1 with two Moxen; on turn 3 four sources pay {4}, the Gnomes are sacrificed, and Mox Sapphire (an artifact) enters untapped.
+
+[Bot1 Deck]
+Copper Gnomes
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Forest
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Copper Gnomes.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Copper Gnomes.Activate
+Bot1.Choose(Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Copper Gnomes = (absent)
+Bot1.Graveyard = Copper Gnomes

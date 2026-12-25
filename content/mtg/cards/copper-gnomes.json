@@ -1,0 +1,8 @@
+{
+  "name": "Copper Gnomes",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Gnome",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{4}, Sacrifice this creature: You may put an artifact card from your hand onto the battlefield."
+}
