@@ -1,0 +1,33 @@
+# "Target player" may be Bot1 itself (CR 115.1): it puts its own Shock on the bottom of its library and draws Divination.
+
+[Variant]
+Bot1: hand 4
+
+[Bot1 Deck]
+Black Lotus
+Vendilion Clique
+Shock
+Swamp
+Divination
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Vendilion Clique.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Hand = Swamp; Divination
+Bot1.Library = Plains; Shock
+Bot2.Hand.Count = 7
