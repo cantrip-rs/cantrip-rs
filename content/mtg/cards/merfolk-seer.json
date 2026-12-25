@@ -1,0 +1,8 @@
+{
+  "name": "Merfolk Seer",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature dies, you may pay {1}{U}. If you do, draw a card."
+}
