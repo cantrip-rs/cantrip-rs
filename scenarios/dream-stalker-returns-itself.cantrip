@@ -1,0 +1,40 @@
+# Dream Stalker: the returned permanent may be the creature itself (CR 608.2d); choosing Dream Stalker returns it to hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Ornithopter
+Dream Stalker
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dream Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dream Stalker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Dream Stalker.Power = 1
+Bot1.Battlefield.Count = 3
