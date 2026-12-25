@@ -1,0 +1,37 @@
+# Llanowar Scout, "you may": on turn 3 Bot1 is asked for a land card with an Ornithopter (not a land) in hand. The Ornithopter
+# is not offered; Bot1 chooses none, so the Plains stays in hand and nothing enters the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Forest
+Llanowar Scout
+Plains
+Ornithopter
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Scout.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Llanowar Scout.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Llanowar Scout.Tapped = true
+Bot1.Battlefield = Forest; Llanowar Scout; Mox Jet
+Bot1.Battlefield.Plains = (absent)
+Bot1.Hand = Forest; Forest; Forest; Ornithopter; Plains
