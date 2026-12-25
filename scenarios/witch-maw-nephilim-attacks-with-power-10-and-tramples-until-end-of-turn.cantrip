@@ -1,0 +1,59 @@
+# Four spells put eight +1/+1 counters on Witch-Maw Nephilim (1/1), and the last of them, Holy Strength, gives it +1/+2: it attacks on turn
+# five with power exactly 10 and gains trample. Bot2's Phyrexian Walker (0/3) blocks, and 7 damage is dealt to Bot2. On turn seven the
+# trample is gone.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Witch-Maw Nephilim
+Memnite
+Ornithopter
+Phyrexian Walker
+Holy Strength
+Forest x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Witch-Maw Nephilim.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Hand.Holy Strength.Cast(Witch-Maw Nephilim)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot1.Accept
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Witch-Maw Nephilim.Power = 10
+Bot1.Attack(Witch-Maw Nephilim > Bot2)
+Bot2.Block(Bot2.Battlefield.Phyrexian Walker > Witch-Maw Nephilim)
+Bot1.AssignDamage(Witch-Maw Nephilim > Bot2.Battlefield.Phyrexian Walker: 3; Witch-Maw Nephilim > Bot2: 7)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Witch-Maw Nephilim.Keywords = Trample
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Witch-Maw Nephilim.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 13
