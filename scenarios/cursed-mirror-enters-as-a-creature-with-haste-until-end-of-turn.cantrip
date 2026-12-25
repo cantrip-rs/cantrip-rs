@@ -1,0 +1,48 @@
+# Cursed Mirror enters as a copy of Thraben Inspector, except it has haste (CR 707.5): the Inspector's "when this enters" makes a
+# Clue, and it attacks at once. On turn 2 it is Cursed Mirror again, untapping on turn 3 for {R}.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Thraben Inspector
+Black Lotus
+Cursed Mirror
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cursed Mirror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Thraben Inspector#2.Keywords = Haste
+? Bot1.Battlefield.Thraben Inspector#1.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Thraben Inspector; Thraben Inspector; Clue Token; Clue Token
+! Bot1.Attack(Thraben Inspector#1 > Bot2)
+Bot1.Attack(Thraben Inspector#2 > Bot2)
+[T2 Bot2.Main1]
+? Bot2.Life = 19
+? Bot1.Battlefield = Cursed Mirror; Thraben Inspector; Clue Token; Clue Token
+? Bot1.Battlefield.Cursed Mirror.Types = Artifact
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cursed Mirror.Activate
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Cursed Mirror.Tapped = true
