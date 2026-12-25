@@ -1,0 +1,36 @@
+# 20 less the one card in hand, Plains, is 19, the last of the second row: two cards are drawn, and no creature card is put onto
+# the battlefield, though Memnite is in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+The Deck of Many Things
+Memnite
+Shock
+Plains
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Deck of Many Things.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.The Deck of Many Things.Activate
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 19 (natural 20)
+Bot1.Hand = Island; Island; Plains
+Bot1.Battlefield = The Deck of Many Things
