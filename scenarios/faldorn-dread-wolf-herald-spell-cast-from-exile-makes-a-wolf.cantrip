@@ -1,0 +1,49 @@
+# Faldorn, Dread Wolf Herald: on turn 3 its ability ({1}, {T}, discard an Island) exiles a Lightning Bolt, which Bot1 casts from exile at
+# Bot2 (CR 601.2a, 117.1). Casting a spell from exile creates a 2/2 green Wolf (CR 111.1, 603.2). Bot1 keeps the Bolt in hand, so the
+# Wolf comes from the cast from exile alone.
+[Bot1 Deck]
+Forest
+Black Lotus
+Faldorn, Dread Wolf Herald
+Lightning Bolt
+Mountain
+Island
+Island
+Dark Ritual
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Faldorn, Dread Wolf Herald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Faldorn, Dread Wolf Herald.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield = Forest; Faldorn, Dread Wolf Herald; Mountain; Wolf Token
+Bot1.Battlefield.Wolf Token.Power = 2
+Bot1.Battlefield.Wolf Token.Toughness = 2
+Bot1.Battlefield.Wolf Token.Colors = Green

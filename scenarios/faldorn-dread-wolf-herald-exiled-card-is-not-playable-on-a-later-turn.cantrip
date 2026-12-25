@@ -1,0 +1,41 @@
+# Faldorn, Dread Wolf Herald: the Island exiled by its ability on turn 3 is not played that turn, so the "this turn" permission ends at
+# cleanup (CR 514.2, 611.2b). On turn 5, with a land drop open, Bot1 cannot play it from exile, and no Wolf is made (no spell was cast).
+[Bot1 Deck]
+Forest
+Black Lotus
+Faldorn, Dread Wolf Herald
+Lightning Bolt
+Mountain
+Island
+Island
+Dark Ritual
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Faldorn, Dread Wolf Herald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Faldorn, Dread Wolf Herald.Activate
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Exile.Island.Play
+
+[Expect]
+Turn = 5
+Exile = Island
+Bot1.Battlefield = Forest; Faldorn, Dread Wolf Herald
+Bot2.Life = 20
