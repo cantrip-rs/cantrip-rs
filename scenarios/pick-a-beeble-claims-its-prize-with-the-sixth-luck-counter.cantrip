@@ -1,0 +1,43 @@
+# On turn 3 the visit rolls a 5: five luck counters and a Treasure, one counter short of the prize. On turn 5 a 1 makes six:
+# another Treasure, then "claim the prize!" (CR 702.159b), which makes two more, sacrifices Pick-a-Beeble to its owner's
+# junkyard and opens the next Attraction.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Pick-a-Beeble
+Information Booth
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2; 5; 2; 1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T3 Bot1.Main1]
+? Stack = Pick-a-Beeble
+Bot1.Pass
+Bot2.Pass
+? Bot1.DiceRolled = d6: 2; d6: 5
+? Bot1.Battlefield.Pick-a-Beeble.Counters.Luck = 5
+? Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Pick-a-Beeble; Treasure Token
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.DiceRolled = d6: 2; d6: 5; d6: 2; d6: 1
+
+[Expect]
+Turn = 5
+Bot1.Junkyard = Pick-a-Beeble
+Bot1.Graveyard.Count = 0
+Bot1.AttractionDeck = (absent)
+Bot1.Battlefield.Treasure Token#4.Tapped = false
+Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Treasure Token; Treasure Token; Treasure Token; Treasure Token; Information Booth

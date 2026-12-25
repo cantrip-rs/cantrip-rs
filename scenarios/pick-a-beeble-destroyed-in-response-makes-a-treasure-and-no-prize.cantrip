@@ -1,0 +1,45 @@
+# Bot2 destroys Pick-a-Beeble with its visit ability on the stack. The ability still resolves: a 6 is rolled and a Treasure
+# created, but there is no permanent to put counters on, so there are not six luck counters on it and no prize is claimed.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Pick-a-Beeble
+Information Booth
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Shatter
+Island x20
+
+[Dice]
+2; 6
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Pick-a-Beeble)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Junkyard = Pick-a-Beeble
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.DiceRolled = d6: 2; d6: 6
+Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Treasure Token
+Bot1.AttractionDeck = Information Booth
