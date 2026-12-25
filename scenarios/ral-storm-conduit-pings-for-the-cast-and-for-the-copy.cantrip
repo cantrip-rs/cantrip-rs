@@ -1,0 +1,59 @@
+# Ral, Storm Conduit: −2, then Lightning Bolt at Bot2. Ral deals 1 damage as the spell is cast and 1 more as it is copied (CR
+# 707.10: the copy is not cast, but "cast or copy" counts it). With both Bolts at Bot2: 20 - 3 - 3 - 1 - 1 = 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ral, Storm Conduit
+Mox Ruby
+Lightning Bolt
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ral, Storm Conduit.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Ral, Storm Conduit.Activate(Ability: When you next)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ral, Storm Conduit.Counters.Loyalty = 2
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Triggers(deals 1 damage; copy that spell)
+! Bot1.Target(Ornithopter)
+Bot1.Target(Bot2)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 12
+Bot1.Life = 20
+Bot1.Battlefield.Ral, Storm Conduit.Counters.Loyalty = 2
