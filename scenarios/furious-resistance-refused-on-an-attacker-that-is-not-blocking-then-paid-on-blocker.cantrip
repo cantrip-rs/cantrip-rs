@@ -1,0 +1,48 @@
+# Furious Resistance targets a blocking creature only (CR 115.1). Cast on Bot2's attacking Memnite, which is not blocking, it is refused;
+# cast on Bot1's own blocking Memnite for {R} it gets +3/+0 and first strike and kills the attacker.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Furious Resistance
+Mountain
+Plains
+Plains
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Block(Memnite > Memnite)
+Bot2.Pass
+! Bot1.Hand.Furious Resistance.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Furious Resistance.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 1

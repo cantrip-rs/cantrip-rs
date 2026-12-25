@@ -1,0 +1,53 @@
+# Furious Resistance {R} on Bot1's blocking 1/1 Memnite: it becomes 4/1 with first strike (CR 702.7b, 611.2a), so it kills Bot2's attacking 1/1
+# Memnite in the first-strike step and takes no damage. Without the first strike both would die.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Furious Resistance
+Mountain
+Plains
+Plains
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Block(Memnite > Memnite)
+Bot2.Pass
+Bot1.Hand.Furious Resistance.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Graveyard = Memnite
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
