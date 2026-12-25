@@ -1,0 +1,52 @@
+# Ambush Krotiq {5}{G} (CR 603.1, 608.2d): Bot1 casts Llanowar Elves on turn 1, then casts the 5/5 trampler on turn 5 with three Forests
+# and its Black Lotus. Its trigger is mandatory: Bot1 chooses the Elves, which go to Bot1's hand.
+
+[Bot1 Deck]
+Ambush Krotiq
+Llanowar Elves
+Black Lotus
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Ambush Krotiq.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Llanowar Elves.Power = 1
+Bot1.Battlefield.Ambush Krotiq.Power = 5
+Stack.Count = 0

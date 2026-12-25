@@ -1,0 +1,11 @@
+{
+  "name": "Ambush Krotiq",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Insect",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nWhen this creature enters, return another creature you control to its owner's hand.",
+  "keywords": [
+    "Trample"
+  ]
+}
