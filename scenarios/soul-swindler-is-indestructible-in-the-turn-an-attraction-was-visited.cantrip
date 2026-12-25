@@ -1,0 +1,67 @@
+# "As long as you've visited an Attraction this turn, this creature has indestructible" (CR 702.12b, 611.3a). It opens
+# Concession Stand and has not visited it yet. Turn 3: the 2 visits it, from the visit itself on, and Murder does not
+# destroy the Swindler. Turn 4: the turn is over and it is destructible, as the second Murder shows on turn 5, whose roll of
+# 1 visits nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Soul Swindler
+Black Lotus
+Murder
+Black Lotus
+Murder
+Concession Stand
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul Swindler.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Mox Jet; Soul Swindler; Concession Stand
+? Bot1.Battlefield.Soul Swindler.Keywords = (absent)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Soul Swindler.Keywords = Indestructible
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Soul Swindler)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Mox Jet; Soul Swindler; Concession Stand; Food Token
+? Bot1.Graveyard = Murder; Black Lotus; Black Lotus
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Soul Swindler.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Soul Swindler)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Mox Ruby; Mox Jet; Concession Stand; Food Token
