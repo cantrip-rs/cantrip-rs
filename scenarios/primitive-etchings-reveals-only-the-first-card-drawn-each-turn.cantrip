@@ -1,0 +1,47 @@
+# "The first card you draw each turn" (CR 121.2, 603.2c): on turn 3 the first draw is Llanowar Elves, and the reveal's own draw is
+# a second Llanowar Elves, which is not the first card of the turn: it is not revealed and draws nothing. On turn 5 the first draw is an
+# Island, which is revealed and draws nothing.
+[Bot1 Deck]
+Primitive Etchings
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Jet
+Island
+Island
+Llanowar Elves
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Primitive Etchings.Cast
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Island; Llanowar Elves; Llanowar Elves
+? Bot1.Revealed = Llanowar Elves
+[T5 Bot1.Draw]
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Revealed = Llanowar Elves; Island
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Count = 5
