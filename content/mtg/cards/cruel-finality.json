@@ -1,0 +1,6 @@
+{
+  "name": "Cruel Finality",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -2/-2 until end of turn. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}
