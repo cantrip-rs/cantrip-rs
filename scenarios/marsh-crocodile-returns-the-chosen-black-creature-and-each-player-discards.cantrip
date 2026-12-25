@@ -1,0 +1,89 @@
+# Marsh Crocodile, three players. Each player, Bot1 too, discards a card of their choice. Bot1 must also return a blue or black creature it
+# controls (CR 608.2d): the red Raging Goblin, the black enchantment Bad Moon and no card at all are refused. Carrion Feeder goes to
+# Bot1's hand.
+
+[Variant]
+Bot1: hand 13
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Jet
+Mox Emerald
+Mox Ruby
+Bad Moon
+Fugitive Wizard
+Carrion Feeder
+Raging Goblin
+Marsh Crocodile
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Forest
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bad Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Marsh Crocodile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Shock)
+Bot2.Choose(Memnite)
+Bot3.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Raging Goblin)
+! Bot1.Choose(Bad Moon)
+! Bot1.Choose()
+Bot1.Choose(Carrion Feeder)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Hand = Carrion Feeder; Swamp
+Bot1.Graveyard = Shock; Black Lotus
+Bot2.Graveyard = Memnite
+Bot3.Graveyard = Ornithopter

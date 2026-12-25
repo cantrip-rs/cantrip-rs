@@ -1,0 +1,53 @@
+# Marsh Crocodile's first ability resolves with the Crocodile itself already back in hand (Unsummon in response) and no other blue or black creature:
+# Bot1 returns nothing (CR 101.3), and its red Raging Goblin stays. Each player still discards.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Raging Goblin
+Marsh Crocodile
+Unsummon
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marsh Crocodile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Marsh Crocodile)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+Bot2.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Hand = Marsh Crocodile
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot2.Graveyard = Memnite
