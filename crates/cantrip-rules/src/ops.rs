@@ -1547,6 +1547,16 @@ pub fn turn_up_to_play(cx: &mut Cx, card: ObjectId) {
     }
 }
 
+/// Turns face up each of `cards` that is a face-down card in exile (CR 406.3), its link to what exiled it kept (CR 607.2a). An
+/// object that has left exile is another by now (CR 400.7), so the old one is passed over.
+pub fn turn_exiled_face_up(cx: &mut Cx, cards: &[ObjectId]) {
+    for &card in cards {
+        if is_live(cx, card) && cx.s().obj(card).zone.is(ZoneKind::Exile) {
+            turn_up_to_play(cx, card);
+        }
+    }
+}
+
 /// The door whose half was cast, by the way it was cast (CR 709.3, 709.5d): none for anything but a split card's halves.
 fn cast_door(way: u8) -> u8 {
     match way {

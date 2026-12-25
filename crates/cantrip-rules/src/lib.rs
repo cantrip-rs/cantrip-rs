@@ -4077,6 +4077,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::controller_may_look(self, cards);
     }
 
+    fn turn_exiled_face_up(&mut self, cards: &[ObjectId]) {
+        ops::turn_exiled_face_up(self, cards);
+    }
+
     fn put_onto_battlefield_face_down(&mut self, object: ObjectId, controller: PlayerId, how: FaceDown, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
         ops::put_onto_battlefield_face_down(self, object, controller, how, tapped).map_err(|_| Suspend)
     }

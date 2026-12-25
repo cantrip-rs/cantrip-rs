@@ -136,3 +136,22 @@ fn a_phased_out_permanent_shows_its_card_as_it_phases_in() {
     assert_eq!(game.state.obj(cage).controller, B);
     assert_eq!(seers(&game, hidden), [A, B]);
 }
+
+/// A face-down card in exile turned face up is the same object, still exiled with the Cage, and no longer hidden (CR 406.3,
+/// 607.2a). One that has left exile is another object, and stays as it is (CR 400.7).
+#[test]
+fn an_exiled_card_turned_face_up_is_still_exiled_with_what_hid_it() {
+    let (mut game, cage) = game();
+    let hidden = exile(&mut game, cage, A, true);
+    let gone = exile(&mut game, cage, A, true);
+    let by = Linked { object: cage, text: game.state.obj(cage).card, acquired: Acquired::OWN };
+    let library = ops::move_to(&mut cx(&mut game), gone, Zone::library(A));
+    let (before, mark) = (game.state.clone(), game.state.mark());
+    ops::turn_exiled_face_up(&mut cx(&mut game), &[hidden, gone, library]);
+    assert!(!game.state.obj(hidden).face_down);
+    assert!(game.state.obj(hidden).zone.is(ZoneKind::Exile));
+    assert!(cantrip_api::Query::exiled_with(&cx(&mut game), by).contains(&hidden));
+    assert!(before.obj(library) == game.state.obj(library));
+    game.state.rollback(mark);
+    assert!(game.state == before);
+}

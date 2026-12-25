@@ -2428,6 +2428,10 @@ pub trait Game: Query {
     /// this card may look at this card in the exile zone" (CR 702.75a, hideaway): that player may from now on, and so may each
     /// who comes to control the permanent (CR 406.3). No other face-down exile says so.
     fn controller_may_look(&mut self, cards: &[ObjectId]);
+    /// Turns each of `cards` that is face down in exile face up (CR 406.3): from then on it is a card any player may look at, with
+    /// its own characteristics. It stays the same object, and what exiled it is still what it is exiled with (CR 607.2a). One that
+    /// has left exile, or is face up already, is untouched.
+    fn turn_exiled_face_up(&mut self, cards: &[ObjectId]);
     /// Puts an object onto the battlefield face down under `controller`'s control (CR 708.3), tapped if `tapped`: what it is
     /// face down is `how` it was put there (`FaceDown`: manifested, CR 701.40a; cloaked, CR 701.58a; neither, CR 708.2a), and
     /// its controller may turn a manifested or cloaked one face up for its mana cost if it is a creature card (CR 701.40b,
