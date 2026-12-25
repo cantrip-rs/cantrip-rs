@@ -1,0 +1,85 @@
+# Patron of the Nezumi counts any permanent put into an opponent's graveyard: Bot2's Mountain destroyed by Stone Rain costs Bot2
+# 1. So does Bot2's Memnite, sacrificed by Bot1, who took it with Act of Treason: it goes to its owner's graveyard (CR 400.3). A
+# Goblin token of Bot2's is put into the graveyard before it ceases to exist (CR 111.7), 1 more. Goblin Bombardment's own damage
+# is dealt to Bot1, not Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Patron of the Nezumi
+Goblin Bombardment
+Stone Rain
+Act of Treason
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Dragon Fodder
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Patron of the Nezumi.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Stone Rain.Cast(Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot1; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 17
+Bot2.Graveyard = Memnite; Mountain; Dragon Fodder

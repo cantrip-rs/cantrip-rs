@@ -1,0 +1,57 @@
+# Patron of the Nezumi on Bot2's turn 4, offered Crypt Rats: {2}{B} off {5}{B}{B} leaves {3}{B} (CR 702.48c). The Rats, a
+# permanent put into Bot1's own graveyard, cost nobody life. Then Bot2 attacks with Memnite into it: Memnite dies, and Bot2
+# loses 1. The Lightning Bolt Bot2 casts at Bot1 is put into a graveyard from the stack, no permanent (CR 110.1), and costs Bot2
+# nothing.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Crypt Rats
+Patron of the Nezumi
+Island
+Island x13
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Crypt Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Patron of the Nezumi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 20
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Patron of the Nezumi > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 19
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot1.Graveyard = Crypt Rats; Black Lotus
