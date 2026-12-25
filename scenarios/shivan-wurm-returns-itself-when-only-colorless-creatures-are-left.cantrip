@@ -1,0 +1,44 @@
+# Shivan Wurm is red and green, so with only the colorless Ornithopter in play its enters trigger (CR 603.2, 608.2d) returns the
+# Wurm itself. Five mana on turn 3 from Black Lotus, Mox Ruby and Mox Emerald; the Wurm goes back to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Ornithopter
+Shivan Wurm
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shivan Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Shivan Wurm.Power = 7
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Shivan Wurm = (absent)
