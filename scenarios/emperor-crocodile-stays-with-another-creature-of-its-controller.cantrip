@@ -1,0 +1,32 @@
+# Emperor Crocodile cast while its controller's Llanowar Elves is on the battlefield: "other creatures" finds the Elves, so the
+# Crocodile stays (CR 603.8, 109.5). Power 5 is printed.
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Forest x3
+Emperor Crocodile
+Forest x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Emperor Crocodile.Cast
+? Bot1.Mana =
+[T7 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Emperor Crocodile.Power = 5
+Bot1.Battlefield.Llanowar Elves.Types = Creature
