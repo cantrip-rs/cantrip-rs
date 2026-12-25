@@ -9,7 +9,7 @@
 use super::{Act, Does, PayRule, Payment, Take, What, Zones};
 use crate::card::LibraryPlace;
 use crate::{is_live, Query};
-use cantrip_state::{CounterKind, ObjectId, Subtype, Zone, ZoneKind};
+use cantrip_state::{CounterKind, ObjectId, PlayerId, Revealed, Subtype, Zone, ZoneKind};
 
 /// The zones an ability that moves its source may be activated from, as the zone it functions in (CR 113.6): the battlefield,
 /// a hand (channel, cycling) or a graveyard (scavenge, embalm).
@@ -52,7 +52,27 @@ pub static REVEAL_SECRET_TYPE: PayRule = PayRule {
     able: |q, p| secret_type(q, p).is_some(),
     words: |_, _| "Reveal the creature type you chose".into(),
     told: Some((crate::CostPaymentKind::Reveal, crate::Purpose::Choose)),
-    reveals: Some(secret_type),
+    reveals: Some(|q, p| secret_type(q, p).map(Revealed::Subtype)),
+    ..PayRule::NOTHING
+};
+
+/// The player the source chose in secret, as `secret_type` reads a type: only while it is still the permanent that chose them,
+/// and only where its payer is the player who chose.
+fn secret_player(q: &dyn Query, p: &Payment) -> Option<PlayerId> {
+    let source = source(q, p)?;
+    let (player, chooser) = q.state().secret_player(p.asker.by.unwrap_or_else(|| q.text_linked(source)))?;
+    (chooser == p.payer()).then_some(player)
+}
+
+/// "Reveal the player you chose" (CR 118.3, 701.20a: Guardian Archon): as `REVEAL_SECRET_TYPE`, of the player chosen in secret
+/// as the permanent entered (`Entering::secret_player`). One that chose nobody as it entered, or that another player chose for,
+/// can't pay it.
+pub static REVEAL_SECRET_PLAYER: PayRule = PayRule {
+    does: Does::NOTHING.to(What::Source),
+    able: |q, p| secret_player(q, p).is_some(),
+    words: |_, _| "Reveal the player you chose".into(),
+    told: Some((crate::CostPaymentKind::Reveal, crate::Purpose::Choose)),
+    reveals: Some(|q, p| secret_player(q, p).map(Revealed::Player)),
     ..PayRule::NOTHING
 };
 

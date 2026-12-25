@@ -676,9 +676,9 @@ fn blocks(cx: &Cx, player: PlayerId, spell: ObjectId, scope: PaymentScope, taken
 pub(crate) enum Later {
     /// The card an ability is activated from, in a hand or a library (CR 602.2a).
     Reveal { player: PlayerId, source: ObjectId },
-    /// The creature type chosen in secret, revealed as a cost (A Killer Among Us): read as it is paid, before the permanent
-    /// that keeps it may be sacrificed by a later step, and told with the ability on the stack (`StackItem::announce_type`).
-    RevealSecret { serial: u32, revealed: Subtype },
+    /// The creature type or player chosen in secret, revealed as a cost (A Killer Among Us, Guardian Archon): read as it is paid, before the permanent
+    /// that keeps it may be sacrificed by a later step, and told with the ability on the stack (`StackItem::reveal`).
+    RevealSecret { serial: u32, revealed: cantrip_state::Revealed },
     Life { player: PlayerId, amount: u32 },
     /// `scopes`, where there are any, are what each card pays for (a cost to attack grouped for several, CR 508.1h). `source`
     /// is the place of the cost's "exile this" where the part pays it too (craft's, `PayPart::crafts`): the source's receipt.
@@ -709,7 +709,7 @@ impl Later {
             Later::RevealSecret { serial, revealed } => {
                 let at = cx.s().stack.iter().rposition(|item| item.serial == serial).ok_or(Stop::Cancel)?;
                 let mut item = cx.s().stack[at];
-                item.choice = StackItem::announce_type(revealed);
+                item.choice = StackItem::reveal(revealed);
                 cx.st().stack_set(at, item);
             }
             Later::Life { player, amount } => ops::pay_life(cx, player, life_paid(amount)),

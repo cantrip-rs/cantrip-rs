@@ -1,4 +1,4 @@
-//! A creature type chosen in secret and revealed as a cost (`Kept::SecretSubtype`, `pay::source::REVEAL_SECRET_TYPE`; CR 118.3,
+//! A creature type or a player chosen in secret and revealed as a cost (`Kept::SecretSubtype`, `pay::source::REVEAL_SECRET_TYPE`; CR 118.3,
 //! 400.7, 601.2h, 607.2d, 608.2h), over a test permanent shaped as A Killer Among Us is: "Secretly choose Human or Goblin" and
 //! "Sacrifice this, Reveal the creature type you chose: Note the type revealed". No card in content has one yet, so no scenario
 //! can hold this: A Killer Among Us's own will.
@@ -21,6 +21,8 @@ const THEM: PlayerId = PlayerId(1);
 thread_local! {
     /// What the last resolved reveal ability read as the revealed type.
     static NOTED: Cell<Option<Subtype>> = const { Cell::new(None) };
+    /// The same of the revealed player.
+    static NOTED_PLAYER: Cell<Option<PlayerId>> = const { Cell::new(None) };
 }
 
 static FILLER: CardDef = CardDef { name: "Secret Choice Test Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
@@ -38,6 +40,35 @@ fn choose_in_secret(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(
 fn note_the_type(_: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
     NOTED.with(|n| n.set(item.announced_type()));
     Ok(())
+}
+
+/// "Note the player revealed."
+fn note_the_player(_: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    NOTED_PLAYER.with(|n| n.set(item.revealed_player()));
+    Ok(())
+}
+
+/// Keeps a player chosen in secret as it enters.
+static WATCHER: CardDef = CardDef {
+    name: "Secret Choice Test Watcher",
+    cost: ManaCost::ZERO,
+    has_cost: true,
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[ability(SACRIFICE_THIS.and(REVEAL_SECRET_PLAYER), note_the_player, "Sacrifice this enchantment, Reveal the player you chose: Note them.")],
+    ..CardDef::BLANK
+};
+
+/// Watcher under YOU, for which `chosen` was chosen in secret as it entered, or nobody.
+fn watcher(g: &mut Game, chosen: Option<PlayerId>) -> ObjectId {
+    let id = chooser(g);
+    let card = g.cards.id_of(&WATCHER);
+    let made = cantrip_state::Entered { secret_player: chosen.map(|p| (p, YOU)), ..Default::default() };
+    let choices = <cantrip_state::Choices as cantrip_state::ChoiceRecord>::entered(g.cards.linked_card(card), made);
+    g.state.update_obj(id, |o| {
+        o.card = card;
+        o.marks.choices = choices;
+    });
+    id
 }
 
 const CHOOSE: u8 = 0;
@@ -58,7 +89,7 @@ static CHOOSER: CardDef = CardDef {
 };
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &CHOOSER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &CHOOSER, &WATCHER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -224,4 +255,47 @@ fn each_permanent_keeps_its_own_choice() {
     resolve(&mut g, Subtype::Goblin);
     assert_eq!(NOTED.with(Cell::get), Some(Subtype::Human));
     assert_eq!(g.state.secret_subtype(own(&g, a)), Some((Subtype::Goblin, YOU)), "the other is untouched");
+}
+
+/// A player chosen in secret as the permanent entered is kept with who chose them, read as no plain choice, and told on the
+/// ability whose cost reveals them (CR 601.2h), which has them when the permanent is gone (CR 608.2h).
+#[test]
+fn a_player_chosen_in_secret_is_revealed_on_the_ability() {
+    let mut g = game();
+    let w = watcher(&mut g, Some(THEM));
+    let own = Linked { object: w, text: g.cards.linked_card(g.cards.id_of(&WATCHER)), acquired: Acquired::OWN };
+    assert_eq!(g.state.secret_player(own), Some((THEM, YOU)));
+    assert_eq!(g.state.chosen_player(own), None, "a secret is no plain choice");
+    put_on_the_stack(&mut g, w, 0);
+    let item = *g.state.stack.last().expect("the ability");
+    assert_eq!((item.revealed_player(), item.announced_type()), (Some(THEM), None));
+    resolve(&mut g, Subtype::Human);
+    assert_eq!(NOTED_PLAYER.with(Cell::get), Some(THEM));
+}
+
+/// With nobody chosen, or chosen by another player, the cost can't be paid (Guardian Archon's ruling, CR 118.3).
+#[test]
+fn a_player_is_revealed_only_by_who_chose_them() {
+    let mut g = game();
+    let nobody = watcher(&mut g, None);
+    assert!(offered(&mut g, YOU, nobody, 0).is_none());
+    let w = watcher(&mut g, Some(YOU));
+    assert!(offered(&mut g, YOU, w, 0).is_some());
+    g.state.update_obj(w, |o| o.controller = THEM);
+    assert!(offered(&mut g, THEM, w, 0).is_none());
+}
+
+/// No creature type is read as a revealed player, nor a player as a type.
+#[test]
+fn a_revealed_type_and_a_revealed_player_are_told_apart() {
+    let mut g = game();
+    let w = watcher(&mut g, Some(THEM));
+    put_on_the_stack(&mut g, w, 0);
+    let mut item = *g.state.stack.last().expect("the ability");
+    item.choice = StackItem::reveal(cantrip_state::Revealed::Subtype(Subtype::Goblin));
+    assert_eq!((item.announced_type(), item.revealed_player()), (Some(Subtype::Goblin), None));
+    item.choice = StackItem::reveal(cantrip_state::Revealed::Player(YOU));
+    assert_eq!((item.announced_type(), item.revealed_player()), (None, Some(YOU)));
+    item.choice = 0;
+    assert_eq!((item.announced_type(), item.revealed_player()), (None, None));
 }

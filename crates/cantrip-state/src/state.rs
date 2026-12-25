@@ -1333,6 +1333,11 @@ impl GameState {
         self.obj(by.object).marks.choices.secret_subtype(by)
     }
 
+    /// The player chosen in secret for `by`'s object, to `by`, and who chose them: the only player who may reveal it.
+    pub fn secret_player(&self, by: Linked) -> Option<(PlayerId, PlayerId)> {
+        self.obj(by.object).marks.choices.secret_player(by)
+    }
+
     /// The player chosen for `by`'s object, to `by` (`chosen_color`).
     pub fn chosen_player(&self, by: Linked) -> Option<PlayerId> {
         self.obj(by.object).marks.choices.player(by)

@@ -310,6 +310,9 @@ pub enum Kept {
     /// A creature type chosen in secret (CR 607.2d), by the player who chose it: only that player is shown it, until it is
     /// revealed (`pay::source::REVEAL_SECRET_TYPE`).
     SecretSubtype(Subtype, PlayerId),
+    /// A player chosen in secret (CR 607.2d), then the player who chose them, as `SecretSubtype`
+    /// (`pay::source::REVEAL_SECRET_PLAYER`).
+    SecretPlayer(PlayerId, PlayerId),
     /// On an emblem, no choice but what its text names: the object whose ability made it, as the object it was then (CR
     /// 114.2, 400.7), that ability being the `Chosen`'s text and way of acquiring it. Read with `Choices::maker`, by any
     /// ability of the emblem, whatever has become of that object.
@@ -366,6 +369,15 @@ pub struct Choices {
     kept: [Option<Chosen<Kept>>; CHOSEN_KEPT],
 }
 
+/// What a cost reveals of a choice made in secret (`PayRule::reveals`, CR 701.20a), told to all with the ability it is paid for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Revealed {
+    /// `Kept::SecretSubtype`'s type.
+    Subtype(Subtype),
+    /// `Kept::SecretPlayer`'s chosen player.
+    Player(PlayerId),
+}
+
 /// What a permanent chose as it entered (CR 614.12a), for `ChoiceRecord::entered`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub struct Entered {
@@ -373,6 +385,8 @@ pub struct Entered {
     pub subtype: Option<Subtype>,
     pub subtype_pair: Option<[Subtype; 2]>,
     pub player: Option<PlayerId>,
+    /// The player chosen in secret, and the player who chose them (`Kept::SecretPlayer`).
+    pub secret_player: Option<(PlayerId, PlayerId)>,
     pub card: Option<CardId>,
     pub option: Option<ChosenOption>,
     /// The number chosen as this permanent entered (CR 614.12a, 607.2d).
@@ -410,7 +424,16 @@ pub trait ChoiceRecord {
 
 impl ChoiceRecord for Choices {
     fn entered(text: CardId, made: Entered) -> Choices {
-        let own = |value| Chosen { value, text, acquired: Acquired::OWN };
+        let mut kept = [None; CHOSEN_KEPT];
+        let values = [
+            made.card.map(Kept::Name),
+            made.subtype_pair.map(Kept::SubtypePair),
+            made.secret_player.map(|(player, chooser)| Kept::SecretPlayer(player, chooser)),
+        ];
+        debug_assert!(values.iter().flatten().count() <= CHOSEN_KEPT, "one text chose more as it entered than is kept");
+        for (slot, value) in kept.iter_mut().zip(values.into_iter().flatten()) {
+            *slot = Some(Chosen { value, text, acquired: Acquired::OWN });
+        }
         Choices {
             by: made.any().then_some(text),
             color: made.color,
@@ -419,7 +442,7 @@ impl ChoiceRecord for Choices {
             option: made.option,
             number: made.number,
             object: made.object,
-            kept: [made.card.map(|card| own(Kept::Name(card))), made.subtype_pair.map(|pair| own(Kept::SubtypePair(pair)))],
+            kept,
         }
     }
 
@@ -463,7 +486,11 @@ impl ChoiceRecord for Choices {
             Kept::SubtypePair(pair) if Some(c.text) == self.by && c.acquired == Acquired::OWN => Some(pair),
             _ => None,
         });
-        (self.by, Entered { color: self.color, subtype: self.subtype, subtype_pair, player: self.player, card, option: self.option, number: self.number, object: self.object })
+        let secret_player = self.kept.iter().flatten().find_map(|c| match c.value {
+            Kept::SecretPlayer(player, chooser) if Some(c.text) == self.by && c.acquired == Acquired::OWN => Some((player, chooser)),
+            _ => None,
+        });
+        (self.by, Entered { color: self.color, subtype: self.subtype, subtype_pair, player: self.player, secret_player, card, option: self.option, number: self.number, object: self.object })
     }
 
     fn objects_raw(&self) -> [Option<ObjectId>; 1 + CHOSEN_KEPT] {
@@ -532,6 +559,11 @@ impl Choices {
     /// The creature type `by` chose in secret and the player who chose it (`Kept::SecretSubtype`).
     pub fn secret_subtype(&self, by: Linked) -> Option<(Subtype, PlayerId)> {
         self.kept_to(by, |k| match k { Kept::SecretSubtype(subtype, chooser) => Some((subtype, chooser)), _ => None })
+    }
+
+    /// The player `by` chose in secret, and the player who chose them (`Kept::SecretPlayer`).
+    pub fn secret_player(&self, by: Linked) -> Option<(PlayerId, PlayerId)> {
+        self.kept_to(by, |k| match k { Kept::SecretPlayer(player, chooser) => Some((player, chooser)), _ => None })
     }
 
     /// The word chosen, to `by`.
@@ -1803,6 +1835,23 @@ impl StackItem {
         Subtype::CREATURE_TYPES.get((self.choice as usize).checked_sub(1)?).copied()
     }
 
+    /// The player chosen in secret whom the ability's cost revealed (`PayRule::reveals`, CR 601.2h), kept in `choice` apart
+    /// from every creature type (`announced_type`). None where the cost revealed none.
+    pub fn revealed_player(&self) -> Option<PlayerId> {
+        self.choice.checked_sub(Self::REVEALED_PLAYER).and_then(|p| u8::try_from(p).ok()).map(PlayerId)
+    }
+
+    /// `choice` for the first seat's player as `revealed_player` reads it.
+    const REVEALED_PLAYER: u32 = 1 << 31;
+
+    /// What `choice` holds for `revealed`, once an ability's cost revealed it.
+    pub fn reveal(revealed: Revealed) -> u32 {
+        match revealed {
+            Revealed::Subtype(chosen) => Self::announce_type(chosen),
+            Revealed::Player(player) => Self::REVEALED_PLAYER + u32::from(player.0),
+        }
+    }
+
     /// `announced_type`'s value in `choice` for `chosen`, a creature type.
     pub fn announce_type(chosen: Subtype) -> u32 {
         Subtype::CREATURE_TYPES.iter().position(|&t| t == chosen).map_or(0, |at| at as u32 + 1)
@@ -2427,6 +2476,7 @@ impl EffectKind {
                 | EffectKind::PlayerHexproofFrom(_)
                 | EffectKind::CantActivatePowerUp
                 | EffectKind::PlayerProtectionFromEverything
+                | EffectKind::PlayerProtectionFromPlayer(_)
                 | EffectKind::ManaKept(_)
                 | EffectKind::CastAsThoughFlash(_)
                 | EffectKind::InstantLoyalty(_)

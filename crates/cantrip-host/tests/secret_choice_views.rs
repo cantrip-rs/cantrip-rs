@@ -1,5 +1,5 @@
-//! A creature type chosen in secret as each player is shown it (CR 607.2d): to the player who chose it, and to no one else, until
-//! it is revealed as a cost is paid, and then to everyone, as the type of the ability on the stack.
+//! A creature type or a player chosen in secret as each player is shown it (CR 607.2d): to the player who chose it, and to no one else, until
+//! it is revealed as a cost is paid, and then to everyone, as the type or player of the ability on the stack.
 
 use std::collections::HashSet;
 
@@ -36,8 +36,15 @@ static ENCHANTMENT: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+static WATCHER: CardDef = CardDef {
+    name: "Secret View Watcher",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[ability(SACRIFICE_THIS.and(REVEAL_SECRET_PLAYER), nothing, "Sacrifice this enchantment, Reveal the player you chose: Nothing.")],
+    ..CardDef::BLANK
+};
+
 fn game() -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &ENCHANTMENT])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &ENCHANTMENT, &WATCHER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -116,4 +123,39 @@ fn a_revealed_type_is_shown_to_all_on_the_ability() {
     }
     // The permanent that chose it has gone to the graveyard, so no battlefield object of it remains for either to read it from.
     assert!(g.state.battlefield().iter().all(|&id| g.state.obj(id).card != g.cards.id_of(&ENCHANTMENT)));
+}
+
+/// A player chosen in secret is shown to who chose them alone, and to all once a cost reveals them. The protection from them that
+/// a player then has is shown as theirs.
+#[test]
+fn a_player_chosen_in_secret_is_shown_to_all_only_once_revealed() {
+    let (mut g, watcher) = game();
+    let card = g.cards.id_of(&WATCHER);
+    let made = cantrip_state::Entered { secret_player: Some((THEM, YOU)), ..Default::default() };
+    let choices = <cantrip_state::Choices as cantrip_state::ChoiceRecord>::entered(g.cards.linked_card(card), made);
+    g.state.update_obj(watcher, |o| {
+        o.card = card;
+        o.marks.choices = choices;
+    });
+    assert_eq!(choices_seen(&g, YOU, "Secret View Watcher"), [("secret player".to_string(), "2".to_string())]);
+    assert_eq!(choices_seen(&g, THEM, "Secret View Watcher"), []);
+    activate(&mut g, watcher, 0, Subtype::Goblin, false);
+    g.state.effect_push(ContinuousEffect {
+        source: watcher,
+        controller: YOU,
+        timestamp: 1,
+        affected: watcher,
+        kind: EffectKind::PlayerProtectionFromPlayer(THEM),
+        duration: Duration::EndOfTurn,
+        words: Words::NONE,
+    });
+    for viewer in [YOU, THEM] {
+        let names = vec!["You".to_string(), "Them".to_string()];
+        let view = player_view(&g, viewer, &mut HandleSpace::new(), &names, &[false, false], &HashSet::new(), &HashSet::new(), &HashSet::new());
+        let ability = view.objects.iter().find(|o| o.kind == ObjectKindView::AbilityOnStack).expect("the ability is in the view");
+        let seen: Vec<_> = ability.choices.iter().map(|c| (c.key.as_str(), c.value.as_str())).collect();
+        assert_eq!(seen, [("player", "2")], "shown to {viewer:?}");
+        let expected = if viewer == YOU { "You have protection from Them" } else { "They have protection from You" };
+        assert!(view.players[0].pending_effects.iter().any(|e| e.starts_with(expected)), "{:?}", view.players[0].pending_effects);
+    }
 }

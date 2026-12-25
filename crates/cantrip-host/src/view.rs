@@ -1425,6 +1425,10 @@ impl<'a> Projector<'a> {
         if let Some(sub) = item.announced_type() {
             view.choices.push(ChoiceView { key: "creature type".into(), value: sub.name().to_string(), ..Default::default() });
         }
+        // So is the player its cost revealed (`pay::source::REVEAL_SECRET_PLAYER`).
+        if let Some(player) = item.revealed_player() {
+            view.choices.push(ChoiceView { key: "player".into(), value: seat(player).to_string(), ..Default::default() });
+        }
         for t in self.game.state.targets(item) {
             if let Some(message) = target_view(game, handles, *t) {
                 view.targets.push(SpellTargetView {
@@ -1769,6 +1773,12 @@ impl<'a> Projector<'a> {
             && chooser == self.viewer
         {
             choices.push(ChoiceView { key: "secret creature type".into(), value: sub.name().to_string(), ..Default::default() });
+        }
+        // So is a player chosen in secret.
+        if let Some((player, chooser)) = s.secret_player(text)
+            && chooser == self.viewer
+        {
+            choices.push(ChoiceView { key: "secret player".into(), value: seat(player).to_string(), ..Default::default() });
         }
         if let Some(p) = s.chosen_player(text) {
             choices.push(ChoiceView { key: "player".into(), value: seat(p).to_string(), ..Default::default() });

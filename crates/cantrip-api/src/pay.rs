@@ -9,7 +9,7 @@
 
 use crate::select::{Count, Selection};
 use crate::{Asker, CostPayment, Event, Game, ObjectFilter, Query, Suspend};
-use cantrip_state::{CounterKind, Goal, Linked, ObjectId, PlayerId, Subtype, Zone};
+use cantrip_state::{CounterKind, Goal, Linked, ObjectId, PlayerId, Revealed, Subtype, Zone};
 
 pub mod chosen;
 pub mod drawn;
@@ -416,13 +416,13 @@ pub struct PayRule {
     /// What it pays of the total cost's mana, where its objects pay for mana (`ForMana`): such a part is paid with the mana, by the
     /// core's mana step, never as a step of its own.
     pub for_mana: Option<ForMana>,
-    /// What it reveals of a choice made in secret, where that is what it does ("Reveal the creature type you chose", CR 118.3,
+    /// What it reveals of a choice made in secret, where that is what it does ("Reveal the creature type you chose", "Reveal the player you chose", CR 118.3,
     /// 701.20a): read as it is paid - before a later part, a sacrifice of the permanent that keeps it, takes it away (CR 400.7) -
-    /// and told with the ability on the stack, which keeps it for its resolution (`StackItem::announce_type`, CR 608.2h), as the
+    /// and told with the ability on the stack, which keeps it for its resolution (`StackItem::reveal`, CR 608.2h), as the
     /// action is committed: a hidden choice is not shown while the action may still be given up (the owner's ruling of
     /// 2026-11-21). `None` where it can't be paid now. Such a part takes no object and records none; the core pays it before the
     /// other parts where their order can't matter, as it does what is done to the source.
-    pub reveals: Option<fn(&dyn Query, &Payment) -> Option<Subtype>>,
+    pub reveals: Option<fn(&dyn Query, &Payment) -> Option<Revealed>>,
 }
 
 impl PayRule {
