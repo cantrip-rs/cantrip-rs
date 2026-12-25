@@ -1,0 +1,8 @@
+{
+  "name": "Moonlit Scavengers",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "When this creature enters, if you control an artifact or enchantment, return target creature an opponent controls to its owner's hand."
+}

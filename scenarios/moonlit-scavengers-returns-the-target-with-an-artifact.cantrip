@@ -1,0 +1,53 @@
+# Moonlit Scavengers {5}{U} (CR 603.4): Bot1 controls Memnite, an artifact, as the Scavengers enter, so the intervening "if" holds. Bot2 has
+# one creature, the only legal target, so it is chosen without a prompt and returns to Bot2's hand. Black Lotus was
+# sacrificed for mana and is not counted.
+
+[Bot1 Deck]
+Moonlit Scavengers
+Memnite
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Moonlit Scavengers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Memnite.Power = 1
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Moonlit Scavengers.Power = 4
+Stack.Count = 0
