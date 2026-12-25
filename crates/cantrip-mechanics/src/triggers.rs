@@ -3487,6 +3487,20 @@ pub fn an_opponent_attacks_you_with_two_or_more_creatures(q: &dyn Query, me: &As
 pub const AN_OPPONENT_ATTACKS_YOU_WITH_TWO_OR_MORE_CREATURES: Trigger =
     when_asked(EventMask::ATTACKERS_DECLARED, an_opponent_attacks_you_with_two_or_more_creatures);
 
+/// "Whenever an opponent attacks you" (CR 508.1b, 603.2c): one declaration, however many creatures attack, with at least one
+/// attacking you, not a planeswalker you control or a battle you protect. The ability is about the attacking player
+/// (`Fired::about`). Emberwilde Captain prints it, and Suppressor Skyguard as "whenever a player attacks you".
+pub fn an_opponent_attacks_you(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::AttackersDeclared { player, .. } if q.state().attackers.iter().any(|a| a.target == Target::Player(me.controller)) => {
+            Fired::about(Target::Player(*player))
+        }
+        _ => None,
+    }
+}
+
+pub const AN_OPPONENT_ATTACKS_YOU: Trigger = when_asked(EventMask::ATTACKERS_DECLARED, an_opponent_attacks_you);
+
 /// "Whenever a creature an opponent controls enters" (CR 603.6a): any creature, token or not, under the control of a player
 /// other than this ability's controller as it entered. The ability is about that player (`Fired::about`), for "deals 1 damage
 /// to that player". Authority of the Consuls and Gideon the Oathless print it.
