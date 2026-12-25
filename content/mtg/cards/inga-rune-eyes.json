@@ -1,0 +1,8 @@
+{
+  "name": "Inga Rune-Eyes",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When Inga Rune-Eyes enters, scry 3.\nWhen Inga Rune-Eyes dies, draw three cards if three or more creatures died this turn."
+}
