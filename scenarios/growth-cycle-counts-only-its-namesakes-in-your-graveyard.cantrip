@@ -1,0 +1,65 @@
+# Growth Cycle: +3/+3, and +2/+2 more for each card named Growth Cycle in your graveyard. Bot1's first, on its Memnite (1/1) on
+# turn 1, finds none and is itself still on the stack: 4/4. Bot2 resolves one of its own on turn 2. Bot1's second, on turn 3,
+# finds one in Bot1's graveyard and counts neither Bot2's nor the Black Lotus: 6/6. The third, on turn 5, finds two: 8/8 (CR
+# 608.2h).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Memnite
+Black Lotus
+Growth Cycle
+Growth Cycle
+Growth Cycle
+Forest x15
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Phyrexian Walker
+Growth Cycle
+Forest x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Growth Cycle.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Growth Cycle.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = 3
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 6
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Growth Cycle.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 6
+? Bot1.Battlefield.Memnite.Toughness = 6
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Growth Cycle.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 8
+Bot1.Battlefield.Memnite.Toughness = 8
+Bot2.Graveyard = Growth Cycle
