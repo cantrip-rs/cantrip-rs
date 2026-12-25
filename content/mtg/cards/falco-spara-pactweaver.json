@@ -1,0 +1,12 @@
+{
+  "name": "Falco Spara, Pactweaver",
+  "manaCost": "{1}{G}{W}{U}",
+  "type": "Legendary Creature — Bird Demon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying, trample\nFalco Spara enters with a shield counter on it.\nYou may look at the top card of your library any time.\nYou may cast spells from the top of your library by removing a counter from a creature you control in addition to paying their other costs.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

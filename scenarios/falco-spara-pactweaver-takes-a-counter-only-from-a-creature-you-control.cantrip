@@ -1,0 +1,78 @@
+# Falco Spara, Pactweaver {1}{G}{W}{U}: Legendary Creature — Bird Demon 3/3, flying, trample. It enters with a shield counter on it.
+# You may cast spells from the top of your library by removing a counter from a creature you control in addition to paying their other
+# costs (CR 601.2f, 118.3). Turn 2: the shield counter pays for one Lightning Bolt. Turn 3: another Bolt is on top and a Mountain is
+# untapped, but the only counters are on Bot1's Pentad Prism, no creature, and on Bot2's Servant of the Scale, not Bot1's: refused.
+# Then Bot1 casts its own Servant, and its +1/+1 counter - of another kind, on another creature than Falco - pays. The Servant dies as
+# a 0/0, and its trigger puts none on Falco.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mountain
+Falco Spara, Pactweaver
+Pentad Prism
+Lightning Bolt
+Servant of the Scale
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Servant of the Scale
+Forest x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Falco Spara, Pactweaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Servant of the Scale.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Library.Lightning Bolt.Cast(Bot2)
+Bot1.RemoveCounters(Falco Spara, Pactweaver: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pentad Prism.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pentad Prism.Counters.Charge = 2
+? Bot2.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 1
+? Bot1.Library.Top = Lightning Bolt
+! Bot1.Library.Lightning Bolt.Cast(Bot2; Cost: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Library.Lightning Bolt.Cast(Bot2)
+Bot1.RemoveCounters(Servant of the Scale: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Falco Spara, Pactweaver.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Pentad Prism.Counters.Charge = 2
+Bot2.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 1
