@@ -32,6 +32,10 @@ pub struct GameState {
     /// that of the latest counter of the kind, which every counter of the kind shares. A kind with no entry is as old as the
     /// permanent (it entered with them). Empty in nearly every game; rows of objects that have left are dropped as it is written.
     pub counter_stamps: Vec<CounterStamp>,
+    /// The greatest mana value each permanent that notes them (`CardDef::notes_exiled_mana_values`) noted, on the last turn it
+    /// noted one. Empty in nearly every game; rows of an earlier turn and of objects that have left are dropped as it is
+    /// written. Read through `greatest_noted_this_turn`.
+    pub noted: Vec<Noted>,
     /// The abilities effects have given objects that something of the game remembers, each with whether its object has it and
     /// since when it has been another than the effect's first (CR 607.5, `GivenAbility`). Kept by `cantrip_rules::given`; empty in
     /// a game where no given ability has been used. Read by `named`.
@@ -252,6 +256,14 @@ pub struct CounterStamp {
     pub timestamp: u32,
 }
 
+/// The greatest mana value `object` noted on the turn numbered `turn` (`GameState::noted`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Noted {
+    pub object: ObjectId,
+    pub turn: u32,
+    pub greatest: u32,
+}
+
 /// The layers' list of static-ability sources, made for one epoch of the state it sits in.
 #[derive(Clone, Debug)]
 pub struct StaticSources {
@@ -343,7 +355,7 @@ impl GameState {
     fn position(
         &self,
     ) -> (
-        (&Vec<Player>, &Vec<RestrictedMana>, &Vec<CounterStamp>, &Vec<GivenAbility>, &Vec<ManaFrom>),
+        (&Vec<Player>, &Vec<RestrictedMana>, &Vec<CounterStamp>, &Vec<GivenAbility>, &Vec<ManaFrom>, &Vec<Noted>),
         &Vec<Obj>,
         &Vec<Vec<ObjectId>>,
         &Vec<StackItem>,
@@ -355,7 +367,7 @@ impl GameState {
         (&Rng, u32, &Outcome, (bool, u8), &Vec<ObjectId>, &Vec<StackItem>, (&Vec<Target>, &Vec<u8>, &Vec<u32>), (&Vec<Merge>, &Vec<Vec<Copiable>>, &Vec<(ObjectId, u32)>)),
     ) {
         (
-            (&self.players, &self.restricted_mana, &self.counter_stamps, &self.given, &self.mana_from),
+            (&self.players, &self.restricted_mana, &self.counter_stamps, &self.given, &self.mana_from, &self.noted),
             &self.objects,
             &self.zones,
             &self.stack,
@@ -454,6 +466,7 @@ pub enum Undo {
     ManaFromInserted(u32),
     ManaFromAll(Vec<ManaFrom>),
     CounterStampsSet(Vec<CounterStamp>),
+    NotedSet(Vec<Noted>),
     GivenSet(Vec<GivenAbility>),
     Turn(Box<Turn>),
     ZoneInserted { slot: u32, at: u32 },
@@ -596,6 +609,7 @@ impl GameState {
             restricted_mana: Vec::new(),
             mana_from: Vec::new(),
             counter_stamps: Vec::new(),
+            noted: Vec::new(),
             given: Vec::new(),
             objects: Vec::with_capacity(128),
             zones: vec![Vec::new(); Zone::slots(players)],
@@ -1363,6 +1377,25 @@ impl GameState {
     /// enchantment" (Day of the Moon), in the order chosen (`Game::remember_another_chosen_name`).
     pub fn chosen_cards(&self, by: Linked) -> Vec<CardId> {
         self.obj(by.object).marks.choices.cards(by)
+    }
+
+    /// The greatest mana value `id` noted this turn of cards as they were put into exile, zero if it noted none.
+    pub fn greatest_noted_this_turn(&self, id: ObjectId) -> u32 {
+        self.noted.iter().find(|n| n.object == id && n.turn == self.turn.number).map_or(0, |n| n.greatest)
+    }
+
+    /// `id` notes `value` as well this turn (`greatest_noted_this_turn`).
+    pub fn note_mana_value(&mut self, id: ObjectId, value: u32) {
+        let (turn, before) = (self.turn.number, self.greatest_noted_this_turn(id));
+        if value <= before {
+            return;
+        }
+        let old = self.noted.clone();
+        let objects = &self.objects;
+        self.noted.retain(|n| n.turn == turn && n.object != id && objects[n.object.index()].became.is_none());
+        self.noted.push(Noted { object: id, turn, greatest: value });
+        self.log(Undo::NotedSet(old));
+        self.set_unsettled();
     }
 
     /// The word chosen for `by`'s object (CR 607.2f), to `by` (`chosen_color`).
@@ -2564,6 +2597,10 @@ impl GameState {
                 swap(&mut self.counter_stamps, &mut old);
                 Undo::CounterStampsSet(old)
             }
+            Undo::NotedSet(mut old) => {
+                swap(&mut self.noted, &mut old);
+                Undo::NotedSet(old)
+            }
             Undo::GivenSet(mut old) => {
                 swap(&mut self.given, &mut old);
                 self.given_checked.set(None);
@@ -2809,6 +2846,7 @@ impl GameState {
             }
             Undo::ManaFromAll(old) => self.mana_from = old,
             Undo::CounterStampsSet(old) => self.counter_stamps = old,
+            Undo::NotedSet(old) => self.noted = old,
             Undo::GivenSet(old) => {
                 self.given = old;
                 self.given_checked.set(None);
@@ -2955,6 +2993,7 @@ impl GameState {
             Undo::ManaFromInserted(at) => Undo::ManaFromRemoved(*at, Box::new(self.mana_from[*at as usize])),
             Undo::ManaFromAll(_) => Undo::ManaFromAll(self.mana_from.clone()),
             Undo::CounterStampsSet(_) => Undo::CounterStampsSet(self.counter_stamps.clone()),
+            Undo::NotedSet(_) => Undo::NotedSet(self.noted.clone()),
             Undo::GivenSet(_) => Undo::GivenSet(self.given.clone()),
             Undo::ZoneInserted { slot, at } => {
                 Undo::ZoneRemoved { slot: *slot, at: *at, id: self.zones[*slot as usize][*at as usize] }

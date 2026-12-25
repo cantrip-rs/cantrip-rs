@@ -501,6 +501,10 @@ fn write_position<H: Hasher>(s: &GameState, canon: &Canon, h: &mut H, hashed: bo
     for c in &s.counter_stamps {
         (canon.id(c.object), c.kind, canon.rank(c.timestamp)).hash(h);
     }
+    s.noted.len().hash(h);
+    for n in &s.noted {
+        (canon.id(n.object), n.turn, n.greatest).hash(h);
+    }
     s.given.len().hash(h);
     for g in &s.given {
         (canon.id(g.holder), g.text, canon.acquired(g.by), g.ability, (g.since != 0).then(|| canon.rank(g.since)), g.had).hash(h);
