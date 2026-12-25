@@ -1,0 +1,72 @@
+# Plargg and Nassari, four players: "up to two". Each player exiles down to a nonland card: Bot1 Forest then Lightning Bolt,
+# Bot2 Shock, Bot3 Llanowar Elves, Bot4 Island then Mind Stone. Bot1 chooses Bot3 to be the opponent who chooses, and Bot3
+# takes Lightning Bolt. Three nonland cards are left to cast; Bot1 casts two of them, Shock at Bot2 and Llanowar Elves, and
+# the third, Mind Stone, is never offered again and stays in exile. The lands stay exiled too.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Plargg and Nassari
+Mountain
+Island
+Island
+Island
+Island
+Forest
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x8
+Shock
+Island x10
+
+[Bot3 Deck]
+Island x8
+Llanowar Elves
+Island x10
+
+[Bot4 Deck]
+Island x9
+Mind Stone
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plargg and Nassari.Cast
+? Bot1.Mana = {R}
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot4.Main1]
+Bot4.Hand.Island.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Lightning Bolt)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 18
+Exile = Forest; Lightning Bolt; Island; Mind Stone
+Bot2.Graveyard = Shock
+Bot1.Battlefield = Mountain; Plargg and Nassari; Llanowar Elves
+Bot1.Mana =
