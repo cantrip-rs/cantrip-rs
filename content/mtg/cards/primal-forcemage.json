@@ -1,0 +1,8 @@
+{
+  "name": "Primal Forcemage",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another creature you control enters, that creature gets +3/+3 until end of turn."
+}
