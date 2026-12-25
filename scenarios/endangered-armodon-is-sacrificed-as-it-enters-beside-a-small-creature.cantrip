@@ -1,0 +1,49 @@
+# A state trigger fires as soon as its condition holds (CR 603.8), so an Endangered Armodon that enters while Bot1 already controls a
+# Llanowar Elves (toughness 1) is sacrificed at once. Turn 1 Bot1 casts the Elves with a Mox's green. Turn 3 the Moxen and Forest pay
+# for the Armodon exactly, and it enters beside the Elves and is sacrificed.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Endangered Armodon
+Llanowar Elves
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast(Spend: G)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Endangered Armodon.Cast(Spend: G, G, W, B)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Endangered Armodon
+Bot1.Battlefield.Llanowar Elves.Power = 1
