@@ -52,6 +52,20 @@ fn card_put_into_an_opponents_graveyard(q: &dyn Query, me: &Asker, event: &Event
 /// turn", as a delayed trigger) print it.
 pub const CARD_PUT_INTO_AN_OPPONENTS_GRAVEYARD: Trigger = when_asked(EventMask::ZONE_CHANGE, card_put_into_an_opponents_graveyard);
 
+/// "Whenever a creature card is put into an opponent's graveyard from anywhere" (CR 603.2c): `card_put_into_an_opponents_graveyard` for a
+/// card that is a creature there; the card is the subject.
+fn creature_card_put_into_an_opponents_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    card_put_into_an_opponents_graveyard(q, me, event)?;
+    match event {
+        Event::ZoneChange { new, .. } if q.chars(*new).is(CardType::Creature) => Fired::about(Target::Object(*new)),
+        _ => None,
+    }
+}
+
+/// `creature_card_put_into_an_opponents_graveyard` as a trigger. Lazav, Dimir Mastermind and Profane Memento print it.
+pub const CREATURE_CARD_PUT_INTO_AN_OPPONENTS_GRAVEYARD: Trigger =
+    when_asked(EventMask::ZONE_CHANGE, creature_card_put_into_an_opponents_graveyard);
+
 /// "Whenever this creature becomes tapped" (CR 701.26a, 603.2): by any path that taps it, a tap for mana or a cost included.
 /// Gran-Gran and Hawkeye, Master Marksman print it.
 pub fn this_becomes_tapped(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
