@@ -1,0 +1,30 @@
+# Contingency Plan: "Surveil 5." with a library of one card, Counterspell, after Bot1 draws Lightning Bolt on turn 3. Surveil looks
+# at the top five cards, which here is only the one there is, so Bot1 keeps it on top and nothing goes to the graveyard but the spell.
+
+[Bot1 Deck]
+Island
+Contingency Plan
+Island x5
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Swamp x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Contingency Plan.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Arrange(Counterspell |)
+
+[Expect]
+Bot1.Graveyard = Contingency Plan
+Bot1.Library = Counterspell
+Bot1.Library.Count = 1

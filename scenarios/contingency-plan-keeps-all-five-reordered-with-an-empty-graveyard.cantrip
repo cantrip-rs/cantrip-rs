@@ -1,0 +1,34 @@
+# Contingency Plan: "Surveil 5." Bot1 keeps all five cards and puts them back on top in a new order, binning none of them. Only
+# Contingency Plan itself reaches the graveyard, and the five stay on top above the three Islands in the order Bot1 chose.
+
+[Bot1 Deck]
+Island
+Contingency Plan
+Island x5
+Lightning Bolt
+Counterspell
+Forest
+Mana Leak
+Mountain
+Plains
+Island x3
+
+[Bot2 Deck]
+Swamp x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Contingency Plan.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Arrange(Plains; Mountain; Mana Leak; Forest; Counterspell |)
+
+[Expect]
+Bot1.Graveyard = Contingency Plan
+Bot1.Library = Plains; Mountain; Mana Leak; Forest; Counterspell; Island; Island; Island
