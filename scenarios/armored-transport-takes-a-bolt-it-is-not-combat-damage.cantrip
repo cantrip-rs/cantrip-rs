@@ -1,0 +1,37 @@
+# Armored Transport: its prevention covers only combat damage from blockers (CR 615.1). Bot2's Lightning Bolt (noncombat, CR 120.3) deals its
+# 3 to the 2/1 and it dies.
+[Bot1 Deck]
+Black Lotus
+Armored Transport
+Plains x5
+Plains x20
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Plains.Play
+Bot1.Hand.Armored Transport.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Armored Transport)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Graveyard = Armored Transport; Black Lotus
+Bot2.Graveyard = Lightning Bolt

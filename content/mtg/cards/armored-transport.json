@@ -1,0 +1,8 @@
+{
+  "name": "Armored Transport",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Prevent all combat damage that would be dealt to this creature by creatures blocking it."
+}

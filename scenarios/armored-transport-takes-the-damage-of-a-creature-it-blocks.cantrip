@@ -1,0 +1,30 @@
+# Armored Transport prevents combat damage "by creatures blocking it" only (CR 509.1h). Blocking Bot2's Goblin Piker, it is dealt the
+# Piker's 2 and dies, and so does the Piker.
+[Bot1 Deck]
+Black Lotus
+Armored Transport
+Plains x20
+[Bot2 Deck]
+Black Lotus
+Goblin Piker
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Armored Transport.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker > Bot1)
+Bot1.Block(Armored Transport > Goblin Piker)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Graveyard = Armored Transport; Black Lotus
+Bot2.Graveyard = Goblin Piker; Black Lotus
+Bot1.Life = 20
