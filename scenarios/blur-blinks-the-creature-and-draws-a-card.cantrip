@@ -1,0 +1,43 @@
+# Blur: "Exile target creature you control, then return that card to the battlefield under its owner's control. Draw a
+# card." Bot1 casts Thraben Inspector on turn 1 (a Clue), then on turn 5 casts Blur on it with three lands: the Inspector
+# returns as a new object and investigates again (a second Clue), and Bot1 draws one card, the top of its library.
+# Bot1 drew Ephemerate on turn 3 and a Plains on turn 5, so the library count drops by two draws plus the Blur draw.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Thraben Inspector
+Blur
+Island
+Island
+Ephemerate
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blur.Cast(Thraben Inspector)
+[T5 Bot1.Main2]
+? Bot1.Battlefield = Plains; Plains; Island; Thraben Inspector; Clue Token; Clue Token
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard = Blur
+Bot1.Battlefield = Plains; Plains; Island; Thraben Inspector; Clue Token; Clue Token
+Bot1.Library.Count = 10

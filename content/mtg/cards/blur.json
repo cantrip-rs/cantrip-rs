@@ -1,0 +1,6 @@
+{
+  "name": "Blur",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Exile target creature you control, then return that card to the battlefield under its owner's control.\nDraw a card."
+}
