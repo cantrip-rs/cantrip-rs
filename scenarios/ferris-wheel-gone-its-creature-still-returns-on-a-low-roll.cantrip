@@ -1,0 +1,63 @@
+# The creature stays phased out when Ferris Wheel has left the battlefield: its return waits for the roll alone (CR 610.4).
+# Bot2 destroys the Wheel on turn 4; on turn 5 Bot1 rolls for its other Attraction, a 1 lit up on none, and the Memnite
+# phases in.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Deadbeat Attendant
+Ferris Wheel
+Information Booth
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mox Sapphire
+Shatter
+Island x20
+
+[Dice]
+4; 1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Memnite
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Ferris Wheel)
+[T4 Bot2.Main2]
+? Bot1.Junkyard = Ferris Wheel
+? Bot2.PhasedOut = Memnite
+[T5 Bot1.Main1]
+? Bot1.DiceRolled = d6: 4; d6: 1
+? Bot2.PhasedOut.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Memnite.Power = 1

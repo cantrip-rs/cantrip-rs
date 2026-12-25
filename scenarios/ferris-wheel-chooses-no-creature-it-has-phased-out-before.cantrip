@@ -1,0 +1,53 @@
+# "Target creature that hasn't been phased out with this Attraction": on turn 3 Bot1 chooses Bot2's Memnite. The 4 of turn 5 is
+# no 3 or less, so the Memnite stays phased out, and Bot1's own Deadbeat Attendant is the only creature to choose. The 2 of
+# turn 7 brings both back together. On turn 9 neither can be chosen again, so a 5 phases out the Ornithopter, which is new.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Ferris Wheel
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Dice]
+4; 4; 2; 5
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Deadbeat Attendant
+? Bot2.PhasedOut = Memnite
+[T7 Bot1.Main1]
+? Bot1.DiceRolled = d6: 4; d6: 4; d6: 2
+? Bot1.PhasedOut.Count = 0
+? Bot2.PhasedOut.Count = 0
+? Stack.Count = 0
+[T8 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T9 Bot1.Main1]
+? Stack = Ferris Wheel
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Ornithopter
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Deadbeat Attendant.Power = 1
+Bot2.Battlefield.Memnite.Power = 1
