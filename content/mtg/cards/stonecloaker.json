@@ -1,0 +1,12 @@
+{
+  "name": "Stonecloaker",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Gargoyle",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flash\nFlying\nWhen this creature enters, return a creature you control to its owner's hand.\nWhen this creature enters, exile target card from a graveyard.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
