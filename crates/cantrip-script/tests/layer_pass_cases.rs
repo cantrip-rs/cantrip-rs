@@ -548,6 +548,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the cards its controller has drawn this turn, and the synthetic histories hold no draw; its scenarios show +X/+X for its controller's draws, none of the opponent's, and nothing again on the next turn",
     ),
     (
+        "Herald of Leshrac",
+        "its effect counts the lands its controller controls but does not own, and on the synthetic boards everyone owns what they control; its scenarios show +1/+1 for each land it took, and none for a land its controller owns",
+    ),
+    (
         "Lashwrithe",
         "its effect counts the Swamps its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each Swamp, basic or not, none for an opponent's, and the land type its text is changed to",
     ),
