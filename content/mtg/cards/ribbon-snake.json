@@ -1,0 +1,11 @@
+{
+  "name": "Ribbon Snake",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Snake",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\n{2}: This creature loses flying until end of turn. Any player may activate this ability.",
+  "keywords": [
+    "Flying"
+  ]
+}

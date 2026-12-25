@@ -1,0 +1,50 @@
+# Ribbon Snake: "{2}: This creature loses flying until end of turn. Any player may activate this ability." Bot1 casts the 2/3 flier on
+# turn 3. Bot2 activates it on its own turn 4 (Black Lotus pays the {2}), so the Snake has no flying that turn. On turn 5 it flies again.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Ribbon Snake
+Island x3
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ribbon Snake.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ribbon Snake.Keywords = Flying
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Ribbon Snake.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ribbon Snake.Keywords = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ribbon Snake.Keywords = Flying
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Ribbon Snake.Keywords = Flying
+Bot2.Graveyard = Mountain; Black Lotus
