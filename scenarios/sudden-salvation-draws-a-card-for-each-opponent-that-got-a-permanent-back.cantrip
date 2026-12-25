@@ -1,0 +1,54 @@
+# Sudden Salvation in a three-player game: after Damnation, two of Bot2's creature cards and one of Bot3's return
+# tapped under their owners' control. Bot1 draws one card for each of the two opponents, not one for each permanent. A
+# fourth target is refused.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Damnation
+Sudden Salvation
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Damnation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Sudden Salvation.Cast
+! Bot1.Target(Bot2.Graveyard.Memnite; Bot2.Graveyard.Ornithopter; Bot3.Graveyard.Memnite; Bot1.Graveyard.Black Lotus#1)
+Bot1.Target(Bot2.Graveyard.Memnite; Bot2.Graveyard.Ornithopter; Bot3.Graveyard.Memnite)
+[T4 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield =
+Bot2.Battlefield = Memnite; Ornithopter
+Bot3.Battlefield = Memnite
+Bot2.Battlefield.Memnite.Tapped = true
+Bot3.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Count = 5

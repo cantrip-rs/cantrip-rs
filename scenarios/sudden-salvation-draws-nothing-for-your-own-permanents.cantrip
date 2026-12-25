@@ -1,0 +1,46 @@
+# Sudden Salvation takes permanent cards of any type in any graveyard: Bot1's Black Lotus, sacrificed this turn,
+# returns to Bot1 tapped. No opponent got a permanent back, so no card is drawn. Memnite, dead since turn 1, and
+# Lightning Bolt, no permanent card, are refused.
+
+[Bot1 Deck]
+Gleemox
+Memnite
+Innocent Blood
+Black Lotus
+Black Lotus
+Sudden Salvation
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Innocent Blood.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sudden Salvation.Cast
+! Bot1.Target(Bot1.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Black Lotus#1)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Black Lotus; Gleemox
+Bot1.Battlefield.Black Lotus.Tapped = true
+Bot2.Battlefield =
+Bot1.Hand.Count = 1
