@@ -1,0 +1,59 @@
+# Time and Tide phases in every phased-out creature, with phasing or without, and nothing else. Bot2's Teferi's Protection phases out
+# all Bot2 controls: Memnite with Bonesplitter attached, a second Bonesplitter and a Mox Pearl. Memnite returns, with it the
+# Bonesplitter that phased out indirectly (CR 702.26g: it is still attached, so Memnite is 3/1); the other artifacts stay out.
+
+[Bot1 Deck]
+Mox Sapphire
+Time and Tide
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Memnite
+Bonesplitter
+Teferi's Protection
+Plains
+Bonesplitter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Bonesplitter#1.Activate(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Teferi's Protection.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Time and Tide.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Bonesplitter; Memnite
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.PhasedOut = Bonesplitter; Mox Pearl; Mox Pearl; Plains
