@@ -1,0 +1,41 @@
+# Sand Squid has islandwalk (CR 702.14): on turn 3 Bot2's Ornithopter, a flying creature that could otherwise block, is refused a block
+# because Bot2 controls an Island from turn 2. The Squid's 2 damage goes through, taking Bot2 from 20 to 18.
+[Bot1 Deck]
+Sand Squid
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Swamp x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sand Squid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sand Squid > Bot2)
+! Bot2.Block(Ornithopter > Sand Squid)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Bot1.Battlefield.Sand Squid.Tapped = true

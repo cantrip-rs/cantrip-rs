@@ -1,0 +1,11 @@
+{
+  "name": "Sand Squid",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Squid Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nYou may choose not to untap this creature during your untap step.\n{T}: Tap target creature. That creature doesn't untap during its controller's untap step for as long as this creature remains tapped.",
+  "keywords": [
+    "Islandwalk"
+  ]
+}
