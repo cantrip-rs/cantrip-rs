@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{creatures_you_control, effects, haste_until_end_of_turn, tokens, triggers};
+use cantrip_mechanics::{creatures_you_control, effects, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever you activate a loyalty ability, create a 2/2 colorless Wizard Soldier creature token named Cadet." Any
@@ -7,17 +7,6 @@ use cantrip_oracle as oracle;
 /// trigger goes on the stack above the ability and the Cadet is on the battlefield before that ability resolves (the ruling).
 fn make_cadet(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     tokens::create(g, item.controller, &tokens::CADET, 1)?;
-    Ok(())
-}
-
-/// +1: "Creatures you control get +1/+0 and gain haste until end of turn": the creatures there are as it resolves
-/// (CR 611.2c), the Cadet this activation made among them.
-fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    instruction(g, |g| {
-        for id in effects::pump_creatures_you_control(g, item, 1, 0) {
-            haste_until_end_of_turn(g, item.object, id);
-        }
-    });
     Ok(())
 }
 
@@ -53,7 +42,7 @@ pub static CARD: CardDef = CardDef {
             make_cadet,
             "Whenever you activate a loyalty ability, create a 2/2 colorless Wizard Soldier creature token named Cadet.",
         ),
-        ability(loyalty(1), plus_one, "+1: Creatures you control get +1/+0 and gain haste until end of turn."),
+        ability(loyalty(1), effects::creatures_you_control_get_and_gain::<1, 0, { Keywords::of(&[Keyword::Haste]).0 }>, "+1: Creatures you control get +1/+0 and gain haste until end of turn."),
         ability(loyalty(-2), minus_two, "\u{2212}2: Discard your hand, then draw a card for each creature you control."),
         ability(loyalty(-3), minus_three, "\u{2212}3: Ajani deals 4 damage to each creature except for tokens you control."),
     ],
