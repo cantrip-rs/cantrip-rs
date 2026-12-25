@@ -1,0 +1,8 @@
+{
+  "name": "Porcelain Zealot",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Phyrexian Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "At the beginning of combat on your turn, target creature you control gets +1/+1 until end of turn. If that creature has toxic, instead it gets +2/+2 until end of turn."
+}

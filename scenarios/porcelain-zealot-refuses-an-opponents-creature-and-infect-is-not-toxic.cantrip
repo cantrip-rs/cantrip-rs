@@ -1,0 +1,62 @@
+# Porcelain Zealot's target is a "creature you control" (CR 115.1): Bot2's Phyrexian Walker is refused. Glistener Elf has infect (CR
+# 702.90), which is not toxic (CR 702.164), so it gets +1/+1 and not +2/+2: 2/2. It is 1/1 again on turn 4 (CR 514.2), whose combat is
+# not "on your turn", so nothing triggers.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Glistener Elf
+Porcelain Zealot
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Porcelain Zealot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+! Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot1.Battlefield.Glistener Elf)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Glistener Elf.Power = 2
+? Bot1.Battlefield.Glistener Elf.Toughness = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Glistener Elf.Power = 1
+? Bot1.Battlefield.Glistener Elf.Toughness = 1
+Bot2.Pass
+Bot1.Pass
+? Step = BeginCombat
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Glistener Elf.Power = 1
+Bot1.Battlefield.Glistener Elf.Toughness = 1
