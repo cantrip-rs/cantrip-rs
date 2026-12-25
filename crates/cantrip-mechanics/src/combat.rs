@@ -291,6 +291,19 @@ pub fn one_blocker_at_most(q: &dyn Query, source: ObjectId, attacker: ObjectId) 
     (q.obj(source).attached_to == Some(attacker)).then_some(1)
 }
 
+/// "Each creature you control can't be blocked by more than one creature" (CR 509.1b, 113.1a): a `blocker_limits` rule of the
+/// source's own, not an ability the creatures gain; a creature that has lost all its abilities is still under it. Yuan Shao, the
+/// Indecisive and Familiar Ground print it.
+pub fn creatures_you_control_one_blocker_at_most(q: &dyn Query, source: ObjectId, attacker: ObjectId) -> Option<usize> {
+    (q.controller(attacker) == q.controller(source)).then_some(1)
+}
+
+/// "Creatures with flying can't block creatures you control" (CR 509.1b): a `block_rules` entry; a creature with flying, whoever
+/// controls it, may not block an attacker the source's controller controls. Storm, Windrider and Bower Passage print it.
+pub fn flyers_cant_block_creatures_you_control(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
+    q.controller(attacker) != q.controller(source) || !q.chars(blocker).has(Keyword::Flying)
+}
+
 /// "This creature can block any number of creatures" (CR 509.1a): a `block_capacities` rule of the creature's own. Wall of
 /// Glare, Noble Ox, Palace Guard and Avatar of Hope print it.
 pub fn can_block_any_number(_: &dyn Query, source: ObjectId, blocker: ObjectId) -> Option<BlockCapacity> {
@@ -388,6 +401,13 @@ pub fn during_combat(q: &dyn Query) -> bool {
         q.state().turn.step(),
         Step::BeginCombat | Step::DeclareAttackers | Step::DeclareBlockers | Step::CombatDamage | Step::EndOfCombat
     )
+}
+
+/// "... activate abilities that aren't mana abilities" during combat (CR 101.2, 602.5) as a `CardDef::activation_rules` entry: any
+/// permanent's activated ability but a mana ability (CR 605.1a), which stays allowed. Yuriko, Blade of the Mighty and Hand to Hand
+/// print it.
+pub fn no_activating_during_combat(q: &dyn Query, _: &Asker, _: PlayerId, _: ObjectId, def: &ActivatedDef) -> bool {
+    !during_combat(q) || def.is_mana_ability()
 }
 
 /// "Cast this spell only during combat before blockers are declared" (CR 601.3): from the beginning of combat step through

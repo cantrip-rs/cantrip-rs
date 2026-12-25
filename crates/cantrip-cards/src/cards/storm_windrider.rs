@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects::gain_until_end_of_turn, targets};
+use cantrip_mechanics::{combat::flyers_cant_block_creatures_you_control, effects::gain_until_end_of_turn, targets};
 use cantrip_oracle as oracle;
 
 /// "Creatures with flying can't attack you" (CR 508.1c): a creature with flying may not attack Storm's controller; their
@@ -7,15 +7,6 @@ use cantrip_oracle as oracle;
 /// (CR 506.4a).
 fn flyers_cant_attack_you(q: &dyn Query, asker: &Asker, creature: ObjectId, at: Target) -> bool {
     at != Target::Player(asker.controller) || !q.chars(creature).has(Keyword::Flying)
-}
-
-/// "Creatures with flying can't ... block creatures you control" (CR 509.1b): of a possible block, a blocker with flying
-/// may not block an attacker its own controller does not control and Storm's controller does.
-fn flyers_cant_block_yours(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
-    if q.controller(attacker) != q.controller(source) {
-        return true;
-    }
-    !q.chars(blocker).has(Keyword::Flying)
 }
 
 /// The creatures among what `spell` targeted as it was cast, on the battlefield now (`targets::objects_targeted_as_cast`).
@@ -61,6 +52,6 @@ pub static CARD: CardDef = CardDef {
     )
     .members_of(those_creatures)],
     attack_rules: &[flyers_cant_attack_you],
-    block_rules: &[flyers_cant_block_yours],
+    block_rules: &[flyers_cant_block_creatures_you_control],
     ..oracle::STORM_WINDRIDER
 };
