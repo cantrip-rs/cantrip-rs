@@ -1,0 +1,42 @@
+# Animation Module: a permanent that enters with a +1/+1 counter from its controller's Metallic Mimic and another from the
+# opponent who paid its tribute has had counters put on it once (CR 122.6a, 603.2c), so the Module triggers once.
+
+[Bot1 Deck]
+Gleemox x4
+Animation Module
+Metallic Mimic
+Fanatic of Xenagos
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Animation Module.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Metallic Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Fanatic of Xenagos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+? Bot1.Battlefield.Fanatic of Xenagos.Counters.PlusOnePlusOne = 2
+? Stack.Count = 1
+
+[Expect]
+Turn = 3

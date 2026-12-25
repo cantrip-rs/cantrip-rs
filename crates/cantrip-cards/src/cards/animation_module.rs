@@ -3,7 +3,7 @@ use cantrip_mechanics::{choose, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "Whenever one or more +1/+1 counters are put on a permanent you control" (CR 122.6, 603.2c): put by anyone, onto a permanent
-/// on the battlefield that this module's controller controls, once per event however many were put at once.
+/// on the battlefield that this module's controller controls, once however many were put at once, by however many players (`sums_per_subject`).
 fn plus_one_counters_put_on_a_permanent_you_control(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
         Event::CountersPut { object, kind: CounterKind::PlusOne, .. }
@@ -79,7 +79,8 @@ pub static CARD: CardDef = CardDef {
             when(EventMask::COUNTERS, plus_one_counters_put_on_a_permanent_you_control),
             may_pay_one_to_create_a_servo,
             "Whenever one or more +1/+1 counters are put on a permanent you control, you may pay {1}. If you do, create a 1/1 colorless Servo artifact creature token.",
-        ),
+        )
+        .sums_per_subject(),
         ability(
             cost("{3}").and(TAP),
             give_another_counter_of_a_chosen_kind,
