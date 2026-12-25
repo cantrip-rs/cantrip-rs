@@ -1,0 +1,60 @@
+# Possessed Portal: "If a player would draw a card, that player skips that draw instead. At the beginning of each end step, each player
+# sacrifices a permanent of their choice unless they discard a card." On turn 1 Bot1 discards an Island and Bot2 a Shock. Bot2's library is
+# empty: it skips its turn 2 draw and does not lose (CR 704.5b), and Bot1's turn 3 draw is skipped too. At Bot2's end step Bot1 gives up
+# Mox Pearl, not something of Bot2's, and Bot2 its Mox Ruby.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Possessed Portal
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Possessed Portal.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard a card)
+Bot1.Choose(Island)
+Bot2.Choose(Shock)
+? Bot1.Hand = Island
+? Bot2.Graveyard = Shock
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 6
+? Result = InProgress
+Bot2.Hand.Mox Ruby.Cast
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Sacrifice a permanent)
+Bot2.Choose(Mox Ruby)
+Bot1.Modes(Sacrifice a permanent)
+! Bot1.Choose(Bot2.Battlefield.Mox Ruby)
+Bot1.Choose(Mox Pearl)
+? Bot2.Graveyard = Mox Ruby; Shock
+? Bot1.Battlefield = Mox Sapphire; Possessed Portal
+[T3 Bot1.Main1]
+
+[Expect]
+Result = InProgress
+Bot1.Hand = Island
+Bot1.Library.Count = 18
