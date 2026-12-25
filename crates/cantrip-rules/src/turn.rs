@@ -2286,12 +2286,14 @@ fn declare_paid_blocks(
 }
 
 /// The player an effect has choose which creatures block and how those creatures block, in place of the defending player
-/// `defender` (CR 509.1, 101.1; `EffectKind::ChoosesBlocks`): the controller of such an effect who is still in the game. An
+/// `defender` (CR 509.1, 101.1): the controller of an `EffectKind::ChoosesBlocks` effect who is still in the game, or the
+/// attacking player (CR 506.2) while a permanent with its abilities says so (`CardDef::attacking_player_chooses_blocks`). An
 /// effect about the creatures its controller's opponents control says nothing of their own. Of several that are about this
 /// player's creatures, the one created last decides (Brutal Hordechief's ruling), as the last created control of a player does
 /// (CR 724.1a).
 fn blocks_chosen_by(cx: &Cx, defender: PlayerId) -> Option<PlayerId> {
-    cx.s()
+    let resolved = cx
+        .s()
         .effects
         .iter()
         .filter(|e| match e.kind {
@@ -2300,8 +2302,14 @@ fn blocks_chosen_by(cx: &Cx, defender: PlayerId) -> Option<PlayerId> {
             }
             _ => false,
         })
-        .max_by_key(|e| e.timestamp)
-        .map(|e| e.controller)
+        .map(|e| (e.timestamp, e.controller));
+    let statics = cx
+        .s()
+        .battlefield()
+        .iter()
+        .filter(|&&id| cx.cards().texts_linked(cx.s(), id).any(|(card, _)| cx.cards().get(card).attacking_player_chooses_blocks) && !cx.lost_all_abilities(id))
+        .map(|&id| (cx.s().obj(id).timestamp, cx.s().turn.active));
+    resolved.chain(statics).max_by_key(|&(timestamp, _)| timestamp).map(|(_, player)| player)
 }
 
 /// Whether a creature has first strike or double strike now (CR 702.7b, 702.4b).

@@ -89,8 +89,21 @@ static RESTRICTING: CardDef = CardDef {
     ..creature("Must Block Test Restricting", Keywords::NONE)
 };
 
+static ALL_BLOCK: CardDef = CardDef {
+    name: "Must Block Test All Block",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    blocks_each_combat: &[|_, _, _| true],
+    ..CardDef::BLANK
+};
+static ATTACKER_CHOOSES: CardDef = CardDef {
+    name: "Must Block Test Attacker Chooses",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    attacking_player_chooses_blocks: true,
+    ..CardDef::BLANK
+};
+
 fn table() -> &'static CardTable {
-    Box::leak(Box::new(CardTable::new([&FILLER, &PROVOKE, &BEAR, &TWO_BLOCKS, &ANY_BLOCKS, &DYNAMIC_BLOCKS, &GOBLIN_ATTACKER, &BLOCK_WITNESS, &SHARED_BLOCKS, &GRANT_BLOCKS, &RULE_BLOCKS, &RULE_BAIT, &RULE_LURE, &MENACE, &FLYER, &LONE, &LURE, &BAIT, &MENACE_BAIT, &UNBLOCKABLE, &HASTY, &RESTRICTING])))
+    Box::leak(Box::new(CardTable::new([&FILLER, &PROVOKE, &BEAR, &TWO_BLOCKS, &ANY_BLOCKS, &DYNAMIC_BLOCKS, &GOBLIN_ATTACKER, &BLOCK_WITNESS, &SHARED_BLOCKS, &GRANT_BLOCKS, &RULE_BLOCKS, &RULE_BAIT, &RULE_LURE, &MENACE, &FLYER, &LONE, &LURE, &BAIT, &MENACE_BAIT, &UNBLOCKABLE, &HASTY, &RESTRICTING, &ALL_BLOCK, &ATTACKER_CHOOSES])))
 }
 
 /// A game of two on turn 1, P0's deck starting with three Provokes, and `permanents` on the battlefield.
@@ -186,6 +199,38 @@ fn a_creature_that_blocks_if_able_blocks_any_attacker() {
     g.answer(ask.id, P1, Answer::Block(vec![(x, a2)])).unwrap();
     g.run();
     assert_eq!(g.state.blocks.iter().map(|b| (b.blocker, b.attacker)).collect::<Vec<_>>(), vec![(x, a2)]);
+}
+
+/// "All creatures block each combat if able" (`CardDef::blocks_each_combat`, CR 509.1c): one requirement for each creature that may
+/// block something, so one able to block two attackers obeys it by blocking either, and one that can reach none is required nothing.
+#[test]
+fn a_creature_that_blocks_each_combat_blocks_any_one_attacker() {
+    let (mut g, ids) = game(&[(&FLYER, P0), (&FLYER, P0), (&ALL_BLOCK, P0), (&BEAR, P1)]);
+    assert!(attack(&mut g, &[], &[ids[0], ids[1]]).is_none(), "nothing can block a flyer");
+    let (mut g, ids) = game(&[(&BEAR, P0), (&BEAR, P0), (&ALL_BLOCK, P0), (&TWO_BLOCKS, P1), (&BEAR, P1)]);
+    let (a, b, two, bear) = (ids[0], ids[1], ids[3], ids[4]);
+    let ask = declare(&mut g, &[], &[a, b]);
+    assert_eq!(rules(&ask).required.len(), 2);
+    assert!(legal(&g, &ask, &[(two, a), (bear, a)]));
+    assert!(legal(&g, &ask, &[(two, a), (two, b), (bear, b)]));
+    assert!(!legal(&g, &ask, &[(two, a), (two, b)]));
+    assert!(!legal(&g, &ask, &[]));
+}
+
+/// "The attacking player chooses how each creature blocks each combat" (`CardDef::attacking_player_chooses_blocks`, CR 509.1, 101.1),
+/// whoever controls it: the active player is asked for the blocks; not once it has lost its abilities (CR 613.1f).
+#[test]
+fn the_attacking_player_declares_the_blocks_while_a_permanent_says_so() {
+    for (loses, chooser) in [(false, P0), (true, P1)] {
+        let (mut g, ids) = game(&[(&BEAR, P0), (&ATTACKER_CHOOSES, P1), (&BEAR, P1)]);
+        if loses {
+            let mut c = crate::Cx { g: &mut g, frame: 0, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+            cantrip_api::Game::add_effect(&mut c, ids[0], ids[1], EffectKind::LoseAllAbilities, Duration::Indefinite);
+        }
+        let ask = declare(&mut g, &[], &[ids[0]]);
+        assert_eq!(ask.player, chooser);
+        assert!(legal(&g, &ask, &[(ids[2], ids[0])]) && legal(&g, &ask, &[]));
+    }
 }
 
 fn allowed(request: &Request) -> &[(ObjectId, ObjectId)] {
