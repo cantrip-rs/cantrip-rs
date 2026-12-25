@@ -1,0 +1,51 @@
+# Abstract Performance: four cards are exiled face down, the next four face up, which Bot2 sees and sends to the
+# graveyard. Bot1 looks at the other pile, can't play the Island as a spell, casts Hill Giant without paying and no
+# second one; the rest go to its hand. Seven mana without blue can't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt x2
+Mox Sapphire
+Abstract Performance
+Island x2
+Hill Giant
+Shock
+Island
+Lightning Bolt
+Memnite
+Counterspell
+Ornithopter
+Dark Ritual
+Giant Growth
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+! Bot1.Hand.Abstract Performance.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Abstract Performance.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Counterspell; Dark Ritual; Memnite; Ornithopter; (face down); (face down); (face down); (face down)
+Bot2.Modes(Face-up pile)
+! Bot1.Choose(Island)
+Bot1.Choose(Hill Giant)
+? Stack = Hill Giant
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Hand = Island; Island; Island; Lightning Bolt; Shock
+Bot1.Graveyard = Abstract Performance; Dark Ritual; Ornithopter; Counterspell; Memnite; Black Lotus
+Bot1.Library = Giant Growth
