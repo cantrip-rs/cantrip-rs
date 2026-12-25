@@ -1,0 +1,29 @@
+# Synod Centurion cast while its controller's Ornithopter is on the battlefield: "other artifacts" finds it, so the Centurion
+# stays (CR 603.8, 109.5). Power 4 is printed.
+[Bot1 Deck]
+Ornithopter
+Island x5
+Synod Centurion
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Synod Centurion.Cast
+? Bot1.Mana =
+[T7 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Synod Centurion.Power = 4
+Bot1.Battlefield.Ornithopter.Types = Artifact; Creature
