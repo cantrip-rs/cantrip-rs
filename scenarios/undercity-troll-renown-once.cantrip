@@ -1,0 +1,39 @@
+# Undercity Troll (2/2, renown 1): cast on turn 1 with Forest and Mox Emerald ({1}{G}). On turn 3 it deals 2 to Bot2 and becomes
+# renowned with one counter (3/3). On turn 5 it deals 3; being renowned, nothing more triggers.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Undercity Troll
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Undercity Troll.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Undercity Troll > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 18
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Undercity Troll.Renowned = true
+? Bot1.Battlefield.Undercity Troll.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Undercity Troll > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 15
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Undercity Troll.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Undercity Troll.Power = 3
+Bot1.Battlefield.Undercity Troll.Toughness = 3

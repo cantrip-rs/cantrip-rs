@@ -1,0 +1,37 @@
+# Undercity Troll's regeneration is {2}{G}. Bot1 answers Bot2's Shock with three black mana from Black Lotus: enough mana, the wrong
+# colour. The activation is refused, so the Troll is destroyed by Shock and goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Undercity Troll
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Undercity Troll.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Undercity Troll)
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Battlefield.Undercity Troll.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Undercity Troll = (absent)
+? Bot2.Graveyard = Shock
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Shock
