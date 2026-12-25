@@ -1,0 +1,65 @@
+# Cemetery Puca: Memnite dies, Bot1 pays {1}, and the Puca becomes a copy of it, as it last was (CR 608.2h), with this ability (CR
+# 707.9a). Named Memnite it then sees Phyrexian Walker die, pays again and becomes that, for good. Its own death triggers it too: "a
+# creature dies".
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Cemetery Puca
+Memnite
+Phyrexian Walker
+Black Lotus x2
+Lightning Bolt x2
+Black Lotus
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cemetery Puca.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield = Memnite; Phyrexian Walker
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana = {R}{R}
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Phyrexian Walker
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard.Count = 10

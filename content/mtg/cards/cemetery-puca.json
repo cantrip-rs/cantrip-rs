@@ -1,0 +1,8 @@
+{
+  "name": "Cemetery Puca",
+  "manaCost": "{1}{U/B}{U/B}",
+  "type": "Creature — Shapeshifter",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever a creature dies, you may pay {1}. If you do, this creature becomes a copy of that creature, except it has this ability."
+}
