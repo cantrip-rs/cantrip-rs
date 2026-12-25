@@ -1,0 +1,26 @@
+# Mtenda Lion: the defending player may decline the {U} payment (CR 118.12), and then no damage is prevented. On turn 3 Bot2 declines,
+# and the Lion's 2 combat damage goes through, so Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Forest
+Mtenda Lion
+Island x14
+
+[Bot2 Deck]
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mtenda Lion.Cast
+Bot1.Battlefield.Forest.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Mtenda Lion > Bot2)
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
