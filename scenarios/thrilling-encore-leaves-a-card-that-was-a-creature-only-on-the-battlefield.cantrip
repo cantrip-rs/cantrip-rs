@@ -1,0 +1,47 @@
+# Thrilling Encore looks for creature cards (the ruling): Ensoul Artifact makes Bot1's Lotus Petal a 5/5 creature and Bot1 sacrifices it to
+# Innocent Blood. In the graveyard the Petal is not a creature card, so it stays there.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Lotus Petal
+Ensoul Artifact
+Innocent Blood
+Thrilling Encore
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ensoul Artifact.Cast(Bot1.Battlefield.Lotus Petal)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Thrilling Encore.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard.Count = 7

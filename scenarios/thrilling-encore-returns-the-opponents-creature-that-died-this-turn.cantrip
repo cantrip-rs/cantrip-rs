@@ -1,0 +1,59 @@
+# Thrilling Encore {4}{B} (CR 400.7): "Put onto the battlefield under your control all creature cards in all graveyards that were put there from the
+# battlefield this turn." Bot2's Ornithopter is killed by Bot1's Dismember this turn (Bot1 pays {1} with Mox Emerald and 4 life for its two {B/P}).
+# Black Lotus and Mox Jet are cast only after Dismember resolves, so no black mana is available to pay the {B/P} symbols. Thrilling Encore, cast
+# with Black Lotus, Mox Jet and an Island, puts the Ornithopter onto the battlefield under Bot1's control. Black Lotus (sacrificed for mana) is in
+# the graveyard; Mox Emerald and Mox Jet are tap-for-mana and never reach a graveyard; Dismember is not returned (it is not a creature card).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Thrilling Encore
+Dismember
+Island x3
+Mountain x15
+
+[Bot2 Deck]
+Ornithopter
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dismember.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thrilling Encore.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot2.Graveyard.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 16
+Bot1.Graveyard = Thrilling Encore; Black Lotus; Dismember
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Ornithopter.Tapped = false

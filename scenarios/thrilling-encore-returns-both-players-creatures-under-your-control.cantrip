@@ -1,0 +1,63 @@
+# Thrilling Encore: "all creature cards in all graveyards that were put there from the battlefield this turn" (CR 110.2a). Innocent Blood has Bot1
+# sacrifice Memnite and Bot2 Ornithopter; both come back under Bot1's control. Bot1's Juggernaut, milled from the library this turn, did not come
+# from the battlefield and stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Memnite
+Innocent Blood
+Thrilling Encore
+Thought Scour
+Juggernaut
+Island
+Island x8
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Thrilling Encore.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Memnite; Ornithopter
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Thrilling Encore; Black Lotus; Black Lotus; Innocent Blood; Thought Scour; Island; Juggernaut
