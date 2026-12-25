@@ -1,0 +1,8 @@
+{
+  "name": "Shanna, Sisay's Legacy",
+  "manaCost": "{G}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Shanna can't be the target of abilities your opponents control.\nShanna gets +1/+1 for each creature you control."
+}

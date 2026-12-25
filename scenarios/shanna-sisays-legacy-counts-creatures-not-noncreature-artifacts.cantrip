@@ -1,0 +1,22 @@
+# Shanna, Sisay's Legacy: "gets +1/+1 for each creature you control" (CR 613.4c). Bot1 controls two noncreature artifacts (Mox Pearl and Mox
+# Emerald) and Shanna, which is its only creature: Shanna counts only itself, so it is 1/1, not 2/2.
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Shanna, Sisay's Legacy
+Plains x4
+Forest x20
+[Bot2 Deck]
+Plains
+Plains x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shanna, Sisay's Legacy.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Shanna, Sisay's Legacy.Power = 1
+Bot1.Battlefield.Shanna, Sisay's Legacy.Toughness = 1
