@@ -1,0 +1,6 @@
+{
+  "name": "Finest Hour",
+  "manaCost": "{2}{G}{W}{U}",
+  "type": "Enchantment",
+  "oracleText": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\nWhenever a creature you control attacks alone, if it's the first combat phase of the turn, untap that creature. After this phase, there is an additional combat phase."
+}
