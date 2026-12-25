@@ -1,0 +1,6 @@
+{
+  "name": "Eternal Isolation",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "Put target creature with power 4 or greater on the bottom of its owner's library."
+}
