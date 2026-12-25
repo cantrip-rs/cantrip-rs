@@ -1,0 +1,8 @@
+{
+  "name": "Thick-Skinned Goblin",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "You may pay {0} rather than pay the echo cost for permanents you control.\n{R}: This creature gains protection from red until end of turn."
+}

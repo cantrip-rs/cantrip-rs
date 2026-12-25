@@ -1,0 +1,48 @@
+# Thick-Skinned Goblin: {0} paid rather than the echo cost is that cost paid (CR 118.9), so Shah of Naar Isle's "When this
+# creature's echo cost is paid" triggers and Bot2 draws three.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Thick-Skinned Goblin
+Shah of Naar Isle
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thick-Skinned Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shah of Naar Isle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.Hand.Count = 7
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Number(3)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Shah of Naar Isle.Power = 6
+Bot2.Hand.Count = 10

@@ -1,0 +1,35 @@
+# Sleight of Mind changes Thick-Skinned Goblin's "red" to "white": its {R} ability gives protection from white (CR
+# 612.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Thick-Skinned Goblin
+Sleight of Mind
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thick-Skinned Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Thick-Skinned Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Thick-Skinned Goblin.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thick-Skinned Goblin.ProtectionFrom = White
