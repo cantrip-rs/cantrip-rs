@@ -1,0 +1,54 @@
+# {5}{U}: Bot2's colorless Memnite and its white and blue Judge's Familiar are no "monocolored creature" (CR 105.2a-c);
+# its green Llanowar Elves are, and Bot1 still controls them on turn 5.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Sol Ring
+Govern the Guildless
+Island
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Llanowar Elves
+Judge's Familiar
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Judge's Familiar.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Govern the Guildless.Cast(Memnite)
+! Bot1.Hand.Govern the Guildless.Cast(Judge's Familiar)
+Bot1.Hand.Govern the Guildless.Cast(Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Colors = Green
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Colors = Green
+Bot2.Battlefield = Mox Emerald; Mox Sapphire; Memnite; Judge's Familiar

@@ -1,0 +1,39 @@
+# Forecast, {1}{U}: Bot2's green Llanowar Elves become blue and black, no longer green (CR 105.3), until end of turn.
+# "The color or colors" is at least one: choosing none is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Govern the Guildless
+Memnite
+Island x3
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Govern the Guildless.Activate(Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(Count: 0)
+Bot1.Modes(Blue; Black)
+? Bot2.Battlefield.Llanowar Elves.Colors = Black; Blue
+? Bot1.Battlefield.Memnite.Colors = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Colors = Green

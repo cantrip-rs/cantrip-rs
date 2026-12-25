@@ -1,0 +1,35 @@
+# The forecast aimed at Bot1's own colorless Memnite, one color chosen: it is white for the turn, and colorless again on
+# turn 4.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Govern the Guildless
+Memnite
+Island x3
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Govern the Guildless.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(White)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Colors = White
+? Bot2.Battlefield.Ornithopter.Colors = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Colors = (absent)
