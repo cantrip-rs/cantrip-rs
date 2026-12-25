@@ -72,9 +72,21 @@ fn creature_cards<'a>(s: &'a GameState, chars: impl Fn(ObjectId) -> Chars + 'a) 
 
 /// "The top creature card of your graveyard": a graveyard is kept in order, its last card the top one (CR 404.2), and cards put
 /// into it together are in the order their owner chose (CR 404.3), so there is nothing to choose or target. Shallow Grave, Corpse
-/// Dance, Zombie Scavengers and Barrow Ghoul print it; each declares `CardDef::reads_graveyard_order`.
+/// Dance, Zombie Scavengers, Barrow Ghoul and Circling Vultures print it; each declares `CardDef::reads_graveyard_order`.
 pub fn top_creature_card(q: &dyn Query, player: PlayerId) -> Option<ObjectId> {
     q.state().graveyard_cards(player).filter(|&card| q.chars(card).is(CardType::Creature)).last()
+}
+
+/// `top_creature_card` as what a cost may take ("exile the top creature card of your graveyard"): one card, so the payer has
+/// nothing to choose. Barrow Ghoul, Circling Vultures and Zombie Scavengers print it.
+pub fn is_your_top_creature_card(q: &dyn Query, asker: &Asker, card: ObjectId) -> bool {
+    top_creature_card(q, asker.controller) == Some(card)
+}
+
+/// "Sacrifice this creature unless you exile the top creature card of your graveyard" (CR 118.12a, 701.13a, 701.21a): with no
+/// creature card there its controller can't pay, is not asked, and sacrifices it. Barrow Ghoul and Circling Vultures print it.
+pub fn sacrifice_this_unless_exile_top_creature_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::effects::sacrifice_this_unless_pay(g, item, exile_from_graveyard_of(1, is_your_top_creature_card))
 }
 
 /// "Target player exiles all [cards] from their graveyard": every card in the target player's graveyard that `wanted` accepts,

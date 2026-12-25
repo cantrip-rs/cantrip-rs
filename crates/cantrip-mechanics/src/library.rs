@@ -1983,7 +1983,8 @@ pub fn exile_top_play_this_turn(g: &mut dyn Game, player: PlayerId, count: usize
 
 /// "Exile the top card of your library. You may play it this turn" as a resolving ability's whole effect:
 /// `exile_top_play_this_turn` for the ability's controller, one card. An empty library exiles nothing. Laelia, the Blade Reforged,
-/// Emberheart Challenger, Experimental Synthesizer, Gwen Stacy's Ghost-Spider, Kirk, Commanding Officer and Chandra, Pyromaster print it.
+/// Emberheart Challenger, Experimental Synthesizer, Gwen Stacy's Ghost-Spider, Kirk, Commanding Officer, Chandra, Pyromaster and
+/// Bell Borca, Spectral Sergeant print it.
 pub fn exile_top_card_play_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     exile_top_play_this_turn(g, item.controller, 1);
     Ok(())

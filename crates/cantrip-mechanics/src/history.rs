@@ -374,7 +374,8 @@ pub fn first_draw_in_own_draw_step(q: &dyn Query, player: PlayerId) -> bool {
 }
 
 /// Cards `player` has discarded this turn (CR 701.9), as the game is now: "for each card you've discarded this turn", a discard
-/// made as a cost or earlier in the same resolution included. Jiang Yanggu, Alone and Misty Knight, Hero for Hire print it.
+/// made as a cost or earlier in the same resolution included. Asmoranomardicadaistinaculdacar, Jiang Yanggu, Alone
+/// and Misty Knight, Hero for Hire print it.
 pub fn cards_discarded_this_turn(q: &dyn Query, player: PlayerId) -> u32 {
     q.history().count(EventQuery::kind(EventMask::DISCARDED).player(player).this_turn()) as u32
 }
