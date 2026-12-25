@@ -779,6 +779,19 @@ pub fn untapped_you_control<const TYPES: u16>(q: &dyn Query, asker: &Asker, id: 
     q.controller(id) == asker.controller && !q.obj(id).tapped && q.chars(id).types.0 & TYPES != 0
 }
 
+/// "if you control no untapped lands" as an intervening condition (CR 603.4): asked as the trigger is checked and again as it resolves.
+/// Well of Life, Well of Discovery and Keldon Berserker print it.
+pub fn you_control_no_untapped_lands(q: &dyn Query, asker: &Asker) -> bool {
+    !q.permanents_of(asker.controller).into_iter().any(|id| untapped_you_control::<{ card_types(&[CardType::Land]) }>(q, asker, id))
+}
+
+/// "At the beginning of each player's upkeep, if that player has no cards in hand" as an intervening condition (CR 603.4): asked as the
+/// upkeep begins and again as the trigger resolves, of the active player, whose upkeep it is. Asylum Visitor and Ghirapur Orrery print it.
+pub fn active_player_has_no_cards_in_hand(q: &dyn Query, _: &Asker) -> bool {
+    let state = q.state();
+    state.zone(Zone::hand(state.turn.active)).is_empty()
+}
+
 /// "Tap three untapped [creature type]s you control" as the permanents a cost taps (CR 602.2b, 118.3): any untapped permanent of its
 /// controller's with the creature type `SUBTYPE` (`lands::sub`) as the layers made it, a changeling included, the source itself among them
 /// if it has the type, and one that came under their control this turn too (CR 302.6 limits only a creature's own {T} ability). The type
