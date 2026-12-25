@@ -1,0 +1,11 @@
+{
+  "name": "Frenzied Saddlebrute",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Orc Warrior",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Haste\nAll creatures can attack your opponents and planeswalkers your opponents control as though those creatures had haste.",
+  "keywords": [
+    "Haste"
+  ]
+}
