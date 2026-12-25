@@ -1,0 +1,41 @@
+# Trickster Mage: "{U}, {T}, Discard a card: You may tap or untap target artifact, creature, or land." On turn 3 Bot1 pays {U} with an
+# Island and discards an Island to the cost, then chooses Do nothing. Bot2's Memnite stays untapped, while Trickster is still tapped
+# and the discarded card is still gone (CR 118.3, 608.2d). Cast on turn 1 with Mox Sapphire, so it is not summoning sick on turn 3.
+
+[Bot1 Deck]
+Trickster Mage
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trickster Mage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Trickster Mage.Activate(Bot2.Battlefield.Memnite)
+Bot1.Choose(Island)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Trickster Mage.Tapped = true
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Trickster Mage.Tapped = true
+Bot1.Graveyard = Island

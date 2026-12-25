@@ -1,0 +1,70 @@
+# Trickster Mage: "{U}, {T}, Discard a card: You may tap or untap target artifact, creature, or land." On turn 3 Bot1 has {U} in the pool but no
+# card in hand, so the cost can't be paid (CR 118.3). On turn 5 it has a card and, its blue sources tapped in the
+# upkeep, {R} is refused as payment (CR 107.4a). On turn 7, with {U}, Bot2's Glorious Anthem, an enchantment, is refused as a target, and Bot2's
+# Memnite, which attacked on turn 6, is untapped.
+
+[Bot1 Deck]
+Trickster Mage
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Glorious Anthem
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trickster Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Trickster Mage.Activate(Bot2.Battlefield.Memnite; Cost: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Trickster Mage.Activate(Bot2.Battlefield.Memnite; Mana: short)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Trickster Mage.Activate(Bot2.Battlefield.Glorious Anthem)
+Bot1.Battlefield.Trickster Mage.Activate(Bot2.Battlefield.Memnite)
+Bot1.Choose(Island)
+? Bot1.Mana =
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+
+[Expect]
+Turn = 7
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Graveyard = Island

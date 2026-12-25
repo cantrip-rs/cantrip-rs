@@ -1,0 +1,45 @@
+# Trickster Mage: "{U}, {T}, Discard a card: You may tap or untap target artifact, creature, or land." Cast on turn 1 with Mox Sapphire's {U},
+# so it is not summoning sick on turn 3. On turn 3 Bot1 taps Mox Ruby for {R} into the pool, is refused Bot2 (a player), then pays {U}
+# with Mox Sapphire, discards an Island, and taps Bot2's Memnite (an artifact creature). The {R} stays in the pool (CR 602.2, 601.2h, 701.26).
+
+[Bot1 Deck]
+Trickster Mage
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trickster Mage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Trickster Mage.Activate(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Trickster Mage.Activate(Bot2.Battlefield.Memnite)
+Bot1.Choose(Island)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Trickster Mage.Tapped = true
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Trickster Mage.Tapped = true
+Bot1.Graveyard = Island

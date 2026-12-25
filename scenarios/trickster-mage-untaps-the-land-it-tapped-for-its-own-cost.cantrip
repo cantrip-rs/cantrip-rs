@@ -1,0 +1,39 @@
+# Trickster Mage: "{U}, {T}, Discard a card: You may tap or untap target artifact, creature, or land." On turn 3 Bot1 taps its
+# Island for the {U}, then targets that same tapped Island (a land) and chooses Untap, which frees it. Trickster is tapped by its
+# own cost (CR 602.2b). Cast on turn 1 with Mox Sapphire, so it is not summoning sick on turn 3.
+
+[Bot1 Deck]
+Trickster Mage
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trickster Mage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Trickster Mage.Activate(Bot1.Battlefield.Island)
+Bot1.Choose(Island)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Island.Tapped = false
+? Bot1.Battlefield.Trickster Mage.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Trickster Mage.Tapped = true
+Bot1.Graveyard = Island
