@@ -1,0 +1,45 @@
+# Confounding Conundrum: "if that player had another land enter the battlefield under their control this turn". On turn 2 Bot2's
+# Show and Tell has each player put a land onto the battlefield: Bot1's Island entering together with Bot2's is no land of
+# Bot2's, and nothing triggers. Bot2's land drop that turn is its second land, and Bot2 returns one.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Confounding Conundrum
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire x3
+Show and Tell
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Confounding Conundrum.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Sapphire#3.Activate
+Bot2.Hand.Show and Tell.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Mountain)
+Bot1.Choose(Island)
+? Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Confounding Conundrum; Island
+? Bot2.Battlefield = Mox Sapphire; Mox Sapphire; Mox Sapphire; Mountain
+? Stack.Count = 0
+Bot2.Hand.Island.Play
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Bot2.Battlefield = Mox Sapphire; Mox Sapphire; Mox Sapphire; Mountain
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Confounding Conundrum; Island

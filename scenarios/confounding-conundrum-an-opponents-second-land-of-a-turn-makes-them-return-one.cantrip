@@ -1,0 +1,63 @@
+# Confounding Conundrum draws a card as it enters. On turn 2 Bot2, with Exploration, plays a Mountain: no other land of theirs
+# entered this turn, so nothing triggers. Its second land, a Forest, triggers, and Bot2 chooses the Mountain (its Mox is no
+# land). On turn 4 its first land of that turn triggers nothing, whatever entered on turn 2. Bot1's own two lands on turn 3
+# trigger nothing.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Confounding Conundrum
+Mox Emerald
+Exploration
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Exploration
+Mountain
+Forest
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Confounding Conundrum.Cast
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exploration.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Exploration.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+? Stack.Count = 0
+Bot2.Hand.Forest.Play
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Mox Emerald)
+Bot2.Choose(Mountain)
+? Bot2.Battlefield = Mox Emerald; Exploration; Forest
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Emerald; Exploration; Forest; Swamp
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Mox Emerald; Confounding Conundrum; Exploration; Island; Island
+Bot2.Hand = Island; Island; Island; Island; Mountain

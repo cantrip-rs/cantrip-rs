@@ -1,0 +1,41 @@
+# Confounding Conundrum: "if that player had another land enter the battlefield under their control this turn". On turn 2 Bot2
+# gains control of Bot1's Island with Annex and then plays its first land: the Island came under Bot2's control this turn but
+# entered on turn 1, under Bot1's, so nothing triggers and Bot2 keeps both lands.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Confounding Conundrum
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire x4
+Annex
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Confounding Conundrum.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Sapphire#3.Activate
+Bot2.Battlefield.Mox Sapphire#4.Activate
+Bot2.Hand.Annex.Cast(Bot1.Battlefield.Island)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Confounding Conundrum
+Bot2.Hand.Mountain.Play
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Sapphire; Mox Sapphire; Mox Sapphire; Mox Sapphire; Annex; Island; Mountain
+LeftBattlefield.Count = 0
