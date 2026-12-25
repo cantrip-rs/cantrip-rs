@@ -1,0 +1,44 @@
+# "Construct" in Scrapyard Recombiner's ability is a creature type word: with Construct changed to Elf by Artificial Evolution
+# (CR 612.1), its search refuses Memnite, a Construct, and finds Llanowar Elves.
+[Bot1 Deck]
+Ancient Tomb
+Mox Ruby
+Mox Sapphire
+Scrapyard Recombiner
+Ornithopter
+Artificial Evolution
+Island
+Island
+Island
+Llanowar Elves
+Memnite
+Island x7
+
+[Bot2 Deck]
+Swamp x12
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Hand.Scrapyard Recombiner.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Scrapyard Recombiner)
+Bot1.Pass
+Bot1.Modes(Construct)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scrapyard Recombiner.Activate(Sacrifice: Ornithopter)
+Bot1.Pass
+! Bot1.Search(Memnite)
+Bot1.Search(Llanowar Elves)
+
+[Expect]
+Bot1.Revealed = Llanowar Elves
+Bot1.Shuffles = 1
+Bot1.Battlefield.Scrapyard Recombiner.Subtypes = Elf

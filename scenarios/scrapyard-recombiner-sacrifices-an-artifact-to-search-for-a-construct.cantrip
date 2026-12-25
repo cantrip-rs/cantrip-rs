@@ -1,0 +1,63 @@
+# On turn 3 Scrapyard Recombiner's ability sacrifices an artifact: not Llanowar Elves, and not Bot2's Memnite. The search is for one
+# Construct card, revealed: Alpha Myr is no Construct, and two Constructs are too many. Turn 5 finds nothing though Memnite is there,
+# which the search allows; the library is shuffled each time.
+[Bot1 Deck]
+Ancient Tomb
+Mox Ruby
+Mox Emerald
+Scrapyard Recombiner
+Ornithopter
+Llanowar Elves
+Island
+Island
+Island
+Arcbound Worker
+Memnite
+Alpha Myr
+Island x7
+
+[Bot2 Deck]
+Memnite
+Swamp x12
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Hand.Scrapyard Recombiner.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scrapyard Recombiner.Activate
+! Bot1.Choose(Llanowar Elves)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+? Bot1.Graveyard = Ornithopter
+? Bot1.Battlefield.Scrapyard Recombiner.Tapped = true
+Bot1.Pass
+! Bot1.Search(Alpha Myr)
+! Bot1.Search(Arcbound Worker; Memnite)
+Bot1.Search(Arcbound Worker)
+? Bot1.Revealed = Arcbound Worker
+? Bot1.Shuffles = 1
+? Bot1.Hand = Arcbound Worker; Island; Island
+[T5 Bot1.Main1]
+Bot1.Battlefield.Scrapyard Recombiner.Activate(Sacrifice: Mox Ruby)
+Bot1.Pass
+Bot1.Search()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Mox Ruby; Ornithopter
+Bot1.Shuffles = 2
+Bot1.Library.Count = 9
