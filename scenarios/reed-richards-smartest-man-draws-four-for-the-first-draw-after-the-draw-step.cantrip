@@ -1,0 +1,39 @@
+# Reed Richards's replacement (CR 121.6, 614.1a) exempts the first card Bot1 draws in its draw step. That draw is Ancestral Recall
+# (hand 4); on turn 3 Bot1 then casts Ancestral Recall, whose first draw is the first draw of the turn that counts, so it draws
+# four cards instead. The remaining two of Ancestral's three draws are ordinary: Bot1 ends with eight cards and Reed's "no
+# maximum hand size" (CR 402.2) keeps it from discarding at cleanup.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Reed Richards, Smartest Man
+Island
+Forest
+Swamp
+Mountain
+Ancestral Recall
+Plains x8
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reed Richards, Smartest Man.Cast
+Bot1.Pass
+[T3 Bot1.Draw]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+[T4 Bot2.Draw]
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Library.Count = 2
