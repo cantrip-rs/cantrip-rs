@@ -241,6 +241,21 @@ pub fn target_creature_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: 
     Ok(())
 }
 
+/// "Target creature gets +`power`/+`toughness` and gains each of `keywords` until end of turn" (CR 611.2a, 613.1f): one instruction
+/// of the pump and every keyword, the creature being the ability's first target; nothing if it is no longer a legal target as the
+/// spell resolves (CR 608.2b). Scales of Shale (+2/+0, lifelink and indestructible) and Rush of Vitality (+1/+0, the same two) print it.
+pub fn target_creature_gets_and_gains_all(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keywords: &[Keyword]) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        instruction(g, |g| {
+            crate::pump(g, item.object, creature, power, toughness);
+            for keyword in keywords {
+                gain_until_end_of_turn(g, item.object, creature, *keyword);
+            }
+        });
+    }
+    Ok(())
+}
+
 /// "Target creature gets +X/+0 until end of turn" (`P` 1, `T` 0) or "-X/-X" (both -1) (CR 107.3a, 611.2a): `P` and `T` times the X
 /// announced for the spell or ability, whichever cost was paid; nothing if the target is no longer legal as it resolves (CR 608.2b).
 /// Howl from Beyond, Slice from the Shadows, Blazing Shoal and Sickening Shoal print it, and with the X a cost chose - cards revealed from
@@ -249,6 +264,23 @@ pub fn target_creature_gets_x_times<const P: i32, const T: i32>(g: &mut dyn Game
     if let Some(creature) = crate::targets::object(g, item, 0) {
         let x = i32::try_from(item.x).unwrap_or(i32::MAX);
         crate::pump(g, item.object, creature, P * x, T * x);
+    }
+    Ok(())
+}
+
+/// Several "Target creature gets +P/+T until end of turn" sentences, one per target word, in order (CR 115.1, 115.3, 611.2a): `sizes[i]`
+/// is the change for the creature chosen for target `i`, each sentence its own instruction. The same creature may be chosen for two words,
+/// and each sentence pumps it again. A target no longer legal as the spell resolves is skipped and the others still get theirs (CR 608.2b).
+/// Which creatures may be targeted is the card's own. Agony Warp, Martial Glory and Mabel's Mettle (two sentences) and Bounty of Might
+/// and Seeds of Strength (three) print it.
+pub fn each_target_creature_gets(g: &mut dyn Game, item: &StackItem, sizes: &[(i32, i32)]) -> Result<(), Suspend> {
+    for (slot, &(power, toughness)) in sizes.iter().enumerate() {
+        if slot > 0 {
+            g.end_sentence();
+        }
+        if let Some(creature) = crate::targets::object(g, item, slot) {
+            crate::pump(g, item.object, creature, power, toughness);
+        }
     }
     Ok(())
 }
@@ -487,6 +519,32 @@ pub fn target_creature_gets_and_gains_then_draw_a_card(g: &mut dyn Game, item: &
     target_creature_gets_and_gains(g, item, power, toughness, keyword)?;
     g.end_sentence();
     draw(g, item, 1)
+}
+
+/// "Target creature gets +`P`/+`T` until end of turn. Scry `N`." (CR 611.2a, 701.22a): two sentences, the creature being the spell's first
+/// target; if it is no longer a legal target as the spell resolves, the spell does not resolve and nothing, the scry included, happens
+/// (CR 608.2b). Battlewise Valor (+2/+2, scry 1), Ferocious Charge (+4/+4, scry 2) and Lose Hope (-1/-1, scry 2) print it.
+pub fn target_creature_gets_then_scry<const P: i32, const T: i32, const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    target_creature_gets::<P, T>(g, item)?;
+    g.end_sentence();
+    scry(g, item, N)
+}
+
+/// "Target creature gets +`power`/+`toughness` and gains `keyword` until end of turn. Scry `n`." (CR 611.2a, 701.22a): two sentences,
+/// the creature being the spell's first target; if it is no longer a legal target as the spell resolves, the spell does not resolve and
+/// nothing, the scry included, happens (CR 608.2b). Storm Strike, Kindled Heroism, Daring Escape and Coming In Hot (+1/+0, first strike),
+/// Furious Bellow (+3/+0, first strike) and Hamato Guardian Stance (+1/+3, flying) print it, each with scry 1.
+pub fn target_creature_gets_and_gains_then_scry(
+    g: &mut dyn Game,
+    item: &StackItem,
+    power: i32,
+    toughness: i32,
+    keyword: Keyword,
+    n: usize,
+) -> Result<(), Suspend> {
+    target_creature_gets_and_gains(g, item, power, toughness, keyword)?;
+    g.end_sentence();
+    scry(g, item, n)
 }
 
 /// "Target creature gets +`P`/+`T` and gains `keyword` until end of turn" (CR 611.2a): one instruction of two continuous effects,
