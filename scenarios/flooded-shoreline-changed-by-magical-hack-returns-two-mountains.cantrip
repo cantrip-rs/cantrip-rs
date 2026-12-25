@@ -1,0 +1,42 @@
+# "Islands" in Flooded Shoreline's cost is a basic land type word, which Magical Hack can replace (CR 612.2): changed to
+# Mountain, the cost returns two Mountains Bot1 controls. Before that, with {U}{U} in the pool, two Mountains don't pay it.
+
+[Bot1 Deck]
+Mox Sapphire x3
+Flooded Shoreline
+Magical Hack
+Mountain x2
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Flooded Shoreline.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+! Bot1.Battlefield.Flooded Shoreline.Activate(Bot1.Battlefield.Ornithopter; Cost: short)
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Flooded Shoreline)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Mountain)
+Bot1.Battlefield.Flooded Shoreline.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Choose(Mountain; Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Mox Sapphire; Flooded Shoreline
+Bot1.Hand = Mountain; Mountain; Ornithopter
