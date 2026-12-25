@@ -1,0 +1,36 @@
+# Oracle of Bones: Bot2 pays tribute 2, so it is a 5/3 with haste, nothing triggers, and Bot1 is not asked to cast a card.
+
+[Bot1 Deck]
+Oracle of Bones
+Black Lotus
+Mox Ruby
+Divination
+Ornithopter
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Giant Growth
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Oracle of Bones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+! Bot1.Choose
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Oracle of Bones.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Oracle of Bones.Power = 5
+Bot1.Battlefield.Oracle of Bones.Toughness = 3
+Bot1.Battlefield.Oracle of Bones.Keywords = Haste
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Count = 4

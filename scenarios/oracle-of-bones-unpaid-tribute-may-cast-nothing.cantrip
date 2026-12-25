@@ -1,0 +1,37 @@
+# Oracle of Bones: Bot2 does not pay, but "you may cast" is Bot1's choice, and it casts nothing: Divination and Lightning Bolt
+# stay in hand.
+
+[Bot1 Deck]
+Oracle of Bones
+Black Lotus
+Mox Ruby
+Divination
+Ornithopter
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Giant Growth
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Oracle of Bones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Black Lotus
+Bot2.Life = 20
+Bot1.Hand.Count = 4
