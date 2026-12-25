@@ -1,0 +1,33 @@
+# Bot2's Ornithopter is an artifact, but Covetous Dragon's controller controls none when the Dragon enters: it is sacrificed
+# (CR 603.8, 109.5). Five Mountains are played over five turns so that no artifact is needed for the mana.
+[Bot1 Deck]
+Mountain x7
+Covetous Dragon
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Covetous Dragon.Cast
+? Bot1.Mana =
+[T9 Bot1.Main2]
+[Expect]
+Bot1.Graveyard = Covetous Dragon
+Bot2.Battlefield.Ornithopter.Types = Artifact; Creature

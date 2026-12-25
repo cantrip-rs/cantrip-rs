@@ -1,0 +1,41 @@
+# Covetous Dragon says "no artifacts", not "no other artifacts". Bot2's Mycosynth Lattice makes every permanent an artifact, and the
+# Dragon is the only permanent Bot1 controls after both Black Lotuses pay for it: it is itself an artifact, so it stays (CR 603.8).
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Covetous Dragon
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mycosynth Lattice
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mycosynth Lattice.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Covetous Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Covetous Dragon
+Bot1.Battlefield.Covetous Dragon.Types = Creature; Artifact
