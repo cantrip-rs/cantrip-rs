@@ -1,0 +1,40 @@
+# Confusion in the Ranks: "Whenever an artifact, creature, or enchantment enters, its controller chooses target permanent another player controls that
+# shares a card type with it. Exchange control of those permanents." Bot2's Memnite enters: Bot2, not Bot1, chooses; the Confusion, an
+# enchantment only, is refused; the Ornithopter goes for it. It isn't a "may". (On its own entering Bot2 has nothing to target.)
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ornithopter
+Confusion in the Ranks
+Island x14
+
+[Bot2 Deck]
+Memnite
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Confusion in the Ranks.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+! Bot2.Target(Bot1.Battlefield.Confusion in the Ranks)
+Bot2.Target(Bot1.Battlefield.Ornithopter)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Confusion in the Ranks; Memnite
+Bot2.Battlefield = Ornithopter
