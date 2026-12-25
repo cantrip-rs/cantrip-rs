@@ -1,0 +1,82 @@
+# "As long as you control three or more Attractions, Spinnerette gets +2/+0 and has menace" (CR 613.4c, 613.1f; Reach from its
+# printed keyword). Turn 1: Discourtesy Clerk opens one Attraction. Turn 3: Deadbeat Attendant opens a second. Turn 7: Spinnerette
+# enters, its own open makes three, so it is 4/4 with menace and reach. Dice faces are all 1: no Attraction visits.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Discourtesy Clerk
+Mox Jet
+Deadbeat Attendant
+Black Lotus
+Spinnerette, Arachnobat
+Forest
+Swamp
+Mox Ruby
+Mountain x20
+Kiddie Coaster
+Swinging Ship
+Concession Stand
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 1; 1; 1; 1; 1
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Discourtesy Clerk.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+[T1 Bot1.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+[T3 Bot1.End]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Battlefield.Count = 8
+[T5 Bot1.End]
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Spinnerette, Arachnobat.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spinnerette, Arachnobat.Power = 4
+? Bot1.Battlefield.Spinnerette, Arachnobat.Toughness = 4
+? Bot1.Battlefield.Spinnerette, Arachnobat.Keywords = Menace; Reach
+? Bot1.Battlefield.Deadbeat Attendant.Power = 1
+? Bot1.Battlefield.Deadbeat Attendant.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+
+[Expect]
+Turn = 7

@@ -1,0 +1,11 @@
+{
+  "name": "Spinnerette, Arachnobat",
+  "manaCost": "{3}{B}{G}",
+  "type": "Legendary Creature — Spider Performer",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Reach\nWhen Spinnerette enters, open an Attraction.\nAs long as you control three or more Attractions, Spinnerette gets +2/+0 and has menace.",
+  "keywords": [
+    "Reach"
+  ]
+}
