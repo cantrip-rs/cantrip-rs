@@ -1650,6 +1650,20 @@ pub fn damage_as_though_infect(q: &dyn Query, cards: &'static CardTable, player:
     any_static(q, cards, RuleList::InfectDamageTo, |d| d.infect_damage_to, |rule, asker| rule(q, asker, player))
 }
 
+/// Whether damage dealt now is dealt as though its source had wither (CR 702.80a): Everlasting Torment's
+/// (`CardDef::wither_damage`), of a permanent with its abilities (CR 613.1f).
+pub fn damage_as_though_wither(q: &dyn Query, cards: &'static CardTable) -> bool {
+    let s = q.state();
+    s.battlefield().iter().any(|&id| {
+        cards.texts_linked(s, id).any(|(card, by)| {
+            cards.wither_damage[card.0 as usize] && !q.lost_all_abilities(id) && {
+                let t = RuleText::of(q, id, card, by);
+                t.def.wither_damage.iter().enumerate().any(|(k, rule)| rule(q, &t.asker(q, RuleList::WitherDamage, k)))
+            }
+        })
+    })
+}
+
 /// How many more dice `player`, about to roll one or more, rolls, ignoring that many of the lowest rolls (CR 706.6): one for each
 /// static ability that says so (`CardDef::dice_rules`: Wyll, Blade of Frontiers's "instead roll that many dice plus one and ignore
 /// the lowest roll"), of a permanent with its abilities (CR 613.1f) or of an emblem. Two such abilities each add a die and each
