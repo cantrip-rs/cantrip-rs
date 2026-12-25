@@ -1,0 +1,67 @@
+# Amareth, the Lustrous: "another permanent you control enters". With artifact creature cards on top, which would share a type
+# each time, nothing triggers as Amareth enters, as Bot2's Memnite enters on turn 2, or as Bot1's Memnite dies to Bot2's Lava
+# Dart. Bot1's Ornithopter then does trigger it, and the Memnite on top is taken.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Amareth, the Lustrous
+Gleemox
+Gleemox
+Memnite
+Island
+Ornithopter
+Memnite
+Island x25
+
+[Bot2 Deck]
+Memnite
+Lava Dart
+Gleemox
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Amareth, the Lustrous.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lava Dart.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite; Black Lotus
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Memnite
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Hand = Island; Memnite
+Bot1.Library.Top = Island
