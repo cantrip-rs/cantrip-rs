@@ -1,0 +1,30 @@
+# "Up to two" lands lets Bot1 choose none with an Island in play (CR 107.1c): the Island stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Kazandu Stomper
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kazandu Stomper.Cast
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Island; Kazandu Stomper; Mox Emerald; Mox Jet; Mox Sapphire

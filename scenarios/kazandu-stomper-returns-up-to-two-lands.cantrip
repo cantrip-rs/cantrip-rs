@@ -1,0 +1,50 @@
+# Kazandu Stomper {5}{G}: "return up to two lands you control to their owner's hand". Three lands, a Mox and Bot2's Island are refused; the
+# Island and the Forest return and the Swamp stays (CR 608.2d). On turn 7 the 0/3 Phyrexian Walker blocks the 6/5 Stomper and trample
+# deals the other 3 to Bot2 (CR 702.19b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Kazandu Stomper
+Island
+Forest
+Swamp
+Mountain x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kazandu Stomper.Cast
+! Bot1.Choose(Bot1.Battlefield.Island; Forest; Swamp)
+! Bot1.Choose(Mox Jet)
+! Bot1.Choose(Bot2.Battlefield.Island)
+Bot1.Choose(Bot1.Battlefield.Island; Forest)
+? Bot1.Battlefield = Kazandu Stomper; Mox Emerald; Mox Jet; Mox Sapphire; Swamp
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Kazandu Stomper > Bot2)
+Bot2.Block(Phyrexian Walker > Kazandu Stomper)
+[T7 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield.Kazandu Stomper.Power = 6

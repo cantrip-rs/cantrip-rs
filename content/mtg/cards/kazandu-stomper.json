@@ -1,0 +1,11 @@
+{
+  "name": "Kazandu Stomper",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Beast",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nWhen this creature enters, return up to two lands you control to their owner's hand.",
+  "keywords": [
+    "Trample"
+  ]
+}
