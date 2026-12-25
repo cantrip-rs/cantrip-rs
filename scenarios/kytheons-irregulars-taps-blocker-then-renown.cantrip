@@ -1,0 +1,62 @@
+# Kytheon's Irregulars ({W}{W}: Tap target creature; renown 1): cast on turn 1 with Plains, Mox Pearl, Mox Jet and Mox Ruby. On turn 3
+# Plains and Mox Pearl pay {W}{W} to tap Bot2's Memnite, so it cannot block; the Irregulars deal 4 and become renowned (5/4). On turn
+# 5 they tap the Memnite again and deal 5; no more counters.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Kytheon's Irregulars
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kytheon's Irregulars.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Kytheon's Irregulars.Activate(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Attack(Kytheon's Irregulars > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 16
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kytheon's Irregulars.Renowned = true
+? Bot1.Battlefield.Kytheon's Irregulars.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Kytheon's Irregulars.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Attack(Kytheon's Irregulars > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 11
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield.Kytheon's Irregulars.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kytheon's Irregulars.Power = 5
+Bot1.Battlefield.Kytheon's Irregulars.Toughness = 4
