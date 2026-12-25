@@ -1,0 +1,8 @@
+{
+  "name": "Sloppity Bilepiper",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Demon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Jolly Gutpipes — {2}, {T}, Sacrifice a creature: The next creature spell you cast this turn has cascade. (When you next cast a creature spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+}
