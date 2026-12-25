@@ -1,0 +1,44 @@
+# Dromoka, the Eternal attacks as a Dragon (CR 508.3a): its trigger bolsters 2 (CR 701.39). Memnite (1/1) has the least
+# toughness among Bot1's creatures (Dromoka is 5/5), so it alone gets two counters and becomes 3/3. Bot2: 20 - 5 = 15.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Dromoka, the Eternal
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dromoka, the Eternal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dromoka, the Eternal.Keywords = Flying
+Bot1.Attack(Dromoka, the Eternal > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Dromoka, the Eternal.Counters.PlusOnePlusOne = (absent)
