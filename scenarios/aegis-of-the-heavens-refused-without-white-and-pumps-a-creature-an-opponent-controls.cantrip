@@ -1,0 +1,78 @@
+# Aegis of the Heavens: Bot1 holds Mox Pearl (the only white source), so its turn-1 pool of {U}{B} cannot pay {1}{W}; the refusal holds
+# only while Pearl stays in hand. On turn 3 Bot1 casts Pearl, pays {W}{U} exactly, and targets Bot2's Fortified Rampart (0/6 to 1/13).
+# The bonus ends at cleanup, so on Bot2's next turn the Rampart is 0/6 again (CR 611.2a, 514.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ornithopter
+Aegis of the Heavens
+Plains
+Island
+Swamp
+Forest
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Fortified Rampart
+Island
+Island x20
+
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Aegis of the Heavens.Cast(Bot1.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Fortified Rampart.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aegis of the Heavens.Cast(Bot2.Battlefield.Fortified Rampart)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Fortified Rampart.Power = 1
+? Bot2.Battlefield.Fortified Rampart.Toughness = 13
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Fortified Rampart.Power = 0
+? Bot2.Battlefield.Fortified Rampart.Toughness = 6
+
+[Expect]
+Bot1.Graveyard = Aegis of the Heavens
+Bot2.Battlefield.Fortified Rampart.Toughness = 6

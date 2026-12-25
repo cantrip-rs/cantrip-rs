@@ -1,0 +1,6 @@
+{
+  "name": "Aegis of the Heavens",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +1/+7 until end of turn."
+}
