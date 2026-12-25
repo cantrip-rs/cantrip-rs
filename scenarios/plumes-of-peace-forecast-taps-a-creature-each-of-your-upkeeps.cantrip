@@ -1,0 +1,43 @@
+# Forecast, {W}{U}: on turn 3 it taps Bot2's Memnite, which untaps on turn 4, and on turn 5 the same card in hand taps
+# Bot1's own Ornithopter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Plumes of Peace
+Plains x3
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plumes of Peace.Activate(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = false
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plumes of Peace.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = false

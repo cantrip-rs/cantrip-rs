@@ -1,0 +1,39 @@
+# Both of Bot2's Memnites attack on turn 4. On turn 5 Bot1 enchants one with Plumes of Peace for {1}{W}{U}; on turn 6
+# that one stays tapped in Bot2's untap step and the other untaps (CR 502.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plumes of Peace
+Plains x3
+Plains x12
+
+[Bot2 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1; Memnite#2)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Plumes of Peace.Cast(Bot2.Battlefield.Memnite#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plumes of Peace.AttachedTo = Memnite
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield.Memnite#1.Tapped = true
+Bot2.Battlefield.Memnite#2.Tapped = false
