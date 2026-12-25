@@ -1,0 +1,8 @@
+{
+  "name": "Barbarian Outcast",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Barbarian Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When you control no Swamps, sacrifice this creature."
+}

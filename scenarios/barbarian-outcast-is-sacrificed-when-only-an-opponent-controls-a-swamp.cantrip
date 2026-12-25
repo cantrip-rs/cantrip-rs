@@ -1,0 +1,24 @@
+# Barbarian Outcast's controller controls no Swamp; Bot2's Swamp does not count, so the Outcast is sacrificed as soon as it
+# enters (CR 603.8).
+[Bot1 Deck]
+Mountain
+Island
+Barbarian Outcast
+Island x20
+[Bot2 Deck]
+Swamp
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Barbarian Outcast.Cast
+? Bot1.Mana =
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Graveyard = Barbarian Outcast
+Bot2.Battlefield.Swamp.Types = Land

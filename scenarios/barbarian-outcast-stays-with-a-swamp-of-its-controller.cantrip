@@ -1,0 +1,21 @@
+# Barbarian Outcast with a Swamp under its controller's control: the state trigger's condition is false, so it stays
+# (CR 603.8). Bot2's Island is no Swamp and makes no difference.
+[Bot1 Deck]
+Swamp
+Mountain
+Barbarian Outcast
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Barbarian Outcast.Cast
+? Bot1.Mana =
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Barbarian Outcast.Power = 2
+Bot1.Battlefield.Swamp.Types = Land
