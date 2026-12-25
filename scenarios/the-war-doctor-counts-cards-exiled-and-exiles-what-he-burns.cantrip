@@ -1,0 +1,99 @@
+# The War Doctor: Tormod's Crypt exiles the two cards in Bot2's graveyard, one time counter. Swords to Plowshares on
+# Bot2's Goblin token exiles no card (CR 111.1), so nothing triggers. Attacking he deals 1 damage to Bot2's Savannah
+# Lions: it would die and is exiled instead, which puts a second counter on him.
+
+[Bot1 Deck]
+Gleemox x4
+The War Doctor
+Tormod's Crypt
+Swords to Plowshares
+Island x15
+
+[Bot2 Deck]
+Gleemox x3
+Lightning Bolt
+Dragon Fodder
+Memnite
+Savannah Lions
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.The War Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The War Doctor.Counters.Time = 1
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(The War Doctor > Bot2)
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 3
+? Bot2.Graveyard.Count = 0
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.The War Doctor.Counters.Time = 2

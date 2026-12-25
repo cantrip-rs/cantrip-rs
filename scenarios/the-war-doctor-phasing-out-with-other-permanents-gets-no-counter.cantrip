@@ -1,0 +1,54 @@
+# The War Doctor phases out together with Bot1's Memnite, by a kicked Galadriel's Dismissal on Bot1: "If The War Doctor
+# phases out at the same time as any other permanents, its first ability won't trigger" (his ruling of 2023-10-13). He is
+# back on turn 5 without a counter.
+
+[Bot1 Deck]
+Gleemox x4
+The War Doctor
+Memnite
+Galadriel's Dismissal
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.The War Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Galadriel's Dismissal.Cast(Kicked: 1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Memnite; The War Doctor
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.The War Doctor.Counters.Time = (absent)
