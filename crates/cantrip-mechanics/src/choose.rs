@@ -214,16 +214,19 @@ pub fn opponent_chooses(g: &mut dyn Game, controller: PlayerId, source: ObjectId
     if cards.len() <= count as usize {
         return Ok(cards);
     }
-    let opponents: Vec<PlayerId> = g.state().opponents(controller).collect();
-    let chooser = match opponents.len() {
-        0 => return Ok(Vec::new()),
-        1 => opponents[0],
-        _ => match player(g, controller, source, opponents, "ChooseRevealedCard", 0)? {
-            Some(chooser) => chooser,
-            None => return Ok(Vec::new()),
-        },
-    };
+    let Some(chooser) = an_opponent_to_choose(g, controller, source)? else { return Ok(Vec::new()) };
     self::cards(g, chooser, source, purpose, cards, count, false)
+}
+
+/// The opponent who makes the choice of "an opponent chooses [cards]", for one who makes several: `controller` says which
+/// (CR 608.2d), asked only when they have more than one; none for a controller with no opponent. `opponent_chooses` asks one choice
+/// of them; Guided Passage's opponent chooses a card of each of three kinds.
+pub fn an_opponent_to_choose(g: &mut dyn Game, controller: PlayerId, source: ObjectId) -> Result<Option<PlayerId>, Suspend> {
+    let opponents: Vec<PlayerId> = g.state().opponents(controller).collect();
+    match opponents.len() {
+        0 | 1 => Ok(opponents.first().copied()),
+        _ => player(g, controller, source, opponents, "ChooseRevealedCard", 0),
+    }
 }
 
 /// "An opponent chooses one of them" (`opponent_chooses`): the one card, taken without asking when it is the only one.
