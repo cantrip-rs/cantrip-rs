@@ -1,0 +1,37 @@
+# Unravel the Aether {1}{G} (CR 701.24a): Bot1 targets its own Mox Emerald (an artifact); Bot1 is the owner, so Bot1 shuffles it into its own library.
+# Bot1 shuffles once, and its library grows from 15 (after the turn-3 draw) to 16 cards.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Unravel the Aether
+Island x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Unravel the Aether.Cast(Bot1.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Emerald = (absent)
+? Bot1.Library.Count = 16
+? Bot1.Shuffles = 1
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Unravel the Aether; Black Lotus
+Bot1.Shuffles = 1
