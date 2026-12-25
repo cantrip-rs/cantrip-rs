@@ -661,6 +661,20 @@ pub fn target_creature_gets_and_gains_lifelink<const P: i32, const T: i32>(g: &m
     target_creature_gets_and_gains(g, item, P, T, Keyword::Lifelink)
 }
 
+/// "Target creature gets +`P`/+`T` and gains reach until end of turn" (CR 611.2a, 702.17): one instruction, the creature being the
+/// ability's first target; nothing if it is no longer a legal target as the spell resolves (CR 608.2b). Gift of Strength (+3/+3),
+/// Shape the Sands (+0/+5), Silk Net and Snare the Skies (+1/+1) print it.
+pub fn target_creature_gets_and_gains_reach<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    target_creature_gets_and_gains(g, item, P, T, Keyword::Reach)
+}
+
+/// "Target creature gets +`P`/+`T` and gains double strike until end of turn" (CR 611.2a, 702.4): one instruction, the creature
+/// being the ability's first target; nothing if it is no longer a legal target as the spell resolves (CR 608.2b). Sangrite Surge
+/// (+3/+3) and Uncaged Fury (+1/+1) print it.
+pub fn target_creature_gets_and_gains_double_strike<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    target_creature_gets_and_gains(g, item, P, T, Keyword::DoubleStrike)
+}
+
 /// "One or two target creatures each get +`P`/+`T` until end of turn" (CR 611.2a): every target still legal as the spell
 /// resolves (CR 608.2b), pumped as one instruction. Appeal to Eirdu (+2/+1), Opera Love Song's mode (+2/+0) and Spiritcall
 /// Enthusiast's Scrollboost (+2/+2) print it.
