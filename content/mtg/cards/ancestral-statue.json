@@ -1,0 +1,8 @@
+{
+  "name": "Ancestral Statue",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, return a nonland permanent you control to its owner's hand."
+}
