@@ -1,0 +1,28 @@
+# "You may reveal the top four cards" (CR 702.60a): Bot1 declines, so the Surging Flame on top is not cast and the library is as it was;
+# it is the card drawn on turn 3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Surging Flame
+Mountain x4
+Surging Flame
+Island x12
+
+[Bot2 Deck]
+Hill Giant
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Surging Flame.Cast(Bot2)
+Bot1.Decline
+[T3 Bot1.Main1]
+? Bot1.Hand = Mountain; Mountain; Mountain; Mountain; Surging Flame
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 12
