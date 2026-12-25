@@ -1,0 +1,13 @@
+{
+  "name": "Rankle and Torbran",
+  "manaCost": "{1}{B}{B}{R}{R}",
+  "type": "Legendary Creature — Faerie Dwarf",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying, first strike, haste\nWhenever Rankle and Torbran deals combat damage to a player or battle, choose any number —\n• Each player creates a Treasure token.\n• Each player sacrifices a creature of their choice.\n• If a source would deal damage to a player or battle this turn, it deals that much damage plus 2 instead.",
+  "keywords": [
+    "Flying",
+    "FirstStrike",
+    "Haste"
+  ]
+}

@@ -1,0 +1,61 @@
+# Rankle and Torbran attacks on T3 and deals 3 combat damage to Bot2. Bot1 chooses only the sacrifice mode: each player sacrifices
+# a creature. Bot1's Rankle is its only creature, so it goes; Bot2 keeps one Memnite. No damage replacement is chosen, so a later
+# Lightning Bolt deals only 3: Bot2 goes 20 to 17 to 14 (14 after the Bolt, not 12).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Rankle and Torbran
+Swamp
+Mountain
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rankle and Torbran.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rankle and Torbran > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 20
+Bot1.Battlefield.Rankle and Torbran = (absent)
+Bot2.Battlefield = Memnite

@@ -1,0 +1,48 @@
+# Rankle and Torbran (3/4, flying, first strike) attacks on T3. Bot2 casts Sea Drake (4/3 flying) on T2 with its Black Lotus (blue),
+# and blocks. First strike deals Rankle's 3 damage first and kills the 3-toughness Drake before it strikes, so Rankle survives with
+# power 3. Without first strike both would deal damage together: the Drake's 4 would kill Rankle (toughness 4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Rankle and Torbran
+Swamp
+Mountain
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Sea Drake
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rankle and Torbran.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Sea Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rankle and Torbran > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Sea Drake > Rankle and Torbran)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rankle and Torbran.Power = 3
+Bot2.Life = 20

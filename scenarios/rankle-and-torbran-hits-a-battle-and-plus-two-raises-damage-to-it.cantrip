@@ -1,0 +1,51 @@
+# On turn 3 Bot1 casts Invasion of Tarkir (defense 5, protected by Bot2; it deals 2 to Bot2) and Rankle and Torbran attacks the Siege: 3 combat
+# damage "to a battle" triggers it, and Bot1 chooses the "plus 2" mode. Geistflame's 1 damage to the Siege is then 3, which defeats it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Rankle and Torbran
+Swamp
+Mountain
+Invasion of Tarkir
+Geistflame
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rankle and Torbran.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Tarkir.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Attack(Rankle and Torbran > Bot1.Battlefield.Invasion of Tarkir)
+Bot1.Modes(3)
+
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Invasion of Tarkir.Counters.Defense = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Geistflame.Cast(Bot1.Battlefield.Invasion of Tarkir)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Invasion of Tarkir = (absent)
+Bot2.Life = 18

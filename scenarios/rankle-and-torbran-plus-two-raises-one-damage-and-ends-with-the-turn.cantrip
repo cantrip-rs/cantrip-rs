@@ -1,0 +1,48 @@
+# Rankle and Torbran hits on turn 3 (Bot2 20 to 17) and Bot1 chooses the "plus 2" mode. Geistflame, 1 damage
+# to Bot2, deals 3 (17 to 14). A second Geistflame does the same on turn 5 and deals 1 (14 to 13): "this turn" is over.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Rankle and Torbran
+Swamp
+Geistflame
+Geistflame
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rankle and Torbran.Cast
+
+[T3 Bot1.Main1]
+Bot1.Attack(Rankle and Torbran > Bot2)
+Bot1.Modes(3)
+
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Geistflame#1.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Geistflame.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
