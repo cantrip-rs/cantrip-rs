@@ -1,0 +1,8 @@
+{
+  "name": "Arcbound Slith",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Slith",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\nModular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)"
+}

@@ -1,0 +1,51 @@
+# Arcbound Slith gets a +1/+1 counter as it deals combat damage to a player on turn 3. On turn 5 Bot2's Ornithopter blocks it: combat damage to
+# a creature gives no counter.
+[Bot1 Deck]
+Ancient Tomb
+Sol Ring
+Mox Jet
+Mox Ruby
+Mox Pearl
+Arcbound Slith
+Memnite
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Swamp x12
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcbound Slith.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arcbound Slith > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Arcbound Slith.Counters.PlusOnePlusOne = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Arcbound Slith > Bot2)
+Bot2.Block(Ornithopter > Arcbound Slith)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Arcbound Slith.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Arcbound Slith.Power = 2
