@@ -2496,6 +2496,10 @@ pub trait Game: Query {
     /// untap step, and is tapped as it does if `tapped` ("tap that creature as it phases in this way"). Nothing if `source`
     /// has already left (CR 610.4b).
     fn phase_out_until_leaves(&mut self, permanent: ObjectId, source: ObjectId, tapped: bool);
+    /// "[These permanents] phase out until [source] leaves the battlefield" (CR 610.4), all at once (CR 702.26b): `phase_out_until_leaves`
+    /// for several, none tapped as it returns. Those of `permanents` that phased out this way, also one that went only with what it is
+    /// attached to (CR 702.26h); none if `source` has already left (CR 610.4b).
+    fn phase_out_all_until_leaves(&mut self, permanents: &[ObjectId], source: ObjectId) -> Vec<ObjectId>;
     /// `player` unlocks a door of a Room (CR 709.5f): the permanent is given that half's unlocked designation, which
     /// triggers "when you unlock this door" (CR 709.5h). `door` is `DOOR_LEFT` or `DOOR_RIGHT`. Nothing if the permanent is
     /// not a Room on the battlefield or the door is already unlocked.

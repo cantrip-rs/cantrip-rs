@@ -4168,6 +4168,10 @@ impl cantrip_api::Game for Cx<'_> {
         self.instruction(|cx| phasing::phase_out(cx, &[permanent], Some(source), tapped), |_| true);
     }
 
+    fn phase_out_all_until_leaves(&mut self, permanents: &[ObjectId], source: ObjectId) -> Vec<ObjectId> {
+        phasing::phase_out_all_until_leaves(self, permanents, source)
+    }
+
     fn unlock_door(&mut self, permanent: ObjectId, door: u8, player: PlayerId) {
         ops::unlock_door(self, permanent, door, player);
     }
