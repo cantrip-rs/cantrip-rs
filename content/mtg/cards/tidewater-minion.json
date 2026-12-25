@@ -1,0 +1,11 @@
+{
+  "name": "Tidewater Minion",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Elemental Minion",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Defender (This creature can't attack.)\n{4}: This creature loses defender until end of turn.\n{T}: Untap target permanent.",
+  "keywords": [
+    "Defender"
+  ]
+}

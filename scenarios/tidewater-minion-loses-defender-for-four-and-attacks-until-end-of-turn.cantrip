@@ -1,0 +1,61 @@
+# Tidewater Minion ({4}: this creature loses defender until end of turn). Turn 1 Bot1 casts it for {3}{U}{U} with Mox Sapphire, an Island, Mox Pearl, Mox Jet
+# and Mox Ruby. On turn 3 it has defender and cannot attack (refused); after paying {4} with four sources (pool empty) it has no keywords and attacks for 4 (Bot2 at 16).
+# On turn 5 defender is back, so the attack by Tidewater Minion is refused alongside Memnite (a second attacker, CR 508.1d), and Memnite deals 1 (Bot2 at 15).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Tidewater Minion
+Memnite
+Island x10
+
+[Bot2 Deck]
+Plains x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Tidewater Minion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Tidewater Minion.Keywords = Defender
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Tidewater Minion.Activate(Ability: #1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tidewater Minion.Keywords = (absent)
+Bot1.Attack(Tidewater Minion > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Tidewater Minion.Keywords = Defender
+! Bot1.Attack(Tidewater Minion > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot1.Battlefield.Tidewater Minion.Keywords = Defender
