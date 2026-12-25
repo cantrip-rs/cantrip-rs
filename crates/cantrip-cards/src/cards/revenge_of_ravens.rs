@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 /// "That creature's controller loses 1 life and you gain 1 life" (CR 119.3, 608.2c): the creature's controller as the ability
 /// resolves, or its last one if it has gone (CR 608.2h). The gain does not depend on the loss.
 fn its_controller_loses_1_life_and_you_gain_1(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::subjects_controller_loses_life::<1>(g, item)?;
+    effects::lose_life_subject_controller::<1>(g, item)?;
     g.gain_life(item.controller, 1);
     Ok(())
 }

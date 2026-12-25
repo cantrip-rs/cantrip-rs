@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         triggers::CREATURE_ATTACKS_YOU,
-        effects::subjects_controller_loses_life::<1>,
+        effects::lose_life_subject_controller::<1>,
         "Whenever a creature attacks you, its controller loses 1 life.",
     )],
     ..oracle::HISSING_MIASMA

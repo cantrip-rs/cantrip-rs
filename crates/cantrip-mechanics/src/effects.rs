@@ -2729,17 +2729,6 @@ pub fn defending_player_loses_life_you_gain_life<const N: i32>(g: &mut dyn Game,
     Ok(())
 }
 
-/// "That creature's controller loses `N` life", "that spell's controller loses `N` life" (CR 119.3, 608.2h): the controller, as the
-/// ability resolves, of the object the trigger is about (`item.subject`), or its last one if it has gone. Blood Reckoning and Hissing
-/// Miasma (1, of the attacking creature) and Forsaken Wastes (5, of a spell) print it.
-pub fn subjects_controller_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Target::Object(subject) = item.subject {
-        let controller = g.controller(subject);
-        g.lose_life(controller, N);
-    }
-    Ok(())
-}
-
 /// "[This source] deals `n` damage to each opponent" (CR 120.3, 102.2): one damage event for each opponent still in the game,
 /// dealt together (CR 120.2), by the resolving object as it last was if it has left (CR 113.7a). Chandra, Torch of Defiance,
 /// Eye of Jace, Fiery Confluence, Impact Tremors, Warleader's Call, Vivi Ornitier, Gau, Keral Keep Disciples, Voldaren
@@ -2842,9 +2831,10 @@ pub fn damage_subject_controller<const N: u32>(g: &mut dyn Game, item: &StackIte
     ping_subject_controller::<N>(g, item)
 }
 
-/// "Its controller loses N life" (CR 119.3), the controller of the permanent a trigger fired about (its subject), as it
-/// was when the ability resolves or last existed if it has left the battlefield (CR 608.2h). Contaminated Ground,
-/// Corrupted Roots and Pooling Venom print it (2).
+/// "Its controller loses N life", "that creature's controller", "that spell's controller" (CR 119.3): the controller of the
+/// permanent or spell a trigger fired about (its subject), as the ability resolves, or its last one if it has gone (CR
+/// 608.2h). Contaminated Ground, Corrupted Roots and Pooling Venom (2), Blood Reckoning, Hissing Miasma and Revenge of Ravens
+/// (1, of the attacking creature) and Forsaken Wastes (5, of a spell) print it.
 pub fn lose_life_subject_controller<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(subject) = item.subject.object() {
         g.lose_life(g.controller(subject), N);
