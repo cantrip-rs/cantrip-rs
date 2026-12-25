@@ -1,0 +1,52 @@
+# Ronom Hulk blocks Icehide Troll (2/3, snow) and kills it; the damage the Troll would deal to it is prevented (CR 702.16e).
+
+[Bot1 Deck]
+Ronom Hulk
+Gleemox x5
+Island
+Island x4
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Icehide Troll
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Ronom Hulk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Icehide Troll.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+[T4 Bot2.Main1]
+Bot2.Attack(Icehide Troll > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Ronom Hulk > Icehide Troll)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Icehide Troll
+Bot1.Battlefield.Ronom Hulk.Damage = 0
+Bot1.Life = 20

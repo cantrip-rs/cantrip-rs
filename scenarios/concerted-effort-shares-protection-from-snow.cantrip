@@ -1,0 +1,66 @@
+# Concerted Effort shares protection of any quality (CR 702.16a), Ronom Hulk's from snow too: at the beginning of Bot2's upkeep
+# Memnite gains it. Bot2's Tundra Fumarole, a snow sorcery, can't target Memnite; Lightning Bolt, which isn't snow, can.
+
+[Bot1 Deck]
+Ronom Hulk
+Gleemox x5
+Concerted Effort
+Memnite
+Island x4
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Tundra Fumarole
+Lightning Bolt
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Ronom Hulk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Concerted Effort.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.ProtectionFromSnow = (absent)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.ProtectionFromSnow = true
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Hand.Tundra Fumarole.Cast(Bot1.Battlefield.Memnite)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Ronom Hulk.ProtectionFromSnow = true
