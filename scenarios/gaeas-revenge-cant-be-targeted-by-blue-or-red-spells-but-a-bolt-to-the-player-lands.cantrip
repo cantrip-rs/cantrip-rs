@@ -1,0 +1,47 @@
+# Gaea's Revenge: "This creature can't be the target of nongreen spells or abilities from nongreen sources." (CR 101.2). On turn 2 Bot2's
+# blue Unsummon is refused on it; on turn 4 Bot2's red Lightning Bolt is refused on it too, while the same Bolt aimed at Bot1 (the player)
+# is offered and lands: Bot1 goes to 17.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Forest
+Gaea's Revenge
+Forest x20
+[Bot2 Deck]
+Island
+Mountain
+Unsummon
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gaea's Revenge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Gaea's Revenge)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gaea's Revenge)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Gaea's Revenge.Damage = 0

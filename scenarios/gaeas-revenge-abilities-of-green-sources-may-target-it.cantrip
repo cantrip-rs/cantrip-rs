@@ -1,0 +1,68 @@
+# Gaea's Revenge can't be the target of "abilities from nongreen sources" (CR 101.2). Neither Bot2's red Prodigal Pyromancer nor its
+# Pyrite Spellbomb, a colorless artifact and so nongreen (CR 105.2c), can target it; both can target Bot1. Bot2's green Quirion Ranger
+# can target it, and untaps the Revenge, tapped since its attack on turn 3.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Gaea's Revenge
+Forest x20
+[Bot2 Deck]
+Forest
+Black Lotus
+Prodigal Pyromancer
+Quirion Ranger
+Mox Ruby
+Mox Ruby
+Pyrite Spellbomb
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gaea's Revenge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Prodigal Pyromancer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Quirion Ranger.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gaea's Revenge > Bot2)
+Bot2.Block()
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Gaea's Revenge.Tapped = true
+! Bot2.Battlefield.Prodigal Pyromancer.Activate(Bot1.Battlefield.Gaea's Revenge)
+Bot2.Battlefield.Prodigal Pyromancer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyrite Spellbomb.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Pyrite Spellbomb.Activate(Bot1.Battlefield.Gaea's Revenge; Ability: damage)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Pyrite Spellbomb.Activate(Bot1; Ability: damage)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Quirion Ranger.Activate(Bot1.Battlefield.Gaea's Revenge)
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Gaea's Revenge.Tapped = false
+Bot1.Life = 17
+Bot2.Life = 12
