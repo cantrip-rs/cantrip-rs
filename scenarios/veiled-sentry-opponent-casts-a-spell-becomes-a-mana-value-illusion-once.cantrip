@@ -1,0 +1,62 @@
+# Veiled Sentry: "When an opponent casts a spell, if this permanent is an enchantment, it becomes an Illusion creature with power and
+# toughness each equal to that spell's mana value." Bot1 casts it on turn 1. Bot2 casts Llanowar Elves (mana value 1) on turn 2, so it
+# becomes a 1/1 Illusion for good. Bot2 casts Grizzly Bears (mana value 2) on turn 4: the Sentry is no longer an enchantment, so the
+# trigger does not fire again and it stays 1/1.
+
+[Bot1 Deck]
+Island
+Island
+Veiled Sentry
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Veiled Sentry.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Veiled Sentry.Types = Enchantment
+? Bot1.Battlefield.Veiled Sentry.Power = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Veiled Sentry.Power = 1
+? Bot1.Battlefield.Veiled Sentry.Toughness = 1
+? Bot1.Battlefield.Veiled Sentry.Subtypes = Illusion
+? Bot1.Battlefield.Veiled Sentry.Types = Creature
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Veiled Sentry.Power = 1
+? Bot1.Battlefield.Veiled Sentry.Toughness = 1
+? Bot1.Battlefield.Veiled Sentry.Types = Creature
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Veiled Sentry.Power = 1
+Bot1.Battlefield.Veiled Sentry.Types = Creature

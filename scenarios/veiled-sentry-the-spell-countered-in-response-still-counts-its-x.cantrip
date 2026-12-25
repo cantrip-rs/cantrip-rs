@@ -1,0 +1,64 @@
+# Veiled Sentry: "power and toughness each equal to that spell's mana value". Bot2 casts Earthquake with X = 3 and Bot1 counters it
+# with the trigger waiting. The Earthquake is gone from the stack as the trigger resolves, so its mana value is what it last was
+# there (CR 608.2h), the chosen X counted (CR 202.3e): 3 + 1 = 4. In the graveyard the card's mana value is 1.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Veiled Sentry
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Ruby
+Earthquake
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Veiled Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Earthquake.Cast(X: 3)
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Counterspell.Cast(Stack.Earthquake)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Earthquake
+? Bot1.Battlefield.Veiled Sentry.Types = Enchantment
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Veiled Sentry.Types = Creature
+Bot1.Battlefield.Veiled Sentry.Power = 4
+Bot1.Battlefield.Veiled Sentry.Toughness = 4

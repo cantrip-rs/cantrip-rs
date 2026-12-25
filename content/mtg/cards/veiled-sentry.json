@@ -1,0 +1,6 @@
+{
+  "name": "Veiled Sentry",
+  "manaCost": "{U}",
+  "type": "Enchantment",
+  "oracleText": "When an opponent casts a spell, if this permanent is an enchantment, it becomes an Illusion creature with power and toughness each equal to that spell's mana value."
+}
