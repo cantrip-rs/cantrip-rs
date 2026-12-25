@@ -1,0 +1,55 @@
+# "Target spell or ability that targets only this creature" (CR 115.9c): on turn 4 Shatter aimed at Bot1's Mox Pearl targets another
+# permanent, and Forked Bolt aimed at Silver Wyvern and Bot1 targets the Wyvern but not only it. The ability is refused for both,
+# with a creature there for either to be moved to.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Silver Wyvern
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Shatter
+Forked Bolt
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silver Wyvern.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Pearl)
+Bot2.Pass
+! Bot1.Battlefield.Silver Wyvern.Activate(Stack.Shatter)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Forked Bolt.Cast
+Bot2.Divide(Bot1.Battlefield.Silver Wyvern: 1; Bot1: 1)
+Bot2.Pass
+! Bot1.Battlefield.Silver Wyvern.Activate(Stack.Forked Bolt)
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Graveyard = Mox Pearl; Black Lotus
+Bot1.Battlefield.Silver Wyvern.Damage = 1
+Bot1.Life = 19
