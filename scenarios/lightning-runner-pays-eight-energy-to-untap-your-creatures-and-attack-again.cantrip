@@ -1,0 +1,62 @@
+# Lightning Runner gets two energy each time it attacks (CR 107.14). With two, four and six its controller is asked nothing; on turn 7
+# the two just got make eight, which Bot1 pays: Lightning Runner and Memnite untap and a combat phase is added, in which they attack
+# again for two more energy. 2 double strike damage a combat, and 1 from Memnite twice.
+
+[Life]
+Bot2: 40
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Lightning Runner
+Memnite
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lightning Runner.Cast
+Bot1.Attack(Lightning Runner)
+[T1 Bot1.Main2]
+? Bot1.Energy = 2
+? Bot2.Life = 36
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lightning Runner)
+[T5 Bot1.DeclareAttackers]
+? Bot1.Energy = 4
+Bot1.Attack(Lightning Runner)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Energy = 6
+? Stack.Count = 0
+[T7 Bot1.DeclareAttackers]
+? Bot2.Life = 28
+Bot1.Attack(Lightning Runner; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 8
+Bot1.Accept
+? Bot1.Energy = 0
+? Bot1.Battlefield.Lightning Runner.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Attack(Lightning Runner; Memnite)
+? Bot2.Life = 23
+[T7 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Turn = 7
+Bot2.Life = 18
+Bot1.Energy = 2
