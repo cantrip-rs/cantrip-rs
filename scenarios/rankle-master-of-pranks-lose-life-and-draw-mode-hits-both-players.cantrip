@@ -1,0 +1,33 @@
+# Rankle, Master of Pranks hits Bot2 for 3 on turn one. Its trigger chooses only the second mode, "each player loses 1 life and draws a card":
+# Bot2 goes 20 to 17 from combat, then to 16 from the mode, and draws (7 to 8 cards); Bot1 loses 1 (20 to 19) and draws (4 to 5 cards).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Rankle, Master of Pranks
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rankle, Master of Pranks.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Rankle, Master of Pranks > Bot2)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 19
+Bot2.Hand.Count = 8
+Bot1.Hand.Count = 5

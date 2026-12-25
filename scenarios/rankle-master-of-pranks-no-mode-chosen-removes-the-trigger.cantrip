@@ -1,0 +1,44 @@
+# Rankle, Master of Pranks (3/3 flying, haste) attacks alone on T3; Bot2's Memnite has no flying, so it may not block Rankle (refused).
+# Bot1 chooses no mode ("choose any number" allows none): the trigger does nothing, Bot2 goes 20 to 17 and Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Rankle, Master of Pranks
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rankle, Master of Pranks.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rankle, Master of Pranks > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Rankle, Master of Pranks)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Count: 0)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Rankle, Master of Pranks.Power = 3
