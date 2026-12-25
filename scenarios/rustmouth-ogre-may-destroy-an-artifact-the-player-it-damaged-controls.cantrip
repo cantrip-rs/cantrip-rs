@@ -1,0 +1,69 @@
+# Rustmouth Ogre ({4}{R}{R}, 5/4): "Whenever this creature deals combat damage to a player, you may destroy target artifact that
+# player controls." Bot1 casts it on turn 3 with a Mountain, Mox Ruby and four other Moxen. Bot2 controls a Forest, a Llanowar
+# Elves, a Mox Pearl and a Sol Ring. Turn 5 the Ogre connects: the Forest, the Elves and Bot1's own Mox Jet are refused as
+# targets, Sol Ring is accepted and destroyed. Bot2 takes 5 (20 to 15). The Mox Pearl, never targeted, survives.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Rustmouth Ogre
+Mountain x16
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Llanowar Elves
+Sol Ring
+Forest x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rustmouth Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Rustmouth Ogre > Bot2)
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Accept
+? Bot2.Battlefield = Forest; Llanowar Elves; Mox Pearl
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard = Sol Ring
+Bot2.Battlefield = Forest; Llanowar Elves; Mox Pearl
