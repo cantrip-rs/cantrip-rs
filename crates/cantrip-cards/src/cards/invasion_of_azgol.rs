@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, sacrifice_chosen, targets, triggers};
+use cantrip_mechanics::{effects, history, sacrifice_chosen, targets, triggers};
 use cantrip_oracle as oracle;
 
 fn creature_or_planeswalker(chars: &Chars) -> bool {
@@ -19,8 +19,7 @@ fn sacrifice_and_lose_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
 /// asked only as the ability resolves, the "if" not following the trigger event (CR 603.4). Any player's permanent, a token
 /// too (CR 111.7).
 fn counter_if_a_permanent_was_put_into_a_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let query = EventQuery::kind(EventMask::ZONE_CHANGE).from(ZoneKind::Battlefield).to(ZoneKind::Graveyard).this_turn();
-    if g.history().any(query) { effects::plus_one_counter_on_this(g, item) } else { Ok(()) }
+    if history::permanents_put_into_a_graveyard_this_turn(g) > 0 { effects::plus_one_counter_on_this(g, item) } else { Ok(()) }
 }
 
 pub static BACK: CardDef = CardDef {
