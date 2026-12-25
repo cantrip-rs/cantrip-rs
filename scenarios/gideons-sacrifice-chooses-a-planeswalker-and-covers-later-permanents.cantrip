@@ -1,0 +1,76 @@
+# Gideon's Sacrifice may choose a planeswalker, and its effect reads "you and permanents you control" as damage would be
+# dealt (CR 614.9), so it covers a creature that arrives later that turn. On turn 3 Bot1 chooses Gideon of the Trials
+# (loyalty 3) and casts Memnite. Bot2's Shock at the Memnite takes 2 loyalty from Gideon (CR 120.3c), and Shock at Bot1
+# its last. On Bot2's turn a third Shock is dealt to Bot1.
+
+[Bot1 Deck]
+Mox Pearl x4
+Gideon of the Trials
+Gideon's Sacrifice
+Memnite
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x3
+Shock x3
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gideon of the Trials.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gideon's Sacrifice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gideon of the Trials)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Gideon of the Trials.Counters.Loyalty = 1
+? Bot1.Battlefield.Memnite.Damage = 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard = Gideon of the Trials; Gideon's Sacrifice
