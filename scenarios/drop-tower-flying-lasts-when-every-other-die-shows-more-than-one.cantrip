@@ -1,0 +1,42 @@
+# "Or until any player rolls a 1": Chaos Dragon has each player roll a die, a 15 and a 2. Neither is a 1, so the Attendant
+# has flying still in the second main phase.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Black Lotus
+Chaos Dragon
+Drop Tower
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2; 15; 2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chaos Dragon.Cast
+[T3 Bot1.BeginCombat]
+? Stack = Chaos Dragon
+? Bot1.Battlefield.Deadbeat Attendant.Keywords = Flying
+[T3 Bot1.Main2]
+? Bot2.DiceRolled = d20: 2
+? Bot1.Battlefield.Deadbeat Attendant.Keywords = Flying
+
+[Expect]
+Turn = 3
+Bot1.DiceRolled = d6: 2; d20: 15
