@@ -1,0 +1,6 @@
+{
+  "name": "Mnemonic Nexus",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Each player shuffles their graveyard into their library."
+}

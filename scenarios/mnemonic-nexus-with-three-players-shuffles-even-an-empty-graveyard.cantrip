@@ -1,0 +1,58 @@
+# Mnemonic Nexus with three players: "Each player shuffles their graveyard into their library" (CR 101.4, 701.24c). Bot2's two milled cards go back
+# into Bot2's library; Bot3's graveyard is empty and Bot3 still shuffles; Bot1's Black Lotus and Thought Scour go in, and the Nexus itself stays,
+# as it is still on the stack while it resolves.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Thought Scour
+Mnemonic Nexus
+Forest x12
+
+[Bot2 Deck]
+Island x7
+Sol Ring
+Memnite
+Island x5
+
+[Bot3 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Library.Count = 5
+? Bot1.Library.Count = 8
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mnemonic Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Mnemonic Nexus
+Bot2.Graveyard.Count = 0
+Bot1.Library.Count = 10
+Bot2.Library.Count = 7
+Bot3.Library.Count = 5
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1
+Bot3.Shuffles = 1
