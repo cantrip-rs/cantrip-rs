@@ -1,0 +1,58 @@
+# Steel Leaf Paladin {4}{G}{W}: "When this creature enters, return a green or white creature you control to its owner's hand"
+# (CR 603.2, 608.2d); First strike (CR 702.7). Six mana on turn 3: Black Lotus (three green), Mox Emerald, Mox Pearl and Mox
+# Sapphire. Savannah Lions ({W}) is returned; Ornithopter ({0}, colorless) is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Ornithopter
+Steel Leaf Paladin
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Steel Leaf Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Savannah Lions)
+
+[Expect]
+Bot1.Hand.Savannah Lions.Power = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Steel Leaf Paladin.Power = 4
+Bot1.Battlefield.Steel Leaf Paladin.Keywords = FirstStrike

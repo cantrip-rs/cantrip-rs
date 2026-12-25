@@ -1,0 +1,52 @@
+# Steel Leaf Paladin {4}{G}{W}: "return a green or white creature you control to its owner's hand". The blue Cloud Sprite and Bot2's
+# white Savannah Lions are refused; the green Norwood Ranger returns (CR 105.2, 608.2d). On turn 5 the Lions block the attacking Paladin
+# and die to its first strike before they deal damage (CR 702.7b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Norwood Ranger
+Cloud Sprite
+Steel Leaf Paladin
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Norwood Ranger.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Steel Leaf Paladin.Cast
+! Bot1.Choose()
+! Bot1.Choose(Cloud Sprite)
+! Bot1.Choose(Bot2.Battlefield.Savannah Lions)
+Bot1.Choose(Norwood Ranger)
+? Bot1.Hand.Norwood Ranger.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Steel Leaf Paladin > Bot2)
+Bot2.Block(Savannah Lions > Steel Leaf Paladin)
+[T5 Bot1.Main2]
+? Bot2.Graveyard = Savannah Lions
+? Bot1.Battlefield.Steel Leaf Paladin.Damage = 0
+
+[Expect]
+Bot1.Battlefield.Cloud Sprite.Power = 1
