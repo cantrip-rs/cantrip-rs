@@ -1,0 +1,6 @@
+{
+  "name": "Rush of Adrenaline",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +2/+1 and gains trample until end of turn."
+}
