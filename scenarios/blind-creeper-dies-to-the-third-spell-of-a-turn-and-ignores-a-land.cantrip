@@ -1,0 +1,58 @@
+# Blind Creeper (3/3): "Whenever a player casts a spell, this creature gets -1/-1 until end of turn." A land is played, not cast (CR
+# 305.1), and does not trigger it. Three Memnites do: 2/2, 1/1, and then 0/0, so it is put into its owner's graveyard (CR 704.5f)
+# before the third Memnite resolves.
+
+[Bot1 Deck]
+Gleemox x2
+Blind Creeper
+Memnite x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Blind Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Blind Creeper.Power = 3
+? Bot1.Battlefield.Blind Creeper.Toughness = 3
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blind Creeper.Power = 2
+? Bot1.Battlefield.Blind Creeper.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blind Creeper.Power = 1
+? Bot1.Battlefield.Blind Creeper.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Blind Creeper
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Blind Creeper
+Stack.Count = 0
