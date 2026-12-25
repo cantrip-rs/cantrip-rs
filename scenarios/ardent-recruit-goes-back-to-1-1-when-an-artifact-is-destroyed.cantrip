@@ -1,0 +1,50 @@
+# Ardent Recruit (1/1, metalcraft: +2/+2 while its controller controls three or more artifacts). Bot1 has three artifacts and a
+# 3/3 Recruit on turn 3; on turn 5 Gleeful Demolition destroys Bot1's Sol Ring, leaving two, and the Recruit is 1/1 again.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Ardent Recruit
+Gleeful Demolition
+Plains
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Mox Jet
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ardent Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ardent Recruit.Power = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Gleeful Demolition.Cast(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ardent Recruit.Power = 1
+? Bot1.Battlefield.Ardent Recruit.Toughness = 1
+
+[Expect]
+Turn = 5
