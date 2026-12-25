@@ -1,0 +1,36 @@
+# Stolen Vitality {1}{R}: target creature gets +3/+1, and if it is your turn it gains trample, otherwise first strike (CR 702.19a, 702.7a).
+# On Bot1's turn the Memnite becomes 4/2 with trample; next turn it is back to 1/1 with no keyword.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Stolen Vitality
+Mountain x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Stolen Vitality.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Keywords = Trample
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Toughness = 1
