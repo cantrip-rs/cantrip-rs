@@ -1,0 +1,70 @@
+# Ivory Gargoyle: "When this creature dies, return it to the battlefield under its owner's control at the beginning of the next
+# end step and you skip your next draw step." Bot2 Bolts it on turn 2. It is back after turn 2's end step (CR 603.7a), and Bot1's
+# draw step of turn 3 is skipped (CR 614.10), the one of turn 5 is not. The Gargoyle flies (CR 702.9b): on turn 3 Bot2's
+# Memnite can't block it, though its Ornithopter could, and it deals 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Ivory Gargoyle
+Plains
+Plains
+Plains
+Island
+Swamp
+Plains x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ivory Gargoyle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ivory Gargoyle)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot1.Graveyard = Ivory Gargoyle; Black Lotus
+? Bot1.DrawStepsToSkip = 1
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Black Lotus
+? Bot1.Hand = Plains; Plains; Plains
+? Bot1.Library.Top = Island
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ivory Gargoyle > Bot2)
+! Bot2.Block(Memnite > Ivory Gargoyle)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+? Bot1.Hand = Plains; Plains; Plains; Island
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ivory Gargoyle.Keywords = Flying
+Bot1.Battlefield.Ivory Gargoyle.Toughness = 2
