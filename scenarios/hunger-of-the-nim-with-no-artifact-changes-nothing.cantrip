@@ -1,0 +1,43 @@
+# Hunger of the Nim on Bot1's own Walking Corpse (2/2, no artifact). On turn 5 Bot1 controls no artifact and the Corpse stays 2/2.
+# On turn 7 it controls one, Ornithopter, and the Corpse is 3/2: only its power grows.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Walking Corpse
+Hunger of the Nim
+Hunger of the Nim
+Ornithopter
+Swamp x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Walking Corpse.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Hunger of the Nim.Cast(Bot1.Battlefield.Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Hunger of the Nim
+? Bot1.Battlefield.Walking Corpse.Power = 2
+? Bot1.Battlefield.Walking Corpse.Toughness = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Hunger of the Nim.Cast(Bot1.Battlefield.Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Corpse.Power = 3
+Bot1.Battlefield.Walking Corpse.Toughness = 2
