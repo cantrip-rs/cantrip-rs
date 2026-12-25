@@ -1,0 +1,40 @@
+# Curse of Inertia (CR 603.3d, 603.5): "may tap or untap target permanent of their choice." Bot1 casts the Curse on Bot2
+# on turn 3 and attacks Bot2 with Elvish Mystic. Bot1 targets Bot2's Island, then chooses Do nothing as the ability resolves: the Island stays untapped, and Bot2
+# takes 1 from the Mystic.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Elvish Mystic
+Curse of Inertia
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Inertia.Cast(Bot2)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Mystic > Bot2)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Modes(Do nothing)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Island.Tapped = false

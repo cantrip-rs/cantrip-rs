@@ -1,0 +1,41 @@
+# Curse of Inertia (CR 603.3d, 701.26b): "that attacking player may tap or untap target permanent of their choice". Bot1
+# pays for the Curse with all three of its Moxes on turn 3, so they are tapped; attacking Bot2 with Elvish Mystic, Bot1 chooses its own
+# tapped Mox Sapphire and untaps it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Elvish Mystic
+Curse of Inertia
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Inertia.Cast(Bot2)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Mystic > Bot2)
+Bot1.Target(Mox Sapphire)
+Bot1.Modes(Untap)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = true

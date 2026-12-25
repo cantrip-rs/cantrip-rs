@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Inertia",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nWhenever a player attacks enchanted player with one or more creatures, that attacking player may tap or untap target permanent of their choice."
+}

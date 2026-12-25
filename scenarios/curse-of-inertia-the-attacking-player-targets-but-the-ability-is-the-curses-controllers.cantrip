@@ -1,0 +1,59 @@
+# Curse of Inertia (CR 603.3d, 702.11b): the attacking player chooses the target, but the ability is controlled by the Curse's
+# controller. Bot1's Curse is on Bot2, and Bot1 and Bot3 each have a Troll Ascetic, which has hexproof. When Bot3's Troll attacks Bot2
+# on turn 6, Bot3's own Troll is no legal target, for the ability is an opponent's; Bot1's is, and Bot3 taps it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Curse of Inertia
+Troll Ascetic
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Emerald
+Mox Pearl
+Troll Ascetic
+Forest x15
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Curse of Inertia.Cast(Bot2)
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Battlefield.Forest.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Troll Ascetic.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Troll Ascetic.Cast
+[T6 Bot3.DeclareAttackers]
+Bot3.Attack(Troll Ascetic > Bot2)
+! Bot3.Target(Bot3.Battlefield.Troll Ascetic)
+Bot3.Target(Bot1.Battlefield.Troll Ascetic)
+Bot3.Modes(Tap)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Troll Ascetic.Tapped = true
