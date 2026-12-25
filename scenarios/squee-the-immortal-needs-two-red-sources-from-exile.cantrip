@@ -1,0 +1,54 @@
+# Squee, the Immortal {1}{R}{R}: Legendary Creature — Goblin 2/1. You may cast this card from your graveyard or from exile. Shows: Bot2's
+# Swords to Plowshares exiles Squee on turn 2. On turn 3 Bot1 spends its Mox Ruby on Lightning Bolt, then the Mountain (R), Mox Sapphire and
+# Island (U) and Mox Jet (B) make four mana with one red, so {R}{R} is short by one red and Squee's cast from exile is refused. Any-type mana
+# would pay it, so the refusal shows the colour rule for the exile permission. Its counterpart is
+# squee-the-immortal-is-cast-from-exile-after-swords, which casts it with two red sources.
+
+[Bot1 Deck]
+Squee, the Immortal
+Mox Ruby
+Mox Jet
+Mountain
+Mox Sapphire
+Lightning Bolt
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Squee, the Immortal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Squee, the Immortal)
+Bot2.Pass
+Bot1.Pass
+? Exile = Squee, the Immortal
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Exile.Squee, the Immortal.Cast(Mana: short)
+
+[Expect]
+Exile = Squee, the Immortal
+Bot2.Life = 17

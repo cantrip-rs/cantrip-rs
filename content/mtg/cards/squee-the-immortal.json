@@ -1,0 +1,8 @@
+{
+  "name": "Squee, the Immortal",
+  "manaCost": "{1}{R}{R}",
+  "type": "Legendary Creature — Goblin",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "You may cast this card from your graveyard or from exile."
+}
