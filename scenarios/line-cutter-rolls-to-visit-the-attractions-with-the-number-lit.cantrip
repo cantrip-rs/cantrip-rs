@@ -1,0 +1,55 @@
+# "When this creature enters, roll to visit your Attractions" (CR 701.52a): one die for all of them. The 3 is lit up on
+# Kiddie Coaster but not on Concession Stand, so only the Coaster's visit ability triggers and Line Cutter, a 3/4, is 4/4
+# until end of turn. No main phase roll is made this turn: there was no Attraction as it began.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Step Right Up
+Black Lotus
+Mox Jet
+Line Cutter
+Concession Stand
+Kiddie Coaster
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Step Right Up.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Line Cutter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack = Line Cutter
+? Bot1.DiceRolled = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.DiceRolled = d6: 3
+? Stack = Kiddie Coaster
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Line Cutter.Power = 4
+? Bot1.Battlefield.Line Cutter.Toughness = 4
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Count = 5

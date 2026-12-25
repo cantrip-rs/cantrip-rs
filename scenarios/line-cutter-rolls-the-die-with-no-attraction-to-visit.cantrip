@@ -1,0 +1,35 @@
+# Rolling to visit is an instruction to roll a die (CR 701.52a), followed though Bot1 controls no Attraction: the 2 is
+# rolled, and Concession Stand, still in the Attraction deck, is not visited.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Line Cutter
+Concession Stand
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Line Cutter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.DiceRolled = d6: 2
+Bot1.Battlefield = Mox Jet; Line Cutter
+Bot1.AttractionDeck = Concession Stand

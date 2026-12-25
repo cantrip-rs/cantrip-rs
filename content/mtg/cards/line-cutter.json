@@ -1,0 +1,8 @@
+{
+  "name": "Line Cutter",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Rogue Guest",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, roll to visit your Attractions."
+}
