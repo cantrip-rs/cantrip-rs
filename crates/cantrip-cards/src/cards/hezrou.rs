@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects::pump_creatures_where, rampage};
+use cantrip_mechanics::{effects::pump_creatures_where, triggers};
 use cantrip_oracle as oracle;
 
 /// "Each creature that blocked this turn gets -1/-1 until end of turn." (CR 509.1g, 611.2c): asked of the turn's history, so a creature
@@ -30,7 +30,7 @@ fn each_blocking_creature_gets_minus_one(g: &mut dyn Game, item: &StackItem) -> 
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when_asked(EventMask::BECAME_BLOCKED, rampage::creature_you_control_becomes_blocked),
+        when_asked(EventMask::BECAME_BLOCKED, triggers::creature_you_control_becomes_blocked),
         each_blocking_creature_gets_minus_one,
         "Whenever one or more creatures you control become blocked, each blocking creature gets -1/-1 until end of turn.",
     )
