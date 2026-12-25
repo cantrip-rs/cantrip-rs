@@ -1,0 +1,43 @@
+# Dawn Elemental: "Prevent all damage that would be dealt to this creature." (CR 615.1). Bot2's Goblin Piker (2/1) attacks on turn 4 and is
+# blocked by the Elemental (3/3, flying): it takes no damage, and the Piker dies to its 3.
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Dawn Elemental
+Plains x4
+Plains x20
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Dawn Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Goblin Piker > Bot1)
+Bot1.Block(Dawn Elemental > Goblin Piker)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Dawn Elemental.Damage = 0
+Bot2.Graveyard = Goblin Piker
+Bot1.Life = 20
