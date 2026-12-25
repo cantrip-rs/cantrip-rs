@@ -1,0 +1,15 @@
+{
+  "name": "Kitsune Mystic",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Fox Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "At the beginning of the end step, if this creature is enchanted by two or more Auras, flip it.",
+  "flip": {
+    "name": "Autumn-Tail, Kitsune Sage",
+    "type": "Legendary Creature — Fox Wizard",
+    "power": 4,
+    "toughness": 5,
+    "oracleText": "{1}: Attach target Aura attached to a creature to another creature."
+  }
+}
