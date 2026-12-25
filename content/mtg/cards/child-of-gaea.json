@@ -1,0 +1,11 @@
+{
+  "name": "Child of Gaea",
+  "manaCost": "{3}{G}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample\nAt the beginning of your upkeep, sacrifice this creature unless you pay {G}{G}.\n{1}{G}: Regenerate this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}
