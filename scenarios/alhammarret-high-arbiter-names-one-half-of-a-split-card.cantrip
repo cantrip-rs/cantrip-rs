@@ -1,0 +1,48 @@
+# The nonland card Bot1 chooses is Fire // Ice. A split card has two names, and one of them is chosen (CR 201.4b, 709.4a): Fire. Bot2 can't cast Fire, but
+# may cast Ice, which taps Alhammarret.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Alhammarret, High Arbiter
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Fire // Ice
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alhammarret, High Arbiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fire // Ice)
+Bot1.Name(Fire)
+? Bot1.Battlefield.Alhammarret, High Arbiter.ChosenName = Fire
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Fire // Ice.Cast(Ability: Fire)
+Bot2.Hand.Fire // Ice.Cast(Bot1.Battlefield.Alhammarret, High Arbiter; Ability: Ice)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Alhammarret, High Arbiter.Tapped = true
+Bot2.Graveyard = Fire // Ice

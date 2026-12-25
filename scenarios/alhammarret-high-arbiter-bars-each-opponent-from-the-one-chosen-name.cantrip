@@ -1,0 +1,75 @@
+# Alhammarret, High Arbiter, three players: as it enters Bot2 and Bot3 both reveal their hands and Bot1 chooses one name among them, not a land's (CR
+# 614.12a, 201.4). Lightning Bolt, seen in Bot2's hand only, is barred for Bot2 and for Bot3, which draws one later; Shock may be cast, and Bot1 may cast
+# its own Lightning Bolt (CR 101.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Alhammarret, High Arbiter
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Shock
+Mountain
+Island x20
+
+[Bot3 Deck]
+Mox Ruby
+Shock
+Memnite
+Mountain
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alhammarret, High Arbiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Revealed = Mox Ruby; Lightning Bolt; Shock; Mountain; Island; Island; Island
+? Bot3.Revealed = Mox Ruby; Shock; Memnite; Mountain; Island; Island; Island
+! Bot1.Choose(Mountain)
+! Bot1.Choose(Lightning Bolt; Memnite)
+! Bot1.Choose()
+Bot1.Choose(Lightning Bolt)
+? Stack.Count = 0
+? Bot1.Battlefield.Alhammarret, High Arbiter.ChosenName = Lightning Bolt
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot3.Main1]
+? Bot1.Life = 18
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+! Bot3.Hand.Lightning Bolt.Cast(Bot1)
+Bot3.Hand.Shock.Cast(Bot1)
+[T4 Bot1.Main1]
+? Bot1.Life = 16
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17

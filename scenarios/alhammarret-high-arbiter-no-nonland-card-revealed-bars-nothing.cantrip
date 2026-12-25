@@ -1,0 +1,48 @@
+# Bot2 reveals only lands as Alhammarret enters, so no name is chosen, and Alhammarret bars nothing: Bot2 draws Lightning Bolt and casts it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Alhammarret, High Arbiter
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Island
+Island
+Island
+Island
+Island
+Forest
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alhammarret, High Arbiter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = Mountain; Island; Island; Island; Island; Island; Forest
+Bot1.Choose()
+? Bot1.Battlefield.Alhammarret, High Arbiter.ChosenName = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 17
