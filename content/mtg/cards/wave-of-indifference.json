@@ -1,0 +1,6 @@
+{
+  "name": "Wave of Indifference",
+  "manaCost": "{X}{R}",
+  "type": "Sorcery",
+  "oracleText": "X target creatures can't block this turn."
+}
