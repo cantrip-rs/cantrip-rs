@@ -1,0 +1,8 @@
+{
+  "name": "Nulltread Gargantuan",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Beast",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "When this creature enters, put a creature you control on top of its owner's library."
+}
