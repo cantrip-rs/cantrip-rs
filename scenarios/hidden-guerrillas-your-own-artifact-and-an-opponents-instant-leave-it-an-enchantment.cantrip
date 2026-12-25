@@ -1,0 +1,46 @@
+# Hidden Guerrillas: "When an opponent casts an artifact spell". Bot1's own Mox Jet is no opponent's spell, and Bot2's Shock is no artifact
+# spell, so neither triggers it. Bot2's Mox Ruby does, and Hidden Guerrillas becomes a 5/3 Soldier with trample.
+
+[Bot1 Deck]
+Forest
+Hidden Guerrillas
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hidden Guerrillas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hidden Guerrillas.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hidden Guerrillas.Types = Enchantment
+Bot2.Hand.Mox Ruby.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Hidden Guerrillas.Types = Creature
+Bot1.Battlefield.Hidden Guerrillas.Subtypes = Soldier
+Bot1.Battlefield.Hidden Guerrillas.Power = 5
+Bot1.Battlefield.Hidden Guerrillas.Toughness = 3
+Bot1.Battlefield.Hidden Guerrillas.Keywords = Trample

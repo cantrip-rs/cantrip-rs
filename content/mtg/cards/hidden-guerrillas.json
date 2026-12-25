@@ -1,0 +1,6 @@
+{
+  "name": "Hidden Guerrillas",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "When an opponent casts an artifact spell, if this permanent is an enchantment, it becomes a 5/3 Soldier creature with trample."
+}

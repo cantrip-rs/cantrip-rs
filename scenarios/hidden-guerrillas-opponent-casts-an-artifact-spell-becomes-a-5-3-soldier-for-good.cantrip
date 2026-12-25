@@ -1,0 +1,57 @@
+# Hidden Guerrillas: "When an opponent casts an artifact spell, if this permanent is an enchantment, it becomes a 5/3 Soldier creature with
+# trample." Bot1 casts Hidden Guerrillas for {G} on turn 1. Bot2 casts Sol Ring (an artifact spell) on turn 2: the trigger, with the
+# enchantment condition true, makes Hidden Guerrillas a 5/3 Soldier with trample for good (CR 603.2, 613.1d, 613.1f). On turn 4 Bot2
+# casts a second artifact spell: Hidden Guerrillas is a creature now, so the condition is false and nothing changes.
+
+[Bot1 Deck]
+Forest
+Hidden Guerrillas
+Forest x20
+
+[Bot2 Deck]
+Plains
+Plains
+Sol Ring
+Sol Ring
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Guerrillas.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Hidden Guerrillas.Types = Enchantment
+Bot2.Hand.Plains.Play
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hidden Guerrillas.Power = 5
+? Bot1.Battlefield.Hidden Guerrillas.Toughness = 3
+? Bot1.Battlefield.Hidden Guerrillas.Subtypes = Soldier
+? Bot1.Battlefield.Hidden Guerrillas.Keywords = Trample
+? Bot1.Battlefield.Hidden Guerrillas.Types = Creature
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hidden Guerrillas.Power = 5
+? Bot1.Battlefield.Hidden Guerrillas.Types = Creature
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hidden Guerrillas.Types = Creature
+
+[Expect]
+Bot1.Battlefield.Hidden Guerrillas.Types = Creature
+Bot1.Battlefield.Hidden Guerrillas.Power = 5
+Bot1.Battlefield.Hidden Guerrillas.Toughness = 3
