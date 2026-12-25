@@ -1,0 +1,82 @@
+# Hand to Hand: "During combat, players can't cast instant spells or activate abilities that aren't mana abilities" (CR 101.2, 601.3,
+# 602.5, 605.1a). In the beginning of combat, declare attackers and damage steps, both players' Lightning Bolts are refused, and Bot1's
+# Mishra's Bauble (a {T}, sacrifice ability) too, while Mox Emerald's mana ability still works in combat. Llanowar Elves attacks
+# unblocked for 1. In the second main phase, where it is allowed, Bot1 casts its Bolt at Bot2 and Bot2 responds with its own:
+# Bot1 goes to 17, Bot2 to 16. (The engine reaches no separate declare blockers or end of combat stop when Bot2 has no creature.)
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mishra's Bauble
+Mountain
+Llanowar Elves
+Hand to Hand
+Lightning Bolt
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mishra's Bauble.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hand to Hand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Count = 7
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Battlefield.Mishra's Bauble.Activate
+Bot1.Attack(Llanowar Elves > Bot2)
+? Step = Attackers
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Step = Damage
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot1.Battlefield.Mishra's Bauble.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 16
+Bot1.Battlefield.Count = 7
+Bot2.Battlefield.Count = 1
