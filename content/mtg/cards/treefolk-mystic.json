@@ -1,0 +1,8 @@
+{
+  "name": "Treefolk Mystic",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Treefolk",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever this creature blocks or becomes blocked by a creature, destroy all Auras attached to that creature."
+}
