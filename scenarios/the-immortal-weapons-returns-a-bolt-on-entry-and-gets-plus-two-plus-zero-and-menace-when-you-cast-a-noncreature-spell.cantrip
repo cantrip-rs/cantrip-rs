@@ -1,0 +1,60 @@
+# The Immortal Weapons {4}{R}, 4/4: when they enter, return target instant or sorcery card from your graveyard to your hand; whenever you cast a
+# noncreature spell, target creature gets +2/+0 and gains menace until end of turn.
+# Bot1 bolts Bot2 on turn 1, so Lightning Bolt is in the graveyard. On turn 3 Bot1 casts Black Lotus, sacrifices it for red and taps two Mountains
+# for the Weapons; its entry returns the Bolt. On turn 5 Bot1 casts the Bolt again: the Weapons is 6/4 with menace while the Bolt is on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Lightning Bolt
+The Immortal Weapons
+Mountain x4
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.The Immortal Weapons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Immortal Weapons.Power = 4
+? Bot1.Battlefield.The Immortal Weapons.Toughness = 4
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Immortal Weapons.Power = 6
+? Bot1.Battlefield.The Immortal Weapons.Toughness = 4
+? Bot1.Battlefield.The Immortal Weapons.Keywords = Menace
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.The Immortal Weapons.Power = 6
+Bot1.Battlefield.The Immortal Weapons.Toughness = 4
+Bot1.Battlefield.The Immortal Weapons.Keywords = Menace

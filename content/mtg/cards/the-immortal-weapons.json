@@ -1,0 +1,8 @@
+{
+  "name": "The Immortal Weapons",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Creature — Human Warrior Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When The Immortal Weapons enter, return target instant or sorcery card from your graveyard to your hand.\nWhenever you cast a noncreature spell, target creature gets +2/+0 and gains menace until end of turn. (It can't be blocked except by two or more creatures.)"
+}
