@@ -1,0 +1,51 @@
+# Family's Favor: "If you do, draw a card" (CR 608.2c). Bot1's Charging Badger, a 1/1 with trample made 4/4 by Giant Growth, is blocked by Bot2's
+# Memnite. In the one combat damage step Memnite's damage takes the shield counter in its place (CR 122.1c) and the Badger tramples
+# over for 3. The granted ability then finds no counter to remove, so Bot1 draws nothing.
+
+[Bot1 Deck]
+Gleemox x5
+Family's Favor
+Charging Badger
+Giant Growth
+Mountain
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Family's Favor.Cast
+Bot1.Hand.Charging Badger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Charging Badger > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Bot1.Battlefield.Charging Badger)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Charging Badger)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charging Badger.Counters.Shield = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.AssignDamage(Charging Badger > Memnite: 1; Charging Badger > Bot2: 3)
+? Bot1.Battlefield.Charging Badger.Counters.Shield = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Charging Badger.Types = Creature
+Bot1.Hand.Count = 0
