@@ -1,0 +1,11 @@
+{
+  "name": "Aven Wind Mage",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Bird Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
