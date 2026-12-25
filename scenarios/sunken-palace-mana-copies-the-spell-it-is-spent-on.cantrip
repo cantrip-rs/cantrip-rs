@@ -1,0 +1,65 @@
+# Sunken Palace enters tapped. On turn 3, with seven cards in the graveyard, {1}{U}, {T} and exiling them add {U}; Unsummon cast
+# with it is copied, and the copy takes a new target. Bot2's Memnite and Bot1's go back to their owners' hands.
+
+[Bot1 Deck]
+Sunken Palace
+Black Lotus
+Wheel of Fortune
+Memnite
+Island x4
+Island
+Mox Sapphire
+Mox Pearl
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Sunken Palace.Play
+? Bot1.Battlefield.Sunken Palace.Tapped = true
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sunken Palace.Activate(Ability: Exile seven cards)
+Bot1.Choose(Black Lotus; Wheel of Fortune; Island#1; Island#2; Island#3; Island#4; Island#5)
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+? Bot1.Graveyard.Count = 0
+? Exile.Count = 7
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot2.Hand.Memnite.Power = 1
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Unsummon
