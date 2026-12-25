@@ -1,0 +1,53 @@
+# Conjured Currency: "At the beginning of your upkeep, you may exchange control of this enchantment and target permanent you neither own nor
+# control." On turn 5 Bot1 trades it for the Llanowar Elves. On turn 6 it is Bot2's upkeep it triggers in (CR 109.5): the Elves Bot2 owns are no
+# target though Bot1 controls them (CR 108.3), nor is the Currency, which Bot2 controls and Bot1 owns; a Gleemox is,
+# and Bot2 then declines.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Conjured Currency
+Island x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Conjured Currency.Cast
+[T5 Bot1.Upkeep]
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Accept
+[T6 Bot2.Upkeep]
+? Bot2.Battlefield = Forest; Conjured Currency
+! Bot2.Target(Bot1.Battlefield.Llanowar Elves)
+! Bot2.Target(Bot2.Battlefield.Conjured Currency)
+Bot2.Target(Bot1.Battlefield.Gleemox)
+Bot2.Decline
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Island; Llanowar Elves
+Bot2.Battlefield = Forest; Conjured Currency
