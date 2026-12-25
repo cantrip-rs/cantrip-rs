@@ -1,0 +1,11 @@
+{
+  "name": "Cruel Grimnarch",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Phyrexian Cleric",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Deathtouch\nWhen this creature enters, each opponent discards a card. For each opponent who can't, you gain 4 life.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

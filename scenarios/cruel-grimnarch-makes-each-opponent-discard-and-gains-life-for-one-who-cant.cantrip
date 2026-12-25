@@ -1,0 +1,74 @@
+# Cruel Grimnarch {5}{B}: Black Lotus (black), Mox Jet, Mox Ruby and Mox Pearl pay six mana on turn 4. Its enters ability makes
+# each opponent discard a card. Bot2 empties its hand on turn 2 and cannot discard, so Bot1 gains 4 life. Bot3 discards its
+# Plains. Bot2 keeps 20 life and Bot3 keeps its other six cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Cruel Grimnarch
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Lotus Petal
+Black Lotus
+Plains x12
+
+[Bot3 Deck]
+Plains x22
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Cruel Grimnarch.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Cruel Grimnarch.Power = 5
+Bot1.Life = 24
+Bot2.Life = 20
+Bot2.Hand.Count = 0
+Bot3.Hand.Count = 6
+Bot3.Graveyard.Count = 2

@@ -1,0 +1,69 @@
+# Cruel Grimnarch has Deathtouch (CR 702.2): on turn 7 it attacks and Bot2 blocks with Flowstone Wall (0/6). Five damage would not
+# kill a 6-toughness wall, but deathtouch makes any damage lethal (CR 702.2b), so the Wall dies. Bot2 keeps 20 life.
+# Grimnarch's enters ability on turn 5 makes Bot2 discard Plains (its choice).
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Cruel Grimnarch
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Flowstone Wall
+Plains
+Mountain
+Island x21
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Cruel Grimnarch.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot2.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Flowstone Wall.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+[T7 Bot1.Attackers]
+Bot1.Attack(Cruel Grimnarch > Bot2)
+Bot2.Block(Flowstone Wall > Cruel Grimnarch)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Bot2.Graveyard = Flowstone Wall; Plains
+Bot1.Battlefield.Cruel Grimnarch.Power = 5
