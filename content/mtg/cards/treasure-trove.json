@@ -1,0 +1,6 @@
+{
+  "name": "Treasure Trove",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "{2}{U}{U}: Draw a card."
+}
