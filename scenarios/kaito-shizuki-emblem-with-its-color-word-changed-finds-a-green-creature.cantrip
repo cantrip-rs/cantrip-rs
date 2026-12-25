@@ -1,0 +1,80 @@
+# Kaito Shizuki's "blue" changed to "green" by Sleight of Mind before his -7: the emblem has the changed text (CR 114.2)
+# and looks for a green or black creature card, so the blue Prodigal Sorcerer is refused and Grizzly Bears found.
+
+[Bot1 Deck]
+Gleemox x3
+Kaito Shizuki
+Memnite
+Sleight of Mind
+Island x16
+Grizzly Bears
+Dark Ritual
+Hypnotic Specter
+Prodigal Sorcerer
+Island x4
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Kaito Shizuki.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kaito Shizuki.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Kaito Shizuki.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Kaito Shizuki.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Kaito Shizuki.Activate(Ability: emblem; Cost: short)
+Bot1.Battlefield.Kaito Shizuki.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Kaito Shizuki)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Green)
+Bot1.Battlefield.Kaito Shizuki.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T9 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Prodigal Sorcerer)
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Grizzly Bears.Tapped = false
