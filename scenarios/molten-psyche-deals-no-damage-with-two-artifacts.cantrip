@@ -1,0 +1,42 @@
+# Molten Psyche cast on turn 5 with only two artifacts (Memnite, Ornithopter): the hands are shuffled and redrawn, but without metalcraft
+# Bot2 takes no damage and stays at 20.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Memnite
+Ornithopter
+Molten Psyche
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Plains x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Molten Psyche.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Graveyard = Molten Psyche
