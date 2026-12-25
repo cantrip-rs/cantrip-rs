@@ -1,0 +1,53 @@
+# War's Toll ({3}{R}): "Whenever an opponent taps a land for mana, tap all lands that player controls" (CR 603.2, 701.26a). Bot1 casts it on
+# turn 1 with four Moxen. On turn 4 Bot2 plays its Forest and taps its Mountain for mana: the trigger taps Bot2's Forest as well. The Mountain
+# was already tapped by that mana ability, so the trigger taps the untapped Forest and nothing else. Bot1's lands are not affected.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+War's Toll
+Island x20
+
+[Bot2 Deck]
+Mountain
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.War's Toll.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Forest.Tapped = true
+Bot2.Battlefield.Mountain.Tapped = true
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.War's Toll.Tapped = false
+Bot2.Life = 20
+Bot1.Life = 20
