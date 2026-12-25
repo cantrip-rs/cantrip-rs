@@ -1,0 +1,54 @@
+# Carom lasts "this turn" (CR 611.2a, 514.2): cast on Bot1's turn from Bot2's Yoked Ox to Bot1's Ornithopter, it does
+# nothing on Bot2's, when Shock's 2 damage is dealt to the Ox.
+
+[Bot1 Deck]
+Mox Pearl x2
+Ornithopter
+Carom
+Island x25
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Yoked Ox
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Carom.Cast
+Bot1.Target(Bot2.Battlefield.Yoked Ox)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 2
+Bot1.Battlefield.Ornithopter.Damage = 0

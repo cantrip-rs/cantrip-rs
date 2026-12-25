@@ -1,0 +1,84 @@
+# Carom: "The next 1 damage that would be dealt to target creature this turn is dealt to another target creature
+# instead. Draw a card." (CR 614.9). {1}{W} can't be paid with red mana. Bot2 casts Shock at Bot1's Steel Wall (0/4). A
+# player is refused as a target, and the Wall for both ("another", CR 115.3); from the Wall to Bot2's Memnite, 1 damage
+# kills the Memnite, 1 is dealt to the Wall, and Bot1 draws a card. It is used up: a second Shock deals the Wall 2.
+
+[Bot1 Deck]
+Mox Ruby x3
+Steel Wall
+Ornithopter
+Mox Pearl
+Carom
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x2
+Memnite
+Shock x2
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Carom.Cast(Mana: short)
+Bot1.Target(Bot1.Battlefield.Steel Wall)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Steel Wall)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Carom.Cast
+! Bot1.Target(Bot1)
+Bot1.Target(Bot1.Battlefield.Steel Wall)
+! Bot1.Target(Bot1.Battlefield.Steel Wall)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Memnite; Shock
+? Bot1.Battlefield.Steel Wall.Damage = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Steel Wall)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Steel Wall.Damage = 3
+Bot1.Hand.Count = 2
