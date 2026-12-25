@@ -1,0 +1,39 @@
+# Akki Lavarunner (haste) attacks an empty board on T7 and deals 1 combat damage to Bot2, so its trigger flips it into Tok-Tok,
+# Volcano Born (CR 603.2, 710.1b). Tok-Tok is a 2/2 and Bot2 goes to 19; the replacement only applies to damage after the flip.
+
+[Bot1 Deck]
+Akki Lavarunner
+Mountain x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Akki Lavarunner.Cast
+Bot1.Attack(Akki Lavarunner > Bot2)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Tok-Tok, Volcano Born.Flipped = true
+Bot1.Battlefield.Tok-Tok, Volcano Born.Power = 2
+Bot1.Battlefield.Tok-Tok, Volcano Born.Toughness = 2
