@@ -1,6 +1,6 @@
 use cantrip_api::select::{part, Choice, SelectFn, Verdict};
 use cantrip_api::*;
-use cantrip_mechanics::{choose, cloak, effects, select, targets};
+use cantrip_mechanics::{choose, cloak, effects, library, select, targets};
 use cantrip_oracle as oracle;
 
 /// "Face-up ... with disguise" (CR 702.168a, 708.2): a permanent that is face up and has disguise. Only this card asks it.
@@ -13,16 +13,16 @@ const FACE_UP_CREATURES_WITH_DISGUISE: select::Selection =
     select::Selection::of(select::ANY_NUMBER, &[select::CREATURE, part(&(face_up_with_disguise as SelectFn), 0, "")]).called("face-up creature with disguise");
 
 /// "Exile any number of face-up creatures you control with disguise in a face-down pile, shuffle that pile, then cloak them"
-/// (CR 701.58a, 406.3, 110.2a): the creatures are chosen as the mode is carried out from the face-up creatures with disguise the
-/// controller then has, exiled together face down, and cloaked together under the controller's control (`cloak::cloak`): the
-/// pile's shuffle is the order they are put onto the battlefield in, and they all enter at once, so none is observable. A token
-/// is exiled and ceases to exist (CR 111.7): there is no card to cloak.
+/// (CR 701.58a, 701.24a, 406.3, 110.2a): the creatures are chosen as the mode is carried out from the face-up creatures with disguise
+/// the controller then has, exiled together face down, and cloaked together under the controller's control (`cloak::cloak`) in the
+/// order the shuffle gave, so nobody else learns which face-down creature is which card. A token is exiled and ceases to exist (CR
+/// 111.7): there is no card to cloak.
 fn exile_disguise_creatures_face_down_and_cloak_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let candidates = g.permanents_of(you);
     let chosen = choose::select(g, you, item.object, Purpose::Exile, candidates, FACE_UP_CREATURES_WITH_DISGUISE)?;
-    let pile = g.exile_face_down(&chosen, None);
-    cloak::cloak(g, you, &pile, false)?;
+    let shuffled = library::exile_in_a_shuffled_pile(g, &chosen);
+    cloak::cloak(g, you, &shuffled, false)?;
     Ok(())
 }
 
