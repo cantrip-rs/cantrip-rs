@@ -1,0 +1,6 @@
+{
+  "name": "Ancestral Communion",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "When you cast this spell while you control your commander, copy this spell. You may choose a new target for the copy.\nReturn target permanent card from your graveyard to your hand."
+}

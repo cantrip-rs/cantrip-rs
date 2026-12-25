@@ -1,0 +1,42 @@
+# Ancestral Communion: Bot1's commander is in the command zone, so the spell is not copied, and only Black Lotus goes back to
+# Bot1's hand.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Lotus Petal
+Black Lotus
+Ancestral Communion
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ancestral Communion.Cast(Graveyard.Black Lotus)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ancestral Communion; Lotus Petal
+Bot1.Hand.Count = 5
