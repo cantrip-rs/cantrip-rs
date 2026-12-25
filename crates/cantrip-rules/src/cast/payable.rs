@@ -680,7 +680,7 @@ pub(crate) fn offer_begun(cx: &Cx, asker: &Asker, def: &'static CardDef, option:
 /// it is cast by, an alternative cost another object gives, what a permission adds.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn added_life_payable(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, targets: &[Target], earlier: &Earlier, taking: &dyn Fn() -> bool) -> bool {
-    if a.changers.is_empty() && def.own_cost_changes.is_empty() && !lasting_changes(cx) {
+    if a.changers.is_empty() && !def.changes_its_cost() && !lasting_changes(cx) {
         return true;
     }
     let added = deltas_as(cx, &a.changers, player, Costed::Spell(card), face_of(cx, card, def), targets, earlier.spell.as_ref()).life;
@@ -721,7 +721,7 @@ pub(crate) fn defined_x_payable(cx: &Cx, player: PlayerId, source: ObjectId, pai
 }
 
 /// The way the spell `spell` is being cast by (`StackItem::way`).
-fn cast_by(cx: &Cx, spell: ObjectId) -> u8 {
+pub(super) fn cast_by(cx: &Cx, spell: ObjectId) -> u8 {
     cx.s().stack.iter().rev().find(|i| i.kind == StackKind::Spell && i.object == spell).map_or(0, |i| i.way)
 }
 
@@ -761,7 +761,7 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
     };
     let changes = !a.changers.is_empty()
         || spell && (lasting_changes(cx) || cx.g.offered.get().is_some())
-        || card.is_some_and(|d| !d.own_cost_changes.is_empty())
+        || card.is_some_and(|d| d.changes_its_cost())
         || ability.is_some_and(|d| d.cost_change.is_some());
     let share = match card {
         Some(_) if any_type_part(&paid.mana_cost) => mana_cost_share_judged(cx, player, source, cx.card(obj.card), &paid.mana_cost),
@@ -992,7 +992,7 @@ pub(crate) fn raised_x(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId,
         }
     }
     raised.extend(asked.into_iter().filter(|&m| m > value).map(|m| least + (m - value).div_ceil(per)));
-    if !a.changers.is_empty() || !def.own_cost_changes.is_empty() || lasting_changes(cx) {
+    if !a.changers.is_empty() || def.changes_its_cost() || lasting_changes(cx) {
         raised.extend(deltas_by_x(cx, &a.changers, player, card, def, &[]).into_iter().skip(1).map(|(x, _)| x));
     }
     raised.sort_unstable();

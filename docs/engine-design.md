@@ -3085,7 +3085,9 @@ asked once the targets and X are announced (CR 601.2f): "can't reduce the mana i
 (`CostDelta::less_to_one`, Forensic Gadgeteer, Zirda) is a change like any other. A land play has no cost and no change
 applies to it. A card's own changes ("this spell costs {1} less to cast ...", `CardDef::own_cost_changes`) are asked only
 as it is cast (`Costed::Spell`, however it is cast), never for an ability of it or of its permanent (CR 602.2b) nor for a
-special action; an ability's own ("this ability costs {1} less to activate ...": channel) is that ability's
+special action; what it says of one of its ways alone ("this spell costs {X} less to cast this way", `WayDef::cost_change`)
+only as it is cast that way - the stack item's way, or for a card not yet cast the one advice judges it by
+(`GameState::judged_way`); an ability's own ("this ability costs {1} less to activate ...": channel) is that ability's
 (`ActivatedDef::cost_change`), asked only as it is activated.
 
 **On the wire** the host numbers each option of a question (`ActionOptionMessage::OptionId`, from 1) and the client echoes
