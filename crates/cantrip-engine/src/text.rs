@@ -575,6 +575,7 @@ mod tests {
             "Lhurgoyf | Lhurgoyf | [Lhurgoyf]'s power is equal to the | name",
             "Lizard, Connors's Curse | Lizard | Trample / [Lizard] Formula \u{2014} When Lizard,  | name",
             "Lizard, Connors's Curse | Lizard | ilities and becomes a green [Lizard] creature with base powe | type",
+            "Masticore | Masticore | not in its text | -",
             "Minotaur, Roxxon CEO | Minotaur | not in its text | -",
             "Mountain | Mountain | not in its text | -",
             "Nightmare | Nightmare | ures with flying or reach.) / [Nightmare]'s power and toughness a | name",
