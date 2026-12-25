@@ -1,0 +1,45 @@
+# Cavalier of Gales ("When this creature dies, shuffle it into its owner's library, then scry 2."): Bot2 takes Bot1's
+# Cavalier with Control Magic and destroys it. It is shuffled into Bot1's library, its owner's, and Bot2, the ability's
+# controller, scries 2 in its own: Opt goes to the bottom and Shock stays on top.
+
+[Bot1 Deck]
+Black Lotus x2
+Cavalier of Gales
+Island x12
+
+[Bot2 Deck]
+Black Lotus x3
+Control Magic
+Infernal Grasp
+Island x3
+Opt
+Shock
+Island x5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cavalier of Gales.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Cavalier of Gales)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Black Lotus; Cavalier of Gales; Control Magic
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Infernal Grasp.Cast(Cavalier of Gales)
+Bot2.Arrange(Shock | Opt)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1
+Bot1.Graveyard = Black Lotus; Black Lotus
+Bot2.Shuffles = 0
+Bot2.Library = Shock; Island; Island; Island; Island; Island; Opt

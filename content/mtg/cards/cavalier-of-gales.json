@@ -1,0 +1,11 @@
+{
+  "name": "Cavalier of Gales",
+  "manaCost": "{2}{U}{U}{U}",
+  "type": "Creature — Elemental Knight",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, draw three cards, then put two cards from your hand on top of your library in any order.\nWhen this creature dies, shuffle it into its owner's library, then scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "keywords": [
+    "Flying"
+  ]
+}
