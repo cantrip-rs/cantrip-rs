@@ -3997,6 +3997,10 @@ pub type DamageAsThoughUnblockedRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 /// charge counters a station ability puts, never the creature's power.
 pub type StationByToughnessRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// Whether "as you cascade, you may put a land card from among the exiled cards onto the battlefield tapped" speaks to this
+/// player as they cascade (CR 702.85a): given the rule's own asker. Each rule that does is one more land card they may put.
+pub type CascadeLandRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
+
 /// Whether a static ability keeps the damage marked on this permanent through the cleanup step (CR 514.2): given the
 /// rule's own asker. "Damage isn't removed from this creature during cleanup steps" (Ancient Adamantoise); "from creatures
 /// your opponents control" (Patient Zero, Uthgardt Fury) and "from creatures" (Case of the Market Melee) are the same kind.
@@ -4903,6 +4907,10 @@ pub struct CardDef {
     /// its power" (CR 702.184c), while the source is on the battlefield with its abilities as the station ability resolves:
     /// Tapestry Warden. See `StationByToughnessRule`.
     pub stations_by_toughness: &'static [StationByToughnessRule],
+    /// "As you cascade, you may put a land card from among the exiled cards onto the battlefield tapped" (CR 702.85a), while
+    /// the source is on the battlefield with its abilities once the last card is exiled, before the cascading player decides
+    /// whether to cast a card: Averna, the Chaos Bloom. See `CascadeLandRule`.
+    pub cascade_lands: &'static [CascadeLandRule],
     /// Its static abilities that keep damage on permanents during cleanup steps (CR 514.2), while it is on the battlefield
     /// with its abilities. An effect that removes all damage (regeneration, CR 701.19a) still removes it.
     pub damage_stays: &'static [DamageStaysRule],
@@ -5170,6 +5178,7 @@ impl CardDef {
         damage_as_though_unblocked: &[],
         tap_power: &[],
         stations_by_toughness: &[],
+        cascade_lands: &[],
         damage_stays: &[],
         mana_told_apart: ManaAsked::NOTHING,
         zero_loyalty_stays: &[],
@@ -5583,6 +5592,7 @@ rule_lists! {
         SpendAsThough => |d| d.spend_as_though.len(),
         ActivateAsThoughHaste => |d| d.activate_as_though_haste.len(),
         StationsByToughness => |d| d.stations_by_toughness.len(),
+        CascadeLands => |d| d.cascade_lands.len(),
         DamageByToughness => |d| d.damage_by_toughness.len(),
         DamageByAbsolutePower => |d| d.damage_by_absolute_power.len(),
         DamageAsThoughUnblocked => |d| d.damage_as_though_unblocked.len(),

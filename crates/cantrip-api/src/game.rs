@@ -2495,6 +2495,10 @@ pub trait Game: Query {
     /// Whether `creature` stations permanents using its toughness rather than its power (CR 702.184c), by a static ability
     /// on the battlefield now (`CardDef::stations_by_toughness`); asked of the creature as it last existed if it has left.
     fn stations_using_toughness(&self, creature: ObjectId) -> bool;
+    /// The permanents whose static ability lets `player` put a land card from among the exiled cards onto the battlefield
+    /// tapped as they cascade (CR 702.85a, `CardDef::cascade_lands`), as the battlefield is now: one entry for each such
+    /// ability, so a permanent with two of them is named twice.
+    fn cascade_land_sources(&self, player: PlayerId) -> Vec<ObjectId>;
     /// The life available for a cost paid as an effect resolves (CR 118.12, 119.4), accounting for prohibitions.
     fn payable_resolution_life(&self, player: PlayerId) -> u32;
     /// "Destroy [each of `permanents`] unless any player pays [life]" (Cleansing): the life costs chosen for it, each a

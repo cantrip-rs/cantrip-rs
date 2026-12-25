@@ -1272,6 +1272,7 @@ static RULES: CardDef = CardDef {
     damage_by_toughness: &[|q, me, _| hear(q, me.source, "damage by toughness", false)],
     tap_power: &[|q, me, power, _| hear(q, me.source, "tap power", power)],
     stations_by_toughness: &[|q, me, _| hear(q, me.source, "station", false)],
+    cascade_lands: &[|q, me, _| hear(q, me.source, "cascade land", false)],
     damage_stays: &[|q, me, _| hear(q, me.source, "damage stays", false)],
     zero_loyalty_stays: &[|q, me, _| hear(q, me.source, "loyalty", false)],
     legend_rule_exempt: &[|q, me, _| hear(q, me.source, "legend", false)],
@@ -1388,6 +1389,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         rules::combat_damage_of(cx, creature);
         rules::tapped_power(cx, source, 1, creature);
         rules::stations_by_toughness(cx, creature);
+        rules::cascade_land_sources(cx, YOU);
         rules::damage_stays(cx, &[creature]);
         rules::zero_loyalty_stays(cx, creature);
         rules::legend_rule_exempt(cx, creature);
@@ -1405,7 +1407,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 63, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 64, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.
