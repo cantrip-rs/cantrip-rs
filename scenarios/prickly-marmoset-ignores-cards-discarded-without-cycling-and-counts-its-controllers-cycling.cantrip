@@ -1,0 +1,56 @@
+# Prickly Marmoset (2/3): "Whenever you cycle a card, this creature gets +2/+0 until end of turn." Careful Study draws two cards and
+# discards two: a discard that pays no cycling cost is not cycling (CR 702.29a), so nothing triggers. Then Bot1 cycles Unearth: one
+# trigger above the cycling ability, and 4/3.
+
+[Bot1 Deck]
+Gleemox x3
+Prickly Marmoset
+Careful Study
+Unearth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Prickly Marmoset.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Careful Study.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1; Island#2)
+? Bot1.Graveyard.Count = 3
+? Stack.Count = 0
+? Bot1.Battlefield.Prickly Marmoset.Power = 2
+? Bot1.Battlefield.Prickly Marmoset.Toughness = 3
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Unearth.Activate(Ability: Cycling)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prickly Marmoset.Power = 4
+? Bot1.Battlefield.Prickly Marmoset.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard.Count = 4
