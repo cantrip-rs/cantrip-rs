@@ -1,0 +1,62 @@
+# Ethersworn Shieldmage prevents damage "dealt to artifact creatures" only (CR 615.1): an artifact that is no creature is left out. On
+# turn 5 the Shieldmage has entered and Liquimetal Torque makes The Theorist, Jace Beleren an artifact until end of turn, so he is an
+# artifact planeswalker. Bot2's Lightning Bolt then removes his 3 loyalty counters (CR 120.3c) and he is put into the graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Liquimetal Torque
+The Theorist, Jace Beleren
+Ethersworn Shieldmage
+Island x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Liquimetal Torque.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Theorist, Jace Beleren.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ethersworn Shieldmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Liquimetal Torque.Activate(Ability: Target; Bot1.Battlefield.The Theorist, Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Theorist, Jace Beleren.Types = Planeswalker; Artifact
+? Bot1.Battlefield.The Theorist, Jace Beleren.Counters.Loyalty = 3
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.The Theorist, Jace Beleren)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = The Theorist, Jace Beleren
+Bot2.Graveyard = Lightning Bolt

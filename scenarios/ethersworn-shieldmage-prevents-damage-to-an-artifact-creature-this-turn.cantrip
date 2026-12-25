@@ -1,0 +1,48 @@
+# Ethersworn Shieldmage: "Flash" and "When this creature enters, prevent all damage that would be dealt to artifact creatures this
+# turn." (CR 603.1, 615.1). On turn 3 Bot1 Lightning Bolts Bot2's Ornithopter, an artifact creature. Bot2 answers with flash, and the
+# Shieldmage's enters ability goes on the stack above the Bolt, so when the Bolt resolves its 3 damage to the Ornithopter is prevented.
+# The Ornithopter (0/2) survives with no damage on it. The prevention ends with the turn: on turn 5 a second Bolt destroys it.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Ethersworn Shieldmage
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mountain.Activate
+Bot2.Hand.Ethersworn Shieldmage.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
+Bot2.Graveyard = Ornithopter
