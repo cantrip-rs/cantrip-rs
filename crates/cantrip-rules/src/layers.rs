@@ -4365,6 +4365,7 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
             for e in state.effects.iter().filter(|e| e.controller == p) {
                 match e.kind {
                     EffectKind::PlayerProtectionFromEverything => return false,
+                    EffectKind::PlayerProtectionFromPlayer(from) if from == asker.controller => return false,
                     EffectKind::PlayerHexproof if opponent => return false,
                     EffectKind::PlayerHexproofFrom(qualities) if opponent => hexproof_from = hexproof_from.and(qualities),
                     _ => {}

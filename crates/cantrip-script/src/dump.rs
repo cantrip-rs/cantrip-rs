@@ -1113,6 +1113,10 @@ impl StateDump {
                         d.set(format!("{key}.SecretSubtype"), subtype.name());
                         d.set(format!("{key}.SecretSubtypeChooser"), bot(chooser));
                     }
+                    if let Some((player, chooser)) = s.secret_player(own) {
+                        d.set(format!("{key}.SecretPlayer"), bot(player));
+                        d.set(format!("{key}.SecretPlayerChooser"), bot(chooser));
+                    }
                     if let Some([first, second]) = s.chosen_subtype_pair(own) {
                         d.set(format!("{key}.FirstChosenSubtype"), first.name());
                         d.set(format!("{key}.SecondChosenSubtype"), second.name());
@@ -1302,7 +1306,7 @@ const PERMANENT_KEYS: &[&str] = &[
     "Solved", "Renowned", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "CantBlockAttacker", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject",
     "ProtectionFromMulticolored",
     "ChosenModes", "ChosenName", "ClassLevel", "Types", "Supertypes", "Subtypes", "Colors", "Keywords", "HexproofFrom",
-    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser",
+    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser", "SecretPlayer", "SecretPlayerChooser",
 ];
 
 /// The keys the dump writes of a card in a hand, a graveyard, a library, a sideboard or exile, after `BotN.<zone>.<name>.`,

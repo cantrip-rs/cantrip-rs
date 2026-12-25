@@ -2719,7 +2719,7 @@ hand (revealed, or revealed and exiled), a card put into a library, a card leavi
 (a face-down permanent sacrificed, CR 708.9), life paid that a replacement effect would make another event (Ashiok, Wicked
 Manipulator's exile of the top of the library, CR 119.4, 614.1a: `replace::paying_life_replaced`), and the card an
 ability is activated from in a hand or a library, revealed as CR 602.2a has it (`Later::Reveal`, first of them), and a
-creature type chosen in secret, revealed as a cost (`Later::RevealSecret`, A Killer Among Us: read as it is paid, before
+creature type or player chosen in secret, revealed as a cost (`Later::RevealSecret`, A Killer Among Us, Guardian Archon: read as it is paid, before
 the sacrifice paid after it, and told with the ability at the commit). A card an ability's cost exiles from a hand at the
 commit is exiled with the ability's object, as one exiled at once is (CR 607.2a, `ops::exile_with`). The
 commit is where nothing more may give the action up: once `pay_scheduled_costs` returns

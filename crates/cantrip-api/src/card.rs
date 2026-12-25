@@ -112,6 +112,10 @@ pub struct Entering {
     pub chosen_subtype_pair: Option<[Subtype; 2]>,
     /// The player chosen as it enters (CR 614.12a): True-Name Nemesis.
     pub chosen_player: Option<PlayerId>,
+    /// The player chosen in secret as it enters (CR 614.12a), by the player it enters under: Guardian Archon
+    /// ("secretly choose an opponent"). Read with `GameState::secret_player`, never as `chosen_player`:
+    /// no other player is shown them until they are revealed as a cost (`pay::source::REVEAL_SECRET_PLAYER`).
+    pub secret_player: Option<PlayerId>,
     /// The card name chosen as it enters (CR 614.12a).
     pub chosen_card: Option<CardId>,
     /// One of the words its text offers to choose between, chosen as it enters (CR 614.12a, 607.2f): Gollum, Riddle
@@ -188,6 +192,7 @@ impl Entering {
             chosen_subtype: None,
             chosen_subtype_pair: None,
             chosen_player: None,
+            secret_player: None,
             chosen_card: None,
             chosen_option: None,
             chosen_number: None,

@@ -36,6 +36,8 @@ pub const EXILE_THIS: Cost = part(&crate::pay::source::EXILE, 1);
 
 /// "Reveal the creature type you chose" (CR 118.3, 701.20a): a part of its own (`pay::source::REVEAL_SECRET_TYPE`).
 pub const REVEAL_SECRET_TYPE: Cost = part(&crate::pay::source::REVEAL_SECRET_TYPE, 1);
+/// "Reveal the player you chose" (CR 118.3, 701.20a): a part of its own (`pay::source::REVEAL_SECRET_PLAYER`).
+pub const REVEAL_SECRET_PLAYER: Cost = part(&crate::pay::source::REVEAL_SECRET_PLAYER, 1);
 
 /// "Exert this permanent" (CR 701.43a): a part of its own (`pay::source::EXERT`).
 pub const EXERT: Cost = part(&crate::pay::source::EXERT, 1);
