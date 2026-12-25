@@ -1,0 +1,59 @@
+# Dust Elemental {2}{W}{W} has flash: Bot1 casts it in Bot2's turn 4 (CR 702.8a). "Return three creatures you control to their owners'
+# hands": two, four, and Bot2's Cloud Sprite are refused; three return together (CR 608.2d). On turn 5 it attacks with flying
+# and fear: the black Blood Pet doesn't fly and the blue Cloud Sprite is neither artifact nor black, so neither can block it; the
+# artifact Ornithopter can (CR 702.9b, 702.36b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ornithopter
+Memnite
+Phyrexian Walker
+Savannah Lions
+Dust Elemental
+Island x12
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Cloud Sprite
+Blood Pet
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Cloud Sprite.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Blood Pet.Cast
+[T4 Bot2.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dust Elemental.Cast
+! Bot1.Choose(Memnite; Savannah Lions)
+! Bot1.Choose(Bot1.Battlefield.Ornithopter; Memnite; Phyrexian Walker; Savannah Lions)
+! Bot1.Choose(Bot2.Battlefield.Cloud Sprite)
+Bot1.Choose(Bot1.Battlefield.Ornithopter; Memnite; Savannah Lions)
+? Turn = 4
+? Bot1.Battlefield = Dust Elemental; Mox Pearl; Phyrexian Walker
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Dust Elemental > Bot2)
+! Bot2.Block(Cloud Sprite > Dust Elemental)
+! Bot2.Block(Blood Pet > Dust Elemental)
+Bot2.Block(Ornithopter > Dust Elemental)
+[T5 Bot1.Main2]
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot2.Life = 20
