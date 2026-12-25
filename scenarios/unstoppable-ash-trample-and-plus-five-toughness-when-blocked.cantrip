@@ -1,0 +1,60 @@
+# Unstoppable Ash ({3}{G}, 5/5, trample) champions Sheltering Ancient, a Treefolk (CR 702.72a). On T3 the Ash attacks and Bot2's
+# Memnite blocks it: "becomes blocked" gives the Ash +0/+5 until end of turn (toughness 10), and its 5 trample damage gives 1 to the
+# Memnite (lethal) and 4 to Bot2, so Bot2 goes from 20 to 16. The Ash has 1 damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Sheltering Ancient
+Unstoppable Ash
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sheltering Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Unstoppable Ash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Unstoppable Ash)
+Bot1.Choose(Sheltering Ancient)
+? Exile = Sheltering Ancient
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Unstoppable Ash > Bot2)
+Bot2.Block(Memnite > Unstoppable Ash)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Exile = Sheltering Ancient
+Bot2.Life = 16
+Bot1.Battlefield.Unstoppable Ash.Damage = 1
+Bot1.Battlefield.Unstoppable Ash.Toughness = 10

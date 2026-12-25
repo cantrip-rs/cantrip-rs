@@ -441,6 +441,7 @@ mod tests {
             "Tifa's Limit Break | {2} | rules text",
             "Tifa's Limit Break | {6}{G} | rules text",
             "Undercity Dire Rat | Rat Tail | label",
+            "Unstoppable Ash | Champion a Treefolk or Warrior | rules text",
             "Venat, Heart of Hydaelyn | Hero's Sundering | label",
             "Vincent's Limit Break | {0} | rules text",
             "Vincent's Limit Break | {1} | rules text",
