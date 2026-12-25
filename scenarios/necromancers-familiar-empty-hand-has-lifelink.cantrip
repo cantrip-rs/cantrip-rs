@@ -1,0 +1,49 @@
+# Necromancer's Familiar: "Hellbent — This creature has lifelink as long as you have no cards in hand." Bot1 opens with the
+# Familiar, five Mox Jets and a Swamp, plays the Swamp, casts the Moxes and the Familiar, and its hand is empty. On turn 3 Bot1
+# draws a Swamp and plays it, so the hand is empty again: the Familiar attacks Bot2 (which has no creature) and gains 3 life.
+
+[Bot1 Deck]
+Necromancer's Familiar
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Hand.Necromancer's Familiar.Cast
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Necromancer's Familiar > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Battlefield.Necromancer's Familiar.Keywords = Flying; Lifelink

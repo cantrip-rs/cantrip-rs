@@ -1,0 +1,50 @@
+# Necromancer's Familiar: "{B}, Discard a card: This creature gains indestructible until end of turn. Tap it." Turn 1 Bot1 casts
+# the Familiar with four Moxes and keeps a Swamp in hand. Turn 3 Bot1 draws a Swamp and plays one; a Swamp pays {B} and the last
+# card in hand is discarded. The hand is then empty, so the Familiar is tapped, indestructible, and has lifelink and flying.
+
+[Bot1 Deck]
+Necromancer's Familiar
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Hand.Necromancer's Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Necromancer's Familiar.Activate
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+? Bot1.Battlefield.Necromancer's Familiar.Tapped = True
+? Bot1.Battlefield.Necromancer's Familiar.Keywords = Flying; Indestructible; Lifelink
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Necromancer's Familiar.Tapped = True
+Bot1.Battlefield.Necromancer's Familiar.Keywords = Flying; Indestructible; Lifelink

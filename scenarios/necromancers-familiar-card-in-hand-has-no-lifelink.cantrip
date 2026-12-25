@@ -1,0 +1,45 @@
+# Necromancer's Familiar without hellbent: Bot1 keeps a Swamp in hand. The Familiar has flying but no lifelink, so its attack on
+# turn 3 deals 3 to Bot2 and gains Bot1 nothing.
+
+[Bot1 Deck]
+Necromancer's Familiar
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Hand.Necromancer's Familiar.Cast
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Necromancer's Familiar > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Necromancer's Familiar.Keywords = Flying
