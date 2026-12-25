@@ -1,0 +1,43 @@
+# Curse of Shaken Faith (CR 603.2): only spells cast by the enchanted player trigger it. Bot1 casts the Curse on Bot2 on turn 4. On
+# turn 6 Bot3, who is not enchanted, casts two spells in one turn (its second one would damage an enchanted player); Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Curse of Shaken Faith
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Curse of Shaken Faith.Cast(Bot2)
+[T4 Bot1.Main2]
+[T5 Bot2.Main1]
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Hand.Mox Sapphire.Cast
+
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 20
