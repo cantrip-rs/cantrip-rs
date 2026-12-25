@@ -1,0 +1,53 @@
+# Nessian Wilds Ravager: Bot2 does not pay and Bot1 targets Grizzly Bears, but says no as the ability resolves ("you may have"):
+# neither creature is dealt damage.
+
+[Bot1 Deck]
+Nessian Wilds Ravager
+Black Lotus
+Mox Emerald
+Mox Ruby
+Forest
+Island x14
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Ornithopter
+Island x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nessian Wilds Ravager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Decline
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Forest; Mox Emerald; Grizzly Bears; Ornithopter
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Nessian Wilds Ravager.Damage = 0
