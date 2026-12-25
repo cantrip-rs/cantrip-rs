@@ -1,0 +1,41 @@
+# The Peregrine Dynamo: "from another legendary source". With only Prodigal Pyromancer's ability on the stack, it has no legal
+# target.
+
+[Bot1 Deck]
+Black Lotus
+The Peregrine Dynamo
+Black Lotus
+Prodigal Pyromancer
+Mox Sapphire
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Peregrine Dynamo.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Prodigal Pyromancer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Prodigal Pyromancer.Activate(Bot2)
+! Bot1.Battlefield.The Peregrine Dynamo.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.The Peregrine Dynamo.Tapped = false

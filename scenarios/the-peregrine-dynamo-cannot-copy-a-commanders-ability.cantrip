@@ -1,0 +1,50 @@
+# The Peregrine Dynamo: "that's not a commander". Krenko, Mob Boss is legendary but Bot1's commander, so its ability on the
+# stack is no legal target.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Krenko, Mob Boss
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Black Lotus
+The Peregrine Dynamo
+Mox Sapphire
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Krenko, Mob Boss.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Peregrine Dynamo.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+? Stack.Count = 1
+! Bot1.Battlefield.The Peregrine Dynamo.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.The Peregrine Dynamo.Tapped = false
