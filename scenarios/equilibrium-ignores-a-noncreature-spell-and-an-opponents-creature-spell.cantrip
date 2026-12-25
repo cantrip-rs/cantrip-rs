@@ -1,0 +1,39 @@
+# Equilibrium: "Whenever you cast a creature spell". On turn 2 Bot2 casts Memnite with an Ornithopter there to be a target, and
+# on turn 3 Bot1 casts Mox Pearl, no creature spell: each spell is alone on the stack, nothing having triggered.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Equilibrium
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Equilibrium.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Ornithopter; Memnite
+Bot1.Battlefield = Island; Mox Sapphire; Mox Jet; Equilibrium; Mox Pearl

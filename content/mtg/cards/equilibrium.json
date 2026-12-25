@@ -1,0 +1,6 @@
+{
+  "name": "Equilibrium",
+  "manaCost": "{1}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast a creature spell, you may pay {1}. If you do, return target creature to its owner's hand."
+}
