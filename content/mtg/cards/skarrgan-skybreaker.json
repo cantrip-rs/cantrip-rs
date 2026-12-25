@@ -1,0 +1,8 @@
+{
+  "name": "Skarrgan Skybreaker",
+  "manaCost": "{4}{R}{R}{G}",
+  "type": "Creature — Giant Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Bloodthirst 3 (If an opponent was dealt damage this turn, this creature enters with three +1/+1 counters on it.)\n{1}, Sacrifice this creature: It deals damage equal to its power to any target."
+}

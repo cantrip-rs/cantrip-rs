@@ -1,0 +1,48 @@
+# No damage to an opponent, so Skarrgan Skybreaker (seven mana from four Gleemox and Black Lotus, one of them Green) enters as a
+# plain 3/3 with no counters. "Any target" may be a creature: sacrificed on turn 3, it deals 3 damage to Bot2's Steel Wall, a 0/4.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Skarrgan Skybreaker
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Steel Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Skarrgan Skybreaker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skarrgan Skybreaker.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Skarrgan Skybreaker.Power = 3
+? Bot1.Battlefield.Skarrgan Skybreaker.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Skarrgan Skybreaker.Activate(Steel Wall)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Steel Wall.Damage = 3
+Bot2.Life = 20
+Bot1.Battlefield.Skarrgan Skybreaker = (absent)

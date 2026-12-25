@@ -1,0 +1,62 @@
+# Bloodthirst 3 (CR 702.54a): after Scorching Spear (1 damage to Bot2) Skarrgan Skybreaker enters with 3 counters: 6/6.
+# "{1}, Sacrifice this creature: It deals damage equal to its power to any target" (CR 608.2h, 113.7a): on turn 5 it is sacrificed
+# and deals its last power, 6, to Bot2: 20 - 1 - 6 = 13.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Scorching Spear
+Skarrgan Skybreaker
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Skarrgan Skybreaker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skarrgan Skybreaker.Power = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Skarrgan Skybreaker.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 13
+
+[Expect]
+Bot2.Life = 13
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Skarrgan Skybreaker = (absent)
