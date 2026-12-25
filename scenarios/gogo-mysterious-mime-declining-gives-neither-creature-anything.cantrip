@@ -1,0 +1,46 @@
+# Gogo, Mysterious Mime: "if you do". Bot1 declines, and neither Gogo nor Memnite gets the bonus or the haste. On turn 3 the target
+# is bolted in response, so nothing is asked (CR 608.2b).
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Gogo, Mysterious Mime
+Memnite
+Black Lotus
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gogo, Mysterious Mime.Cast
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Gogo, Mysterious Mime.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Gogo, Mysterious Mime
+Bot1.Battlefield.Gogo, Mysterious Mime.Power = 2
