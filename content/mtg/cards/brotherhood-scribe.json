@@ -1,0 +1,8 @@
+{
+  "name": "Brotherhood Scribe",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Artificer",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Metalcraft — {T}: You get {E} (an energy counter). Activate only if you control three or more artifacts.\nWhenever you get one or more {E} during your turn, creatures you control get +1/+1 until end of turn."
+}
