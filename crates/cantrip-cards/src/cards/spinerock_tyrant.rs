@@ -17,17 +17,24 @@ fn you_cast_an_instant_or_sorcery_with_a_single_target(q: &dyn Query, source: Ob
     Fired::about(Target::Object(*spell))
 }
 
-/// "You may copy it. If you do, those spells gain wither. You may choose new targets for the copy."
+/// "You may copy it. If you do, those spells gain wither. You may choose new targets for the copy." The spell and every copy made of
+/// it (one, or more with Twinning Staff) gain it together. None does if it can't be copied: that can't be chosen (CR 608.2d,
+/// 614.17b).
 fn copy_it_and_both_gain_wither(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = item.subject.object() else { return Ok(()) };
     if g.ask(item.controller, RequestKind::May { source: item.object, purpose: Purpose::Ask(&COPY_IT) })? != Answer::Yes {
         return Ok(());
     }
-    let wither = EffectKind::AddKeywords(Keywords::of(&[Keyword::Wither]));
-    g.add_effect(item.object, spell, wither, Duration::Indefinite);
-    if let Some(copy) = g.copy_spell(spell, item.controller, true)? {
-        g.add_effect(item.object, copy, wither, Duration::Indefinite);
+    let copies = g.copy_spell_times(spell, item.controller, true, 1)?;
+    if copies.is_empty() {
+        return Ok(());
     }
+    let wither = EffectKind::AddKeywords(Keywords::of(&[Keyword::Wither]));
+    instruction(g, |g| {
+        for gaining in std::iter::once(spell).chain(copies) {
+            g.add_effect(item.object, gaining, wither, Duration::Indefinite);
+        }
+    });
     Ok(())
 }
 
