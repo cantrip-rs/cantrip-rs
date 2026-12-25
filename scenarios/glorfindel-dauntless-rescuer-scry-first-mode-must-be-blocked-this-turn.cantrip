@@ -1,0 +1,84 @@
+# Glorfindel's trigger on a scry (CR 701.22): Bot2's own scry with Opt on turn 2 does nothing. On turn 3 Bot1 scries with Opt and
+# chooses the first mode, one mode only: Glorfindel is 4/3 and must be blocked if able (CR 509.1c), so Bot2 can't block with nothing;
+# two blockers are fine, as this mode sets no limit.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Glorfindel, Dauntless Rescuer
+Opt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Sapphire
+Opt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Glorfindel, Dauntless Rescuer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island | )
+? Stack.Count = 0
+? Bot1.Battlefield.Glorfindel, Dauntless Rescuer.Power = 3
+? Bot1.Battlefield.Glorfindel, Dauntless Rescuer.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+! Bot1.Modes(1; 2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Glorfindel, Dauntless Rescuer.Power = 4
+? Bot1.Battlefield.Glorfindel, Dauntless Rescuer.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Glorfindel, Dauntless Rescuer > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Count: 0)
+Bot2.Block(Memnite > Glorfindel, Dauntless Rescuer; Ornithopter > Glorfindel, Dauntless Rescuer)
+[T3 Bot1.Main2]
+? Bot2.Graveyard.Count = 3
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Glorfindel, Dauntless Rescuer.Power = 4
+Bot1.Battlefield.Glorfindel, Dauntless Rescuer.Toughness = 3
