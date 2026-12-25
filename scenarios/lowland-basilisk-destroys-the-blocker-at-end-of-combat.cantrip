@@ -1,0 +1,53 @@
+# Lowland Basilisk: "Whenever this creature deals damage to a creature, destroy that creature at end of combat." (CR 603.2, 603.7c).
+# Bot1 casts the Basilisk on turn 1 with three Moxen (Emerald for the {G}). On turn 3 it attacks and Bot2's Phyrexian Walker (0/3,
+# cast on turn 2) blocks. The Basilisk's 1 damage to the Walker does not kill it, but the trigger destroys it at end of combat: the
+# Walker is in Bot2's graveyard after turn 3's second main phase. Bot1 takes no damage.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Lowland Basilisk
+Island x16
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lowland Basilisk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Lowland Basilisk.Power = 1
+? Bot1.Battlefield.Lowland Basilisk.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lowland Basilisk > Bot2)
+Bot2.Block(Phyrexian Walker > Lowland Basilisk)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Life = 20
+Bot1.Battlefield.Lowland Basilisk.Toughness = 3
