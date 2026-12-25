@@ -1,0 +1,34 @@
+# Bot1 empties its hand first: there is no card to manifest, and the library is not touched.
+
+[Bot1 Deck]
+Black Lotus
+Scroll of Fate
+Memnite x2
+Ornithopter x2
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scroll of Fate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Scroll of Fate.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Count = 6
+Bot1.Library.Count = 10

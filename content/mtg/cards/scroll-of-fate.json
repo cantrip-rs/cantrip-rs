@@ -1,0 +1,6 @@
+{
+  "name": "Scroll of Fate",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Manifest a card from your hand. (Put that card onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)"
+}
