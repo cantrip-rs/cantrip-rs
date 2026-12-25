@@ -353,6 +353,34 @@ pub fn target_creature_blocks_this_turn_if_able(g: &mut dyn Game, item: &StackIt
     Ok(())
 }
 
+/// "`creature` blocks this creature this turn if able" (CR 509.1c, 611.2a): `creature` must block the creature `source` names, as
+/// far as the restrictions allow, until the turn ends (`EffectKind::MustBlockAttacker`, whose attacker is `source`). The creature is
+/// not named by a target here: the caller chose it, or a defending player did. Torchling, Matsu-Tribe Decoy, Rampant Elephant,
+/// Trumpeting Armodon, Sisters of Stone Death, Auriok Siege Sled and Crashing Boars print the sentence.
+pub fn block_this_creature_this_turn_if_able(g: &mut dyn Game, source: ObjectId, creature: ObjectId) {
+    g.add_effect(source, creature, EffectKind::MustBlockAttacker(source), Duration::EndOfTurn);
+}
+
+/// "Target creature blocks this creature this turn if able" (CR 509.1c, 611.2a): the first target must block the ability's source
+/// until the turn ends; nothing if it is no longer a legal target as the ability resolves (CR 608.2b). Torchling, Matsu-Tribe Decoy,
+/// Rampant Elephant, Trumpeting Armodon, Sisters of Stone Death and, of an artifact creature, Auriok Siege Sled print it.
+pub fn target_creature_blocks_this_creature_this_turn_if_able(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        block_this_creature_this_turn_if_able(g, item.object, creature);
+    }
+    Ok(())
+}
+
+/// "Target creature blocks this creature this combat if able" (CR 509.1c, 611.2b): the first target must block the attacking creature
+/// the ability's source is, for this combat only (`EffectKind::MustBlockAttacker`, `Duration::EndOfCombat`); nothing if the target is no
+/// longer legal (CR 608.2b). Impetuous Devils' attack trigger and Avalanche Tusker's print it.
+pub fn target_creature_blocks_this_attacker_this_combat_if_able(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        g.add_effect(item.object, creature, EffectKind::MustBlockAttacker(item.object), Duration::EndOfCombat);
+    }
+    Ok(())
+}
+
 /// "Target creature doesn't untap during its controller's next untap step" (CR 502.3, 611.2a): the first target stays tapped through the
 /// next untap step of whoever controls it when that step comes, not of the player who controls it as this resolves. Barl's Cage and
 /// Fogwalker print it.
@@ -366,8 +394,8 @@ pub fn target_doesnt_untap_during_its_controllers_next_untap_step(g: &mut dyn Ga
 /// "Tap that creature and it doesn't untap during its controller's next untap step" (CR 701.26a, 502.3, 611.2a): the creature the
 /// trigger is about, if it is still on the battlefield (CR 400.7), tapped and held through the next untap step of whoever controls it
 /// then; one already tapped is held too. Frostwalk Bastion, Matsu-Tribe Sniper, Kashi-Tribe Warriors, Orochi Ranger, Kashi-Tribe
-/// Reaver and Matsu-Tribe Birdstalker print it. Queen of Ice and Mercurial Kite say it in two sentences, which do the same: the tap
-/// is an event of its own, and the second sentence is one more change.
+/// Reaver, Matsu-Tribe Birdstalker and Matsu-Tribe Decoy print it. Queen of Ice and Mercurial Kite say it in two sentences, which do
+/// the same: the tap is an event of its own, and the second sentence is one more change.
 pub fn tap_that_creature_and_it_doesnt_untap(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(creature) = item.subject else { return Ok(()) };
     if crate::targets::permanent(g, creature) {
@@ -1338,6 +1366,14 @@ pub fn this_gets_and_gains_indestructible<const P: i32, const T: i32>(g: &mut dy
 /// Kulrath Mystic (+2/+0) and Loxodon Eavesdropper (+1/+1) print it.
 pub fn this_gets_and_gains_vigilance<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     this_gets_and_gains(g, item, P, T, Keyword::Vigilance)
+}
+
+/// "This creature can block an additional creature this turn" (CR 509.1a): an effect on the ability's source that raises how
+/// many attacking creatures it may block by one, until end of turn. Two activations add up (`BlockCapacity::total`). Luminous
+/// Guardian ({2}), Mounted Archers ({W}), Anurid Swarmsnapper ({1}{G}) and Coastline Chimera ({1}{W}) print it.
+pub fn this_can_block_an_additional_creature_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_effect(item.object, item.object, EffectKind::BlockCapacity(BlockCapacity::Additional(1)), Duration::EndOfTurn);
+    Ok(())
 }
 
 /// Every creature on the battlefield right now, whoever controls it, in battlefield order: what "all creatures" means as a
@@ -4673,7 +4709,8 @@ pub fn may_put_first_target_on_top_of_library(g: &mut dyn Game, item: &StackItem
 /// "Return target [permanent] to its owner's hand" (CR 400.3): the ability's or
 /// spell's first target, nothing at all if it is no longer a legal target (CR 608.2b). A token that is returned ceases to
 /// exist (CR 111.7). Aether Spellbomb, Banishing Knack, Karakas, Mystic Confluence, Brazen Borrower's Petty Theft and
-/// Bounce Off print it, and, for a card in a graveyard, Bala Ged Recovery, Emeritus of Abundance and Auriok Salvagers.
+/// Bounce Off print it, and, for a card in a graveyard, Bala Ged Recovery, Emeritus of Abundance, Auriok
+/// Salvagers and Storrev, Devkarin Lich.
 pub fn return_first_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(permanent) = crate::targets::object(g, item, 0) {
         g.return_to_hand(&[permanent]);
@@ -4802,8 +4839,8 @@ pub fn exiled_cards_owner_creates_x_x(g: &mut dyn Game, item: &StackItem, token:
 
 /// "Return target [card] from your graveyard to the battlefield" (CR 110.2a): the first target, under the controller of the
 /// spell or ability, untapped; nothing if it is no longer a legal target (CR 608.2b), which for a lone required target
-/// means the spell or ability does not resolve at all. Emptiness, Ral Zarek, Guest Lecturer's −2, Primary Research, Recurring Nightmare,
-/// Restoration Seminar and Unearth print it.
+/// means the spell or ability does not resolve at all. Emptiness, Moira, Urborg Haunt, Ral Zarek, Guest Lecturer's −2, Primary Research,
+/// Recurring Nightmare, Restoration Seminar and Unearth print it.
 pub fn return_first_target_to_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(card) = crate::targets::object(g, item, 0) {
         g.put_onto_battlefield(card, item.controller, false)?;
@@ -4915,7 +4952,8 @@ pub fn damage_target_and_gain_the_excess<const N: u32>(g: &mut dyn Game, item: &
 /// "Change the target of target spell or ability with a single target" (CR 115.7a): the first target of the resolving spell or
 /// ability is a spell or ability on the stack whose target its controller changes to another legal one as this resolves, and
 /// the target is not changed if there is no other legal choice. A target no longer legal is not changed (CR 608.2b): a mode of a
-/// modal spell still resolves for another mode's legal target (Return the Favor). Untimely Malfunction and Bolt Bend print it.
+/// modal spell still resolves for another mode's legal target (Return the Favor). Untimely Malfunction, Bolt Bend and,
+/// of a spell that targets only it, Torchling print it.
 pub fn change_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !g.target_legal(item, 0) {
         return Ok(());

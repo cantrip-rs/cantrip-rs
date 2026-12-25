@@ -548,7 +548,8 @@ pub const MUST_ATTACK_THIS_TURN: LastingRule = LastingRule {
 
 /// "Target creature attacks this turn if able" (CR 508.1d, 611.2c) as a whole effect: a requirement on the one creature
 /// targeted, the card's `lasting_rules` entry being `MUST_ATTACK_THIS_TURN` with the card's own text. Nothing if the
-/// target is no longer legal (CR 608.2b). Rage Nimbus, Heckling Fiends, Shipwreck Singer, Imp's Taunt and Into the Fray print it.
+/// target is no longer legal (CR 608.2b). Rage Nimbus, Heckling Fiends, Shipwreck Singer, Imp's Taunt, Into the Fray and
+/// Courtly Provocateur print it.
 pub fn target_creature_attacks_this_turn_if_able(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(creature) = crate::targets::object(g, item, 0) {
         g.add_lasting_rule(item, 0, Target::Object(creature), Duration::EndOfTurn);
@@ -585,7 +586,7 @@ pub fn this_must_be_blocked_this_turn(g: &mut dyn Game, item: &StackItem) -> Res
 /// "Target creature can't block this creature this turn" (CR 509.1b, 611.2c): an effect on the first target that names the
 /// ability's source as the one attacker it can't block; it may block any other, and any other creature may block this one. The
 /// source as the object it was when the ability was activated (CR 400.7). Nothing if the target is no longer legal (CR 608.2b).
-/// Duct Crawler, Kozilek's Pathfinder, Screeching Griffin, Shrewd Hatchling and Spin Engine print it.
+/// Auriok Siege Sled, Duct Crawler, Kozilek's Pathfinder, Screeching Griffin, Shrewd Hatchling and Spin Engine print it.
 pub fn target_creature_cant_block_this_creature_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(blocker) = crate::targets::object(g, item, 0) {
         g.add_effect(item.object, blocker, EffectKind::CantBlockAttacker(item.object), Duration::EndOfTurn);
