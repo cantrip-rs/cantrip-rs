@@ -1,0 +1,41 @@
+# Surging Aether returns target permanent, a land here, to its owner's hand. Its ripple 4 (CR 702.60a) finds a second one, cast for free at Bot1's
+# own Mox Sapphire, whose own ripple is declined. A third, fifth from the top, is not among the four revealed, so it is
+# the card drawn on turn 3. Each card goes to the hand of the player who owns it (CR 400.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Surging Aether
+Island x7
+Surging Aether x2
+Island x9
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Surging Aether.Cast(Bot2.Battlefield.Mountain)
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Choose(Island)
+Bot1.Choose(Surging Aether)
+Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot1.Decline
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Mox Ruby
+? Bot1.Battlefield.Count = 0
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Mox Sapphire; Surging Aether
+Bot1.Graveyard = Surging Aether; Surging Aether; Black Lotus
