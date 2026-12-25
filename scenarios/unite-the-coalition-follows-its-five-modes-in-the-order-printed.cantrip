@@ -1,0 +1,77 @@
+# Unite the Coalition with each mode once, chosen on turn 3: Bot2's Mountain phases out (any permanent, a land too),
+# Bot1 draws a card, Bot2's graveyard (Lightning Bolt) is exiled, Phyrexian Walker takes 2 damage, and Ornithopter is
+# destroyed. The modes are followed in the order printed (CR 700.2, 608.2c), so Ornithopter is still in the graveyard.
+# The Mountain is refused for the damage and for the last mode. It is back in Bot2's untap step of turn 4.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Unite the Coalition
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Phyrexian Walker
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Unite the Coalition.Cast
+! Bot1.Modes(1; 2; 3; 4)
+Bot1.Modes(1; 2; 3; 4; 5)
+Bot1.Target(Mountain)
+Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+! Bot1.Target(Mountain)
+Bot1.Target(Phyrexian Walker)
+! Bot1.Target(Mountain)
+Bot1.Target(Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Mountain
+? Bot1.Hand.Count = 3
+? Exile = Lightning Bolt
+? Bot2.Battlefield.Phyrexian Walker.Damage = 2
+? Bot2.Graveyard = Ornithopter
+[T4 Bot2.Upkeep]
+
+[Expect]
+Turn = 4
+Bot2.PhasedOut.Count = 0
+Bot2.Battlefield = Mountain; Phyrexian Walker
