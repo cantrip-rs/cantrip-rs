@@ -1,0 +1,81 @@
+# Flamekin Herald: a commander is one wherever it is cast from (CR 903.3). Isamaru, returned to the hand by Unsummon with the command
+# zone declined, is cast from the hand on turn 3 and cascades into Memnite. Savannah Lions, no commander, has no cascade, and on
+# turn 4 neither has Bot2's own commander.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Flamekin Herald
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Unsummon
+Savannah Lions
+Plains
+Island
+Memnite
+Ornithopter
+Island x10
+
+[Bot2 Commander]
+Crazed Goblin
+
+[Bot2 Deck]
+Mountain
+Island x8
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flamekin Herald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Library.Count = 11
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Library.Count = 11
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Command.Crazed Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+? Bot2.Battlefield.Crazed Goblin.Power = 1
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Exile.Count = 0
