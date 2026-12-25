@@ -1,0 +1,6 @@
+{
+  "name": "Crystalline Resonance",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cycle a card, you may have this enchantment become a copy of another target permanent until your next turn, except it has this ability."
+}
