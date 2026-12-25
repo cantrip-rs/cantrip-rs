@@ -1,0 +1,52 @@
+# Order of the Golden Cricket (2/2) and Memnite attack on turn five. Bot1 pays {W} as the Order's trigger resolves, and the Order gains
+# flying: Bot2's Grizzly Bears may block Memnite but not the Order (CR 702.9b). On turn seven the flying is gone; the Order attacks again,
+# Bot1 declines to pay, and the Bears block it.
+
+[Bot1 Deck]
+Order of the Golden Cricket
+Memnite
+Plains x3
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Order of the Golden Cricket.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Order of the Golden Cricket > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.PayCost
+! Bot2.Block(Grizzly Bears > Order of the Golden Cricket)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Order of the Golden Cricket.Keywords = Flying
+? Bot2.Life = 17
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Order of the Golden Cricket.Keywords = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Order of the Golden Cricket > Bot2)
+Bot1.Pass
+Bot1.Decline
+Bot2.Block(Grizzly Bears > Order of the Golden Cricket)
+[T7 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Order of the Golden Cricket

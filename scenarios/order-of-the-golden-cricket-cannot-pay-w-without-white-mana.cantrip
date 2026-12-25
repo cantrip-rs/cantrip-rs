@@ -1,0 +1,33 @@
+# Order of the Golden Cricket attacks on turn three. Bot1's one untapped mana source is Mox Jet: {W} can't be paid, and the Order gains
+# nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Order of the Golden Cricket
+Elite Vanguard
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Order of the Golden Cricket.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Order of the Golden Cricket > Bot2)
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.PayCost(Mana: short)
+Bot1.Decline
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Order of the Golden Cricket.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 18
