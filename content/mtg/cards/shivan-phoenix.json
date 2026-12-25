@@ -1,0 +1,11 @@
+{
+  "name": "Shivan Phoenix",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Phoenix",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature dies, return it to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
