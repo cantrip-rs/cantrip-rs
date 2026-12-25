@@ -15,7 +15,7 @@ fn put_permanents(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
                 .collect();
             let chosen = choose::select(
                 g, player, item.object, Purpose::PutOntoBattlefield, cards,
-                select::Selection::of(select::up_to(1), &[select::ARTIFACT_CREATURE_ENCHANTMENT_OR_LAND]).called("artifact, creature, enchantment, or land"),
+                select::artifact_creature_enchantment_or_land_cards(select::up_to(1)),
             )?;
             if let Some(&card) = chosen.first() {
                 let moved = g.put_onto_battlefield_by(card, player, false, player)?;

@@ -362,6 +362,12 @@ fn artifact_creature_enchantment_or_land(q: &dyn Query, choice: &Choice, _: u32)
 /// types it has where it is. Hypergenesis prints it; a permanent card (`PERMANENT_CARD`) also takes planeswalkers and battles.
 pub const ARTIFACT_CREATURE_ENCHANTMENT_OR_LAND: Part = part(&(artifact_creature_enchantment_or_land as SelectFn), 0, "");
 
+/// `count` artifact, creature, enchantment, or land cards: Hypergenesis's and Show and Tell's one, Tempting Wurm's "any
+/// number of".
+pub const fn artifact_creature_enchantment_or_land_cards(count: Count) -> Selection {
+    Selection::of(count, &[ARTIFACT_CREATURE_ENCHANTMENT_OR_LAND]).called("artifact, creature, enchantment, or land")
+}
+
 /// "A creature or land card", up to one: the choice may be left empty.
 pub const CREATURE_OR_LAND_CARD: Selection = Selection::of(up_to(1), &[CREATURE_OR_LAND]).called("creature or land");
 
