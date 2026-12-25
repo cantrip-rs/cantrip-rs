@@ -1,0 +1,11 @@
+{
+  "name": "Numot, the Devastator",
+  "manaCost": "{3}{U}{R}{W}",
+  "type": "Legendary Creature — Dragon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nWhenever Numot deals combat damage to a player, you may pay {2}{R}. If you do, destroy up to two target lands.",
+  "keywords": [
+    "Flying"
+  ]
+}
