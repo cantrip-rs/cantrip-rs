@@ -1,0 +1,40 @@
+# Demon's Jester without hellbent: the same opening, but the hand keeps a second Swamp. Bot1 plays one Swamp, casts four Mox
+# Jets, pays for the Jester with them and keeps the other Swamp in hand: a card in hand, so the Jester stays a 2/2.
+
+[Bot1 Deck]
+Demon's Jester
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Hand.Demon's Jester.Cast
+? Bot1.Hand.Count = 1
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Demon's Jester.Power = 2
+Bot1.Battlefield.Demon's Jester.Toughness = 2
