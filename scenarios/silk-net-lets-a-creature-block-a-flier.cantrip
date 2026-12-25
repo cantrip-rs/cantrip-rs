@@ -1,0 +1,51 @@
+# Silk Net ({G}): Bot2's Storm Crow (1/2, flying) attacks on turn 4 and Bot1 casts it on its Memnite: 2/2 with reach. The Memnite
+# may block the Crow and Bot1's Phyrexian Walker, without reach, may not (CR 702.17b). The Memnite deals 2 to the Crow, which
+# dies, and takes 1.
+
+[Bot1 Deck]
+Memnite
+Phyrexian Walker
+Silk Net
+Mox Emerald
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Storm Crow
+Black Lotus
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Storm Crow.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Storm Crow > Bot1)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Silk Net.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+! Bot1.Block(Phyrexian Walker > Storm Crow)
+Bot1.Block(Memnite > Storm Crow)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Memnite.Damage = 1
+? Bot2.Battlefield.Storm Crow = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Power = 1

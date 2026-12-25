@@ -1,0 +1,6 @@
+{
+  "name": "Silk Net",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +1/+1 and gains reach until end of turn. (It can block creatures with flying.)"
+}
