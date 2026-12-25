@@ -1,0 +1,47 @@
+# Fight or Flight: "separate all creatures that player controls into two piles. Only creatures in the pile of their choice can attack this
+# turn." (CR 700.3, 508.1c). Bot1 separates Bot2's Memnite and Ornithopter. On turn 4 Bot2 chooses the Memnite's pile: the Ornithopter
+# can't attack and the Memnite does. On turn 6 the piles are made anew and Bot2 chooses the other.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Fight or Flight
+Island x17
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fight or Flight.Cast
+[T4 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot2.Modes(First pile)
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Ornithopter > Bot1)
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot2.Modes(Second pile)
+[T6 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
