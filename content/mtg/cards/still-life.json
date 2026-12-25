@@ -1,0 +1,6 @@
+{
+  "name": "Still Life",
+  "manaCost": "{1}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "{G}{G}: This enchantment becomes a 4/3 Centaur creature in addition to its other types until end of turn."
+}
