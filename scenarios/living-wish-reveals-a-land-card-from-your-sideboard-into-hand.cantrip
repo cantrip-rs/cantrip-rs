@@ -1,0 +1,37 @@
+# Living Wish: "You may reveal a creature or land card you own from outside the game and put it into your hand. Exile Living Wish."
+# Turn 3: Bot1 casts Living Wish with its two Forests ({1}{G}) and chooses the Island from its sideboard, a land card. Its
+# Lightning Bolt is refused as a noncreature, nonland card. The Island is revealed and goes into Bot1's hand (CR 701.20a,
+# 400.11b), and Living Wish is exiled.
+
+[Bot1 Deck]
+Living Wish
+Forest x12
+
+[Bot1 Sideboard]
+Island
+Lightning Bolt
+
+[Bot2 Deck]
+Forest x20
+
+[Bot2 Sideboard]
+Kalonian Tusker
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Living Wish.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Forest; Forest; Island
+Bot1.Sideboard = Lightning Bolt
+Exile = Living Wish
+Bot1.Revealed = Island

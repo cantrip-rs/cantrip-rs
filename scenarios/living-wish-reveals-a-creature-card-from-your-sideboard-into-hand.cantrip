@@ -1,0 +1,40 @@
+# Living Wish: "You may reveal a creature or land card you own from outside the game and put it into your hand. Exile Living Wish."
+# Turn 3: Bot1 casts Living Wish with its two Forests ({1}{G}), and chooses Grizzly Bears from its sideboard. Its Lightning Bolt
+# (a noncreature, nonland card) is refused, and Bot2's Kalonian Tusker, in Bot2's sideboard, is not Bot1's to choose (CR 400.11a,
+# 108.3b). The Bears are revealed and go into Bot1's hand (CR 701.20a, 400.11b), and Living Wish is exiled.
+
+[Bot1 Deck]
+Living Wish
+Forest x12
+
+[Bot1 Sideboard]
+Grizzly Bears
+Lightning Bolt
+
+[Bot2 Deck]
+Forest x20
+
+[Bot2 Sideboard]
+Kalonian Tusker
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Living Wish.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Kalonian Tusker)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Sideboard = Lightning Bolt
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Forest; Forest; Grizzly Bears
+Bot1.Sideboard = Lightning Bolt
+Bot2.Sideboard = Kalonian Tusker
+Exile = Living Wish
+Bot1.Revealed = Grizzly Bears
