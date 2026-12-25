@@ -1,0 +1,56 @@
+# Endless Detour on a spell: its owner puts it into their library, which is not countering it (CR 701.6a), so it works on Abrupt Decay, which can't
+# be countered. Bot2 casts the Decay at Bot1's Mox Jet, Bot1 answers with the Detour, and Bot2 puts the Decay on top. It never resolves: Mox Jet
+# stays.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Endless Detour
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Abrupt Decay
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Abrupt Decay.Cast(Bot1.Battlefield.Mox Jet)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Endless Detour.Cast(Stack.Abrupt Decay)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+
+[Expect]
+Stack.Count = 0
+Bot2.Library.Top = Abrupt Decay
+Bot2.Library.Count = 10
+Bot2.Graveyard = Black Lotus
+Bot1.Battlefield.Mox Jet.Tapped = false

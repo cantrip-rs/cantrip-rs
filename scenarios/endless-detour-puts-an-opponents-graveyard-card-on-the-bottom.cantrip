@@ -1,0 +1,46 @@
+# Endless Detour on a card in an opponent's graveyard (CR 108.3): Thought Scour mills Bot2's Sol Ring and Memnite. Bot2 owns the Sol Ring, so Bot2
+# is asked, and declining the top puts it under the two Plains left in Bot2's library. The Memnite stays in the graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Thought Scour
+Endless Detour
+Island x14
+
+[Bot2 Deck]
+Island x7
+Sol Ring
+Memnite
+Plains x2
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Endless Detour.Cast(Bot2.Graveyard.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot2.Library = Plains; Plains; Sol Ring
