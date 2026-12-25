@@ -1,6 +1,6 @@
 //! Equipment and Auras (CR 301.5, 303.4): the equip ability and the "attached object" a static ability affects.
 
-use cantrip_api::*;
+use cantrip_api::{select as api_select, *};
 
 use crate::{choose, select, targets};
 
@@ -43,6 +43,39 @@ pub fn attach_first_target_to_second(g: &mut dyn Game, item: &StackItem) -> Resu
         && let Some(host) = targets::object(g, item, 1)
     {
         g.attach(attachment, host);
+    }
+    Ok(())
+}
+
+fn aura_attached_to_a_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if targets::permanent(q, id)
+        && q.chars(id).has_subtype(q.words(asker.source).subtype(Subtype::Aura))
+        && q.attached_to(id).is_some_and(|host| q.chars(host).is(CardType::Creature)))
+}
+/// "Target Aura attached to a creature" (CR 115.1, 303.4b), whoever controls either. Crown of the Ages and Autumn-Tail, Kitsune Sage
+/// print it.
+pub const AURA_ATTACHED_TO_A_CREATURE: TargetSpec = target(aura_attached_to_a_creature_filter);
+
+fn another_creature_it_can_enchant(q: &dyn Query, choice: &api_select::Choice, aura: u32) -> api_select::Verdict {
+    let aura = ObjectId(aura);
+    api_select::Verdict::each(choice, |host| {
+        is_live(q, aura) && q.attached_to(aura) != Some(host) && q.chars(host).is(CardType::Creature) && q.can_attach_to(aura, host)
+    })
+}
+
+/// "Attach target Aura attached to a creature to another creature" (CR 608.2d, 701.3a): only the Aura is a target. Its host-to-be, a
+/// creature other than the one it is attached to that it can legally enchant, is chosen by the ability's controller as it resolves, so
+/// one with hexproof may be; with none the Aura stays where it is. Crown of the Ages and Autumn-Tail, Kitsune Sage print it.
+pub fn attach_target_aura_to_another_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(aura) = targets::object(g, item, 0) else { return Ok(()) };
+    let candidates = g.state().battlefield().to_vec();
+    let rule = select::Selection::new(select::as_many_as_can(1))
+        .with(select::part(&(another_creature_it_can_enchant as api_select::SelectFn), aura.0, ""))
+        .called("other creature");
+    if let Some(&host) = choose::select(g, item.controller, item.object, Purpose::Choose, candidates, rule)?.first() {
+        instruction(g, |g| {
+            g.attach(aura, host);
+        });
     }
     Ok(())
 }
