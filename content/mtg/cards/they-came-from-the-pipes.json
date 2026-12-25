@@ -1,0 +1,6 @@
+{
+  "name": "They Came from the Pipes",
+  "manaCost": "{4}{U}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, manifest dread twice. (To manifest dread, look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)\nWhenever a face-down creature you control enters, draw a card."
+}
