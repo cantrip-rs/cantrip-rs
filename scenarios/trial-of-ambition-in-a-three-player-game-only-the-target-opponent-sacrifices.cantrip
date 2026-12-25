@@ -1,0 +1,44 @@
+# Trial of Ambition says "target opponent": with two opponents Bot1 chooses one (CR 603.3d), and can't choose itself. Bot3 is
+# the target, so Bot3's Ornithopter is sacrificed, and Bot2's and Bot1's creatures stay.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Trial of Ambition
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trial of Ambition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Memnite; Trial of Ambition
+Bot2.Battlefield = Ornithopter
+Bot3.Battlefield.Count = 0
+Bot3.Graveyard = Ornithopter
