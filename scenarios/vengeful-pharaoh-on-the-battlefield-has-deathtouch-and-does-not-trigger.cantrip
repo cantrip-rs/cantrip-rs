@@ -1,0 +1,42 @@
+# On the battlefield Vengeful Pharaoh kills the 0/8 Wall of Stone that blocks it with 5 damage (deathtouch, CR 702.2b). On turn 4 Memnite
+# deals combat damage to Bot1; the Pharaoh isn't in the graveyard, so nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vengeful Pharaoh
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vengeful Pharaoh.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vengeful Pharaoh > Bot2)
+Bot2.Block(Wall of Stone > Vengeful Pharaoh)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Wall of Stone; Black Lotus
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.CombatDamage]
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Vengeful Pharaoh.Power = 5

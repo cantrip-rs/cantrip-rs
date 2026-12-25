@@ -1,0 +1,41 @@
+# Only Bot1's planeswalker Narset is attacked. Combat damage to a planeswalker Bot1 controls is enough for Vengeful Pharaoh to destroy the
+# attacker.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Narset, Parter of Veils
+Swamp
+Swamp
+Swamp
+Swamp
+Vengeful Pharaoh
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Vengeful Pharaoh)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Narset, Parter of Veils.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1.Battlefield.Narset, Parter of Veils)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Narset, Parter of Veils.Counters.Loyalty = 4
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Black Lotus; Entomb
