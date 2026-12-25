@@ -1,0 +1,6 @@
+{
+  "name": "Pariah",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nAll damage that would be dealt to you is dealt to enchanted creature instead."
+}
