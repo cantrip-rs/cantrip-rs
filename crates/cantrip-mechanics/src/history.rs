@@ -1213,6 +1213,15 @@ pub fn mana_spent_activating(q: &dyn Query, end: usize, source: ObjectId) -> Vec
     mana_units_spent_on(q.history().all(), end, source)
 }
 
+/// The mana spent on the cumulative upkeep of `permanent` that has just been paid (CR 702.24a, 106.1b), by type, whatever it was
+/// spent as (CR 609.4b): "for each {B} or {R} spent this way". Asked only by the condition of a trigger on that payment
+/// (`Event::CumulativeUpkeep`), which sees the history as it was before the event: the payment is the last thing in it.
+/// Balduvian Fallen prints it.
+pub fn mana_spent_on_cumulative_upkeep(q: &dyn Query, permanent: ObjectId) -> ManaPool {
+    let records = q.history().all();
+    mana_spent_on(records, records.len(), permanent)
+}
+
 /// "This artifact's last noted type [and amount] of mana" (CR 607.2e), asked by the ability linked to `by`: the mana spent
 /// to pay the activation of the noting ability, the `notes`th of the card, as it last resolved - the latest of its
 /// resolutions (`Event::Resolved`) that was an instance linked to the asking ability (of the same text, acquired the same

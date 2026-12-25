@@ -240,3 +240,29 @@ fn hybrid_and_phyrexian_advice_use_the_keyword_payment_purpose() {
     let RequestKind::ChooseModes { affordable, .. } = &g.pending().unwrap().kind else { panic!("phyrexian announcement") };
     assert!(affordable.is_empty(), "restricted blue pays without life");
 }
+
+/// The cost paid is told once as such, and the cost not paid before the permanent of it is sacrificed (CR 702.24a).
+#[test]
+fn a_cost_paid_and_a_cost_not_paid_are_told_once_each() {
+    let told = |g: &RulesGame| {
+        let at = g.log.iter().position(|r| matches!(r.event, Event::CumulativeUpkeep { .. })).expect("told");
+        assert_eq!(g.log.iter().filter(|r| matches!(r.event, Event::CumulativeUpkeep { .. })).count(), 1);
+        at
+    };
+    let (mut g, source, producer) = board();
+    g.state.add_mana(YOU, Mana::U, 1, producer, None, ManaLasts::Step, false);
+    g.run();
+    answer(&mut g, ActionKind::PayCost, None);
+    let at = told(&g);
+    assert!(matches!(g.log[at].event, Event::CumulativeUpkeep { permanent, player: YOU, paid: true } if permanent == source));
+    let spent = g.log.iter().position(|r| matches!(r.event, Event::ManaSpent { on, .. } if on == source)).expect("spent");
+    assert!(spent < at, "the mana is spent before the cost is told paid");
+
+    let (mut g, source, _) = board();
+    g.run();
+    answer(&mut g, ActionKind::DeclineCost, None);
+    let at = told(&g);
+    assert!(matches!(g.log[at].event, Event::CumulativeUpkeep { permanent, player: YOU, paid: false } if permanent == source));
+    let left = g.log.iter().position(|r| matches!(r.event, Event::ZoneChange { old, .. } if old == source)).expect("sacrificed");
+    assert!(at < left, "told while it is still on the battlefield");
+}
