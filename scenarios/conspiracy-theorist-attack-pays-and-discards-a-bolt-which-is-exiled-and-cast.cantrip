@@ -1,0 +1,56 @@
+# Conspiracy Theorist attacks on turn 3: Bot1 pays {1}, discards a Lightning Bolt and draws the Memnite on top. The discard
+# triggers the second ability, Bot1 exiles the Bolt from its graveyard and casts it from exile for {R}. The Island drawn for the
+# turn is not among what may be exiled: it was not discarded.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Conspiracy Theorist
+Lightning Bolt
+Plains
+Swamp
+Forest
+Island
+Memnite
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Conspiracy Theorist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Conspiracy Theorist > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Lightning Bolt)
+? Bot1.Mana =
+? Bot1.Hand = Forest; Island; Memnite; Plains; Swamp
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+? Exile = Lightning Bolt
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Graveyard = Lightning Bolt
+Bot1.Hand = Forest; Island; Memnite; Plains; Swamp
+Exile =

@@ -1,0 +1,54 @@
+# Conspiracy Theorist: "one or more nonland cards" (CR 603.2c). Faithless Looting discards Shock and Lightning Bolt together:
+# one trigger, and only one of the two may be exiled. The Faithless Looting beside them in the graveyard was not discarded and
+# can't be chosen. The Bolt is exiled and not cast; on turn 3 its permission is over.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Conspiracy Theorist
+Lightning Bolt
+Shock
+Faithless Looting
+Gleemox
+Island
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Conspiracy Theorist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt; Shock)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Faithless Looting)
+! Bot1.Choose(Lightning Bolt; Shock)
+Bot1.Choose(Lightning Bolt)
+? Exile = Lightning Bolt
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Lightning Bolt
+Bot1.Graveyard = Faithless Looting; Shock
+Bot2.Life = 20
