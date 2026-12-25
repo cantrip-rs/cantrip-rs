@@ -1,0 +1,45 @@
+# Fiendslayer Paladin: "black" is a word of its text (CR 612.1). Sleight of Mind, cast on it as a spell, changes it to "blue" and the
+# change stays as it enters (CR 400.7a): Bot2's Unsummon can't target it, and Bot2's Terror can.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sleight of Mind
+Fiendslayer Paladin
+Plains x20
+[Bot2 Deck]
+Swamp
+Mox Sapphire
+Unsummon
+Terror
+Swamp x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Fiendslayer Paladin.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Fiendslayer Paladin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Fiendslayer Paladin)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Fiendslayer Paladin)
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+[Expect]
+Bot1.Graveyard = Fiendslayer Paladin; Sleight of Mind; Black Lotus
