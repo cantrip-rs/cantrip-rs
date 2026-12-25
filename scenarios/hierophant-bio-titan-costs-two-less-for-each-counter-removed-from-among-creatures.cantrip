@@ -1,0 +1,59 @@
+# Hierophant Bio-Titan {10}{G}{G} 12/12: "Frenzied Metabolism - As an additional cost to cast this spell, you may remove any number of +1/+1
+# counters from among creatures you control. This spell costs {2} less to cast for each counter removed this way." Two Walking Ballistas have
+# two +1/+1 counters each. Shows: the number is announced before the total cost is known (CR 601.2b, 601.2f): 5 is more than there are, 3
+# leaves {4}{G}{G}, which four mana don't pay, and 4, from both Ballistas (CR 122.1), leaves exactly {2}{G}{G}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Gleemox
+Walking Ballista
+Walking Ballista
+Hierophant Bio-Titan
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hierophant Bio-Titan.Cast(X: 3; Looks: payable)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Hierophant Bio-Titan.Cast
+! Bot1.Hand.Hierophant Bio-Titan.Cast(X: 5)
+Bot1.Cancel
+Bot1.Hand.Hierophant Bio-Titan.Cast(X: 4)
+Bot1.RemoveCounters(Walking Ballista#1: 2; Walking Ballista#2: 2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Forest; Forest; Gleemox; Gleemox; Hierophant Bio-Titan
+Bot1.Battlefield.Hierophant Bio-Titan.Power = 12

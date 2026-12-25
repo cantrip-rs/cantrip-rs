@@ -1,0 +1,71 @@
+# Hierophant Bio-Titan: "This spell costs {2} less to cast for each counter removed this way." Shows: the reduction takes only generic mana
+# (CR 118.7a, 601.2f). With Hardened Scales, two Walking Ballistas get five and two +1/+1 counters. Seven come off, two more than the {10} needs,
+# and the spell still costs {G}{G}: two red and one green mana do not pay it, two green do. Memnite
+# has no counter, so eight is more than can be removed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Hardened Scales
+Walking Ballista
+Walking Ballista
+Hierophant Bio-Titan
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Walking Ballista.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Hierophant Bio-Titan.Cast(X: 7; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+? Bot1.Battlefield.Walking Ballista#1.Counters.PlusOnePlusOne = 5
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Hierophant Bio-Titan.Cast
+! Bot1.Hand.Hierophant Bio-Titan.Cast(X: 8)
+Bot1.Cancel
+Bot1.Hand.Hierophant Bio-Titan.Cast(X: 7)
+Bot1.RemoveCounters(Walking Ballista#1: 5; Walking Ballista#2: 2)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Hardened Scales; Hierophant Bio-Titan; Memnite
