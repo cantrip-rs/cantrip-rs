@@ -1,0 +1,50 @@
+# Tapped Islands can pay Flooded Shoreline's cost, the two tapped for its {U}{U} among them. In turn 3's upkeep Bot1 taps its
+# blue sources, and in the main phase {R}{R} can't pay {U}{U}. On turn 5 Bot1 taps its two Islands for {U}{U} and returns those
+# same Islands.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Mox Ruby x2
+Island x2
+Flooded Shoreline
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Flooded Shoreline.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Battlefield.Flooded Shoreline.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Flooded Shoreline.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Island; Island)
+? Bot1.Mana =
+? Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Mox Ruby; Mox Ruby; Flooded Shoreline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+LeftBattlefield = Island (tapped); Island (tapped); Ornithopter
+Bot2.Battlefield.Count = 0

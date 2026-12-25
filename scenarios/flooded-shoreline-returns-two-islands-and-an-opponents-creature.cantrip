@@ -1,0 +1,47 @@
+# Flooded Shoreline: "{U}{U}, Return two Islands you control to their owner's hand: Return target creature to its owner's hand."
+# On turn 1 Bot1 casts Flooded Shoreline with two Moxen and an Island. On turn 3 Bot1 plays a second Island, pays {U}{U}
+# with the two Moxen and returns both Islands to hand, and Bot2's Ornithopter goes back to Bot2's hand.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Island x2
+Flooded Shoreline
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Flooded Shoreline.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Flooded Shoreline.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Flooded Shoreline
+LeftBattlefield = Island; Island; Ornithopter
+Bot2.Battlefield.Count = 0
+Bot2.Hand.Count = 8
+Bot2.Graveyard.Count = 0
