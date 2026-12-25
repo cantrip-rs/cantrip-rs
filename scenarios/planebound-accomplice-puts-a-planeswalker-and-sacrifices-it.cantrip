@@ -1,0 +1,47 @@
+# Planebound Accomplice: "{R}: You may put a planeswalker card from your hand onto the battlefield. Sacrifice it at the
+# beginning of the next end step." Cast on turn 5 with three Mountains ({2}{R}); on turn 7 a fourth Mountain pays {R}, Chandra,
+# Acolyte of Flame enters and is sacrificed at the beginning of turn 7's end step.
+
+[Bot1 Deck]
+Planebound Accomplice
+Chandra, Acolyte of Flame
+Mountain
+Mountain
+Mountain
+Mountain
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Planebound Accomplice.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Planebound Accomplice.Activate
+Bot1.Choose(Chandra, Acolyte of Flame)
+? Bot1.Battlefield.Chandra, Acolyte of Flame.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Chandra, Acolyte of Flame = (absent)
+Bot1.Graveyard = Chandra, Acolyte of Flame
