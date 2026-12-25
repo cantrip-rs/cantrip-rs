@@ -5171,6 +5171,8 @@ pub const COMMANDER_YOU_CONTROL_ENTERS_OR_ATTACKS: Trigger =
     when_asked(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::ATTACKS.0), commander_you_control_enters_or_attacks);
 /// "Whenever a Dragon you control enters" (CR 603.6a). Sarkhan, Dragon Ascendant and Roiling Dragonstorm print it.
 pub const DRAGON_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, of_subtype_you_control_enters::<{ crate::lands::sub(Subtype::Dragon) }>);
+/// "When a Cartouche you control enters" (CR 603.6a). The five Trials (Trial of Ambition, Knowledge, Solidarity, Strength and Zeal) print it.
+pub const CARTOUCHE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, of_subtype_you_control_enters::<{ crate::lands::sub(Subtype::Cartouche) }>);
 /// "Whenever a Vehicle you control enters" (CR 603.6a): about the Vehicle that entered. Kolodin, Triumph Caster and Miles "Tails" Prower
 /// print it.
 pub const VEHICLE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, of_subtype_you_control_enters::<{ crate::lands::sub(Subtype::Vehicle) }>);
