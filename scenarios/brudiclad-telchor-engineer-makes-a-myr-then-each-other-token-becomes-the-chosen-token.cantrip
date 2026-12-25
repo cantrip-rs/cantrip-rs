@@ -1,0 +1,55 @@
+# Brudiclad, Telchor Engineer: turn 1, the new Phyrexian Myr is the chosen token, and both Goblins become 2/1 blue artifact Myr,
+# which attack at once: creature tokens have haste. Turn 3 a Myr is chosen again, one only, and the Clue becomes a Myr too.
+# Brudiclad itself, no token, can't be chosen.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Dragon Fodder
+Thraben Inspector
+Brudiclad, Telchor Engineer
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Hand.Brudiclad, Telchor Engineer.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Myr Token.Power = 2
+? Bot1.Battlefield.Phyrexian Myr Token.Toughness = 1
+? Bot1.Battlefield.Phyrexian Myr Token.Colors = Blue
+? Bot1.Battlefield.Phyrexian Myr Token.Types = Artifact; Creature
+? Bot1.Battlefield.Phyrexian Myr Token.Keywords = Haste
+Bot1.Choose()
+? Bot1.Battlefield.Goblin Token#1.Keywords = Haste
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Token#1 > Bot2; Phyrexian Myr Token > Bot2)
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Brudiclad, Telchor Engineer)
+! Bot1.Choose(Phyrexian Myr Token#1; Phyrexian Myr Token#2)
+Bot1.Choose(Phyrexian Myr Token#2)
+? Bot1.Battlefield = Brudiclad, Telchor Engineer; Thraben Inspector; Phyrexian Myr Token; Phyrexian Myr Token; Phyrexian Myr Token; Phyrexian Myr Token; Phyrexian Myr Token
+? Bot1.Battlefield.Thraben Inspector.Keywords = (absent)
+[T5 Bot1.BeginCombat]
+
+[Expect]
+Bot2.Life = 17
+Turn = 5

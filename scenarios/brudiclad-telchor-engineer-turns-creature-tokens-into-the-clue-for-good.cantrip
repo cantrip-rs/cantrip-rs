@@ -1,0 +1,37 @@
+# Brudiclad, Telchor Engineer: the token chosen need not be a creature. The Clue is chosen, and the two Goblins and the new Myr
+# become Clues, still so on turn 2 (CR 611.2a). Bot2's token is not touched.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Dragon Fodder
+Thraben Inspector
+Brudiclad, Telchor Engineer
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Hand.Brudiclad, Telchor Engineer.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Clue Token)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Brudiclad, Telchor Engineer; Thraben Inspector; Clue Token; Clue Token; Clue Token; Clue Token
