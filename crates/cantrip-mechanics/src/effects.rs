@@ -493,6 +493,18 @@ pub fn target_creature_gets_and_gains_trample<const P: i32, const T: i32>(g: &mu
     target_creature_gets_and_gains(g, item, P, T, Keyword::Trample)
 }
 
+/// "Target creature gets +`P`/+`T` until end of turn and must be blocked this turn if able" (CR 611.2a, 509.1c): one instruction, the
+/// pump and the requirement as a lasting rule on that creature for this turn; nothing if it is no longer a legal target as the spell resolves
+/// (CR 608.2b), and then the requirement is not added. Compelled Duel (+3/+3) and Emergent Growth (+5/+5) print it.
+pub fn target_creature_gets_and_must_be_blocked<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    instruction(g, |g| {
+        crate::pump(g, item.object, creature, P, T);
+        g.add_lasting_rule(item, 0, Target::Object(creature), Duration::EndOfTurn);
+    });
+    Ok(())
+}
+
 /// "Target creature gets +`P`/+`T` and gains hexproof until end of turn" (CR 611.2a, 702.11b): one instruction, the creature
 /// being the ability's first target; nothing if it is no longer a legal target as the spell resolves (CR 608.2b). Blossoming
 /// Defense (+2/+2), Chase Inspiration (+0/+3), Dive Down (+0/+3) and Patriot Shield Wielder's ability (+2/+0) print it.
