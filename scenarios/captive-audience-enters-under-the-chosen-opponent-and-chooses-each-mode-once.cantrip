@@ -1,0 +1,59 @@
+# Captive Audience: "This enchantment enters under the control of an opponent of your choice" (CR 110.2a) and "At the beginning of your upkeep,
+# choose one that hasn't been chosen" (CR 700.2). Bot1 casts it and gives it to Bot2, who chooses a mode in each of its upkeeps: on turn 2
+# Bot1 and Bot3 get five Zombies each and Bot2 none; on turn 5 its life total becomes 4 and the Zombies aren't offered again; on turn 8 the hand is the
+# only mode left and is discarded. On turn 11 nothing is left to choose and the ability is removed from the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Captive Audience
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Captive Audience.Cast
+Bot1.ChoosePlayer(Bot2)
+[T2 Bot2.Upkeep]
+? Bot2.Battlefield = Captive Audience
+Bot2.Modes(Each opponent creates)
+[T2 Bot2.Main1]
+? Bot2.Battlefield = Captive Audience
+? Bot1.Battlefield.Zombie Token#5.Colors = Black
+? Bot3.Battlefield.Count = 5
+[T5 Bot2.Upkeep]
+! Bot2.Modes(Each opponent creates)
+Bot2.Modes(Your life total becomes 4)
+[T5 Bot2.Main1]
+? Bot2.Life = 4
+? Bot3.Battlefield.Count = 5
+? Bot2.Hand.Count = 8
+[T8 Bot2.Draw]
+? Bot2.Hand.Count = 1
+? Bot2.Life = 4
+[T11 Bot2.Upkeep]
+? Stack.Count = 0
+[T11 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 4
+Bot2.Hand.Count = 2
+Bot1.Life = 20
+Bot3.Hand.Count = 7
