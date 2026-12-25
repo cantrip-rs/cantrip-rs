@@ -1,0 +1,61 @@
+# The one who activated Cytoplast Manipulator gets the creature "for as long as this creature remains on the
+# battlefield", whoever controls the Manipulator (CR 611.2b). In response Bot2's Ray of Command takes the Manipulator
+# until end of turn: it is still on the battlefield, so Bot1 gains control of Memnite as the ability resolves, and
+# keeps it on turn 4, the Manipulator Bot1's again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Cytoplast Manipulator
+Mox Sapphire
+Island x16
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Mox Sapphire
+Ray of Command
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cytoplast Manipulator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Cytoplast Manipulator.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Cytoplast Manipulator)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Cytoplast Manipulator.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Memnite.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Cytoplast Manipulator.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Power = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Cytoplast Manipulator.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite = (absent)
