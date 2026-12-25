@@ -241,21 +241,6 @@ pub fn target_creature_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: 
     Ok(())
 }
 
-/// "Target creature gets +`power`/+`toughness` and gains each of `keywords` until end of turn" (CR 611.2a, 613.1f): one instruction
-/// of the pump and every keyword, the creature being the ability's first target; nothing if it is no longer a legal target as the
-/// spell resolves (CR 608.2b). Scales of Shale (+2/+0, lifelink and indestructible) and Rush of Vitality (+1/+0, the same two) print it.
-pub fn target_creature_gets_and_gains_all(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keywords: &[Keyword]) -> Result<(), Suspend> {
-    if let Some(creature) = crate::targets::object(g, item, 0) {
-        instruction(g, |g| {
-            crate::pump(g, item.object, creature, power, toughness);
-            for keyword in keywords {
-                gain_until_end_of_turn(g, item.object, creature, *keyword);
-            }
-        });
-    }
-    Ok(())
-}
-
 /// "Target creature gets +X/+0 until end of turn" (`P` 1, `T` 0) or "-X/-X" (both -1) (CR 107.3a, 611.2a): `P` and `T` times the X
 /// announced for the spell or ability, whichever cost was paid; nothing if the target is no longer legal as it resolves (CR 608.2b).
 /// Howl from Beyond, Slice from the Shadows, Blazing Shoal and Sickening Shoal print it, and with the X a cost chose - cards revealed from
@@ -699,7 +684,9 @@ pub fn targets_get_and_gain(g: &mut dyn Game, item: &StackItem, power: i32, toug
 /// "Up to two target creatures each get +`power`/+`toughness` and gain [several keywords] until end of turn" (CR 611.2a): every
 /// target still legal as the spell or ability resolves (CR 608.2b), pumped and given each keyword as one instruction;
 /// `targets_get_and_gain` is the form with one keyword. Invasion of Kylem (+2/+0, vigilance and haste) and Desperate Stand (+2/+0, first strike
-/// and vigilance) print it.
+/// and vigilance) print it; so do, of a single "Target creature gets ... and gains A and B", Rush of Vitality and Scales of Shale (lifelink
+/// and indestructible), Aerial Maneuver and Daring Leap (flying and first strike), Rig for War and Smaug's Fury (reach and first strike) and
+/// Purging Stormbrood's Absorb Essence (lifelink and hexproof).
 pub fn targets_get_and_gain_keywords(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keywords: &[Keyword]) -> Result<(), Suspend> {
     let creatures = crate::targets::legal_objects(g, item);
     instruction(g, |g| {

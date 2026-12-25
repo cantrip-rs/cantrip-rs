@@ -6,13 +6,7 @@ use cantrip_oracle as oracle;
 /// instruction on the spell's first target (CR 611.2a, 608.2b). Cast from the hand as an Omen instant for {1}{W}; as it resolves it
 /// is shuffled into its owner's library (CR 721.3d, the core's).
 fn pump_and_gain_lifelink_and_hexproof(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    instruction(g, |g| {
-        cantrip_mechanics::pump(g, item.object, creature, 2, 2);
-        effects::gain_until_end_of_turn(g, item.object, creature, Keyword::Lifelink);
-        effects::gain_until_end_of_turn(g, item.object, creature, Keyword::Hexproof);
-    });
-    Ok(())
+    effects::targets_get_and_gain_keywords(g, item, 2, 2, &[Keyword::Lifelink, Keyword::Hexproof])
 }
 
 pub static ABSORB_ESSENCE: CardDef = CardDef {
