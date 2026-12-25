@@ -1,0 +1,35 @@
+# Guided Passage with an empty library: there is no card of any kind to choose (the ruling), so nothing goes to hand, and Bot1 shuffles.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Guided Passage
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Guided Passage.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 0
+Bot1.Shuffles = 1

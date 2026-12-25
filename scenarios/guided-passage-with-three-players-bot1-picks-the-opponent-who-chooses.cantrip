@@ -1,0 +1,54 @@
+# Guided Passage with three players: "An opponent chooses" (CR 608.2d). Bot1, the controller, names Bot3, and Bot3 makes all three choices. The
+# first player draws in a game of three (CR 103.8c), so the Swamp is in Bot1's hand and the rest of the library is what Bot3 chooses from.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Guided Passage
+Lightning Bolt
+Island
+Island
+Swamp
+Memnite
+Forest
+Counterspell
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Guided Passage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Memnite)
+Bot3.Choose(Forest)
+Bot3.Choose(Counterspell)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Lightning Bolt; Island; Island; Swamp; Memnite; Forest; Counterspell
+Bot1.Library = Plains
+Bot1.Shuffles = 1

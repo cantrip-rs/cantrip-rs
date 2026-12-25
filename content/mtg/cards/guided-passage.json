@@ -1,0 +1,6 @@
+{
+  "name": "Guided Passage",
+  "manaCost": "{G}{U}{R}",
+  "type": "Sorcery",
+  "oracleText": "Reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature, nonland card. You put the chosen cards into your hand. Then shuffle."
+}
