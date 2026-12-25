@@ -266,3 +266,23 @@ fn protection_from_creatures_without_a_subtype_covers_only_creatures_that_lack_i
     grant(&mut game, host, EffectKind::LoseAllAbilities);
     assert!(!judged(&mut game, plain), "CR 613.1f: what is granted before the loss goes with it");
 }
+
+/// Protection from snow (CR 702.16a): a source with the snow supertype is covered and one without it is not; what
+/// is granted goes with every ability before it (CR 613.1f).
+#[test]
+fn protection_from_snow_covers_snow_sources_and_goes_with_all_abilities() {
+    static SNOW_CREATURE: CardDef = CardDef { name: "Snow Test Creature", supertypes: Supertypes { basic: false, legendary: false, snow: true, world: false }, ..PLAIN_CREATURE };
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&PLAIN_CREATURE, &SNOW_CREATURE])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    let bear = put(&mut game, &PLAIN_CREATURE, 0);
+    let lost = put(&mut game, &PLAIN_CREATURE, 0);
+    let sources = [&PLAIN_CREATURE, &SNOW_CREATURE].map(|def| put(&mut game, def, 1));
+    grant(&mut game, bear, EffectKind::ProtectionFromSnow);
+    grant(&mut game, lost, EffectKind::ProtectionFromSnow);
+    grant(&mut game, lost, EffectKind::LoseAllAbilities);
+    let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    let q: &dyn Query = &cx;
+    assert!(q.chars(bear).has_protection() && !q.chars(lost).has_protection(), "CR 613.1f: what is granted before the loss goes with it");
+    let judged = sources.map(|source| q.chars(bear).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1)));
+    assert_eq!(judged, [false, true], "only the snow source is covered");
+}

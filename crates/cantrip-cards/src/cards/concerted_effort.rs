@@ -39,8 +39,9 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         everything |= chars.protection_everything;
         mana_values = mana_values.union(chars.protection_mana_values);
     }
-    // `Chars` has come to hold protection from multicolored too (Soldier of the Pantheon).
+    // `Chars` has come to hold protection from multicolored (Soldier of the Pantheon) and from snow (Ronom Hulk) too.
     let multicolored = creatures.iter().any(|&id| g.chars(id).protection_multicolored);
+    let snow = creatures.iter().any(|&id| g.chars(id).protection_snow);
     let protected_players: Vec<PlayerId> = g.state().seats().filter(|p| players & (1 << p.0) != 0).collect();
     instruction(g, |g| {
         effects::creatures_you_control_gain_keywords_they_have(g, item, &keywords());
@@ -53,6 +54,9 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             }
             if multicolored {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromMulticolored, Duration::EndOfTurn);
+            }
+            if snow {
+                g.add_effect(item.object, id, EffectKind::ProtectionFromSnow, Duration::EndOfTurn);
             }
             if types != TypeSet::NONE {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromTypes(types), Duration::EndOfTurn);

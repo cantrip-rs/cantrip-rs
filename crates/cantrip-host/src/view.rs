@@ -1510,6 +1510,7 @@ impl<'a> Projector<'a> {
             given.protection_mana_values = ManaValueSet::NONE;
             given.protection_colored_spells = false;
             given.protection_multicolored = false;
+            given.protection_snow = false;
             given.protection_everything = false;
             given.protection_name = None;
             for e in self.game.state.effects.iter().filter(|e| e.affected == id) {
@@ -1522,6 +1523,7 @@ impl<'a> Projector<'a> {
                     EffectKind::ProtectionFromManaValues(values) => given.protect_from_mana_values(values),
                     EffectKind::ProtectionFromColoredSpells => given.protection_colored_spells = true,
                     EffectKind::ProtectionFromMulticolored => given.protection_multicolored = true,
+                    EffectKind::ProtectionFromSnow => given.protection_snow = true,
                     EffectKind::ProtectionFromEverything => given.protection_everything = true,
                     EffectKind::ProtectionFromPlayer(p) => given.protection_players |= 1 << p.0,
                     _ => {}
@@ -2374,6 +2376,9 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
     words.extend(c.protection_mana_values.phrases());
     if let Some(name) = c.protection_name {
         words.push(format!("the card name {name}"));
+    }
+    if c.protection_snow {
+        words.push("snow".to_string());
     }
     for p in 0..8u8 {
         if c.protection_players & (1 << p) != 0 {
@@ -3277,6 +3282,9 @@ mod tests {
         c.protection_mana_values = ManaValueSet::NONE;
         c.protection_creatures_without = SubtypeSet::of(&[Subtype::Spirit]);
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from non-Spirit creatures"));
+        c.protection_creatures_without = SubtypeSet::NONE;
+        c.protection_snow = true;
+        assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from snow"));
     }
 
     /// The creature type chosen at cast (Celestial Reunion's behold) is shown on the spell on the stack, so the opponent can
