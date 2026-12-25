@@ -1,0 +1,45 @@
+# Kozilek, the Broken Reality ({9}): the cast trigger targets both players. Bot1 chooses Memnite and Shock, Bot2 a Swamp and
+# Lightning Bolt; all four enter together, each under its owner's control, and Bot1 draws four cards. Then Kozilek resolves, and Bot1's
+# face-down creatures get +3/+2.
+
+[Bot1 Deck]
+Black Lotus x3
+Kozilek, the Broken Reality
+Memnite
+Shock
+Forest
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kozilek, the Broken Reality.Cast
+? Bot1.Mana =
+Bot1.Target(Bot1; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Shock)
+Bot2.Choose(Lightning Bolt; Swamp)
+? Stack = Kozilek, the Broken Reality
+? Bot1.Battlefield.Count = 2
+? Bot2.Battlefield.Count = 2
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 5
+? Bot1.Sees.Bot2.FaceDown =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Kozilek, the Broken Reality.Power = 9
+Bot1.Battlefield.#1.Power = 5
+Bot1.Battlefield.#1.Toughness = 4
+Bot2.Battlefield.#1.Power = 2

@@ -1,0 +1,39 @@
+# "Up to two target players": Bot1 can't target all three players. Bot2 and Bot3 each manifest two cards of their own hands, under
+# their own control, and Bot1, who manifests nothing, draws four cards. With three players Bot1 has drawn for turn 1 too (CR 103.8a).
+
+[Bot1 Deck]
+Black Lotus x3
+Kozilek, the Broken Reality
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kozilek, the Broken Reality.Cast
+! Bot1.Target(Bot1; Bot2; Bot3)
+Bot1.Target(Bot2; Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Swamp#1; Swamp#2)
+Bot3.Choose(Forest#1; Forest#2)
+? Stack = Kozilek, the Broken Reality
+? Bot1.Battlefield.Count = 0
+? Bot2.Battlefield.Count = 2
+? Bot3.Battlefield.Count = 2
+? Bot1.Hand.Count = 8
+? Bot2.Hand.Count = 5
+? Bot3.Hand.Count = 5
+
+[Expect]
+Turn = 1

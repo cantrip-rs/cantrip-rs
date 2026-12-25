@@ -1,0 +1,51 @@
+# Bot1 alone is targeted, with one card in hand: Memnite is manifested and Bot1 draws one card (the ruling). The trigger
+# resolves before the spell, which Bot2 then counters.
+
+[Bot1 Deck]
+Black Lotus x3
+Kozilek, the Broken Reality
+Memnite
+Ornithopter x2
+Forest
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire x2
+Counterspell
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kozilek, the Broken Reality.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield..FaceDownName = Memnite
+? Bot1.Battlefield..Power = 2
+? Bot1.Hand = Shock
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Bot1.Stack.Kozilek, the Broken Reality)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Shock
+Bot1.Graveyard.Count = 4
+Bot2.Battlefield.Count = 2
