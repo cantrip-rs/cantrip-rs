@@ -1,0 +1,70 @@
+# Wedding Crasher: "another Wolf or Werewolf you control dies" is any permanent of the type put into a graveyard (CR
+# 700.4). Bot2 casts nothing on turn 2, so turn 3 is night. Bot2 returns Bot1's Fearless Pup to hand with Unsummon: it
+# has not died. Bot1's Firdoch Core, an artifact and no creature but of every creature type (CR 702.73a), is destroyed
+# by Bot1's Shatter: Bot1 draws a card.
+
+[Bot1 Deck]
+Black Lotus x2
+Wolfkin Outcast
+Mox Ruby
+Fearless Pup
+Mountain
+Shatter
+Black Lotus
+Firdoch Core
+Plains x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wolfkin Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fearless Pup.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? DayNight = Night
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Fearless Pup)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Fearless Pup = (absent)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 2
+Bot1.Hand.Fearless Pup.Power = 1
+Bot1.Hand.Fearless Pup#2 = (absent)
+Bot1.Battlefield.Firdoch Core = (absent)
+Bot1.Battlefield.Wedding Crasher.Power = 6

@@ -1,0 +1,40 @@
+# The dies ability is Wedding Crasher's alone, the nightbound face's (CR 702.145e). By day on turn 1 Bot1's Fearless
+# Pup, a Wolf, is destroyed by its own Lightning Bolt: Wolfkin Outcast has nothing that triggers.
+
+[Bot1 Deck]
+Black Lotus x2
+Wolfkin Outcast
+Mox Ruby
+Fearless Pup
+Lightning Bolt
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wolfkin Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Fearless Pup)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+DayNight = Day
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Fearless Pup = (absent)
