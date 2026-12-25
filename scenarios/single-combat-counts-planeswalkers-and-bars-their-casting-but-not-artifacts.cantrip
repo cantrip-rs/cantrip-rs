@@ -1,0 +1,100 @@
+# Single Combat (CR 701.21a, 611.2a): Bot2 has Chandra, Chill of Compliance and Memnite, so it chooses one to keep and keeps Memnite,
+# sacrificing Chandra. Bot1 keeps its one Memnite without a question. Bot3 holds Chandra and cannot cast it on turn 6, but Mox Ruby,
+# an artifact that is not a creature or planeswalker, can still be cast that turn.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Plains
+Single Combat
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Chandra, Chill of Compliance
+Memnite
+Island x20
+
+[Bot3 Deck]
+Chandra, Chill of Compliance
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Chandra, Chill of Compliance.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Island.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Single Combat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Island.Activate
+! Bot3.Hand.Chandra, Chill of Compliance.Cast
+Bot3.Hand.Mox Ruby.Cast
+? Turn = 6
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Chandra, Chill of Compliance
+Bot3.Battlefield.Mox Ruby.Tapped = false
+Bot2.Life = 20
+Bot3.Life = 20
