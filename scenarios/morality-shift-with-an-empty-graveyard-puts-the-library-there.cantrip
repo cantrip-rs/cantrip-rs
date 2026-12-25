@@ -1,0 +1,46 @@
+# Morality Shift with an empty graveyard (CR 701.12f, the ruling): Bot1 exiles its own graveyard with Tormod's Crypt in response. The whole library
+# goes to the graveyard, the library is left empty, and Bot1 shuffles it all the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Morality Shift
+Tormod's Crypt
+Memnite
+Island
+Forest
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Morality Shift.Cast
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Shuffles = 1

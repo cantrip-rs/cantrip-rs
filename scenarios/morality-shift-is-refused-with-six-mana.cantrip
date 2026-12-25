@@ -1,0 +1,34 @@
+# Morality Shift costs {5}{B}{B} (seven mana). Black Lotus (BBB) and three Moxen make six mana, so the cast is refused: Morality Shift stays
+# in hand, and the graveyard (Black Lotus) and library (Island, Forest) are untouched.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Morality Shift
+Memnite
+Mox Jet
+Island
+Forest
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Morality Shift.Cast(Mana: short)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 2
+Bot1.Graveyard = Black Lotus
+Bot1.Shuffles = 0
