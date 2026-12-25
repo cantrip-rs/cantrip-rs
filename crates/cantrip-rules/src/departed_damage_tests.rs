@@ -83,6 +83,7 @@ static ONCE_REDIRECT: CardDef = CardDef {
         damage: None,
         optional: None,
         once: true,
+        counted: false,
         becomes: false,
         text: "",
     }],

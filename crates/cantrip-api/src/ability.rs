@@ -1693,7 +1693,7 @@ impl ReplacementDef {
 
 /// A replacement effect a resolving spell or ability makes for a while (CR 611.2), about the object it was made for.
 pub const fn granted_replacement(kind: ReplacementKind, applies: GrantedApplies, apply: GrantedApply, hint: &'static str) -> GrantedReplacementDef {
-    GrantedReplacementDef { hint, show_captured_value: false, kind, applies, apply, then: None, turns_face_up: false, damage: None, optional: None, once: false, becomes: false, text: "" }
+    GrantedReplacementDef { hint, show_captured_value: false, kind, applies, apply, then: None, turns_face_up: false, damage: None, optional: None, once: false, counted: false, becomes: false, text: "" }
 }
 
 impl GrantedReplacementDef {
@@ -1730,6 +1730,16 @@ impl GrantedReplacementDef {
     /// "The next time ... would ...": the effect ends as it applies, used up (CR 614.1a).
     pub const fn once(self) -> GrantedReplacementDef {
         GrantedReplacementDef { once: true, ..self }
+    }
+
+    /// "The next N damage that would be dealt to ... is dealt to ... instead": the effect redirects as much damage as the value it
+    /// is made with, however many events that takes, and ends (`GrantedReplacementDef::counted`, CR 614.9).
+    pub const fn counted(self) -> GrantedReplacementDef {
+        assert!(
+            matches!(self.kind, ReplacementKind::Damage) && !self.once && self.damage.is_none() && self.then.is_none() && !self.turns_face_up && self.optional.is_none(),
+            "a redirection of the next N damage and nothing more, which the core divides"
+        );
+        GrantedReplacementDef { counted: true, ..self }
     }
 
     /// "The creature that spell becomes as it resolves" (CR 608.3, 400.7): an effect made about a permanent spell goes on

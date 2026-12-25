@@ -903,6 +903,10 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
             continue;
         }
         let def = &cards.get(card).granted_replacements[index as usize];
+        // "The next X damage" with X 0 redirects none.
+        if def.counted && e.kind.replacement_value() == 0 {
+            continue;
+        }
         if def.kind != kind || applied.contains(&(e.source, index, Origin::Granted(e.timestamp))) {
             continue;
         }
@@ -2088,11 +2092,9 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
             }
             Origin::GrantedPrevention(timestamp) => {
                 if let Proposal::Damage(d) = proposal {
-                    let at = cx.s().effects.iter().position(|e| e.timestamp == timestamp).expect("the effect that applies");
-                    let mut e = cx.s().effects[at];
-                    let as_applied = e;
-                    let EffectKind::Prevention { card, index, to, shield } = e.kind else { unreachable!("a prevention effect") };
-                    let of_it = preventable_part(cx, &e, d);
+                    let e = *cx.s().effects.iter().find(|e| e.timestamp == timestamp).expect("the effect that applies");
+                    let EffectKind::Prevention { card, index, shield, .. } = e.kind else { unreachable!("a prevention effect") };
+                    let of_it = part_covered(cx, &e, d);
                     let prevented = match shield {
                         Shield::All | Shield::NextTime => of_it,
                         // What its controller chose for this recipient, where it is divided among several (`DividedShields`).
@@ -2109,25 +2111,13 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                         Shield::All | Shield::NextTime => {}
                         // CR 615.7: each 1 damage prevented reduces the shield by 1; once it is 0 the rest is dealt, and
                         // the effect is used up.
-                        Shield::Next(left) => {
-                            if prevented == left {
-                                let effects_before = cx.s().effects.len();
-                                cx.st().effects_retain(|f| f.timestamp != timestamp);
-                                // An effect that ends changes the game with no event (CR 603.8).
-                                if cx.s().effects.len() < effects_before {
-                                    cx.state_changed();
-                                }
-                            } else {
-                                e.kind = EffectKind::Prevention { card, index, to, shield: Shield::Next(left - prevented) };
-                                cx.st().effect_set(at, e);
-                            }
-                        }
+                        Shield::Next(_) => spend(cx, timestamp, prevented),
                     }
                     // CR 615.5: the rest of the effect, once the event has been dealt; the use of a "next time" (CR 615.8); and
                     // the life it gains as part of the event (CR 120.4, `prevention_gains`).
                     let def = &cx.cards().get(card).granted_preventions[index as usize];
                     if prevented > 0 && (def.then.is_some() || def.gain_prevented || shield == Shield::NextTime) {
-                        after_the_event(cx, Afterward::Prevented { effect: as_applied, parts: vec![part] });
+                        after_the_event(cx, Afterward::Prevented { effect: e, parts: vec![part] });
                     }
                 }
             }
@@ -2804,6 +2794,18 @@ fn apply_granted(
     apply(&reads, &asker, e.affected, &mut after);
     normalize(&mut after);
     if !valid_redirection(&*cx, &before, |p| *p = after) { return false; }
+    // "The next N damage ... is dealt to ... instead" (`GrantedReplacementDef::counted`): of the damage as it now is, as much as
+    // the effect has left - or what its controller chose for this recipient, where it is divided among several
+    // (`DividedShields`) - is dealt to the new recipient, and the rest as it would have been.
+    if def.counted && let (Proposal::Damage(all), Proposal::Damage(elsewhere)) = (&mut *proposal, after) {
+        let left = e.kind.replacement_value();
+        let share = cx.damage.as_mut().and_then(|c| c.share.take()).unwrap_or(left);
+        let taken = left.min(all.amount).min(share);
+        all.amount -= taken;
+        added.push(DamageComponent::Redirected { target: elsewhere.target, amount: taken });
+        spend(cx, e.timestamp, taken);
+        return true;
+    }
     let components = if let (Some(damage), Proposal::Damage(before), Proposal::Damage(after)) = (def.damage, before, after) {
         damage(&reads, &asker, e.affected, &before, &after)
     } else { Vec::new() };
@@ -2831,6 +2833,20 @@ fn used_up(cx: &mut Cx, timestamp: u32) {
     // An effect that ends changes the game with no event (CR 603.8).
     if cx.s().effects.len() < effects_before {
         cx.state_changed();
+    }
+}
+
+/// Takes `amount` off what the effect has left to prevent (CR 615.7: "each 1 damage prevented reduces the shield by 1") or to
+/// redirect, and ends it once it has none.
+fn spend(cx: &mut Cx, timestamp: u32, amount: u32) {
+    let Some(at) = cx.s().effects.iter().position(|e| e.timestamp == timestamp) else { return };
+    let mut e = cx.s().effects[at];
+    let Some(Numbered { left, .. }) = numbered(cx, &e) else { return };
+    if amount >= left {
+        used_up(cx, timestamp);
+    } else if amount > 0 {
+        e.kind = e.kind.with_left(left - amount);
+        cx.st().effect_set(at, e);
     }
 }
 
@@ -3203,7 +3219,9 @@ pub(crate) fn damage_may_change(cx: &Cx) -> bool {
     let cards = cx.cards();
     cx.s().effects.iter().any(|e| match e.kind {
         EffectKind::Replacement { card, index, .. } | EffectKind::ReplacementRule { card, index, .. } => {
-            cards.get(card).granted_replacements[index as usize].kind == ReplacementKind::Damage
+            // A redirection of a number of damage is one of the effects the choice is for (`shields`).
+            let def = &cards.get(card).granted_replacements[index as usize];
+            def.kind == ReplacementKind::Damage && !def.counted
         }
         _ => false,
     }) || cx.s().battlefield().iter().any(|&id| {
@@ -3213,49 +3231,91 @@ pub(crate) fn damage_may_change(cx: &Cx) -> bool {
     })
 }
 
-/// The prevention shields that would apply to this damage (CR 615.7), taken together: the source of the first, and how much
-/// they have left to prevent between them, in the published bounded u32 domain. None where no
-/// shield applies, or the damage can't be prevented (CR 615.12).
-pub(crate) fn shields(cx: &Cx, d: &DamageEvent) -> Option<(ObjectId, u32)> {
-    if !cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::Prevention { shield: Shield::Next(_), .. })) {
-        return None;
-    }
-    if !crate::ops::damage_can_be_prevented(cx, d.source, d.target, d.combat) {
-        return None;
-    }
-    let mut found: Option<(ObjectId, u32)> = None;
-    for e in &cx.s().effects {
-        let EffectKind::Prevention { card, index, to, shield: Shield::Next(left) } = e.kind else { continue };
-        if !(to == Target::None || to == d.target) || !(e.kind.outlives(e.affected) || live(cx.s(), e.affected)) {
-            continue;
+/// A lasting effect that takes a number of damage and no more: a prevention shield of the next N damage (CR 615.7), or a
+/// redirection of the next N damage (`GrantedReplacementDef::counted`, CR 614.9).
+#[derive(Clone, Copy)]
+pub(crate) struct Numbered {
+    /// Whom the damage is dealt to, or `Target::None` for whoever its definition says.
+    to: Target,
+    /// How much it has left to prevent or redirect.
+    left: u32,
+    pub redirects: bool,
+}
+
+/// The effect `e` as one that takes a number of damage, if it is one.
+fn numbered(cx: &Cx, e: &ContinuousEffect) -> Option<Numbered> {
+    let counted = |card, index: u8| cx.cards().get(card).granted_replacements[usize::from(index)].counted;
+    match e.kind {
+        EffectKind::Prevention { to, shield: Shield::Next(left), .. } => Some(Numbered { to, left, redirects: false }),
+        EffectKind::Replacement { card, index, to, value, .. } if counted(card, index) => Some(Numbered { to, left: value, redirects: true }),
+        EffectKind::ReplacementRule { card, index, value, .. } if counted(card, index) => {
+            Some(Numbered { to: Target::None, left: value, redirects: true })
         }
-        let def = &cx.cards().get(card).granted_preventions[index as usize];
-        let reads = WithWords::effect(cx, &e);
-        if (def.applies)(&reads, &granted_prevention_asker(cx, &e, card, index), e.affected, d) {
-            found = Some(found.map_or((e.source, u32::from(left)), |(s, n)| (s, n + u32::from(left))));
+        _ => None,
+    }
+}
+
+/// Whether the numbered effect `e` would take of this damage as it now is: it is about it, and the damage can be prevented (CR
+/// 615.12) or dealt to the recipient it names instead (CR 614.9).
+fn numbered_applies(cx: &Cx, e: &ContinuousEffect, n: Numbered, d: &DamageEvent) -> bool {
+    if n.left == 0 || !(n.to == Target::None || n.to == d.target) || !(e.kind.outlives(e.affected) || live(cx.s(), e.affected)) {
+        return false;
+    }
+    let reads = WithWords::effect(cx, e);
+    match e.kind {
+        EffectKind::Prevention { card, index, .. } => {
+            damage_can_be_prevented(cx, d)
+                && (cx.cards().get(card).granted_preventions[index as usize].applies)(&reads, &granted_prevention_asker(cx, e, card, index), e.affected, d)
+        }
+        _ => {
+            let (Some((_, def)), Some(asker)) = (granted(cx, e.timestamp), granted_asker(cx, e.source, e)) else { return false };
+            let proposal = Proposal::Damage(*d);
+            (def.applies)(&reads, &asker, e.affected, &proposal)
+                && valid_redirection(cx, &proposal, |after| (def.apply)(&reads, &asker, e.affected, after))
+        }
+    }
+}
+
+/// The effects of a number of damage that would apply to some of it (`shields`), taken together.
+#[derive(Debug)]
+pub(crate) struct Shields {
+    /// The source of the first of them.
+    pub by: ObjectId,
+    /// How much they have left to take between them, in the published bounded u32 domain.
+    pub left: u32,
+    /// Whether each of them redirects what it takes: none prevents it.
+    pub redirect: bool,
+}
+
+/// The prevention shields and the redirections of a number of damage that would apply to this damage (CR 615.7, 614.9), taken
+/// together. None where none applies.
+pub(crate) fn shields(cx: &Cx, d: &DamageEvent) -> Option<Shields> {
+    let mut found: Option<Shields> = None;
+    for e in &cx.s().effects {
+        let Some(n) = numbered(cx, e) else { continue };
+        if numbered_applies(cx, e, n, d) {
+            let all = found.get_or_insert(Shields { by: e.source, left: 0, redirect: true });
+            all.left += n.left;
+            all.redirect &= n.redirects;
         }
     }
     found
 }
 
-/// Whether a shield of a number over whatever its source would damage (`Target::None`) reaches several recipients of these
-/// `hits` and cannot cover them all, so that how much of it each gets is chosen as it applies (`DividedShields`).
+/// Whether an effect of a number of damage over whatever its source would damage (`Target::None`) reaches several recipients of
+/// these `hits` and cannot cover them all, so that how much of it each gets is chosen as it applies (`DividedShields`).
 pub(crate) fn shield_divided(cx: &Cx, hits: &[DamageEvent]) -> bool {
     cx.s().effects.iter().any(|e| {
-        let EffectKind::Prevention { card, index, to: Target::None, shield: Shield::Next(left) } = e.kind else { return false };
-        let (reads, asker) = (WithWords::effect(cx, e), granted_prevention_asker(cx, e, card, index));
-        let def = &cx.cards().get(card).granted_preventions[index as usize];
-        let reached: Vec<&DamageEvent> = hits.iter()
-            .filter(|d| d.amount > 0 && damage_can_be_prevented(cx, d) && (def.applies)(&reads, &asker, e.affected, d))
-            .collect();
-        reached.iter().any(|d| d.target != reached[0].target) && reached.iter().map(|d| d.amount).sum::<u32>() > left
+        let Some(n) = numbered(cx, e).filter(|n| n.to == Target::None) else { return false };
+        let reached: Vec<&DamageEvent> = hits.iter().filter(|d| d.amount > 0 && numbered_applies(cx, e, n, d)).collect();
+        reached.iter().any(|d| d.target != reached[0].target) && reached.iter().map(|d| d.amount).sum::<u32>() > n.left
     })
 }
 
-/// How much of the damage as it now is the prevention effect `e` is about: all of it, or the part its definition says (CR
-/// 615.1, 616.1f).
-fn preventable_part(cx: &Cx, e: &ContinuousEffect, d: &DamageEvent) -> u32 {
-    let EffectKind::Prevention { card, index, .. } = e.kind else { return 0 };
+/// How much of the damage as it now is the prevention effect or redirection `e` is about: all of it, or the part its definition
+/// says (CR 615.1, 616.1f).
+fn part_covered(cx: &Cx, e: &ContinuousEffect, d: &DamageEvent) -> u32 {
+    let EffectKind::Prevention { card, index, .. } = e.kind else { return d.amount };
     match cx.cards().get(card).granted_preventions[index as usize].portion {
         None => d.amount,
         Some(portion) => (portion.amount)(&WithWords::effect(cx, e), &granted_prevention_asker(cx, e, card, index), d).min(d.amount),
@@ -4011,16 +4071,7 @@ impl DamagePlan {
         cx.s()
             .effects
             .iter()
-            .filter_map(|e| {
-                matches!(
-                    e.kind,
-                    EffectKind::Prevention {
-                        shield: Shield::Next(_),
-                        ..
-                    }
-                )
-                .then_some(e.timestamp)
-            })
+            .filter_map(|e| numbered(cx, e).map(|_| e.timestamp))
             .collect()
     }
     fn valid(&self, cx: &Cx, events: &[DamageEvent]) -> bool {
@@ -4037,11 +4088,12 @@ impl DamagePlan {
     }
 }
 /// The shield of a number over whatever its source would damage (`Target::None`) that `c` is, if it is one: Refraction Trap's
-/// "the next 3 damage that a source of your choice would deal to you and/or permanents you control".
-fn shield_over_several(cx: &Cx, c: Candidate) -> Option<ContinuousEffect> {
-    let Origin::GrantedPrevention(timestamp) = c.origin else { return None };
-    cx.s().effects.iter().copied()
-        .find(|e| e.timestamp == timestamp && matches!(e.kind, EffectKind::Prevention { to: Target::None, shield: Shield::Next(_), .. }))
+/// "the next 3 damage that a source of your choice would deal to you and/or permanents you control"; or a redirection of as much
+/// (Harm's Way).
+fn shield_over_several(cx: &Cx, c: Candidate) -> Option<(ContinuousEffect, Numbered)> {
+    let (Origin::GrantedPrevention(timestamp) | Origin::Granted(timestamp)) = c.origin else { return None };
+    let e = *cx.s().effects.iter().find(|e| e.timestamp == timestamp)?;
+    numbered(cx, &e).filter(|n| n.to == Target::None).map(|n| (e, n))
 }
 
 /// The recipients of one damage event as `damage_event_inner` has them now.
@@ -4058,7 +4110,7 @@ impl Recipients<'_> {
     }
     /// The player who divides the shield `by` among the damage at `at` and that of other recipients, where it is such a shield.
     fn divider(&self, cx: &Cx, at: usize, by: Candidate) -> Option<PlayerId> {
-        let e = shield_over_several(cx, by)?;
+        let (e, _) = shield_over_several(cx, by)?;
         self.order.iter().any(|&i| i != at && self.meets(cx, i, by)).then_some(e.controller)
     }
 }
@@ -4109,14 +4161,13 @@ impl DividedShields {
     /// The next damage the shield `by` prevents some of, and how much: asked for each recipient but the last, the permanents
     /// before the player, wherever more than one number is left to choose. None where a concession has changed who there is.
     fn divide(&mut self, cx: &mut Cx, to: &Recipients, by: Candidate) -> Option<(usize, u32)> {
-        let shield = shield_over_several(cx, by)?;
-        let EffectKind::Prevention { shield: Shield::Next(left), .. } = shield.kind else { return None };
+        let (shield, Numbered { left, redirects, .. }) = shield_over_several(cx, by)?;
         let waits = |met: &[Met], i: usize| met.iter().position(|m| m.by == by && m.scope == DamageScope::of(&to.events[i]));
         let reached: Vec<(usize, u32)> = to.order.iter()
             .filter(|&&i| to.meets(cx, i, by))
             .map(|&i| {
                 let part = aggregate(to.parts, &eligibility(cx, to.parts, &to.grouped[i], (by.source, by.index, by.origin))).event;
-                (i, preventable_part(cx, &shield, &part))
+                (i, part_covered(cx, &shield, &part))
             })
             .collect();
         let &(at, amount) = reached.iter()
@@ -4139,6 +4190,8 @@ impl DividedShields {
             }
             // The question is about its recipient: `source` is the permanent, or the shield's own source for its controller.
             let (source, heading) = match to.events[at].target {
+                Target::Object(permanent) if redirects => (permanent, "Redirect how much of the damage to this permanent? The rest is redirected from the other damage the effect covers"),
+                _ if redirects => (shield.source, "Redirect how much of the damage to you? The rest is redirected from the other damage the effect covers"),
                 Target::Object(permanent) => (permanent, "Prevent how much of the damage to this permanent? The rest of the shield is for the other damage it covers"),
                 _ => (shield.source, "Prevent how much of the damage to you? The rest of the shield is for the other damage it covers"),
             };
@@ -5605,6 +5658,9 @@ mod tests {
     }
 }
 
+#[cfg(test)]
+#[path = "counted_redirect_tests.rs"]
+mod counted_redirect_tests;
 #[cfg(test)]
 #[path = "divided_shield_tests.rs"]
 mod divided_shield_tests;

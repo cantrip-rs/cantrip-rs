@@ -353,17 +353,20 @@ fn effect_key(e: &ContinuousEffect) -> (u32, ObjectId, ObjectId, std::mem::Discr
     (e.timestamp, e.source, e.affected, std::mem::discriminant(&e.kind))
 }
 
-/// The prevention shield of the next so much damage `now` (CR 615.7), with what it prevented between `before` and `after`, none
-/// where it was used up, taken off it. None where it is no such shield, or is used up here too.
+/// The prevention shield of the next so much damage `now` (CR 615.7), or the redirection of as much (CR 614.9), with what it took
+/// between `before` and `after`, none where it was used up, taken off it. None where it is no
+/// such effect, took nothing, or is used up here too.
 fn shield_left(before: &ContinuousEffect, after: Option<&ContinuousEffect>, now: &ContinuousEffect) -> Option<ContinuousEffect> {
     let left = |e: &ContinuousEffect| match e.kind {
         EffectKind::Prevention { shield: Shield::Next(n), .. } => Some(n),
+        // Only a redirection of a number of damage has a value that changes.
+        EffectKind::Replacement { value, .. } | EffectKind::ReplacementRule { value, .. } => Some(value),
         _ => None,
     };
     let (had, has) = (left(before)?, left(now)?);
-    let n = has.checked_sub(had - after.map_or(Some(0), left)?).filter(|&n| n > 0)?;
-    let EffectKind::Prevention { card, index, to, .. } = now.kind else { return None };
-    Some(ContinuousEffect { kind: EffectKind::Prevention { card, index, to, shield: Shield::Next(n) }, ..*now })
+    let took = had.checked_sub(after.map_or(Some(0), left)?).filter(|&took| took > 0)?;
+    let n = has.checked_sub(took).filter(|&n| n > 0)?;
+    Some(ContinuousEffect { kind: now.kind.with_left(n), ..*now })
 }
 
 /// `list`, each entry named by `key` and, where several have one key, by which of them it is.
