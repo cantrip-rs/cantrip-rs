@@ -1,0 +1,41 @@
+# Vengeant Earth's effects end with the turn: the Memnite, a 4/4 Elemental on turn 3, deals four to Bot2, who has no
+# creature (20 to 16). On turn 5 it is a 1/1 again, and Bot2, whose Phyrexian Walker could block it, may declare no
+# block and takes one (to 15).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Memnite
+Vengeant Earth
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vengeant Earth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Count: 0)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 15

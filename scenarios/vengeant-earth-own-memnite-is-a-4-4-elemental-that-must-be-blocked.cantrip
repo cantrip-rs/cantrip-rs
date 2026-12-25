@@ -1,0 +1,49 @@
+# Vengeant Earth on a creature: Bot2's Phyrexian Walker and Island are refused as targets, and Bot1's Memnite (1/1)
+# becomes a 4/4 Elemental in addition to its other types, still an artifact and a Construct. On turn 3 it attacks and
+# Bot2's Walker (0/3) must block it (no block is refused); the Walker takes four and dies. Mox Emerald pays {G} and
+# Mox Jet the generic, so the pool is empty after the cast.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Memnite
+Vengeant Earth
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Vengeant Earth.Cast(Bot2.Battlefield.Phyrexian Walker)
+! Bot1.Hand.Vengeant Earth.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Vengeant Earth.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Memnite.Types = Artifact; Creature
+? Bot1.Battlefield.Memnite.Subtypes = Construct; Elemental
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Phyrexian Walker
