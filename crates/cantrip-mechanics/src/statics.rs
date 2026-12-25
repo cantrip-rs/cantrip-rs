@@ -917,8 +917,8 @@ pub fn have_deathtouch_and_lifelink(_: &dyn LayerQuery, _: ObjectId, chars: &mut
 
 /// Delirium (an ability word, CR 207.2c) for a static ability's condition: four or more card types among the cards in the
 /// graveyard of `source`'s controller, judged on the cards' characteristics as the layers made them. `mechanics::delirium` is
-/// the same question outside the layers. `itself_with_delirium` (Dragon's Rage Channeler, Wildfire Wickerfolk) and The
-/// Swarmweaver's Insects and Spiders use it.
+/// the same question outside the layers. `itself_with_delirium` (Dragon's Rage Channeler, Wildfire Wickerfolk), The
+/// Swarmweaver's Insects and Spiders and Bloodbraid Marauder's cascade use it.
 pub fn delirium(view: &dyn LayerQuery, source: ObjectId) -> bool {
     let state = view.state();
     let you = state.obj(source).controller;
@@ -932,8 +932,8 @@ pub fn delirium(view: &dyn LayerQuery, source: ObjectId) -> bool {
 }
 
 /// The number of instant and sorcery cards in the graveyard of `source`'s controller (never tokens, CR 111.7), each judged as the
-/// layers make it and counted once whether it is one or both, for the statics that count them. Spell mastery (`spell_mastery`) and
-/// Enigma Drake's power use it.
+/// layers make it and counted once whether it is one or both, for the statics that count them. Spell mastery (`spell_mastery`),
+/// Enigma Drake's power and Smoldering Stagecoach's use it.
 pub fn instant_and_sorcery_cards_in_your_graveyard(view: &dyn LayerQuery, source: ObjectId) -> usize {
     let state = view.state();
     let you = state.obj(source).controller;
@@ -1440,7 +1440,8 @@ pub fn opponents_cant_cast_the_chosen_name(q: &dyn Query, asker: &Asker, caster:
 /// (a copy of a spell was cast from none, CR 707.10; a copy of a card that was cast, a prepare spell's, CR 707.12, 723.3c,
 /// is a spell cast), and its controller is `source`'s controller. It is one from the moment it is put on the stack (CR 601.2a),
 /// as it is cast and before the item is on the stack (an optional cost announced for it, CR 601.2b, is offered by the abilities
-/// it has then). Thrumming Stone and Ral, Crackling Wit's emblem grant their abilities to such spells.
+/// it has then). Thrumming Stone and Ral, Crackling Wit's emblem grant their abilities to such spells; Maelstrom Nexus, Rain of
+/// Riches, Abaddon the Despoiler, Wildsear, Scouring Maw and Flamekin Herald give cascade to some of them.
 pub fn spell_you_cast(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId) -> bool {
     let s = view.state();
     let obj = s.obj(affected);
@@ -1605,7 +1606,8 @@ pub fn creature_spells_you_cast_have_convoke(q: &dyn Query, source: ObjectId, ca
 /// showing, the card it copies, or a merged permanent's component's card, `LayerQuery::text_of`).
 /// Astrologian's Planisphere, Decaying Soil, Deconstruction Hammer, Footfall Crater, Hexing Squelcher, Innkeeper's Talent,
 /// Kaldra Compleat, Lavaspur Boots, Nadu, Paradise Mantle, Petrified Hamlet, Quicksilver Dagger, Sheltered by Ghosts, Thorin
-/// Oakenshield and Thrumming Stone grant theirs this way.
+/// Oakenshield and Thrumming Stone grant theirs this way; Maelstrom Nexus, Rain of Riches, Abaddon the Despoiler, Wildsear,
+/// Flamekin Herald and Bloodbraid Marauder grant cascade.
 pub fn grant_delayed_ability(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let card = view.text_of(source);
     if let Some(slot) = chars.abilities.iter().position(|a| a.is_none()) {

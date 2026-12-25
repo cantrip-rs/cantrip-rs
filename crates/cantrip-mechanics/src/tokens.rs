@@ -1370,7 +1370,7 @@ pub static ROGUE: CardDef = CardDef {
 };
 
 /// The 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target." (CR 111.1, 111.4). Ob Nixilis,
-/// the Adversary, Pugnacious Pugilist and Spiked Corridor make it.
+/// the Adversary, Pugnacious Pugilist, Spiked Corridor and Zariel, Archduke of Avernus make it.
 pub static DEVIL: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -3041,7 +3041,8 @@ pub fn create_a_kithkin(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
-/// The 1/1 white Warrior creature token with no abilities (CR 111.1, 111.4). Secure the Wastes and Blaring Recruiter make it.
+/// The 1/1 white Warrior creature token with no abilities (CR 111.1, 111.4). Secure the Wastes, Blaring Recruiter and Najeela,
+/// the Blade-Blossom make it.
 pub static WARRIOR_WHITE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
     types: TypeSet::of(&[CardType::Creature]),

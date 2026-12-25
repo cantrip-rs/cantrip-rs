@@ -45,6 +45,16 @@ pub fn non_eye_creatures_you_control_cant_attack(q: &dyn Query, asker: &Asker, a
     chars.has_subtype(q.words(source).subtype(Subtype::Eye)) || !chars.is(CardType::Creature) || q.controller(source) != q.controller(attacker)
 }
 
+/// "This creature can't attack a player it has already attacked this turn" (CR 508.1c) as a `CardDef::attack_rules` entry: a
+/// player it was declared as an attacker of earlier this turn. Attacking a planeswalker that player controls, or a battle they
+/// protect, is not attacking the player (CR 508.1b), and entering the battlefield attacking is no attack (CR 508.4). One that
+/// left and returned is a new object, which has attacked nobody (CR 400.7). Bloodthirster and Port Razer print it.
+pub fn this_cant_attack_a_player_it_attacked_this_turn(q: &dyn Query, asker: &Asker, attacker: ObjectId, defender: Target) -> bool {
+    attacker != asker.source
+        || defender.player().is_none()
+        || !q.history().this_turn().iter().any(|r| matches!(r.event, Event::Attacks { attacker: a, defender: d, .. } if a == attacker && d == defender))
+}
+
 /// "This creature can't block creatures with power 2 or greater" (CR 509.1b): as the source, a blocker, would block an attacker
 /// whose current power is 2 or more, as blockers are declared. Ironclaw Orcs and Brassclaw Orcs print it.
 pub fn this_cant_block_power_two_or_greater(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
@@ -228,7 +238,8 @@ pub fn choose_among(g: &mut dyn Game, you: PlayerId, source: ObjectId, candidate
 /// `count` of `token`, each attacking (tapped when `tapped`) what its controller chooses for it (CR 508.4): `choose_attack_target` once per
 /// token, asked only when there is a choice and before any token is made, and the ones that attack the same thing created
 /// together (CR 101.4). Nothing is made when there is nothing to attack. Hero of Bladehold and Dalkovan Encampment print it
-/// with two, Otharri, Suns' Glory with one for each experience counter, all tapped; Parhelion II's Angels are not.
+/// with two, Otharri, Suns' Glory with one for each experience counter and Najeela, the Blade-Blossom with one, all tapped; Parhelion II's
+/// Angels are not.
 pub fn create_attacking_of_your_choice(g: &mut dyn Game, you: PlayerId, source: ObjectId, token: CardId, count: usize, tapped: bool) -> Result<Vec<ObjectId>, Suspend> {
     let mut chosen: Vec<Target> = Vec::new();
     for _ in 0..count {

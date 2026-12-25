@@ -7140,7 +7140,7 @@ pub fn untap_attackers_and_add_a_combat_phase(g: &mut dyn Game, _: &StackItem) -
 
 /// "Untap all creatures you control. After this phase, there is an additional combat phase" (CR 701.26b, 500.8): the ability's
 /// controller's creatures untapped together, then a combat phase directly after this one. Aurelia, the Warleader, Anzrag, the
-/// Quake-Mole and Éomer, Marshal of Rohan print it.
+/// Quake-Mole, Éomer, Marshal of Rohan, Port Razer, Breath of Fury and Savage Beating print it.
 pub fn untap_your_creatures_and_add_a_combat_phase(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     untap_all_creatures_you_control(g, item)?;
     g.end_sentence();
