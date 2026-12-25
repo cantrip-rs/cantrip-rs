@@ -1,0 +1,11 @@
+{
+  "name": "Purity",
+  "manaCost": "{3}{W}{W}{W}",
+  "type": "Creature — Elemental Incarnation",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nIf noncombat damage would be dealt to you, prevent that damage. You gain life equal to the damage prevented this way.\nWhen Purity is put into a graveyard from anywhere, shuffle it into its owner's library.",
+  "keywords": [
+    "Flying"
+  ]
+}

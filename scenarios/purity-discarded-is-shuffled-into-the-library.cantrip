@@ -1,0 +1,23 @@
+# Purity: "from anywhere" (CR 603.6c, its ruling). Bot1 holds eight cards at the end of turn 3 and discards Purity to hand size: it is
+# shuffled into the library, which had 19 cards after the draw and has 20 again.
+[Bot1 Deck]
+Purity
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+[Bot2 Deck]
+Mountain x20
+[Actions]
+[T3 Bot1.End]
+? Bot1.Library.Count = 19
+Bot1.Pass
+Bot2.Pass
+Bot1.Discard(Purity)
+[T4 Bot2.Main1]
+[Expect]
+Bot1.Library.Count = 20
+Bot1.Hand.Count = 7
