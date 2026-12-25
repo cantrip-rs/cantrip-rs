@@ -1,0 +1,71 @@
+# Yidris: Shock cast from the hand on turn 3 before combat has no cascade. Memnite blocks Yidris, which tramples over it for 4: that is
+# combat damage to a player, and triggers it. Bot2's Lightning Bolt, from Bot2's hand, is no spell "you" cast and has no cascade. Bot1's
+# has it, and finds Ornithopter.
+
+[Bot1 Deck]
+Yidris, Maelstrom Wielder
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Shock
+Lightning Bolt
+Mountain
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Memnite
+Mountain
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Yidris, Maelstrom Wielder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Yidris, Maelstrom Wielder > Bot2)
+Bot2.Block(Memnite > Yidris, Maelstrom Wielder)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+? Bot2.Graveyard = Memnite
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 11
+Bot1.Battlefield.Ornithopter.Power = 0
+Exile.Count = 0
