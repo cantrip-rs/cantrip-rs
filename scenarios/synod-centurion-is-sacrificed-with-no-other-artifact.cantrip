@@ -1,0 +1,30 @@
+# Synod Centurion is itself an artifact, but "other" leaves it out: with no other artifact under its controller's control it is
+# sacrificed as it enters. Bot2's Ornithopter does not count either (CR 603.8, 109.5).
+[Bot1 Deck]
+Island x6
+Synod Centurion
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Synod Centurion.Cast
+? Bot1.Mana =
+[T7 Bot1.Main2]
+[Expect]
+Bot1.Graveyard = Synod Centurion
+Bot2.Battlefield.Ornithopter.Types = Artifact; Creature
