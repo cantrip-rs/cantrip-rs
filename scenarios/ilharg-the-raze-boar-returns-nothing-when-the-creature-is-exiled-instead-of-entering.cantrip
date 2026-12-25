@@ -1,0 +1,36 @@
+# Ilharg, the Raze-Boar with Bot2's Containment Priest on the battlefield: the Grizzly Bears that Bot1 puts in are exiled
+# instead of entering (CR 614.1a), so only Ilharg deals damage and nothing returns to hand at the end step.
+
+[Bot1 Deck]
+Black Lotus x2
+Ilharg, the Raze-Boar
+Grizzly Bears
+Mountain x11
+
+[Bot2 Deck]
+Black Lotus
+Containment Priest
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ilharg, the Raze-Boar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Containment Priest.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ilharg, the Raze-Boar > Bot2)
+Bot1.Choose(Grizzly Bears)
+[T3 Bot1.Main2]
+? Exile = Grizzly Bears
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Ilharg, the Raze-Boar
+Bot1.Hand = Mountain; Mountain; Mountain; Mountain
+Exile = Grizzly Bears
+Bot2.Life = 14
