@@ -1,0 +1,62 @@
+# Extravagant Spirit {3}{U} 4/4 flying: "At the beginning of your upkeep, sacrifice this creature unless you pay {1} for each card in
+# your hand." Turn 1 the Moxen and Forest pay for it exactly (blue, green, black, green). Its controller then holds two Plains, so the
+# turn 3 upkeep asks for {2}; Bot1 pays it with Forest and Mox Emerald and the Spirit stays. It attacks over Bot2's Llanowar Elves
+# (no flying, no reach) and Bot2 goes to 16 (CR 702.9b).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Forest
+Extravagant Spirit
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Extravagant Spirit.Cast(Spend: U, G, B, G)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast(Spend: G)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Extravagant Spirit.Keywords = Flying
+Bot1.Attack(Extravagant Spirit > Bot2)
+! Bot2.Block(Llanowar Elves > Extravagant Spirit)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Extravagant Spirit.Power = 4
+Bot1.Graveyard =

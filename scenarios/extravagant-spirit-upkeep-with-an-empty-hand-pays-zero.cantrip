@@ -1,0 +1,39 @@
+# Extravagant Spirit with no card in its controller's hand at the turn 3 upkeep: the payment is {0}, which Bot1 makes with an empty
+# mana pool, so the Spirit stays (CR 118.5, 118.12a).
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Forest
+Extravagant Spirit
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Extravagant Spirit.Cast
+? Bot1.Mana =
+[T3 Bot1.Upkeep]
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.PayCost
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Extravagant Spirit.Power = 4
+Bot1.Graveyard =
