@@ -3348,6 +3348,8 @@ pub enum ZoneReason {
     Exile,
     Created,
     Search,
+    /// Put into its owner's graveyard while they surveil (CR 701.25a): "cards you've surveilled" (Eye of Duskmantle).
+    Surveil,
 }
 
 impl AbilityRef {

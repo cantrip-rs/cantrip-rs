@@ -1454,6 +1454,8 @@ pub enum MoveReason {
     Exile,
     /// The cards a search found (CR 701.23), put where it says.
     Search,
+    /// The cards a surveil puts into the graveyard (CR 701.25a).
+    Surveil,
 }
 
 impl From<MoveReason> for ZoneReason {
@@ -1462,6 +1464,7 @@ impl From<MoveReason> for ZoneReason {
             MoveReason::Other => ZoneReason::Other,
             MoveReason::Exile => ZoneReason::Exile,
             MoveReason::Search => ZoneReason::Search,
+            MoveReason::Surveil => ZoneReason::Surveil,
         }
     }
 }

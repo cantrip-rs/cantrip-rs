@@ -449,7 +449,7 @@ fn reason_view(reason: ZoneReason, from: Zone, to: Zone) -> ZoneChangeReasonView
         ZoneReason::Exile => V::Exiled,
         ZoneReason::Created => V::Created,
         ZoneReason::Search => V::Searched,
-        ZoneReason::Other => match (from.kind(), to.kind()) {
+        ZoneReason::Other | ZoneReason::Surveil => match (from.kind(), to.kind()) {
             (ZoneKind::Stack, _) => V::Resolve,
             (_, ZoneKind::Hand) => V::PutIntoHand,
             (_, ZoneKind::Library) => V::PutOnLibrary,

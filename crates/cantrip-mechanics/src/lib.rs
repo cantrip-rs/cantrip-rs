@@ -1695,7 +1695,7 @@ pub fn surveil_into_graveyard(
         };
         if let Answer::Placements { placements, .. } = g.ask(player, ask)? {
             let moves: Vec<(ObjectId, Zone)> = placements[1].iter().map(|&c| (c, Zone::graveyard(player))).collect();
-            let moved = g.move_together(&moves, MoveReason::Other);
+            let moved = g.move_together(&moves, MoveReason::Surveil);
             binned = moved.into_iter().filter(|&c| g.obj(c).zone.is(ZoneKind::Graveyard)).collect();
             g.arrange_library(player, &placements[0], &[]);
         }
