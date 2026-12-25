@@ -3063,9 +3063,10 @@ impl PhaseSpec {
     }
 }
 
-/// The phase after which an effect inserts phases. Main ordinals count this turn only (CR 505.1b).
+/// The phase after which an effect inserts phases. `Main` and `Combat` are the main or combat phase of that number this turn
+/// (CR 500.8, 505.1b): "after the second main phase this turn", "after the first combat phase this turn".
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum PhaseAnchor { Current, Main(u32), Id(u32) }
+pub enum PhaseAnchor { Current, Main(u32), Combat(u32), Id(u32) }
 
 /// The steps of a turn (CR 500), in order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

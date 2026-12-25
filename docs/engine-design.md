@@ -5586,7 +5586,8 @@ not start another turn or reset land plays. Main phases after the first are post
 that schedule: `Game::add_upkeep_step` counts them in `Turn::extra_upkeep_steps`, they follow the step that ends, and the turn
 then goes on from the step they were added after (`Turn::upkeep_added_after`).
 
-Game::add_phases accepts the current phase, a main-phase ordinal (CR 505.1b), or an individual phase identity.
+Game::add_phases accepts the current phase, a main-phase ordinal (CR 505.1b), a combat-phase ordinal ("after the first
+combat phase this turn": Swinging Ship), or an individual phase identity. A phase that is over anchors nothing.
 Returned identities support DelayedWhen::PhaseStep, such as World at War's "at the beginning of that combat".
 Game::add_combat_phase uses the same schedule. Combat boundaries expire combat-duration effects and mana before
 the next phase; ending the turn discards the remaining phase schedule and proceeds to cleanup.
