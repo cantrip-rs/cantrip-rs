@@ -1,0 +1,47 @@
+# Cavern Harpy {U}{B} (Mox Sapphire, Mox Jet): "When this creature enters, return a blue or black creature you control to its
+# owner's hand" (CR 603.2, 608.2d). Bot1 casts Blood Pet ({B}) and Ornithopter ({0}) on turn 1. On turn 3 the trigger offers
+# Ornithopter (refused: colorless) and Blood Pet, which goes back to Bot1's hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Blood Pet
+Ornithopter
+Cavern Harpy
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Pet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cavern Harpy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Blood Pet)
+
+[Expect]
+Bot1.Hand.Blood Pet.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Cavern Harpy.Power = 2

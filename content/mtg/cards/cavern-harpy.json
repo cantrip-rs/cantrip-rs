@@ -1,0 +1,11 @@
+{
+  "name": "Cavern Harpy",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Harpy Beast",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, return a blue or black creature you control to its owner's hand.\nPay 1 life: Return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
