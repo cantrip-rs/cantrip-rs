@@ -1,0 +1,56 @@
+# Invoke Calamity {1}{R}{R}{R}{R}: "You may cast up to two instant and/or sorcery spells with total mana value 6 or less from your graveyard
+# and/or hand without paying their mana costs. If those spells would be put into your graveyard, exile them instead. Exile Invoke
+# Calamity." Bot1 casts Lightning Bolt from its graveyard at Bot2, then Shock from its hand at Bot2, and no third spell is offered:
+# the other Lightning Bolt stays in its hand. Nothing is paid. Shock, cast second, resolves first. All three are exiled, and
+# Opt in Bot2's graveyard was never offered.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain x2
+Lightning Bolt x2
+Invoke Calamity
+Shock
+Island x20
+
+[Bot2 Deck]
+Island
+Opt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Invoke Calamity.Cast
+! Bot1.Choose(Opt)
+! Bot1.Choose(Shock; Bot1.Hand.Lightning Bolt)
+Bot1.Choose(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+? Stack = Shock; Lightning Bolt
+? Bot1.Mana =
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Stack = Lightning Bolt
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Exile = Invoke Calamity; Shock; Lightning Bolt
+Bot1.Hand = Lightning Bolt
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Opt

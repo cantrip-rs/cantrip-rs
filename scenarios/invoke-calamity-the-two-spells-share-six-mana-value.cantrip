@@ -1,0 +1,42 @@
+# Invoke Calamity {1}{R}{R}{R}{R}: the total mana value of the two spells is 6 or less. Over the Top (7) can't be cast at all. Traumatize (5)
+# can, and leaves 1: Mind Sculpt (2) is then refused, and Lightning Bolt (1), for a total of exactly 6, is cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Invoke Calamity
+Traumatize
+Mind Sculpt
+Lightning Bolt
+Over the Top
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Invoke Calamity.Cast
+! Bot1.Choose(Over the Top)
+Bot1.Choose(Traumatize)
+Bot1.Target(Bot2)
+! Bot1.Choose(Mind Sculpt)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot3)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 6
+Bot3.Life = 17
+Exile = Invoke Calamity; Traumatize; Lightning Bolt
+Bot1.Hand = Mind Sculpt; Over the Top
+Bot1.Graveyard = Black Lotus
