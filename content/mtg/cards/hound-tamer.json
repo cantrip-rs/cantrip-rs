@@ -1,0 +1,26 @@
+{
+  "name": "Hound Tamer",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Werewolf",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\n{3}{G}: Put a +1/+1 counter on target creature.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+  "keywords": [
+    "Trample",
+    "Daybound"
+  ],
+  "backFace": {
+    "name": "Untamed Pup",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "Trample\nOther Wolves and Werewolves you control have trample.\n{3}{G}: Put a +1/+1 counter on target creature.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)",
+    "keywords": [
+      "Trample",
+      "Nightbound"
+    ]
+  }
+}

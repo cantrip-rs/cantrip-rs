@@ -1,0 +1,42 @@
+# Untamed Pup's counter ability (CR 602.2, 602.2b, 122.1, 732.2a): "{3}{G}: Put a +1/+1 counter on target creature." Bot1 casts
+# Hound Tamer on turn 1 with Black Lotus. Bot2 casts no spell on turn 2, so turn 3 is night and Hound Tamer transforms into Untamed
+# Pup. On turn 3 Bot1 casts its second Black Lotus, activates it for {G}{G}{G} and plays a Plains for {W}: exactly {3}{G}, paid with
+# green. The ability resolves and Untamed Pup gets a +1/+1 counter, so it is a 5/5.
+
+[Bot1 Deck]
+Black Lotus x2
+Hound Tamer
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hound Tamer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Untamed Pup.Transformed = true
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Untamed Pup.Activate(Untamed Pup)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Battlefield.Untamed Pup.Power = 5
+Bot1.Battlefield.Untamed Pup.Toughness = 5
+Bot1.Battlefield.Untamed Pup.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Untamed Pup.Transformed = true

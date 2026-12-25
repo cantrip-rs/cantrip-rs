@@ -1,0 +1,36 @@
+# Hound Tamer by day (CR 602.2, 122.1): "{3}{G}: Put a +1/+1 counter on target creature." Bot1 casts it on turn 1 with two Black
+# Lotus (three green each, {2}{G} paid from one of them), leaving three green floating; a Forest played that turn adds the fourth
+# mana for {3}{G}. The ability targets Hound Tamer itself: it becomes 4/4 with one +1/+1 counter. Its Keywords are Daybound; Trample,
+# and it is not transformed, since day comes with the daybound permanent entering.
+
+[Bot1 Deck]
+Black Lotus x2
+Hound Tamer
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hound Tamer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Hound Tamer.Activate(Hound Tamer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+DayNight = Day
+Bot1.Battlefield.Hound Tamer.Power = 4
+Bot1.Battlefield.Hound Tamer.Toughness = 4
+Bot1.Battlefield.Hound Tamer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hound Tamer.Keywords = Daybound; Trample
+Bot1.Battlefield.Hound Tamer.Transformed = (absent)
