@@ -1,0 +1,39 @@
+# Justiciar's Portal: Bot1 has taken control of Bot2's Memnite with Act of Treason. It is exiled and returned at once
+# under its owner's control (CR 110.2a), and "it gains first strike until end of turn" is about it whoever controls
+# it: Bot2's Memnite has first strike, without the haste Act of Treason gave the object that left (CR 400.7).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Act of Treason
+Justiciar's Portal
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Types = Artifact; Creature
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Justiciar's Portal.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Memnite.Keywords = FirstStrike
+[T4 Bot2.Main1]
+
+[Expect]
+Exile =
+Bot2.Battlefield = Memnite; Ornithopter
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield =
