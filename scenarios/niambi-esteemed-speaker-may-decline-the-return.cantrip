@@ -1,0 +1,32 @@
+# "You may return ... If you do": Bot1 declines, the Bears stay and no life is gained (CR 603.5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Grizzly Bears
+Ornithopter
+Niambi, Esteemed Speaker
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Niambi, Esteemed Speaker.Cast
+Bot1.Target(Grizzly Bears)
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Grizzly Bears; Mox Pearl; Mox Sapphire; Niambi, Esteemed Speaker; Ornithopter
