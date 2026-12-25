@@ -1,0 +1,39 @@
+# Forecast, {1}{W}: Bot1's Savannah Lions gain shadow and Bot2's Memnite can't block them (CR 702.28b). On turn 4 the
+# shadow is gone.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Savannah Lions
+Spirit en-Dal
+Plains x3
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spirit en-Dal.Activate(Savannah Lions)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Shadow
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+! Bot2.Block(Memnite > Savannah Lions)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Spirit en-Dal.Colors = White
