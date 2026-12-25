@@ -1,0 +1,8 @@
+{
+  "name": "Novablast Wurm",
+  "manaCost": "{3}{G}{G}{W}{W}",
+  "type": "Creature — Wurm",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Whenever this creature attacks, destroy all other creatures."
+}
