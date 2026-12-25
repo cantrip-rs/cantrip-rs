@@ -1,0 +1,43 @@
+# Shanna, Sisay's Legacy: "+1/+1 for each creature you control" (CR 613.4c, 109.5) and "abilities your opponents control". With
+# Llanowar Elves Shanna is 2/2, Bot2's two Goblin tokens notwithstanding. Bot2's Unsummon, a spell and no ability, may target it (its
+# ruling).
+[Bot1 Deck]
+Black Lotus
+Plains
+Shanna, Sisay's Legacy
+Llanowar Elves
+Forest x20
+[Bot2 Deck]
+Black Lotus
+Island
+Dragon Fodder
+Unsummon
+Mountain x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Shanna, Sisay's Legacy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Token#2.Subtypes = Goblin
+? Bot1.Battlefield.Shanna, Sisay's Legacy.Power = 2
+? Bot1.Battlefield.Shanna, Sisay's Legacy.Toughness = 2
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Shanna, Sisay's Legacy)
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+[Expect]
+Bot1.Hand.Shanna, Sisay's Legacy.Colors.Count = 2

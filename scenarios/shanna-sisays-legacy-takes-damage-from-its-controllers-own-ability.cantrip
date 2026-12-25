@@ -1,0 +1,45 @@
+# Shanna, Sisay's Legacy can't be the target of abilities your opponents control (CR 101.2, 602.2b); Bot1's own Prodigal Pyromancer may target it.
+# Bot1's ping on Shanna resolves and deals 1 damage to it, and Bot1 takes none.
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Shanna, Sisay's Legacy
+Prodigal Pyromancer
+Plains x4
+Forest x20
+[Bot2 Deck]
+Mountain x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shanna, Sisay's Legacy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prodigal Pyromancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Prodigal Pyromancer.Activate(Bot1.Battlefield.Shanna, Sisay's Legacy)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Shanna, Sisay's Legacy.Damage = 1
+Bot1.Battlefield.Prodigal Pyromancer.Tapped = true

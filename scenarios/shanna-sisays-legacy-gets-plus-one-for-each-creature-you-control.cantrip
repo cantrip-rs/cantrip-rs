@@ -1,0 +1,30 @@
+# Shanna, Sisay's Legacy: "Shanna gets +1/+1 for each creature you control" (CR 613.4c). Shanna counts itself: alone it is 1/1, and with Bot1's
+# Llanowar Elves on the battlefield it is 2/2.
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Shanna, Sisay's Legacy
+Llanowar Elves
+Plains x4
+Forest x20
+[Bot2 Deck]
+Plains
+Plains x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shanna, Sisay's Legacy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Shanna, Sisay's Legacy.Power = 2
+Bot1.Battlefield.Shanna, Sisay's Legacy.Toughness = 2
