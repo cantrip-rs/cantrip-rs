@@ -4012,6 +4012,10 @@ impl cantrip_api::Game for Cx<'_> {
         left
     }
 
+    fn chars_as_enters(&mut self, entering: &Entering) -> Chars {
+        ops::as_it_would_exist(self, entering).chars
+    }
+
     fn sacrifice_each(&mut self, sacrifices: &[(PlayerId, ObjectId)]) -> LeftBattlefield {
         let objects = ops::sacrifice_each(self, sacrifices);
         self.left_battlefield(objects)

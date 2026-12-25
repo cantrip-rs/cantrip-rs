@@ -228,6 +228,23 @@ fn it_is_judged_tapped_as_it_enters_tapped() {
     assert!(!ops::as_it_would_exist(&mut cx, &entering(relic, P0, false)).chars.is(CardType::Creature));
 }
 
+/// What a replacement of its own entry reads of it (`Game::chars_as_enters`, CR 614.12): the characteristics it would have there,
+/// tapped as it enters and under the player it enters under, and those of what it enters as a copy of - not those it has in the hand.
+#[test]
+fn its_own_entry_can_ask_what_it_would_be_there() {
+    let (mut game, table) = game();
+    put(&mut game, table, &YOUR_ANIMATOR, Zone::BATTLEFIELD, P1);
+    put(&mut game, table, &TAPPED_ANIMATOR, Zone::BATTLEFIELD, P0);
+    let relic = put(&mut game, table, &RELIC, Zone::hand(P0), P0);
+    let mut cx = cx(&mut game);
+    let mut creature = |e: Entering| cantrip_api::Game::chars_as_enters(&mut cx, &e).is(CardType::Creature);
+    assert!(!creature(entering(relic, P0, false)));
+    assert!(creature(entering(relic, P0, true)), "tapped");
+    assert!(creature(entering(relic, P1, false)), "under P1");
+    assert!(creature(Entering { copy: Some(Copiable::of(table.id_of(&PLAIN))), ..entering(relic, P0, false) }), "as a copy");
+    assert!(!cx.chars(relic).is(CardType::Creature), "in the hand it is still what it is");
+}
+
 /// A replacement that has it enter under another player's control has the rest judge it under that player: P1's "artifacts
 /// you control are creatures" makes it a creature only then. One that sends it elsewhere leaves no permanent to judge.
 #[test]
