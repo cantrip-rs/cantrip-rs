@@ -1356,6 +1356,24 @@ pub fn attack_requirements(cx: &Cx, eligible: &[ObjectId]) -> Vec<RequiredAttack
     required
 }
 
+/// The requirements that a player attack something with at least one creature which the static abilities of the permanents on the
+/// battlefield with their abilities (CR 613.1f) put on `player`'s declaration (CR 508.1d, `CardDef::attack_demands`): one for
+/// each such ability true of any of `targets`, naming those it is true of.
+pub fn attack_demands(cx: &Cx, player: PlayerId, targets: &[Target]) -> Vec<Vec<Target>> {
+    let mut demands = Vec::new();
+    for t in sources(cx, &[RuleList::AttackRequirements]) {
+        let before = t.def.attack_requirements.len();
+        for (k, rule) in t.def.attack_demands.iter().enumerate() {
+            let asker = t.asker(cx, RuleList::AttackRequirements, before + k);
+            let any_of: Vec<Target> = targets.iter().copied().filter(|&at| rule(cx, &asker, player, at)).collect();
+            if !any_of.is_empty() {
+                demands.push(any_of);
+            }
+        }
+    }
+    demands
+}
+
 /// Whether every restriction of `restrictors` lets `creature` attack `at` (CR 508.1c).
 fn restrictors_allow(q: &dyn Query, restrictors: &[RuleText], creature: ObjectId, at: Target) -> bool {
     restrictors.iter().all(|t| t.def.attack_rules.iter().enumerate().all(|(k, rule)| rule(q, &t.asker(q, RuleList::AttackRules, k), creature, at)))

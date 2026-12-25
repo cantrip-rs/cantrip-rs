@@ -44,6 +44,10 @@ pub struct RequiredAttack {
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
 pub struct AttackRules {
     pub required: Vec<RequiredAttack>,
+    /// The requirements on the attacking player rather than on one creature (CR 508.1d: Trove of Temptation's "must attack you
+    /// or a planeswalker you control with at least one creature each combat if able"), each the players, planeswalkers and
+    /// battles any one attack on which obeys it, once however many attack them. Empty in ordinary games.
+    pub demanded: Vec<Vec<Target>>,
     /// The attacks of an eligible creature at a player, planeswalker or battle it may otherwise attack that a restriction
     /// forbids (CR 508.1c): "creatures with flying can't attack you" (Storm, Windrider) bars a flier's attack on that player
     /// and no other. A creature forbidden every attack is not eligible at all.
@@ -246,7 +250,18 @@ impl AttackRules {
 
     /// How many of the requirements a declaration obeys (CR 508.1d).
     pub fn obeyed(&self, attacks: &[(ObjectId, Target)]) -> u32 {
+        let demands = self.demanded.iter().filter(|any_of| self.met(any_of, attacks)).count();
+        self.obeyed_by_each(attacks) + count_u32(demands)
+    }
+
+    /// How many of the requirements on single creatures (`required`) a declaration obeys, what `solve_each` makes the most of.
+    fn obeyed_by_each(&self, attacks: &[(ObjectId, Target)]) -> u32 {
         attacks.iter().map(|&(a, t)| self.gain(a, t)).sum()
+    }
+
+    /// Whether some attack of `attacks` that no restriction forbids is on one of `any_of` (`demanded`).
+    fn met(&self, any_of: &[Target], attacks: &[(ObjectId, Target)]) -> bool {
+        attacks.iter().any(|&(a, t)| any_of.contains(&t) && !self.bars(a, t))
     }
 
     /// What each of `creatures` obeys attacking each of `targets`, by index (CR 508.1d): the requirements read once, however
@@ -278,6 +293,9 @@ impl AttackRules {
     /// The most requirements any declaration of `eligible` attacking among `targets` obeys without paying a cost (CR
     /// 508.1d), with one that does (`Assignment`).
     pub fn solve(&self, eligible: &[ObjectId], targets: &[Target], costs: &[AttackCost]) -> (u32, Vec<(ObjectId, Target)>) {
+        if !self.demanded.is_empty() {
+            return self.solve_demands(eligible, targets, costs, &[], None, true).unwrap_or_default();
+        }
         if !self.groups.is_empty() {
             return self.solve_groups(eligible, targets, costs, &[], None, true).unwrap_or_default();
         }
@@ -286,6 +304,104 @@ impl AttackRules {
         let Some(mut best) = Assignment::new(self, &rows, eligible, targets, costs, true, &[]) else { return Default::default() };
         best.maximize();
         (best.total(), best.declaration(eligible, targets))
+    }
+
+    /// The most requirements any declaration containing `fixed` obeys, `demanded` ones too, with one that does; none when no
+    /// declaration contains `fixed`. With `enough`, any that obeys as many ends the search. A demand is obeyed exactly where one
+    /// attack on what it names is made, so for each in turn every creature's every such attack is tried as that attack, and
+    /// leaving it unmet is too, and the creatures left are placed as they would be without demands (`solve_each`): the best
+    /// declaration contains an attack for each demand it meets, so it is among those tried. No declaration obeys more than the
+    /// best without demands and every demand some creature could meet, and the first that does ends the search, as the first
+    /// attack tried does on nearly every board.
+    fn solve_demands(
+        &self,
+        eligible: &[ObjectId],
+        targets: &[Target],
+        costs: &[AttackCost],
+        fixed: &[(ObjectId, Target)],
+        enough: Option<u32>,
+        free_only: bool,
+    ) -> Option<(u32, Vec<(ObjectId, Target)>)> {
+        let gains = self.gains(eligible, targets);
+        let (own, _) = self.solve_each(eligible, targets, costs, &gains, fixed, free_only)?;
+        let witnesses: Vec<Vec<(ObjectId, Target)>> = self
+            .demanded
+            .iter()
+            .map(|any_of| {
+                eligible
+                    .iter()
+                    .flat_map(|&a| targets.iter().map(move |&t| (a, t)))
+                    .filter(|&(a, t)| any_of.contains(&t) && !self.bars(a, t) && (!free_only || AttackCost::free(costs, a, t)))
+                    .collect()
+            })
+            .collect();
+        let could = self.demanded.iter().zip(&witnesses).filter(|(any_of, w)| !w.is_empty() || self.met(any_of, fixed)).count();
+        let ceiling = own + count_u32(could);
+        let ceiling = enough.map_or(ceiling, |n| n.min(ceiling));
+        // Each way to go on: the demands settled so far, and the attacks made for them. The last pushed is tried first.
+        let mut best: Option<(u32, Vec<(ObjectId, Target)>)> = None;
+        let mut open = vec![(0, fixed.to_vec())];
+        while let Some((settled, attacks)) = open.pop() {
+            if settled == self.demanded.len() {
+                if let Some((_, declaration)) = self.solve_each(eligible, targets, costs, &gains, &attacks, free_only) {
+                    let obeyed = self.obeyed(&declaration);
+                    if best.as_ref().is_none_or(|b| obeyed > b.0) {
+                        best = Some((obeyed, declaration));
+                    }
+                    if obeyed >= ceiling {
+                        break;
+                    }
+                }
+                continue;
+            }
+            open.push((settled + 1, attacks.clone()));
+            if !self.met(&self.demanded[settled], &attacks) {
+                for &(a, t) in witnesses[settled].iter().rev() {
+                    if self.room(t, &attacks) && !attacks.iter().any(|x| x.0 == a) {
+                        let mut with = attacks.clone();
+                        with.push((a, t));
+                        open.push((settled + 1, with));
+                    }
+                }
+            }
+        }
+        best
+    }
+
+    /// The most requirements on single creatures (`required`) any declaration containing `fixed` obeys, with one that does,
+    /// `gains` being what each creature's each attack obeys; none when no declaration contains `fixed`.
+    fn solve_each(
+        &self,
+        eligible: &[ObjectId],
+        targets: &[Target],
+        costs: &[AttackCost],
+        gains: &[Vec<u32>],
+        fixed: &[(ObjectId, Target)],
+        free_only: bool,
+    ) -> Option<(u32, Vec<(ObjectId, Target)>)> {
+        if !self.groups.is_empty() {
+            return self.solve_groups(eligible, targets, costs, fixed, None, free_only);
+        }
+        let allowed = |&(a, t): &(ObjectId, Target)| eligible.contains(&a) && targets.contains(&t) && !self.bars(a, t) && (!free_only || AttackCost::free(costs, a, t));
+        if !fixed.iter().all(allowed) {
+            return None;
+        }
+        let left: Vec<usize> = (0..eligible.len()).filter(|&i| !fixed.iter().any(|x| x.0 == eligible[i])).collect();
+        let creatures: Vec<ObjectId> = left.iter().map(|&i| eligible[i]).collect();
+        let rows: Vec<&[u32]> = left.iter().map(|&i| &gains[i][..]).collect();
+        let mut best = Assignment::new(self, &rows, &creatures, targets, costs, free_only, fixed)?;
+        best.maximize();
+        let mut declaration = fixed.to_vec();
+        declaration.extend(best.declaration(&creatures, targets));
+        Some((self.obeyed_by_each(fixed) + best.total(), declaration))
+    }
+
+    /// Whether a declaration containing `fixed`, paying if need be, obeys the most (CR 508.1d), for `judge_whole`.
+    fn extends_to_the_most(&self, eligible: &[ObjectId], targets: &[Target], costs: &[AttackCost], fixed: &[(ObjectId, Target)]) -> bool {
+        if self.demanded.is_empty() {
+            return self.solve_groups(eligible, targets, costs, fixed, Some(self.most), false).is_some();
+        }
+        self.solve_demands(eligible, targets, costs, fixed, Some(self.most), false).is_some_and(|(obeyed, _)| obeyed >= self.most)
     }
 
     /// Exact branch-and-bound only for live group restrictions. Ordinary games
@@ -409,13 +525,14 @@ impl AttackRules {
                 self.go(i + 1, gain);
             }
         }
-        let gain = self.obeyed(fixed);
+        let gain = self.obeyed_by_each(fixed);
         let mut search = Search { rules: self, options: &options, after: &after, enough, chosen: fixed.to_vec(), best: None };
         search.go(0, gain);
         search.best
     }
 
-    fn judge_groups(
+    /// `judge` where the declaration answers to a rule as a whole: a group restriction or a demand (`demanded`).
+    fn judge_whole(
         &self,
         eligible: &[ObjectId],
         targets: &[Target],
@@ -426,6 +543,7 @@ impl AttackRules {
     ) -> AttackVerdict {
         let mut base = self.clone();
         base.groups.clear();
+        base.demanded.clear();
         // Base restrictions remain authoritative; group requirements need the
         // exact group solver, rather than the ordinary assignment relaxation.
         base.most = 0;
@@ -440,6 +558,14 @@ impl AttackRules {
                     other: None,
                     rule: "508.1c",
                 });
+            } else if self.obeyed(attacks) < self.most
+                && let Some((creature, at)) = self.demanded.iter().filter(|any_of| !self.met(any_of, attacks)).find_map(|any_of| {
+                    // One that isn't attacking yet, where there is one.
+                    let could = |&&a: &&ObjectId| any_of.iter().any(|&t| targets.contains(&t) && !self.bars(a, t) && AttackCost::free(costs, a, t));
+                    eligible.iter().filter(could).min_by_key(|&&a| has(a)).map(|&a| (a, any_of[0]))
+                })
+            {
+                verdict.issue = Some(AttackIssue { creature, words: "or another creature must attack".into(), other: Some(at), rule: "508.1d" });
             } else if self.obeyed(attacks) < self.most {
                 verdict.issue = Some(AttackIssue {
                     creature: attacks.first().map_or(ObjectId::NONE, |p| p.0),
@@ -456,7 +582,7 @@ impl AttackRules {
                 for &t in targets {
                     let mut fixed = attacks.to_vec();
                     fixed.push((a, t));
-                    if self.solve_groups(eligible, targets, costs, &fixed, Some(self.most), false).is_some() {
+                    if self.extends_to_the_most(eligible, targets, costs, &fixed) {
                         verdict.addable.push((a, t));
                     }
                 }
@@ -474,7 +600,9 @@ impl AttackRules {
     /// `judge`, with what the verdict says of the permanents attacks cost - its `nonmana` and why a declaration can't be
     /// paid - named as `read` has them (`SacrificeWords`): as the text asking reads them now, where a client is shown it.
     pub fn judge_in(&self, eligible: &[ObjectId], targets: &[Target], costs: &[AttackCost], attacks: &[(ObjectId, Target)], addable: bool, read: SacrificeWords) -> AttackVerdict {
-        if !self.groups.is_empty() { return self.judge_groups(eligible, targets, costs, attacks, addable, read); }
+        if !self.groups.is_empty() || !self.demanded.is_empty() {
+            return self.judge_whole(eligible, targets, costs, attacks, addable, read);
+        }
         let issue = |creature, words: &str, other, rule| Some(AttackIssue { creature, words: words.to_string(), other, rule });
         let mut found = None;
         let mut mendable = true;
@@ -1225,6 +1353,24 @@ mod tests {
         costs: &[&[AttackCost]],
         partial: &[Vec<(ObjectId, Target)>],
     ) {
+        check_every_declaration_under(&[], creatures, targets, menu, caps, bars, alone, costs, partial);
+    }
+
+    /// `check_every_declaration` with the attacking player under `demanded` too.
+    #[allow(clippy::too_many_arguments)]
+    fn check_every_declaration_under(
+        demanded: &[Vec<Target>],
+        creatures: &[ObjectId],
+        targets: &[Target],
+        menu: &[&[AttackAim]],
+        caps: &[&[(Target, u32)]],
+        bars: &[&[(ObjectId, Target)]],
+        alone: &[&[ObjectId]],
+        costs: &[&[AttackCost]],
+        partial: &[Vec<(ObjectId, Target)>],
+    ) {
+        // Each demand counted once, whichever attacks meet it, as the rule says it.
+        let demands_met = |d: &[(ObjectId, Target)]| count_u32(demanded.iter().filter(|any_of| d.iter().any(|x| any_of.contains(&x.1))).count());
         let declarations = every_declaration(creatures, targets);
         for &costs in costs {
             for (&limits, &barred, &alone) in caps.iter().flat_map(|c| bars.iter().flat_map(move |b| alone.iter().map(move |l| (c, b, l)))) {
@@ -1235,22 +1381,25 @@ mod tests {
                         .zip(&picks)
                         .flat_map(|(&attacker, &p)| menu[p].iter().map(move |&aim| RequiredAttack { attacker, aim }))
                         .collect();
-                    let mut r = AttackRules { required, limits: limits.to_vec(), barred: barred.to_vec(), groups: alone.iter().map(|&a| lone(&[a], creatures)).collect(), ..Default::default() };
+                    let mut r = AttackRules { required, limits: limits.to_vec(), barred: barred.to_vec(), groups: alone.iter().map(|&a| lone(&[a], creatures)).collect(), demanded: demanded.to_vec(), ..Default::default() };
                     let fits = |d: &[(ObjectId, Target)]| {
                         limits.iter().all(|&(t, n)| count_u32(d.iter().filter(|x| x.1 == t).count()) <= n) && !d.iter().any(|x| barred.contains(x))
                     };
                     let within = |d: &[(ObjectId, Target)]| fits(d) && !matches!(d, [(a, _)] if alone.contains(a));
                     let free = |d: &[(ObjectId, Target)]| d.iter().all(|&(a, t)| AttackCost::free(costs, a, t));
                     let most = declarations.iter().filter(|d| within(d) && free(d)).map(|d| r.obeyed(d)).max().unwrap_or(0);
+                    for d in declarations.iter().filter(|d| within(d)) {
+                        assert_eq!(r.obeyed(d) - r.obeyed_by_each(d), demands_met(d), "{demanded:?} {d:?}");
+                    }
                     (r.most, r.suggested) = r.solve(creatures, targets, costs);
-                    assert_eq!(r.most, most, "{limits:?} {barred:?} {alone:?} {picks:?}");
+                    assert_eq!(r.most, most, "{demanded:?} {limits:?} {barred:?} {alone:?} {picks:?}");
                     assert!(within(&r.suggested) && free(&r.suggested) && r.obeyed(&r.suggested) == most, "{limits:?} {barred:?} {alone:?} {picks:?}");
                     let mut legal = Vec::new();
                     for d in &declarations {
                         let ok = within(d) && r.obeyed(d) >= most;
                         let verdict = r.judge(creatures, targets, costs, d, false);
                         assert_eq!(verdict.complete, ok, "{limits:?} {barred:?} {alone:?} {picks:?} {d:?}");
-                        assert!(!verdict.free || alone.is_empty());
+                        assert!(!verdict.free || (alone.is_empty() && demanded.is_empty()));
                         if ok {
                             legal.push(d);
                         }
@@ -1306,6 +1455,41 @@ mod tests {
         partial.extend(creatures.iter().flat_map(|&a| targets.iter().map(move |&t| vec![(a, t)])));
         let bars: [&[(ObjectId, Target)]; 2] = [&[], &[(U, Target::Player(P2)), (V, W)]];
         check_every_declaration(&creatures, &targets, &menu, &caps, &bars, &[&[], &[U], &[U, V]], &[&[], &cost], &partial);
+    }
+
+    /// Three creatures under demands on the attacking player (Trove of Temptation: "must attack you or a planeswalker you control
+    /// with at least one creature"), one or two at once, beside requirements that pull the same creatures elsewhere, caps,
+    /// forbidden attacks, creatures that can't attack alone and a cost: the most, every declaration and what may be added match
+    /// every declaration there is.
+    #[test]
+    fn demands_on_the_attacking_player_match_every_declaration() {
+        const Y: ObjectId = ObjectId(8);
+        let creatures = [U, V, Y];
+        let (b, c) = (Target::Player(P2), Target::Player(P3));
+        let targets = [b, c, W];
+        let menu: [&[AttackAim]; 4] = [&[], &[AttackAim::Anything], &[AttackAim::At(c)], &[AttackAim::At(W), AttackAim::At(W)]];
+        let caps: [&[(Target, u32)]; 3] = [&[], &[(b, 1), (W, 1)], &[(b, 0), (c, 1)]];
+        let cost = [AttackCost { attacker: U, target: b, cost: ManaCost { generic: 2, ..ManaCost::ZERO }, source: ObjectId(20), contains_x: false }];
+        let mut partial = vec![Vec::new()];
+        partial.extend(creatures.iter().flat_map(|&a| targets.iter().map(move |&t| vec![(a, t)])));
+        let bars: [&[(ObjectId, Target)]; 2] = [&[], &[(U, b), (V, b), (V, W)]];
+        for demanded in [vec![vec![b, W]], vec![vec![b], vec![c]], vec![vec![b, W], vec![b, W], vec![c]]] {
+            check_every_declaration_under(&demanded, &creatures, &targets, &menu, &caps, &bars, &[&[], &[U], &[U, V]], &[&[], &cost], &partial);
+        }
+    }
+
+    /// A demand nobody has met is named against a creature that could meet it, one not attacking yet first.
+    #[test]
+    fn an_unmet_demand_names_a_creature_that_could_meet_it() {
+        let (b, c) = (Target::Player(P2), Target::Player(P3));
+        let mut r = AttackRules { demanded: vec![vec![b, W]], barred: vec![(U, b), (U, W)], ..Default::default() };
+        (r.most, r.suggested) = r.solve(&[U, V], &[b, c, W], &[]);
+        assert_eq!((r.most, &r.suggested[..]), (1, &[(V, b)][..]));
+        let issue = |attacks: &[(ObjectId, Target)]| r.judge(&[U, V], &[b, c, W], &[], attacks, false).issue;
+        let unmet = issue(&[(U, c)]).unwrap();
+        assert_eq!((unmet.creature, unmet.other, unmet.rule), (V, Some(b), "508.1d"));
+        assert_eq!(issue(&[(V, c)]).unwrap().creature, V);
+        assert!(issue(&[(U, c), (V, W)]).is_none());
     }
 
     /// Four creatures against three targets all capped, where taking a creature out of the best declaration and putting it

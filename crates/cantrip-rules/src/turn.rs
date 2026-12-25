@@ -1882,6 +1882,8 @@ pub(crate) fn block_capacity(cx: &Cx, blocker: ObjectId, rule_sources: &[ObjectI
 /// two (CR 701.15b-c: attack, and attack a player other than that one), goad being an effect and no ability, which a creature
 /// that loses its abilities is still under; and each "attacks [that player or permanent] if able" in force now
 /// (`EffectKind::MustAttackAt`, `in_force`).
+/// Beside them, one for each static ability that says the attacking player must attack something with at least one creature
+/// (`static_rules::attack_demands`).
 /// With the attacks a static ability forbids, `barred`, and the cap on how many may attack each of `targets` a static
 /// ability sets (CR 508.1c); with the most of them any declaration obeys attacking for free, and one that does
 /// (`AttackRules::solve`).
@@ -1924,8 +1926,9 @@ fn attack_rules(cx: &Cx, eligible: &[ObjectId], targets: &[Target], barred: Vec<
     }
     // CR 508.1h-j: the permanents attacks cost, which a declaration must be able to pay.
     let sacrifices = if costs.is_empty() { Vec::new() } else { crate::static_rules::attack_sacrifices(cx, eligible, targets) };
-    let mut rules = AttackRules { required, barred, groups: crate::static_rules::combat_groups(cx, CombatRole::Attacker, eligible), limits: crate::static_rules::attack_limits(cx, targets), most: 0, suggested: Vec::new(), sacrifices, taken_back: false };
-    if !rules.required.is_empty() {
+    let demanded = crate::static_rules::attack_demands(cx, cx.s().turn.active, targets);
+    let mut rules = AttackRules { required, demanded, barred, groups: crate::static_rules::combat_groups(cx, CombatRole::Attacker, eligible), limits: crate::static_rules::attack_limits(cx, targets), most: 0, suggested: Vec::new(), sacrifices, taken_back: false };
+    if !rules.required.is_empty() || !rules.demanded.is_empty() {
         (rules.most, rules.suggested) = rules.solve(eligible, targets, costs);
     }
     rules
