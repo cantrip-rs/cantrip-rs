@@ -1,0 +1,57 @@
+# Oculus Whelp has flying (CR 702.9b): Bot2's Llanowar Elves (no flying, no reach) cannot block it, so the block is refused and the
+# 3 damage goes through. Bot1 casts Oculus Whelp on turn 1 (Sapphire, Jet, Ruby and Island pay {3}{U}); Bot2 casts Llanowar Elves
+# on turn 2 and it is untapped on turn 3 when Whelp attacks. Bot2 ends at 17.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Oculus Whelp
+Plains x10
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Oculus Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Draw]
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Oculus Whelp > Bot2)
+! Bot2.Block(Llanowar Elves > Oculus Whelp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Llanowar Elves.Power = 1

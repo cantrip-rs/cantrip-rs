@@ -1,0 +1,53 @@
+# Oculus Whelp: "as long as you control a transformed permanent" looks back at the moment it left (CR 603.10a). Pyroclasm kills
+# the transformed Delver of Secrets and the Whelp at once; the Whelp had the ability as it died, so Bot1 draws. Hand: Lightning
+# Bolt revealed on turn 3, the turn-5 Plains and the card drawn.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Delver of Secrets
+Island
+Oculus Whelp
+Pyroclasm
+Lightning Bolt
+Plains x10
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Delver of Secrets.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Oculus Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Oculus Whelp = (absent)
+Bot1.Battlefield.Insectile Aberration = (absent)
+Bot1.Hand.Count = 3

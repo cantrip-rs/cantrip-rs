@@ -1,0 +1,55 @@
+# Oculus Whelp "as long as you control a transformed permanent, it has 'When this creature dies, draw a card'" (CR 712.8, 613.1f).
+# Delver of Secrets reveals Lightning Bolt in Bot1's turn-3 upkeep and transforms (an instant revealed, by Delver's own text), so
+# Bot1 controls a transformed permanent when Oculus Whelp, cast that turn, is killed by its own Lightning Bolt on turn 5. The
+# death draws a card: Bot1 ends with three cards (Swamp, Plains, and the card drawn by Whelp's death). The library shows the
+# turn-3 draw (Bolt), the turn-5 draw, and the death draw: eight left.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Delver of Secrets
+Island
+Oculus Whelp
+Swamp
+Lightning Bolt
+Plains x10
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Delver of Secrets.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Oculus Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Oculus Whelp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 8
+Bot1.Graveyard.Count = 2
