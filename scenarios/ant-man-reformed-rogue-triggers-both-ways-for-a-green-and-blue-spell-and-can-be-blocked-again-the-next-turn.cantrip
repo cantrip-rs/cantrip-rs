@@ -1,0 +1,108 @@
+# Ant-Man, Reformed Rogue (2/3): green spells you cast give him +1/+0 and trample, blue ones -1/-0 and he can't be blocked. Bot2's
+# Ancestral Recall and Bot1's Shock trigger nothing. Coiling Oracle is green and blue: both abilities trigger, he is 2/3 with
+# trample, Bot2's Memnite may not block him, and his combat damage draws a card. On turn 5 Giant Growth (green) makes him 6/6 with
+# trample; Memnite can block him again, 5 damage tramples over and he draws another card.
+
+[Bot1 Deck]
+Gleemox x3
+Ant-Man, Reformed Rogue
+Shock
+Coiling Oracle
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Ancestral Recall
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Ant-Man, Reformed Rogue.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Power = 2
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Toughness = 3
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Power = 2
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Toughness = 3
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Keywords = (absent)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Coiling Oracle.Cast
+Bot1.Triggers(Ant-Man, Reformed Rogue; Ant-Man, Reformed Rogue)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Power = 2
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Toughness = 3
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Keywords = Trample
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ant-Man, Reformed Rogue > Bot2)
+! Bot2.Block(Memnite > Ant-Man, Reformed Rogue)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Power = 2
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Toughness = 3
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Keywords = (absent)
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Ant-Man, Reformed Rogue)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Power = 6
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Toughness = 6
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Keywords = Trample
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ant-Man, Reformed Rogue > Bot2)
+Bot2.Block(Memnite > Ant-Man, Reformed Rogue)
+Bot1.AssignDamage(Ant-Man, Reformed Rogue > Memnite: 1; Ant-Man, Reformed Rogue > Bot2: 5)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 11
+Bot1.Hand.Count = 4
+Bot2.Battlefield.Count = 1
