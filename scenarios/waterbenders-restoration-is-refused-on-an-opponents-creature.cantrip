@@ -1,0 +1,60 @@
+# Waterbender's Restoration targets only creatures you control (CR 115.1): Bot2's Grizzly Bears cannot be chosen, so the refused Target
+# leaves it alone. Bot1 pays waterbend {1} by tapping its second Thraben Inspector and targets its first. Bot2 casts Grizzly Bears on
+# turn 2 with Black Lotus, as in the Foggy Swamp Visions scenarios.
+
+[Bot1 Deck]
+Plains
+Island
+Island
+Thraben Inspector
+Thraben Inspector
+Waterbender's Restoration
+Plains
+Plains x12
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Waterbender's Restoration.Cast(X: 1; Convoke: Thraben Inspector#2)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Thraben Inspector#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Exile.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield = Grizzly Bears
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Exile.Count = 0
+Bot2.Battlefield = Grizzly Bears
+Bot1.Battlefield = Plains; Island; Island; Thraben Inspector; Thraben Inspector; Clue Token; Clue Token; Clue Token

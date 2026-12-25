@@ -1,0 +1,49 @@
+# Waterbender's Restoration with X = 2: waterbend {2} is paid by tapping both Thraben Inspectors (CR 701.67a; a creature tapped this way
+# need not be untapped of summoning sickness, since waterbend is no {T} ability). Both are the targets, exactly two (CR 601.2c), and both
+# are exiled together (CR 608.2b) and return at the next end step as new objects (CR 400.7), each investigating again: four Clues in all.
+
+[Bot1 Deck]
+Plains
+Island
+Island
+Thraben Inspector
+Thraben Inspector
+Waterbender's Restoration
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Waterbender's Restoration.Cast(X: 2; Convoke: Thraben Inspector#1, Thraben Inspector#2)
+Bot1.Target(Bot1.Battlefield.Thraben Inspector#1; Bot1.Battlefield.Thraben Inspector#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Exile.Count = 2
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Exile.Count = 0
+? Bot1.Battlefield = Plains; Island; Island; Thraben Inspector; Thraben Inspector; Clue Token; Clue Token; Clue Token; Clue Token
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard = Waterbender's Restoration
+Bot1.Battlefield = Plains; Island; Island; Thraben Inspector; Thraben Inspector; Clue Token; Clue Token; Clue Token; Clue Token

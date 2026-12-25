@@ -1,0 +1,39 @@
+# Waterbender's Restoration chooses Memnite and Ornithopter, and Bot2 kills the Memnite with Lightning Bolt in
+# response. The Memnite is no legal target any more and stays in the graveyard; the spell still does what it says to
+# the Ornithopter (CR 608.2b), exiled now and back at the end step.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Waterbender's Restoration
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Waterbender's Restoration.Cast(X: 2; Convoke: Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+[T3 Bot1.Main2]
+? Exile = Ornithopter
+? Bot1.Battlefield =
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Ornithopter
