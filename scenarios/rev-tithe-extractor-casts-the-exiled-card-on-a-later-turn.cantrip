@@ -1,0 +1,43 @@
+# The card Rev exiles may be cast for as long as it remains exiled: Lightning Bolt, exiled face down on turn 3, isn't cast that turn and is
+# still castable on turn 5, where Bot1 pays its {R} with the Treasure. It goes to its owner's graveyard. Bot2 can't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Rev, Tithe Extractor
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rev, Tithe Extractor.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rev, Tithe Extractor > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Exile.Count = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Exile.Count = 0
+Bot2.Graveyard = Lightning Bolt; Island; Island
