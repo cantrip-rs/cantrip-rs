@@ -1,0 +1,11 @@
+{
+  "name": "Wee Dragonauts",
+  "manaCost": "{1}{U}{R}",
+  "type": "Creature — Faerie Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast an instant or sorcery spell, this creature gets +2/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
