@@ -1,0 +1,42 @@
+# Coastal Piracy ({2}{U}{U}): "Whenever a creature you control deals combat damage to an opponent, you may draw a card." Grizzly Bears
+# (cast on turn 3) attacks Bot2 on turn 9 with Coastal Piracy on the battlefield (cast on turn 7). Bot1 accepts the draw (CR 510.2, 603.2).
+[Bot1 Deck]
+Island x2
+Forest x2
+Grizzly Bears
+Coastal Piracy
+Plains x10
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Coastal Piracy.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 9
+Bot2.Life = 18
+Bot1.Hand.Count = 6

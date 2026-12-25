@@ -1,0 +1,6 @@
+{
+  "name": "Coastal Piracy",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control deals combat damage to an opponent, you may draw a card."
+}
