@@ -1,0 +1,49 @@
+# Tibor and Lumia: Goblin Electromancer is both blue and red (CR 105.2), so casting it triggers both abilities. The flying one
+# resolves first, on Bot2's Memnite (1/1), so the damage to "each creature without flying" spares it; Tibor and Lumia and Bot2's
+# Walker take 1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Tibor and Lumia
+Goblin Electromancer
+Island x14
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tibor and Lumia.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Goblin Electromancer.Cast
+Bot1.Triggers(red spell; blue spell)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tibor and Lumia.Damage = 1
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+? Bot2.Battlefield.Memnite.Damage = 0
+
+[Expect]
+Bot2.Battlefield = Memnite; Phyrexian Walker

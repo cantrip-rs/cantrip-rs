@@ -1,0 +1,8 @@
+{
+  "name": "Tibor and Lumia",
+  "manaCost": "{2}{U}{R}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a blue spell, target creature gains flying until end of turn.\nWhenever you cast a red spell, Tibor and Lumia deals 1 damage to each creature without flying."
+}
