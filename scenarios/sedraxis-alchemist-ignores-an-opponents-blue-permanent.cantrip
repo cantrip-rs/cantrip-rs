@@ -1,0 +1,38 @@
+# Sedraxis Alchemist (CR 603.4, 109.5): "if you control a blue permanent". The only blue permanent is Bot2's Rhystic Study, so the ability
+# doesn't trigger, and Bot2's Memnite stays.
+
+[Bot1 Deck]
+Sedraxis Alchemist
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Rhystic Study
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Rhystic Study.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Memnite; Rhystic Study
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sedraxis Alchemist.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sedraxis Alchemist.Power = 2
+Bot2.Battlefield = Memnite; Rhystic Study

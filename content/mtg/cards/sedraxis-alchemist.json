@@ -1,0 +1,8 @@
+{
+  "name": "Sedraxis Alchemist",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, if you control a blue permanent, return target nonland permanent to its owner's hand."
+}

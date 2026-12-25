@@ -1,0 +1,51 @@
+# Sedraxis Alchemist {2}{B} (CR 603.4): Faerie Impostor is blue, so the "if" is true and the ability triggers. In response Bot2 exiles the
+# Impostor with Swords to Plowshares; the "if" is false as the ability resolves and Bot2's Memnite stays.
+
+[Bot1 Deck]
+Sedraxis Alchemist
+Faerie Impostor
+Ornithopter
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Faerie Impostor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sedraxis Alchemist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Faerie Impostor)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Faerie Impostor
+Bot2.Battlefield = Memnite; Plains
+Bot1.Battlefield.Sedraxis Alchemist.Power = 2
