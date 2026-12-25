@@ -1,0 +1,8 @@
+{
+  "name": "Scalding Salamander",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Salamander",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, you may have it deal 1 damage to each creature without flying defending player controls."
+}
