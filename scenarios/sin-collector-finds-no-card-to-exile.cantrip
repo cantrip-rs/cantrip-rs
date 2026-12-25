@@ -1,0 +1,43 @@
+# Sin Collector: Bot2's hand is revealed and has no instant or sorcery card in it, so nothing is exiled
+# (CR 101.3); Bot1 goes on to play a land.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Sin Collector
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Pacifism
+Island
+Mox Pearl
+Memnite
+Forest
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sin Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = Grizzly Bears; Pacifism; Island; Mox Pearl; Memnite; Forest; Plains
+? Stack.Count = 0
+Bot1.Hand.Swamp.Play
+
+[Expect]
+Turn = 1
+Step = Main1
+Bot1.Battlefield.Swamp.Tapped = false
+Exile.Count = 0
+Bot2.Hand = Grizzly Bears; Pacifism; Island; Mox Pearl; Memnite; Forest; Plains
