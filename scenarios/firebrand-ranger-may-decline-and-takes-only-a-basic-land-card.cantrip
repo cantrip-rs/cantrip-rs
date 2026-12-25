@@ -1,0 +1,39 @@
+# Firebrand Ranger, "you may": on turn 3 Bot1 pays {G} and taps the Ranger, then is asked for a basic land card with an
+# Ornithopter (not a land) in hand. The Ornithopter is refused; Bot1 chooses none, so the cost stays paid and the Plains stays
+# in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Firebrand Ranger
+Plains
+Ornithopter
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Firebrand Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Firebrand Ranger.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Firebrand Ranger.Tapped = true
+Bot1.Battlefield = Firebrand Ranger; Forest; Mox Ruby
+Bot1.Battlefield.Plains = (absent)
+Bot1.Hand = Forest; Forest; Forest; Ornithopter; Plains

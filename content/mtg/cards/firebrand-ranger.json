@@ -1,0 +1,8 @@
+{
+  "name": "Firebrand Ranger",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Soldier Ranger",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{G}, {T}: You may put a basic land card from your hand onto the battlefield."
+}
