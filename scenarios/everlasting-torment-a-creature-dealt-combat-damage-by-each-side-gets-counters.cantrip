@@ -1,0 +1,38 @@
+# Everlasting Torment: "All damage", whoever controls the source: Bot2's Memnite and Bot1's Palace Guard (1/4) fight in combat on turn 4. The Guard gets a -1/-1
+# counter and no damage, and the Memnite dies to its own.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Everlasting Torment
+Palace Guard
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Everlasting Torment.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Palace Guard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Palace Guard > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Palace Guard.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Palace Guard.Damage = 0
+Bot2.Graveyard = Memnite
