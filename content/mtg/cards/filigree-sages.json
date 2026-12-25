@@ -1,0 +1,8 @@
+{
+  "name": "Filigree Sages",
+  "manaCost": "{3}{U}",
+  "type": "Artifact Creature — Vedalken Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{2}{U}: Untap target artifact."
+}
