@@ -1,0 +1,73 @@
+# Robe of Stars: "Equipped creature gets +0/+3" and "{1}{W}: Equipped creature phases out." {1}{W} needs white: two blue
+# mana do not pay it. Unattached, the ability resolves and phases out nothing: there is no equipped creature. Equipped for {1}, Memnite is
+# 1/4; the ability phases it out and the Robe indirectly with it (CR 702.26g), Ornithopter staying. On turn 5 both phase
+# in, still attached.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x4
+Robe of Stars
+Memnite
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Robe of Stars.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Robe of Stars.Activate(Ability: Astral Projection; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Robe of Stars.Activate(Ability: Astral Projection)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut.Count = 0
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Robe of Stars.Activate(Memnite; Ability: Equip {1})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Robe of Stars.Activate(Ability: Astral Projection)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.PhasedOut = Memnite; Robe of Stars
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T5 Bot1.Upkeep]
+
+[Expect]
+Turn = 5
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Robe of Stars.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Toughness = 4

@@ -1,0 +1,6 @@
+{
+  "name": "Robe of Stars",
+  "manaCost": "{1}{W}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +0/+3.\nAstral Projection — {1}{W}: Equipped creature phases out. (Treat it and anything attached to it as though they don't exist until its controller's next turn.)\nEquip {1}"
+}
