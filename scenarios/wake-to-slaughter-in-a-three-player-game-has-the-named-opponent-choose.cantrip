@@ -1,0 +1,55 @@
+# With two targets in a three-player game Bot1 names Bot3, who gives Grizzly Bears to the hand; Hill Giant enters under
+# Bot1's control. Three targets are refused.
+
+[Bot1 Deck]
+Mox Jet
+Mana Crypt
+Mox Ruby
+Black Lotus
+Stitcher's Supplier
+Wake to Slaughter
+Island
+Swamp
+Hill Giant
+Grizzly Bears
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wake to Slaughter.Cast
+! Bot1.Target(Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Grizzly Bears)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Hand.Grizzly Bears.Power = 2
+Exile.Count = 0
