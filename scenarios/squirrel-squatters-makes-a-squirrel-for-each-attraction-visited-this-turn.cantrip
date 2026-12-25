@@ -1,0 +1,83 @@
+# "Whenever this creature attacks, create a 1/1 green Squirrel creature token that's tapped and attacking for each
+# Attraction you've visited this turn" (CR 508.4, 701.52a). Turn 3: Step Right Up opens Kiddie Coaster and Bumper Cars
+# beside the Concession Stand the Squatters opened, after a main phase roll of 1 that visited nothing: the attack makes no
+# Squirrel. Turn 5: the 3 is lit up on the Coaster and the Cars, not on the Stand: two Squirrels, tapped and attacking, made
+# after the Coaster's +1/+0 and so 1/1 beside the Squatters' 5. Turn 7: a 1 again, and last turn's visits count no more: no
+# third Squirrel.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Squirrel Squatters
+Black Lotus
+Step Right Up
+Concession Stand
+Kiddie Coaster
+Bumper Cars
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 3; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Squirrel Squatters.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Step Right Up.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Squirrel Squatters)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Squirrel Squatters > Bot2
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+Bot1.Triggers(Kiddie Coaster; Bumper Cars)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Squirrel Squatters.Power = 5
+Bot1.Attack(Squirrel Squatters)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Squirrel Squatters > Bot2; Squirrel Token > Bot2; Squirrel Token > Bot2
+? Bot1.Battlefield.Squirrel Token#1.Tapped = true
+? Bot1.Battlefield.Squirrel Token#1.Power = 1
+? Bot1.Battlefield.Squirrel Token#1.Colors = Green
+[T5 Bot1.Main2]
+? Bot2.Life = 9
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Squirrel Squatters)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Combat.Attackers = Squirrel Squatters > Bot2
+Bot1.Battlefield.Count = 8
