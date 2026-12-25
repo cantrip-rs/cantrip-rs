@@ -1,0 +1,58 @@
+# Phyrexian Colossus (8/8, "doesn't untap during your untap step", CR 502.3): cast on turn 7 for {7} (three Moxes and four Swamps; the
+# pool empty after), attacks on turn 9 (Bot2 20 -> 12) and stays tapped through turn 11's untap step. "Pay 8 life: Untap this creature"
+# (CR 119.4, 602.2b) untaps it, and Bot1's life goes 20 -> 12 with the payment of exactly 8.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Swamp
+Swamp
+Swamp
+Phyrexian Colossus
+Swamp x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Phyrexian Colossus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Colossus > Bot2)
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Phyrexian Colossus.Tapped = true
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Phyrexian Colossus.Tapped = true
+? Bot1.Life = 20
+Bot1.Battlefield.Phyrexian Colossus.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Colossus.Tapped = false
+
+[Expect]
+Turn = 11
+Bot1.Life = 12
+Bot1.Battlefield.Phyrexian Colossus.Tapped = false
+Bot2.Life = 12

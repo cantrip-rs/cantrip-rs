@@ -1,0 +1,8 @@
+{
+  "name": "Phyrexian Colossus",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Phyrexian Golem",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "This creature doesn't untap during your untap step.\nPay 8 life: Untap this creature.\nThis creature can't be blocked except by three or more creatures."
+}

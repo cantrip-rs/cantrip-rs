@@ -1,0 +1,58 @@
+# Phyrexian Colossus "can't be blocked except by three or more creatures" (CR 509.1b): on turn 9 Bot2 has two Memnites, and a block
+# of the Colossus by two of them is refused, as is a block by one. The Colossus stays unblocked and deals 8 (Bot2 20 -> 12).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Swamp
+Swamp
+Swamp
+Phyrexian Colossus
+Swamp x13
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Phyrexian Colossus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Colossus > Bot2)
+! Bot2.Block(Memnite#1 > Phyrexian Colossus; Memnite#2 > Phyrexian Colossus)
+! Bot2.Block(Memnite#1 > Phyrexian Colossus)
+[T9 Bot1.Main2]
+? Bot2.Life = 12
+
+[Expect]
+Turn = 9
+Bot2.Life = 12
+Bot1.Life = 20
