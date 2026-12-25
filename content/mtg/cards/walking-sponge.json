@@ -1,0 +1,8 @@
+{
+  "name": "Walking Sponge",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Sponge",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Target creature loses your choice of flying, first strike, or trample until end of turn."
+}

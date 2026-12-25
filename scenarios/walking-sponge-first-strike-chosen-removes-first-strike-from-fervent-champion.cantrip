@@ -1,0 +1,43 @@
+# Walking Sponge: "{T}: Target creature loses your choice of flying, first strike, or trample until end of turn." Bot1 taps the Sponge on
+# turn 3 to target Bot2's Fervent Champion (first strike and haste). Bot1 chooses First strike as the ability resolves, so the Champion
+# loses first strike and keeps haste (the trample choice would leave first strike in place).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Walking Sponge
+Island x20
+
+[Bot2 Deck]
+Mountain
+Fervent Champion
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Walking Sponge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Fervent Champion.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Walking Sponge.Activate(Bot2.Battlefield.Fervent Champion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(First strike)
+? Bot2.Battlefield.Fervent Champion.Keywords = Haste
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Walking Sponge.Tapped = true
+Bot2.Battlefield.Fervent Champion.Keywords = Haste
+Bot2.Life = 20
