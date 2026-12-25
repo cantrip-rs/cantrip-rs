@@ -1,0 +1,116 @@
+# Pariah's Shield: "All damage that would be dealt to you is dealt to equipped creature instead" (CR 614.9), equip {3}.
+# {5} can't be paid with four mana. Unattached, it moves nothing: Bot2's Shock is dealt to Bot1. Equip refuses Bot2's
+# Memnite and takes Bot1's Yoked Ox (0/4). Shock at Bot2 is dealt to Bot2. Memnite's combat damage and Lightning Bolt
+# are dealt to the Ox, which dies; the Shield stays, attached to nothing, and the next Shock is dealt to Bot1.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 10; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x4
+Pariah's Shield
+Mox Ruby
+Mox Pearl
+Yoked Ox
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x5
+Memnite
+Shock x2
+Lightning Bolt
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pariah's Shield.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pariah's Shield.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Pariah's Shield.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Pariah's Shield.Activate(Bot1.Battlefield.Yoked Ox)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+? Bot1.Battlefield.Yoked Ox.Damage = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+? Bot1.Graveyard = Yoked Ox
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Pariah's Shield.Tapped = false

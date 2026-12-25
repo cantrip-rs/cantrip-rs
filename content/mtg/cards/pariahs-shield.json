@@ -1,0 +1,6 @@
+{
+  "name": "Pariah's Shield",
+  "manaCost": "{5}",
+  "type": "Artifact — Equipment",
+  "oracleText": "All damage that would be dealt to you is dealt to equipped creature instead.\nEquip {3}"
+}
