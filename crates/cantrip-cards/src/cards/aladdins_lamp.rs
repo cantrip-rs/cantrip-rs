@@ -1,6 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::{instead_of_drawing, you_would_draw_a_card};
-use cantrip_mechanics::{choose, library, select, top_of_library};
+use cantrip_mechanics::{choose, library, replacements, select, top_of_library};
 use cantrip_oracle as oracle;
 
 /// "Look at the top X cards of your library, put all but one of them on the bottom of your library in a random order, then draw a card" (CR 701.20e, 121.1, 614.5).
@@ -52,9 +51,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[ability(cost("{X}").and(TAP), activate,
         "{X}, {T}: The next time you would draw a card this turn, instead look at the top X cards of your library, put all but one of them on the bottom of your library in a random order, then draw a card. X can't be 0.").x_cant_be_zero()],
     // "The next time you would draw a card this turn, instead" applies even with an empty library (CR 121.6a, 614.1a).
-    granted_replacements: &[granted_replacement(ReplacementKind::Draw, |q, asker, _, proposal| you_would_draw_a_card(q, asker, proposal),
-        |q, asker, _, proposal| instead_of_drawing(q, asker, proposal),
-        "look at the top X cards and draw one instead").then(then).once().show_captured_value().text(
+    granted_replacements: &[replacements::next_draw_this_turn_instead("look at the top X cards and draw one instead").then(then).show_captured_value().text(
         "The next time you would draw a card this turn, instead look at the top X cards of your library, put all but one of them on the bottom of your library in a random order, then draw a card.")],
     ..oracle::ALADDINS_LAMP
 };

@@ -18,25 +18,11 @@ fn made_1_apply(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &mut Propos
     replacements::dealt_to_this_creature_instead(q, asker, proposal);
 }
 
-/// "{T}: All combat damage that would be dealt to you by unblocked creatures this turn is dealt to this creature instead." (CR 608.2).
-fn all_combat_damage_would_be(
-    g: &mut dyn Game,
-    item: &StackItem,
-) -> Result<(), Suspend> {
-    g.add_player_effect(
-        item.controller,
-        item.object,
-        EffectKind::ReplacementRule { card: item.ability.card, index: 0, value: 0, player: None },
-        Duration::EndOfTurn,
-    );
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
             TAP,
-            all_combat_damage_would_be,
+            replacements::make_replacement_this_turn,
             "{T}: All combat damage that would be dealt to you by unblocked creatures this turn is dealt to this creature instead.",
         ),
     ],

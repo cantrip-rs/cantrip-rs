@@ -21,22 +21,10 @@ fn one_more_of_each_kind(_: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut P
     replacements::plus_one_of_each_kind_apply(proposal);
 }
 
-/// "Whenever Brad Boimler becomes tapped, until end of turn" (CR 603.2e, 611.2a): each trigger gives its controller a
-/// replacement effect about the game, so it continues through Brad leaving the battlefield.
-fn add_counters_plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_player_effect(
-        item.controller,
-        item.object,
-        EffectKind::ReplacementRule { card: item.ability.card, index: 0, value: 0, player: None },
-        Duration::EndOfTurn,
-    );
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         triggers::THIS_BECOMES_TAPPED,
-        add_counters_plus_one,
+        replacements::make_replacement_this_turn,
         "Whenever Brad Boimler becomes tapped, until end of turn, if one or more counters would be put on a permanent you control, that many plus one of each of those kinds of counters are put on that permanent instead.",
     )],
     granted_replacements: &[granted_replacement(

@@ -1,16 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::{instead_of_drawing, you_would_draw_a_card};
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{replacements, targets};
 use cantrip_oracle as oracle;
-
-/// "The next time you would draw a card this turn": a draw of the player who activated the ability (CR 121.6).
-fn you_would_draw(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &Proposal) -> bool {
-    you_would_draw_a_card(q, asker, proposal)
-}
-
-fn instead(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &mut Proposal) {
-    instead_of_drawing(q, asker, proposal);
-}
 
 /// "This enchantment deals 2 damage to any target instead" (CR 120.3, 608.2h): to the target of the activation that made the effect
 /// - the player it names, or else the permanent it is about - if damage can still be dealt to that. The enchantment deals it as it
@@ -44,9 +34,8 @@ pub static CARD: CardDef = CardDef {
         "{1}: The next time you would draw a card this turn, this enchantment deals 2 damage to any target instead.",
     )
     .targets(&[targets::ANY])],
-    granted_replacements: &[granted_replacement(ReplacementKind::Draw, you_would_draw, instead, "instead, this enchantment deals 2 damage to its target")
+    granted_replacements: &[replacements::next_draw_this_turn_instead("instead, this enchantment deals 2 damage to its target")
         .then(deal_2_to_the_target)
-        .once()
         .text("The next time you would draw a card this turn, this enchantment deals 2 damage to any target instead.")],
     ..oracle::WORDS_OF_WAR
 };

@@ -10,14 +10,8 @@ fn applies(q: &dyn Query, _: &Asker, _: ObjectId, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::Damage(d) if matches!(d.target, Target::Object(o) if q.chars(o).is(CardType::Creature)))
 }
 
-/// The effect changes the rules until cleanup, including for creatures entering later (CR 611.2c).
-fn resolve(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_player_effect(item.controller, item.object, EffectKind::ReplacementRule { card: item.ability.card, index: 0, value: 0, player: None }, Duration::EndOfTurn);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[], resolve),
+    spell: spell(&[], replacements::make_replacement_this_turn),
     granted_replacements: &[granted_replacement(ReplacementKind::Damage, applies, replacements::damage_dealt_to_you_instead, "redirect damage to you")
         .optional(&REDIRECT)
         .text("Until end of turn, if damage would be dealt to any creature, you may have that damage dealt to you instead.")],
