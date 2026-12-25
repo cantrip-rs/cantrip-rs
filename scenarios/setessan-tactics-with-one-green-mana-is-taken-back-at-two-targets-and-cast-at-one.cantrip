@@ -1,0 +1,46 @@
+# Setessan Tactics at two targets costs {1}{G}{G} (strive, CR 601.2f). The pool of {B}{B}{G} has enough mana in all but only
+# one green, so the cast is taken back (CR 601.2h, 734.1) with the mana still there; at Crimson Kobolds alone it costs {1}{G}.
+# Only the Kobolds have the ability, and they fight Bot1's own Memnite, which dies.
+
+[Bot1 Deck]
+Crimson Kobolds
+Memnite
+Mox Emerald
+Mox Jet
+Mox Jet
+Setessan Tactics
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Setessan Tactics.Cast
+Bot1.Target(Bot1.Battlefield.Crimson Kobolds; Bot1.Battlefield.Memnite)
+Bot1.Cancel
+? Stack.Count = 0
+? Bot1.Mana = {B}{B}{G}
+Bot1.Hand.Setessan Tactics.Cast
+Bot1.Target(Bot1.Battlefield.Crimson Kobolds)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Memnite.Activate(Bot1.Battlefield.Crimson Kobolds)
+Bot1.Battlefield.Crimson Kobolds.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Crimson Kobolds.Damage = 1
+Bot1.Graveyard = Memnite; Setessan Tactics

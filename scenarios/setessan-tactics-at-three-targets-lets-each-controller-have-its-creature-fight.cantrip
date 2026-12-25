@@ -1,0 +1,75 @@
+# Setessan Tactics at three targets costs {1}{G}{G}{G} (strive, CR 601.2f): Black Lotus and Mox Jet pay it exactly. A Mox is
+# refused as a target. Bot2's Lightning Bolt kills Bot1's Memnite in response, and the two targets still legal get +1/+1 and
+# the ability (CR 608.2b); Bot2's Memnite, no target, has neither. Crimson Kobolds, refused itself as "another" target, fights
+# that Memnite, 1 damage each way (CR 701.14a), and can't again once tapped. Then Bot2, who controls Phyrexian Walker, has it
+# fight the Kobolds, which die.
+
+[Bot1 Deck]
+Memnite
+Crimson Kobolds
+Black Lotus
+Mox Jet
+Setessan Tactics
+Island x15
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Setessan Tactics.Cast
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Crimson Kobolds; Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Crimson Kobolds.Power = 1
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 2
+? Bot2.Battlefield.Phyrexian Walker.Power = 1
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 4
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+! Bot2.Battlefield.Memnite.Activate(Bot1.Battlefield.Crimson Kobolds)
+! Bot1.Battlefield.Crimson Kobolds.Activate(Bot1.Battlefield.Crimson Kobolds)
+Bot1.Battlefield.Crimson Kobolds.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Battlefield.Crimson Kobolds.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite; Lightning Bolt
+? Bot1.Battlefield.Crimson Kobolds.Damage = 1
+! Bot1.Battlefield.Crimson Kobolds.Activate(Bot2.Battlefield.Phyrexian Walker; Cost: short)
+Bot1.Pass
+Bot2.Battlefield.Phyrexian Walker.Activate(Bot1.Battlefield.Crimson Kobolds)
+? Bot2.Battlefield.Phyrexian Walker.Tapped = true
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Phyrexian Walker.Power = 1
+Bot2.Battlefield.Phyrexian Walker.Toughness = 4
+Bot1.Battlefield = Mox Jet
+Bot2.Battlefield = Phyrexian Walker; Mox Ruby
+Bot1.Graveyard = Crimson Kobolds; Setessan Tactics; Memnite; Black Lotus

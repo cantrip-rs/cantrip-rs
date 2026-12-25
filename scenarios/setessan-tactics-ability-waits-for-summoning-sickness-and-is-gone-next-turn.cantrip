@@ -1,0 +1,52 @@
+# The ability Setessan Tactics gives has {T} in its cost, so Memnite, cast this turn, can't use it (CR 302.6). On turn 5
+# neither Memnite nor Crimson Kobolds has the +1/+1 or the ability any more (CR 514.2). At two targets the spell costs
+# {1}{G}{G} (strive, CR 601.2f).
+
+[Bot1 Deck]
+Crimson Kobolds
+Mox Emerald
+Mox Sapphire
+Memnite
+Mox Emerald
+Setessan Tactics
+Island x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x19
+
+[Actions]
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Setessan Tactics.Cast
+Bot1.Target(Bot1.Battlefield.Crimson Kobolds; Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crimson Kobolds.Power = 1
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+! Bot1.Battlefield.Memnite.Activate(Bot2.Battlefield.Phyrexian Walker; Cost: short)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Crimson Kobolds.Power = 0
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 1
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+! Bot1.Battlefield.Crimson Kobolds.Activate(Bot2.Battlefield.Phyrexian Walker)
+! Bot1.Battlefield.Memnite.Activate(Bot2.Battlefield.Phyrexian Walker)
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Phyrexian Walker.Damage = 0
+Bot1.Graveyard = Setessan Tactics
