@@ -1,0 +1,36 @@
+# Leyline Phantom: "Return it only if it survived combat." Each player has one, and Bot2's blocks Bot1's: both deal 5 and
+# both die. Both abilities trigger, and neither finds its creature (CR 400.7): the cards stay in the graveyards.
+
+[Bot1 Deck]
+Black Lotus x2
+Leyline Phantom
+Island x12
+
+[Bot2 Deck]
+Black Lotus x2
+Leyline Phantom
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Leyline Phantom.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Leyline Phantom.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Leyline Phantom > Bot2)
+Bot2.Block(Leyline Phantom > Leyline Phantom)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield =
+Bot2.Battlefield =
+Bot1.Graveyard = Leyline Phantom; Black Lotus; Black Lotus
+Bot2.Graveyard = Leyline Phantom; Black Lotus; Black Lotus
+Bot1.Hand = Island; Island; Island; Island; Island
