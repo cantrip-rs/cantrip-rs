@@ -1,0 +1,60 @@
+# Yarok's Wavecrasher {3}{U} (CR 603.1, 608.2d): on turn 7 its "return another creature you control" takes one creature. Bot1 has a Memnite and a
+# Llanowar Elves and four Islands; an Island is refused, the two creatures together are refused, and the Memnite is returned.
+
+[Bot1 Deck]
+Yarok's Wavecrasher
+Memnite
+Llanowar Elves
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Yarok's Wavecrasher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+! Bot1.Choose(Llanowar Elves; Memnite)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Yarok's Wavecrasher.Power = 4
+Stack.Count = 0
