@@ -1,0 +1,44 @@
+# Without a surveil this turn Darkblade Agent has neither deathtouch nor "whenever this creature deals combat damage to a player, you
+# draw a card" (CR 613.1f): the attack connects for two (Bot2 at 18) and Bot1's hand gains nothing from combat. The turn-3 draw
+# step draws Plains, and Island is played, so the hand is Consider, Swamp, Plains.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Darkblade Agent
+Consider
+Island
+Swamp
+Plains x10
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Darkblade Agent.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Darkblade Agent > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 3

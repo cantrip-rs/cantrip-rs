@@ -1,0 +1,8 @@
+{
+  "name": "Darkblade Agent",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Human Assassin",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "As long as you've surveilled this turn, this creature has deathtouch and \"Whenever this creature deals combat damage to a player, you draw a card.\""
+}
