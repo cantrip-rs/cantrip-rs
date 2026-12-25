@@ -1,0 +1,8 @@
+{
+  "name": "Squirrel Squatters",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Squirrel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, open an Attraction. (Put the top card of your Attraction deck onto the battlefield.)\nWhenever this creature attacks, create a 1/1 green Squirrel creature token that's tapped and attacking for each Attraction you've visited this turn."
+}
