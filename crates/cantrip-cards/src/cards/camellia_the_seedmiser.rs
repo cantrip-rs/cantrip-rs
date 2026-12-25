@@ -14,7 +14,7 @@ pub static CARD: CardDef = CardDef {
         // "One or more Foods" sacrificed at once (CR 603.2c) trigger it once.
         triggered(
             when_asked(EventMask::ZONE_CHANGE, triggers::you_sacrifice_a_subtype::<{ lands::sub(Subtype::Food) }>),
-            |g, item| tokens::create(g, item.controller, &tokens::SQUIRREL, 1).map(drop),
+            tokens::create_a_squirrel,
             "Whenever you sacrifice one or more Foods, create a 1/1 green Squirrel creature token.",
         )
         .once_per_batch(),

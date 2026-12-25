@@ -2141,6 +2141,13 @@ pub static SQUIRREL: CardDef = CardDef {
     ..token!(Squirrel)
 };
 
+/// "Create a 1/1 green Squirrel creature token" (CR 111.1, 111.2): one `SQUIRREL` under the ability's controller. Squirrel Nest,
+/// Squirrel Sanctuary, The Unbeatable Squirrel Girl and Camellia, the Seedmiser print it.
+pub fn create_a_squirrel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SQUIRREL, 1)?;
+    Ok(())
+}
+
 /// The 1/1 black Snail creature token (CR 111.4). Wick, the Whorled Mind makes it.
 pub static SNAIL: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
@@ -2222,6 +2229,15 @@ pub fn create_a_4_4_beast(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     create(g, item.controller, &BEAST_4_4, 1)?;
     Ok(())
 }
+
+/// The 4/2 green Beast creature token (CR 111.4). Trial of Strength makes it.
+pub static BEAST_4_2: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(2),
+    ..token!(Beast)
+};
 
 /// A 4/4 green Beast creature token with trample. Garruk, Curse Breaker and Garruk, Veiled Butcher make it.
 pub static BEAST_4_4_TRAMPLE: CardDef = CardDef {
