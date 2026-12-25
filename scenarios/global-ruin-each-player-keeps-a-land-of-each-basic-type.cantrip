@@ -1,0 +1,75 @@
+# Global Ruin ({4}{W}, sorcery): "Each player chooses from the lands they control a land of each basic land type, then sacrifices
+# the rest." Bot1 (the caster) controls two Plains and Canyon Slough (Swamp Mountain) and keeps one Plains and Canyon Slough: the
+# Slough is the only Swamp and the only Mountain, so it serves both types and is kept without a question (the dual-land ruling).
+# Bot2 controls two Islands and keeps one. Bot3 controls one Plains and keeps it. Moxes are not lands and are not sacrificed.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Plains
+Global Ruin
+Island
+Plains
+Canyon Slough
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot3.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Canyon Slough.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Global Ruin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Plains#1)
+Bot2.Choose(Island#1)
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield.Plains.ManaValue = 0
+Bot1.Battlefield.Canyon Slough.ManaValue = 0
+Bot1.Battlefield.Island = (absent)
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Island.ManaValue = 0
+Bot2.Graveyard.Count = 1
+Bot3.Battlefield.Plains.ManaValue = 0
+Bot1.Battlefield.Mox Pearl.ManaValue = 0

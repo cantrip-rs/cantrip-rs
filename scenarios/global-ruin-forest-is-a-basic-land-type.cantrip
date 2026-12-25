@@ -1,0 +1,72 @@
+# Global Ruin ({4}{W}, sorcery): "Each player chooses from the lands they control a land of each basic land type, then sacrifices
+# the rest." Forest is one of the five basic land types. Bot1 (the caster) controls one Plains and one Forest, each the only land of
+# its type, so both are kept without a question. Bot2 controls two Forests and keeps one of them (asked), sacrificing the other.
+# Bot3 controls one Plains and keeps it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Plains
+Global Ruin
+Forest
+Island x10
+
+[Bot2 Deck]
+Forest
+Forest
+Island x20
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T6 Bot3.Main1]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Global Ruin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose()
+Bot2.Choose(Forest#1)
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield.Plains.ManaValue = 0
+Bot1.Battlefield.Forest.ManaValue = 0
+Bot1.Graveyard.Count = 1
+Bot2.Battlefield.Forest.ManaValue = 0
+Bot2.Graveyard.Count = 1
+Bot3.Battlefield.Plains.ManaValue = 0

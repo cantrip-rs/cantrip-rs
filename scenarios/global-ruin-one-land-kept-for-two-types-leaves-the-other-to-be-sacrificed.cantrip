@@ -1,0 +1,74 @@
+# Global Ruin: one land may be the choice for two types (the card's ruling). Bot1 controls Plains, Mountain and Canyon Slough (Swamp
+# Mountain) and chooses the Slough as its Mountain too, so the basic Mountain is among the rest. It is still on the battlefield
+# while Bot2 chooses, and is sacrificed with Bot2's second Island once every player has chosen.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Plains
+Global Ruin
+Mountain
+Island
+Canyon Slough
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot3.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Canyon Slough.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Global Ruin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Canyon Slough)
+? Bot1.Battlefield.Mountain.ManaValue = 0
+Bot2.Choose(Island#1)
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield.Plains.ManaValue = 0
+Bot1.Battlefield.Mountain = (absent)
+Bot1.Battlefield.Canyon Slough.ManaValue = 0
+Bot1.Graveyard = Global Ruin; Mountain
+Bot2.Battlefield.Island.ManaValue = 0
+Bot2.Graveyard.Count = 1
+Bot3.Battlefield.Plains.ManaValue = 0
