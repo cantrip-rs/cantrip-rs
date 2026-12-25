@@ -1335,17 +1335,23 @@ pub fn plus_pt<const P: i32, const T: i32>(_: &dyn LayerQuery, _: ObjectId, char
 /// `apply` of a `Layer::PtModify` static: the source's counters are counted each time the layer is, so a counter put on it counts at once.
 /// Door of Destinies, Excalibur II and Opaline Bracers print it.
 pub fn plus_one_plus_one_per_charge_counter_on_this(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let n = q.state().obj(source).counters(CounterKind::Charge);
-    chars.power = chars.power.map(|v| v + n);
-    chars.toughness = chars.toughness.map(|v| v + n);
+    plus_pt_per_counter_on_this::<{ CounterKind::Charge as usize }, 1, 1>(q, source, chars);
+}
+
+/// "[Gets] +P/+T for each [KIND] counter on this" (CR 613.4c, 122.1), as the `apply` of a `Layer::PtModify` static: the source's
+/// counters are counted each time the layer is, whichever permanent gets the bonus. `KIND` is the counter's place in
+/// `CounterKind::ALL`. Earthen Goo (+1/+1, itself) and Glacial Plating (+3/+3, enchanted creature) print it with age counters.
+pub fn plus_pt_per_counter_on_this<const KIND: usize, const P: i32, const T: i32>(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let n = q.state().obj(source).counters(CounterKind::ALL[KIND]);
+    chars.power = chars.power.map(|v| v + P * n);
+    chars.toughness = chars.toughness.map(|v| v + T * n);
 }
 
 /// "[Gets] +1/+0 for each [KIND] counter on this" (CR 613.4c, 122.1), as the `apply` of a `Layer::PtModify` static: the source's
 /// counters are counted each time the layer is, and the toughness is left alone. `KIND` is the counter's place in
 /// `CounterKind::ALL`. Infinite Hourglass (time) and Crescendo of War (strife) print it.
 pub fn plus_one_power_per_counter_on_this<const KIND: usize>(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let n = q.state().obj(source).counters(CounterKind::ALL[KIND]);
-    chars.power = chars.power.map(|v| v + n);
+    plus_pt_per_counter_on_this::<KIND, 1, 0>(q, source, chars);
 }
 
 /// "Creatures you control get +1/+1." (CR 613.4c, layer 7c): every creature its controller controls, itself among them once

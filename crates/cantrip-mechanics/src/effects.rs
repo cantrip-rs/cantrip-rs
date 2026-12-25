@@ -2334,6 +2334,23 @@ pub fn target_player_gains_x_life(g: &mut dyn Game, item: &StackItem) -> Result<
     Ok(())
 }
 
+/// "You gain `N` life for each `KIND` counter on [this permanent]" (CR 119.3, 122.1): counted as the ability resolves, a source that
+/// has left the battlefield as it last existed there (CR 608.2h). `KIND` is the counter's place in `CounterKind::ALL`. Arctic Nishoba
+/// (2, as it dies) and Revered Unicorn (1, as it leaves) print it with age counters.
+pub fn gain_life_for_each_counter_on_this<const KIND: usize, const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let counters = g.obj(item.object).counters(CounterKind::ALL[KIND]).max(0);
+    gain_life(g, item, N * counters)
+}
+
+/// "You lose `N` life for each `KIND` counter on [this permanent]" (CR 119.3, 122.1): counted as
+/// `gain_life_for_each_counter_on_this` counts them. Krovikan Whispers and Phyrexian Etchings print it with age counters, as they are
+/// put into a graveyard from the battlefield.
+pub fn lose_life_for_each_counter_on_this<const KIND: usize, const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let counters = g.obj(item.object).counters(CounterKind::ALL[KIND]).max(0);
+    g.lose_life(item.controller, N * counters);
+    Ok(())
+}
+
 /// "When this creature dies, you gain N life" (CR 700.4, 603.10a, 119.3).
 /// Onulet and Haywire Mite use this death trigger.
 pub const fn dies_gain_life<const N: i32>(text: &'static str) -> AbilityDef {
