@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::ask_may;
+use cantrip_mechanics::hand::may_exile_discarded_card_to_play;
 use cantrip_mechanics::triggers::YOU_DISCARD;
 use cantrip_oracle as oracle;
 
@@ -11,20 +11,10 @@ const EXILE: Question = Question::new(
     "Leave it",
 );
 
-/// "You may exile that card from your graveyard. If you do, until the end of your next turn, you may play that card." (CR 701.9a,
-/// 400.7, 601.3, 305.1): the trigger is about the card as it is in the graveyard; once it has left (a new object, CR 400.7) there
-/// is nothing to exile. A permission to play, not only to cast, so a land may be played as the turn's land drop, for the card the
-/// exile made.
+/// "You may exile that card from your graveyard. If you do, until the end of your next turn, you may play that card." The shared
+/// step is `hand::may_exile_discarded_card_to_play`; this card's words are its question and its expiry.
 fn exile_to_play(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(card) = item.subject else { return Ok(()) };
-    if !is_live(g, card) || g.obj(card).zone != Zone::graveyard(item.controller) {
-        return Ok(());
-    }
-    if ask_may(g, item.controller, item.object, Purpose::Ask(&EXILE))? {
-        let exiled = g.exile(card);
-        g.allow_play(exiled, item.controller, PlayGrant { lands: true, expiry: Expiry::EndOfYourNextTurn, ..PlayGrant::CAST });
-    }
-    Ok(())
+    may_exile_discarded_card_to_play(g, item, &EXILE, Expiry::EndOfYourNextTurn)
 }
 
 /// Flying is a core keyword read from its characteristics.
