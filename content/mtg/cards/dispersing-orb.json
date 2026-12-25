@@ -1,0 +1,6 @@
+{
+  "name": "Dispersing Orb",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "{3}{U}, Sacrifice a permanent: Return target permanent to its owner's hand."
+}

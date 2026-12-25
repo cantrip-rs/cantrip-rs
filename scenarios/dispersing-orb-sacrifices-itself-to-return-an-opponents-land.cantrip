@@ -1,0 +1,50 @@
+# Dispersing Orb: "Sacrifice a permanent" may be the Orb itself, and "target permanent" covers a land. On turn 1 Bot1 casts five
+# Moxen and Dispersing Orb. On turn 3 the five Moxen pay {3}{U} and Bot1 sacrifices Dispersing Orb itself to return Bot2's
+# Island to Bot2's hand. The Orb and the Island leave the battlefield; the five Moxen stay.
+
+[Bot1 Deck]
+Mox Sapphire x5
+Dispersing Orb
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Battlefield.Mox Sapphire#5.Activate
+Bot1.Hand.Dispersing Orb.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Battlefield.Mox Sapphire#5.Activate
+Bot1.Battlefield.Dispersing Orb.Activate(Bot2.Battlefield.Island)
+Bot1.Choose(Dispersing Orb)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Mox Sapphire; Mox Sapphire; Mox Sapphire
+Bot1.Graveyard = Dispersing Orb
+LeftBattlefield = Dispersing Orb; Island
+Bot2.Battlefield.Count = 0
