@@ -1,0 +1,52 @@
+# Bot2's Swords to Plowshares exiles Wilfred Mott on turn 5 with the upkeep trigger on the stack. No counter can be put on it,
+# and X is the one time counter it had as it left (CR 608.2h, 113.7a): the top card, Ornithopter, may be put onto the
+# battlefield, and the Memnite under it is not looked at.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Wilfred Mott
+Island x4
+Island
+Island
+Ornithopter
+Memnite
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Swords to Plowshares
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Wilfred Mott.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Wilfred Mott)
+Bot2.Pass
+Bot1.Pass
+? Exile = Wilfred Mott
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+? Bot1.Library.Top = Memnite
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Ornithopter
+Bot1.Hand = Island; Island; Island; Island; Island; Memnite

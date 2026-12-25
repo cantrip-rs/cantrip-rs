@@ -1,0 +1,43 @@
+# Wilfred Mott on turn 3 looks at one card, Hill Giant, whose mana value 4 is too great, and it goes to the bottom. On turn 5 it
+# looks at two, Ornithopter and Memnite: one of them may be put onto the battlefield, not both, and it enters untapped.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Wilfred Mott
+Island x4
+Hill Giant
+Island
+Ornithopter
+Memnite
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Wilfred Mott.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Hill Giant)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter; Memnite)
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Memnite.Tapped = false
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Memnite; Wilfred Mott
+Bot1.Hand = Island; Island; Island; Island; Island; Island
+Bot1.Library.Count = 26
