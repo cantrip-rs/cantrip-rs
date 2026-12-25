@@ -1,0 +1,48 @@
+# Averna, the Chaos Bloom, "you may put a land card": as Bloodbraid Elf's cascade exiles Forest and Llanowar Elves, the Elves
+# are refused, being no land card, and so are Forest and Plains together, being two; Bot1 puts none and declines the cast, so
+# all three cards go back to the library.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Averna, the Chaos Bloom
+Bloodbraid Elf
+Island
+Mountain
+Forest
+Plains
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Averna, the Chaos Bloom.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloodbraid Elf.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Llanowar Elves)
+! Bot1.Choose(Forest; Plains)
+Bot1.Choose()
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Averna, the Chaos Bloom; Bloodbraid Elf; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Library.Count = 13
+Exile.Count = 0

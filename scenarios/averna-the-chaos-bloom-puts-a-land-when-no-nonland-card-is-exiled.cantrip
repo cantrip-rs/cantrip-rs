@@ -1,0 +1,43 @@
+# Averna, the Chaos Bloom: Bloodbraid Elf's cascade exiles the whole library, Forest and Plains, and finds no nonland card.
+# Bot1 may still put a land from among them onto the battlefield (ruling 2020-11-10): Plains enters tapped, Forest goes back.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Averna, the Chaos Bloom
+Bloodbraid Elf
+Island
+Mountain
+Forest
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Averna, the Chaos Bloom.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloodbraid Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Forest = (absent)
+Bot1.Library = Forest
+Exile.Count = 0

@@ -1,0 +1,51 @@
+# Averna, the Chaos Bloom reads "as you cascade": Bot1 controls it when Bot2's Bloodbraid Elf cascades on turn 2, exiling
+# Forest and Llanowar Elves. Neither player is asked for a land; Bot2 casts the Elves and Forest goes back to Bot2's library.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Averna, the Chaos Bloom
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Bloodbraid Elf
+Island
+Island
+Island
+Forest
+Llanowar Elves
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Averna, the Chaos Bloom.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Bloodbraid Elf.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose
+Bot2.Accept
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Bloodbraid Elf; Llanowar Elves; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Battlefield.Forest = (absent)
+Bot2.Library.Count = 11
