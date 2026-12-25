@@ -1,0 +1,49 @@
+# Wild-Magic Sorcerer: "The first spell you cast from exile each turn has cascade." Reckless Impulse on turn 1 exiles Memnite and Ornithopter.
+# Shows: on turn 3 Bot1 casts Memnite from exile and only then the Sorcerer, so Ornithopter, cast from exile after it, is not the turn's first
+# spell cast from exile (the ruling: spells cast before the Sorcerer came count): the stack holds it alone.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Reckless Impulse
+Island
+Memnite
+Ornithopter
+Wild-Magic Sorcerer
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Reckless Impulse.Cast
+[T3 Bot1.Main1]
+Bot1.Exile.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Wild-Magic Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Memnite; Wild-Magic Sorcerer; Ornithopter
