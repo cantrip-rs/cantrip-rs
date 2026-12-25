@@ -1,0 +1,75 @@
+# Equipoise. Turn 3: Bot1 targets itself and nothing is chosen. Turn 5: Bot2 has two lands to Bot1's one, and Bot1
+# chooses the Forest. Then three artifacts to Bot1's two (Mox Pearl and Memnite):
+# one is chosen, neither none nor two, and it is Memnite. Then two creatures to Bot1's one, and Ornithopter is chosen. So each
+# process counts what the one before left. All phase in on turn 6.
+
+[Bot1 Deck]
+Black Lotus
+Equipoise
+Memnite
+Mox Pearl
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Forest
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Equipoise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut.Count = 0
+? Bot2.PhasedOut.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Bot2.PhasedOut = Forest
+! Bot1.Choose()
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Memnite)
+? Bot2.PhasedOut = Forest; Memnite
+! Bot1.Choose()
+Bot1.Choose(Ornithopter)
+? Stack.Count = 0
+? Bot2.Battlefield = Phyrexian Walker; Mountain
+? Bot1.PhasedOut.Count = 0
+[T6 Bot2.Upkeep]
+
+[Expect]
+Turn = 6
+Bot2.PhasedOut.Count = 0
