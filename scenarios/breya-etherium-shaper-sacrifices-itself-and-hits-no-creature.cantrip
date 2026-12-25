@@ -1,0 +1,50 @@
+# Breya's ability costs {2} and two artifacts, and Breya is an artifact too: on turn 3 one Mountain is one mana short, and with a Mox
+# as well Bot1 sacrifices Breya and Mox Jet. Mode 1 deals damage to a player or planeswalker, so Ornithopter can't be its target.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Breya, Etherium Shaper
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Breya, Etherium Shaper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Breya, Etherium Shaper.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Breya, Etherium Shaper.Activate(Sacrifice: Breya, Etherium Shaper; Sacrifice: Mox Jet)
+Bot1.Modes(1)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Thopter Token#2.Tapped = false

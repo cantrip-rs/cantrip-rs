@@ -1,0 +1,65 @@
+# Breya, Etherium Shaper: on turn 5 Bot1 pays {2} and sacrifices its two Thopter tokens for mode 2, giving Bot2's Wall of Stone (0/8) -4/-4
+# until end of turn. Its toughness is 4 afterward; -3/-3 would leave 5.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Breya, Etherium Shaper
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Breya, Etherium Shaper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Breya, Etherium Shaper.Activate(Sacrifice: Thopter Token#1; Sacrifice: Thopter Token#2)
+Bot1.Modes(2)
+Bot1.Target(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Wall of Stone.Toughness = 4
+Bot2.Battlefield.Wall of Stone.Power = -4
+Bot2.Life = 20
