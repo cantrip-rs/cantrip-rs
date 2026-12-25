@@ -1,0 +1,43 @@
+# 15, the first of the second row: a copy of Memnite, and Bot1 may roll again and does. The 1 makes another copy of the same
+# creature and no further roll. Delina's 3 and two copies' 1 each: Bot2 at 15, and Memnite itself, not attacking, stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Delina, Wild Mage
+Memnite
+Mountain
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+15; 1
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Delina, Wild Mage.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Delina, Wild Mage.Cast
+? Bot1.Mana = {U}
+[T3 Bot1.Main1]
+Bot1.Attack(Delina, Wild Mage > Bot2)
+Bot1.Target(Memnite)
+Bot1.Accept
+! Bot1.Accept
+[Bot1.CombatDamage]
+? Bot2.Life = 15
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 1; d20: 15
+Bot1.Battlefield = Delina, Wild Mage; Memnite; Mountain; Mox Sapphire
+Bot2.Life = 15

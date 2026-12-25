@@ -1,0 +1,53 @@
+# Four blue mana can't cast {3}{R}. Delina attacks and chooses herself, a creature Bot1 controls; Bot2's Ornithopter can't be
+# chosen. On 14 a copy enters tapped and attacking, not legendary, so both stay, and it wasn't declared as an attacker, so no
+# second roll is made. Both deal 3. At end of combat the copy is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Delina, Wild Mage
+Memnite
+Mountain
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Ornithopter
+Island x12
+
+[Dice]
+14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Delina, Wild Mage.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Delina, Wild Mage.Cast
+? Bot1.Mana = {U}
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Delina, Wild Mage > Bot2)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Delina, Wild Mage)
+? Bot1.DiceRolled = (absent)
+Bot1.Pass
+! Bot1.Accept
+[Bot1.CombatDamage]
+? Bot1.Battlefield.Delina, Wild Mage#2.Token = true
+? Bot1.Battlefield.Delina, Wild Mage#2.Tapped = true
+? Bot1.Battlefield.Delina, Wild Mage#2.Supertypes = (absent)
+? Bot2.Life = 14
+[Bot1.Main2]
+? Bot1.Battlefield.Count = 4
+
+[Expect]
+Bot1.DiceRolled = d20: 14
+Bot1.Battlefield = Delina, Wild Mage; Memnite; Mountain; Mox Sapphire
+Bot2.Life = 14

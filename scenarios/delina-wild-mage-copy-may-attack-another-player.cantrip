@@ -1,0 +1,41 @@
+# Three players: Delina attacks Bot2, and the copy of Memnite, put onto the battlefield attacking, may attack Bot3 (CR 508.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Delina, Wild Mage
+Memnite
+Mountain
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Delina, Wild Mage.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Delina, Wild Mage.Cast
+? Bot1.Mana = {U}
+[T4 Bot1.Main1]
+Bot1.Attack(Delina, Wild Mage > Bot2)
+Bot1.Target(Memnite)
+Bot1.Target(Bot3)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 19
