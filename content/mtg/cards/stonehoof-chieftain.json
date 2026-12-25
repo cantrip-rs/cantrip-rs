@@ -1,0 +1,12 @@
+{
+  "name": "Stonehoof Chieftain",
+  "manaCost": "{7}{G}",
+  "type": "Creature — Centaur Warrior",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Trample, indestructible\nWhenever another creature you control attacks, it gains trample and indestructible until end of turn.",
+  "keywords": [
+    "Trample",
+    "Indestructible"
+  ]
+}
