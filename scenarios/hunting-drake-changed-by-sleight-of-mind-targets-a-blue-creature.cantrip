@@ -1,0 +1,43 @@
+# Hunting Drake {4}{U} (CR 612.2, 115.1): Bot1 changes the "green" of the Drake spell to "blue" with Sleight of Mind. Bot2's green Elvish
+# Mystic is no longer a legal target; the Drake, itself blue, is the only one and goes on top of Bot1's library.
+
+[Bot1 Deck]
+Hunting Drake
+Sleight of Mind
+Black Lotus
+Mox Jet
+Mox Pearl
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Elvish Mystic
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hunting Drake.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Hunting Drake)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Top = Hunting Drake
+Bot2.Battlefield = Elvish Mystic; Mox Emerald
