@@ -1,0 +1,35 @@
+# Psychic Transfer with the totals 14 and 20, 6 apart: more than 5, so there is no exchange.
+
+[Life]
+Bot2: 14
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Psychic Transfer
+Island x14
+
+[Bot2 Deck]
+Forest x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Psychic Transfer.Cast(Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot1.Graveyard = Psychic Transfer
