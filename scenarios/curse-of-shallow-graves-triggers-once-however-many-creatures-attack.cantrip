@@ -1,0 +1,42 @@
+# Curse of Shallow Graves (CR 508.1m, 603.2c): "attacks enchanted player with one or more creatures" is one event however many attack.
+# On turn 3 Bot1 attacks Bot2 with Elvish Mystic and Llanowar Elves: one ability goes on the stack, and Bot1 gets one Zombie.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Forest
+Elvish Mystic
+Llanowar Elves
+Curse of Shallow Graves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Shallow Graves.Cast(Bot2)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Mystic > Bot2; Llanowar Elves > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Curse of Shallow Graves; Elvish Mystic; Forest; Llanowar Elves; Mox Emerald; Mox Jet; Mox Pearl; Zombie Token

@@ -1,0 +1,41 @@
+# Curse of Shallow Graves (CR 508.1m, 603.2c, 111.1, 110.5b): "Whenever a player attacks enchanted player with one or more creatures,
+# that attacking player may create a tapped 2/2 black Zombie creature token." Bot1 casts the Curse on Bot2 on turn 3 and attacks Bot2
+# with Elvish Mystic; Bot1 accepts, and gets a tapped 2/2 Zombie token. Bot2 takes 1 from the Mystic.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Elvish Mystic
+Curse of Shallow Graves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Shallow Graves.Cast(Bot2)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Mystic > Bot2)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Zombie Token.Tapped = true
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2

@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Shallow Graves",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nWhenever a player attacks enchanted player with one or more creatures, that attacking player may create a tapped 2/2 black Zombie creature token."
+}
