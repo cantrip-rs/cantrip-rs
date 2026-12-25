@@ -1,0 +1,46 @@
+# 20 is made 21 by Xenosquirrels, a result on no row, so X is no number and Bot1 may cast no spell. Bot2 still exiles Memnite and
+# Lightning Bolt and shuffles Memnite back; Lightning Bolt stays in exile.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Xenosquirrels
+Wand of Wonder
+Island
+Island x12
+
+[Bot2 Deck]
+Island x8
+Memnite
+Lightning Bolt
+Island x5
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wand of Wonder.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Wand of Wonder.Activate
+Bot1.Modes(to make it 21)
+! Bot1.Choose
+
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 21 (natural 20)
+Exile = Lightning Bolt
+Bot2.Shuffles = 1
+Bot2.Library.Count = 6
