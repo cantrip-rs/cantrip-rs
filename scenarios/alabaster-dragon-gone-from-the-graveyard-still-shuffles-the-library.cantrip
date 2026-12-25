@@ -1,0 +1,35 @@
+# Alabaster Dragon: Bot2 answers the dies ability with Tormod's Crypt, which exiles the Dragon from the graveyard. The
+# Dragon stays in exile, and its owner's library is shuffled all the same (CR 701.24c).
+
+[Bot1 Deck]
+Black Lotus x3
+Alabaster Dragon
+Infernal Grasp
+Swamp x10
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Alabaster Dragon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infernal Grasp.Cast(Alabaster Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Black Lotus; Black Lotus; Black Lotus; Alabaster Dragon; Infernal Grasp
+Bot1.Shuffles = 1
+Bot1.Library.Count = 7
