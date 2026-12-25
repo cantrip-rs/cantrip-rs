@@ -1,0 +1,38 @@
+# Quickling (CR 111.7, 118.12a): a Goblin token Bot1 controls is another creature and may be the one returned. It ceases to exist in Bot1's
+# hand and Quickling stays, with the other Goblin.
+
+[Bot1 Deck]
+Quickling
+Dragon Fodder
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Quickling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Goblin Token#1)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Goblin Token; Island; Mox Jet; Mox Ruby; Mox Sapphire; Quickling
+Bot1.Hand = Island

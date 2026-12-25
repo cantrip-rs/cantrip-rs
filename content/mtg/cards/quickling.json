@@ -1,0 +1,12 @@
+{
+  "name": "Quickling",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Faerie Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\nWhen this creature enters, sacrifice it unless you return another creature you control to its owner's hand.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
