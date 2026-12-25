@@ -1,0 +1,47 @@
+# Elsha of the Infinite {2}{U}{R}{W}: Legendary Creature — Djinn Monk 3/3. Prowess: whenever you cast a noncreature spell, this creature
+# gets +1/+1 until end of turn (CR 702.108a). Turn 3: Bot1 draws Lightning Bolt and casts it from hand; Elsha becomes 4/4 until end of turn.
+# The Island then on top is refused, though Bot1 has played no land this turn: Elsha lets spells be cast, not lands played (CR 305.1).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mountain
+Elsha of the Infinite
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elsha of the Infinite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Library.Island.Play
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Elsha of the Infinite.Power = 4

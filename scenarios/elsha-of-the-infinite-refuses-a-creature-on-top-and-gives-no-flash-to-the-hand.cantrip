@@ -1,0 +1,52 @@
+# Elsha of the Infinite {2}{U}{R}{W}: Legendary Creature — Djinn Monk 3/3. You may cast noncreature spells from the top of your library
+# as though they had flash. Turn 3, Bot1's own main phase: Grizzly Bears ({1}{G}) is on top and Mox Emerald and Mountain could pay for
+# it, but it is a creature spell and Elsha gives no permission for it (CR 601.3). Turn 4, Bot2's turn: the Chain Lightning in Bot1's
+# hand, a sorcery Mountain could pay for, gets no flash either, since only a spell from the top of the library does (CR 307.5).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mountain
+Elsha of the Infinite
+Chain Lightning
+Grizzly Bears
+Island x13
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elsha of the Infinite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Grizzly Bears
+! Bot1.Library.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Chain Lightning.Cast(Bot2)
+Bot1.Pass
+
+[Expect]
+Bot1.Library.Top = Grizzly Bears
+Bot2.Life = 20
+Bot1.Battlefield.Elsha of the Infinite.Power = 3
