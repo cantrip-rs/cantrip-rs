@@ -1,0 +1,48 @@
+# Rashmi, Eternities Crafter's first-spell trigger reveals Mox Jet, a cheaper spell, but Bot1 declines to cast it, so it goes into the hand instead of onto the battlefield. CR 608.2g, "if you don't cast it, put it into your hand."
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Rashmi, Eternities Crafter
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island
+Mox Jet
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rashmi, Eternities Crafter.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Mox Emerald; Mox Ruby; Rashmi, Eternities Crafter
+Bot1.Hand = Island; Island; Island; Mox Jet
+Bot1.Library.Count = 11

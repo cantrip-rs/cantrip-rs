@@ -1,0 +1,46 @@
+# The first spell Bot1 casts on turn 3 is Ornithopter, whose mana value is 0. No spell has a lesser one: the Memnite revealed is not
+# offered and goes to Bot1's hand (CR 202.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Rashmi, Eternities Crafter
+Mox Ruby
+Ornithopter
+Island
+Island
+Island
+Memnite
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rashmi, Eternities Crafter.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Ruby; Ornithopter; Rashmi, Eternities Crafter
+Bot1.Hand = Island; Island; Island; Memnite

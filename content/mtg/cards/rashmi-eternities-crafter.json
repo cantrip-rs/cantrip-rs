@@ -1,0 +1,8 @@
+{
+  "name": "Rashmi, Eternities Crafter",
+  "manaCost": "{2}{G}{U}",
+  "type": "Legendary Creature — Elf Druid",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you cast your first spell each turn, reveal the top card of your library. You may cast it without paying its mana cost if it's a spell with lesser mana value. If you don't cast it, put it into your hand."
+}
