@@ -1,0 +1,11 @@
+{
+  "name": "Pristine Angel",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nAs long as this creature is untapped, it has protection from artifacts and from each color.\nWhenever you cast a spell, you may untap this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
