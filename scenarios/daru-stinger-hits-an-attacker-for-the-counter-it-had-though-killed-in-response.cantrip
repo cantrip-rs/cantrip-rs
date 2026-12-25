@@ -1,0 +1,51 @@
+# Bot2's Ornithopter and Memnite attack on turn 4. Daru Stinger (2/2, one +1/+1 counter for Aven Envoy) taps for the Ornithopter, and Bot2 kills it with
+# Lightning Bolt in response. The ability resolves all the same and reads the counter it last had (CR 113.7a, 608.2h): 1 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Daru Stinger
+Aven Envoy
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Daru Stinger.Cast
+Bot1.Choose(Aven Envoy)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1; Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Daru Stinger.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Daru Stinger)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Daru Stinger; Black Lotus
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Battlefield.Ornithopter.Damage = 1
