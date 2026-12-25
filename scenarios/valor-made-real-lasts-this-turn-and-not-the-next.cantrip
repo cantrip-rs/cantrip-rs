@@ -1,0 +1,63 @@
+# Valor Made Real lasts "this turn" (CR 514.2, the effect ends in the cleanup step). On turn 3 Bot2 casts it at Ironroot Treefolk
+# after Balduvian Bears attacks alone, and the Treefolk blocks the Bears. On turn 5 Bear Cub and Barbary Apes attack. The Treefolk
+# may now block only one of them, so a block of both is refused and the block of Bear Cub alone is accepted (CR 509.1a). The Apes
+# are unblocked and deal 2 to Bot2.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Black Lotus
+Balduvian Bears
+Bear Cub
+Barbary Apes
+Island x14
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Mox Ruby
+Ironroot Treefolk
+Mox Pearl
+Valor Made Real
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Hand.Bear Cub.Cast
+Bot1.Hand.Barbary Apes.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ironroot Treefolk.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Balduvian Bears > Bot2)
+Bot2.Hand.Valor Made Real.Cast(Bot2.Battlefield.Ironroot Treefolk)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Block(Ironroot Treefolk > Balduvian Bears)
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Bear Cub > Bot2; Barbary Apes > Bot2)
+! Bot2.Block(Ironroot Treefolk > Bear Cub; Ironroot Treefolk > Barbary Apes)
+Bot2.Block(Ironroot Treefolk > Bear Cub)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot2.Graveyard = Valor Made Real; Black Lotus

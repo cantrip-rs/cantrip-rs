@@ -1,0 +1,6 @@
+{
+  "name": "Valor Made Real",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Target creature can block any number of creatures this turn."
+}
