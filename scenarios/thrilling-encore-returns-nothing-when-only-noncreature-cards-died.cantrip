@@ -1,0 +1,49 @@
+# Thrilling Encore {4}{B} (CR 400.7): "Put onto the battlefield under your control all creature cards in all graveyards that were put there from the
+# battlefield this turn." This turn only noncreature cards left the battlefield: Black Lotus is sacrificed for mana; Mox Jet is tap-for-mana and
+# stays on the battlefield. Bot2's Ornithopter is still alive, so nothing is returned and the Encore resolves with no effect. The graveyards keep
+# Black Lotus and Thrilling Encore.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Thrilling Encore
+Dismember
+Island x3
+Mountain x15
+
+[Bot2 Deck]
+Ornithopter
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thrilling Encore.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Thrilling Encore; Black Lotus
+Bot2.Graveyard.Count = 0
