@@ -1,0 +1,75 @@
+# Lash of Thorns: refused without black (pool {W}{R}); on turn 3 Jet pays the {B} on Fortified Rampart, which becomes 2/7 with deathtouch.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ornithopter
+Lash of Thorns
+Plains
+Island
+Swamp
+Forest
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Fortified Rampart
+Island
+Island x20
+
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Lash of Thorns.Cast(Bot1.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Fortified Rampart.Cast
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lash of Thorns.Cast(Bot2.Battlefield.Fortified Rampart)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Fortified Rampart.Power = 2
+? Bot2.Battlefield.Fortified Rampart.Toughness = 7
+? Bot2.Battlefield.Fortified Rampart.Keywords = Deathtouch; Defender
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Fortified Rampart.Toughness = 6
+
+[Expect]
+Bot1.Graveyard = Lash of Thorns
+Bot2.Battlefield.Fortified Rampart.Toughness = 6
