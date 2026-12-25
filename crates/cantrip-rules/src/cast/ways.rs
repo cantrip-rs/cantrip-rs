@@ -105,7 +105,7 @@ impl Route {
     fn library_top(q: &dyn Query, cards: &CardTable, player: PlayerId, g: Grant, rule: &'static PlayRule) -> Option<Route> {
         match rule {
             PlayRule::LibraryTop => Some(Route::permission(Some(g), PlayGrant { life_for_mana_value: true, ..PlayGrant::CAST })),
-            PlayRule::LibraryTopSpells(f, _) => Some(Route { by: Some(g), allows: Allows::Top(play_rule_asker(q, cards, player, g), *f), ..Route::RULES }),
+            PlayRule::LibraryTopSpells(f, _) | PlayRule::LibraryTopSpellsGaining(f, _) => Some(Route { by: Some(g), allows: Allows::Top(play_rule_asker(q, cards, player, g), *f), ..Route::RULES }),
             PlayRule::LibraryTopSpellsFor(f, cost) => {
                 Some(Route { by: Some(g), additional: cost, allows: Allows::Top(play_rule_asker(q, cards, player, g), *f), ..Route::RULES })
             }
