@@ -1,0 +1,31 @@
+# Karametra's Blessing {W} on Hopeful Eidolon, a 1/1 enchantment creature with lifelink and nothing attached to it: it becomes 3/3 and
+# gains hexproof and indestructible until end of turn. On turn 4 it is 1/1 with only its own lifelink.
+
+[Bot1 Deck]
+Hopeful Eidolon
+Plains
+Karametra's Blessing
+Plains x24
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Hopeful Eidolon.Cast
+Bot1.Battlefield.Plains.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Karametra's Blessing.Cast(Bot1.Battlefield.Hopeful Eidolon)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hopeful Eidolon.Power = 3
+? Bot1.Battlefield.Hopeful Eidolon.Toughness = 3
+? Bot1.Battlefield.Hopeful Eidolon.Keywords = Hexproof; Indestructible; Lifelink
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Hopeful Eidolon.Power = 1
+Bot1.Battlefield.Hopeful Eidolon.Toughness = 1
+Bot1.Battlefield.Hopeful Eidolon.Keywords = Lifelink

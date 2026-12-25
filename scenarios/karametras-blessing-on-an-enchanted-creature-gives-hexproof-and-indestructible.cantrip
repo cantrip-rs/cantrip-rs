@@ -1,0 +1,46 @@
+# Karametra's Blessing {W} on a Memnite wearing Holy Strength (+1/+2): the Memnite is an enchanted creature, so beside +2/+2 it gains
+# hexproof and indestructible, and Bot2's Shock cannot target it (CR 702.11b) though it can kill the Ornithopter beside it. On turn 4
+# the Memnite is 2/3 without the keywords, and the Holy Strength is still there.
+
+[Bot1 Deck]
+Memnite
+Plains
+Holy Strength
+Plains
+Ornithopter
+Karametra's Blessing
+Plains x24
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x22
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Plains.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Karametra's Blessing.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 5
+? Bot1.Battlefield.Memnite.Keywords = Hexproof; Indestructible
+Bot1.Pass
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Graveyard = Ornithopter; Karametra's Blessing

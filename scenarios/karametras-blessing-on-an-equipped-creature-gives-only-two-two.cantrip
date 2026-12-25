@@ -1,0 +1,39 @@
+# Karametra's Blessing {W} on a Memnite that carries Bone Saw (+1/+0): an equipped creature is not an enchanted one, so it gets +2/+2
+# and no keyword. The Blessing is refused while only a Mountain and a Mox Jet are there, and paid with the Mox Pearl. On turn 4 the
+# Memnite is 2/1.
+
+[Bot1 Deck]
+Memnite
+Mountain
+Bone Saw
+Mox Jet
+Karametra's Blessing
+Mox Pearl
+Mountain x24
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Bone Saw.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Karametra's Blessing.Cast(Mana: short)
+Bot1.Battlefield.Bone Saw.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Karametra's Blessing.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
