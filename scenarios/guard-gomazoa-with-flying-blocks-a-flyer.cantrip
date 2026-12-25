@@ -1,0 +1,41 @@
+# Guard Gomazoa has flying (CR 702.9b), so it may block Bot2's attacking Cloud Sprite (a flyer). Cloud Sprite's 1 combat damage to Guard is
+# prevented; Guard's 1 damage kills the 1/1 Sprite.
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Guard Gomazoa
+Island x4
+Island x20
+[Bot2 Deck]
+Island
+Cloud Sprite
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Cloud Sprite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Guard Gomazoa.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Cloud Sprite > Bot1)
+Bot1.Block(Guard Gomazoa > Cloud Sprite)
+[T4 Bot2.Main2]
+[Expect]
+Bot2.Graveyard = Cloud Sprite
+Bot1.Battlefield.Guard Gomazoa.Damage = 0
+Bot1.Life = 20

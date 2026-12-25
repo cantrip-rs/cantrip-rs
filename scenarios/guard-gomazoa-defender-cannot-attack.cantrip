@@ -1,0 +1,46 @@
+# Guard Gomazoa has defender (CR 702.3b): it cannot attack. Bot1 casts it on T3 alongside Memnite. On T5 the refused Guard attack is
+# declared first; Memnite then attacks, so the declare-attackers step opens. Memnite's 1 damage goes through: 20 -> 19. Guard stays untapped and undamaged.
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Guard Gomazoa
+Memnite
+Island x4
+Island x20
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Guard Gomazoa.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack(Guard Gomazoa > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Guard Gomazoa.Damage = 0
