@@ -1,0 +1,49 @@
+# No player is chosen ("up to two"): nothing is manifested or drawn. Kozilek gives Bot1's Memnite +3/+2, but not the green Llanowar Elves,
+# nor Bot2's Ornithopter, nor itself.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Emerald
+Kozilek, the Broken Reality
+Memnite
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kozilek, the Broken Reality.Cast
+Bot1.Target(Count: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Kozilek, the Broken Reality.Power = 9
+Bot2.Battlefield.Ornithopter.Power = 0
