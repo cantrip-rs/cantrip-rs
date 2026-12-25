@@ -1,0 +1,36 @@
+# Cinder Giant (5/3): "At the beginning of your upkeep, this creature deals 2 damage to each other creature you control." Bot1's Aegis
+# Turtle (0/5, not an artifact) takes exactly 2 and survives; Bot1's Memnite (1/1) dies; the Giant itself takes nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Cinder Giant
+Memnite
+Aegis Turtle
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cinder Giant.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Upkeep]
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Aegis Turtle.Damage = 2
+? Bot1.Battlefield.Cinder Giant.Damage = 0
+
+[Expect]
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,31 @@
+# Cinder Giant (5/3): "At the beginning of your upkeep, this creature deals 2 damage to each other creature you control." Bot2's
+# Memnite is not a creature Bot1 controls, so the turn-3 upkeep damage leaves it alone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Cinder Giant
+Memnite
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cinder Giant.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Cinder Giant; Mox Pearl
+Bot2.Battlefield = Memnite
