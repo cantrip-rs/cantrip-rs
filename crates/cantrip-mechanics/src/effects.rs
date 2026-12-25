@@ -1641,6 +1641,15 @@ pub fn put_first_target_on_top_of_library(g: &mut dyn Game, item: &StackItem) ->
     Ok(())
 }
 
+/// "You may put a land card from your hand onto the battlefield." (CR 608.2d, 305.4): an ability's whole effect. Any land card of the
+/// hand may be chosen, or none; asked whenever the hand has a card (CR 400.2, `hand::may_put_onto_battlefield`). The land enters
+/// untapped, and putting it there is not playing it, so no land play is used (the ruling on Walking Atlas, 2010-03-01). Burgeoning,
+/// PuPu UFO, Skyshroud Ranger, Walking Atlas, Sakura-Tribe Scout, Llanowar Scout, Scaled Herbalist and Krosan Wayfarer print it.
+pub fn may_put_a_land_from_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::hand::may_put_onto_battlefield(g, item.controller, item.object, |chars| chars.is(CardType::Land))?;
+    Ok(())
+}
+
 /// "You may put a land card from your hand onto the battlefield tapped." (CR 608.2d, 110.5b), an ability's whole effect or its
 /// last sentence: any land card of the hand may be chosen, or none; asked whenever the hand has a card, a land card or not
 /// (CR 400.2, `hand::may_put_onto_battlefield`). Putting a land onto the
