@@ -1,0 +1,82 @@
+# Éomer, Marshal of Rohan: Bot2's Isamaru dies attacking on turn 4, Bot1's Rograkh dies on turn 5 while it is not attacking, and then
+# Éomer himself dies attacking ("other"): no trigger any of the three times, and Memnite stays tapped with no more combat.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Black Lotus
+Isamaru, Hound of Konda
+Rograkh, Son of Rohgahh
+Éomer, Marshal of Rohan
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Plains
+Mox Ruby
+Isamaru, Hound of Konda
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Black Lotus
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Éomer, Marshal of Rohan.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Isamaru, Hound of Konda)
+Bot1.Block(Éomer, Marshal of Rohan > Isamaru, Hound of Konda)
+[T4 Bot2.EndCombat]
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+? Step = Main2
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Isamaru, Hound of Konda = (absent)
+? Stack.Count = 0
+Bot2.Hand.Black Lotus.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Éomer, Marshal of Rohan; Memnite)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rograkh, Son of Rohgahh)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Rograkh, Son of Rohgahh = (absent)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Éomer, Marshal of Rohan)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Éomer, Marshal of Rohan)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Éomer, Marshal of Rohan = (absent)
+? Stack.Count = 0
+[T5 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Tapped = true

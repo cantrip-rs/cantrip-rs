@@ -1,0 +1,59 @@
+# Éomer, Marshal of Rohan: Alpine Grizzly deals Éomer 4 and Grizzly Bears deal Isamaru 2, and both die in combat at once. Éomer sees
+# Isamaru die with it (CR 603.10a): Memnite, which attacked too, untaps and attacks again in the additional combat phase.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Black Lotus
+Isamaru, Hound of Konda
+Éomer, Marshal of Rohan
+Memnite
+Island x14
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Grizzly Bears
+Alpine Grizzly
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Éomer, Marshal of Rohan.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Éomer, Marshal of Rohan; Isamaru, Hound of Konda; Memnite)
+Bot2.Block(Alpine Grizzly > Éomer, Marshal of Rohan; Grizzly Bears > Isamaru, Hound of Konda)
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Éomer, Marshal of Rohan = (absent)
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+[T3 Bot1.EndCombat]
+Bot1.Attack(Memnite)
+[T3 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
