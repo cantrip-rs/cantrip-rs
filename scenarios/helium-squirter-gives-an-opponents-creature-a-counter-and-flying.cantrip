@@ -1,0 +1,52 @@
+# Helium Squirter's graft moves a counter onto Bot2's Memnite, and its ability can give flying to that creature too,
+# or to the Squirter itself (CR 115.1); each keeps it only until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Island
+Helium Squirter
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Helium Squirter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Helium Squirter.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Helium Squirter.Keywords = (absent)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Helium Squirter.Activate(Bot1.Battlefield.Helium Squirter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Helium Squirter.Keywords = Flying
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Helium Squirter.Keywords = (absent)
+Bot1.Battlefield.Helium Squirter.Counters.PlusOnePlusOne = 2
