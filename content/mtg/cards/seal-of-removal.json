@@ -1,0 +1,6 @@
+{
+  "name": "Seal of Removal",
+  "manaCost": "{U}",
+  "type": "Enchantment",
+  "oracleText": "Sacrifice this enchantment: Return target creature to its owner's hand."
+}

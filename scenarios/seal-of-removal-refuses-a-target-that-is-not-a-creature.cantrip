@@ -1,0 +1,32 @@
+# Seal of Removal: "target creature" (CR 115.1). Bot2 has an Island and an Ornithopter. Bot1 can't activate the Seal with the
+# Island as the target, and the Seal stays on the battlefield; with the Ornithopter as the target the same activation goes
+# through.
+
+[Bot1 Deck]
+Island
+Seal of Removal
+Island x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Seal of Removal.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Seal of Removal.Activate(Bot2.Battlefield.Island)
+? Bot1.Battlefield = Island; Seal of Removal
+Bot1.Battlefield.Seal of Removal.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island
+Bot2.Battlefield = Island
+Bot2.Hand.Count = 7
