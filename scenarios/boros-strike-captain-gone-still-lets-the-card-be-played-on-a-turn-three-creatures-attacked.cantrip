@@ -1,0 +1,58 @@
+# Boros Strike-Captain exiles an Island on turn 3, Bot1 does not play it, and Bot2 kills the Captain with Lightning Bolt. "During any turn
+# you attacked with three or more creatures" is asked each turn: on turn 5 Bot1 may not play the Island before combat, nor after
+# attacking with two Memnites; on turn 7 not before combat, but after attacking with three it may (rulings 2024-02-02).
+# Damage 5 + 2 + 3 = 10, Bot2 20 -> 10.
+
+[Bot1 Deck]
+Boros Strike-Captain
+Black Lotus
+Memnite x3
+Plains x3
+Island
+Plains x10
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boros Strike-Captain.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Boros Strike-Captain > Bot2; Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Island
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Boros Strike-Captain)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Boros Strike-Captain; Black Lotus
+[T5 Bot1.Main1]
+! Bot1.Exile.Island.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+[T5 Bot1.Main2]
+! Bot1.Exile.Island.Play
+[T7 Bot1.Main1]
+! Bot1.Exile.Island.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2; Memnite#3 > Bot2)
+[T7 Bot1.Main2]
+Bot1.Exile.Island.Play
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Island.Tapped = false
+Bot2.Life = 10

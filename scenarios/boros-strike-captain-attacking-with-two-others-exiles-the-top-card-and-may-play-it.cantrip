@@ -1,0 +1,36 @@
+# Boros Strike-Captain ({1}{R/W}{R/W}, 3/3): turn 3 it attacks with two Memnites. Its ability exiles the top card of Bot1's library, an
+# Island, and leaves Bot2's alone. Three creatures attacked this turn, so Bot1 plays the Island after combat. Damage 3 + 1 + 1 = 5.
+
+[Bot1 Deck]
+Boros Strike-Captain
+Black Lotus
+Memnite x3
+Plains x3
+Island
+Plains x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boros Strike-Captain.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Boros Strike-Captain > Bot2; Memnite#1 > Bot2; Memnite#2 > Bot2)
+? Exile.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Exile = Island
+[T3 Bot1.Main2]
+Bot1.Exile.Island.Play
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Island.Tapped = false
+Bot2.Life = 15
