@@ -1,0 +1,74 @@
+# Akki Raider sees "a land ... put into a graveyard from the battlefield". Two Islands discarded to Faithless Looting come from the
+# hand, and Memnite, dying to Lightning Bolt, is no land: neither triggers it (CR 603.6c). On turn 3 Strip Mine is sacrificed (+1/+0)
+# and destroys Bot1's Mountain (+1/+0): 4/1. On turn 4 it is 2/1 again (CR 514.2).
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Black Lotus
+Akki Raider
+Faithless Looting
+Lightning Bolt
+Memnite
+Island
+Island
+Strip Mine
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Akki Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+? Stack.Count = 0
+? Bot1.Battlefield.Akki Raider.Power = 2
+? Bot1.Battlefield.Akki Raider.Toughness = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Akki Raider.Power = 2
+? Bot1.Battlefield.Akki Raider.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Mountain; Ability: Destroy target land)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Akki Raider.Power = 3
+? Bot1.Battlefield.Akki Raider.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Akki Raider.Power = 4
+? Bot1.Battlefield.Akki Raider.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Akki Raider.Power = 2
+? Bot1.Battlefield.Akki Raider.Toughness = 1
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Akki Raider.Power = 2
+Bot1.Battlefield.Akki Raider.Toughness = 1
