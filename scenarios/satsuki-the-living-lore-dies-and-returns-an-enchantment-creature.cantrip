@@ -1,0 +1,51 @@
+# Satsuki, the Living Lore (dies, first mode: "Return target Saga or enchantment creature you control to its owner's
+# hand."): Bot1 has Song of Freyalise (a Saga), Eidolon of Philosophy (an enchantment creature), Seal of Fire (an
+# enchantment) and Mox Sapphire. When Satsuki dies on turn 4, the Seal and the Mox can't be chosen; the Eidolon is, and
+# returns.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Mountain
+Satsuki, the Living Lore
+Song of Freyalise
+Eidolon of Philosophy
+Seal of Fire
+Swamp x8
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Satsuki, the Living Lore.Cast
+Bot1.Hand.Song of Freyalise.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eidolon of Philosophy.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Seal of Fire.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Satsuki, the Living Lore)
+Bot1.Modes(1)
+! Bot1.Target(Seal of Fire)
+! Bot1.Target(Mox Sapphire)
+Bot1.Target(Eidolon of Philosophy)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Hand = Eidolon of Philosophy
+Bot1.Battlefield = Mountain; Mox Sapphire; Seal of Fire; Song of Freyalise
+Bot1.Graveyard = Satsuki, the Living Lore; Black Lotus; Black Lotus
