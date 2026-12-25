@@ -1,0 +1,58 @@
+# Hidden Predators in a game of three: Bot3 (not the next player) controls the power-5 creature, Savannah Lions pumped by Giant
+# Growth on turn 6. Hidden Predators becomes a 4/4 Beast. Bot2, the other opponent, controls nothing and is left alone.
+
+[Bot1 Deck]
+Forest
+Hidden Predators
+Forest x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Plains
+Savannah Lions
+Forest
+Giant Growth
+Plains x10
+Forest x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Predators.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Hand.Savannah Lions.Cast
+Bot3.Battlefield.Plains.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot3.Main1]
+? Bot1.Battlefield.Hidden Predators.Types = Enchantment
+Bot3.Hand.Forest.Play
+Bot3.Hand.Giant Growth.Cast(Bot3.Battlefield.Savannah Lions)
+Bot3.Battlefield.Forest.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Hidden Predators.Types = Creature
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Predators.Types = Creature
+Bot1.Battlefield.Hidden Predators.Power = 4
+Bot1.Battlefield.Hidden Predators.Subtypes = Beast
+Bot2.Battlefield.Count = 0

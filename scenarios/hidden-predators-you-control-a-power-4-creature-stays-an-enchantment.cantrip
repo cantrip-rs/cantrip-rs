@@ -1,0 +1,50 @@
+# Hidden Predators: "When an opponent controls a creature with power 4 or greater, if this permanent is an enchantment, it becomes a
+# 4/4 Beast creature." Bot1 (the controller) pumps its own Llanowar Elves to 4/4 on turn 5. Bot2 controls no creature, so the trigger
+# never has an opponent's creature to look at and Hidden Predators stays an enchantment (CR 603.8, 109.5).
+
+[Bot1 Deck]
+Forest
+Hidden Predators
+Llanowar Elves
+Giant Growth
+Forest x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Predators.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 4
+? Bot1.Battlefield.Hidden Predators.Types = Enchantment
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Predators.Types = Enchantment
