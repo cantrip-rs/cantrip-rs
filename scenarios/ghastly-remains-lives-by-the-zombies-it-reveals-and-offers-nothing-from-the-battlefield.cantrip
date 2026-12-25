@@ -1,0 +1,35 @@
+# Ghastly Remains ({B}{B}{B} 0/0, amplify 1), paid with exactly Black Lotus, enters with a +1/+1 counter for each of two Zombie cards revealed, so it is never
+# a 0/0 on the battlefield (CR 614.12) and lives. At Bot1's upkeep it is no card in the graveyard, so nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Ghastly Remains
+Diregraf Ghoul
+Dread Wanderer
+Goblin Piker
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ghastly Remains.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Goblin Piker)
+Bot1.Choose(Diregraf Ghoul; Dread Wanderer)
+? Bot1.Battlefield.Ghastly Remains.Counters.PlusOnePlusOne = 2
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ghastly Remains.Power = 2
+Bot1.Battlefield.Ghastly Remains.Toughness = 2

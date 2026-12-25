@@ -1,0 +1,32 @@
+# The counters amplify gives are put on it as it enters (CR 614.1c, 122.6), so Hardened Scales' "that many plus one" applies to them once: two Zombie cards
+# revealed, three +1/+1 counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Hardened Scales
+Ghastly Remains
+Diregraf Ghoul
+Dread Wanderer
+Island
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ghastly Remains.Cast
+Bot1.Choose(Diregraf Ghoul; Dread Wanderer)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Ghastly Remains.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Ghastly Remains.Power = 3

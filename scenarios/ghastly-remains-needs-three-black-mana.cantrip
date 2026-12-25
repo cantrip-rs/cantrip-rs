@@ -1,0 +1,35 @@
+# {R}{R}{R}{B}{B} does not cast Ghastly Remains ({B}{B}{B}). With a third Mox Jet's {B} as well it is cast; Bot1 reveals none, and it dies as a 0/0 (CR 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Ruby
+Ghastly Remains
+Island
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+! Bot1.Hand.Ghastly Remains.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Ghastly Remains.Cast
+Bot1.Choose()
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Ghastly Remains; Black Lotus

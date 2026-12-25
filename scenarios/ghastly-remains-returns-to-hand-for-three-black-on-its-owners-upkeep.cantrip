@@ -1,0 +1,55 @@
+# With nothing to reveal Ghastly Remains enters a 0/0 and dies (CR 704.5f). On Bot2's upkeep nothing triggers. On Bot1's upkeep of turn 3 Bot1 declines to pay
+# and it stays in the graveyard; on that of turn 5 {B}{B} is not enough, and Bot1 pays {B}{B}{B} with three Mox Jets, and it returns to the hand.
+
+[Bot1 Deck]
+Black Lotus
+Ghastly Remains
+Mox Jet
+Mox Jet
+Mox Jet
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ghastly Remains.Cast
+Bot1.Choose()
+? Bot1.Graveyard = Ghastly Remains; Black Lotus
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Mana = {B}{B}{B}
+? Bot1.Graveyard = Ghastly Remains; Black Lotus
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.PayCost
+? Bot1.Mana =
+? Bot1.Graveyard = Black Lotus
+? Bot1.Hand = Ghastly Remains; Island; Island; Island
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Black Lotus
