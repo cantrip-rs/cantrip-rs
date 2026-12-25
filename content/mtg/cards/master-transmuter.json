@@ -1,0 +1,8 @@
+{
+  "name": "Master Transmuter",
+  "manaCost": "{3}{U}",
+  "type": "Artifact Creature — Human Artificer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{U}, {T}, Return an artifact you control to its owner's hand: You may put an artifact card from your hand onto the battlefield."
+}
