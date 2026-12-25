@@ -1,0 +1,56 @@
+# Ghost of Ramirez DePietro ({2}{U}, 2/3) is cast on turn 1 with Black Lotus's blue. On turn 5 it attacks, and Bot2's Grizzly Bears (toughness 2,
+# not 3 or greater) may block it: they do, so no combat damage reaches Bot2 (stays at 20), no trigger happens, and the Bears die to its 2 power
+# (Ghost, 2/3, survives the 2 damage).
+
+[Bot1 Deck]
+Black Lotus
+Ghost of Ramirez DePietro
+Island
+Swamp
+Island x10
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ghost of Ramirez DePietro.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Ghost of Ramirez DePietro > Bot2)
+Bot2.Block(Grizzly Bears > Ghost of Ramirez DePietro)
+? Combat.Blocks = Grizzly Bears > Ghost of Ramirez DePietro
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears
