@@ -1,0 +1,8 @@
+{
+  "name": "Wave Elemental",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{U}, {T}, Sacrifice this creature: Tap up to three target creatures without flying."
+}
