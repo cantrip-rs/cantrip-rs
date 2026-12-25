@@ -1,0 +1,6 @@
+{
+  "name": "Bloodscent",
+  "manaCost": "{3}{G}",
+  "type": "Instant",
+  "oracleText": "All creatures able to block target creature this turn do so."
+}
