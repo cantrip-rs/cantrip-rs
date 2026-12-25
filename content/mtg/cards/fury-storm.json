@@ -1,0 +1,6 @@
+{
+  "name": "Fury Storm",
+  "manaCost": "{2}{R}{R}",
+  "type": "Instant",
+  "oracleText": "When you cast this spell, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.\nCopy target instant or sorcery spell. You may choose new targets for the copy."
+}
