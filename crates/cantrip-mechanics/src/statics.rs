@@ -704,6 +704,16 @@ pub fn you_control_a<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker) -> bool {
     q.permanents_of(asker.controller).into_iter().any(|id| q.chars(id).has_subtype(word))
 }
 
+/// "When you control no artifacts, sacrifice this creature" and "When you control no other creatures, sacrifice this creature"
+/// (CR 603.8, 109.5): the state trigger's condition. The controller controls no permanent of card type `TYPE` (`CardType as u8`);
+/// with `OTHER`, the source itself is left out (judged by its id, not by counting). Covetous Dragon ("artifacts"),
+/// Tethered Griffin ("enchantments") and Serendib Djinn ("lands") print it without "other"; Synod Centurion ("other artifacts") and
+/// Emperor Crocodile ("other creatures") with it.
+pub fn you_control_no_card_type<const TYPE: u8, const OTHER: bool>(q: &dyn Query, asker: &Asker) -> bool {
+    let kind = CardType::ALL.into_iter().find(|&t| t as u8 == TYPE).expect("a card type's number");
+    !q.permanents_of(asker.controller).into_iter().any(|id| (!OTHER || id != asker.source) && q.chars(id).is(kind))
+}
+
 /// "... can't be countered" (CR 101.2, layer 6) as the `StaticDef::apply` of a static ability that covers spells on the
 /// stack (declared `everywhere`). Hexing Squelcher ("Spells you control") and Frenzied Baloth ("Creature spells you
 /// control") print it.

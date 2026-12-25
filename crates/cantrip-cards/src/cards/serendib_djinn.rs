@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, sacrifice_chosen, triggers};
+use cantrip_mechanics::{effects, sacrifice_chosen, statics, triggers};
 use cantrip_oracle as oracle;
 
 /// "At the beginning of your upkeep, sacrifice a land. If you sacrifice an Island this way, this creature deals 3 damage to you." (CR 608.2, 120.3, 701.21a).
@@ -19,13 +19,6 @@ fn sacrifice_land_if_sacrifice_island(
     Ok(())
 }
 
-/// "When you control no lands, sacrifice this creature." (CR 603.8).
-fn sacrifice_creature_state(q: &dyn Query, asker: &Asker) -> bool {
-    !q.state().battlefield().iter().copied().any(|id| {
-        q.controller(id) == asker.controller && q.chars(id).is(CardType::Land)
-    })
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -34,7 +27,7 @@ pub static CARD: CardDef = CardDef {
             "At the beginning of your upkeep, sacrifice a land. If you sacrifice an Island this way, this creature deals 3 damage to you.",
         ),
         state_triggered(
-            sacrifice_creature_state,
+            statics::you_control_no_card_type::<{ CardType::Land as u8 }, false>,
             effects::sacrifice_self,
             "When you control no lands, sacrifice this creature.",
         ),
