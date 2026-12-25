@@ -1,0 +1,37 @@
+# War Oracle (3/3, lifelink) is blocked by Bot2's Memnite on turn 3: Oracle deals its 3 damage to the Memnite, and lifelink gains
+# Bot1 3 life. Bot2 takes nothing, and Oracle is not renowned.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+War Oracle
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.War Oracle.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(War Oracle > Bot2)
+Bot2.Block(Memnite > War Oracle)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.War Oracle.Renowned = (absent)
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot2.Graveyard = Memnite

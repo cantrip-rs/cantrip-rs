@@ -1,0 +1,11 @@
+{
+  "name": "War Oracle",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)",
+  "keywords": [
+    "Lifelink"
+  ]
+}
