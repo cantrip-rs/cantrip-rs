@@ -1,0 +1,64 @@
+# Ori, Plate Stacker: "destroy all artifacts and enchantments your opponents control. You gain 1 life for each permanent
+# destroyed this way." Bot2 has Mox Emerald and Ornithopter (turn 2), and Blood Moon, an enchantment, paid with three lands
+# (turn 6). When Ori enters on turn 7 all three die and Bot1 gains 3 life (20 to 23). Bot1's own Moxen are artifacts Bot1
+# controls, so they stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ori, Plate Stacker
+Plains
+Island x13
+
+[Bot2 Deck]
+Mox Emerald
+Ornithopter
+Mountain
+Blood Moon
+Forest
+Island
+Island
+Mountain
+Mountain
+Island x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Blood Moon.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Forest.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot2.Battlefield = Blood Moon; Forest; Mox Emerald; Mountain; Mountain; Ornithopter
+? Bot1.Life = 20
+Bot1.Hand.Ori, Plate Stacker.Cast
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot1.Life = 23
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ori, Plate Stacker
+Bot1.Graveyard = Black Lotus
+Bot2.Life = 20
+Bot2.Battlefield = Forest; Mountain; Mountain
+Bot2.Graveyard = Blood Moon; Ornithopter; Mox Emerald

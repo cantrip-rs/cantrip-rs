@@ -1,0 +1,8 @@
+{
+  "name": "Ori, Plate Stacker",
+  "manaCost": "{5}{W}{W}",
+  "type": "Legendary Creature — Dwarf Bard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When Ori enters, destroy all artifacts and enchantments your opponents control. You gain 1 life for each permanent destroyed this way."
+}
