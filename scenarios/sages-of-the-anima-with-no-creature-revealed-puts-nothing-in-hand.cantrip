@@ -1,0 +1,35 @@
+# Sages of the Anima replaces Bot1's turn-3 draw by revealing the top three cards (Lightning Bolt, Plains, Island): none is a
+# creature, so none goes to hand, and all three go to the bottom in the order named (CR 401.4). Grizzly Bears, the fourth card,
+# stays on top of the library and Bot1's hand stays at three cards.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sages of the Anima
+Island
+Forest
+Swamp
+Mountain
+Lightning Bolt
+Plains
+Island
+Grizzly Bears
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sages of the Anima.Cast
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot1.Arrange(Island; Lightning Bolt; Plains)
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library = Grizzly Bears; Island; Lightning Bolt; Plains

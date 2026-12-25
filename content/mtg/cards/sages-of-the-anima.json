@@ -1,0 +1,8 @@
+{
+  "name": "Sages of the Anima",
+  "manaCost": "{3}{G}{U}",
+  "type": "Creature — Elf Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "If you would draw a card, instead reveal the top three cards of your library. Put all creature cards revealed this way into your hand and the rest on the bottom of your library in any order."
+}
