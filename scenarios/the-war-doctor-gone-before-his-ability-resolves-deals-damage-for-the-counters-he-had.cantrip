@@ -1,0 +1,69 @@
+# The War Doctor attacks with one time counter, for the Memnite of Bot2 that Slip Out the Back phased out. Bot2 answers his
+# ability with Swords to Plowshares on him: he deals 1 damage to Bot2, the number of time counters he had as he left (CR
+# 608.2h, 113.7a).
+
+[Bot1 Deck]
+Gleemox x4
+The War Doctor
+Slip Out the Back
+Island x15
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.The War Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Slip Out the Back.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The War Doctor.Counters.Time = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The War Doctor > Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(The War Doctor)
+Bot2.Pass
+Bot1.Pass
+? Exile = The War Doctor
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Life = 23
