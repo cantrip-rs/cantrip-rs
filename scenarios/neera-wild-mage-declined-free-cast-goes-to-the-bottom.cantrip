@@ -1,0 +1,46 @@
+# Neera puts the Memnite spell on the bottom of the library and Bot1 reveals Forest and Ornithopter, then declines to cast the
+# Ornithopter: both go to the bottom, under the Mountain, and neither the hand nor the battlefield has them. Only the five
+# Islands and the Mountain are left above.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Neera, Wild Mage
+Memnite
+Island
+Island
+Island
+Island
+Forest
+Ornithopter
+Mountain
+Plains
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Neera, Wild Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose()
+? Stack.Count = 0
+? Bot1.Library.Top = Mountain
+
+[Expect]
+Bot1.Library.Count = 5
+Bot1.Library.Top = Mountain
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Battlefield = Neera, Wild Mage
+Bot1.Graveyard = Black Lotus; Black Lotus
