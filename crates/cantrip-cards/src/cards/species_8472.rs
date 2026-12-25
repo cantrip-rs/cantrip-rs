@@ -1,17 +1,12 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::effects;
+use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
 /// "This creature can't be blocked by artifact creatures" (CR 509.1b, 604.1): a blocker that is an artifact creature may
 /// not be declared against it. The rule is the source's own, so it is `block_rules`.
 fn cant_be_blocked_by_artifact_creatures(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
     !(attacker == source && q.chars(blocker).is(CardType::Artifact) && q.chars(blocker).is(CardType::Creature))
-}
-
-/// The static ability names this creature alone (CR 604.1, 201.5).
-fn itself(_: &dyn LayerQuery, source: ObjectId, subject: ObjectId) -> bool {
-    source == subject
 }
 
 /// "This creature can't be the target of abilities from artifact sources your opponents control" (CR 702.18a by way of
@@ -32,7 +27,7 @@ pub static CARD: CardDef = CardDef {
     block_rules: &[cant_be_blocked_by_artifact_creatures],
     targeting_rules: &[TargetingRule {
         kind: TargetingRuleKind::Forbid(cant_be_targeted_by_an_opponents_artifact_ability),
-        applies: itself,
+        applies: targets::is_rule_source,
     }],
     ..oracle::SPECIES_8472
 };
