@@ -1,0 +1,6 @@
+{
+  "name": "Motion Sickness",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.\nWhenever you visit an Attraction, you may attach this Aura to target tapped creature."
+}
