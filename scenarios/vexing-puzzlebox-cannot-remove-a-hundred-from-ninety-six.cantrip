@@ -1,0 +1,50 @@
+# 20 and 4 under two Doubling Seasons are 96 counters: the last ability can't be activated.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Doubling Season
+Vexing Puzzlebox
+Doubling Season
+Island
+Island
+Mind Stone
+Darksteel Colossus
+Shock
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20; 4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vexing Puzzlebox.Cast(Spend: G, G, G)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot1.Battlefield.Vexing Puzzlebox.Activate(Color: Red)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = 80
+Bot1.Battlefield.Vexing Puzzlebox.Activate(Color: Red)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = 96
+! Bot1.Battlefield.Vexing Puzzlebox.Activate(Ability: Remove 100 charge counters; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = 96

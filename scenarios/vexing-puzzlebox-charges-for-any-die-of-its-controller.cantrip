@@ -1,0 +1,34 @@
+# A Component Pouch's 5 puts 5 counters on it; Bot2's Pouch, rolling 9, puts none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vexing Puzzlebox
+Component Pouch
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Component Pouch
+Island x12
+
+[Dice]
+5; 9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vexing Puzzlebox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Component Pouch.Cast
+Bot2.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+[Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = 5
