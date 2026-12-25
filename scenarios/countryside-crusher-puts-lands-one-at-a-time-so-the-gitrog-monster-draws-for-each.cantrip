@@ -1,0 +1,58 @@
+# Countryside Crusher puts the lands it reveals into the graveyard one at a time ("repeat this process", CR 608.2c): Mountain,
+# then Forest. The Gitrog Monster ("one or more land cards", CR 603.2c) triggers for each of them, as the Crusher does: four
+# triggers above The Gitrog Monster's own upkeep trigger. Mox Ruby stays on top.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Countryside Crusher
+The Gitrog Monster
+Island
+Plains
+Gleemox
+Mountain
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Countryside Crusher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Gitrog Monster.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Triggers(The Gitrog Monster; Countryside Crusher)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Forest; Mountain
+Bot1.Triggers(Countryside Crusher; Countryside Crusher; The Gitrog Monster; The Gitrog Monster)
+? Stack.Count = 5
+
+[Expect]
+Bot2.Life = 20

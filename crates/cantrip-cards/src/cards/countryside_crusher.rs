@@ -1,14 +1,20 @@
 use cantrip_api::*;
-use cantrip_mechanics::library::reveal_until;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{effects, top_of_library, triggers};
 use cantrip_oracle as oracle;
 
 /// "At the beginning of your upkeep, reveal the top card of your library. If it's a land card, put it into your graveyard and
-/// repeat this process." (CR 701.20a.) The cards are revealed down to the first nonland card, which stays on top; the lands
-/// revealed above it all go to the graveyard, each one a card put there (CR 400.3). A library with only lands is emptied.
+/// repeat this process." (CR 701.20a, 608.2c.) One card at a time: each land is in the graveyard before the next card is
+/// revealed, so "one or more land cards" triggers for each of them (CR 603.2c). The first nonland card stays on top; a library
+/// with only lands is emptied.
 fn reveal_lands_into_your_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let (_nonland, lands) = reveal_until(g, item.controller, &|q, card| !q.chars(card).is(CardType::Land));
-    g.put_into_graveyard(&lands);
+    let you = item.controller;
+    while let Some(&top) = top_of_library(g, you, 1).first() {
+        g.reveal(you, &[top]);
+        if !g.chars(top).is(CardType::Land) {
+            break;
+        }
+        g.put_into_graveyard(&[top]);
+    }
     Ok(())
 }
 
