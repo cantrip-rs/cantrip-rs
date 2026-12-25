@@ -1,0 +1,53 @@
+# Angelic Blessing ({2}{W}): the target may be any creature, an opponent's too. With three mana sources but no white mana it
+# cannot be cast (CR 601.2h); with a Plains it can, for exactly its cost. A land and a noncreature artifact are refused as targets
+# (CR 601.2c). Bot2's Phyrexian Walker (0/3) is 3/6 with flying this turn, Bot1's Memnite stays 1/1, and on turn 4 the Walker is
+# 0/3 without a keyword again (CR 514.2).
+
+[Bot1 Deck]
+Memnite
+Angelic Blessing
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Plains
+Forest
+Forest
+Forest
+Forest x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Angelic Blessing.Cast(Bot2.Battlefield.Phyrexian Walker; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Angelic Blessing.Cast(Bot1.Battlefield.Plains)
+! Bot1.Hand.Angelic Blessing.Cast(Bot1.Battlefield.Mox Emerald)
+Bot1.Hand.Angelic Blessing.Cast(Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = 3
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 6
+? Bot2.Battlefield.Phyrexian Walker.Keywords = Flying
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Phyrexian Walker.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Angelic Blessing
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
