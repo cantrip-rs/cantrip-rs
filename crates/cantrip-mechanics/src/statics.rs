@@ -1144,6 +1144,23 @@ pub fn opponents_cant_cast_spells_during_your_turn(q: &dyn Query, asker: &Asker,
     !(q.state().turn.active == asker.controller && caster != asker.controller)
 }
 
+/// "Players can't play lands" (CR 101.2, 305.1) as a `CardDef::land_play_rules` entry: any player, any land, from anywhere and
+/// whatever allows the play. A land put onto the battlefield is not played (the ruling). Worms of the Earth and Territorial Dispute
+/// print it.
+pub fn no_one_may_play_lands(_: &dyn Query, _: &Asker, _: PlayerId, _: ObjectId, _: CardId) -> bool {
+    false
+}
+
+/// "If an opponent would begin an extra turn, that player skips that turn instead" (CR 614.10, 500.7) as a `CardDef::turn_begin`
+/// entry: a turn an effect created, of an opponent of the source's controller as it would begin. The turn never begins, and nothing is
+/// used up: the next extra turn that opponent would begin is skipped too. Trouble in Pairs and Stranglehold print it.
+pub const OPPONENTS_SKIP_EXTRA_TURNS: TurnBeginRule = TurnBeginRule {
+    applies: |q, asker, turn| turn.extra && q.state().opponents(asker.controller).any(|o| o == turn.player),
+    on_skip: None,
+    question: None,
+    hint: "you skip this extra turn",
+};
+
 /// "Players can't gain life" (CR 119.7) as a `CardDef::cant_gain_life` entry: every player, its controller included, while
 /// the permanent is on the battlefield. Sunspine Lynx, Giant Cindermaw, Rampaging Ferocidon, Leyline of Punishment, Everlasting
 /// Torment and Havoc Festival print it.
@@ -1392,6 +1409,21 @@ pub fn instant_or_sorcery_spell_you_cast(view: &dyn LayerQuery, source: ObjectId
 /// land card name) and Sorcerous Spyglass (any card name) print it.
 pub fn chosen_name_activations_barred(q: &dyn Query, asker: &Asker, _: PlayerId, source: ObjectId, def: &ActivatedDef) -> bool {
     def.is_mana_ability() || !q.state().chosen_card(q.linked_to(asker)).is_some_and(|name| crate::library::object_has_name(q, source, name))
+}
+
+/// The spell's name, as it would be cast, is the name of a card exiled with the ability's source (CR 201.2a, 607.2a), judged as the
+/// card is in exile (a split card has both names, CR 709.4b). Nothing exiled, nothing named. Exclusion Ritual and Circu, Dimir
+/// Lobotomist name exiled cards this way.
+pub fn spell_named_as_a_card_exiled_with(q: &dyn Query, asker: &Asker, spell: ObjectId) -> bool {
+    let name = q.chars(spell).name;
+    q.exiled_with(q.linked_to(asker)).iter().any(|&card| crate::library::object_names(q, card).contains(&name))
+}
+
+/// "Your opponents can't cast spells with the same name as [a card exiled with this]" (CR 101.2, 601.3, 607.2a) as a
+/// `CardDef::spell_rules` entry: only the controller's opponents are stopped, whoever owned the card, and the spell is judged by
+/// its name as it would be cast. Circu, Dimir Lobotomist prints it.
+pub fn opponents_cant_cast_spells_named_as_exiled_card(q: &dyn Query, asker: &Asker, player: PlayerId, spell: ObjectId) -> bool {
+    !q.state().opponents(asker.controller).any(|p| p == player) || !spell_named_as_a_card_exiled_with(q, asker, spell)
 }
 
 /// "Has all activated abilities of [these cards]" (CR 602.1, 613.1f), a layer-6 apply: each activated ability each of

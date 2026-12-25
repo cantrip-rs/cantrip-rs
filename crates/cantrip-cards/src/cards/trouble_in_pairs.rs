@@ -1,13 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{effects, statics, triggers};
 use cantrip_oracle as oracle;
-
-/// "If an opponent would begin an extra turn, that player skips that turn instead." (CR 614.10, 500.7): a turn an effect
-/// created, of an opponent of this enchantment's controller as it would begin. The turn never begins, and nothing is used up:
-/// the next extra turn that opponent would begin is skipped too.
-fn an_opponents_extra_turn(q: &dyn Query, asker: &Asker, turn: TurnBeginning) -> bool {
-    turn.extra && q.state().opponents(asker.controller).any(|o| o == turn.player)
-}
 
 /// "Whenever an opponent attacks you with two or more creatures, draws their second card each turn, or casts their second
 /// spell each turn" (CR 603.2, 508.3e, 121.2, 601.2i): one triggered ability with three trigger events, each of which
@@ -27,6 +20,6 @@ pub static CARD: CardDef = CardDef {
         |g, item| effects::draw(g, item, 1),
         "Whenever an opponent attacks you with two or more creatures, draws their second card each turn, or casts their second spell each turn, you draw a card.",
     )],
-    turn_begin: &[TurnBeginRule { applies: an_opponents_extra_turn, on_skip: None, question: None, hint: "you skip this extra turn" }],
+    turn_begin: &[statics::OPPONENTS_SKIP_EXTRA_TURNS],
     ..oracle::TROUBLE_IN_PAIRS
 };
