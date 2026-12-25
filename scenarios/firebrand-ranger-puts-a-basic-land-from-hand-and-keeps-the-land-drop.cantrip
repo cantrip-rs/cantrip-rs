@@ -1,0 +1,41 @@
+# Firebrand Ranger: "{G}, {T}: You may put a basic land card from your hand onto the battlefield." Turn 1 Bot1 casts the Ranger
+# ({1}{R}: Mox Ruby and the Forest). On turn 3, before the land drop, Bot1 pays {G} with the Forest and taps the Ranger; the
+# Plains from hand enters untapped. The Plains is not played, so Bot1 still plays a Forest that turn (LandsPlayed goes 0 -> 1).
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Firebrand Ranger
+Plains
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Firebrand Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Firebrand Ranger.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Bot1.Battlefield.Plains.Tapped = false
+? Bot1.LandsPlayed = 0
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.LandsPlayed = 1
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Firebrand Ranger.Tapped = true
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.LandsPlayed = 1
+Bot1.Battlefield.Count = 5
