@@ -1,0 +1,36 @@
+# Formless Nurturing ({3}{G}): the manifested card gets one +1/+1 counter (CR 122.1a), and keeps it as it is turned face up (CR 708.8):
+# Llanowar Elves are 2/2.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Formless Nurturing
+Island x3
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Formless Nurturing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 3
+? Bot1.Battlefield..Toughness = 3
+? Bot1.Battlefield..Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.#1.Activate
+Bot1.Battlefield.Forest.Activate
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Power = 2
