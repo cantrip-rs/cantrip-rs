@@ -17,18 +17,11 @@ fn your_creatures_on_your_turn(q: &dyn Query, asker: &Asker, creature: ObjectId)
     your_turn(q, asker) && q.controller(creature) == asker.controller && q.chars(creature).is(CardType::Creature)
 }
 
-/// "Discard a card: Exile the top two cards of your library. You may play those cards this turn." (CR 406, 305.1, 514.2):
-/// see `library::exile_top_play_this_turn`. The discarded card is not one of "those cards" (the ruling).
-fn exile_top_two_play_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    library::exile_top_play_this_turn(g, item.controller, 2);
-    Ok(())
-}
-
 /// Harnfel, Horn of Bounty, the modal double-faced card's back face (CR 712.3b).
 pub static BACK: CardDef = CardDef {
     abilities: &[ability(
         discard_cards(1),
-        exile_top_two_play_this_turn,
+        library::exile_top_two_play_this_turn, // the discarded card is not one of "those cards" (the ruling)
         "Discard a card: Exile the top two cards of your library. You may play those cards this turn.",
     )],
     ..oracle::HARNFEL_HORN_OF_BOUNTY

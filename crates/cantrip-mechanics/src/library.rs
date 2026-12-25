@@ -1721,6 +1721,14 @@ pub fn exile_top_card_play_this_turn(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
+/// "Exile the top two cards of your library. You may play those cards this turn" as a resolving spell's or ability's whole effect:
+/// `exile_top_play_this_turn` for its controller, two cards, a land among them included (CR 305.1, 514.2). A library with fewer
+/// exiles what it has. Annie Flash, the Veteran, Bard Class, Birgi, God of Storytelling, Rob the Archives and Wild Wasteland print it.
+pub fn exile_top_two_play_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    exile_top_play_this_turn(g, item.controller, 2);
+    Ok(())
+}
+
 /// "Mill a card. You may play that card this turn" as a resolving ability's whole effect (CR 701.17, 601.3, 305.1): the card the
 /// mill put into the graveyard is the object that may be played, a land under the ordinary land-play rules, until the cleanup
 /// step (CR 514.2); with an empty library nothing is milled and nothing is granted. Tablet of Discovery and Ark of Hunger print it.
