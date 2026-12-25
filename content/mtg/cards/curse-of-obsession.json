@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Obsession",
+  "manaCost": "{4}{R}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nAt the beginning of enchanted player's draw step, that player draws two additional cards.\nAt the beginning of enchanted player's end step, that player discards their hand."
+}

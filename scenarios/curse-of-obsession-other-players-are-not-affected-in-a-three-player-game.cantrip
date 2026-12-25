@@ -1,0 +1,50 @@
+# Curse of Obsession (CR 504.1, 513.1, 303.4): the draw and end-step triggers are for the enchanted player only. Bot1 casts the Curse on Bot2
+# on turn 4. On turn 5 Bot2 (enchanted) draws two extra cards and then discards its hand at its end step. On turn 6 Bot3, who is not enchanted,
+# draws only the normal card, so Bot3 keeps its hand: 7 cards, +1 on turn 3, -1 for the Island it plays, +1 on turn 6 = 8.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Curse of Obsession
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Curse of Obsession.Cast(Bot2)
+[T4 Bot1.Main2]
+[T5 Bot2.Main1]
+? Bot2.Hand.Count = 10
+[T5 Bot2.End]
+[T6 Bot3.Main1]
+
+[Expect]
+Bot2.Hand.Count = 0
+Bot3.Hand.Count = 8
+Bot3.Life = 20
