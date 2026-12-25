@@ -1,0 +1,11 @@
+{
+  "name": "Shivan Wurm",
+  "manaCost": "{3}{R}{G}",
+  "type": "Creature — Wurm",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample\nWhen this creature enters, return a red or green creature you control to its owner's hand.",
+  "keywords": [
+    "Trample"
+  ]
+}

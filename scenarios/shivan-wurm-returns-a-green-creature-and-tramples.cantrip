@@ -1,0 +1,52 @@
+# Shivan Wurm {3}{R}{G}: "return a red or green creature you control to its owner's hand". The blue Cloud Sprite and Bot2's red Mountain
+# Goat are refused; the green Norwood Ranger returns (CR 105.2, 608.2d). On turn 5 the 0/3 Phyrexian Walker blocks the 7/7 Wurm and
+# trample deals the other 4 to Bot2 (CR 702.19b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Norwood Ranger
+Cloud Sprite
+Shivan Wurm
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mountain Goat
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Norwood Ranger.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mountain Goat.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shivan Wurm.Cast
+! Bot1.Choose()
+! Bot1.Choose(Cloud Sprite)
+! Bot1.Choose(Bot2.Battlefield.Mountain Goat)
+Bot1.Choose(Norwood Ranger)
+? Bot1.Hand.Norwood Ranger.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Shivan Wurm > Bot2)
+Bot2.Block(Phyrexian Walker > Shivan Wurm)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot1.Battlefield.Cloud Sprite.Power = 1

@@ -1,0 +1,53 @@
+# Shivan Wurm {3}{R}{G}: "When this creature enters, return a red or green creature you control to its owner's hand" (CR 603.2,
+# 608.2d); Trample (CR 702.19). Black Lotus (three red), Mox Ruby and Mox Emerald pay five on turn 3. Mountain Goat ({R}) goes
+# back to hand; Ornithopter ({0}, colorless) is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mountain Goat
+Ornithopter
+Shivan Wurm
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain Goat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shivan Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Mountain Goat)
+
+[Expect]
+Bot1.Hand.Mountain Goat.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Shivan Wurm.Power = 7
+Bot1.Battlefield.Shivan Wurm.Keywords = Trample
