@@ -1,0 +1,6 @@
+{
+  "name": "Vicious Betrayal",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, sacrifice any number of creatures.\nTarget creature gets +2/+2 until end of turn for each creature sacrificed this way."
+}
