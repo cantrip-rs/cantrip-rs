@@ -1,0 +1,38 @@
+# Bot2 counters Bitter Ordeal with its gravestorm ability still on the stack. The ability copies the spell as it last was (CR 702.69a,
+# 608.2h): one copy, for the Black Lotus, that exiles Lightning Bolt from Bot2's library. The spell itself does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Bitter Ordeal
+Swamp x18
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x6
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bitter Ordeal.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Bitter Ordeal)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Bitter Ordeal; Black Lotus
+Bot1.Search(Lightning Bolt)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Lightning Bolt
+Bot2.Shuffles = 1
