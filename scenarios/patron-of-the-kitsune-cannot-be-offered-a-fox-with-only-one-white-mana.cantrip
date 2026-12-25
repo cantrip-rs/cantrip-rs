@@ -1,0 +1,37 @@
+# Patron of the Kitsune offered Filigree Familiar still owes {1}{W}{W} (CR 702.48c, 118.7a: generic mana in the Fox's cost takes
+# only generic mana off). With one white and three blue mana on Bot2's turn 4 it can't be cast, though the total would be
+# enough.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Filigree Familiar
+Patron of the Kitsune
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Filigree Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Patron of the Kitsune.Cast(Mana: short)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Filigree Familiar.Tapped = false

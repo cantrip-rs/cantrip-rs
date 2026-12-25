@@ -1,0 +1,8 @@
+{
+  "name": "Patron of the Kitsune",
+  "manaCost": "{4}{W}{W}",
+  "type": "Legendary Creature — Spirit",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Fox offering (You may cast this spell any time you could cast an instant by sacrificing a Fox and paying the difference in mana costs between this and the sacrificed Fox. Mana cost includes color.)\nWhenever a creature attacks, you may gain 1 life."
+}
