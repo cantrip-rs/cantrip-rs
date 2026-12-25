@@ -1,0 +1,40 @@
+# Vessel of Paramnesia's ability targeting its own controller: Bot1 mills Swamp, Plains and Mountain, and then draws the card below
+# them, Forest (CR 701.17a, 608.2c). Bot2 is not milled.
+
+[Bot1 Deck]
+Gleemox x3
+Vessel of Paramnesia
+Island x3
+Swamp
+Plains
+Mountain
+Forest
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vessel of Paramnesia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Vessel of Paramnesia.Activate(Bot1)
+? Bot1.Graveyard = Vessel of Paramnesia
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+
+[Expect]
+Turn = 1
+Bot1.Hand = Forest; Island; Island; Island
+Bot1.Graveyard = Mountain; Plains; Swamp; Vessel of Paramnesia
+Bot1.Library.Count = 5
+Bot2.Library.Count = 13
+Bot2.Graveyard.Count = 0
