@@ -1,0 +1,30 @@
+# Bot2's Mox Pearl is a nonland permanent, but it is not under the Wight's controller's control. Bot1's only other permanent is a
+# Swamp (a land), so at Bot1's upkeep the intervening "if" is false and the Wight stays (CR 603.4, 109.5).
+[Bot1 Deck]
+Swamp
+Black Lotus
+Reclusive Wight
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Pearl
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Reclusive Wight.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Reclusive Wight.Power = 4
+Bot2.Battlefield.Mox Pearl.Types = Artifact

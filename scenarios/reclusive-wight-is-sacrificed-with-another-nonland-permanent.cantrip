@@ -1,0 +1,30 @@
+# Reclusive Wight cast with Swamp and three Moxen ({3}{B} from four mana sources). Bot1 keeps its Moxen, which are nonland permanents
+# other than the Wight, so the intervening "if" at its upkeep is true and the Wight is sacrificed (CR 603.4, 109.5).
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Reclusive Wight
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reclusive Wight.Cast
+? Bot1.Mana =
+[T3 Bot1.Upkeep]
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Reclusive Wight
+Bot1.Battlefield.Mox Jet.Types = Artifact

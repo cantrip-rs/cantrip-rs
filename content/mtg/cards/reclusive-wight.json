@@ -1,0 +1,8 @@
+{
+  "name": "Reclusive Wight",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie Minion",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, if you control another nonland permanent, sacrifice this creature."
+}
