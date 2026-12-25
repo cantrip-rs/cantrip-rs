@@ -1,0 +1,8 @@
+{
+  "name": "Sustaining Spirit",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Angel Spirit",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Cumulative upkeep {1}{W} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nDamage that would reduce your life total to less than 1 reduces it to 1 instead."
+}
