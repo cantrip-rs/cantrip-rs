@@ -1,0 +1,6 @@
+{
+  "name": "Overwhelming Splendor",
+  "manaCost": "{6}{W}{W}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nCreatures enchanted player controls lose all abilities and have base power and toughness 1/1.\nEnchanted player can't activate abilities that aren't mana abilities or loyalty abilities."
+}
