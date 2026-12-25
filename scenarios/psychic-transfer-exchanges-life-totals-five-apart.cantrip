@@ -1,0 +1,35 @@
+# Psychic Transfer: "If the difference between your life total and target player's life total is 5 or less, exchange life totals with that
+# player." 15 and 20 are 5 apart: Bot1 gains 5 and Bot2 loses 5 (CR 701.12c). (Six apart: psychic-transfer-does-nothing-six-apart.)
+
+[Life]
+Bot1: 15
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Psychic Transfer
+Island x14
+
+[Bot2 Deck]
+Forest x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Psychic Transfer.Cast(Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
