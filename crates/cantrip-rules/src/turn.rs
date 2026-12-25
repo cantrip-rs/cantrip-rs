@@ -1351,9 +1351,10 @@ fn attackers_to_declare(cx: &mut Cx, active: PlayerId) -> Option<(RequestKind, V
                 // CR 508.1c, 113.1a: its own ability saying it can't attack, which losing its abilities takes.
                 && !chars.has(Keyword::CantAttack)
                 // CR 508.1c: a resolved rule about an open set that says it, or those who control it, can't attack this turn
-                // (`LastingRuleKind::CantAttack`: Peace in Our Time), or during this combat phase (Bumi, Unleashed).
-                && !crate::static_rules::lasting_rules_on(cx, cx.cards(), id, LastingRuleKind::CantAttack)
-                    .any(|e| !matches!(e.duration, Duration::DuringCombatPhase(phase) if phase != cx.s().turn.phase_id))
+                // (`LastingRuleKind::CantAttack`: Peace in Our Time), or during this combat phase (Bumi, Unleashed), or that
+                // only creatures it names can (Last Night Together).
+                && crate::static_rules::lasting_rules_on(cx, cx.cards(), id, LastingRuleKind::CantAttack).next().is_none()
+                && !crate::static_rules::only_others_can_attack(cx, cx.cards(), id)
                 && (!summoning_sick(cx.cards(), cx.s(), &cx.g.log, id)
                     || !attack_haste.get_or_init(|| crate::static_rules::attack_haste_sources(cx)).is_empty())
                 // CR 702.3b: defender, unless an effect or a static ability lets it attack something as though it didn't
