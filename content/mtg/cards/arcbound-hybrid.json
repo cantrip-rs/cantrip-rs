@@ -1,0 +1,11 @@
+{
+  "name": "Arcbound Hybrid",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Beast",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Haste\nModular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "keywords": [
+    "Haste"
+  ]
+}
