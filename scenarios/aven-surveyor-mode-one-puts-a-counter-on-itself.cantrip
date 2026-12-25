@@ -1,0 +1,43 @@
+# Aven Surveyor ({3}{U}{U}, 2/2 flying, "When this creature enters, choose one — • Put a +1/+1 counter on this creature."):
+# Bot1 plays an Island and casts Black Lotus on turn 1; on turn 3 Bot1 plays a second Island, makes UUU from the Lotus and
+# casts the Surveyor with two Islands. Choosing the first mode makes it 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Aven Surveyor
+Island
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aven Surveyor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Aven Surveyor.Power = 3
+Bot1.Battlefield.Aven Surveyor.Toughness = 3
+Bot1.Battlefield.Aven Surveyor.Keywords = Flying

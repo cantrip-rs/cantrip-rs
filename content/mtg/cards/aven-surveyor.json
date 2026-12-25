@@ -1,0 +1,11 @@
+{
+  "name": "Aven Surveyor",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Bird Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, choose one —\n• Put a +1/+1 counter on this creature.\n• Return target creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
