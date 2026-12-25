@@ -1,0 +1,47 @@
+# Taunting Challenge: "All creatures able to block target creature this turn do so." Bot1's Memnite (1/1) attacks, and Bot2's Phyrexian Walker and Ornithopter are both
+# able to block it, so each alone is refused (CR 509.1c) and both block: the Memnite takes no damage and Bot2 stays at 20.
+# Forest is untapped for the second green pip and Mox Jet pays the generic, so the pool is exactly {1}{G}{G}.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Memnite
+Taunting Challenge
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Taunting Challenge.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Taunting Challenge.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Memnite)
+! Bot2.Block(Ornithopter > Memnite)
+Bot2.Block(Phyrexian Walker > Memnite; Ornithopter > Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20

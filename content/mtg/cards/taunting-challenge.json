@@ -1,0 +1,6 @@
+{
+  "name": "Taunting Challenge",
+  "manaCost": "{1}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "All creatures able to block target creature this turn do so."
+}
