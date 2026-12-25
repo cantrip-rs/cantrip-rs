@@ -1,0 +1,35 @@
+# Garruk's Harbinger (4/3) attacks Bot2's Liliana of the Veil (loyalty 3) on turn 3 and deals 4 combat damage to her. "To a player or
+# planeswalker": Bot1 looks at the top four cards, Island, Island, Island, Memnite, and takes the Memnite, the fourth. Bot2 loses no life.
+
+[Bot1 Deck]
+Black Lotus
+Garruk's Harbinger
+Island x9
+Memnite
+Island x9
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Garruk's Harbinger.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+
+[T3 Bot1.Main1]
+Bot1.Attack(Garruk's Harbinger > Bot2.Battlefield.Liliana of the Veil)
+Bot1.Choose(Memnite)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Liliana of the Veil = (absent)
+Bot1.Revealed = Memnite

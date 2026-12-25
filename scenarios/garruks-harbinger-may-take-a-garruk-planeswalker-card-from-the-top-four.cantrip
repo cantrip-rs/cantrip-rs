@@ -1,0 +1,42 @@
+# Garruk's Harbinger hits Bot2 for 4 on T3, so Bot1 looks at the top four cards of its library: Island, Garruk, Curse Breaker, Island,
+# Island. A Garruk planeswalker card is one of the cards the Harbinger may take, so Bot1 reveals Garruk, Curse Breaker and puts it into
+# hand. Bot2 takes 4 (Life 16).
+
+[Bot1 Deck]
+Black Lotus
+Garruk's Harbinger
+Island x6
+Garruk, Curse Breaker
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Garruk's Harbinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Garruk's Harbinger > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Garruk, Curse Breaker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Revealed = Garruk, Curse Breaker
