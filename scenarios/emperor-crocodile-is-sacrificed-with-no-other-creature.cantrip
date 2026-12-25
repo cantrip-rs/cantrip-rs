@@ -1,0 +1,33 @@
+# Emperor Crocodile is itself a creature, but "other" leaves it out: with no other creature under its controller's control
+# it is sacrificed as it enters. Bot2's Llanowar Elves does not count (CR 603.8, 109.5).
+[Bot1 Deck]
+Forest x6
+Emperor Crocodile
+Forest x20
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Emperor Crocodile.Cast
+? Bot1.Mana =
+[T7 Bot1.Main2]
+[Expect]
+Bot1.Graveyard = Emperor Crocodile
+Bot2.Battlefield.Llanowar Elves.Types = Creature

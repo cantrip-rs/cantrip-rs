@@ -1,0 +1,8 @@
+{
+  "name": "Emperor Crocodile",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Crocodile",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "When you control no other creatures, sacrifice this creature."
+}
