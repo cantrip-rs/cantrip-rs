@@ -1,0 +1,55 @@
+# Cavern Harpy's "Pay 1 life: Return this creature to its owner's hand" (CR 602.2, 118.4): an activated ability whose cost is
+# life, so no mana is spent. Bot1 has Blood Pet returned by the enters trigger on turn 3, then pays 1 life on turn 5 to return
+# the Harpy itself (20 to 19).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Blood Pet
+Ornithopter
+Cavern Harpy
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Pet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cavern Harpy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Blood Pet)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Cavern Harpy.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Hand.Cavern Harpy.Power = 2
+Bot1.Hand.Blood Pet.Power = 1

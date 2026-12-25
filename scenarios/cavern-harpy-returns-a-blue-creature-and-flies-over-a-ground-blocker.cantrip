@@ -1,0 +1,54 @@
+# Cavern Harpy {U}{B}: "return a blue or black creature you control to its owner's hand". The red Mountain Goat, the colorless Memnite
+# and Bot2's black Blood Pet are refused, as is choosing none (CR 608.2d); the blue Cloud Sprite returns. On turn 5 the Harpy flies:
+# Phyrexian Walker can block the Memnite, not the Harpy (CR 702.9b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Cloud Sprite
+Mountain Goat
+Memnite
+Cavern Harpy
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Blood Pet
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain Goat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Blood Pet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cavern Harpy.Cast
+! Bot1.Choose()
+! Bot1.Choose(Mountain Goat)
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Bot2.Battlefield.Blood Pet)
+Bot1.Choose(Cloud Sprite)
+? Bot1.Hand.Cloud Sprite.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Cavern Harpy > Bot2; Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Cavern Harpy)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield.Mountain Goat.Power = 1
+Bot2.Battlefield.Blood Pet.Power = 1
