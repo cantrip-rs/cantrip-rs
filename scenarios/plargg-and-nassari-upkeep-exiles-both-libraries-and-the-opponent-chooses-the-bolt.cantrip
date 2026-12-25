@@ -1,0 +1,55 @@
+# Plargg and Nassari, two players: at Bot1's upkeep each player exiles down to a nonland card. Bot1's library gives Forest,
+# then Lightning Bolt; Bot2's gives Shock. Bot2 is the opponent who chooses, and takes Lightning Bolt, which stays in exile.
+# Bot1 may cast up to two of the other exiled cards for nothing: the Forest is a land and cannot be cast, and the Bolt is the
+# chosen card, so only Shock is offered. Bot1 casts Shock at Bot2: Bot2 takes 2 (18), and Shock goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Plargg and Nassari
+Mountain
+Island
+Island
+Island
+Forest
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x8
+Shock
+Giant Growth
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plargg and Nassari.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Lightning Bolt)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 18
+Exile = Forest; Lightning Bolt
+Bot2.Graveyard = Shock
+Bot1.Battlefield = Mountain; Plargg and Nassari
+Bot1.Mana =

@@ -1,0 +1,54 @@
+# Plargg and Nassari, the other choice: Bot2 takes Shock out of the exile, so Lightning Bolt is the one Bot1 may cast for
+# nothing. Bot1 refuses the Shock (chosen, so not offered), then casts Bolt at Bot2: Bot2 takes 3 (17). Bolt goes to
+# Bot1's graveyard, its owner's; the Forest stays exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Plargg and Nassari
+Mountain
+Island
+Island
+Island
+Forest
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x8
+Shock
+Giant Growth
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plargg and Nassari.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock)
+! Bot1.Choose(Shock)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 17
+Exile = Forest; Shock
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard =
+Bot1.Mana =

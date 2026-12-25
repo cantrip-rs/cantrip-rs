@@ -1,0 +1,50 @@
+# Plargg and Nassari, "you may cast": Bot1 casts none. Bot2 chooses Lightning Bolt, so Shock is the spell Bot1 may cast for
+# nothing, and Bot1 declines it. Shock stays in exile, Bot2 is not hurt, and the Bolt stays there too (it was chosen).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Plargg and Nassari
+Mountain
+Island
+Island
+Island
+Forest
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x8
+Shock
+Giant Growth
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plargg and Nassari.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Lightning Bolt)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Exile = Forest; Lightning Bolt; Shock
+Bot2.Graveyard =
+Bot1.Graveyard.Count = 2
