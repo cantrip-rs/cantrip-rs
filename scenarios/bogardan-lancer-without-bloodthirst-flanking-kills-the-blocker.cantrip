@@ -1,0 +1,35 @@
+# No damage to an opponent: Bogardan Lancer is a 1/1. Ornithopter, 0/2, blocks it; flanking (the blocker gets -1/-1) makes it -1/1,
+# so the Lancer's 1 damage kills it. Without flanking the 2 toughness would have survived.
+
+[Bot1 Deck]
+Gleemox x2
+Bogardan Lancer
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Bogardan Lancer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bogardan Lancer.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bogardan Lancer > Bot2)
+Bot2.Block(Ornithopter > Bogardan Lancer)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Life = 20
+Bot1.Battlefield.Bogardan Lancer.Counters.PlusOnePlusOne = (absent)
