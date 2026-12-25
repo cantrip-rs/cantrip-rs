@@ -1,0 +1,42 @@
+# Endless Detour {G}{W}{U} (CR 401.4): Bot2's Ornithopter (a nonland permanent) is the target and Bot2 is its owner, so Bot2 chooses: it declines the top,
+# so the Ornithopter goes to the bottom of Bot2's library (15 cards: 14 after the turn-2 draw, then 15).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Endless Detour
+Island x19
+
+[Bot2 Deck]
+Ornithopter
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Endless Detour.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot2.Library.Count = 15
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Endless Detour; Black Lotus

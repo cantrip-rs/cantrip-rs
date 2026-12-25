@@ -1,0 +1,6 @@
+{
+  "name": "Endless Detour",
+  "manaCost": "{G}{W}{U}",
+  "type": "Instant",
+  "oracleText": "The owner of target spell, nonland permanent, or card in a graveyard puts it on their choice of the top or bottom of their library."
+}
