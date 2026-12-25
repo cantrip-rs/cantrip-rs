@@ -216,7 +216,7 @@ pub(super) fn cast_parts_by(
 /// Whether anything could change what casting `card` as `def` costs (CR 601.2f): a cost changer in play, one of the face's
 /// own, the commander tax (CR 903.8).
 pub(crate) fn cast_changes(advice: &Advice, card: ObjectId, def: &CardDef) -> bool {
-    advice.spell_changers() || !def.own_cost_changes.is_empty() || commander_taxed(advice.game, card)
+    advice.spell_changers() || def.changes_its_cost() || commander_taxed(advice.game, card)
 }
 
 /// The cost a way a permanent gives (`way`, CR 118.9: escape, mayhem, Iroh's flashback) has a cast of `card` its way `index`
@@ -304,6 +304,38 @@ fn commander_taxed(game: &crate::Game, card: ObjectId) -> bool {
 fn own_cost_changes(cx: &Cx, id: ObjectId) -> &'static [CostChange] {
     let obj = cx.s().obj(id);
     cx.card(cx.cards().cast_as(obj)).own_cost_changes
+}
+
+/// The change the card states of the way of its own that `id` is cast by (CR 601.2f, `WayDef::cost_change`): the way of the spell
+/// on the stack, or for a card not yet cast the way it is judged as cast by (`judged_way`); None where it is neither.
+fn way_cost_change(cx: &Cx, id: ObjectId) -> Option<CostChange> {
+    let ways = cx.card(cx.s().obj(id).card).ways;
+    // Nearly every card states none: nothing more is asked of it.
+    if ways.iter().all(|way| way.cost_change.is_none()) {
+        return None;
+    }
+    let way = match cx.s().judged_way.get() {
+        Some((card, way)) if card == id => way,
+        _ => super::payable::cast_by(cx, id),
+    };
+    ways.get(usize::from(way).checked_sub(1)?)?.cost_change
+}
+
+/// While it lives, `card` - not yet cast - is judged as cast by the way `way` (`ActionOption::index`) by what a cost change of
+/// that way alone asks (`way_cost_change`): for advice, which reckons a cast before it is made.
+pub(crate) struct JudgedWay<'a> {
+    state: &'a GameState,
+    was: Option<(ObjectId, u8)>,
+}
+
+pub(crate) fn judged_way(state: &GameState, card: ObjectId, way: u8) -> JudgedWay<'_> {
+    JudgedWay { state, was: state.judged_way.replace(Some((card, way))) }
+}
+
+impl Drop for JudgedWay<'_> {
+    fn drop(&mut self) {
+        self.state.judged_way.set(self.was);
+    }
 }
 
 pub(crate) fn change_with(
@@ -627,6 +659,8 @@ fn deltas_each(
         (Some(face), Costed::Spell(_)) => cx.card(face).own_cost_changes,
         (None, Costed::Spell(_)) => own_cost_changes(cx, id),
     };
+    // And what it states of the one way it is cast by ("this spell costs {X} less to cast this way").
+    let of_way = matches!(costed, Costed::Spell(_)).then(|| way_cost_change(cx, id)).flatten();
     // The ability's own change ("this ability costs ... less", power-up), asked for this ability alone.
     let ability_own = ability.and_then(|(a, by)| activated(cx, a).and_then(|d| d.cost_change).map(|change| (change, a, by)));
     // The cost changes resolved spells and abilities made (CR 611.2c): of spells only, as every one printed says.
@@ -647,7 +681,7 @@ fn deltas_each(
         Costed::Spell(spell) => cx.g.offered.get().filter(|&(of, _)| of == spell).map(|(_, less)| less),
         _ => None,
     };
-    if sources.is_empty() && own.is_empty() && ability_own.is_none() && !lasting && commander_tax == 0 && offered.is_none() {
+    if sources.is_empty() && own.is_empty() && of_way.is_none() && ability_own.is_none() && !lasting && commander_tax == 0 && offered.is_none() {
         return Deltas::NONE;
     }
     let view;
@@ -711,6 +745,9 @@ fn deltas_each(
         }
     };
     for change in own {
+        add(change(q, id, player, costed, targets));
+    }
+    if let Some(change) = of_way {
         add(change(q, id, player, costed, targets));
     }
     if let Some(less) = offered {

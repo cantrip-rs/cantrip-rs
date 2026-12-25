@@ -145,6 +145,11 @@ pub struct GameState {
     /// 721.3): the face's characteristics with the effects that apply to the card there, as a spell. Set only for the length
     /// of that judgment (`cantrip_rules::layers::chars_as_face`), `None` at any other time; no part of the position.
     pub judged_as: std::cell::Cell<Option<(ObjectId, CardId)>>,
+    /// The card not yet cast whose cost is being judged, with the way it would be cast by (`ActionOption::index`): what a change
+    /// of that way's cost alone is asked by (CR 601.2f, `WayDef::cost_change`), the spell on the stack having its own
+    /// (`StackItem::way`). Set only for the length of that judgment (`cantrip_rules::cast::cost::judged_way`), `None` at any
+    /// other time; no part of the position.
+    pub judged_way: std::cell::Cell<Option<(ObjectId, u8)>>,
     /// The permanent being judged as it would exist on the battlefield as it enters (CR 614.12;
     /// `cantrip_rules::ops::as_it_would_exist`): put there only for the question, it is not yet one of the permanents its
     /// controller controls for what counts them in that judgment - devotion leaves its own mana cost out (CR 700.5; the
@@ -636,6 +641,7 @@ impl GameState {
             static_sources: std::cell::RefCell::new(StaticSources::none()),
             judged_face_up: std::cell::Cell::new(None),
             judged_as: std::cell::Cell::new(None),
+            judged_way: std::cell::Cell::new(None),
             judged_entering: std::cell::Cell::new(None),
             moving_together: std::cell::RefCell::new(Vec::new()),
             settle_held: std::cell::Cell::new(0),

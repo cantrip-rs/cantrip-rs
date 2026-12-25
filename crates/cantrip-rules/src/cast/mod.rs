@@ -455,7 +455,7 @@ pub(crate) fn cast(
         || modes_after_costs
         || def.cost_of_targets.is_some()
         || !splice::onto(cx, player, spell, announced_costs(&cost, &extra_parts, &options_paid)).is_empty();
-    let targeted = !specs.is_empty() && (!cost_change_sources(cx).is_empty() || !def.own_cost_changes.is_empty() || lasting_changes(cx));
+    let targeted = !specs.is_empty() && (!cost_change_sources(cx).is_empty() || def.changes_its_cost() || lasting_changes(cx));
     let mut lessened: Vec<Lessened> = Vec::new();
     {
         let way_cost = cost;
