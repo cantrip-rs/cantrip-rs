@@ -119,6 +119,20 @@ pub fn search_for_an_instant_or_flash_card_to_hand(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// "That player loses `LIFE` life, searches their library for a card, puts it into their hand, then shuffles" (CR 119.3, 701.23) as
+/// a player's draw-step trigger's whole effect: the player whose draw step it is does all of it, the life lost first. Mornsong Aria
+/// and Maralen of the Mornsong print it (3 life each).
+pub fn lose_life_then_tutor_a_card<const LIFE: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Player(player) = item.subject else { return Ok(()) };
+    if !g.state().in_game(player) {
+        return Ok(());
+    }
+    g.lose_life(player, LIFE);
+    g.end_sentence();
+    find_to_hand(g, player, item.object, crate::select::CARD, false)?;
+    Ok(())
+}
+
 /// "Search your library for [`rule`], put it onto the battlefield [tapped], then shuffle" (CR 701.23): the permanents that
 /// arrived. The basic land fetches (`select::BASIC_LAND_CARD`) and Crop Rotation (`select::LAND_CARD`) print it.
 pub fn find_to_battlefield(g: &mut dyn Game, player: PlayerId, source: ObjectId, rule: Selection, tapped: bool) -> Result<Vec<ObjectId>, Suspend> {
@@ -1516,12 +1530,24 @@ pub fn reveal_top_all_to_hand_rest_to_bottom_in_any_order(
     count: usize,
     qualifies: &dyn Fn(&Chars) -> bool,
 ) -> Result<(), Suspend> {
-    let revealed = top_of_library(g, item.controller, count);
-    g.reveal(item.controller, &revealed);
+    player_reveals_top_all_to_hand_rest_to_bottom_in_any_order(g, item.controller, item.object, count, qualifies)
+}
+
+/// `reveal_top_all_to_hand_rest_to_bottom_in_any_order` for `player`, whose effect has the source `source`: a replacement effect
+/// has no spell or ability on the stack to name them. Sages of the Anima prints it (creature).
+pub fn player_reveals_top_all_to_hand_rest_to_bottom_in_any_order(
+    g: &mut dyn Game,
+    player: PlayerId,
+    source: ObjectId,
+    count: usize,
+    qualifies: &dyn Fn(&Chars) -> bool,
+) -> Result<(), Suspend> {
+    let revealed = top_of_library(g, player, count);
+    g.reveal(player, &revealed);
     let (taken, rest): (Vec<ObjectId>, Vec<ObjectId>) = revealed.iter().partition(|&&c| qualifies(&g.chars(c)));
     g.return_to_hand_revealed(&taken);
-    let order = ask_library_order(g, item.controller, item.object, &rest, DestinationKind::LibraryBottom)?;
-    g.arrange_library(item.controller, &[], &order);
+    let order = ask_library_order(g, player, source, &rest, DestinationKind::LibraryBottom)?;
+    g.arrange_library(player, &[], &order);
     Ok(())
 }
 

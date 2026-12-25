@@ -2,12 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, history, targets, triggers::THIS_DIES};
 use cantrip_oracle as oracle;
 
-/// "If 4 or more damage was dealt to it this turn": all the damage dealt to it this turn together, asked as it dies and again as the
-/// ability resolves (CR 603.4).
-fn four_or_more_damage_was_dealt_to_it(q: &dyn Query, asker: &Asker) -> bool {
-    history::damage_dealt_to_this_turn(q.history(), asker.source) >= 4
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         THIS_DIES,
@@ -15,6 +9,6 @@ pub static CARD: CardDef = CardDef {
         "When this creature dies, if 4 or more damage was dealt to it this turn, this creature deals 3 damage to any target.",
     )
     .targets(&[targets::ANY])
-    .condition(four_or_more_damage_was_dealt_to_it)],
+    .condition(history::this_was_dealt_at_least_this_turn::<4>)],
     ..oracle::BURNING_EYE_ZUBERA
 };

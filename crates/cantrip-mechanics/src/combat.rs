@@ -129,7 +129,8 @@ pub fn this_must_be_blocked_if_able(_: &dyn Query, source: ObjectId, attacker: O
 
 /// "All creatures able to block this creature do so" (CR 509.1c) as a `CardDef::block_requirements` entry: a requirement on every
 /// creature able to block this one as it attacks, where `this_must_be_blocked_if_able` is content with one blocker. A creature that
-/// can't block it (CR 509.1b) is required nothing, which the core judges. Golgari Decoy and Nath's Elite print it.
+/// can't block it (CR 509.1b) is required nothing, which the core judges. Golgari Decoy, Nath's Elite and Treeshaker Chimera
+/// print it.
 pub fn all_creatures_able_to_block_this_do_so(_: &dyn Query, source: ObjectId, _: ObjectId, attacker: ObjectId) -> bool {
     attacker == source
 }

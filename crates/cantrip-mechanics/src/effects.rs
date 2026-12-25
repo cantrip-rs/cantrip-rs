@@ -1911,7 +1911,21 @@ pub fn each_player_draws_a_card(g: &mut dyn Game, item: &StackItem) -> Result<()
 /// the Third Path and Joined Researchers' Secret Rendezvous print it.
 pub fn you_and_target_player_each_draw(g: &mut dyn Game, item: &StackItem, slot: usize, n: u32) {
     let Some(target) = crate::targets::player(g, item, slot) else { return };
-    let players: Vec<PlayerId> = g.state().apnap().filter(|&p| p == item.controller || p == target).collect();
+    you_and_player_each_draw(g, item.controller, target, n);
+}
+
+/// "You and target opponent each draw `N` cards" as the whole effect of a spell or ability: `you_and_target_player_each_draw` of the
+/// player in the first target slot. Loran of the Third Path, Farsight Adept and Splinter, Aging Champion (1), Commander William
+/// Riker, Love Song of Night and Day and Unification's third chapter (2) and Joined Researchers' Secret Rendezvous (3) print it.
+pub fn you_and_first_target_player_each_draw<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    you_and_target_player_each_draw(g, item, 0, N);
+    Ok(())
+}
+
+/// "You and that player each draw `n` cards" (CR 121.2c): `you` and `other`, in turn order from the active player, who may be
+/// either of them or neither. Alms Collector and Yume, Chronicler of Valor print it of a player who is no target.
+pub fn you_and_player_each_draw(g: &mut dyn Game, you: PlayerId, other: PlayerId, n: u32) {
+    let players: Vec<PlayerId> = g.state().apnap().filter(|&p| p == you || p == other).collect();
     for player in players {
         g.draw(player, n);
     }
@@ -2984,8 +2998,8 @@ pub fn each_player_shuffles_hand_into_library_then_draws(g: &mut dyn Game, _item
 }
 
 /// "Shuffle the cards from your hand into your library, then draw that many cards" (CR 608.2, 121.1): the same as
-/// `each_player_shuffles_hand_into_library_then_draws` for the ability's controller alone (Whirlpool Rider and Whirlpool
-/// Warrior's enters-the-battlefield ability print it), so an empty hand still shuffles and draws nothing.
+/// `each_player_shuffles_hand_into_library_then_draws` for the ability's controller alone (Whirlpool Rider, Whirlpool Drake
+/// and Whirlpool Warrior's enters-the-battlefield ability print it), so an empty hand still shuffles and draws nothing.
 pub fn shuffle_your_hand_into_library_then_draw_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     shuffle_hands_into_libraries_then_draw(g, &[item.controller]);
     Ok(())

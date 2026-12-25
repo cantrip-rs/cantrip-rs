@@ -7,10 +7,7 @@ use cantrip_oracle as oracle;
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         THIS_ENTERS,
-        |g, item| {
-            effects::you_and_target_player_each_draw(g, item, 0, 1);
-            Ok(())
-        },
+        effects::you_and_first_target_player_each_draw::<1>,
         "When this creature enters, you and target opponent each draw a card.",
     )
     .targets(&[targets::OPPONENT])],

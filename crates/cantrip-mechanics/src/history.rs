@@ -210,9 +210,16 @@ pub fn was_dealt_damage_this_turn(history: History<'_>, object: ObjectId) -> boo
 
 /// "[The] damage dealt to it this turn" (CR 120.2): how much damage in all `object` was dealt this turn, combat or not and whoever
 /// dealt it, as each event dealt it after prevention and replacement. The object is the one that was dealt it (CR 400.7).
-/// Tangled Colony makes that many tokens and Burning-Eye Zubera asks it against 4.
+/// Tangled Colony makes that many tokens and `this_was_dealt_at_least_this_turn` asks it against a printed number.
 pub fn damage_dealt_to_this_turn(history: History<'_>, object: ObjectId) -> u32 {
     history.damage_dealt().filter(|d| d.target == Target::Object(object)).map(|d| d.amount).sum()
+}
+
+/// "If `N` or more damage was dealt to it this turn" (CR 120.2, 603.4): `damage_dealt_to_this_turn` for the ability's own source, as
+/// the condition of a trigger, so asked as it dies and again as the ability resolves. Burning-Eye Zubera and Rushing-Tide Zubera
+/// print it for 4.
+pub fn this_was_dealt_at_least_this_turn<const N: u32>(q: &dyn Query, asker: &Asker) -> bool {
+    damage_dealt_to_this_turn(q.history(), asker.source) >= N
 }
 
 /// "[It] was dealt damage by `source` this turn" (CR 120.2): `source` dealt `object` damage this turn, combat or not. Damage that
