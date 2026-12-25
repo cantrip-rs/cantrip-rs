@@ -2033,10 +2033,11 @@ which turn a player took: "their last turn" is the last that began for them, fro
 (`cantrip_mechanics::history::last_turn_of`: Giant Turtle, Goblin Rock Sled, Halls of Mist, Tangle Kelp, Arboria, Weathered
 Sentinels).
 
-"[That player] skips their next untap step" (Yosei, Avizoa) or "their next combat phase" (Blinding Angel, Stonehorn
-Dignitary) is one `EffectKind::SkipNext` with its `SkippedPart` (`Game::skip_next`), read in `turn::begin_step` as the step,
-or the first step of the combat phase, would begin. The oldest is used up by it; a second one skips the one after (CR
-614.10a), and so does one made during a combat phase that has begun. A static "players skip their untap steps" is asked
+"[That player] skips their next untap step" (Yosei, Avizoa), "their next draw step" (Molten Firebird, Ivory Gargoyle) or
+"their next combat phase" (Blinding Angel, Stonehorn Dignitary) is one `EffectKind::SkipNext` with its `SkippedPart`
+(`Game::skip_next`), read in `turn::begin_step` as the step, or the first step of the combat phase,
+would begin. The oldest is used up by it; a second one skips the one after (CR 614.10a), and so does one made during a
+combat phase that has begun. A static "players skip their untap steps", or "you may skip that draw step instead", is asked
 first and leaves it waiting. A combat phase skipped so begins none of its steps, like one that was ended.
 
 "On your next turn" is named the same way, by the turn's number: `DelayedWhen::NextTurnStep { step, player, after }`

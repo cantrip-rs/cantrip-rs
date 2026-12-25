@@ -516,14 +516,12 @@ impl StateDump {
             }) {
                 d.set(format!("{b}.LostTo"), format!("{reason:?}"));
             }
-            // "Skips their next untap step", "skips their next combat phase" (CR 500.11, 614.10): how many still to skip.
-            let to_skip = |part| s.effects.iter().filter(|e| e.kind == EffectKind::SkipNext { player: p, part }).count();
-            let (untap_steps, combat_phases) = (to_skip(SkippedPart::UntapStep), to_skip(SkippedPart::CombatPhase));
-            if untap_steps > 0 {
-                d.set(format!("{b}.UntapStepsToSkip"), untap_steps);
-            }
-            if combat_phases > 0 {
-                d.set(format!("{b}.CombatPhasesToSkip"), combat_phases);
+            // "Skips their next untap step", "draw step", "combat phase" (CR 500.11, 614.10): how many still to skip.
+            for (part, name) in [(SkippedPart::UntapStep, "UntapStepsToSkip"), (SkippedPart::DrawStep, "DrawStepsToSkip"), (SkippedPart::CombatPhase, "CombatPhasesToSkip")] {
+                let skips = s.effects.iter().filter(|e| e.kind == EffectKind::SkipNext { player: p, part }).count();
+                if skips > 0 {
+                    d.set(format!("{b}.{name}"), skips);
+                }
             }
             d.set(format!("{b}.Energy"), player.energy());
             if player.experience() > 0 {
@@ -1290,7 +1288,7 @@ const GAME_KEYS: &[&str] = &[
 const PLAYER_KEYS: &[&str] = &[
     "Life", "Poison", "Energy", "Experience", "Rad", "Contract", "Status", "CantWin", "MayLookAtLibraryTop", "LostTo", "Mana", "ManaFrom", "LandsPlayed", "CitysBlessing",
     "Exertions", "Taps", "EnduringStory", "Speed", "Dungeon", "DungeonsCompleted", "RingTempted", "TurnsToSkip", "SkipsCombat", "ControlledBy", "NextTurnControlledBy", "Looked", "Surveilled", "DiceRolled", "Shuffles", "Searches",
-    "Sees", "Hand", "Revealed", "UntapStepsToSkip", "CombatPhasesToSkip", "Crimes", "Chose", "Library", "Library.Top", "Companion", "Sideboard", "Graveyard", "Emblems", "Emblems.MadeBy", "Emblems.ExiledWithMakers", "Command", "Commanders", "CommanderColorIdentity", "Battlefield", "PhasedOut",
+    "Sees", "Hand", "Revealed", "UntapStepsToSkip", "DrawStepsToSkip", "CombatPhasesToSkip", "Crimes", "Chose", "Library", "Library.Top", "Companion", "Sideboard", "Graveyard", "Emblems", "Emblems.MadeBy", "Emblems.ExiledWithMakers", "Command", "Commanders", "CommanderColorIdentity", "Battlefield", "PhasedOut",
 ];
 
 /// The keys the dump writes of a permanent, after `BotN.Battlefield.<name>.` (or `.PhasedOut.`), beside `Counters.<Kind>`.

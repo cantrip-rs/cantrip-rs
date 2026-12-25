@@ -701,6 +701,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
         if first_draw
             || (turn.step() == Step::Draw && skip_draw_step(cx, active)?)
             || crate::static_rules::skips_step(cx, active, turn.step())
+            || (turn.step() == Step::Draw && skips_next(cx, active, SkippedPart::DrawStep))
         {
             return Ok(Flow::Done);
         }

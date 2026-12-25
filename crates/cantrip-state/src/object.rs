@@ -2296,8 +2296,8 @@ pub enum EffectKind {
     /// apart as it is paid. It is for one spell: the first spell whose payment could not have been made without it uses it up.
     /// About the player, so it reaches spells cast later and outlives its `affected` object, which is only the source.
     ManaCostRuleForOneSpell { card: CardId, index: u8 },
-    /// "[This player] skips their next [untap step / combat phase]" (CR 500.11, 614.10): a replacement effect of the next one
-    /// that would begin, this turn's included, used up by the one it skips. Two of them skip two (CR 614.10a), and one that
+    /// "[This player] skips their next [untap step / draw step / combat phase]" (CR 500.11, 614.10): a replacement effect of the
+    /// next one that would begin, this turn's included, used up by the one it skips. Two of them skip two (CR 614.10a), and one that
     /// something else already skips leaves it waiting. About the player, so it outlives its `affected` object, which is only
     /// the source.
     SkipNext { player: PlayerId, part: SkippedPart },
@@ -2510,6 +2510,8 @@ pub enum Shield {
 pub enum SkippedPart {
     /// "Skip your next untap step": the whole step, phasing and the day/night check with it (CR 502).
     UntapStep,
+    /// "Skip your next draw step": the whole step, its draw, its triggers and its priority (CR 504).
+    DrawStep,
     /// "Skips their next combat phase": one combat phase, of the ordinary one and any additional ones the next to begin.
     CombatPhase,
 }
