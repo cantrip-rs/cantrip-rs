@@ -2467,7 +2467,8 @@ pub trait Game: Query {
     /// battlefield". Kept with that ability (`Chosen`) as `remember_chosen_name` keeps a name: the abilities linked to it read
     /// it with `GameState::chosen_object`, as they read an object chosen as it entered (`Entering::chosen_object`). The id is
     /// of the object as it was chosen, wherever it goes after (CR 400.7). Nothing if the permanent is no longer on the
-    /// battlefield.
+    /// battlefield. A resolving spell keeps one for the lasting rule it makes, whose `applies` asks for it with
+    /// `Query::linked_to` of its asker: Goblin War Cry's chosen creature, which "other creatures" leaves out.
     fn remember_chosen_object(&mut self, by: Linked, object: ObjectId);
     /// A player chosen as `by`, an ability of a permanent, resolves, or as the permanent transforms (CR 607.2d, 701.27i):
     /// Shinryu, Transcendent Rival's "As this creature transforms into Shinryu, choose an opponent", read by its linked "When
