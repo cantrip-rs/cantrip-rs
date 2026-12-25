@@ -393,6 +393,10 @@ pub enum Event {
     /// Burrowfiend). Not emitted for a permanent that has left the battlefield by then. The creatures that were tapped to pay for
     /// it are `Saddled`, at activation.
     BecameSaddled { permanent: ObjectId },
+    /// A Vehicle became crewed (CR 702.122e): a crew ability of it resolved, each time one does. Not emitted for a permanent that has
+    /// left the battlefield by then. The creatures that were tapped to pay for it are `Crewed`, at activation. "Whenever this
+    /// Vehicle becomes crewed" (Mindlink Mech).
+    BecameCrewed { permanent: ObjectId },
     /// A player became the monarch (CR 726.1, 726.4): it was not theirs before.
     BecameMonarch { player: PlayerId },
     /// A player took the initiative (CR 727.1), even one who had it (CR 727.5): what makes them venture into Undercity
@@ -1050,7 +1054,8 @@ impl Event {
             | Event::PhasedIn { permanent }
             | Event::ControlChanged { permanent, .. }
             | Event::DoorUnlocked { permanent, .. }
-            | Event::BecameSaddled { permanent } => permanent == object,
+            | Event::BecameSaddled { permanent }
+            | Event::BecameCrewed { permanent } => permanent == object,
             Event::Ventured { .. } => false,
             Event::Mutated { permanent, spell, .. } => permanent == object || spell == object,
             Event::Melded { permanent, card } => permanent == object || card == object,
@@ -1178,6 +1183,8 @@ impl EventMask {
     pub const FORAGED: EventMask = EventMask(1 << 68);
     /// A permanent became saddled (CR 702.171a).
     pub const BECAME_SADDLED: EventMask = EventMask(1 << 73);
+    /// A Vehicle became crewed (CR 702.122e).
+    pub const BECAME_CREWED: EventMask = EventMask(1 << 97);
     /// A spell merged with a permanent (CR 702.140d), a distinct event from transforming.
     pub const MUTATED: EventMask = EventMask(1 << 70);
     /// A player manifested dread (CR 701.62b).
@@ -1331,6 +1338,7 @@ impl EventMask {
             Event::Saddled { .. } => EventMask::SADDLED,
             Event::Plotted { .. } => EventMask::PLOTTED,
             Event::BecameSaddled { .. } => EventMask::BECAME_SADDLED,
+            Event::BecameCrewed { .. } => EventMask::BECAME_CREWED,
             Event::BecameMonarch { .. } => EventMask::BECAME_MONARCH,
             Event::TookInitiative { .. } => EventMask::TOOK_INITIATIVE,
             Event::DungeonCompleted { .. } => EventMask::DUNGEON_COMPLETED,

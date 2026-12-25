@@ -7360,6 +7360,13 @@ pub fn saddle(cx: &mut Cx, id: ObjectId) {
     cx.emit(Event::BecameSaddled { permanent: id });
 }
 
+/// A Vehicle becomes crewed as a crew ability of it resolves (CR 702.122e), and what watches for it triggers.
+pub fn crew(cx: &mut Cx, id: ObjectId) {
+    if live(cx.s(), id) && cx.s().obj(id).zone.is(ZoneKind::Battlefield) {
+        cx.emit(Event::BecameCrewed { permanent: id });
+    }
+}
+
 /// A permanent becomes solved (CR 720.3a): it is given the solved designation (CR 720.3b), which it keeps until it leaves
 /// the battlefield, and what watches for a Case becoming solved triggers. An object that has left the battlefield is a new
 /// object (CR 400.7) and becomes nothing; one already solved stays as it is, and nothing triggers.
