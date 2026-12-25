@@ -1,0 +1,8 @@
+{
+  "name": "Countryside Crusher",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Giant Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of your upkeep, reveal the top card of your library. If it's a land card, put it into your graveyard and repeat this process.\nWhenever a land card is put into your graveyard from anywhere, put a +1/+1 counter on this creature."
+}
