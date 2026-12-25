@@ -1,0 +1,38 @@
+# Ethereal Ambush ({3}{G}{U}, an instant): on Bot2's turn Bot1 manifests the top two cards of its library, Llanowar Elves and
+# Lightning Bolt; the third card stays on top.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Ethereal Ambush
+Island x3
+Llanowar Elves
+Lightning Bolt
+Shock
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ethereal Ambush.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.#1.FaceDownName = Llanowar Elves
+Bot1.Battlefield.#2.FaceDownName = Lightning Bolt
+Bot1.Battlefield.#2.Power = 2
+Bot1.Library.Top = Shock
+Bot2.Library.Count = 12
