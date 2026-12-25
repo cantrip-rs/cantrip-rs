@@ -1,0 +1,55 @@
+# Stromgald Spy (2/4) attacks on turn three and isn't blocked. Bot1 accepts: Bot1 sees Bot2's hand and the Spy deals no combat damage. On
+# turn four the card Bot2 draws is seen too. Then Bot2's Swords to Plowshares exiles the Spy, and Bot1 sees nothing (CR 611.2b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Stromgald Spy
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Memnite
+Ornithopter
+Plains x5
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Stromgald Spy.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Sees.Bot2.Hand.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stromgald Spy > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Sees.Bot2.Hand = Ornithopter; Plains; Plains; Plains; Plains; Plains
+[T4 Bot2.Main1]
+? Bot1.Sees.Bot2.Hand = Ornithopter; Plains; Plains; Plains; Plains; Plains; Swords to Plowshares
+Bot2.Hand.Swords to Plowshares.Cast(Stromgald Spy)
+Bot2.Battlefield.Plains.Activate
+[T4 Bot2.Main2]
+? Bot1.Sees.Bot2.Hand.Count = 0
+? Bot2.Hand.Count = 6
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Exile = Stromgald Spy
