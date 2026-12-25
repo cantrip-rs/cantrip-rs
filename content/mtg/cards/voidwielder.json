@@ -1,0 +1,8 @@
+{
+  "name": "Voidwielder",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you may return target creature to its owner's hand."
+}
