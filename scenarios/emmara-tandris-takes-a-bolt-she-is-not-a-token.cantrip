@@ -1,0 +1,46 @@
+# Emmara Tandris: she is not a token, so her prevention does not cover her. Bot2's Lightning Bolt deals its 3 to the 5/7 and she survives
+# with three damage marked.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Forest
+Emmara Tandris
+Recruit the Worthy
+Plains x20
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Emmara Tandris.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Emmara Tandris)
+[Expect]
+Bot1.Battlefield.Emmara Tandris.Damage = 3
+Bot2.Graveyard = Lightning Bolt

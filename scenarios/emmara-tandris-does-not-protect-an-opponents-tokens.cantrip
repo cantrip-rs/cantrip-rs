@@ -1,0 +1,40 @@
+# Emmara Tandris: "creature tokens you control" (CR 109.5). Bot2's Goblin token, made by Dragon Fodder, is not one of them: Bot1's
+# Shock kills it, and the other one stays.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Emmara Tandris
+Shock
+Mountain
+Plains x20
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Emmara Tandris.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Token#2.Subtypes = Goblin
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+[Expect]
+Bot2.Battlefield.Goblin Token.Subtypes = Goblin
