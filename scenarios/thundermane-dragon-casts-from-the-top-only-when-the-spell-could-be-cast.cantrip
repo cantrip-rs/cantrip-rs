@@ -1,0 +1,51 @@
+# Thundermane Dragon: "You may cast creature spells with power 4 or greater from the top of your library. If you cast a creature spell this
+# way, it gains haste until end of turn." Shows: the permission changes no timing (CR 601.3, 302.1). On Bot2's turn 2 Leatherback Baloth on
+# top is refused. On Bot2's turn 4 Boon Satyr (4/2, flash) on top is cast as a creature for {1}{G}{G}; its bestow (CR 702.103b), which makes
+# it an Aura spell and no creature spell, is refused. The Satyr's haste ends with the turn it was cast in and its flash stays.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Thundermane Dragon
+Island
+Leatherback Baloth
+Boon Satyr
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thundermane Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Library.Leatherback Baloth.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Library.Boon Satyr.Cast(Ability: Bestow)
+Bot1.Library.Boon Satyr.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Boon Satyr.Keywords = Flash; Haste
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Boon Satyr.Keywords = Flash
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Boon Satyr.Power = 4
