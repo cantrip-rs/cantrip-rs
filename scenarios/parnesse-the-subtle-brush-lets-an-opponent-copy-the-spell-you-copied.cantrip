@@ -1,0 +1,69 @@
+# Parnesse, the Subtle Brush: Bot1 copies its own Lightning Bolt with Fork, and target opponent Bot2 may copy it too and aims
+# that copy at Bot1. Bot1 is then the target of a spell an opponent controls, so Bot2 pays 4 life to keep it. Bot2's copy is not
+# Bot1's, so nothing more is copied: Bot1 17, Bot2 20 - 4 - 3 - 3 = 10.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Parnesse, the Subtle Brush
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Fork
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Parnesse, the Subtle Brush.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fork.Cast(Stack.Lightning Bolt)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot2.Target(Bot1)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 10
