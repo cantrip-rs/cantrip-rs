@@ -1,0 +1,41 @@
+# Alms Collector: "If an opponent would draw two or more cards, instead you and that player each draw a card" (CR 121.2a,
+# 614.11). Bot2's Ancestral Recall draws one card for each of them. Bot3, an opponent too, draws nothing. Bot2: 7 + 1 for the
+# turn, less Island and Recall, plus one.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Alms Collector
+Plains x20
+
+[Bot2 Deck]
+Island
+Ancestral Recall
+Island x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Alms Collector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 8
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+[T2 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 7
+Bot2.Library.Count = 13
+Bot3.Hand.Count = 7

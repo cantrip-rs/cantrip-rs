@@ -1,0 +1,11 @@
+{
+  "name": "Alms Collector",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Cat Cleric",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flash\nIf an opponent would draw two or more cards, instead you and that player each draw a card.",
+  "keywords": [
+    "Flash"
+  ]
+}
