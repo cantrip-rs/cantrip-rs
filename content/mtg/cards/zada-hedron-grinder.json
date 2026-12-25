@@ -1,0 +1,8 @@
+{
+  "name": "Zada, Hedron Grinder",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Goblin Ally",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast an instant or sorcery spell that targets only Zada, copy that spell for each other creature you control that the spell could target. Each copy targets a different one of those creatures."
+}

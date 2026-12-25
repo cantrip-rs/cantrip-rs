@@ -1,0 +1,67 @@
+# Zada, Hedron Grinder: Giant Growth cast on Zada is copied for each other creature Bot1 controls that it could target (CR
+# 707.10): Memnite and Ornithopter, but not Elvish Lookout, which has shroud, and not Bot2's Memnite. Each copy targets a
+# different one, and all three spells resolve.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Zada, Hedron Grinder
+Memnite
+Ornithopter
+Mox Emerald
+Mox Emerald
+Elvish Lookout
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zada, Hedron Grinder.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Lookout.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Zada, Hedron Grinder)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Elvish Lookout)
+! Bot1.Target(Zada, Hedron Grinder)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zada, Hedron Grinder.Power = 6
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot1.Battlefield.Elvish Lookout.Power = 1
+Bot2.Battlefield.Memnite.Power = 1
