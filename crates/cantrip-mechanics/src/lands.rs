@@ -92,10 +92,17 @@ pub fn snow_mountain(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
     q.chars(id).supertypes.snow && q.chars(id).has_subtype(q.words(asker.source).subtype(Subtype::Mountain))
 }
 
-/// "When you control no Islands, sacrifice this creature" (CR 603.8): the state trigger's condition, read through the layers and
-/// the creature's words (CR 612.2). Island Fish Jasconius, Merchant Ship, Pirate Ship, Dandân and Sea Serpent print it.
+/// "When you control no Islands, sacrifice this creature" (CR 603.8): the state trigger's condition. Island Fish Jasconius, Merchant
+/// Ship, Pirate Ship, Dandân and Sea Serpent print it.
 pub fn you_control_no_islands(q: &dyn Query, asker: &Asker) -> bool {
-    !controls_land_type(q, asker.controller, q.words(asker.source).subtype(Subtype::Island))
+    you_control_no_land_type::<{ sub(Subtype::Island) }>(q, asker)
+}
+
+/// "When you control no [land type]s, sacrifice this creature" (CR 603.8): the state trigger's condition, `LAND` a `sub(..)` number,
+/// read through the layers and the creature's words (CR 612.2). Gorilla Pack prints it of Forests, Bog Serpent and Barbarian Outcast
+/// of Swamps.
+pub fn you_control_no_land_type<const LAND: u16>(q: &dyn Query, asker: &Asker) -> bool {
+    !controls_land_type(q, asker.controller, word(q, asker.source, LAND))
 }
 
 /// "This land enters tapped. As it enters, choose a color." (CR 614.1c-d, 614.12a): both as it enters, the color kept on the
