@@ -1,0 +1,46 @@
+# Sleight of Mind changes "green" to "blue" in Norwood Priestess's text (CR 612.2), so on turn 5 its ability puts a blue
+# creature card: Drover Grizzly, a green one, is refused and Merfolk Looter enters.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Forest
+Norwood Priestess
+Sleight of Mind
+Drover Grizzly
+Forest
+Merfolk Looter
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Norwood Priestess.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Norwood Priestess)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+Bot1.Battlefield.Norwood Priestess.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Drover Grizzly)
+Bot1.Choose(Merfolk Looter)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Merfolk Looter.Tapped = false
+Bot1.Battlefield.Drover Grizzly = (absent)
+Bot1.Hand = Drover Grizzly; Forest

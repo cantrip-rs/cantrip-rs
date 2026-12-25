@@ -1,0 +1,45 @@
+# Norwood Priestess, "green creature card": on turn 5 Bot1 taps the Priestess and an Ornithopter (a colorless creature card) is in
+# hand. The Ornithopter is refused, and Bot1 chooses none, so it stays in hand and nothing else enters the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Forest
+Norwood Priestess
+Ornithopter
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Norwood Priestess.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Norwood Priestess.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Norwood Priestess.Tapped = true
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Count = 5
+Bot1.Hand = Forest; Forest; Forest; Ornithopter
