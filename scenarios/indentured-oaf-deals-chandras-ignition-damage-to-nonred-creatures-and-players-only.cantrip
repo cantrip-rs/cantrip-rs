@@ -1,0 +1,60 @@
+# Indentured Oaf (4/3): "Prevent all damage that this creature would deal to red creatures" (CR 615.1), noncombat damage included.
+# Chandra's Ignition has the Oaf deal 4 to each other creature and each opponent. Bot1's own Boros Recruit (red and white, 1/1) and
+# Bot2's Raging Goblin (red) are red creatures and live; Bot2's green Elvish Mystic and colorless Memnite die, and Bot2 loses 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mountain
+Sol Ring
+Indentured Oaf
+Boros Recruit
+Chandra's Ignition
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Raging Goblin
+Elvish Mystic
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boros Recruit.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Indentured Oaf.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Chandra's Ignition.Cast(Bot1.Battlefield.Indentured Oaf)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Battlefield.Boros Recruit.Damage = 0
+Bot2.Battlefield.Raging Goblin.Damage = 0
+Bot2.Graveyard = Memnite; Elvish Mystic
+Prevented.Count = 2

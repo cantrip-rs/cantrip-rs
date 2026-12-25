@@ -1,0 +1,8 @@
+{
+  "name": "Indentured Oaf",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Ogre Warrior",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Prevent all damage that this creature would deal to red creatures."
+}
