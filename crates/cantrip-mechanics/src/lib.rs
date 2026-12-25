@@ -1608,6 +1608,13 @@ pub fn you_control_an_enchantment(q: &dyn Query, player: PlayerId) -> bool {
     q.permanents_of(player).into_iter().any(|id| q.chars(id).is(CardType::Enchantment))
 }
 
+/// "If you control an artifact or enchantment" (CR 603.4): whether the ability's controller controls an artifact or an enchantment as it is
+/// asked, types read through the layers; the ability's own source counts if it is one. Stone Haven Pilgrim and Moonlit Scavengers print it
+/// as an intervening "if".
+pub fn you_control_an_artifact_or_enchantment(q: &dyn Query, asker: &Asker) -> bool {
+    q.permanents_of(asker.controller).into_iter().any(|id| q.chars(id).is(CardType::Artifact) || q.chars(id).is(CardType::Enchantment))
+}
+
 /// Scry N (CR 701.22): look at the top N cards of your library, put any number on the bottom in any order and the
 /// rest back on top in any order. Nothing is asked of an empty library. Undercity's Lost Well prints "scry 2".
 ///
