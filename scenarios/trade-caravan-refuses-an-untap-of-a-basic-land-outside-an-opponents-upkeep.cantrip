@@ -1,0 +1,52 @@
+# Trade Caravan: its untap is refused in Bot1's own turn-5 main phase and in Bot2's turn-6 main phase, though the Plains is tapped and two
+# currency counters can pay (CR 602.5b: activate only during an opponent's upkeep). The counters are not removed.
+
+[Bot1 Deck]
+Mox Pearl
+Trade Caravan
+Sol Ring
+Plains
+Plains
+Plains
+Swamp
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trade Caravan.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trade Caravan.Counters.Currency = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trade Caravan.Counters.Currency = 2
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Trade Caravan.Activate(Plains)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Tapped = true
+[T6 Bot2.Main1]
+! Bot1.Battlefield.Trade Caravan.Activate(Plains)
+? Bot1.Battlefield.Trade Caravan.Counters.Currency = 2
+? Bot1.Battlefield.Plains.Tapped = true
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Trade Caravan.Counters.Currency = 2
+Bot1.Battlefield.Plains.Tapped = true

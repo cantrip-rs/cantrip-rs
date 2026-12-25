@@ -1,0 +1,57 @@
+# Trade Caravan (1/1 for {W}): at the beginning of each of Bot1's upkeeps it gets a currency counter (CR 603.2, 122.1), so it has one on
+# turn 3 and two on turn 5. Removing two in Bot2's turn-6 upkeep untaps the Plains tapped for Sol Ring on turn 5 (CR 602.5b, 701.26).
+# Bot1's own upkeep on turn 5 refuses the same untap (activate only during an opponent's upkeep), while the Plains is untapped and two
+# counters are there to pay.
+
+[Bot1 Deck]
+Mox Pearl
+Trade Caravan
+Sol Ring
+Plains
+Plains
+Plains
+Swamp
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trade Caravan.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trade Caravan.Counters.Currency = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trade Caravan.Counters.Currency = 2
+! Bot1.Battlefield.Trade Caravan.Activate(Plains)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Tapped = true
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Trade Caravan.Activate(Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trade Caravan.Counters.Currency = (absent)
+? Bot1.Battlefield.Plains.Tapped = false
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Trade Caravan.Counters.Currency = (absent)
+Bot1.Battlefield.Plains.Tapped = false

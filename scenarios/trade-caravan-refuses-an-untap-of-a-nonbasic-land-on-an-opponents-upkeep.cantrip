@@ -1,0 +1,44 @@
+# Trade Caravan: "target basic land" (CR 115.1) refuses Reflecting Pool, a nonbasic land, on Bot2's turn-6 upkeep even with two currency
+# counters to pay. The counters are not removed.
+
+[Bot1 Deck]
+Mox Pearl
+Trade Caravan
+Reflecting Pool
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trade Caravan.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trade Caravan.Counters.Currency = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Reflecting Pool.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trade Caravan.Counters.Currency = 2
+[T6 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Battlefield.Trade Caravan.Activate(Reflecting Pool)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trade Caravan.Counters.Currency = 2
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Trade Caravan.Counters.Currency = 2

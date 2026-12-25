@@ -1,0 +1,43 @@
+# Trade Caravan: "Remove two currency counters from this creature: Untap target basic land." In Bot2's turn-4 upkeep the Caravan has one counter
+# and is refused (CR 118.3). In Bot2's turn-6 upkeep it has two, and it untaps the Island Bot2 has just tapped for mana.
+
+[Bot1 Deck]
+Mox Pearl
+Trade Caravan
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trade Caravan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trade Caravan.Counters.Currency = 1
+[T4 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Battlefield.Trade Caravan.Activate(Bot2.Battlefield.Island; Cost: short)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trade Caravan.Counters.Currency = 2
+[T6 Bot2.Upkeep]
+Bot2.Battlefield.Island.Activate
+? Bot2.Battlefield.Island.Tapped = true
+Bot2.Pass
+Bot1.Battlefield.Trade Caravan.Activate(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Turn = 6
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Trade Caravan.Counters.Currency = (absent)
