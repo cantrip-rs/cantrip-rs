@@ -2,11 +2,12 @@ use cantrip_api::*;
 use cantrip_oracle as oracle;
 
 /// "Target face-up exiled card" (CR 115.1, 406.3): a card in exile, whoever owns it and whoever exiled it, that is face up (a
-/// face-down exiled card is not one), and that has not become something else in exile.
+/// face-down exiled card is not one), and that has not become something else in exile. The copy a prepared permanent's
+/// controller has there (CR 723.3c) is no card (CR 108.2).
 fn face_up_exiled_card(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if {
         let obj = q.obj(id);
-        obj.zone.is(ZoneKind::Exile) && obj.became.is_none() && !obj.face_down
+        obj.zone.is(ZoneKind::Exile) && obj.is_card() && obj.became.is_none() && !obj.face_down
     })
 }
 

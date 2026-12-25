@@ -1,0 +1,37 @@
+# Adventurous Eater enters prepared: the copy of Have a Bite in exile (CR 723.3c) is a copy and no card, so Pull from Eternity has no
+# target until Swords to Plowshares exiles Memnite, and can target that alone.
+[Bot1 Deck]
+Black Lotus
+Adventurous Eater
+Memnite
+Mox Pearl
+Mox Pearl
+Swords to Plowshares
+Pull from Eternity
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Adventurous Eater.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Have a Bite
+Bot1.Battlefield.Mox Pearl#1.Activate
+! Bot1.Hand.Pull from Eternity.Cast
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Pull from Eternity.Cast(Exile.Memnite)
+[Bot1.Main2]
+
+[Expect]
+Exile = Have a Bite
+Bot1.Graveyard = Pull from Eternity; Memnite; Swords to Plowshares; Black Lotus
