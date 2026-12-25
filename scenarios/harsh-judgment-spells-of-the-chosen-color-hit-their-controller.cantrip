@@ -1,0 +1,126 @@
+# Harsh Judgment: "As this enchantment enters, choose a color. If an instant or sorcery spell of the chosen color would
+# deal damage to you, it deals that damage to its controller instead" (CR 614.12a, 614.9). {2}{W}{W} can't be paid with
+# one white mana. Bot1 chooses red. Of Bot2's red spells at Bot1, the instant Lightning Bolt deals Bot2 3 and the
+# sorcery Scorching Spear 1. The rest are not changed: Psionic Blast (blue) deals Bot1 4 and Bot2 its own 2, Prodigal
+# Pyromancer's ability (red, no spell) deals Bot1 1, and Shock at Bot1's Memnite (not "you") kills it.
+
+[Variant]
+Bot2: hand 14; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x3
+Mox Pearl
+Memnite
+Harsh Judgment
+Mox Pearl
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x6
+Mox Sapphire x3
+Prodigal Pyromancer
+Lightning Bolt
+Scorching Spear
+Psionic Blast
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harsh Judgment.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harsh Judgment.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Prodigal Pyromancer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+? Bot1.Life = 20
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Scorching Spear.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 16
+? Bot1.Life = 20
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Psionic Blast.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 14
+? Bot1.Life = 16
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Pyromancer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 14
