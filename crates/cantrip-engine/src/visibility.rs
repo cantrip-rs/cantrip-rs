@@ -43,7 +43,8 @@ pub fn looks_into_as(viewer: PlayerId, zone: Zone, sees_as: impl Fn(PlayerId) ->
         // A player may look at their own sideboard at any time (CR 400.11a; North Wind Avatar's ruling); nobody else may,
         // not even the player controlling them: it is outside the game (CR 724.4).
         ZoneKind::Sideboard => zone.player == viewer,
-        ZoneKind::Library | ZoneKind::Gone => false,
+        // The Attraction deck is face down (CR 718.2), to its owner as well.
+        ZoneKind::Library | ZoneKind::AttractionDeck | ZoneKind::Gone => false,
         _ => true,
     }
 }

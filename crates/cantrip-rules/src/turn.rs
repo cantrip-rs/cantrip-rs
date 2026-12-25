@@ -812,7 +812,10 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
             return Ok(Flow::Done);
         }
         Step::Draw => ops::draw_cards(cx, active, 1),
-        Step::PrecombatMain => ops::add_lore_counters(cx),
+        Step::PrecombatMain => {
+            ops::add_lore_counters(cx);
+            crate::attractions::as_main_phase_begins(cx);
+        }
         Step::DeclareAttackers => declare_attackers(cx)?,
         Step::DeclareBlockers => declare_blockers(cx)?,
         Step::CombatDamage => combat_damage(cx)?,

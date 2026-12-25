@@ -11,7 +11,7 @@ its official rulings, by name.
     import scryfall
     scryfall.card("Card Name")   # bulk data, then Scryfall's exact-name API if absent; normalized card or None
                                  # {"name", "layout", "faces": [{"name", "mana_cost", "type_line", "power", "toughness",
-                                 #  "loyalty", "defense", "color_indicator", "oracle_text"}], "rulings": [...]} or None
+                                 #  "loyalty", "defense", "color_indicator", "attraction_lights", "oracle_text"}], "rulings": [...]} or None
     scryfall.oracle_cards()      # every Oracle Cards object, for whole-pool reports (ability-index.py rank)
 
 The bulk files go to target/scryfall in the main checkout (a worktree's git common directory), shared by the pool's
@@ -36,8 +36,8 @@ HEADERS = {"User-Agent": "cantrip-maintenance/1.0", "Accept": "application/json"
 SKIPPED_LAYOUTS = {"token", "double_faced_token", "emblem", "art_series", "vanguard", "scheme", "planar"}
 # What by-name.json keeps of each face, and which card a shared name goes to; FORMAT changes whenever either does,
 # so an older cache is rebuilt.
-FACE_KEYS = ("mana_cost", "type_line", "power", "toughness", "loyalty", "defense", "color_indicator")
-FORMAT = 3
+FACE_KEYS = ("mana_cost", "type_line", "power", "toughness", "loyalty", "defense", "color_indicator", "attraction_lights")
+FORMAT = 4
 
 
 def _main_checkout():
