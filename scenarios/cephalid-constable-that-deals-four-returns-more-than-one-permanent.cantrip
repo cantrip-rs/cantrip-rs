@@ -1,0 +1,37 @@
+# Cephalid Constable: "up to that many" is the damage dealt. Giant Growth makes it 4/4, so it may return four; Bot1's own
+# Forest is refused, and Bot1 returns Mox Jet and the Island of Bot2's three permanents.
+
+[Bot1 Deck]
+Black Lotus
+Cephalid Constable
+Giant Growth
+Forest
+Island x11
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cephalid Constable.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Cephalid Constable > Bot2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Cephalid Constable)
+! Bot1.Target(Bot1.Battlefield.Forest)
+Bot1.Target(Mox Jet; Bot2.Battlefield.Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield = Mox Ruby
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Mox Jet
+Bot1.Battlefield = Cephalid Constable; Forest
