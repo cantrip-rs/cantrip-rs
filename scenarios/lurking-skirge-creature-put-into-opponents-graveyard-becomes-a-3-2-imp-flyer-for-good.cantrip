@@ -1,0 +1,62 @@
+# Lurking Skirge: "When a creature is put into an opponent's graveyard from the battlefield, if this permanent is an enchantment, it
+# becomes a 3/2 Phyrexian Imp creature with flying." Bot1 casts Lurking Skirge for {1}{B} on turn 3 (Swamp and Mountain). Bot2 casts
+# Savannah Lions on turn 2; Bot1 kills it with Lightning Bolt on turn 5. The Lions goes to Bot2's graveyard, so the trigger makes
+# Lurking Skirge a 3/2 Phyrexian Imp with flying (CR 603.2, 613.1d, 613.1f).
+
+[Bot1 Deck]
+Swamp
+Lurking Skirge
+Mountain
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lurking Skirge.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lurking Skirge.Types = Enchantment
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lurking Skirge.Types = Creature
+? Bot1.Battlefield.Lurking Skirge.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lurking Skirge.Types = Creature
+Bot1.Battlefield.Lurking Skirge.Power = 3
+Bot1.Battlefield.Lurking Skirge.Toughness = 2
+Bot1.Battlefield.Lurking Skirge.Subtypes = Imp; Phyrexian
+Bot1.Battlefield.Lurking Skirge.Keywords = Flying
+Bot2.Graveyard = Savannah Lions

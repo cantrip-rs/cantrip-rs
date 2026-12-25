@@ -1,0 +1,67 @@
+# Lurking Skirge in a game of three: Bot3's (not the next player's) Savannah Lions is killed by Bot1's Lightning Bolt on turn 7. The
+# Lions goes to Bot3's graveyard, an opponent's graveyard, so Lurking Skirge becomes a 3/2 Phyrexian Imp with flying. Bot2, the other
+# opponent, controls nothing and is left alone.
+
+[Bot1 Deck]
+Swamp
+Lurking Skirge
+Mountain
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Hand.Savannah Lions.Cast
+Bot3.Battlefield.Plains.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lurking Skirge.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Lurking Skirge.Types = Enchantment
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot3.Battlefield.Savannah Lions)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Lurking Skirge.Types = Creature
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Lurking Skirge.Types = Creature
+Bot1.Battlefield.Lurking Skirge.Power = 3
+Bot1.Battlefield.Lurking Skirge.Keywords = Flying
+Bot3.Graveyard = Savannah Lions
+Bot2.Battlefield.Count = 0
