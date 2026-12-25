@@ -1,0 +1,47 @@
+# Embalmed Brawler (3/3, one +1/+1 counter for Diregraf Ghoul) blocks Bot2's Memnite on turn 4 and triggers. Bot2 kills it with Lightning Bolt in
+# response: the ability reads the counter it last had (CR 113.7a, 608.2h), and Bot1 loses 1.
+
+[Bot1 Deck]
+Black Lotus
+Embalmed Brawler
+Diregraf Ghoul
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Embalmed Brawler.Cast
+Bot1.Choose(Diregraf Ghoul)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Embalmed Brawler > Memnite)
+? Stack.Count = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Embalmed Brawler)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Embalmed Brawler; Black Lotus
+? Bot1.Life = 20
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Life = 20
