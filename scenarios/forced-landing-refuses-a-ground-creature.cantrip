@@ -1,0 +1,45 @@
+# Forced Landing targets only a creature with flying (CR 115.1): Bot2's Elvish Mystic (no flying) is refused and the Ornithopter is the target.
+# The Ornithopter goes to the bottom of Bot2's library (16 after the turn-2 draw becomes 17) and Bot2 does not shuffle. Elvish Mystic stays untapped.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Forced Landing
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Elvish Mystic
+Ornithopter
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Forced Landing.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Hand.Forced Landing.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot2.Library.Count = 17
+? Bot2.Battlefield.Elvish Mystic.Tapped = false
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Forced Landing; Black Lotus
+Bot2.Shuffles = 0
+Bot2.Library.Count = 17

@@ -1,0 +1,6 @@
+{
+  "name": "Forced Landing",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Put target creature with flying on the bottom of its owner's library."
+}
