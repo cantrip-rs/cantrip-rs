@@ -1,0 +1,8 @@
+{
+  "name": "Momir Vig, Simic Visionary",
+  "manaCost": "{3}{G}{U}",
+  "type": "Legendary Creature — Elf Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a green creature spell, you may search your library for a creature card, reveal it, then shuffle and put that card on top.\nWhenever you cast a blue creature spell, reveal the top card of your library. If it's a creature card, put that card into your hand."
+}

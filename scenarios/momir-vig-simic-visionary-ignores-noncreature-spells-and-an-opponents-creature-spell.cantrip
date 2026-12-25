@@ -1,0 +1,74 @@
+# Momir Vig, Simic Visionary: a green instant and a blue instant of Bot1 trigger nothing, nor does Bot2's green creature spell
+# on turn 2. Coiling Oracle, a creature spell of both colors, triggers both abilities (CR 105.2).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Momir Vig, Simic Visionary
+Giant Growth
+Opt
+Coiling Oracle
+Island x8
+Memnite
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Llanowar Elves
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Momir Vig, Simic Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Giant Growth.Cast(Momir Vig, Simic Visionary)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Opt.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Coiling Oracle.Cast
+Bot1.Triggers(blue creature spell; green creature spell)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Memnite)
+? Bot1.Library.Top = Memnite
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Island; Memnite
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Memnite
+Bot1.Battlefield = Coiling Oracle; Gleemox; Gleemox; Island; Momir Vig, Simic Visionary
+Bot2.Battlefield = Gleemox; Llanowar Elves

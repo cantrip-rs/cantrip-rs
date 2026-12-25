@@ -1,0 +1,60 @@
+# Sleight of Mind changes Momir Vig's "green" to "red" (CR 612.2): the green Llanowar Elves trigger nothing after it, and the
+# red Goblin Guide triggers the search, which puts Memnite on top.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Momir Vig, Simic Visionary
+Sleight of Mind
+Llanowar Elves
+Raging Goblin
+Gleemox
+Island
+Memnite
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Momir Vig, Simic Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Momir Vig, Simic Visionary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Llanowar Elves.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raging Goblin.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Memnite)
+? Bot1.Library.Top = Memnite
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Memnite
+Bot1.Battlefield.Raging Goblin.Power = 1

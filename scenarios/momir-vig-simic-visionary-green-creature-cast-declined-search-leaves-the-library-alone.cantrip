@@ -1,0 +1,48 @@
+# Momir Vig's green trigger, declined: the search is asked and declined, so nothing is searched or shuffled, and the T3 draw takes the Island that was on top (CR 701.23, "may").
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Momir Vig, Simic Visionary
+Forest
+Llanowar Elves
+Spectral Sailor
+Island
+Llanowar Elves
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Momir Vig, Simic Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand = Spectral Sailor; Island
+Bot1.Library.Count = 22
