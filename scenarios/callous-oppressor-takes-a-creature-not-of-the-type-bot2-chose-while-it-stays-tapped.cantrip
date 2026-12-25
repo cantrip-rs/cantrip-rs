@@ -1,0 +1,64 @@
+# Callous Oppressor: Bot2 chooses Bear as it enters. On turn 3 Grizzly Bears, a Bear, is refused as a target and Llanowar
+# Elves are taken. On turn 5 Bot1 leaves the Oppressor tapped and keeps them; on turn 7 it untaps and they go back.
+# Three mana with one blue can't cast it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mana Crypt
+Black Lotus
+Callous Oppressor
+Island x9
+
+[Bot2 Deck]
+Llanowar Elves
+Black Lotus
+Grizzly Bears
+Island x17
+
+[Dice]
+1; 1; 1
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+! Bot1.Hand.Callous Oppressor.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Callous Oppressor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Bear)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Callous Oppressor.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Callous Oppressor.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Hand.Island.Play
+[T6 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot2.Battlefield = Grizzly Bears; Llanowar Elves
+Bot1.Battlefield.Callous Oppressor.Tapped = false
