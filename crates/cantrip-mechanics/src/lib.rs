@@ -11,6 +11,7 @@ pub mod amplify;
 pub mod assist;
 pub mod assimilate;
 pub mod attach;
+pub mod attractions;
 pub mod bargain;
 pub mod balance;
 pub mod banding;
