@@ -1,0 +1,6 @@
+{
+  "name": "Panic Attack",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Up to three target creatures can't block this turn."
+}
