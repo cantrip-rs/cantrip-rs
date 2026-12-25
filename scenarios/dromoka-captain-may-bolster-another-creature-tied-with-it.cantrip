@@ -1,0 +1,36 @@
+# Dromoka Captain (1/1) attacks alone while Memnite (1/1) stays home. The two tie for the least toughness, so Bot1
+# chooses as the trigger resolves, and chooses Memnite. The Captain deals its printed 1 damage.
+
+[Bot1 Deck]
+Black Lotus
+Dromoka Captain
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dromoka Captain.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Dromoka Captain > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Dromoka Captain.Counters.PlusOnePlusOne = (absent)
+Turn = 3

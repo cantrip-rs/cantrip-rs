@@ -1,0 +1,47 @@
+# Dromoka Captain, 1/1 first strike, attacks and is bolstered to 2/2 before blocks. Bot2's Grizzly Bears (2/2) block it:
+# the Captain's first-strike damage kills them before they deal any (CR 702.7b), so it survives undamaged.
+
+[Bot1 Deck]
+Black Lotus
+Dromoka Captain
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dromoka Captain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Dromoka Captain > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dromoka Captain.Toughness = 2
+Bot2.Block(Grizzly Bears > Dromoka Captain)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Dromoka Captain.Damage = 0
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20
+Bot1.Battlefield.Dromoka Captain.Counters.PlusOnePlusOne = 1
+Turn = 3
