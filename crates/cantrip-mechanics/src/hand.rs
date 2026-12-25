@@ -240,9 +240,41 @@ pub fn exile_owner_may_play_for_two_more(g: &mut dyn Game, card: ObjectId) {
 }
 
 /// "You may put a creature card from your hand onto the battlefield" as an ability's whole effect (CR 608.2d):
-/// `may_put_onto_battlefield` for its controller. Akul the Unrepentant, Champion of Rhonas and Monster Manual print it.
+/// `may_put_onto_battlefield` for its controller. Akul the Unrepentant, Champion of Rhonas, Elvish Piper and Monster Manual print it.
 pub fn may_put_a_creature_card_onto_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     may_put_onto_battlefield(g, item.controller, item.object, |c| c.is(CardType::Creature))?;
+    Ok(())
+}
+
+/// "Put any number of creature cards from your hand onto the battlefield" as an ability's whole effect (CR 608.2d): the creature
+/// cards chosen from the whole hand, none, some or all, entering untapped all at once, so each sees the others enter. Ghalta,
+/// Stampede Tyrant and Myojin of Life's Web print it.
+pub fn put_any_number_of_creature_cards_onto_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    may_put_up_to_onto_battlefield(g, item.controller, item.object, crate::select::creature_cards(crate::select::ANY_NUMBER))?;
+    Ok(())
+}
+
+/// "You may put an artifact card from your hand onto the battlefield" as an ability's whole effect (CR 608.2d):
+/// `may_put_onto_battlefield` for its controller. Copper Gnomes and Master Transmuter print it.
+pub fn may_put_an_artifact_card_onto_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    may_put_onto_battlefield(g, item.controller, item.object, |c| c.is(CardType::Artifact))?;
+    Ok(())
+}
+
+/// "Each [of `players`] may put [cards] from their hand onto the battlefield" (CR 101.4, 608.2d): each of them, in the order given
+/// (turn order from the active player), chooses the cards `rule` selects from their own hand, asked whenever it holds a card
+/// (CR 400.2), and those after know how many cards were chosen but not which (CR 101.4a); then all the chosen cards enter at once,
+/// each under the control of the player who chose it (CR 110.2a). Charmed Griffin and Hunted Wumpus (each other player, one card),
+/// Tempting Wurm (each opponent, any number) and Show and Tell (each player, one card) print it.
+pub fn each_may_put_onto_battlefield(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, rule: Selection) -> Result<(), Suspend> {
+    let mut entering: Vec<(ObjectId, PlayerId, bool, PlayerId)> = Vec::new();
+    crate::players::each_in_turn(g, players, |g, player| {
+        let hand = g.state().zone(Zone::hand(player)).to_vec();
+        let chosen = choose::select(g, player, source, Purpose::PutOntoBattlefield, hand, rule.clone())?;
+        entering.extend(chosen.into_iter().map(|card| (card, player, false, player)));
+        Ok(())
+    })?;
+    g.put_all_onto_battlefield_by(&entering, &[])?;
     Ok(())
 }
 
