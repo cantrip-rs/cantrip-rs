@@ -1,0 +1,50 @@
+# Looming Hoverguard (CR 401.2, 400.3): "put target artifact on top of its owner's library". Right after the ETB resolves, Bot2's Memnite is the top
+# card of its library and not in its hand; it is drawn only on turn 6.
+[Bot1 Deck]
+Looming Hoverguard
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Looming Hoverguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Top = Memnite
+? Bot2.Hand.Memnite = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Island
+Bot2.Hand.Memnite.Power = 1
+Stack.Count = 0

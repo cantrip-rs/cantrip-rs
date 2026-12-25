@@ -1,0 +1,53 @@
+# Looming Hoverguard 3/3 flier (CR 702.9b): Bot2's Llanowar Elves is a ground creature and cannot block it, so 3 damage goes through
+# (20 to 17). Hoverguard's ETB has no artifact to target and does nothing.
+[Bot1 Deck]
+Looming Hoverguard
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Llanowar Elves
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Looming Hoverguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Looming Hoverguard > Bot2)
+! Bot2.Block(Llanowar Elves > Looming Hoverguard)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Llanowar Elves.Power = 1
