@@ -1,0 +1,66 @@
+# Bloodbraid Marauder with only artifact, creature and instant in Bot1's graveyard has no cascade, whatever sorcery lies in Bot2's:
+# casting it asks nothing and the library stays whole. On turn 4 it can't block Bot2's Grizzly Bears; Ornithopter can.
+
+[Bot1 Deck]
+Bloodbraid Marauder
+Black Lotus
+Mox Ruby
+Memnite
+Lightning Bolt
+Ornithopter
+Mountain
+Island
+Crimson Kobolds
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Forest
+Faithless Looting
+Grizzly Bears
+Swamp x2
+Swamp x12
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Swamp; Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bloodbraid Marauder.Cast
+? Bot1.Graveyard = Memnite; Lightning Bolt; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Bloodbraid Marauder.Power = 3
+? Bot1.Library.Count = 11
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears)
+[T4 Bot2.Blockers]
+! Bot1.Block(Bloodbraid Marauder > Grizzly Bears)
+Bot1.Block(Ornithopter > Grizzly Bears)
+[T4 Bot2.EndCombat]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Crimson Kobolds = (absent)
+Exile.Count = 0
