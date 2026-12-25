@@ -1,0 +1,11 @@
+{
+  "name": "Ebon Dragon",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, you may have target opponent discard a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
