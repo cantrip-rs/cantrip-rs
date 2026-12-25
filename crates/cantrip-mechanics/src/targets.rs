@@ -296,6 +296,12 @@ pub const CREATURE_WITH_POWER_4_OR_GREATER: TargetSpec = target(creature_with_po
 pub fn creature_with_power_at_most<const N: i32>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).power.is_some_and(|v| v <= N))
 }
+/// "Target creature with toughness `N` or less" (CR 115.1, 208.1) as the layers give the toughness now, judged as it is chosen and
+/// again as the spell or ability resolves (CR 608.2b). A creature with no toughness cannot be one. Errant Doomsayers (2) and
+/// Unidentified Hovership (5) print it.
+pub fn creature_with_toughness_at_most<const N: i32>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).toughness.is_some_and(|v| v <= N))
+}
 /// "Target creature with power 2 or less". Escape Tunnel and Silverquill Charm print it.
 pub const CREATURE_WITH_POWER_2_OR_LESS: TargetSpec = target(creature_with_power_at_most::<2>);
 /// "A creature with shadow" (CR 702.28) as the layers give it now, or as it last was on the battlefield: a creature that has shadow.
@@ -413,6 +419,14 @@ fn creature_blocked_by_source_filter(q: &dyn Query, asker: &Asker, t: Target) ->
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.creatures_blocked_by(asker.source).contains(&id))
 }
 pub const CREATURE_IT_IS_BLOCKING: TargetSpec = target(creature_blocked_by_source_filter);
+
+/// "Target creature blocking this creature", "target creature blocking it" (CR 115.1, 509.1g): a creature on the battlefield among
+/// `creatures_blocking` the ability's source, which reads the source as it last existed if it has left (CR 608.2h). A creature that
+/// blocks another attacker is not one. Goblin Javelineer and Master of Arms print it.
+fn creature_blocking_source_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.creatures_blocking(asker.source).contains(&id))
+}
+pub const CREATURE_BLOCKING_SOURCE: TargetSpec = target(creature_blocking_source_filter);
 
 /// "Target creature blocking or blocked by this creature" (CR 115.1, 509.1g-h): a creature on the battlefield among
 /// `creatures_blocking` or `creatures_blocked_by` the ability's source, which read the source as it last existed if it has

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{counter_unless_pays, targets, you_control_a_creature_with_flying};
 use cantrip_oracle as oracle;
 
 /// Counter target spell unless its controller pays {1}; {4} instead if you control a creature with flying as this
@@ -8,15 +8,9 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if targets::object(g, item, 0).is_none() {
         return Ok(());
     }
-    let flyer = g
-        .permanents_of(item.controller)
-        .into_iter()
-        .any(|id| {
-            let c = g.chars(id);
-            c.is(CardType::Creature) && c.has(Keyword::Flying)
-        });
+    let flyer = you_control_a_creature_with_flying(g, &g.item_asker(item, item.controller));
     let price = if flyer { 4 } else { 1 };
-    cantrip_mechanics::counter_unless_pays(g, item, 0, generic(price))?;
+    counter_unless_pays(g, item, 0, generic(price))?;
     Ok(())
 }
 

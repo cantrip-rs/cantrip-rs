@@ -1441,6 +1441,22 @@ pub fn you_control_at_least_n_lands<const N: usize>(q: &dyn Query, asker: &Asker
     lands_you_control(q, asker.controller) >= N
 }
 
+/// "If you control a creature with flying" / "Activate only if you control a creature with flying" (CR 109.5, 702.9): the asker's
+/// controller controls a creature that has flying as the layers give it now. Lofty Denial and Celestial Enforcer ask it.
+pub fn you_control_a_creature_with_flying(q: &dyn Query, asker: &Asker) -> bool {
+    q.permanents_of(asker.controller).into_iter().any(|id| targets::has_flying_creature(q, id))
+}
+
+/// "As long as you control a Gideon planeswalker" / "Activate only if you control a Gideon planeswalker" (CR 109.5, 604.1): the
+/// asker's controller controls a permanent that is a planeswalker of the Gideon type, Gideon read through the source's words
+/// (CR 612.2). Gideon of the Trials's emblem and Companion of the Trials print it.
+pub fn you_control_a_gideon_planeswalker(q: &dyn Query, asker: &Asker) -> bool {
+    let gideon = q.words(asker.source).subtype(Subtype::Gideon);
+    q.state().battlefield().iter().any(|&id| {
+        q.controller(id) == asker.controller && q.chars(id).has_subtype(gideon) && q.chars(id).is(CardType::Planeswalker)
+    })
+}
+
 /// Deals damage to the target in `slot`, if it is still legal.
 pub fn damage_target(g: &mut dyn Game, item: &StackItem, slot: usize, amount: u32) {
     if g.target_legal(item, slot) {
