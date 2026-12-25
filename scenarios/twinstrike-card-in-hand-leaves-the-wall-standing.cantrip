@@ -1,0 +1,49 @@
+# Twinstrike without hellbent: Grizzly Bears, drawn on T3 and never cast, stays in Bot1's hand. On T5 Twinstrike deals 2 damage to each
+# of the Elves and the Wall of Stone: the Elves die, the 0/8 Wall survives with 2 damage and is still on the battlefield.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Llanowar Elves
+Wall of Stone
+Grizzly Bears
+Twinstrike
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wall of Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Twinstrike.Cast
+Bot1.Target(Bot1.Battlefield.Llanowar Elves; Bot1.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Llanowar Elves; Twinstrike
+Bot1.Battlefield.Wall of Stone.Damage = 2

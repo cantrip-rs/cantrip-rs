@@ -1,0 +1,6 @@
+{
+  "name": "Twinstrike",
+  "manaCost": "{3}{B}{R}",
+  "type": "Instant",
+  "oracleText": "Twinstrike deals 2 damage to each of two target creatures.\nHellbent — Destroy those creatures instead if you have no cards in hand."
+}
