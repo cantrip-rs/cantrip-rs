@@ -1,0 +1,11 @@
+{
+  "name": "Emancipation Angel",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, return a permanent you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
