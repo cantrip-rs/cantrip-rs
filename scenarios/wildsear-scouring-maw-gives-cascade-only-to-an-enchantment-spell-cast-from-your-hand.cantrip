@@ -1,0 +1,89 @@
+# Wildsear, Scouring Maw: "Enchantment spells you cast from your hand have cascade." On turn 3 Bot1 casts Wild Growth from its hand
+# and cascades past the Island into Memnite. Fanatical Firebrand, no enchantment, gives nothing, and neither does Rancor, an
+# enchantment cast from the command zone (CR 903.8): nothing asks and the library stays as it is with Ornithopter near the top. On
+# turn 3 Wildsear also tramples over Bot2's Ornithopter for 4, and on turn 4 Bot2's own enchantment cast from Bot2's hand has no
+# cascade.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Rancor
+
+[Bot1 Deck]
+Wildsear, Scouring Maw
+Black Lotus
+Mox Ruby
+Mox Emerald
+Wild Growth
+Fanatical Firebrand
+Forest
+Mountain
+Island
+Memnite
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Forest
+Wild Growth
+Ornithopter
+Island x6
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wildsear, Scouring Maw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wild Growth.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 12
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Fanatical Firebrand.Power = 1
+Bot1.Battlefield.Forest.Activate
+Bot1.Command.Rancor.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Library.Count = 12
+Bot1.Attack(Wildsear, Scouring Maw > Bot2)
+Bot2.Block(Ornithopter > Wildsear, Scouring Maw)
+[T3 Bot1.Main2]
+? Bot2.Life = 36
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+? Bot2.Battlefield.Wild Growth.ManaValue = 1
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Exile.Count = 0
