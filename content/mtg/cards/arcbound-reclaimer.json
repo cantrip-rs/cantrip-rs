@@ -1,0 +1,8 @@
+{
+  "name": "Arcbound Reclaimer",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Remove a +1/+1 counter from this creature: Put target artifact card from your graveyard on top of your library.\nModular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)"
+}
