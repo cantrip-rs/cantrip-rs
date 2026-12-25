@@ -1,0 +1,48 @@
+# Moira, Urborg Haunt (3/2 menace) and Memnite attack on T3. Bot2's Memnite blocks Bot1's Memnite, and both die in combat. Moira hits
+# Bot2 for 3, so the trigger's only legal target is Bot1's Memnite, which went from the battlefield to the graveyard this turn: it
+# is the only target, so it is chosen without a prompt and returns to the battlefield under Bot1's control.
+
+[Bot1 Deck]
+Black Lotus
+Moira, Urborg Haunt
+Memnite
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Moira, Urborg Haunt.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Moira, Urborg Haunt; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Power = 1

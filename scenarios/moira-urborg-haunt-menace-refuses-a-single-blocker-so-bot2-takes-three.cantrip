@@ -1,0 +1,38 @@
+# Moira, Urborg Haunt (3/2 menace) attacks alone on T3. Bot2's single Memnite may not block her (menace): the block is refused, so
+# Bot2 declares no blockers and takes 3 (Life 17). No creature died, so the combat damage trigger has no target.
+
+[Bot1 Deck]
+Black Lotus
+Moira, Urborg Haunt
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Moira, Urborg Haunt.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Moira, Urborg Haunt > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Moira, Urborg Haunt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17

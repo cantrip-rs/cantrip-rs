@@ -1,0 +1,11 @@
+{
+  "name": "Moira, Urborg Haunt",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Spirit Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Menace\nWhenever Moira deals combat damage to a player, return to the battlefield target creature card in your graveyard that was put there from the battlefield this turn.",
+  "keywords": [
+    "Menace"
+  ]
+}
