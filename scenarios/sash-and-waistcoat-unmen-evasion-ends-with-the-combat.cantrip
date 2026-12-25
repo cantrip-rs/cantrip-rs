@@ -1,0 +1,63 @@
+# "It can't be blocked this combat" ends with that combat (CR 511.2). On turn 3 the face-down Llanowar Elves can't be blocked. Great
+# Train Heist untaps it and adds a combat phase; turned face up, the Elves attack again, nothing triggers, and Ornithopter blocks them.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Sash and Waistcoat, Unmen
+Mox Ruby
+Mox Emerald
+Great Train Heist
+Llanowar Elves
+Mountain
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sash and Waistcoat, Unmen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Sash and Waistcoat, Unmen.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Llanowar Elves
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(#1 > Bot2)
+! Bot2.Block(Ornithopter > #1)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 18
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Great Train Heist.Cast
+Bot1.Modes(Untap all creatures)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.#1.Activate(Spend: G)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+? Stack.Count = 0
+Bot2.Block(Ornithopter > Llanowar Elves)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Llanowar Elves.Tapped = true

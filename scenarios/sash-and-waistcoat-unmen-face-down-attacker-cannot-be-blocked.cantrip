@@ -1,0 +1,42 @@
+# Sash and Waistcoat, Unmen: Bot1 pays {3} to manifest a card, which on turn 3 attacks Bot2 with Sash and Waistcoat beside it: the
+# face-down creature can't be blocked this combat, the face-up one can.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Sash and Waistcoat, Unmen
+Island x3
+Shock
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sash and Waistcoat, Unmen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Sash and Waistcoat, Unmen.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDownName = Shock
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Sash and Waistcoat, Unmen > Bot2; #1 > Bot2)
+! Bot2.Block(Ornithopter > #1)
+Bot2.Block(Ornithopter > Sash and Waistcoat, Unmen)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
