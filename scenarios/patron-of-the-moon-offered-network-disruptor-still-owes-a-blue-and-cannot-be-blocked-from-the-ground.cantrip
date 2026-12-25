@@ -1,0 +1,55 @@
+# Patron of the Moon in Bot1's main phase, offered Network Disruptor, an artifact creature - Moonfolk that costs {U}: one blue
+# mana comes off {5}{U}{U} (CR 702.48c), leaving {5}{U}. The Patron has flying, so Bot2's Grizzly Bears can't block it (CR
+# 702.9b) and it hits for 5.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Black Lotus
+Network Disruptor
+Patron of the Moon
+Island x13
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Network Disruptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Patron of the Moon.Cast
+Bot1.Modes(Moonfolk offering)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Ruby#3.Tapped = false
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Patron of the Moon > Bot2)
+! Bot2.Block(Grizzly Bears > Patron of the Moon)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Graveyard = Network Disruptor; Black Lotus
