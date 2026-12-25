@@ -1,0 +1,11 @@
+{
+  "name": "Dark Revenant",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature dies, put it on top of its owner's library.",
+  "keywords": [
+    "Flying"
+  ]
+}
