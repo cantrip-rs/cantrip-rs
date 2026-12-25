@@ -1,0 +1,6 @@
+{
+  "name": "Well of Discovery",
+  "manaCost": "{6}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your end step, if you control no untapped lands, draw a card."
+}
