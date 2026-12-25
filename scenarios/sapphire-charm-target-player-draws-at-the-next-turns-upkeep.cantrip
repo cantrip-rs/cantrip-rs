@@ -1,0 +1,39 @@
+# Sapphire Charm, first mode: "Target player draws a card at the beginning of the next turn's upkeep." Cast on turn 1
+# for Bot2, it draws nothing yet; the delayed trigger goes on the stack in turn 2's upkeep and Bot2 draws then (CR
+# 603.7a), before the draw step. On turn 3 nothing more comes of it: Bot1's hand grows only by its own draw.
+
+[Bot1 Deck]
+Gleemox
+Sapphire Charm
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sapphire Charm.Cast
+! Bot1.Modes(3)
+Bot1.Modes(1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 7
+? Stack.Count = 0
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 8
+? Bot1.Hand.Count = 5
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 9
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 5
