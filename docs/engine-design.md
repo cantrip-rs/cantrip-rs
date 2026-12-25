@@ -697,7 +697,10 @@ searches only the values those players have. An activated ability's defined X is
   CR 707.9e-f: Spark Double's "an additional +1/+1 counter on it if it's a creature", a copy of Sol Ring under March of the
   Machines getting it) are judged by it too, on the copy it enters as. The copiable values a copy
   effect gave a land whose subtype is set, other than abilities, stay: CR 305.7 lists copiable effects among the sources of
-  the abilities it loses, against the abilities other effects granted, which it keeps.
+  the abilities it loses, against the abilities other effects granted, which it keeps. A card's own
+  `CardDef::enters` that reads what the permanent would be asks `Game::chars_as_enters`, the same judgement of its `Entering` as
+  it stands (amplify's "share a creature type with it", CR 702.38a). `Query::chars` answers that only while `Cx::entering` is
+  set, which it is not where the entry's own replacement is the only one that could apply.
 - **Ordered subtype choices (CR 614.12a, 607.2d)**: an entering permanent can choose a typed pair of subtypes.
   `Entering::chosen_subtype_pair` is kept in the existing linked `Choices` record and read through
   `GameState::chosen_subtype_pair`; the pair is not a copiable value, and each new object chooses for itself. The host

@@ -1608,6 +1608,11 @@ pub trait Game: Query {
     /// sacrificed permanents are associated with this entry and its linked text in history; the result has the
     /// same semantics as `sacrifice`. Wood Elemental and Dracoplasm ask what was sacrificed as they entered.
     fn sacrifice_as_enters(&mut self, entering: &Entering, player: PlayerId, permanents: &[ObjectId]) -> LeftBattlefield;
+    /// The characteristics `entering` would have on the battlefield (CR 614.12), for a replacement of its own entry that reads
+    /// one (`CardDef::enters`): with the copy effect, the face, the choices and the counters the replacements applied so far
+    /// gave it, its own static abilities, and the effects there that would apply to it. `Query::chars` of the same object is
+    /// what it is where it still is: a creature card in a graveyard, a spell. Amplify (CR 702.38a) asks its creature types.
+    fn chars_as_enters(&mut self, entering: &Entering) -> Chars;
     /// Several players sacrifice at once (CR 701.21a, 101.4): "each player sacrifices", each pair who sacrifices and what,
     /// each judged as `sacrifice` judges it. What was sacrificed, as `sacrifice` returns it.
     fn sacrifice_each(&mut self, sacrifices: &[(PlayerId, ObjectId)]) -> LeftBattlefield;
