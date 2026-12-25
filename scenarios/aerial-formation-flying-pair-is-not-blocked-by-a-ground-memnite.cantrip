@@ -1,0 +1,44 @@
+# Aerial Formation at two targets costs {U} plus {2}{U} (CR 601.2f): Black Lotus and one Island pay it. Memnite gets flying (CR 702.9), so Bot2's
+# Memnite, which has no flying or reach, is refused as a blocker (CR 509.1b) and Bot1's 2/2 flier deals two. Bot2 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Memnite
+Ornithopter
+Aerial Formation
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Aerial Formation.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Graveyard = Aerial Formation; Black Lotus
