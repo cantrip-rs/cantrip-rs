@@ -1,0 +1,6 @@
+{
+  "name": "Threats Undetected",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for up to four creature cards with different powers and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest into your hand."
+}

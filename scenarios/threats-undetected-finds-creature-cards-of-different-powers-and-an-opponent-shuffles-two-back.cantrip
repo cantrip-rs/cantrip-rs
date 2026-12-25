@@ -1,0 +1,46 @@
+# Threats Undetected searches for up to four creature cards with different powers: Memnite and Llanowar Elves, both of
+# power 1, can't be taken together, nor can five cards. Bot2 chooses two of the four, which stay in the library, and
+# the other two go to Bot1's hand; then the library is shuffled. Three red mana can't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Threats Undetected
+Island x4
+Memnite
+Llanowar Elves
+Ornithopter
+Grizzly Bears
+Hill Giant
+Serra Angel
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Threats Undetected.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Threats Undetected.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Memnite; Llanowar Elves)
+! Bot1.Search(Shock)
+! Bot1.Search(Memnite; Ornithopter; Grizzly Bears; Hill Giant; Serra Angel)
+Bot1.Search(Memnite; Ornithopter; Grizzly Bears; Hill Giant)
+? Bot1.Revealed = Memnite; Ornithopter; Grizzly Bears; Hill Giant
+! Bot2.Choose(Bot1.Library.Hill Giant; Bot1.Library.Grizzly Bears; Bot1.Library.Memnite)
+Bot2.Choose(Bot1.Library.Hill Giant; Bot1.Library.Grizzly Bears)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Memnite; Ornithopter
+Bot1.Graveyard = Threats Undetected; Black Lotus
+Bot1.Library.Count = 5
+Bot1.Library.Hill Giant.Power = 3
+Bot1.Library.Grizzly Bears.Power = 2
+Bot1.Shuffles = 1
