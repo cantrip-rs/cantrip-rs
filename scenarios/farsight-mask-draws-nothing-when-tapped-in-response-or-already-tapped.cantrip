@@ -1,0 +1,57 @@
+# Farsight Mask: "if this artifact is untapped" is asked as the damage is dealt and again as the ability resolves (CR 603.4). Bot2 Shocks
+# Bot1 and taps the Mask with Twiddle in response to the trigger: no draw. A second Shock with the Mask tapped triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Farsight Mask
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Mountain
+Shock
+Shock
+Twiddle
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Farsight Mask.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Twiddle.Cast(Bot1.Battlefield.Farsight Mask)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Tap)
+? Bot1.Battlefield.Farsight Mask.Tapped = true
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+? Stack.Count = 0
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 16
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Life = 16
