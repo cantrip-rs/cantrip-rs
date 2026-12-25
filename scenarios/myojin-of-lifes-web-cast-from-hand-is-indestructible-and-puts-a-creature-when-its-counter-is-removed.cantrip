@@ -1,0 +1,61 @@
+# Myojin of Life's Web (CR 614.1c, 122.1): cast from Bot1's hand on turn 3 for {6}{G}{G}{G}, it enters with a divinity counter
+# and is indestructible. On turn 5 Bot1 removes the counter to put Llanowar Elves from its hand onto the battlefield, and the
+# Myojin loses its indestructibility with the counter (CR 604.1).
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Myojin of Life's Web
+Llanowar Elves
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Myojin of Life's Web.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myojin of Life's Web.Keywords = Indestructible
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Myojin of Life's Web.Activate
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Myojin of Life's Web.Counters.Divinity = (absent)
+Bot1.Battlefield.Myojin of Life's Web.Keywords = (absent)
