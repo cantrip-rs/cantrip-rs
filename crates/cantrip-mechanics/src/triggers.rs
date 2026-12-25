@@ -4725,6 +4725,16 @@ pub fn you_roll_a_die(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired>
     }
 }
 
+/// "Whenever you roll a N" (CR 706.2): a die its controller rolls whose result, the number after every modifier, is N. Text that
+/// means the face the die shows says "natural" (CR 706.2), and this one does not. Complaints Clerk (1) and Dee Kay, Finder of
+/// the Lost (2, 4, 6) print it.
+pub fn you_roll_a<const N: u8>(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::DieRolled { player, result, .. } if *player == me.controller && *result == N as i32 => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever you scry" (CR 701.22, 603.2): its controller scried, once the scry was complete (CR 701.22d), whatever made
 /// them. Scry 0 is no scry and does not trigger it (CR 701.22b). The scry's number and the cards looked at are the
 /// trigger's `data` ("for each card looked at while scrying this way"). Arwen Undómiel, Chance-Met Elves and

@@ -414,6 +414,21 @@ pub static ROBOT_2_2: CardDef = CardDef {
     ..token!(Robot)
 };
 
+/// A white 1/1 Clown Robot artifact creature token (Attraction cards). Clown Extruder and Complaints Clerk create it.
+pub static CLOWN_ROBOT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Clown Robot)
+};
+
+/// Creates a Clown Robot token (CR 111.10) under the resolving object's controller.
+pub fn create_a_clown_robot(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create_by_rule(g, item.controller, &CLOWN_ROBOT, 1, false)?;
+    Ok(())
+}
+
 /// A colorless Map artifact token with "{1}, {T}, Sacrifice this token: Target creature you control explores.
 /// Activate only as a sorcery." (CR 111.10s). Fanatical Offering and Seasoned Dungeoneer make it.
 pub static MAP: CardDef = CardDef {
