@@ -1520,6 +1520,15 @@ pub fn that_player_draws_an_additional_card(g: &mut dyn Game, item: &StackItem) 
     Ok(())
 }
 
+/// "That player draws CARDS cards" (CR 121.1, 603.2): the player the trigger's event is about, whoever controls the source.
+/// Font of Mythos (two, in each draw step) and Ghirapur Orrery (three, in each upkeep) print it.
+pub fn that_player_draws<const CARDS: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = item.subject.player() {
+        g.draw(player, CARDS);
+    }
+    Ok(())
+}
+
 /// "You gain LIFE life and draw CARDS card(s)" (CR 119.3, 121.1): the controller gains the life, then draws. Candy Trail and
 /// Chevill, Bane of Monsters print it with 3 life and a card, Inspiring Overseer with 1 life and a card.
 pub fn gain_life_then_draw<const LIFE: i32, const CARDS: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -1807,11 +1816,18 @@ pub fn draw_for_each_counter_on_this<const KIND: usize>(g: &mut dyn Game, item: 
 
 /// "Put a `KIND` counter on [this permanent], then draw a card for each `KIND` counter on it" (CR 122.1, 121.1, 608.2c): the counters
 /// are counted after the new one is put, so the first time draws one card. A source that has left the battlefield gets no counter
-/// and is counted as it last existed there (CR 608.2h). The One Ring (burden), Insight Engine (charge) and Mind
-/// Unbound (lore) print it.
+/// and is counted as it last existed there (CR 608.2h). The One Ring (burden), Insight Engine (charge), Mind
+/// Unbound (lore) and The Magic Mirror (knowledge) print it.
 pub fn put_a_counter_on_this_then_draw_for_each<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     counters_on_self::<KIND, 1>(g, item)?;
     draw_for_each_counter_on_this::<KIND>(g, item)
+}
+
+/// "Draw a card" and then "put a `KIND` counter on this permanent" (CR 121.1, 122.1, 608.2c): a source that has left the battlefield
+/// gets no counter, and the card is drawn all the same. Arcane Spyglass and Uthros Research Craft (charge) print it.
+pub fn draw_a_card_then_put_a_counter_on_this<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    draw(g, item, 1)?;
+    counters_on_self::<KIND, 1>(g, item)
 }
 
 /// "Each player draws a card" (CR 121.1, 121.2c): `each_player_draws` for one. Faerie Mastermind and Geier Reach Sanitarium
@@ -2725,7 +2741,9 @@ pub fn as_this_enters_choose_a_nonland_card_name(g: &mut dyn Game, entering: &mu
     enters_with_a_chosen_name(g, entering, NameKind::NONLAND)
 }
 
-fn enters_with_a_chosen_name(g: &mut dyn Game, entering: &mut Entering, kind: NameKind) -> Result<(), Suspend> {
+/// "As this permanent enters, choose [a card name of `kind`]" (CR 614.12a, 201.4), for an ability that chooses something else besides:
+/// Booby Trap's opponent. The two above are the whole of it.
+pub fn enters_with_a_chosen_name(g: &mut dyn Game, entering: &mut Entering, kind: NameKind) -> Result<(), Suspend> {
     let ask = RequestKind::ChooseName { source: entering.object, looked_at: Vec::new(), suggestion: None, kind };
     if let Answer::Name(name) = g.ask(entering.controller, ask)? {
         entering.chosen_card = name;

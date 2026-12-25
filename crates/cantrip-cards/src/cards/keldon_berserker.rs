@@ -1,11 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{card_types, effects, triggers::THIS_ATTACKS, untapped_you_control};
+use cantrip_mechanics::{effects, triggers::THIS_ATTACKS, you_control_no_untapped_lands};
 use cantrip_oracle as oracle;
-
-/// "if you control no untapped lands" (CR 603.4): an intervening "if", asked as the attack is declared and again as it resolves.
-fn you_control_no_untapped_lands(q: &dyn Query, asker: &Asker) -> bool {
-    !q.permanents_of(asker.controller).into_iter().any(|id| untapped_you_control::<{ card_types(&[CardType::Land]) }>(q, asker, id))
-}
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(

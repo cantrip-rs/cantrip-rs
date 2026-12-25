@@ -1468,6 +1468,13 @@ pub static SOLDIER: CardDef = CardDef {
     ..token!(Soldier)
 };
 
+/// "Create two 1/1 white Soldier creature tokens" as an effect (CR 111.1, 701.7a): both at once, under the controller of the
+/// resolving spell or ability. Kimoyo Beads, Okoye, Dora Milaje Leader and S.H.I.E.L.D. Helicarrier print it.
+pub fn create_two_soldiers(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SOLDIER, 2)?;
+    Ok(())
+}
+
 /// The 1/1 white Soldier creature token with lifelink (CR 111.4, 702.15). Merry, Warden of Isengard and Haazda Marshal make it
 /// (`create_a_soldier_with_lifelink`).
 pub static SOLDIER_LIFELINK: CardDef = CardDef {
