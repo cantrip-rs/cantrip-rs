@@ -1,0 +1,6 @@
+{
+  "name": "Aggressive Mining",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "You can't play lands.\nSacrifice a land: Draw two cards. Activate only once each turn."
+}
