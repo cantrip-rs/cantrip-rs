@@ -1,0 +1,52 @@
+# Repulsor Bots {4}{U}{U}: "return up to two other target artifacts and/or creatures to their owners' hands". The Bots themselves, a land and
+# three targets are refused; Bot2's Phyrexian Walker and Mox Jet return (CR 115.1). Recast, the Walker can block the Memnite on turn 5
+# but not the flying Bots (CR 702.9b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Memnite
+Repulsor Bots
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Repulsor Bots.Cast
+! Bot1.Target(Repulsor Bots)
+! Bot1.Target(Bot2.Battlefield.Island)
+! Bot1.Target(Memnite; Bot2.Battlefield.Mox Jet; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Mox Jet; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Island
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Repulsor Bots > Bot2; Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Repulsor Bots)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Jet; Mox Ruby; Mox Sapphire; Repulsor Bots
