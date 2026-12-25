@@ -1,0 +1,51 @@
+# Might of the Masses counts the creatures its controller has as it resolves (CR 608.2h). On turn 2 Bot1 has none and Bot2's
+# Phyrexian Walker stays 0/3. On turn 3 Bot1 has one, the target Memnite (1/1) itself: 2/2. On turn 5 it also has Ornithopter:
+# 3/3.
+
+[Bot1 Deck]
+Forest
+Might of the Masses
+Might of the Masses
+Might of the Masses
+Memnite
+Ornithopter
+Mountain x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Might of the Masses.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Might of the Masses
+? Bot2.Battlefield.Phyrexian Walker.Power = 0
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Might of the Masses.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Might of the Masses.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
