@@ -316,6 +316,9 @@ fn check_once(cx: &mut Cx) -> R<bool> {
             && !crate::attach::host_allows(&*cx, id, host, false)
         {
             unattach.push(id);
+        } else if obj.attached_player.is_some() {
+            // Only an Aura is attached to a player (CR 303.4): the night face of Curse of Leeches is a creature.
+            unattach.push(id);
         }
         if chars.is(CardType::Creature) {
             let toughness = chars.toughness.unwrap_or(0);
