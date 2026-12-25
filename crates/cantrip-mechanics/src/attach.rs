@@ -199,6 +199,16 @@ pub fn equipment_attached_to(q: &dyn Query, creature: ObjectId) -> Vec<ObjectId>
     q.state().battlefield().iter().copied().filter(|&id| q.attached_to(id) == Some(creature) && q.chars(id).has_subtype(Subtype::Equipment)).collect()
 }
 
+/// "Destroy all Auras attached to [those permanents]" (CR 701.8a, 608.2c): every Aura on the battlefield attached to one of `hosts`
+/// as the effect is carried out, whoever controls it, destroyed at once. The subtype is read through the words of the text of
+/// `item`'s source (CR 612.2). Hakim, Loreweaver, Street Sweeper and Treefolk Mystic print it.
+pub fn destroy_all_auras_attached_to(g: &mut dyn Game, item: &StackItem, hosts: &[ObjectId]) {
+    let aura = g.words(item.object).subtype(Subtype::Aura);
+    let attached = |&id: &ObjectId| g.obj(id).attached_to.is_some_and(|host| hosts.contains(&host)) && g.chars(id).has_subtype(aura);
+    let auras: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(attached).collect();
+    g.destroy_all(&auras);
+}
+
 /// "Enchanted or equipped" (CR 303.4b, 301.5a): an Aura or an Equipment is attached to `permanent`, whoever controls it. Asked by
 /// a look-back ability (CR 603.10a), `q` is the game as it was just before the event, so what left together with the permanent
 /// counts and what had left it earlier does not. Koll, the Forgemaster and Reyav, Master Smith print it.
