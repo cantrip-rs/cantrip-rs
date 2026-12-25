@@ -1,0 +1,83 @@
+# Gristle Grinner (3/3): "Whenever a creature dies, this creature gets +2/+2 until end of turn." Bot2's Black Lotus is sacrificed:
+# no creature died and nothing triggers. Bot1's Infest gives every creature -2/-2: Bot1's Memnite and Bot2's die at the same time,
+# one trigger each (CR 603.2c), and the Grinner goes from 1/1 to 3/3 and 5/5. On turn 4 it is 3/3.
+
+[Bot1 Deck]
+Gleemox x5
+Gristle Grinner
+Memnite
+Infest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Gristle Grinner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+? Stack.Count = 0
+? Bot1.Battlefield.Gristle Grinner.Power = 3
+? Bot1.Battlefield.Gristle Grinner.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Infest.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Gristle Grinner; Gristle Grinner)
+? Stack.Count = 2
+? Bot1.Battlefield.Gristle Grinner.Power = 1
+? Bot1.Battlefield.Gristle Grinner.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gristle Grinner.Power = 3
+? Bot1.Battlefield.Gristle Grinner.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gristle Grinner.Power = 5
+? Bot1.Battlefield.Gristle Grinner.Toughness = 5
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Gristle Grinner.Power = 3
+? Bot1.Battlefield.Gristle Grinner.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Gristle Grinner.Power = 3
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2

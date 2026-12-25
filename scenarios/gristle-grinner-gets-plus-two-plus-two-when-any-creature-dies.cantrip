@@ -1,0 +1,58 @@
+# Gristle Grinner {4}{B}, 3/3: "Whenever a creature dies, this creature gets +2/+2 until end of turn."
+# Bot1 pays five on turn 3 with Black Lotus (BBB), Mox Jet and Mox Pearl. On turn 4 Bot2 kills its own Memnite with Disfigure:
+# a creature died, so Bot1's Grinner is 5/5 until the end of that turn and 3/3 again on turn 5.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Black Lotus
+Gristle Grinner
+Island x20
+
+[Bot2 Deck]
+Memnite
+Disfigure
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gristle Grinner.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Gristle Grinner.Power = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Disfigure.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Gristle Grinner.Power = 5
+? Bot1.Battlefield.Gristle Grinner.Toughness = 5
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Gristle Grinner.Power = 3
+? Bot1.Battlefield.Gristle Grinner.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Gristle Grinner.Power = 3
+Bot1.Battlefield.Gristle Grinner.Toughness = 3
+Bot2.Life = 20
