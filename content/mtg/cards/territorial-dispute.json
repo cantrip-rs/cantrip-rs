@@ -1,0 +1,6 @@
+{
+  "name": "Territorial Dispute",
+  "manaCost": "{4}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, sacrifice this enchantment unless you sacrifice a land.\nPlayers can't play lands."
+}
