@@ -130,6 +130,20 @@ pub fn itself_while_attacking(q: &dyn LayerQuery, source: ObjectId, affected: Ob
     source == affected && q.state().attackers.iter().any(|a| a.id == source)
 }
 
+/// "Face-down creatures you don't control" (CR 708.5) as `PlayRule::LookAtFaceDown`'s predicate: any other player's, asked of each
+/// face-down permanent as it is now, so one turned face down later is seen too. Keeper of the Lens and Lumbering Laundry print it.
+pub fn creature_you_dont_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    q.state().obj(id).controller != asker.controller && q.chars(id).is(CardType::Creature)
+}
+
+/// "You may activate equip abilities any time you could cast an instant" (CR 702.6a, 602.5d) as a `CardDef::instant_activation`
+/// entry: the ability `index` of `source` is an equip ability, on any permanent, and the one activating it is this rule's
+/// controller. Leonin Shikari prints it; Forge Anew does for its controller's own turns.
+pub fn equip_ability_you_activate(q: &dyn Query, asker: &Asker, source: ObjectId, index: u8, activator: PlayerId) -> bool {
+    activator == asker.controller
+        && q.chars(source).abilities().nth(index as usize).is_some_and(|a| q.activated_ability(a).is_some_and(|d| d.equip))
+}
+
 /// "Each other creature you control with a +1/+1 counter on it" (CR 122.1, 613.1f) as `StaticDef::affects`:
 /// `your_creatures_with_plus_one_counters` except the source. Exava, Rakdos Blood Witch and Gallia, the Merrymaker print it, for haste.
 pub fn your_other_creatures_with_plus_one_counters(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {

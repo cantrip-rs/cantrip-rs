@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::disguise;
+use cantrip_mechanics::{disguise, statics};
 use cantrip_oracle as oracle;
-
-/// "Face-down creatures you don't control" (CR 708.5): any other player's, asked of each face-down permanent as it is now, so
-/// one turned face down later in the turn is seen too (the ruling).
-fn creature_you_dont_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
-    q.state().obj(id).controller != asker.controller && q.chars(id).is(CardType::Creature)
-}
 
 /// "Until end of turn, you may look at face-down creatures you don't control any time." (CR 611.2a, 708.5): the player is
 /// given the play rule for the turn, as an effect of the resolved ability. It is the player's, so it outlasts the Laundry
@@ -24,7 +18,7 @@ pub static CARD: CardDef = CardDef {
         "{2}: Until end of turn, you may look at face-down creatures you don't control any time.",
     )],
     delayed: &[granted_play_rule(
-        PlayRule::LookAtFaceDown(creature_you_dont_control),
+        PlayRule::LookAtFaceDown(statics::creature_you_dont_control),
         "You may look at face-down creatures you don't control any time.",
     )],
     ways: &[disguise::way(Cost::mana(mana("{5}")), "Disguise {5}")],

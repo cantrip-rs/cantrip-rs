@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects;
+use cantrip_mechanics::{effects, statics};
 use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_oracle as oracle;
 
@@ -9,16 +9,9 @@ fn equipment_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool 
         && matches!(t, Target::Object(id) if q.chars(id).has_subtype(Subtype::Equipment))
 }
 
-/// Whether the ability `index` of `source` is an equip ability (CR 702.6a).
-fn is_equip(q: &dyn Query, ability: AbilityRef) -> bool {
-    q.activated_ability(ability).is_some_and(|d| d.equip)
-}
-
 /// "During your turn, you may activate equip abilities any time you could cast an instant" (CR 702.6a, 602.5d).
 fn instant_equip(q: &dyn Query, asker: &Asker, source: ObjectId, index: u8, activator: PlayerId) -> bool {
-    activator == asker.controller
-        && q.state().turn.active == asker.controller
-        && q.chars(source).abilities().nth(index as usize).is_some_and(|a| is_equip(q, a))
+    q.state().turn.active == asker.controller && statics::equip_ability_you_activate(q, asker, source, index, activator)
 }
 
 /// "You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your turns"

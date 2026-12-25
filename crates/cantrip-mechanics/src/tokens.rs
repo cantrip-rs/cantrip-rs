@@ -2558,6 +2558,19 @@ pub static FUNGUS_CANT_BLOCK: CardDef = CardDef {
     ..token!(Fungus)
 };
 
+/// The 1/1 black Fungus Zombie creature token named Cordyceps Infected (CR 111.4). Ellie, Brick Master and Abby, Merciless Soldier
+/// make it.
+pub static CORDYCEPS_INFECTED: CardDef = CardDef {
+    name: "Cordyceps Infected",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Creature]),
+    subtypes: SubtypeSet::of(&[Subtype::Fungus, Subtype::Zombie]),
+    colors: Some(ColorSet::of(Color::Black)),
+    power: Some(1),
+    toughness: Some(1),
+    ..CardDef::BLANK
+};
+
 /// The 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block." (CR 111.1, 702.164a,
 /// 509.1b). Mirrex, Mite Overseer, Skrelv's Hive, Infested Fleshcutter, Crawling Chorus, Stinging Hivemaster and
 /// Indoctrination Attendant make it; the card file lists it in its `EXTRA`.

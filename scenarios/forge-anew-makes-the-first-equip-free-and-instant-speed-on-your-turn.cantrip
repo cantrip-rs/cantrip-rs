@@ -1,6 +1,7 @@
 # Forge Anew: during Bot1's turn equip abilities may be activated any time Bot1 could cast an instant, and the first
 # one each turn may be paid with {0}. Bloodforged Battle-Axe's Equip {2} is refused with a spell on the stack before
 # Forge Anew is out; afterwards, with Mox Emerald on the stack, Bot1 equips it to Ragavan for free (Ragavan is a 4/2).
+# On Bot2's turn the equip is refused again, though two Moxes could pay for it.
 
 [Bot1 Deck]
 Mox Ruby
@@ -40,12 +41,16 @@ Bot1.Hand.Forge Anew.Cast
 Bot1.Pass
 Bot1.Hand.Mox Emerald.Cast
 Bot1.Battlefield.Bloodforged Battle-Axe.Activate(Ragavan, Nimble Pilferer; Ability: rather than its cost (Forge Anew))
+? Stack.Count = 2
 Bot1.Pass
 Bot1.Pass
 [Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Bloodforged Battle-Axe.Activate(Ability: Equip)
 
 [Expect]
-Turn = 3
+Turn = 4
 Stack.Count = 0
 Bot1.Mana =
 Bot1.Battlefield.Bloodforged Battle-Axe.AttachedTo = Ragavan, Nimble Pilferer

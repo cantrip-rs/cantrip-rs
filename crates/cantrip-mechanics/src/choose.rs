@@ -8,6 +8,7 @@
 //! `card_from`, `cards_from`, `cards_from_kind`, `any_number_of`, `cards_within_total`) are kept for existing cards; new
 //! cards use `select`.
 
+use crate::players;
 use crate::select::{total_mana_value_at_most, Count, Selection};
 use cantrip_api::*;
 
@@ -297,6 +298,15 @@ fn ask_player(g: &mut dyn Game, chooser: PlayerId, ask: RequestKind) -> Result<O
 pub fn a_player_as_enters(g: &mut dyn Game, entering: &mut Entering, verb: &'static str) -> Result<(), Suspend> {
     let candidates = g.state().apnap().collect();
     entering.chosen_player = player(g, entering.controller, entering.object, candidates, verb, 0)?;
+    Ok(())
+}
+
+/// "As this creature enters, secretly choose an opponent." (CR 614.12a, 607.2d): chosen by the player it enters under, who alone is
+/// shown the choice until it is revealed as a cost. Guardian Archon and Emissary of Grudges print it.
+pub fn secretly_choose_an_opponent(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    let opponents = g.state().opponents(entering.controller).collect();
+    entering.secret_player =
+        players::unannounced(g, |g| player(g, entering.controller, entering.object, opponents, "is the chosen player", 0))?;
     Ok(())
 }
 
