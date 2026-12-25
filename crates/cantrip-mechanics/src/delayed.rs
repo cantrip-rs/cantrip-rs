@@ -513,3 +513,17 @@ pub fn first_target_gains_its_delayed_ability_until_end_of_turn(g: &mut dyn Game
     g.add_effect(item.object, creature, EffectKind::AddAbility(AbilityRef::delayed(this, 0)), Duration::EndOfTurn);
     Ok(())
 }
+
+/// "Until end of turn, any number of target creatures each gain '[an ability]'" (CR 611.2a, 611.2c, 613.1f): every target still legal
+/// as this resolves (CR 608.2b) gets the card's delayed ability number 0 as an ability of its own until the cleanup step, so its own
+/// controller activates it or controls its triggers. One instruction. Launch the Fleet prints it, and Setessan Tactics after its +1/+1.
+pub fn each_target_gains_its_delayed_ability_until_end_of_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let this = ability_card(g, item);
+    let creatures = crate::targets::legal_objects(g, item);
+    instruction(g, |g| {
+        for creature in creatures {
+            g.add_effect(item.object, creature, EffectKind::AddAbility(AbilityRef::delayed(this, 0)), Duration::EndOfTurn);
+        }
+    });
+    Ok(())
+}

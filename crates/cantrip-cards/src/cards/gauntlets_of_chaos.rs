@@ -43,10 +43,11 @@ fn exchange_control_target_artifact_creature(
     };
     g.end_sentence();
     if exchanged {
-        let auras: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| {
-            g.chars(id).has_subtype(g.words(item.object).subtype(Subtype::Aura))
-                && (g.obj(id).attached_to == first || g.obj(id).attached_to == second)
-        }).collect();
+        let auras: Vec<ObjectId> = [first, second]
+            .into_iter()
+            .flatten()
+            .flat_map(|permanent| cantrip_mechanics::attach::auras_attached_to(g, item.object, permanent))
+            .collect();
         g.destroy_all(&auras);
         g.end_sentence();
     }

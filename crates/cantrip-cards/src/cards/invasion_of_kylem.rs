@@ -1,19 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, pump, targets, tokens, triggers};
+use cantrip_mechanics::{effects, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "Up to two target creatures each get +2/+0 and gain vigilance and haste until end of turn." (CR 611.2a, 611.2c): one
 /// instruction for every target that is still legal (CR 608.2b).
 fn pump_and_gain(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let creatures = targets::legal_objects(g, item);
-    instruction(g, |g| {
-        for &creature in &creatures {
-            pump(g, item.object, creature, 2, 0);
-            effects::gain_until_end_of_turn(g, item.object, creature, Keyword::Vigilance);
-            effects::gain_until_end_of_turn(g, item.object, creature, Keyword::Haste);
-        }
-    });
-    Ok(())
+    effects::targets_get_and_gain_keywords(g, item, 2, 0, &[Keyword::Vigilance, Keyword::Haste])
 }
 
 /// "Whenever this token and at least one other creature token attack" (CR 508.1m, 603.2c): attackers declared together, the

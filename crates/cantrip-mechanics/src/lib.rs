@@ -195,6 +195,7 @@ pub mod statics;
 pub mod station;
 pub mod storied;
 pub mod storm;
+pub mod strive;
 pub mod spree;
 pub mod start_your_engines;
 pub mod tiered;

@@ -525,11 +525,21 @@ pub fn targets_get<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackIte
 /// as two steps. Heroes' Hangout's Patrol Night (+1/+0 and first strike), Invigorated Rampage's second mode (+2/+0 and trample)
 /// and Vic Fontaine, One Night Only (+2/+0 and lifelink) print it.
 pub fn targets_get_and_gain(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keyword: Keyword) -> Result<(), Suspend> {
+    targets_get_and_gain_keywords(g, item, power, toughness, &[keyword])
+}
+
+/// "Up to two target creatures each get +`power`/+`toughness` and gain [several keywords] until end of turn" (CR 611.2a): every
+/// target still legal as the spell or ability resolves (CR 608.2b), pumped and given each keyword as one instruction;
+/// `targets_get_and_gain` is the form with one keyword. Invasion of Kylem (+2/+0, vigilance and haste) and Desperate Stand (+2/+0, first strike
+/// and vigilance) print it.
+pub fn targets_get_and_gain_keywords(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keywords: &[Keyword]) -> Result<(), Suspend> {
     let creatures = crate::targets::legal_objects(g, item);
     instruction(g, |g| {
         for creature in creatures {
             crate::pump(g, item.object, creature, power, toughness);
-            gain_until_end_of_turn(g, item.object, creature, keyword);
+            for &keyword in keywords {
+                gain_until_end_of_turn(g, item.object, creature, keyword);
+            }
         }
     });
     Ok(())
@@ -5690,6 +5700,29 @@ pub fn each_ones_controller_draws(g: &mut dyn Game, permanents: &[ObjectId], exi
         let count = permanents.iter().filter(|&&p| g.obj(p).became.is_some_and(|b| exiled.contains(&b)) && g.controller(p) == player).count();
         g.draw(player, count as u32);
     }
+}
+
+/// "Gain control of [permanents] until end of turn. Untap them. They gain haste until end of turn." (CR 613.1b, 611.2a, 611.2c,
+/// 702.10): `permanents`, fixed as `item` begins this, change hands at once (CR 603.2c), untap together, and each gains haste.
+/// Three sentences, so state triggers are judged between them (CR 603.8, 608.2c). One already untapped, or already its
+/// controller's, gets the rest all the same. Broadcast Takeover, Harness by Force and In the Darkness Bind Them print it.
+pub fn gain_control_untap_and_haste_until_end_of_turn(g: &mut dyn Game, item: &StackItem, permanents: &[ObjectId]) {
+    g.gain_control_of_all(item.object, permanents, item.controller, Duration::EndOfTurn);
+    g.end_sentence();
+    g.untap_together(permanents);
+    g.end_sentence();
+    instruction(g, |g| {
+        for &permanent in permanents {
+            crate::haste_until_end_of_turn(g, item.object, permanent);
+        }
+    });
+}
+
+/// "The total number of creatures those players control" / "creatures those opponents control" (CR 608.2b, 608.2h): the
+/// creatures of every player `item` targets who is still a legal target, counted as this is asked. Call the Coppercoats and
+/// Officious Interrogation print it.
+pub fn creatures_target_players_control(g: &dyn Game, item: &StackItem) -> usize {
+    crate::targets::legal_players(g, item).into_iter().map(|player| crate::creatures_you_control(g, player)).sum()
 }
 
 /// "Exile target player's graveyard" (CR 406.2, 701.13): every card in the graveyard of the ability's first target player in
