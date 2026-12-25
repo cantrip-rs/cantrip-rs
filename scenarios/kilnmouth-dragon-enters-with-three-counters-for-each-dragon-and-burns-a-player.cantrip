@@ -1,0 +1,45 @@
+# Kilnmouth Dragon ({5}{R}{R} 5/5 flying, amplify 3), paid with exactly {B}{B}{B}{R}{R}{R}{R}, reveals two Dragon cards: three +1/+1 counters for each, an 11/11
+# (CR 702.38a). It can't tap the turn it came (CR 302.6). On turn 3 it taps to deal 6 to Bot2; Mox Ruby is no target for "any target" (CR 115.4).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Kilnmouth Dragon
+Slumbering Dragon
+Dragon Hatchling
+Goblin Piker
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kilnmouth Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Goblin Piker)
+Bot1.Choose(Slumbering Dragon; Dragon Hatchling)
+? Bot1.Battlefield.Kilnmouth Dragon.Counters.PlusOnePlusOne = 6
+! Bot1.Battlefield.Kilnmouth Dragon.Activate(Bot2; Cost: short)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Kilnmouth Dragon.Activate(Mox Ruby)
+Bot1.Battlefield.Kilnmouth Dragon.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 14
+Bot1.Battlefield.Kilnmouth Dragon.Tapped = true
+Bot1.Battlefield.Kilnmouth Dragon.Power = 11
+Bot1.Battlefield.Kilnmouth Dragon.Toughness = 11
+Bot1.Battlefield.Kilnmouth Dragon.Keywords = Flying
