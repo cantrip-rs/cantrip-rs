@@ -1,0 +1,51 @@
+# Gandalf, Westward Voyager: Bot2 reveals an Island, which shares no card type with Serra Angel. The Memnite under it is not
+# revealed. There is no copy; Bot1 draws a card, and Bot2 does not: the Island stays on top.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Gandalf, Westward Voyager
+Black Lotus
+Mox Pearl
+Mox Jet
+Serra Angel
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island
+Memnite
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gandalf, Westward Voyager.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Serra Angel.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = Island
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest
+Bot2.Hand.Count = 7
+Bot1.Battlefield.Serra Angel.Token = (absent)
