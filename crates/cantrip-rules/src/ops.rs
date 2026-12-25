@@ -8096,6 +8096,7 @@ pub fn set_attack_target(cx: &mut Cx, attacker: ObjectId, defender: Target) {
             a.target = defender;
             a.defending = defending;
             a.attacked_as = attacked_as;
+            a.planeswalker_gone = false;
             assignments.push(Event::AttackAssigned { attacker: a.id, defender, defending });
         }
     }
@@ -8386,7 +8387,7 @@ pub(crate) fn remove_from_combat(cx: &mut Cx, permanents: &[ObjectId]) {
             .attackers
             .iter()
             .filter(|a| !removed(a.id))
-            .map(|&a| if a.target.object().is_some_and(removed) { Attacker { target: Target::None, attacked_as: TypeSet::NONE, ..a } } else { a })
+            .map(|&a| if a.target.object().is_some_and(removed) { a.attacking_nothing() } else { a })
             .collect();
         cx.st().set_attackers(attackers);
     }
@@ -8478,7 +8479,7 @@ pub(crate) fn settle_combat(cx: &mut Cx) {
         let next = match a.target {
             Target::Object(id) => match attacked_as_now(cx, id, a.attacked_as) {
                 Some(now) => Attacker { attacked_as: now, ..a },
-                None => Attacker { target: Target::None, attacked_as: TypeSet::NONE, ..a },
+                None => a.attacking_nothing(),
             },
             _ => a,
         };

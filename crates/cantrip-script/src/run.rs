@@ -3331,7 +3331,11 @@ impl<'s> Run<'s> {
                 }
                 None => match self.objects(step, to, &d.creatures)?.into_iter().next() {
                     Some(c) => Some(c),
-                    None => return Ok(None),
+                    // What it attacks, as the player is: a planeswalker or a battle (CR 510.1b).
+                    None => match d.defender {
+                        Target::Object(o) if d.may_assign_to_defender && !self.objects(step, to, &[o])?.is_empty() => None,
+                        _ => return Ok(None),
+                    },
                 },
             };
             written.push(d.source);

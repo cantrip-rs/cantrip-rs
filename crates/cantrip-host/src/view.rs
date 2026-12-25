@@ -444,11 +444,12 @@ pub fn hexproof_from_text(qualities: HexproofFrom) -> String {
 }
 
 /// The keywords as a card's text words them, for the ones an effect gave an object or took from it.
-const KEYWORD_WORDS: [(Keyword, &str); 90] = [
+const KEYWORD_WORDS: [(Keyword, &str); 91] = [
     (Keyword::Flying, "Flying"),
     (Keyword::Haste, "Haste"),
     (Keyword::Vigilance, "Vigilance"),
     (Keyword::Trample, "Trample"),
+    (Keyword::TrampleOverPlaneswalkers, "Trample over planeswalkers"),
     (Keyword::FirstStrike, "First strike"),
     (Keyword::DoubleStrike, "Double strike"),
     (Keyword::Deathtouch, "Deathtouch"),

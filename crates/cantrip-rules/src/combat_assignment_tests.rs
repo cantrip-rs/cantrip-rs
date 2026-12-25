@@ -51,12 +51,25 @@ static LETHAL_BY_POWER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// Trample and trample over planeswalkers.
+static PAST: CardDef = CardDef {
+    name: "Assignment Test Past",
+    types: TypeSet::of(&[CardType::Creature]),
+    keywords: Keywords::of(&[Keyword::Trample, Keyword::TrampleOverPlaneswalkers]),
+    power: Some(7),
+    toughness: Some(7),
+    ..CardDef::BLANK
+};
+static TRAMPLER: CardDef = CardDef { name: "Assignment Test Trampler", keywords: Keywords::of(&[Keyword::Trample]), ..PAST };
+static WALKER: CardDef = CardDef { name: "Assignment Test Walker", types: TypeSet::of(&[CardType::Planeswalker]), ..CardDef::BLANK };
+static BATTLE: CardDef = CardDef { name: "Assignment Test Battle", types: TypeSet::of(&[CardType::Battle]), ..CardDef::BLANK };
+
 fn cx(game: &mut Game) -> Cx<'_> {
     Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
 }
 
 fn table(cards: &[(&'static CardDef, PlayerId)]) -> (Game, Vec<ObjectId>) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&NEGATIVE, &ABSOLUTE, &TOUGHNESS, &UNBLOCKED, &LETHAL_BY_POWER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&NEGATIVE, &ABSOLUTE, &TOUGHNESS, &UNBLOCKED, &LETHAL_BY_POWER, &PAST, &TRAMPLER, &WALKER, &BATTLE])));
     let mut game = Game::new(table, &crate::Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     let ids = cards.iter().map(|&(def, owner)| {
         let id = game.state.push_obj(Obj::new(table.id_of(def), owner, Zone::BATTLEFIELD));
@@ -791,4 +804,88 @@ fn the_state_based_actions_ask_what_is_lethal() {
     crate::settle::state_based_actions_alone(&mut cx(&mut game)).expect("no choices");
     let there: Vec<bool> = ids[..4].iter().map(|&id| game.state.battlefield().contains(&id)).collect();
     assert_eq!(there, [true, false, true, false]);
+}
+
+/// `ME`'s `attacker` attacks `THEM`'s permanent `ids[1]`, a planeswalker or a battle with 2 loyalty or defense, blocked by
+/// `ids[2..]`.
+fn attack_a_permanent(attacker: &'static CardDef, attacked: &'static CardDef, blocker: Option<(i32, i32)>, loyalty: i32) -> (Game, Vec<ObjectId>) {
+    let mut cards = vec![(attacker, ME), (attacked, THEM)];
+    cards.extend(blocker.map(|_| (&NEGATIVE, THEM)));
+    let (mut game, ids) = table(&cards);
+    let kind = if attacked.is(CardType::Battle) { CounterKind::Defense } else { CounterKind::Loyalty };
+    crate::counters::put(&mut cx(&mut game), ids[1], kind, loyalty, THEM, crate::counters::How::Effect);
+    game.state.set_attackers(vec![Attacker { blocked: blocker.is_some(), ..Attacker::new(ids[0], Target::Object(ids[1]), THEM, attacked.types) }]);
+    if let Some((power, toughness)) = blocker {
+        let card = game.cards.id_of(&NEGATIVE);
+        game.state.update_obj(ids[2], |o| o.copy = Some(Copiable::of(card).sized(power, toughness)));
+        game.state.set_blocks(vec![Block { blocker: ids[2], attacker: ids[0], first_strike: false }]);
+    }
+    game.state.update_turn(|t| t.set_step(Step::CombatDamage));
+    (game, ids)
+}
+
+/// Whether a request asks how much is past the planeswalker, and the most it takes.
+fn most_past(kind: &RequestKind) -> Option<u32> {
+    match kind {
+        RequestKind::ChooseNumber { most, .. } => Some(*most),
+        _ => None,
+    }
+}
+
+/// CR 702.19c: damage past the planeswalker's loyalty goes to its controller as far as the attacker's controller chooses; with
+/// trample alone, or with no damage past it, nothing is asked and all of it is the planeswalker's.
+#[test]
+fn trample_over_planeswalkers_assigns_what_is_past_the_loyalty_to_the_controller() {
+    for (chosen, life, left) in [(5, 15, 0), (3, 17, 0), (0, 20, 0)] {
+        let (mut game, ids) = attack_a_permanent(&PAST, &WALKER, None, 2);
+        let asked = deal_answering(&mut game, &[Answer::Announce(chosen)]);
+        assert_eq!(asked.iter().map(|(player, kind)| (*player, most_past(kind))).collect::<Vec<_>>(), [(ME, Some(5))]);
+        assert_eq!(game.state.player(THEM).life, life);
+        assert_eq!(game.state.obj(ids[1]).counters(CounterKind::Loyalty).max(0), left);
+    }
+    for (attacker, loyalty) in [(&TRAMPLER, 2), (&PAST, 7)] {
+        let (mut game, _) = attack_a_permanent(attacker, &WALKER, None, loyalty);
+        assert!(deal_answering(&mut game, &[]).is_empty());
+        assert_eq!(game.state.player(THEM).life, 20);
+    }
+}
+
+/// CR 702.19c: lethal damage to its blockers comes first - 3 to a 3/3, 2 to the planeswalker and 2 past it.
+#[test]
+fn trample_over_planeswalkers_counts_the_blockers_first() {
+    let (mut game, ids) = attack_a_permanent(&PAST, &WALKER, Some((3, 3)), 2);
+    let shares = Answer::Shares(vec![(ids[0], Some(ids[2]), 3), (ids[0], None, 4)]);
+    let asked = deal_answering(&mut game, &[shares, Answer::Announce(2)]);
+    assert_eq!(asked.last().and_then(|(_, kind)| most_past(kind)), Some(2));
+    assert_eq!(game.state.player(THEM).life, 18);
+    assert_eq!(game.state.obj(ids[2]).damage, 3);
+    assert_eq!(game.state.obj(ids[1]).counters(CounterKind::Loyalty), 0);
+}
+
+/// CR 702.19c: what other creatures assign the planeswalker in the same step counts: 7 loyalty, 2 from another attacker, so 5 of
+/// the 7 are needed.
+#[test]
+fn trample_over_planeswalkers_counts_other_attackers_damage() {
+    let (mut game, ids) = attack_a_permanent(&PAST, &WALKER, Some((2, 2)), 7);
+    let other = ids[2];
+    game.state.set_blocks(Vec::new());
+    game.state.update_obj(other, |o| o.controller = ME);
+    let to = |id| Attacker::new(id, Target::Object(ids[1]), THEM, TypeSet::of(&[CardType::Planeswalker]));
+    game.state.set_attackers(vec![to(ids[0]), to(other)]);
+    let asked = deal_answering(&mut game, &[Answer::Announce(2)]);
+    assert_eq!(asked.iter().map(|(_, kind)| most_past(kind)).collect::<Vec<_>>(), [Some(2)]);
+    assert_eq!(game.state.player(THEM).life, 18);
+    assert_eq!(game.state.obj(ids[1]).counters(CounterKind::Loyalty), 0);
+}
+
+/// CR 702.19e: the planeswalker gone from combat, all of the damage is its controller's to be dealt, and nothing is asked - with
+/// trample over planeswalkers alone: another creature then deals none (CR 506.4c), as does this one where a battle is gone.
+#[test]
+fn trample_over_planeswalkers_reaches_the_player_once_the_planeswalker_is_gone() {
+    for (attacker, attacked, life) in [(&PAST, &WALKER, 13), (&TRAMPLER, &WALKER, 20), (&PAST, &BATTLE, 20)] {
+        let (mut game, ids) = attack_a_permanent(attacker, attacked, None, 2);
+        crate::ops::move_together(&mut cx(&mut game), &[crate::ops::Moving::to(ids[1], Zone::graveyard(THEM))], ZoneReason::Other);
+        assert!(deal_answering(&mut game, &[]).is_empty());
+        assert_eq!(game.state.player(THEM).life, life);
+    }
 }

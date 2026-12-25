@@ -5101,6 +5101,9 @@ pub struct Attacker {
     /// battle or both - what it was as it was attacked, kept up to date while it stays attacked (`ops::settle_combat`), so
     /// a change from both to one is told from a change from one to the other. None for a player, or once it attacks nothing.
     pub attacked_as: TypeSet,
+    /// It attacks nothing now because the planeswalker it attacked was removed from combat: with trample over planeswalkers
+    /// its combat damage may still go to its defending player (CR 702.19e). False once it is attacking something again.
+    pub planeswalker_gone: bool,
     pub blocked: bool,
     /// It had first strike or double strike as this combat's first-strike damage step began (CR 510.4): in the regular
     /// combat damage step it assigns combat damage only if it has double strike then.
@@ -5111,10 +5114,16 @@ pub struct Attacker {
 }
 
 impl Attacker {
+    /// This attacking creature once the planeswalker or battle it attacks has been removed from combat (CR 506.4c).
+    pub fn attacking_nothing(self) -> Attacker {
+        let planeswalker_gone = self.attacked_as.has(CardType::Planeswalker);
+        Attacker { target: Target::None, attacked_as: TypeSet::NONE, planeswalker_gone, ..self }
+    }
+
     /// An attacking creature attacking `target` as `attacked_as`, whose defending player is `defending`: unblocked, in no
     /// band, not yet in any combat damage step.
     pub const fn new(id: ObjectId, target: Target, defending: PlayerId, attacked_as: TypeSet) -> Attacker {
-        Attacker { id, target, defending, attacked_as, blocked: false, first_strike: false, band: 0 }
+        Attacker { id, target, defending, attacked_as, planeswalker_gone: false, blocked: false, first_strike: false, band: 0 }
     }
 }
 
