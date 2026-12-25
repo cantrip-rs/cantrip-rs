@@ -40,7 +40,7 @@ pub fn search(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: Obj
 /// (`Game::may_search`), the library then left out - of the cards shown, of the cards `rule` lists as eligible and of the
 /// zones the searcher is told are searched alike, so no card of the library is named anywhere in the question (its objects
 /// are shown to the searcher).
-fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: ObjectId, destination: SearchDestination, mut rule: Selection, also: &[Zone]) -> Result<Vec<ObjectId>, Suspend> {
+pub fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: ObjectId, destination: SearchDestination, mut rule: Selection, also: &[Zone]) -> Result<Vec<ObjectId>, Suspend> {
     let may_search = g.may_search(searcher, owner);
     let also_zones = also.iter().fold(ZoneKinds::NONE, |kinds, zone| kinds.with(zone.kind()));
     let zones = if may_search { also_zones.with(ZoneKind::Library) } else { also_zones };
