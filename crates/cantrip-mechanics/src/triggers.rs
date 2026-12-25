@@ -1818,6 +1818,18 @@ pub fn subject_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackIt
     Ok(())
 }
 
+/// "It gets +`P`/+`T` and gains haste until end of turn" (CR 611.2a, 702.10): the creature the trigger is about, both at once. One that
+/// has left the battlefield by then is a new object (CR 400.7), so nothing happens. Enduring Courage and Ogre Battledriver print it.
+pub fn subject_gets_and_gains_haste<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(creature) = item.subject {
+        instruction(g, |g| {
+            crate::pump(g, item.object, creature, P, T);
+            crate::haste_until_end_of_turn(g, item.object, creature);
+        });
+    }
+    Ok(())
+}
+
 /// "Whenever you cast a permanent spell using mana produced by this permanent" (CR 601.2h, 603.2): a spell its controller cast, a
 /// permanent spell as it is on the stack (CR 110.4a), some of whose total cost was paid with mana this permanent produced -
 /// however little, and with whatever else. The ability is about the spell. The Myriad Pools and Tecutlan, the Searing Rift print it.
