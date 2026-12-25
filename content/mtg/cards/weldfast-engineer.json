@@ -1,0 +1,8 @@
+{
+  "name": "Weldfast Engineer",
+  "manaCost": "{1}{B}{R}",
+  "type": "Creature — Human Artificer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of combat on your turn, target artifact creature you control gets +2/+0 until end of turn."
+}
