@@ -1,0 +1,45 @@
+# Master Transmuter: "{U}, {T}, Return an artifact you control to its owner's hand: You may put an artifact card from your hand
+# onto the battlefield." Cast on turn 3 with two Islands and two Moxen; on turn 5 its controller returns Mox Jet to hand as the
+# cost and puts Mox Sapphire from hand onto the battlefield untapped.
+
+[Bot1 Deck]
+Master Transmuter
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Island
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Master Transmuter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Master Transmuter.Activate
+Bot1.Choose(Mox Jet)
+Bot1.Choose(Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Master Transmuter.Tapped = true
+Bot1.Battlefield.Mox Jet = (absent)
+Bot1.Battlefield.Mox Sapphire.Tapped = false
