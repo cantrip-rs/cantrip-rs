@@ -1,0 +1,41 @@
+# Ghor-Clan Rampager cast for {2}{R}{G}: a 4/4 whose own trample (CR 702.19b) assigns 2 to a blocking Ornithopter and 2 to Bot2.
+
+[Bot1 Deck]
+Ghor-Clan Rampager
+Sol Ring
+Mox Jet
+Mox Ruby
+Mox Emerald
+Forest x15
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ghor-Clan Rampager.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ghor-Clan Rampager.Power = 4
+? Bot1.Battlefield.Ghor-Clan Rampager.Toughness = 4
+? Bot1.Battlefield.Ghor-Clan Rampager.Keywords = Trample
+Bot1.Attack(Ghor-Clan Rampager > Bot2)
+Bot2.Block(Ornithopter > Ghor-Clan Rampager)
+Bot1.AssignDamage(Ghor-Clan Rampager > Ornithopter: 2; Ghor-Clan Rampager > Bot2: 2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter

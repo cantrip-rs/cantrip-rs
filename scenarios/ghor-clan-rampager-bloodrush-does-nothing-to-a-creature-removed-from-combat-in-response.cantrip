@@ -1,0 +1,48 @@
+# Ghor-Clan Rampager's bloodrush needs an attacking creature as it resolves too: in response Bot1 removes its own Memnite from combat
+# with Reconnaissance, so Memnite is no longer an attacking creature (CR 506.4) and the ability does nothing (CR 608.2b). Memnite
+# stays a 1/1 without trample, and the Rampager, discarded as a cost, stays in the graveyard.
+
+[Bot1 Deck]
+Ghor-Clan Rampager
+Reconnaissance
+Memnite
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reconnaissance.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ghor-Clan Rampager.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Reconnaissance.Activate(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 3
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Graveyard = Ghor-Clan Rampager

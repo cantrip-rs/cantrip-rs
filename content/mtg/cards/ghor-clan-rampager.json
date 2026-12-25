@@ -1,0 +1,11 @@
+{
+  "name": "Ghor-Clan Rampager",
+  "manaCost": "{2}{R}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nBloodrush — {R}{G}, Discard this card: Target attacking creature gets +4/+4 and gains trample until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

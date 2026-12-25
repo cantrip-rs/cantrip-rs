@@ -1,0 +1,61 @@
+# Ghor-Clan Rampager's bloodrush targets any attacking creature, an opponent's as well (CR 115.1). Turn 2: Bot1 has two red mana and
+# no green, so it can't be paid for. Turn 4: Bot1 pays exactly {R}{G} for Bot2's attacking Raging Goblin. It is an ability on the
+# stack, not a spell (CR 602.2a), so Bot2's Counterspell has nothing to target. The Goblin hits for 5, and is a 1/1 on turn 5.
+
+[Bot1 Deck]
+Ghor-Clan Rampager
+Mox Ruby
+Mountain
+Mountain x4
+Mox Emerald
+Mountain x12
+
+[Bot2 Deck]
+Raging Goblin
+Mox Ruby
+Counterspell
+Mox Sapphire
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Attack(Raging Goblin > Bot1)
+Bot2.Pass
+! Bot1.Hand.Ghor-Clan Rampager.Activate(Bot2.Battlefield.Raging Goblin; Mana: short)
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Life = 19
+Bot1.Hand.Mox Emerald.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Raging Goblin > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ghor-Clan Rampager.Activate(Bot2.Battlefield.Raging Goblin)
+? Bot1.Mana =
+? Bot1.Graveyard = Ghor-Clan Rampager
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Counterspell.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Raging Goblin.Power = 5
+? Bot2.Battlefield.Raging Goblin.Toughness = 5
+? Bot2.Battlefield.Raging Goblin.Keywords = Haste; Trample
+[T4 Bot2.Main2]
+? Bot1.Life = 14
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Raging Goblin.Power = 1
+Bot2.Battlefield.Raging Goblin.Toughness = 1
+Bot2.Battlefield.Raging Goblin.Keywords = Haste

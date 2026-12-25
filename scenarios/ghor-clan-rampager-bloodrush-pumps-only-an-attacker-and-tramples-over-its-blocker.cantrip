@@ -1,0 +1,69 @@
+# Ghor-Clan Rampager's bloodrush, {R}{G} (CR 207.2c, 602.1a, 702.19b). Turn 3: Bears attack with only green mana at hand, so the
+# ability can't be paid for. Turn 5: before combat it isn't offered, having no attacking creature to target; once the Bears attack
+# and Ornithopter blocks, neither the blocker nor Bot1's Memnite at home may be the target. The Bears are 6/6 with trample: 2 to
+# Ornithopter and 4 to Bot2. The effect is still there in the second main phase and gone on turn 6 (CR 611.2a).
+
+[Bot1 Deck]
+Ghor-Clan Rampager
+Grizzly Bears
+Memnite
+Mox Emerald
+Forest
+Forest
+Forest
+Mox Ruby
+Forest x12
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot1.Hand.Ghor-Clan Rampager.Activate(Bot1.Battlefield.Grizzly Bears; Mana: short)
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+! Bot1.Hand.Ghor-Clan Rampager.Activate
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Ornithopter > Grizzly Bears)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Ghor-Clan Rampager.Activate(Bot1.Battlefield.Memnite)
+! Bot1.Hand.Ghor-Clan Rampager.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Ghor-Clan Rampager.Activate(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+? Bot1.Graveyard = Ghor-Clan Rampager
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Step = Blockers
+Bot1.AssignDamage(Grizzly Bears > Ornithopter: 2; Grizzly Bears > Bot2: 4)
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+? Bot2.Graveyard = Ornithopter
+? Bot1.Battlefield.Grizzly Bears.Power = 6
+? Bot1.Battlefield.Grizzly Bears.Toughness = 6
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Memnite.Power = 1
