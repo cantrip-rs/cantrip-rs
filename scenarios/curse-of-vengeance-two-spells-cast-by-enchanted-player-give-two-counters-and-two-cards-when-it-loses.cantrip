@@ -1,0 +1,52 @@
+# Curse of Vengeance (CR 603.2, 122.1, 104.3c, 119.3, 121.1): "Whenever enchanted player casts a spell, put a spite counter on this Aura."
+# "When enchanted player loses the game, you gain X life and draw X cards, where X is the number of spite counters on this Aura."
+# Bot1 casts the Curse on Bot2 on turn 4. Bot2 casts two Moxes on turn 5 (two spite counters). Bot2 has a nine-card library, so it loses on
+# its turn-8 draw step; Bot1 (the controller) gains 2 life and draws 2 cards: 20 -> 22 life, hand 7 -> 9. Bot3 is still in the game.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Curse of Vengeance
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Island x7
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Curse of Vengeance.Cast(Bot2)
+[T4 Bot1.Main2]
+[T5 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+[T8 Bot2.Draw]
+? Bot2.Status = Lost
+? Stack = Curse of Vengeance
+Bot1.Pass
+Bot3.Pass
+[T9 Bot3.Main1]
+
+[Expect]
+Bot1.Life = 22
+Bot1.Hand.Count = 9
+Bot3.Life = 20

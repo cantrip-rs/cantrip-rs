@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Vengeance",
+  "manaCost": "{B}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nWhenever enchanted player casts a spell, put a spite counter on this Aura.\nWhen enchanted player loses the game, you gain X life and draw X cards, where X is the number of spite counters on this Aura."
+}

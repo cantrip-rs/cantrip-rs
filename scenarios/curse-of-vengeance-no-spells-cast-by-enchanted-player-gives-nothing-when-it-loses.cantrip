@@ -1,0 +1,48 @@
+# Curse of Vengeance (CR 603.2, 122.1, 104.3c, 119.3, 121.1): with no spite counters, X is 0, so when Bot2 loses on turn 8 Bot1 gains no life and
+# draws no cards. Bot1 draws on turn 1 in a three-player game (no first-turn skip), so its hand is 7 before the loss: 20 life, hand 7.
+# Bot2 casts nothing, so the Aura has no counters.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Curse of Vengeance
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Island x7
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Curse of Vengeance.Cast(Bot2)
+[T4 Bot1.Main2]
+[T5 Bot2.Main1]
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+[T8 Bot2.Draw]
+? Bot2.Status = Lost
+? Stack = Curse of Vengeance
+Bot1.Pass
+Bot3.Pass
+[T9 Bot3.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 7
