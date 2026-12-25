@@ -1,0 +1,45 @@
+# Phyrexian Infiltrator's ability with the Infiltrator dead: Bot2's Lightning Bolt kills it in response, so there is nothing to give and Bot2
+# keeps the Memnite (CR 701.12a).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Phyrexian Infiltrator
+Island x14
+
+[Bot2 Deck]
+Mountain
+Memnite
+Lightning Bolt
+Mountain x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Phyrexian Infiltrator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Phyrexian Infiltrator.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Infiltrator)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Phyrexian Infiltrator
+Bot2.Battlefield = Mountain; Memnite

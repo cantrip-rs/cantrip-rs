@@ -1,0 +1,8 @@
+{
+  "name": "Phyrexian Infiltrator",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Phyrexian Minion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{2}{U}{U}: Exchange control of this creature and target creature. (This effect lasts indefinitely.)"
+}
