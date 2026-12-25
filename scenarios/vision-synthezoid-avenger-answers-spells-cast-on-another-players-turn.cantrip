@@ -1,0 +1,73 @@
+# Vision, Synthezoid Avenger: "Whenever a player casts a spell, if it isn't that player's turn, choose one." Nothing
+# triggers for Bot1's Memnite on Bot1's turn or Bot2's Ornithopter on Bot2's. Bot1's Fog on Bot2's turn 4 does: Bot1
+# chooses the +1/+1 counter. Bot2's Fog on Bot1's turn 5 does too, whoever casts it: Bot1 has Vision phase out. He is
+# back on turn 7 with his counter (CR 702.26d).
+
+[Bot1 Deck]
+Gleemox x4
+Vision, Synthezoid Avenger
+Memnite
+Fog
+Forest x10
+
+[Bot2 Deck]
+Forest
+Fog
+Ornithopter
+Forest x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vision, Synthezoid Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Fog.Cast
+Bot1.Modes(1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vision, Synthezoid Avenger.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fog.Cast
+Bot1.Modes(2)
+Bot2.Pass
+Bot1.Pass
+? Bot1.PhasedOut = Vision, Synthezoid Avenger
+? Bot1.PhasedOut.Vision, Synthezoid Avenger.Counters.PlusOnePlusOne = 1
+? Stack = Fog
+[T7 Bot1.Upkeep]
+
+[Expect]
+Turn = 7
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Vision, Synthezoid Avenger.Power = 4
