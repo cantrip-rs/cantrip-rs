@@ -1,0 +1,49 @@
+# Gavi, Nest Warden: paying {0} rather than Shark Typhoon's "Cycling {X}{1}{U}", X is 0 (its ruling): the Shark is a 0/0
+# and is put into the graveyard at once (CR 704.5f), and the card is drawn. Landcycling is cycling (CR 702.29f): in
+# Bot2's upkeep Chartooth Cougar is mountaincycled for {0}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Gavi, Nest Warden
+Shark Typhoon
+Chartooth Cougar
+Island
+Island x3
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gavi, Nest Warden.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Shark Typhoon.Activate(Ability: rather than its cost (Gavi, Nest Warden))
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shark Token = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T2 Bot2.Upkeep]
+Bot1.Hand.Chartooth Cougar.Activate(Ability: rather than its cost (Gavi, Nest Warden))
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Hand = Island; Island; Mountain
+Bot1.Graveyard = Chartooth Cougar; Shark Typhoon; Black Lotus
