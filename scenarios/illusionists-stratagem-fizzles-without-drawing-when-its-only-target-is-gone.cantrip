@@ -1,0 +1,66 @@
+# Illusionist's Stratagem with one chosen target (CR 608.2b): on turn 9 Bot1 targets its only Thraben Inspector and, while the Stratagem is
+# on the stack, casts Ephemerate on that Inspector. Ephemerate returns it as a new object, so the Stratagem's only target is illegal and
+# the spell does nothing: it draws no card. The returned Inspector investigates again: two Clues in all.
+# Ephemerate has rebound, so it is exiled as it resolves and the graveyard holds only the Stratagem.
+# Mana: turn 9 has four Plains and an Island. The Stratagem takes Island and three Plains; the fourth Plains pays for Ephemerate.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Thraben Inspector
+Illusionist's Stratagem
+Island
+Ephemerate
+Plains
+Plains
+Plains
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Illusionist's Stratagem.Cast
+Bot1.Target(Thraben Inspector)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Thraben Inspector)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+
+[Expect]
+Turn = 10
+Stack.Count = 0
+Bot1.Graveyard.Count = 1
+Bot1.Hand = Plains; Plains; Plains
+Bot1.Battlefield = Plains; Plains; Plains; Plains; Island; Thraben Inspector; Clue Token; Clue Token
