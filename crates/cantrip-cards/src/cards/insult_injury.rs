@@ -18,13 +18,7 @@ fn double(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &mut Proposal) {
 fn insult(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.damage_cant_be_prevented();
     g.end_sentence();
-    g.add_player_effect(
-        item.controller,
-        item.object,
-        EffectKind::ReplacementRule { card: item.ability.card, index: 0, value: 0, player: None },
-        Duration::EndOfTurn,
-    );
-    Ok(())
+    replacements::make_replacement_this_turn(g, item)
 }
 
 pub static INSULT: CardDef = CardDef {

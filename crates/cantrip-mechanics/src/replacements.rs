@@ -404,6 +404,16 @@ pub fn exile_if_it_would_die(g: &mut dyn Game, item: &StackItem, index: u8, crea
     g.add_effect(item.object, creature, EffectKind::Replacement { card: item.ability.card, index, to: Target::None, into: Target::None, value: 0 }, Duration::EndOfTurn);
 }
 
+/// "Until end of turn, if [something would happen], ..." or "The next time [it] would happen this turn, ..." (CR 611.2a, 614.1a):
+/// makes the first of the card's `granted_replacements` for the ability's controller, about no one object, until end of turn. It
+/// outlasts its source, and each resolution makes one more. Aegis of Honor, Blood of the Martyr, Deep Water, Prairie Dog and Words
+/// of Worship print it.
+pub fn make_replacement_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let rule = EffectKind::ReplacementRule { card: item.ability.card, index: 0, value: 0, player: None };
+    g.add_player_effect(item.controller, item.object, rule, Duration::EndOfTurn);
+    Ok(())
+}
+
 /// Which permanents `opponents_enter_tapped` taps: a bit set of these.
 pub mod enter_tapped {
     pub const CREATURES: u8 = 1;
@@ -491,6 +501,22 @@ pub fn instead_of_drawing(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
 /// (CR 121.6a). Thought Reflection, Underrealm Lich and Abundance print it.
 pub fn you_would_draw_a_card(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::Draw(d) if d.player == asker.controller)
+}
+
+fn granted_you_would_draw_a_card(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &Proposal) -> bool {
+    you_would_draw_a_card(q, asker, proposal)
+}
+
+fn granted_instead_of_drawing(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &mut Proposal) {
+    instead_of_drawing(q, asker, proposal);
+}
+
+/// "The next time you would draw a card this turn, [...] instead" (CR 121.6, 614.1a): the first draw of the effect's controller
+/// after it was made, which uses the effect up, an empty library being no matter (CR 121.6a). What happens in the draw's place is
+/// the card's `.then(...)`, and `make_replacement_this_turn` makes the effect. Aladdin's Lamp, Mangara's Tome, Ring of Ma'rûf and
+/// Words of War, Wind and Worship print it.
+pub const fn next_draw_this_turn_instead(hint: &'static str) -> GrantedReplacementDef {
+    granted_replacement(ReplacementKind::Draw, granted_you_would_draw_a_card, granted_instead_of_drawing, hint).once()
 }
 
 /// "If you would draw a card, draw two cards instead." (CR 121.6, 614.1a) Thought Reflection and Mr. Spock, Science Officer print this.
