@@ -1,0 +1,8 @@
+{
+  "name": "Denizen of the Deep",
+  "manaCost": "{6}{U}{U}",
+  "type": "Creature — Serpent",
+  "power": 11,
+  "toughness": 11,
+  "oracleText": "When this creature enters, return each other creature you control to its owner's hand."
+}
