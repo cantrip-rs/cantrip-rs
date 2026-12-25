@@ -1,0 +1,45 @@
+# Auriok Edgewright's own metalcraft grant and Quick Draw's "lose first strike and double strike" both work in layer 6 (CR 613.1f), so the
+# later one wins (CR 613.7): with four artifacts still out, the Edgewright has no double strike for the rest of Bot1's turn, and has it
+# again on turn 4.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Quick Draw
+Mountain x17
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Emerald
+Auriok Edgewright
+Memnite
+Plains x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Auriok Edgewright.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Auriok Edgewright.Keywords = DoubleStrike
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Quick Draw.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Auriok Edgewright.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Auriok Edgewright.Keywords = DoubleStrike

@@ -1,0 +1,8 @@
+{
+  "name": "Auriok Edgewright",
+  "manaCost": "{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Metalcraft — This creature has double strike as long as you control three or more artifacts."
+}
