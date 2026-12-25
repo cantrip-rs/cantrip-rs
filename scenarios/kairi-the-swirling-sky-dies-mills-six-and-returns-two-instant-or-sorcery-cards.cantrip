@@ -1,0 +1,40 @@
+# Kairi, the Swirling Sky (dies, second mode: "Mill six cards, then return up to two instant and/or sorcery cards from your
+# graveyard to your hand."): the six cards milled are Lightning Bolt, Ponder, Shock, Memnite and two Islands. Three cards
+# are refused and so is Memnite; Ponder, just milled, and Infernal Grasp, in the graveyard before, return.
+
+[Bot1 Deck]
+Black Lotus x3
+Kairi, the Swirling Sky
+Infernal Grasp
+Island x2
+Lightning Bolt
+Ponder
+Shock
+Memnite
+Island x2
+Swamp x2
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kairi, the Swirling Sky.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infernal Grasp.Cast(Kairi, the Swirling Sky)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ponder; Shock; Lightning Bolt)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Ponder; Infernal Grasp)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Infernal Grasp; Island; Island; Ponder
+Bot1.Library = Swamp; Swamp
+Bot1.Graveyard.Count = 9

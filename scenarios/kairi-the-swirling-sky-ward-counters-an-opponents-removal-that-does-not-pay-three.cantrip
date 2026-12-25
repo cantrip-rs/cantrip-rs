@@ -1,0 +1,42 @@
+# Kairi, the Swirling Sky ("Flying, ward {3}"): Bot2 casts Infernal Grasp on it and has two mana left, one short of ward's
+# {3}, so the spell is countered.
+
+[Bot1 Deck]
+Black Lotus x2
+Kairi, the Swirling Sky
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kairi, the Swirling Sky.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Kairi, the Swirling Sky)
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Kairi, the Swirling Sky
+Bot1.Battlefield.Kairi, the Swirling Sky.Keywords = Flying
+Bot2.Graveyard = Infernal Grasp
+Bot2.Life = 20
