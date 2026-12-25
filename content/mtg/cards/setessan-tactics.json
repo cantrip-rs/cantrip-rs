@@ -1,0 +1,6 @@
+{
+  "name": "Setessan Tactics",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Strive — This spell costs {G} more to cast for each target beyond the first.\nUntil end of turn, any number of target creatures each get +1/+1 and gain \"{T}: This creature fights another target creature.\""
+}
