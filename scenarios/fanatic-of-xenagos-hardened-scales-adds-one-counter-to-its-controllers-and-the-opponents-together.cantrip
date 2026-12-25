@@ -1,0 +1,48 @@
+# Fanatic of Xenagos entering with counters two players put on it (CR 122.6a): Bot2 pays tribute 1, and Bot1's Metallic Mimic, which
+# chose Warrior, gives it an additional one that Bot1 puts. Its entering is one event, so Bot1's Hardened Scales has one opportunity
+# at it (CR 614.5): that many plus one is three, not one more for each player's.
+
+[Bot1 Deck]
+Hardened Scales
+Metallic Mimic
+Black Lotus
+Forest
+Mox Ruby
+Mox Emerald
+Fanatic of Xenagos
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Metallic Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fanatic of Xenagos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+? Stack.Count = 0
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Fanatic of Xenagos.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Fanatic of Xenagos.Power = 6
+Bot1.Battlefield.Fanatic of Xenagos.Toughness = 6
+Bot1.Battlefield.Fanatic of Xenagos.Keywords = Trample

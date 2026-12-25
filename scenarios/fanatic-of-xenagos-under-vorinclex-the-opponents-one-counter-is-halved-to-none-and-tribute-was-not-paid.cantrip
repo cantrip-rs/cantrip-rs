@@ -1,0 +1,46 @@
+# Fanatic of Xenagos under Bot1's Vorinclex, Monstrous Raider, which halves the counters an opponent puts, and tribute's are put
+# by the chosen opponent (CR 122.6a). Bot2 agrees to the one counter, half of it is none, and the Fanatic entered without it, so
+# tribute wasn't paid (CR 702.104b): the ability triggers.
+
+[Bot1 Deck]
+Vorinclex, Monstrous Raider
+Black Lotus
+Mox Ruby
+Mox Emerald
+Forest
+Fanatic of Xenagos
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fanatic of Xenagos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Fanatic of Xenagos.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Fanatic of Xenagos.Power = 4
+Bot1.Battlefield.Fanatic of Xenagos.Keywords = Haste; Trample
