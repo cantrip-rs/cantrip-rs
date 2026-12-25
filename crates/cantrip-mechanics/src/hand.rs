@@ -519,6 +519,28 @@ pub fn discarded_nonland_card(q: &dyn Query, card: ObjectId) -> bool {
     discarded_chars(q, card).is_some_and(|chars| !chars.is(CardType::Land))
 }
 
+/// "Whenever you discard a card, you may exile that card from your graveyard. If you do, you may play that card [until ...]"
+/// (CR 701.9a, 400.7, 601.3, 305.1), as the discard's trigger resolves: `item.subject` is the discarded card, asked about only
+/// while it is still in its controller's graveyard, a card that has left being a new object (CR 400.7). What is exiled may be
+/// played for `expiry`, a land too (`PlayGrant::lands`), the play the exile made. Moonstone, Harsh Mistress ("until the end of
+/// your next turn") and Containment Construct ("this turn") print it; `question` is the card's own words for asking.
+pub fn may_exile_discarded_card_to_play(
+    g: &mut dyn Game,
+    item: &StackItem,
+    question: &'static Question,
+    expiry: Expiry,
+) -> Result<(), Suspend> {
+    let Target::Object(card) = item.subject else { return Ok(()) };
+    if !is_live(g, card) || g.obj(card).zone != Zone::graveyard(item.controller) {
+        return Ok(());
+    }
+    if crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(question))? {
+        let exiled = g.exile(card);
+        g.allow_play(exiled, item.controller, PlayGrant { lands: true, expiry, ..PlayGrant::CAST });
+    }
+    Ok(())
+}
+
 /// "Reveal any number of [`color`] cards in your hand" (CR 701.20a), and how many were revealed: none, some or all, chosen as the
 /// spell resolves (CR 608.2d). The color is read through the words of the spell's text (CR 612.2). The choice is over the whole
 /// hand, so being asked tells the other players nothing of what is in it (CR 400.2). Scent of Ivy and Scent of Nightshade print
