@@ -1,0 +1,62 @@
+# Endless Swarm makes a Snake for each card in hand as it resolves (CR 608.2h): Forest, Lightning Bolt and Mountain are three. Its
+# epic (CR 702.50a) then keeps Bot1 from casting for the rest of the game: Lightning Bolt is refused with a Mox Ruby untapped, though
+# playing a land and activating the Mox still work (CR 702.50b). At each of Bot1's upkeeps, not Bot2's, it is copied once, for the
+# hand held then: two cards on turn 3 and two on turn 5. One copy each time shows that the copy has no epic of its own: a copy with
+# epic would have made turn 5's four Snakes.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Ruby
+Endless Swarm
+Forest
+Lightning Bolt
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Endless Swarm.Cast
+? Bot1.Mana = {G}
+? Delayed.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+? Bot1.Battlefield.Snake Token#1.Power = 1
+? Bot1.Battlefield.Snake Token#1.Colors = Green
+? Delayed = Endless Swarm
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Graveyard = Endless Swarm; Black Lotus; Black Lotus; Black Lotus
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Count = 5
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack = Endless Swarm
+? Bot1.Battlefield.Count = 5
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 7
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Count = 10
+? Delayed.Count = 1
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard.Count = 4
