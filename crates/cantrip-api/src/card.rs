@@ -4339,6 +4339,12 @@ pub enum PlayRule {
     /// their other costs" (CR 601.3, 118.8): Into the Pit's nonland permanent sacrificed. `LibraryTopSpells`, its filter
     /// asked the same way, whose casts owe the cost besides the spell's own, as `GrantedWay::additional` is a granted way's.
     LibraryTopSpellsFor(fn(&dyn Query, &Asker, ObjectId) -> bool, Cost),
+    /// "You may cast [spells that pass the filter] from the top of your library. If you cast a [creature] spell this way, it
+    /// gains [haste] until end of turn" (CR 601.3, 611.2a): Thundermane Dragon. `LibraryTopSpells`, its filter asked the same
+    /// way, whose casts put these layer effects on the spell until end of turn, as `GrantedWay::spell_effects` are put on a
+    /// spell cast by a granted way: as it is put on the stack, whatever becomes of the permanent afterward, and carried to the
+    /// permanent the spell becomes (CR 400.7a).
+    LibraryTopSpellsGaining(fn(&dyn Query, &Asker, ObjectId) -> bool, &'static [EffectKind]),
     /// "You may play lands from the top of your library" (CR 305.1): Case of the Locked Hothouse, solved. Bolas's Citadel's
     /// `LibraryTop` includes it.
     LibraryTopLands,

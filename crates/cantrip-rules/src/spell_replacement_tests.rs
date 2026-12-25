@@ -176,13 +176,25 @@ static HORDE: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "You may cast creature spells from the top of your library. If you cast a creature spell this way, it gains haste until end
+/// of turn" (Thundermane Dragon's shape).
+static THUNDERMANE: CardDef = CardDef {
+    name: "Rider Test Thundermane",
+    cost: mana("{1}"),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(4),
+    play_rules: &[PlayRule::LibraryTopSpellsGaining(creature_spell, &[EffectKind::AddKeywords(Keywords::of(&[Keyword::Haste]))])],
+    ..CardDef::BLANK
+};
+
 fn cx(game: &mut Game) -> Cx<'_> {
     Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
 }
 
 /// Your main phase with priority and an empty stack.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &SQUIRREL, &NOTHING, &PLAIN, &LEONARDO, &KESS, &MIKEY, &HORDE, &PALEONTOLOGIST, &OSTEO, &OSTEO_COSTED, &TOMB])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &SQUIRREL, &NOTHING, &PLAIN, &LEONARDO, &KESS, &MIKEY, &HORDE, &THUNDERMANE, &PALEONTOLOGIST, &OSTEO, &OSTEO_COSTED, &TOMB])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -794,4 +806,43 @@ fn a_creature_cast_another_way_is_not_a_vampire() {
     add(&mut g, Mana::G, 1);
     let spell = cast(&mut g, card, false);
     assert!(!is_a_vampire(&g, spell));
+}
+
+fn has_haste(g: &mut Game, object: ObjectId) -> bool {
+    cx(g).chars(object).has(Keyword::Haste)
+}
+
+/// "If you cast a creature spell this way, it gains haste until end of turn" (CR 611.2a, 400.7a): the spell has it as soon as
+/// it is on the stack, and so does the creature it becomes, though the permanent whose rule it was cast by left first.
+#[test]
+fn a_spell_cast_by_a_gaining_top_rule_has_the_ability_and_so_does_its_permanent() {
+    let mut g = game();
+    let giver = put(&mut g, &THUNDERMANE, Zone::BATTLEFIELD);
+    let card = put_on_top(&mut g, &SQUIRREL);
+    add(&mut g, Mana::G, 1);
+    let spell = cast_by(&mut g, card, giver);
+    assert!(has_haste(&mut g, spell), "the spell has it on the stack");
+    between(&mut g, |cx| ops::move_to(cx, giver, Zone::graveyard(YOU)));
+    resolve_all(&mut g);
+    let permanent = g.state.obj(spell).became.expect("it resolved");
+    assert!(g.state.obj(permanent).zone.is(ZoneKind::Battlefield));
+    assert!(has_haste(&mut g, permanent), "the creature it became has it");
+    let durations: Vec<Duration> = g.state.effects.iter().filter(|e| matches!(e.kind, EffectKind::AddKeywords(_))).map(|e| e.duration).collect();
+    assert_eq!(durations, [Duration::EndOfTurn], "one effect, for this turn");
+}
+
+/// Only a spell cast this way gains it: not one cast from the hand, nor one cast from the top by another permanent's rule.
+#[test]
+fn a_spell_cast_another_way_gains_nothing() {
+    let mut g = game();
+    put(&mut g, &THUNDERMANE, Zone::BATTLEFIELD);
+    let horde = put(&mut g, &HORDE, Zone::BATTLEFIELD);
+    let in_hand = put(&mut g, &SQUIRREL, Zone::hand(YOU));
+    let on_top = put_on_top(&mut g, &SQUIRREL);
+    add(&mut g, Mana::G, 2);
+    let from_hand = cast(&mut g, in_hand, false);
+    assert!(!has_haste(&mut g, from_hand));
+    resolve_all(&mut g);
+    let by_horde = cast_by(&mut g, on_top, horde);
+    assert!(!has_haste(&mut g, by_horde));
 }

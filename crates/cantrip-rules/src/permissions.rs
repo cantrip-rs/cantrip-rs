@@ -287,8 +287,8 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
         PlayRule::LandsFromGraveyard => {
             rules.graveyard.push(Grant { object: source, ability });
         }
-        // Spells for a cost added to their own: a land is played, not cast (CR 305.1), and pays nothing.
-        PlayRule::LibraryTopSpellsFor(..) => {}
+        // Spells for a cost added to their own, or that gain an ability: a land is played, not cast (CR 305.1).
+        PlayRule::LibraryTopSpellsFor(..) | PlayRule::LibraryTopSpellsGaining(..) => {}
         PlayRule::LibraryTop | PlayRule::LibraryTopLands => {
             rules.top_lands.push(Grant { object: source, ability });
         }
@@ -717,9 +717,19 @@ pub(crate) fn named_way(q: &dyn Query, cards: &CardTable, g: Grant, player: Play
     named(q, cards, g, |d| d.granted_ways, g.ability.as_granted_way())
 }
 
-/// Whether the way `g` names that `player` casts by puts layer effects on the spell (`GrantedWay::spell_effects`, `gains`).
+/// The layer effects the top-of-library rule `g` names puts on a spell cast by it until end of turn
+/// (`PlayRule::LibraryTopSpellsGaining`): none for any other rule or way.
+fn library_top_gains(cards: &CardTable, g: Grant) -> &'static [EffectKind] {
+    match play_rule_at(cards, g.ability) {
+        Some(PlayRule::LibraryTopSpellsGaining(_, kinds)) => kinds,
+        _ => &[],
+    }
+}
+
+/// Whether the way `g` names that `player` casts by puts layer effects on the spell (`GrantedWay::spell_effects`, `gains`,
+/// `PlayRule::LibraryTopSpellsGaining`).
 pub(crate) fn way_changes_spell(q: &dyn Query, cards: &CardTable, g: Grant, player: PlayerId) -> bool {
-    named_way(q, cards, g, player).is_some_and(|w| !w.what.spell_effects.is_empty() || w.what.gains.is_some())
+    !library_top_gains(cards, g).is_empty() || named_way(q, cards, g, player).is_some_and(|w| !w.what.spell_effects.is_empty() || w.what.gains.is_some())
 }
 
 /// Whether the way `g` names that `player` casts a card by is an ability the card was given (CR 400.7g): a way a permanent or
@@ -770,6 +780,9 @@ fn given_way_cast_by(cx: &Cx, by: Option<Grant>, player: PlayerId, card: ObjectI
 /// changes the Vampire it names, one after changes nothing the ability did, CR 113.7a, 611.2c); a static ability's, its
 /// source's as the spell is cast. Made as it is cast, the effect then names the type it names for good. An ability it gives
 /// keeps those words with it (`ContinuousEffect::words`).
+///
+/// And "if you cast a [creature] spell this way, it gains [ability] until end of turn" of the top-of-library rule it is cast
+/// by (`PlayRule::LibraryTopSpellsGaining`, CR 611.2a).
 pub(crate) fn give_way_spell_effects(cx: &mut Cx, by: Option<Grant>, player: PlayerId, card: ObjectId, spell: ObjectId) -> bool {
     let given = given_way_cast_by(cx, by, player, card);
     if let Some(ability) = given {
@@ -778,6 +791,15 @@ pub(crate) fn give_way_spell_effects(cx: &mut Cx, by: Option<Grant>, player: Pla
         cx.st().effect_push(ContinuousEffect { source, controller: player, timestamp, affected: spell, kind, duration: Duration::Indefinite, words: Words::NONE });
     }
     let Some(g) = by else { return given.is_some() };
+    let gained = library_top_gains(cx.cards(), g);
+    if !gained.is_empty() {
+        let (words, timestamp) = (cantrip_api::words(cx.cards(), cx.s(), g.object), cx.st().timestamp());
+        for &kind in gained {
+            let kind = kind.worded(words);
+            cx.st().effect_push(ContinuousEffect { source: g.object, controller: player, timestamp, affected: spell, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+        }
+        return true;
+    }
     let Some(way) = named_way(cx, cx.cards(), g, player) else { return given.is_some() };
     if way.what.spell_effects.is_empty() && way.what.gains.is_none() {
         return given.is_some();

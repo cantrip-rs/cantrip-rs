@@ -1238,6 +1238,7 @@ static RULES: CardDef = CardDef {
     play_rules: &[
         PlayRule::LibraryTop,
         PlayRule::LibraryTopSpells(|q, me, _| hear(q, me.source, "library top", false), None),
+        PlayRule::LibraryTopSpellsGaining(|q, me, _| hear(q, me.source, "library top", false), &[]),
         PlayRule::MaximumHandSizeOf(|q, me, _| hear(q, me.source, "hand size", false), |_, _| None),
         PlayRule::MaximumHandSizeReducedOf(|q, me, _| hear(q, me.source, "hand size reduced", false), 1),
     ],
