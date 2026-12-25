@@ -1,0 +1,49 @@
+# Zhur-Taa Swine's bloodrush, {1}{R}{G} (CR 207.2c, 602.1a): Bot1 attacks with Memnite (1/1), pays {1}{R}{G} from Mountain, Mox
+# Ruby and Forest, and discards the card to give Memnite +5/+4. Memnite is a 6/5, so Bot2 takes 6 and is at 14. Ornithopter, at
+# home and not attacking, may not be the target (CR 115.1). On turn 4 it is a 1/1 again (CR 611.2a).
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Mox Ruby
+Mountain
+Zhur-Taa Swine
+Mountain
+Mountain
+Forest
+Mountain x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Zhur-Taa Swine.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Zhur-Taa Swine.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Graveyard = Zhur-Taa Swine
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 6
+? Bot1.Battlefield.Memnite.Toughness = 5
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 14
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)

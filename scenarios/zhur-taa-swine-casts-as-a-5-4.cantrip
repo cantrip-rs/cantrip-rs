@@ -1,0 +1,36 @@
+# Zhur-Taa Swine cast for {3}{R}{G} on turn 3: Black Lotus gives three red mana, Mox Ruby gives one more, and Forest gives the
+# green, so the Swine is a 5/4 with no keyword.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Zhur-Taa Swine
+Mountain x3
+Forest
+Mountain x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zhur-Taa Swine.Cast
+? Bot1.Mana =
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Zhur-Taa Swine.Power = 5
+Bot1.Battlefield.Zhur-Taa Swine.Toughness = 4
+Bot1.Battlefield.Zhur-Taa Swine.Keywords = (absent)
