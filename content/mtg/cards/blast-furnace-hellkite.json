@@ -1,0 +1,12 @@
+{
+  "name": "Blast-Furnace Hellkite",
+  "manaCost": "{7}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Artifact offering (You may cast this spell as though it had flash by sacrificing an artifact and paying the difference in mana costs between this and the sacrificed artifact. Mana cost includes color.)\nFlying, double strike\nCreatures attacking your opponents have double strike.",
+  "keywords": [
+    "Flying",
+    "DoubleStrike"
+  ]
+}

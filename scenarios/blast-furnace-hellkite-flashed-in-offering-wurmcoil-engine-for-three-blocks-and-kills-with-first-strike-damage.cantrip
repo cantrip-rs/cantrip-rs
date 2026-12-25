@@ -1,0 +1,58 @@
+# Blast-Furnace Hellkite on Bot2's turn 4, offered Wurmcoil Engine: {6} off {7}{R}{R} leaves {1}{R}{R} (CR 702.48c). The
+# Engine's dying makes its two tokens. The Hellkite then blocks Bot2's Grizzly Bears with double strike and kills them in the
+# first combat damage step (CR 702.4b), taking no damage.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Wurmcoil Engine
+Blast-Furnace Hellkite
+Island
+Island x13
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Wurmcoil Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Blast-Furnace Hellkite.Cast
+Bot1.Choose(Wurmcoil Engine)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Blast-Furnace Hellkite > Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Blast-Furnace Hellkite.Damage = 0
+Bot1.Battlefield.Blast-Furnace Hellkite.ManaValue = 9
+Bot1.Graveyard = Wurmcoil Engine; Black Lotus
+Bot2.Graveyard = Grizzly Bears

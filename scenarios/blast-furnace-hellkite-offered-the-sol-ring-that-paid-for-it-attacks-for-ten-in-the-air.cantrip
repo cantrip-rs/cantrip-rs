@@ -1,0 +1,49 @@
+# Blast-Furnace Hellkite in Bot1's main phase, offered a Sol Ring already tapped for mana: {1} comes off {7}{R}{R} (CR 702.48c),
+# and the eight mana left to pay are all Bot1 has, two of them the Ring's. On turn 3 the Hellkite attacks: it has flying, so
+# Bot2's Memnite can't block it (CR 702.9b), and double strike, for 10.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Sol Ring
+Blast-Furnace Hellkite
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Blast-Furnace Hellkite.Cast
+Bot1.Modes(Artifact offering)
+Bot1.Choose(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blast-Furnace Hellkite > Bot2)
+! Bot2.Block(Memnite > Blast-Furnace Hellkite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Bot1.Mana =
+Bot1.Graveyard = Sol Ring; Black Lotus
