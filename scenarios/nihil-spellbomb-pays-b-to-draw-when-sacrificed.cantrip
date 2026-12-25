@@ -1,0 +1,48 @@
+# Nihil Spellbomb, same setup as its declining scenario: on turn 3 Bot1 exiles Bot2's graveyard (the Bolted Ornithopter) by sacrificing it.
+# When it dies Bot1 pays {B} from the untapped Swamp and draws the top card of the library (an Island): hand 3 -> 4.
+
+[Bot1 Deck]
+Mox Pearl
+Nihil Spellbomb
+Swamp
+Mountain
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nihil Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nihil Spellbomb.Activate(Bot2)
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard =
+Exile = Ornithopter
+Bot1.Hand.Count = 4
