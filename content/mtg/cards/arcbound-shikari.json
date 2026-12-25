@@ -1,0 +1,11 @@
+{
+  "name": "Arcbound Shikari",
+  "manaCost": "{1}{R}{W}",
+  "type": "Artifact Creature — Cat Soldier",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "First strike\nWhen this creature enters, put a +1/+1 counter on each other artifact creature you control.\nModular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

@@ -1,0 +1,63 @@
+# Arcbound Shikari entering puts a +1/+1 counter on each other artifact creature its controller controls: Bot1's Memnite. None goes on
+# Bog Rats (no artifact), Mox Jet (no creature), Bot2's Memnite or Shikari itself, which has modular's two. On turn 4 Shikari blocks
+# Bot2's Memnite and takes no damage: it strikes first.
+[Bot1 Deck]
+Ancient Tomb
+Sol Ring
+Mox Jet
+Mox Ruby
+Mox Pearl
+Arcbound Shikari
+Memnite
+Bog Rats
+Island x12
+
+[Bot2 Deck]
+Memnite
+Swamp x12
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bog Rats.Cast
+Bot1.Pass
+Bot1.Hand.Arcbound Shikari.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Arcbound Shikari > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Arcbound Shikari.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Arcbound Shikari.Damage = 0
+Bot1.Battlefield.Bog Rats.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Jet.Counters.PlusOnePlusOne = (absent)
+Bot2.Graveyard = Memnite
