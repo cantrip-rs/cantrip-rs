@@ -932,12 +932,19 @@ pub fn delirium(view: &dyn LayerQuery, source: ObjectId) -> bool {
 }
 
 /// The number of instant and sorcery cards in the graveyard of `source`'s controller (never tokens, CR 111.7), each judged as the
-/// layers make it and counted once whether it is one or both, for the statics that count them. Spell mastery (`spell_mastery`),
-/// Enigma Drake's power and Smoldering Stagecoach's use it.
+/// layers make it and counted once whether it is one or both, for the statics that count them. Spell mastery (`spell_mastery`) and
+/// `power_is_instant_and_sorcery_cards_in_your_graveyard` use it.
 pub fn instant_and_sorcery_cards_in_your_graveyard(view: &dyn LayerQuery, source: ObjectId) -> usize {
     let state = view.state();
     let you = state.obj(source).controller;
     state.graveyard_cards(you).filter(|&c| view.chars(c).is(CardType::Instant) || view.chars(c).is(CardType::Sorcery)).count()
+}
+
+/// "This creature's power is equal to the number of instant and sorcery cards in your graveyard" (CR 604.3, layer 7a): a
+/// characteristic-defining ability, counted whenever characteristics are computed. Enigma Drake, Spellheart Chimera and Smoldering
+/// Stagecoach print it.
+pub fn power_is_instant_and_sorcery_cards_in_your_graveyard(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    chars.power = Some(instant_and_sorcery_cards_in_your_graveyard(q, source) as i32);
 }
 
 /// Spell mastery (an ability word, CR 207.2c) for a static ability's condition: two or more instant and/or sorcery cards in the

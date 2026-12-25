@@ -852,7 +852,8 @@ pub fn creatures_target_player_controls_get<const TARGET: usize, const P: i32, c
 /// "Creatures you control get +`P`/+`T` and gain [keywords] until end of turn" (CR 611.2, 611.2c, 702): the creatures `item`'s
 /// controller controls as it resolves, and no creature that enters later. `KEYWORDS` is a `Keywords` as `u128`
 /// (`Keywords::of(&[Keyword::Vigilance]).0`). Silk, Web Weaver (+2/+2) and The Super Hero Civil War (+1/+1) print it with
-/// vigilance, Catharsis (+1/+1) with haste, Hakoda, Selfless Commander (+0/+5) and Make a Stand (+1/+0) with indestructible.
+/// vigilance, Catharsis (+1/+1), Ajani Unrelenting and Zariel, Archduke of Avernus (+1/+0) with haste, Hakoda, Selfless Commander
+/// (+0/+5) and Make a Stand (+1/+0) with indestructible.
 pub fn creatures_you_control_get_and_gain<const P: i32, const T: i32, const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     instruction(g, |g| {
         for id in pump_creatures_you_control(g, item, P, T) {
@@ -7115,6 +7116,14 @@ pub fn tap_target_it_doesnt_untap_while_this_remains_tapped(g: &mut dyn Game, it
     tap_targets(g, item)?;
     g.end_sentence();
     g.add_effect(item.object, target, EffectKind::DoesntUntap, Duration::WhileSourceTapped);
+    Ok(())
+}
+
+/// "The next [creature] spell you cast this turn has [ability]" and "as you cast spells this turn, they gain [ability]" (CR 611.2f,
+/// 611.2a): the first of the card's `lasting_spell_gains`, for `item`'s controller. Sloppity Bilepiper, Dark Apostle and Yidris,
+/// Maelstrom Wielder print it with cascade; Smoldering Stagecoach makes two at once.
+pub fn your_spells_gain_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.spells_gain_this_turn(item, 0);
     Ok(())
 }
 
