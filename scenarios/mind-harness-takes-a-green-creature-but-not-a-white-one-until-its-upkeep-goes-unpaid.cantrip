@@ -1,0 +1,49 @@
+# Mind Harness: "Enchant red or green creature" (CR 702.5a). White Savannah Lions can't be its target, green Balduvian Bears
+# can: Bot1 controls them (CR 613.1b) while it pays {1}, and Bot2 has them back when Bot1 doesn't pay {2} (CR 702.24a).
+
+[Bot1 Deck]
+Mind Harness
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Savannah Lions
+Balduvian Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Balduvian Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Mind Harness.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Hand.Mind Harness.Cast(Bot2.Battlefield.Balduvian Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Mind Harness; Balduvian Bears
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.PayCost
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Balduvian Bears)
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Savannah Lions; Balduvian Bears
+Bot1.Graveyard = Mind Harness

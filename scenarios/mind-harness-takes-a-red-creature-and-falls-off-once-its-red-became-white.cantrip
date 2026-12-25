@@ -1,0 +1,38 @@
+# Mind Harness enchants red Raging Goblin. Sleight of Mind makes it read "Enchant white or green creature" (CR 612.1): the
+# Goblin is neither, so the Aura is put into its owner's graveyard (CR 704.5m) and Bot2 controls the Goblin again.
+
+[Bot1 Deck]
+Mind Harness
+Gleemox x2
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Raging Goblin
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Mind Harness.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Mind Harness; Raging Goblin
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Mind Harness)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(White)
+
+[Expect]
+Bot1.Graveyard = Mind Harness; Sleight of Mind
+Bot2.Battlefield = Gleemox; Raging Goblin
+Turn = 3
