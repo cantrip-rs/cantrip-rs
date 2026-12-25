@@ -1,0 +1,61 @@
+# Memnite (1/1) is on the battlefield when Sandsteppe Mastodon (5/5) enters. Memnite has the least toughness among Bot1's
+# creatures, so it alone gets five counters and becomes 6/6; the Mastodon keeps its printed 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Memnite
+Sandsteppe Mastodon
+Island x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sandsteppe Mastodon.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 6
+Bot1.Battlefield.Memnite.Toughness = 6
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Sandsteppe Mastodon.Power = 5
+Bot1.Battlefield.Sandsteppe Mastodon.Toughness = 5
+Bot1.Battlefield.Sandsteppe Mastodon.Counters.PlusOnePlusOne = (absent)
+Turn = 3
