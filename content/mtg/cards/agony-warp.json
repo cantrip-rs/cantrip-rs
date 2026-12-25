@@ -1,0 +1,6 @@
+{
+  "name": "Agony Warp",
+  "manaCost": "{U}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -3/-0 until end of turn.\nTarget creature gets -0/-3 until end of turn."
+}
