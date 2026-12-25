@@ -1,0 +1,49 @@
+# Wall of Nets (0/7 defender): "At end of combat, exile all creatures blocked by this creature." On turn 4 it blocks Bot2's
+# Memnite, which is exiled at end of combat; the unblocked Ornithopter stays. When Bot2 then exiles the Wall with Swords to
+# Plowshares, the leaves ability goes on the stack with the Memnite still in exile, and "return all cards exiled with it to the
+# battlefield under their owners' control" brings it back to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Wall of Nets
+Memnite
+Island x17
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Ornithopter
+Swords to Plowshares
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wall of Nets.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Wall of Nets > Bot2)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1)
+Bot1.Block(Wall of Nets > Memnite)
+[T4 Bot2.Main2]
+? Exile = Memnite
+? Bot2.Battlefield = Mox Pearl; Ornithopter
+? Bot1.Battlefield.Wall of Nets.Damage = 1
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Wall of Nets)
+Bot2.Pass
+Bot1.Pass
+? Exile.Count = 2
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite
+Bot2.Battlefield = Memnite; Mox Pearl; Ornithopter
+Exile = Wall of Nets
