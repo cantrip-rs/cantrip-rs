@@ -1,0 +1,64 @@
+# Seedcradle Witch's ability ({2}{G}{W}: Target creature gets +3/+3 until end of turn. Untap that creature.) targets Bot1's own
+# Kor Line-Slinger after Kor taps itself with its own {T} ability (Kor: tap target creature with power 3 or less). Kor is
+# untapped again (CR 701.26b, 611.2a). Kor is printed 0/1, so the pump makes it 3/4.
+# The deck is top first: the first seven lines are the opening hand.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Kor Line-Slinger
+Seedcradle Witch
+Mox Sapphire
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kor Line-Slinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Seedcradle Witch.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kor Line-Slinger.Activate(Bot1.Battlefield.Kor Line-Slinger)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kor Line-Slinger.Tapped = true
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Seedcradle Witch.Activate(Bot1.Battlefield.Kor Line-Slinger)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Kor Line-Slinger.Tapped = false
+Bot1.Battlefield.Kor Line-Slinger.Power = 3
+Bot1.Battlefield.Kor Line-Slinger.Toughness = 4

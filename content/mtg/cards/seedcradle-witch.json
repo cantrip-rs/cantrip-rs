@@ -1,0 +1,8 @@
+{
+  "name": "Seedcradle Witch",
+  "manaCost": "{G/W}",
+  "type": "Creature — Elf Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{G}{W}: Target creature gets +3/+3 until end of turn. Untap that creature."
+}
