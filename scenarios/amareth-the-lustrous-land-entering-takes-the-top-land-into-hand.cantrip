@@ -1,0 +1,50 @@
+# Amareth's trigger on a land entering looks at the top card, Forest, which shares the land type; a yes reveals it into hand (CR 603.2, 205.2a, 401.2). The T3 draw takes the eighth card first.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Amareth, the Lustrous
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Amareth, the Lustrous.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Mox Pearl; Mox Emerald; Mox Sapphire; Amareth, the Lustrous; Island
+Bot1.Hand = Island; Island; Forest
+Bot1.Library.Count = 20
