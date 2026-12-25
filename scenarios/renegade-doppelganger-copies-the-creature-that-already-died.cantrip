@@ -1,0 +1,38 @@
+# Renegade Doppelganger: Memnite enters and is bolted with the trigger on the stack. The ability has no target, so the Doppelganger
+# still becomes a copy of Memnite as it last was (CR 608.2h).
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Renegade Doppelganger
+Black Lotus
+Memnite
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Renegade Doppelganger.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield = Memnite
+Stack.Count = 0
