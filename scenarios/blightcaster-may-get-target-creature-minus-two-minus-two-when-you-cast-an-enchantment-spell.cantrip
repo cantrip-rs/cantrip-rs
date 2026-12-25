@@ -1,0 +1,48 @@
+# Blightcaster {3}{B}, 2/3: whenever you cast an enchantment spell, you may have target creature get -2/-2 until end of turn. Bot1 casts Black Lotus
+# and Blightcaster on turn 1 (Lotus for three black and a Swamp). On turn 3 Bot1 casts Dread of Night (an enchantment) and accepts the may: its only
+# creature, Blightcaster, is 0/1 for turn 3, and 2/3 again on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Blightcaster
+Dread of Night
+Swamp x4
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blightcaster.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blightcaster.Power = 2
+? Bot1.Battlefield.Blightcaster.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dread of Night.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Blightcaster.Power = 0
+? Bot1.Battlefield.Blightcaster.Toughness = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Blightcaster.Power = 2
+? Bot1.Battlefield.Blightcaster.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Blightcaster.Power = 2
+Bot1.Battlefield.Blightcaster.Toughness = 3

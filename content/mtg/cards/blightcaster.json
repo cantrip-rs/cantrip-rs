@@ -1,0 +1,8 @@
+{
+  "name": "Blightcaster",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you cast an enchantment spell, you may have target creature get -2/-2 until end of turn."
+}
