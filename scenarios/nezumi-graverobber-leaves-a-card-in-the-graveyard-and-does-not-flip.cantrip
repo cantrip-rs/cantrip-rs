@@ -1,0 +1,49 @@
+# Nezumi Graverobber: "{1}{B}: Exile target card from an opponent's graveyard. If no cards are in that graveyard, flip this creature."
+# Bot2 has two Lightning Bolts in its graveyard; exiling one leaves the other there, so Nezumi stays a 2/1 (CR 608.2c, 710.4).
+
+[Bot1 Deck]
+Nezumi Graverobber
+Swamp x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nezumi Graverobber.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Nezumi Graverobber.Activate(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Nezumi Graverobber.Flipped = (absent)
+Bot1.Battlefield.Nezumi Graverobber.Power = 2
+Bot1.Battlefield.Nezumi Graverobber.Toughness = 1

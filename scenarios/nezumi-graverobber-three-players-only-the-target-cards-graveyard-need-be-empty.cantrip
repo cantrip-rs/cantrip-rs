@@ -1,0 +1,89 @@
+# On turn 4 Bot1 and Bot2 each have a Black Lotus in the graveyard, and Bot3 has Memnite and Lightning Bolt. Bot1's own card is not in an
+# opponent's graveyard. Exiling Bot2's Lotus leaves "that graveyard" empty, so Nezumi Graverobber flips though the others hold cards (CR
+# 608.2c). On turn 7 Nighteyes can't take a card that is no creature, and puts Bot3's Memnite onto the battlefield under Bot1's control.
+
+[Bot1 Deck]
+Black Lotus x2
+Nezumi Graverobber
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Bot3 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nezumi Graverobber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot3.Battlefield.Memnite)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Nezumi Graverobber.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Battlefield.Nezumi Graverobber.Activate(Bot2.Graveyard.Black Lotus)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Turn = 4
+? Bot1.Battlefield.Nighteyes the Desecrator.Flipped = true
+? Bot3.Graveyard = Memnite; Lightning Bolt
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Nighteyes the Desecrator.Activate(Bot3.Graveyard.Lightning Bolt)
+Bot1.Battlefield.Nighteyes the Desecrator.Activate(Bot3.Graveyard.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Nighteyes the Desecrator.Power = 4
+Bot1.Battlefield.Nighteyes the Desecrator.Toughness = 2
+Bot3.Graveyard = Lightning Bolt

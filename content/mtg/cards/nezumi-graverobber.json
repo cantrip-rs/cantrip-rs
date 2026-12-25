@@ -1,0 +1,15 @@
+{
+  "name": "Nezumi Graverobber",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Rat Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{1}{B}: Exile target card from an opponent's graveyard. If no cards are in that graveyard, flip this creature.",
+  "flip": {
+    "name": "Nighteyes the Desecrator",
+    "type": "Legendary Creature — Rat Wizard",
+    "power": 4,
+    "toughness": 2,
+    "oracleText": "{4}{B}: Put target creature card from a graveyard onto the battlefield under your control."
+  }
+}
