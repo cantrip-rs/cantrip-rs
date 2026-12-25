@@ -3443,6 +3443,10 @@ A static ability may say an activated or triggered ability can't be countered (C
 `CardDef::uncounterable_abilities`): `resolve::counter_at` leaves such an ability on the stack
 (`static_rules::ability_cant_be_countered`), as it leaves a spell that can't be countered.
 
+A spell that can't be countered under a condition (Demonfire's "If you have no cards in hand, this spell can't be countered")
+lists the condition in `CardDef::uncounterable_if`: `resolve::can_be_countered` asks it of the spell on the stack as an effect
+would counter it (`static_rules::spell_says_it_cant_be_countered`), so what its controller held as it was cast says nothing.
+
 A resolved spell or ability that says spells can't be countered for a duration (Veil of Summer's "spells you control can't be
 countered this turn", Determined's "other spells you control") is a lasting rule about spells (`LastingRuleKind::CantBeCountered`,
 CR 611.2c, 101.2): `resolve::can_be_countered` asks its set of each spell as a counter would happen, so it takes in a spell on

@@ -55,6 +55,8 @@ static COUNTER: CardDef = instant("Uncounterable Test Counter", &[targets::SPELL
 static FILLER: CardDef = CardDef { name: "Uncounterable Test Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 /// "This spell can't be countered" (Abrupt Decay's shape).
 static PRINTED: CardDef = CardDef { keywords: Keywords::of(&[Keyword::CantBeCountered]), ..instant("Uncounterable Test Printed", &[], gain_one) };
+/// "If you have no cards in hand, this spell can't be countered" (Demonfire's shape).
+static HELLBENT: CardDef = CardDef { uncounterable_if: &[cantrip_mechanics::you_have_no_cards_in_hand], ..instant("Uncounterable Test Hellbent", &[], gain_one) };
 /// "Spells and abilities you control can't be countered" for abilities (Spider-Punk's shape): every ability.
 fn every_ability(_: &dyn Query, _: &Asker, _: &StackItem) -> bool {
     true
@@ -68,7 +70,7 @@ static SHIELD: CardDef = CardDef {
 };
 
 fn table() -> &'static CardTable {
-    Box::leak(Box::new(CardTable::new([&VEIL, &DETERMINED, &GAIN, &COUNTER, &FILLER, &PRINTED, &SHIELD])))
+    Box::leak(Box::new(CardTable::new([&VEIL, &DETERMINED, &GAIN, &COUNTER, &FILLER, &PRINTED, &HELLBENT, &SHIELD])))
 }
 
 /// A game of two, each deck starting with `spells` (P0's, then P1's), which are in the opening hands.
@@ -321,4 +323,48 @@ fn a_rule_about_spells_takes_in_only_spells() {
     let in_hand = g.state.zone(Zone::hand(P0))[0];
     assert!(g.lasting_rule_applies(&effect, spell));
     assert!(!g.lasting_rule_applies(&effect, in_hand));
+}
+
+/// Exiles cards from `player`'s hand until `cards` are left.
+fn hold(g: &mut Game, player: PlayerId, cards: usize) {
+    while hand_size(g, player) > cards {
+        let card = g.state.zone(Zone::hand(player))[0];
+        cantrip_api::Game::exile(&mut cx(g), card);
+    }
+}
+
+/// "If you have no cards in hand, this spell can't be countered" (Demonfire, `CardDef::uncounterable_if`) is asked as the counter
+/// would happen, of the hand of the spell's controller alone, and of the spell that says it alone: the same spell on the stack can
+/// be countered while its controller holds a card, can't once that hand is empty, whatever its opponent holds, and can again with
+/// a card drawn since.
+#[test]
+fn a_condition_on_countering_is_asked_as_the_counter_would_happen() {
+    use cantrip_api::Game as _;
+    let mut g = game([&[], &[]]);
+    let filler = g.cards.id_of(&FILLER);
+    for player in [P0, P1] {
+        let card = g.state.push_obj(Obj::new(filler, player, Zone::hand(player)));
+        g.state.zone_push(Zone::hand(player), card);
+        let card = g.state.push_obj(Obj::new(filler, player, Zone::library(player)));
+        g.state.zone_push(Zone::library(player), card);
+    }
+    let spell = on_stack(&mut g, &HELLBENT, P0);
+    let plain = on_stack(&mut g, &GAIN, P0);
+    let can = |g: &mut Game, id: ObjectId| cx(g).can_be_countered(Target::Object(id));
+    hold(&mut g, P0, 1);
+    hold(&mut g, P1, 0);
+    assert_eq!(hand_size(&g, P0), 1);
+    assert!(can(&mut g, spell), "its controller has a card in hand");
+    hold(&mut g, P0, 0);
+    assert!(!can(&mut g, spell), "its controller has none");
+    assert!(can(&mut g, plain), "another spell of theirs says nothing of the kind");
+    cx(&mut g).draw(P1, 1);
+    assert_eq!(hand_size(&g, P1), 1);
+    assert!(!can(&mut g, spell), "the opponent's hand is not asked about");
+    cx(&mut g).draw(P0, 1);
+    assert!(can(&mut g, spell), "a card drawn since makes it counterable again");
+    hold(&mut g, P0, 0);
+    let items = [spell, plain].map(|id| (id, g.state.stack.iter().position(|i| i.object == id).unwrap()));
+    assert_eq!(crate::resolve::counter_items(&mut cx(&mut g), &items), 1, "only the other spell is countered");
+    assert!(g.state.stack.iter().any(|i| i.object == spell), "the spell is still on the stack");
 }
