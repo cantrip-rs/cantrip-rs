@@ -1,0 +1,8 @@
+{
+  "name": "Voltaic Construct",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem Construct",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{2}: Untap target artifact creature."
+}
