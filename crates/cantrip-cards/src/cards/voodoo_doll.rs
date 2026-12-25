@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{damage_target, effects, targets, triggers};
+use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "At the beginning of your end step, if this artifact is untapped, destroy this artifact and it deals damage to you equal to the number of pin counters on it." (CR 603.4).
@@ -16,16 +16,6 @@ fn if_artifact_untapped_destroy_artifact(
     g.end_sentence();
     let amount = g.obj(item.object).counters(CounterKind::Pin) as u32;
     g.damage_together(&[(item.object, Target::Player(item.controller), amount)]);
-    Ok(())
-}
-
-/// "{X}{X}, {T}: This artifact deals damage equal to the number of pin counters on it to any target. X is the number of pin counters on this artifact." (CR 608.2, 120.3).
-fn artifact_deals_damage_equal_number(
-    g: &mut dyn Game,
-    item: &StackItem,
-) -> Result<(), Suspend> {
-    let amount = g.obj(item.object).counters(CounterKind::Pin) as u32;
-    damage_target(g, item, 0, amount);
     Ok(())
 }
 
@@ -53,7 +43,7 @@ pub static CARD: CardDef = CardDef {
             .condition(if_artifact_untapped_destroy_artifact_if),
         ability(
                 cost("{X}{X}").and(TAP),
-                artifact_deals_damage_equal_number,
+                effects::this_deals_damage_for_each_counter_on_it_to_first_target::<{ CounterKind::Pin as usize }>,
                 "{X}{X}, {T}: This artifact deals damage equal to the number of pin counters on it to any target. X is the number of pin counters on this artifact.",
             )
             .targets(&[targets::ANY])
