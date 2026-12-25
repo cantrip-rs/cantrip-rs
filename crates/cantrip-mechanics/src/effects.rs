@@ -3319,6 +3319,16 @@ pub fn this_deals_damage_equal_to_its_power_to_first_target(g: &mut dyn Game, it
     Ok(())
 }
 
+/// "[This permanent] deals damage equal to the number of `KIND` counters on it to [target]" (CR 120.3, 122.1): the counters on it as
+/// the ability resolves, however they came there, or as it last was on the battlefield if it has left, sacrificed as a cost or not
+/// (CR 113.7a, 608.2h); nothing with no such counter (CR 120.8) or to a target that is no longer legal (CR 608.2b). Which targets are
+/// allowed is the card's own. Kilnmouth Dragon, Daru Stinger and Red Hulk (+1/+1), Heliophial (charge) and Voodoo Doll (pin) print it.
+pub fn this_deals_damage_for_each_counter_on_it_to_first_target<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let counters = g.obj(item.object).counters(CounterKind::ALL[KIND]).max(0) as u32;
+    crate::damage_target(g, item, 0, counters);
+    Ok(())
+}
+
 /// "Put a +1/+1 counter on [this creature], then it deals damage equal to its power to [target]" (CR 608.2c): the counter goes on first,
 /// so it counts for the damage. A creature that has left the battlefield gets no counter and deals the power it last had there (CR 113.7a,
 /// 608.2h; the Caldera Pyremaw ruling of 2025-11-17). Caldera Pyremaw and Captain Ripley Vance print it.
@@ -4409,7 +4419,7 @@ const PAY_TO_RETURN_THIS_TO_HAND: Question =
 /// "You may pay [cost]. If you do, return this card from your graveyard to your hand." (CR 608.2d, 118.12, 400.3) as the
 /// ability resolves: its controller is asked whether to pay `cost`, and the card returns only if they did; a card that has left
 /// the graveyard by then is a new object and is not returned (CR 400.7). Killian's Confidence, Gabriel Lorca, Mirror Menace,
-/// Shambling Cie'th and Furious Forebear print it.
+/// Shambling Cie'th, Furious Forebear and Ghastly Remains print it.
 pub fn may_pay_to_return_this_to_hand(g: &mut dyn Game, item: &StackItem, cost: Cost) -> Result<(), Suspend> {
     if g.may_pay(g.item_asker(item, item.controller), item.object, cost, &PAY_TO_RETURN_THIS_TO_HAND)? {
         return_this_to_hand(g, item)?;

@@ -1,17 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::{damage_target, sunburst, targets};
+use cantrip_mechanics::{effects, sunburst, targets};
 use cantrip_oracle as oracle;
 
 pub static CARD: CardDef = CardDef {
     enters: Some(sunburst::enters),
     abilities: &[ability(
         cost("{2}").and(SACRIFICE_THIS),
-        // CR 608.2h: sacrificed for the cost, it is read as it last was on the battlefield.
-        |g, item| {
-            let amount = g.obj(item.object).counters(CounterKind::Charge) as u32;
-            damage_target(g, item, 0, amount);
-            Ok(())
-        },
+        effects::this_deals_damage_for_each_counter_on_it_to_first_target::<{ CounterKind::Charge as usize }>,
         "{2}, Sacrifice this artifact: It deals damage equal to the number of charge counters on it to any target.",
     )
     .targets(&[targets::ANY])],
