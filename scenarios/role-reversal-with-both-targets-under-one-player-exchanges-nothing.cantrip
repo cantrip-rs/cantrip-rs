@@ -1,0 +1,34 @@
+# Role Reversal may target two permanents of one player: nothing says they have to be controlled by different players. That player controls
+# both already, so the exchange does nothing (CR 701.12b). Two lands of Bot2 here.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Role Reversal
+Island x16
+
+[Bot2 Deck]
+Forest
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Role Reversal.Cast
+Bot1.Target(Bot2.Battlefield.Forest; Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Role Reversal
+Bot2.Battlefield = Forest; Island
