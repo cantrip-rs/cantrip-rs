@@ -1,0 +1,27 @@
+# Bot1 targets itself: its graveyard holds two Black Lotus and no creature card, and nothing is exiled.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Ghastly Conscription
+Island x13
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ghastly Conscription.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Count = 1
+Bot1.Graveyard = Ghastly Conscription; Black Lotus; Black Lotus
