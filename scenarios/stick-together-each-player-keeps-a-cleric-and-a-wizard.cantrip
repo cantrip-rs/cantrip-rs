@@ -1,0 +1,93 @@
+# Stick Together ({3}{W}{W}, sorcery): "Each player chooses a party from among creatures they control, then sacrifices the rest."
+# Bot1 (the caster) controls Abuna Acolyte (Cleric) and Alchemist's Apprentice (Wizard) and chooses each: one Cleric, one Wizard.
+# Bot2 controls Grizzly Bears, which is no party member, so nothing of Bot2's is kept and the Bears are sacrificed. Bot3 controls
+# no creatures and has nothing to choose. Mana for the caster: four Moxes and a Plains, turn 1 for the creatures and turn 4 for the spell.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Plains
+Abuna Acolyte
+Alchemist's Apprentice
+Stick Together
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Grizzly Bears
+Island x14
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Abuna Acolyte.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Alchemist's Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Stick Together.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Abuna Acolyte)
+Bot1.Choose(Alchemist's Apprentice)
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Abuna Acolyte.Power = 1
+Bot1.Battlefield.Alchemist's Apprentice.Power = 1
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Mox Pearl.ManaValue = 0
+Bot2.Graveyard.Count = 1
