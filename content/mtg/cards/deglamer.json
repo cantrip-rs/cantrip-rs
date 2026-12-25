@@ -1,0 +1,6 @@
+{
+  "name": "Deglamer",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Choose target artifact or enchantment. Its owner shuffles it into their library."
+}

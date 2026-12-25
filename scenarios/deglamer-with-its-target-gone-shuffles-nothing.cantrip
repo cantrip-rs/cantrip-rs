@@ -1,0 +1,29 @@
+# Deglamer whose target has left the battlefield does not resolve (CR 608.2b): Bot1 sacrifices the targeted Lotus Petal for mana in response. No
+# library is shuffled and the Petal stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Deglamer
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deglamer.Cast(Bot1.Battlefield.Lotus Petal)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Deglamer; Lotus Petal; Black Lotus
+Bot1.Shuffles = 0

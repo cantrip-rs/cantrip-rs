@@ -1,0 +1,48 @@
+# Deglamer: "Its owner shuffles it into their library" (CR 108.3). Bot1 controls Bot2's Memnite with Control Magic. The Memnite goes into the
+# library of Bot2, its owner, who shuffles; Bot1, its controller, does not. Control Magic, left on nothing, goes to Bot1's graveyard (CR 704.5m).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Control Magic
+Deglamer
+Mox Emerald
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Library.Count = 12
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Deglamer.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Emerald
+Bot1.Graveyard = Control Magic; Deglamer; Black Lotus; Black Lotus
+Bot2.Library.Count = 13
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
