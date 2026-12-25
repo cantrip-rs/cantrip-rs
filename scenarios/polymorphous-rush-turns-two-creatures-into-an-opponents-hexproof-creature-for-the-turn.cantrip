@@ -1,0 +1,58 @@
+# Polymorphous Rush at two targets costs {3}{U}{U} (strive: {1}{U} more, CR 601.2f), the whole pool. The creature copied is chosen as it
+# resolves and isn't a target (CR 115.10a), so it may be Bot2's Gladecover Scout, which has hexproof and could not be targeted: Bot1's Memnite and
+# Phyrexian Walker become it, Bot1's Kobolds, no target, don't. On the next turn both are
+# themselves again (CR 514.2). Bot2's Memnite, a creature Bot1 doesn't control, is refused as a target.
+
+[Bot1 Deck]
+Memnite
+Phyrexian Walker
+Crimson Kobolds
+Mox Sapphire
+Mox Sapphire
+Black Lotus
+Polymorphous Rush
+Island x13
+
+[Bot2 Deck]
+Mox Emerald
+Gladecover Scout
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Gladecover Scout.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Polymorphous Rush.Cast
+! Bot1.Target(Bot2.Battlefield.Gladecover Scout)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Mox Sapphire#1)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot2.Battlefield.Gladecover Scout)
+? Bot1.Battlefield = Crimson Kobolds; Gladecover Scout; Gladecover Scout; Mox Sapphire; Mox Sapphire
+? Bot1.Battlefield.Gladecover Scout#1.Colors = Green
+? Bot1.Battlefield.Gladecover Scout#1.Subtypes = Elf; Scout
+? Bot1.Battlefield.Gladecover Scout#1.Keywords = Hexproof
+? Bot1.Battlefield.Gladecover Scout#2.Power = 1
+? Bot1.Battlefield.Gladecover Scout#2.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Crimson Kobolds; Memnite; Phyrexian Walker; Mox Sapphire; Mox Sapphire
+Bot2.Battlefield = Gladecover Scout; Memnite; Mox Emerald
