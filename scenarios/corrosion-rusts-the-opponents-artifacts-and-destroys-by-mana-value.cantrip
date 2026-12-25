@@ -1,0 +1,86 @@
+# Corrosion puts a rust counter on each artifact the opponent controls, then destroys each artifact whose mana value is no more
+# than its rust counters: Leonin Scimitar (1), although Welding Jar would regenerate it, and Bot1's own Gleemoxes (0, with no
+# counter). Bottle Gnomes (3) and a later Fellwar Stone (2) stay, and lose their two rust counters and
+# one as Corrosion is sacrificed.
+
+[Bot1 Deck]
+Corrosion
+Gleemox x3
+Island x3
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Bottle Gnomes
+Welding Jar
+Plains
+Leonin Scimitar
+Fellwar Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Corrosion.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Bottle Gnomes.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Welding Jar.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Leonin Scimitar.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Triggers(rust counter; Cumulative upkeep)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Leonin Scimitar)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Plains; Bottle Gnomes
+? Bot2.Battlefield.Bottle Gnomes.Counters.Rust = 1
+? Bot1.Battlefield = Island; Corrosion
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Fellwar Stone.Cast
+[T5 Bot1.Upkeep]
+Bot1.Triggers(Cumulative upkeep; rust counter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Bottle Gnomes.Counters.Rust = 2
+? Bot2.Battlefield.Fellwar Stone.Counters.Rust = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot2.Battlefield.Bottle Gnomes.Counters.Rust = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Bottle Gnomes.Tapped = false
+Bot2.Battlefield.Bottle Gnomes.Counters.Rust = (absent)
+Bot2.Battlefield.Fellwar Stone.Tapped = false
+Bot2.Battlefield.Fellwar Stone.Counters.Rust = (absent)
+Bot1.Graveyard.Corrosion.Colors.Count = 2
