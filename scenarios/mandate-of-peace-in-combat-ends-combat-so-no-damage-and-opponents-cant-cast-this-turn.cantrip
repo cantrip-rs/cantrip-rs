@@ -1,0 +1,46 @@
+# Mandate of Peace {1}{W} (instant): "Cast this spell only during combat." "Your opponents can't cast spells this turn." "End the combat phase."
+# (CR 601.3, 611.2a, 725.2d). Bot1's Memnite attacks on turn 3; Mandate is cast in the declare attackers step with Pearl and Jet, which
+# ends the combat phase, so Bot2 takes no damage. In turn 3's second main phase Bot2's Lightning Bolt (with its Mountain untapped) is refused;
+# the restriction is over in turn 4, when Bot2 casts the Bolt at Bot1 (20 - 3 = 17).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Memnite
+Mandate of Peace
+Plains x3
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mandate of Peace.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 17
