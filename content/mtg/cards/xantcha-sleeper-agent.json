@@ -1,0 +1,8 @@
+{
+  "name": "Xantcha, Sleeper Agent",
+  "manaCost": "{1}{B}{R}",
+  "type": "Legendary Creature — Phyrexian Minion",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Xantcha enters under the control of an opponent of your choice.\nXantcha attacks each combat if able and can't attack its owner or planeswalkers its owner controls.\n{3}: Xantcha's controller loses 2 life and you draw a card. Any player may activate this ability."
+}
