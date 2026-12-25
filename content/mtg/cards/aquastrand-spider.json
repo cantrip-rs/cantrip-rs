@@ -1,0 +1,8 @@
+{
+  "name": "Aquastrand Spider",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Spider Mutant",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Graft 2 (This creature enters with two +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)\n{G}: Target creature with a +1/+1 counter on it gains reach until end of turn. (It can block creatures with flying.)"
+}

@@ -1,0 +1,61 @@
+# The target must still have a +1/+1 counter as the ability resolves (CR 608.2b). Bot1 targets Memnite, with the
+# counter it got from Aquastrand Spider's graft; in response Bot2's Vampire Hexmage removes it. Memnite doesn't gain
+# reach. On turn 3 too, the Hexmage without a +1/+1 counter is refused as a target.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Aquastrand Spider
+Memnite
+Island x16
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Vampire Hexmage
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Aquastrand Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vampire Hexmage.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Aquastrand Spider.Activate(Bot2.Battlefield.Vampire Hexmage)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Aquastrand Spider.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Memnite.Power = 1
