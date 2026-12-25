@@ -1,0 +1,37 @@
+# Daring Thief's exchange is a "may": it untaps on turn 5 with targets chosen, Bot1 declines as the ability resolves (CR 608.2d), and nothing
+# changes hands.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Daring Thief
+Island x14
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Daring Thief.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Daring Thief > Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot1.Battlefield.Daring Thief)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Daring Thief
+Bot2.Battlefield = Memnite; Ornithopter
