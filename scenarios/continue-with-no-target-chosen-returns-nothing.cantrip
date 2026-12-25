@@ -1,0 +1,48 @@
+# Continue?: "Choose up to four target creature cards ..." Any number includes zero (CR 601.2c). Bot1's Thraben Inspector is killed by
+# Fatal Push on turn 5, a legal choice, but Bot1 chooses none: Continue? resolves and returns nothing. The Inspector stays in the
+# graveyard, and the battlefield has no Inspector; its Clue from the first cast is the only Clue.
+
+[Bot1 Deck]
+Plains
+Swamp
+Thraben Inspector
+Fatal Push
+Continue?
+Plains
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Thraben Inspector)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Continue?.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Bot1.Battlefield = Plains; Plains; Swamp; Clue Token
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield = Plains; Plains; Swamp; Clue Token
