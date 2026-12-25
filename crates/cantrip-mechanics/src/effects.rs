@@ -953,7 +953,7 @@ pub fn put_loyalty_counter_on_each_planeswalker_you_control(g: &mut dyn Game, it
 
 /// The creatures `player` controls with a +1/+1 counter on them, as the ability resolves (CR 122.1, 608.2h). Armorcraft Judge and
 /// Dai Li Agents count them, Chronicler of Heroes asks for one, Inspiring Call counts them and gives those same ones
-/// indestructible.
+/// indestructible, Sunbringer's Touch gives them trample.
 pub fn creatures_you_control_with_plus_one_counters(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
     q.permanents_of(player)
         .into_iter()
