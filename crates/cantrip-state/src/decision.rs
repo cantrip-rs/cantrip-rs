@@ -2268,6 +2268,9 @@ pub enum Label {
     /// ruling of 2019-01-25). A coin still to be chosen for, which came up both ways, has none yet. True is a win where the
     /// flips are `called` (CR 705.2), and otherwise heads.
     CoinFlip { called: bool, coin: usize, set: Vec<Option<bool>> },
+    /// What the result of a die just rolled is to be (CR 706.2a): `result` as it is, with no `cost`, or changed to `result`
+    /// by an ability that has the roller pay `cost` for it, in its own words ("Pay 1 life").
+    DieResult { result: i32, cost: Option<&'static str> },
     /// A card label in the captured words of the text offering it (CR 612).
     /// The card and printed index remain the option's identity.
     WordedCard(CardId, u8, Words),
