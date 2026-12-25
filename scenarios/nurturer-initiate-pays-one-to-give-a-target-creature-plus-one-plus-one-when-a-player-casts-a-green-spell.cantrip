@@ -1,0 +1,43 @@
+# Nurturer Initiate {G}, 1/1: whenever a player casts a green spell, you may pay {1}. If you do, target creature gets +1/+1 until end of turn.
+# Bot1 plays a Forest and casts Nurturer Initiate on turn 1 with Black Lotus green mana, keeping the Forest untapped. On turn 2 Bot2 casts
+# Fog (green): Bot1 taps the Forest in response, pays {1} from it, and the Initiate is 2/2 that turn; back to 1/1 on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Nurturer Initiate
+Forest x20
+
+[Bot2 Deck]
+Fog
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Nurturer Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nurturer Initiate.Power = 1
+? Bot1.Battlefield.Nurturer Initiate.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fog.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nurturer Initiate.Power = 2
+? Bot1.Battlefield.Nurturer Initiate.Toughness = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Nurturer Initiate.Power = 1
+? Bot1.Battlefield.Nurturer Initiate.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Nurturer Initiate.Power = 1
+Bot1.Battlefield.Nurturer Initiate.Toughness = 1

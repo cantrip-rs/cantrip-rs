@@ -1,0 +1,81 @@
+# Nurturer Initiate (1/1): "Whenever a player casts a green spell, you may pay {1}. If you do, target creature gets +1/+1 until end
+# of turn." Bot1's Shock is red: no trigger. Bot1's first Fog is green: the trigger targets Bot2's Memnite (a land or an artifact
+# that is no creature is refused), Bot1 pays {1} and Memnite is 2/2. For the second Fog Bot1 has {1} but declines to pay it: the
+# Initiate, its target, stays 1/1.
+
+[Bot1 Deck]
+Gleemox x4
+Nurturer Initiate
+Shock
+Fog
+Fog
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Nurturer Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Fog.Cast
+! Bot1.Target(Bot1.Battlefield.Gleemox#1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Nurturer Initiate.Power = 1
+? Bot1.Battlefield.Nurturer Initiate.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Fog.Cast
+Bot1.Target(Bot1.Battlefield.Nurturer Initiate)
+? Stack.Count = 2
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Nurturer Initiate.Power = 1
+? Bot1.Battlefield.Nurturer Initiate.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Stack.Count = 0
