@@ -1,0 +1,59 @@
+# Rancor enchants Phyrexian Walker and Pacifism enchants Kitsune Mystic: Kitsune is enchanted by only one Aura, so at the T9 end step it stays face up.
+
+[Bot1 Deck]
+Kitsune Mystic
+Phyrexian Walker
+Rancor
+Pacifism
+Plains
+Forest
+Plains
+Forest
+Plains x6
+Forest x6
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kitsune Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Kitsune Mystic)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Kitsune Mystic.Flipped = (absent)
+Bot1.Battlefield.Kitsune Mystic.Power = 2
+Bot1.Battlefield.Kitsune Mystic.Toughness = 3
+Bot1.Battlefield.Phyrexian Walker.Power = 2

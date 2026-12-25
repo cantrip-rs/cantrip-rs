@@ -1,0 +1,76 @@
+# Kitsune Mystic flips at the T9 end step under Rancor and Pacifism. On T11 Caribou Range, an Aura on a Forest, is refused as the Aura to move:
+# Autumn-Tail's ability takes only an Aura on a creature, so Rancor moves to Phyrexian Walker and Autumn-Tail is 4/5 again.
+
+[Bot1 Deck]
+Kitsune Mystic
+Phyrexian Walker
+Rancor
+Pacifism
+Caribou Range
+Plains
+Forest
+Plains
+Forest
+Plains x6
+Forest x6
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kitsune Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Kitsune Mystic)
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Kitsune Mystic)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Caribou Range.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Autumn-Tail, Kitsune Sage.Activate(Bot1.Battlefield.Caribou Range)
+Bot1.Battlefield.Autumn-Tail, Kitsune Sage.Activate(Bot1.Battlefield.Rancor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Phyrexian Walker)
+
+[Expect]
+Bot1.Battlefield.Autumn-Tail, Kitsune Sage.Flipped = true
+Bot1.Battlefield.Autumn-Tail, Kitsune Sage.Power = 4
+Bot1.Battlefield.Phyrexian Walker.Power = 2

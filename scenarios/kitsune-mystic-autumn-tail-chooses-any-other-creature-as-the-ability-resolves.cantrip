@@ -1,0 +1,72 @@
+# Bot2's Holy Strength and Pacifism both enchant Kitsune Mystic: whoever controls the Auras, there are two, so it flips at the end step of
+# Bot2's turn. Autumn-Tail's ability targets only the Aura (CR 115.1). The other creature is chosen as it resolves (CR 608.2d), so it may
+# be Bot2's Gladecover Scout, which has hexproof, but not Autumn-Tail itself, which Holy Strength already enchants.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Kitsune Mystic
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Holy Strength
+Pacifism
+Forest
+Gladecover Scout
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kitsune Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Gladecover Scout.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Holy Strength.Cast(Bot1.Battlefield.Kitsune Mystic)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Kitsune Mystic)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot1.Battlefield.Autumn-Tail, Kitsune Sage.Flipped = true
+? Bot1.Battlefield.Autumn-Tail, Kitsune Sage.Power = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Autumn-Tail, Kitsune Sage.Activate(Bot2.Battlefield.Holy Strength)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot1.Battlefield.Autumn-Tail, Kitsune Sage)
+Bot1.Choose(Bot2.Battlefield.Gladecover Scout)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Holy Strength.AttachedTo = Gladecover Scout
+Bot2.Battlefield.Gladecover Scout.Power = 2
+Bot1.Battlefield.Autumn-Tail, Kitsune Sage.Power = 4
+Bot1.Battlefield.Autumn-Tail, Kitsune Sage.Toughness = 5
+Bot1.Battlefield.Autumn-Tail, Kitsune Sage.Tapped = false
