@@ -1,0 +1,49 @@
+# Bane Alley Broker: only "a card exiled with this creature" (CR 607.2a). Bot1 has two. On turn 3 the first exiles Memnite; on turn
+# 5 the second pays {U}{B} and returns nothing, having exiled nothing. Without {B} the ability can't be activated.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Bane Alley Broker
+Memnite
+Bane Alley Broker
+Black Lotus
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bane Alley Broker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Bane Alley Broker#1.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bane Alley Broker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Exile.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Bane Alley Broker#2.Activate(Ability: Return a card; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Bane Alley Broker#2.Activate(Ability: Return a card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile.Count = 1
+Bot1.Battlefield.Bane Alley Broker#2.Tapped = true
