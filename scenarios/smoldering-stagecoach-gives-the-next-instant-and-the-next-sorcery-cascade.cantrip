@@ -1,0 +1,86 @@
+# Smoldering Stagecoach, crewed by Isamaru (power 2), attacks on turn 3 with no instant or sorcery card in Bot1's graveyard (Bot2's
+# Shock doesn't count, nor does Black Lotus): 0/5. Its trigger gives the next instant spell and the next sorcery spell cascade.
+# Lightning Bolt has it and finds Memnite, a creature spell, which has none. The Bolt once in the graveyard, the Stagecoach is 1/5: 1
+# combat damage. After combat Strike It Rich, a sorcery, has cascade too (Bot1 declines the Ornithopter), and makes it 2/5.
+
+[Bot1 Deck]
+Smoldering Stagecoach
+Black Lotus
+Mox Ruby
+Mox Pearl
+Isamaru, Hound of Konda
+Lightning Bolt
+Strike It Rich
+Mountain
+Island
+Memnite
+Island
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smoldering Stagecoach.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Smoldering Stagecoach.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Tapped = true
+? Bot1.Battlefield.Smoldering Stagecoach.Power = 0
+? Bot1.Battlefield.Smoldering Stagecoach.Toughness = 5
+Bot1.Attack(Smoldering Stagecoach > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Smoldering Stagecoach.Power = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strike It Rich.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smoldering Stagecoach.Power = 2
+? Bot1.Battlefield.Smoldering Stagecoach.Toughness = 5
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Exile.Count = 0
+Bot1.Life = 18
