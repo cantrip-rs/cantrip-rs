@@ -2003,6 +2003,11 @@ pub trait Game: Query {
     /// target the spell has is `to` for the copy. No copy is made if `to` isn't a legal target for one of them (CR 115.7a judges a
     /// change the same way), or the spell has no target.
     fn copy_spell_targeting(&mut self, spell: ObjectId, copier: PlayerId, to: Target) -> Result<Option<ObjectId>, Suspend>;
+    /// "Double the value of X" (CR 107.3) of a spell on the stack: whatever reads the X it was cast with reads twice that from now
+    /// on - its mana value on the stack (CR 202.3e), a copy of it (CR 707.10), and the permanent it becomes with that permanent's
+    /// enters abilities (CR 107.3m). What was paid, and how many targets were chosen, stay as they were. Nothing for a spell that
+    /// has left the stack. Unbound Flourishing.
+    fn double_x(&mut self, spell: ObjectId);
     /// Copies the activated or triggered ability on the stack that `ability` names (`Target::Ability`) for `copier` (CR
     /// 707.10), with the original's source; an activated one that has left the stack is copied as it last was there. With
     /// `new_targets` the copier may choose new targets (CR 707.10c). The copy's serial, or nothing.

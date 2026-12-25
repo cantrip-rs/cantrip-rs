@@ -900,3 +900,25 @@ fn no_additional_copy_without_a_copy_of_a_spell() {
     ops::copy_ability(&mut cx(&mut g), Target::Ability(serial), YOU, false).unwrap();
     assert_eq!(g.state.stack.len(), 3);
 }
+
+/// "Double the value of X" (CR 107.3): the spell on the stack, and so a copy made of it later, has twice the X; one that has left
+/// the stack is left alone.
+#[test]
+fn doubling_x_changes_the_spell_on_the_stack_and_what_copies_it() {
+    let (mut g, spell, _) = copying_more(0);
+    ops::double_x(&mut cx(&mut g), spell);
+    assert_eq!((g.state.obj(spell).x, g.state.stack[0].x), (0, 0), "twice nothing");
+    let mut item = g.state.stack[0];
+    item.x = 3;
+    g.state.stack_set(0, item);
+    g.state.update_obj(spell, |o| o.x = 3);
+    for x in [6, 12] {
+        ops::double_x(&mut cx(&mut g), spell);
+        assert_eq!((g.state.obj(spell).x, g.state.stack[0].x), (x, x));
+    }
+    ops::copy_spell_times(&mut cx(&mut g), spell, YOU, false, 1).unwrap();
+    assert_eq!((g.state.obj(g.state.stack[1].object).x, g.state.stack[1].x), (12, 12));
+    let elsewhere = put(&mut g, &SPELL, YOU, Zone::graveyard(YOU));
+    ops::double_x(&mut cx(&mut g), elsewhere);
+    assert_eq!(g.state.obj(elsewhere).x, 0);
+}

@@ -4613,6 +4613,16 @@ pub fn things_it_could_target(q: &crate::resolve::Reader, of: Target) -> Vec<Tar
         .collect()
 }
 
+/// "Double the value of X" of a spell on the stack (CR 107.3): the X its object and its stack item were given as it was cast, which
+/// must stay the same number. A spell that has left the stack has no X to change.
+pub fn double_x(cx: &mut Cx, spell: ObjectId) {
+    let Some(at) = named_on_stack(cx.s(), Target::Object(spell)) else { return };
+    let mut item = cx.s().stack[at];
+    item.x = item.x.saturating_mul(2);
+    cx.st().stack_set(at, item);
+    cx.st().update_obj(spell, |o| o.x = item.x);
+}
+
 /// "Copy that spell or ability for each ... Each copy targets a different one of those" (CR 707.10): one instruction,
 /// `copy_spell_targeting` for the spell (`Target::Object`) or ability (`Target::Ability`) that `of` names, once for each of `to`.
 pub fn copy_targeting_each(cx: &mut Cx, of: Target, copier: PlayerId, to: &[Target]) -> R<()> {
