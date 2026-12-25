@@ -4800,6 +4800,13 @@ pub fn return_a_creature_you_control_to_hand(g: &mut dyn Game, item: &StackItem)
     return_a_permanent_you_control_to_hand(g, item, crate::select::creature_permanents(crate::select::exactly(1)))
 }
 
+/// "Return a permanent you control to its owner's hand" (CR 608.2d): as `return_a_creature_you_control_to_hand`, with any permanent
+/// they control to choose from. Dream Stalker, Emancipation Angel and Kor Skyfisher print it as they enter, Cache Raiders on upkeep.
+pub fn return_any_permanent_you_control_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let rule = crate::select::Selection::new(crate::select::exactly(1)).called("permanent");
+    return_a_permanent_you_control_to_hand(g, item, rule)
+}
+
 /// "Put this card from your graveyard into your library [second, third] from the top" (CR 401.7): the ability's own source, with
 /// `ABOVE` cards left on top of it, or on the bottom of a library with fewer. Nothing if it is no longer the object it was by
 /// the time the ability resolves (CR 400.7). Screaming Swarm (second from the top, one above), Bookwurm (third, two) and
