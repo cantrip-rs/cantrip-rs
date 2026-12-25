@@ -1,0 +1,53 @@
+# Whirling Strike {1}{R} after Bot2 blocks Bot1's 1/1 Memnite: it becomes 3/1 with first strike and trample (CR 702.19b). It assigns lethal
+# (1) to the 1/1 blocker in the first-strike step and the 2 excess to Bot2 (20 -> 18); the blocker dies and Bot1's Memnite survives.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Whirling Strike
+Mountain
+Plains
+Plains
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Memnite)
+Bot1.Hand.Whirling Strike.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike; Trample
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
