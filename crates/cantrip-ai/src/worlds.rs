@@ -575,9 +575,9 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
             changed = true;
         }
     }
-    // So could a creature type they chose in secret that a permanent keeps (A Killer Among Us).
+    // So could a creature type or a player they chose in secret that a permanent keeps (A Killer Among Us, Guardian Archon).
     let unknown: Vec<PlayerId> = game.state.seats().filter(|&p| dealt(p) && !game.state.sees_as(seat, p)).collect();
-    changed |= game.state.guess_secret_subtypes(|p| unknown.contains(&p), |n| rng.below(n as u32) as usize);
+    changed |= game.state.guess_kept_secrets(|p| unknown.contains(&p), |n| rng.below(n as u32) as usize);
     // The question waiting was put to the real cards.
     if changed {
         game.ask_again();

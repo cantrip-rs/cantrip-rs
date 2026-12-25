@@ -2321,28 +2321,31 @@ impl GameState {
         self.chars_epoch += 1;
     }
 
-    /// Has each creature type an object keeps as chosen in secret (`Kept::SecretSubtype`) by a player `guessed` takes be another
-    /// of those it was chosen among, for a search's world of a seat that may not know it: `random` is given how many there are and
-    /// says which. Never on a real game, and not journalled, the journal's stored copies of the object rewritten to the same type
-    /// too, so that a rollback inside the fork keeps the world's. Whether there was any.
-    pub fn guess_secret_subtypes(&mut self, guessed: impl Fn(PlayerId) -> bool, mut random: impl FnMut(usize) -> usize) -> bool {
-        let holders: Vec<ObjectId> = (0..self.objects.len()).map(|i| ObjectId(i as u32)).filter(|id| self.objects[id.index()].marks.choices.has_secret_subtype(&guessed)).collect();
+    /// Has each creature type and player an object keeps as chosen in secret (`Kept::SecretSubtype`, `Kept::SecretPlayer`) by a
+    /// player `guessed` takes be another of those it was chosen among - for a player, the chooser's opponents - for a search's world
+    /// of a seat that may not know it: `random` is given how many there are and says which. Never on a real game, and not
+    /// journalled, the journal's stored copies of the object rewritten to the same choice too, so that a rollback inside the fork
+    /// keeps the world's. Whether there was any.
+    pub fn guess_kept_secrets(&mut self, guessed: impl Fn(PlayerId) -> bool, mut random: impl FnMut(usize) -> usize) -> bool {
+        let holders: Vec<ObjectId> = (0..self.objects.len()).map(|i| ObjectId(i as u32)).filter(|id| self.objects[id.index()].marks.choices.has_kept_secret(&guessed)).collect();
+        let seats: Vec<PlayerId> = self.seats().collect();
         for &id in &holders {
             // Each it was chosen among as likely as another, and one pick for the object as it is and as the journal has it.
-            let place = random(3);
-            let pick = |n: usize| place % n;
-            self.objects[id.index()].marks.choices.guess_secret_subtypes(&guessed, &pick);
+            let (subtype, player) = (random(3), random(seats.len() - 1));
+            let opponent = |chooser: PlayerId| seats.iter().copied().filter(|&p| p != chooser).nth(player).expect("a seat for each opponent");
+            let guess = |choices: &mut Choices| choices.guess_kept_secrets(&guessed, subtype, &opponent);
+            guess(&mut self.objects[id.index()].marks.choices);
             let mut len = self.objects.len();
             for entry in self.journal.entries.iter_mut().rev() {
                 match entry {
                     Undo::ObjectPushed => len -= 1,
                     Undo::ObjectPopped(obj) => {
                         if len == id.index() {
-                            obj.marks.choices.guess_secret_subtypes(&guessed, &pick);
+                            guess(&mut obj.marks.choices);
                         }
                         len += 1;
                     }
-                    Undo::Object(at, obj) if *at == id => obj.marks.choices.guess_secret_subtypes(&guessed, &pick),
+                    Undo::Object(at, obj) if *at == id => guess(&mut obj.marks.choices),
                     _ => {}
                 }
             }

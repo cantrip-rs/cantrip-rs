@@ -313,10 +313,10 @@ pub enum Kept {
     Player(PlayerId),
     /// A creature type chosen in secret (CR 607.2d), by the player who chose it: only that player is shown it, until it is
     /// revealed (`pay::source::REVEAL_SECRET_TYPE`). The type chosen is first, then the others it was chosen among, in the order
-    /// of their numbers: what any other player knows it may be (`GameState::guess_secret_subtypes`).
+    /// of their numbers: what any other player knows it may be (`GameState::guess_kept_secrets`).
     SecretSubtype([Subtype; 3], PlayerId),
     /// A player chosen in secret (CR 607.2d), then the player who chose them, as `SecretSubtype`
-    /// (`pay::source::REVEAL_SECRET_PLAYER`).
+    /// (`pay::source::REVEAL_SECRET_PLAYER`): "secretly choose an opponent", which any other player knows it to be one of.
     SecretPlayer(PlayerId, PlayerId),
     /// On an emblem, no choice but what its text names: the object whose ability made it, as the object it was then (CR
     /// 114.2, 400.7), that ability being the `Chosen`'s text and way of acquiring it. Read with `Choices::maker`, by any
@@ -572,22 +572,24 @@ impl Choices {
         self.kept_to(by, |k| match k { Kept::SecretSubtype([subtype, ..], chooser) => Some((subtype, chooser)), _ => None })
     }
 
-    /// Has each creature type chosen in secret by a player `guessed` takes be the one `pick` says among the `n` it was chosen
-    /// from (`GameState::guess_secret_subtypes`).
-    pub(crate) fn guess_secret_subtypes(&mut self, guessed: &dyn Fn(PlayerId) -> bool, pick: &dyn Fn(usize) -> usize) {
+    /// Has each creature type and player chosen in secret by a player `guessed` takes be another it may be: the type at place
+    /// `subtype` among those it was chosen from, the player `opponent` says for the chooser (`GameState::guess_kept_secrets`).
+    pub(crate) fn guess_kept_secrets(&mut self, guessed: &dyn Fn(PlayerId) -> bool, subtype: usize, opponent: &dyn Fn(PlayerId) -> PlayerId) {
         for kept in self.kept.iter_mut().flatten() {
-            if let Kept::SecretSubtype(mut among, chooser) = kept.value
-                && guessed(chooser)
-            {
-                among.sort_by_key(|&subtype| subtype as u16);
-                kept.value = Kept::secret_subtype(among[pick(among.len())], among, chooser);
+            match kept.value {
+                Kept::SecretSubtype(mut among, chooser) if guessed(chooser) => {
+                    among.sort_by_key(|&subtype| subtype as u16);
+                    kept.value = Kept::secret_subtype(among[subtype], among, chooser);
+                }
+                Kept::SecretPlayer(_, chooser) if guessed(chooser) => kept.value = Kept::SecretPlayer(opponent(chooser), chooser),
+                _ => {}
             }
         }
     }
 
-    /// Whether it holds a creature type chosen in secret by a player `whose` takes.
-    pub(crate) fn has_secret_subtype(&self, whose: &dyn Fn(PlayerId) -> bool) -> bool {
-        self.kept.iter().flatten().any(|c| matches!(c.value, Kept::SecretSubtype(_, chooser) if whose(chooser)))
+    /// Whether it holds a creature type or a player chosen in secret by a player `whose` takes.
+    pub(crate) fn has_kept_secret(&self, whose: &dyn Fn(PlayerId) -> bool) -> bool {
+        self.kept.iter().flatten().any(|c| matches!(c.value, Kept::SecretSubtype(_, chooser) | Kept::SecretPlayer(_, chooser) if whose(chooser)))
     }
 
     /// The player `by` chose in secret, and the player who chose them (`Kept::SecretPlayer`).
