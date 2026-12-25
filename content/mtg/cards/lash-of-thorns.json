@@ -1,0 +1,6 @@
+{
+  "name": "Lash of Thorns",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +2/+1 and gains deathtouch until end of turn."
+}
