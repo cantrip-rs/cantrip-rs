@@ -1,0 +1,44 @@
+# Yawgmoth's Bargain ({4}{B}{B}): "Skip your draw step." and "Pay 1 life: Draw a card." Cast on turn 11 with six Swamps; on turn 13
+# Bot1 skips its draw (its hand stays at five) and pays 1 life twice (CR 504.1, 119.4, 121.1), drawing two cards and going to 18.
+[Bot1 Deck]
+Swamp x6
+Yawgmoth's Bargain
+Plains x12
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Yawgmoth's Bargain.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T13 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Yawgmoth's Bargain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Yawgmoth's Bargain.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 13
+Stack.Count = 0
+Bot1.Life = 18
+Bot1.Hand.Count = 7
