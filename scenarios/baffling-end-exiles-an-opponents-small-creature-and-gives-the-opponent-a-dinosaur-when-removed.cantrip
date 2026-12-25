@@ -1,0 +1,51 @@
+# Baffling End {1}{W}: its ETB exiles Bot2's Llanowar Elves (mana value 1) for good, and Bot1 then destroys the enchantment
+# with Naturalize on turn 5. The leaves-the-battlefield trigger targets Bot2, who creates a 3/3 green Dinosaur with trample.
+
+[Bot1 Deck]
+Plains
+Forest
+Baffling End
+Naturalize
+Plains x30
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Baffling End.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Naturalize.Cast(Bot1.Battlefield.Baffling End)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile = Llanowar Elves
+Bot2.Battlefield.Dinosaur Token.Power = 3
+Bot2.Battlefield.Dinosaur Token.Toughness = 3
+Bot2.Battlefield.Dinosaur Token.Colors = Green
+Bot2.Battlefield.Dinosaur Token.Keywords = Trample
+Bot1.Graveyard = Naturalize; Baffling End
