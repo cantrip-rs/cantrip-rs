@@ -1,0 +1,43 @@
+# Brotherhood Scribe without metalcraft: Bot1 controls only two artifacts (Mox Pearl, Mox Ruby) on turn 5, so the Scribe has no energy
+# ability to use and stays a 1/3 with no energy trigger.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Brotherhood Scribe
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Brotherhood Scribe.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Brotherhood Scribe.Activate
+? Bot1.Battlefield.Brotherhood Scribe.Tapped = false
+? Bot1.Energy = 0
+? Bot1.Battlefield.Brotherhood Scribe.Power = 1
+? Bot1.Battlefield.Brotherhood Scribe.Toughness = 3
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Brotherhood Scribe.Power = 1
+Bot1.Battlefield.Brotherhood Scribe.Toughness = 3
