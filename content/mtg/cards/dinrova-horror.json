@@ -1,0 +1,8 @@
+{
+  "name": "Dinrova Horror",
+  "manaCost": "{4}{U}{B}",
+  "type": "Creature — Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, return target permanent to its owner's hand, then that player discards a card."
+}
