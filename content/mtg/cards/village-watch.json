@@ -1,0 +1,25 @@
+{
+  "name": "Village Watch",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Human Werewolf",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Haste\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+  "keywords": [
+    "Haste",
+    "Daybound"
+  ],
+  "backFace": {
+    "name": "Village Reavers",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 5,
+    "toughness": 4,
+    "oracleText": "Wolves and Werewolves you control have haste.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)",
+    "keywords": [
+      "Nightbound"
+    ]
+  }
+}

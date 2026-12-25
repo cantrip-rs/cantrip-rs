@@ -1,0 +1,94 @@
+# Village Watch at night (CR 702.145): Bot1 casts it on turn 1 and attacks with its own haste (Bot2 to 16). Bot2 casts no spell on
+# turn 2, so turn 3 is night and it is Village Reavers, 5/4 with nightbound. "Wolves and Werewolves you control have haste" (CR
+# 613.1f, 702.10): Reavers itself, Bot1's Fearless Pup cast on turn 3 with no haste of its own, and Harvesttide Infiltrator, a
+# daybound Werewolf that enters transformed at night, cast on turn 5, all attack the turn they come in. Bot2's Fearless Pup, cast
+# on turn 6, is a Wolf Bot1's Reavers does not reach: its Keywords are FirstStrike alone. Each spell Bot1 casts is its only
+# spell of its turn, so turns 4 to 6 stay night (CR 702.145).
+
+[Bot1 Deck]
+Black Lotus x2
+Village Watch
+Fearless Pup
+Mountain
+Plains x3
+Harvesttide Infiltrator
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Fearless Pup
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Village Watch.Cast
+Bot1.Hand.Plains.Play
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Village Watch > Bot2)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Village Reavers.Power = 5
+? Bot1.Battlefield.Village Reavers.Toughness = 4
+? Bot1.Battlefield.Village Reavers.Keywords = Haste; Nightbound
+? Bot1.Battlefield.Village Reavers.Transformed = true
+? Bot1.Battlefield.Village Watch = (absent)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fearless Pup.Keywords = FirstStrike; Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Village Reavers > Bot2; Fearless Pup > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 10
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Plains.Play
+Bot1.Hand.Harvesttide Infiltrator.Cast
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Harvesttide Assailant > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Harvesttide Assailant.Power = 4
+? Bot1.Battlefield.Harvesttide Assailant.Keywords = Haste; Nightbound; Trample
+? Bot1.Battlefield.Harvesttide Assailant.Transformed = true
+? Bot2.Life = 6
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Fearless Pup.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+DayNight = Night
+Bot1.Battlefield.Village Reavers.Power = 5
+Bot1.Battlefield.Village Reavers.Toughness = 4
+Bot1.Battlefield.Village Reavers.Keywords = Haste; Nightbound
+Bot1.Battlefield.Village Reavers.Transformed = true
+Bot1.Battlefield.Fearless Pup.Keywords = FirstStrike; Haste
+Bot1.Battlefield.Harvesttide Assailant.Keywords = Haste; Nightbound; Trample
+Bot1.Battlefield.Harvesttide Assailant.Transformed = true
+Bot2.Battlefield.Fearless Pup.Keywords = FirstStrike
+Bot2.Life = 6
