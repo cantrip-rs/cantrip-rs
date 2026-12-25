@@ -1,0 +1,56 @@
+# Witch-Maw Nephilim attacks on turn five with power 7, and its trigger still goes on the stack (CR 603.4 is only about an "if" right after the
+# trigger event). In response Bot1 casts Giant Growth on it and declines the counters: with power 10 as the trigger resolves it gains
+# trample, and 7 of its damage is dealt to Bot2 past Phyrexian Walker (0/3).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Witch-Maw Nephilim
+Memnite
+Ornithopter
+Phyrexian Walker
+Giant Growth
+Forest x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Witch-Maw Nephilim.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot1.Accept
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Witch-Maw Nephilim > Bot2)
+? Bot1.Battlefield.Witch-Maw Nephilim.Power = 7
+Bot1.Hand.Giant Growth.Cast(Witch-Maw Nephilim)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot1.Decline
+Bot2.Block(Bot2.Battlefield.Phyrexian Walker > Witch-Maw Nephilim)
+Bot1.AssignDamage(Witch-Maw Nephilim > Bot2.Battlefield.Phyrexian Walker: 3; Witch-Maw Nephilim > Bot2: 7)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Witch-Maw Nephilim.Keywords = Trample
+
+[Expect]
+Bot2.Life = 13

@@ -1,0 +1,8 @@
+{
+  "name": "Witch-Maw Nephilim",
+  "manaCost": "{G}{W}{U}{B}",
+  "type": "Creature — Nephilim",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever you cast a spell, you may put two +1/+1 counters on this creature.\nWhenever this creature attacks, it gains trample until end of turn if its power is 10 or greater."
+}
