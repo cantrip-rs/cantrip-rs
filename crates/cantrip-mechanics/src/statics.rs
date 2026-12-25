@@ -102,6 +102,13 @@ pub fn is_a_transformed_permanent(state: &GameState, permanent: ObjectId) -> boo
     state.obj(permanent).transformed && state.merge_of(permanent).is_none()
 }
 
+/// "Other colorless creatures you control" (CR 105.2c, 613.4c, layer 7c): `other_creatures_you_control` with no color, judged on
+/// what the earlier layers made the object, so a face-down creature is one of them (CR 708.2a). It That Heralds the End and
+/// Kozilek, the Broken Reality use it as `StaticDef::affects`.
+pub fn other_colorless_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    other_creatures_you_control(q, source, affected, so_far) && so_far.colors.is_empty()
+}
+
 /// "Other permanents you control" (CR 613.1f, layer 6): every permanent under the source's controller's control but the source
 /// itself, of any type, by control and not ownership, read through the view (`LayerQuery::controller`, CR 613.1b). A Realm
 /// Reborn and Lecture Hall use it as `StaticDef::affects`.
@@ -542,6 +549,14 @@ pub fn creature_type_alone<const SUBTYPE: u16>(view: &dyn LayerQuery, source: Ob
 /// Mycosynth Lattice and Imprisoned in the Moon print it.
 pub fn colorless(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.colors = ColorSet::NONE;
+}
+
+/// "... is all colors" (CR 105.2, 613.1e, layer 5) as a static ability's `StaticDef::apply`: white, blue, black, red and green,
+/// whatever it was. "All colors" names no color, so no text-changing effect rewrites it. Leyline of the Guildpact prints it of
+/// other permanents; Transguild Courier, Sphinx of the Guildpact and O-Kagachi Made Manifest of themselves, as a
+/// characteristic-defining ability (CR 604.3), which works in every zone.
+pub fn all_colors(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.colors = ColorSet(0x1f);
 }
 
 /// "... is a [subtype] creature" with nothing else (CR 205.1a, 613.1d, layer 4) as a static ability's `StaticDef::apply`, `SUBTYPE` a
