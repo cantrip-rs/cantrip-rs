@@ -1,0 +1,52 @@
+# Pharagax Giant in a game of three: Bot3, chosen for tribute, does not pay. Bot1 kills its own Giant with Lightning Bolt while
+# the ability is on the stack. Tribute still wasn't paid (CR 603.4, 702.104b), so 5 damage is dealt to each opponent, the one
+# not chosen too, and none to Bot1.
+
+[Bot1 Deck]
+Pharagax Giant
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mountain
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Bot3 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pharagax Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Decline
+? Stack.Count = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Pharagax Giant)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard = Pharagax Giant; Lightning Bolt; Black Lotus
+? Stack.Count = 1
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 15
+Bot3.Life = 15

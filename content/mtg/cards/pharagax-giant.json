@@ -1,0 +1,8 @@
+{
+  "name": "Pharagax Giant",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Giant",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Tribute 2 (As this creature enters, an opponent of your choice may put two +1/+1 counters on it.)\nWhen this creature enters, if tribute wasn't paid, this creature deals 5 damage to each opponent."
+}
