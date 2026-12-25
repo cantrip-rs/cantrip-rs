@@ -1,0 +1,51 @@
+# Sedraxis Alchemist {2}{B} (CR 603.4, 115.1): Faerie Impostor, a blue permanent, is on the battlefield when Sedraxis enters, so the trigger
+# is put on the stack. Its target is a nonland permanent, so Bot2's Island is refused at the prompt, and Bot2's Memnite is returned.
+
+[Bot1 Deck]
+Sedraxis Alchemist
+Faerie Impostor
+Memnite
+Black Lotus
+Island
+Swamp x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Faerie Impostor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sedraxis Alchemist.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Memnite.Power = 1
+Bot2.Battlefield.Count = 1
+Bot1.Hand.Memnite.Power = 1
+Stack.Count = 0

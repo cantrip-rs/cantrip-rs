@@ -1,0 +1,36 @@
+# Sedraxis Alchemist {2}{B} (CR 612.2, 603.4): Bot1 controls no blue permanent. It changes the "blue" of the Alchemist spell to "black" with
+# Sleight of Mind; the Alchemist is itself black, so it triggers and returns Bot2's Memnite.
+
+[Bot1 Deck]
+Sedraxis Alchemist
+Sleight of Mind
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sedraxis Alchemist.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Sedraxis Alchemist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Sedraxis Alchemist
+Bot2.Battlefield.Count = 0
