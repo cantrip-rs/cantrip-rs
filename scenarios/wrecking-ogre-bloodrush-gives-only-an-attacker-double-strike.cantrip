@@ -1,0 +1,60 @@
+# Wrecking Ogre's bloodrush, {3}{R}{R} (CR 207.2c, 702.4b). Turn 3: Memnite attacks and Bot1 has five mana but only one red, so it can't
+# be paid for. Turn 5: with a Mountain it is paid for exactly; Bot1's Ornithopter at home may not be the target. Memnite is a 4/4
+# with double strike and deals 4 twice. The effect is still there after combat, and gone on turn 6 (CR 611.2a).
+
+[Bot1 Deck]
+Wrecking Ogre
+Memnite
+Ornithopter
+Sol Ring
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Hand.Wrecking Ogre.Activate(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Wrecking Ogre.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Wrecking Ogre.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Graveyard = Wrecking Ogre
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 11
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
