@@ -1,0 +1,11 @@
+{
+  "name": "Avenging Angel",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature dies, you may put it on top of its owner's library.",
+  "keywords": [
+    "Flying"
+  ]
+}
