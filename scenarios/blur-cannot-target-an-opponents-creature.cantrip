@@ -1,0 +1,45 @@
+# Blur's target is "creature you control". On turn 5 Bot1 has three lands for Blur's {2}{U} and only Bot2's Ornithopter on
+# the battlefield, so it has no legal target and Blur can't be cast at it (the refusal, with the mana to pay for it).
+# Bot1 then casts its own Ornithopter (the positive control), and on turn 7 Blur blinks Bot1's Ornithopter. Bot2's is untouched.
+
+[Bot1 Deck]
+Plains
+Island
+Plains
+Island
+Ornithopter
+Blur
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Blur.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blur.Cast(Bot1.Battlefield.Ornithopter)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield = Plains; Island; Plains; Island; Ornithopter
+Bot1.Graveyard = Blur

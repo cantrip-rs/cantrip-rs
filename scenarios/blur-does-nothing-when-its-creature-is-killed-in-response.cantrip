@@ -1,0 +1,41 @@
+# Blur: Bot2 kills the targeted Ornithopter with Lightning Bolt in response. The target is illegal as Blur resolves, so Blur
+# does nothing (CR 608.2b): no card is drawn and nothing returns. Bot1's library shows only its turn-3 draw, and the
+# Ornithopter and Blur are both in the graveyard.
+
+[Bot1 Deck]
+Island
+Island
+Mox Pearl
+Ornithopter
+Blur
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Blur.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Island; Island; Mox Pearl
+Bot1.Graveyard.Count = 2
+Bot1.Library.Count = 12
+Bot2.Graveyard = Lightning Bolt
+Exile =
