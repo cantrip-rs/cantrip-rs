@@ -1,0 +1,73 @@
+# Cecily, Haunted Mage: attacking draws a card and loses 1 life; "Then if you have eleven or more cards in your hand, you may cast
+# an instant or sorcery spell from your hand without paying its mana cost" (CR 608.2c). On turns 3 and 5 Bot1 has seven and nine
+# cards after the draw: no spell. "Your maximum hand size is eleven": the nine are kept. On turn 7 the draw makes eleven, and Bot1
+# casts Divination free.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Cecily, Haunted Mage
+Island
+Ancestral Recall
+Ancestral Recall
+Divination
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cecily, Haunted Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+Bot1.Attack(Cecily, Haunted Mage > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 7
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+Bot1.Attack(Cecily, Haunted Mage > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Hand.Count = 9
+? Bot1.Life = 18
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 10
+Bot1.Attack(Cecily, Haunted Mage > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Life = 17
+Bot1.Hand.Count = 12
+Bot1.Graveyard = Divination; Ancestral Recall; Ancestral Recall
