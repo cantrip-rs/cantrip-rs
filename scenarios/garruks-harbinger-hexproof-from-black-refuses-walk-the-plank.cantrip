@@ -1,0 +1,40 @@
+# Garruk's Harbinger (4/3, hexproof from black) and a Memnite are cast on turn 1. On turn 4 Bot2 has two Swamps and Walk the Plank ({B}{B},
+# "destroy target non-Merfolk creature"): the black spell cannot target the Harbinger (refused), and destroys the Memnite instead.
+
+[Bot1 Deck]
+Black Lotus
+Garruk's Harbinger
+Memnite
+Island x17
+
+[Bot2 Deck]
+Swamp
+Swamp
+Walk the Plank
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Garruk's Harbinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+! Bot2.Hand.Walk the Plank.Cast(Bot1.Battlefield.Garruk's Harbinger)
+Bot2.Hand.Walk the Plank.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Garruk's Harbinger.Power = 4
+Bot1.Battlefield.Memnite = (absent)

@@ -1,0 +1,46 @@
+# Garruk's Harbinger (4/3) attacks alone on T3 and deals 4 combat damage to Bot2 (no creatures). The top four cards of Bot1's library are
+# Chandra, Torch of Defiance, Llanowar Elves, Memnite, Island. Chandra is a planeswalker, but not a Garruk one: Bot1 may not take it
+# (refused), nor both creature cards ("a creature card", refused), and takes Llanowar Elves.
+
+[Bot1 Deck]
+Black Lotus
+Garruk's Harbinger
+Island x6
+Chandra, Torch of Defiance
+Llanowar Elves
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Garruk's Harbinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Garruk's Harbinger > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Chandra, Torch of Defiance)
+! Bot1.Choose(Llanowar Elves; Memnite)
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Revealed = Llanowar Elves

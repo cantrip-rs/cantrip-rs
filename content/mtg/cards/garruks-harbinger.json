@@ -1,0 +1,11 @@
+{
+  "name": "Garruk's Harbinger",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Hexproof from black\nWhenever this creature deals combat damage to a player or planeswalker, look at that many cards from the top of your library. You may reveal a creature card or Garruk planeswalker card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+  "keywords": [
+    "Hexproof"
+  ]
+}
