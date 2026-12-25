@@ -4591,7 +4591,8 @@ made and announced, and the unblocked attackers named (CR 509.1g-h), exactly as 
 
 Another player making the declaration (CR 509.1, 101.1: Melee's "you choose which creatures block this combat and how those
 creatures block"; Master Warcraft, Berserker's Frenzy and Odric, Master Tactician print it) is `EffectKind::ChoosesBlocks`, a
-player effect about no object: while it lasts, `turn::declare_blocks_of` asks the ordinary `DeclareBlockers` question - the
+player effect about no object, and "the attacking player chooses how each creature blocks each combat" (Invasion Plans) is
+`CardDef::attacking_player_chooses_blocks`, about the active player: while either holds, `turn::declare_blocks_of` asks the ordinary `DeclareBlockers` question - the
 same eligible creatures, allowed blocks, restrictions and requirements - of the effect's controller instead of each defending
 player (`turn::blocks_chosen_by`; of several, the one created last, as with control of a player, CR 724.1a). Brutal Hordechief's
 "creatures your opponents control ... you choose how those creatures block" is the same effect with `opponents_only`: it is asked
@@ -4662,7 +4663,10 @@ two "blocks this turn if able" on a creature two): a blocker and an attacker it 
 must block whichever attacker it blocks; or an attacker with no blocker, which must be blocked by any creature ("must be
 blocked if able", obeyed once however many block it). Lure's "all creatures able to block enchanted creature do so" is a
 `CardDef::block_requirements` entry (`BlockRequirement`), asked of each block the restrictions allow with the permanent as its
-source (`static_rules::block_requirements`, only while a permanent with one is on the battlefield with its abilities); "this creature
+source (`static_rules::block_requirements`, only while a permanent with one is on the battlefield with its abilities); "all
+creatures block each combat if able" (Grand Melee) and "enchanted creature blocks each combat if able" (Spirespine) are
+`CardDef::blocks_each_combat` entries (`BlocksEachCombat`), asked of each creature that may block something, true making one
+requirement with no attacker, so a creature able to block two attackers need block only one; "this creature
 must be blocked if able" is a `CardDef::must_be_blocked` entry (`MustBeBlocked`), asked of each attacker some block is allowed for,
 true making one requirement with no blocker (Raphael, Ninja Destroyer); "must be blocked by exactly one creature if able" is a
 `CardDef::must_be_blocked_by_exactly_one` entry, asked alike, whose requirement (`RequiredBlock::exactly_one`) a second blocker

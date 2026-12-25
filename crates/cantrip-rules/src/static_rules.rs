@@ -1493,6 +1493,19 @@ pub fn block_requirements(cx: &Cx, allowed: &[(ObjectId, ObjectId)]) -> Vec<Requ
                 required.push(RequiredBlock { blocker: Some(blocker), attacker: Some(attacker), exactly_one: false });
             }
         }
+        // "Blocks each combat if able" (`CardDef::blocks_each_combat`): one requirement on a creature that may block something,
+        // however many attackers it may block.
+        if !t.def.blocks_each_combat.is_empty() {
+            let mut blockers: Vec<ObjectId> = Vec::new();
+            for &(blocker, _) in allowed {
+                if !blockers.contains(&blocker) {
+                    blockers.push(blocker);
+                    if t.def.blocks_each_combat.iter().any(|rule| rule(cx, t.id, blocker)) {
+                        required.push(RequiredBlock { blocker: Some(blocker), attacker: None, exactly_one: false });
+                    }
+                }
+            }
+        }
         // "Must be blocked if able" (`CardDef::must_be_blocked`): one requirement on an attacker some block is allowed for,
         // however many creatures may block it; and "by exactly one creature if able" (`must_be_blocked_by_exactly_one`) alike.
         let mut asked: Vec<ObjectId> = Vec::new();

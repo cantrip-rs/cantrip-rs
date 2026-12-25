@@ -3330,6 +3330,11 @@ pub type BlockCapacityRule = fn(&dyn Query, ObjectId, ObjectId) -> Option<BlockC
 /// declaration must obey as many requirements as any declaration that obeys every restriction could (CR 509.1c).
 pub type BlockRequirement = fn(&dyn Query, ObjectId, ObjectId, ObjectId) -> bool;
 
+/// A static ability that has a creature block each combat if able (CR 509.1c): asked, while the object that has it is on the
+/// battlefield with its abilities, of each creature that may block some attacker - the object as `source`, then that creature;
+/// true is one requirement on it, obeyed by blocking any one attacker, however many it could block.
+pub type BlocksEachCombat = fn(&dyn Query, ObjectId, ObjectId) -> bool;
+
 /// A static ability that requires an attacker to be blocked if able (CR 509.1c): asked, while the object that has it is on the
 /// battlefield with its abilities, of each attacker some block is allowed for - the object as `source`, then the attacker; true
 /// makes one requirement on that attacker, obeyed once by any creature blocking it, however many do. "This creature must be
@@ -4859,6 +4864,16 @@ pub struct CardDef {
     pub block_capacities: &'static [BlockCapacityRule],
     /// Its static abilities that require creatures to block (CR 509.1c), while it is on the battlefield.
     pub block_requirements: &'static [BlockRequirement],
+    /// Its static abilities that have creatures block each combat if able (CR 509.1c), while it is on the battlefield: "all
+    /// creatures block each combat if able" (Grand Melee, Invasion Plans), "enchanted creature blocks each combat if able"
+    /// (Spirespine). One requirement per creature, where `block_requirements` makes one of each block.
+    pub blocks_each_combat: &'static [BlocksEachCombat],
+    /// "The attacking player chooses how each creature blocks each combat" (CR 509.1, 101.1), while it is on the battlefield with
+    /// its abilities: the active player (CR 506.2) makes each declaration of blockers in the defending player's place, under the
+    /// same restrictions and requirements (CR 509.1a-c); the defending player still pays what blocking costs (CR 509.1d-f).
+    /// Beside effects that give the choice to a player (`EffectKind::ChoosesBlocks`), the one with the latest timestamp decides.
+    /// Invasion Plans.
+    pub attacking_player_chooses_blocks: bool,
     /// Its static abilities that require an attacker to be blocked (CR 509.1c), while it is on the battlefield.
     pub must_be_blocked: &'static [MustBeBlocked],
     /// Its static abilities that require an attacker to be blocked by exactly one creature (CR 509.1c), while it is on the
@@ -5259,6 +5274,8 @@ impl CardDef {
         blocker_limits: &[],
         block_capacities: &[],
         block_requirements: &[],
+        blocks_each_combat: &[],
+        attacking_player_chooses_blocks: false,
         must_be_blocked: &[],
         must_be_blocked_by_exactly_one: &[],
         block_costs: &[],
@@ -5736,7 +5753,7 @@ rule_lists! {
         SpellGains => |d| d.spell_gains.len(),
         AbilityAlternatives => |d| d.ability_alternatives.len(),
         InstantActivation => |d| d.instant_activation.len(),
-        BlockRequirements => |d| d.block_requirements.len(),
+        BlockRequirements => |d| d.block_requirements.len() + d.blocks_each_combat.len(),
         // The demands counted after the requirements.
         AttackRequirements => |d| d.attack_requirements.len() + d.attack_demands.len(),
         MustBeBlocked => |d| d.must_be_blocked.len(),
@@ -5802,6 +5819,7 @@ rule_lists! {
         ManaCostSpendRules => |d| d.mana_cost_spend_rules.len(),
         Companion => |d| usize::from(d.companion.is_some()),
         CostChanges => |d| d.cost_changes.len(),
+        AttackingPlayerChoosesBlocks => |d| usize::from(d.attacking_player_chooses_blocks),
     }
 }
 
