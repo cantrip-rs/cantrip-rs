@@ -4684,6 +4684,17 @@ pub fn any_player_may_sacrifice_a_land_to_put_this_on_top_of_library(g: &mut dyn
     )
 }
 
+/// "You may return up to `N` target [objects] to their owners' hands" (CR 603.5, 608.2b): asked once as the ability resolves, and only if
+/// a target is still legal; on a yes those return together. `question` is the card's wording. Tilling Treefolk (land cards in your
+/// graveyard) and Hoverguard Sweepers (creatures) print it.
+pub fn may_return_each_target_to_hand(g: &mut dyn Game, item: &StackItem, question: &'static Question) -> Result<(), Suspend> {
+    let targets = crate::targets::legal_objects(g, item);
+    if !targets.is_empty() && ask_may(g, item.controller, item.object, Purpose::Ask(question))? {
+        g.return_to_hand(&targets);
+    }
+    Ok(())
+}
+
 const MAY_RETURN_TARGET_TO_HAND: Question = Question::new("ReturnToHand", "return the target to its owner's hand?", "", "Return it", "Leave it");
 
 /// "You may return target [card or permanent] to your hand / its owner's hand" (CR 608.2b, 117.3): asked as the ability resolves, and only
