@@ -1,0 +1,62 @@
+# Mordenkainen: "-10: Exchange your hand and library, then shuffle. You get an emblem with 'You have no maximum hand size.'" After three turns of +2
+# Bot1 has six cards in hand and nine in its library; they change places, and with the emblem Bot1 discards nothing
+# in its cleanup step (CR 402.2, 514.1). None of them is drawn (the ruling, CR 701.12): Bot2's Underworld Dreams dealt 1 for each of the seven
+# cards Bot1 drew before, and deals nothing for these.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Sol Ring
+Mordenkainen
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Underworld Dreams
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mordenkainen.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mordenkainen.Activate(Ability: +2)
+Bot1.Choose(Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Underworld Dreams.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mordenkainen.Activate(Ability: +2)
+Bot1.Choose(Island)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mordenkainen.Activate(Ability: +2)
+Bot1.Choose(Island)
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 6
+? Bot1.Library.Count = 9
+? Bot1.Life = 13
+Bot1.Battlefield.Mordenkainen.Activate(Ability: Exchange your hand)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 9
+Bot1.Library.Count = 6
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Mordenkainen.Counters.Loyalty = 1
+Bot1.Shuffles = 1
+Bot1.Life = 13
