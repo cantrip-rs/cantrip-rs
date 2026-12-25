@@ -1,0 +1,57 @@
+# Hazoret's Monument: the reduction is for red creature spells only. Monument is cast on turn 5 with Plains, Mox Pearl and Mountain; then Bot1 plays
+# Forest and has only that one source untapped, which cannot pay Grizzly Bears at {1}{G}: the cast is refused for lack of mana (the
+# reduction to {G} would make it payable). Hand: 7 - 2 (Plains, Mox Pearl) + 1 (Island) - 1 (Mountain) + 1 (Island) - 1 (Monument)
+# - 1 (Forest) = 4.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mountain
+Hazoret's Monument
+Grizzly Bears
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hazoret's Monument.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 4

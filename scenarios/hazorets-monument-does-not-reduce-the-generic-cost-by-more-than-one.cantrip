@@ -1,0 +1,56 @@
+# Hazoret's Monument: "cost {1} less", so Adrenaline Jockey ({2}{R}) costs {1}{R}, not {R}. Monument is cast on turn 5 with Plains, Mox
+# Pearl and Mountain; then Bot1 plays Mountain and has only that one source untapped, which cannot pay {1}{R}: the cast is refused for
+# lack of mana. Hand: 4 at the end, as in the green creature scenario.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mountain
+Hazoret's Monument
+Adrenaline Jockey
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hazoret's Monument.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Hand.Adrenaline Jockey.Cast(Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 4

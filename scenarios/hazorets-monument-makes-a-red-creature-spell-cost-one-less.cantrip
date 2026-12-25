@@ -1,0 +1,56 @@
+# Hazoret's Monument: "Red creature spells you cast cost {1} less to cast." Bot1 casts Hazoret's Monument on turn 3 with Plains, Mox Pearl
+# and Mountain. On turn 5 Bot1 casts Ashmouth Hound ({1}{R}, red) with only one Mountain tapped, which is payable only if the cost is
+# reduced to {R}. Hand: 7, minus 2 on turn 1 (Plains, Mox Pearl), plus 1 on turn 3 (Island), minus 2 (Mountain, Monument), plus 1 on turn 5
+# (Island), minus 1 (Ashmouth Hound) = 4. The cast trigger is declined, so nothing is discarded or drawn.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mountain
+Mountain
+Hazoret's Monument
+Ashmouth Hound
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hazoret's Monument.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ashmouth Hound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ashmouth Hound.Power = 2
+Bot1.Hand.Count = 4

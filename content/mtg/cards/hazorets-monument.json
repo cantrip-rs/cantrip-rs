@@ -1,0 +1,6 @@
+{
+  "name": "Hazoret's Monument",
+  "manaCost": "{3}",
+  "type": "Legendary Artifact",
+  "oracleText": "Red creature spells you cast cost {1} less to cast.\nWhenever you cast a creature spell, you may discard a card. If you do, draw a card."
+}
