@@ -417,6 +417,7 @@ mod tests {
             "Ice Magic | {2} | rules text",
             "Ice Magic | {5}{U} | rules text",
             "Kastral, the Windcrested | Whenever one or more Birds you control deal combat damage to a player, choose one | rules text",
+            "Lightning Crafter | Champion a Goblin or Shaman | rules text",
             "Lizard, Connors's Curse | Lizard Formula | label",
             "Mistbind Clique | Champion a Faerie | rules text",
             "Nova Chaser | Champion an Elemental | rules text",

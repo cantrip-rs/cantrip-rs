@@ -1,0 +1,51 @@
+# Lightning Crafter ({3}{R}) is refused with six blue mana and no red. Mox Ruby pays for Raging Goblin ({R}), and a third Black Lotus
+# adds three red for the Crafter, which champions the Goblin (CR 702.72a). The Crafter itself is refused as "another" creature.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Raging Goblin
+Lightning Crafter
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Lightning Crafter.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Crafter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Lightning Crafter)
+Bot1.Choose(Raging Goblin)
+? Exile = Raging Goblin
+
+[Expect]
+Turn = 1
+Exile = Raging Goblin
+Bot1.Battlefield.Lightning Crafter.Power = 3
