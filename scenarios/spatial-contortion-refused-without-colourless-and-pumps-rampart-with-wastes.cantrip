@@ -1,0 +1,75 @@
+# Spatial Contortion ({1}{C} instant): +3/-3 on Fortified Rampart. Coloured mana alone cannot pay {C} (refused); Wastes plus Pearl pays exactly, and the Rampart is 3/3 until end of turn.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Spatial Contortion
+Wastes
+Island
+Swamp
+Forest
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Fortified Rampart
+Island
+Island x20
+
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Fortified Rampart.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Spatial Contortion.Cast(Bot2.Battlefield.Fortified Rampart; Mana: short)
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spatial Contortion.Cast(Bot2.Battlefield.Fortified Rampart)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Fortified Rampart.Power = 3
+? Bot2.Battlefield.Fortified Rampart.Toughness = 3
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Fortified Rampart.Power = 0
+? Bot2.Battlefield.Fortified Rampart.Toughness = 6
+
+[Expect]
+Bot1.Graveyard = Spatial Contortion
+Bot2.Battlefield.Fortified Rampart.Toughness = 6
