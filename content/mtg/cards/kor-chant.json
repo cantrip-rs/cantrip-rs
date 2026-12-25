@@ -1,0 +1,6 @@
+{
+  "name": "Kor Chant",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "All damage that would be dealt this turn to target creature you control by a source of your choice is dealt to another target creature instead."
+}
