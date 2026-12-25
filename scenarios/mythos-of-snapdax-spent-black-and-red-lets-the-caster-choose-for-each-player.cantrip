@@ -1,0 +1,59 @@
+# Mythos of Snapdax ({2}{W}{W}, sorcery): "Each player chooses an artifact, a creature, an enchantment, and a planeswalker from
+# among the nonland permanents they control, then sacrifices the rest. If {B}{R} was spent to cast this spell, you choose the
+# permanents for each player instead." Bot1 pays with Mox Pearl and Plains (W), Mox Ruby (R) and Mox Jet (B), so {B} and {R} were
+# spent and Bot1 chooses for both players. Bot1 keeps Mox Pearl from its three artifacts; for Bot2 it keeps Ornithopter, a
+# creature and an artifact, sacrificing Memnite. Both Plains are lands and stay (CR 701.21a, 101.4, 601.2h).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Plains
+Plains
+Mythos of Snapdax
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Mythos of Snapdax.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Pearl)
+Bot1.Choose(Ornithopter)
+Bot1.Choose(Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.ManaValue = 0
+Bot1.Battlefield.Mox Ruby = (absent)
+Bot1.Battlefield.Mox Jet = (absent)
+Bot1.Battlefield.Plains#1.ManaValue = 0
+Bot1.Battlefield.Plains#2.ManaValue = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Island.ManaValue = 0
+Bot2.Graveyard.Count = 1
