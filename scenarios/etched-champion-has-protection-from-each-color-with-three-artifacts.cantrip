@@ -1,0 +1,38 @@
+# Etched Champion (2/2 artifact creature, metalcraft: protection from each color while its controller controls three or more artifacts). Bot1 has
+# Mox Pearl, Mox Emerald and the Champion itself as three artifacts on turn 3, so it has protection from each color.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Etched Champion
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Etched Champion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Etched Champion.Power = 2
+? Bot1.Battlefield.Etched Champion.Toughness = 2
+? Bot1.Battlefield.Etched Champion.ProtectionFrom = Black; Blue; Green; Red; White
+
+[Expect]
+Turn = 3

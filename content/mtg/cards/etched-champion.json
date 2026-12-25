@@ -1,0 +1,8 @@
+{
+  "name": "Etched Champion",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Metalcraft — This creature has protection from each color as long as you control three or more artifacts."
+}
