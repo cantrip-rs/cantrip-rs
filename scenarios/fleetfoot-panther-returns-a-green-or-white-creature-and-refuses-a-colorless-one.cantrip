@@ -1,0 +1,52 @@
+# Fleetfoot Panther {1}{G}{W} (Mox Emerald, Mox Pearl, Mox Sapphire for the generic): "When this creature enters, return a green or
+# white creature you control to its owner's hand" (CR 603.2, 608.2d). Savannah Lions ({W}) goes back to hand; Ornithopter is refused.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Ornithopter
+Fleetfoot Panther
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fleetfoot Panther.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Savannah Lions)
+
+[Expect]
+Bot1.Hand.Savannah Lions.Power = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Fleetfoot Panther.Power = 3
+Bot1.Battlefield.Fleetfoot Panther.Keywords = Flash
