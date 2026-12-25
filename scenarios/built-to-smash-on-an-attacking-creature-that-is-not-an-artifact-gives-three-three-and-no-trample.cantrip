@@ -1,0 +1,40 @@
+# Built to Smash {R} on Bot1's attacking Savannah Lions, a creature that is not an artifact: it gets +3/+3 (2/1 to 5/4) and the second
+# sentence does nothing, so it gains no trample (CR 205.2a, 702.19a). Unblocked, the 5 damage takes Bot2 from 20 to 15.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Built to Smash
+Mountain x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Built to Smash.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 5
+? Bot1.Battlefield.Savannah Lions.Toughness = 4
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
