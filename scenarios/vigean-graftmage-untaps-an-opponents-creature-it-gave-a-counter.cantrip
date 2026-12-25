@@ -1,0 +1,57 @@
+# Vigean Graftmage's graft moves a counter onto Bot2's Memnite, and its ability untaps any creature with a +1/+1
+# counter, an opponent's too. Bot2's Memnite and Phyrexian Walker attack on turn 4 and stay tapped; on turn 5 Bot1
+# untaps the Memnite, and the Walker, with no counter, is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Island
+Vigean Graftmage
+Island x16
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vigean Graftmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Phyrexian Walker > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+! Bot1.Battlefield.Vigean Graftmage.Activate(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Vigean Graftmage.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 18
+Bot2.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Phyrexian Walker.Tapped = true
