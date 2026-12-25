@@ -1,0 +1,39 @@
+# Kodama of the East Tree, "you may": Bot1 plays Forest on turn 3 and chooses no card, so Plains stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Kodama of the East Tree
+Forest
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kodama of the East Tree.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kodama of the East Tree.Keywords = Reach
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Plains = (absent)
+Bot1.Hand = Island; Plains

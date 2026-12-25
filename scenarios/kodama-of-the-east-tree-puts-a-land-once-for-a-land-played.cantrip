@@ -1,0 +1,50 @@
+# Kodama of the East Tree: "another permanent you control", so neither Kodama itself nor Bot2's Island sets it off. On turn 5
+# Bot1 plays Forest (mana value 0): Llanowar Elves (1) is refused and Plains enters untapped. Plains was put by this ability,
+# so it does not trigger it again, though Bot1 still holds an Island (2020-11-10 ruling); only Forest was played.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Kodama of the East Tree
+Forest
+Plains
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kodama of the East Tree.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kodama of the East Tree.Keywords = Reach
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose(Plains)
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Forest; Kodama of the East Tree; Mox Emerald; Mox Jet; Mox Ruby; Plains
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.LandsPlayed = 1
+Bot1.Hand = Island; Llanowar Elves
