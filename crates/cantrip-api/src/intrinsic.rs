@@ -361,7 +361,7 @@ pub static INTRINSIC: CardDef = CardDef {
         )
         .timing(Timing::OwnTurn)
         .from(ZoneKind::Hand)
-        .special_action(),
+        .foretell(),
     ],
     lasting: &[Lasting { text: "you control {source}", holds: caster_controls }],
     labels: &["+1/+1 counter", "Haste"],

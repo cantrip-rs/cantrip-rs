@@ -1644,6 +1644,9 @@ pub struct ActivatedDef {
     /// Plot's special action (CR 702.170a, 116.2k): "plotting cards" is named as a class by a card that changes its cost
     /// (Doc Aurlock, Grizzled Genius).
     pub plot: bool,
+    /// Foretell's special action (CR 702.143a, 116.2h): "the first card you foretell" is named as a class by a card that
+    /// changes its cost (Ranar the Ever-Watchful), and taking it is announced as `Event::Foretold`.
+    pub foretell: bool,
     /// A cycling ability (CR 702.29a), typecycling's included (CR 702.29e-f): discarding its card to pay its cost is
     /// cycling it, which the core announces as `Event::Cycled` ("when you cycle this card", CR 702.29c). Set by the
     /// keyword's shared mechanics (`triggers::cycling`, `typecycling`), never by a card, and held to the words by
@@ -1767,6 +1770,7 @@ impl ActivatedDef {
         late_targets: false,
         counted_by: None,
         plot: false,
+        foretell: false,
         cycling: false,
         ninjutsu: false,
         forecast: false,

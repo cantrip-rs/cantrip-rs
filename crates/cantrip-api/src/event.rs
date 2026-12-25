@@ -395,6 +395,10 @@ pub enum Event {
     /// for free as a sorcery on a later turn (CR 702.170d). "When this card becomes plotted" (Aloe Alchemist) is the card's own ability,
     /// functioning in exile.
     Plotted { card: ObjectId, player: PlayerId },
+    /// `player` foretold a card (CR 702.143a, 116.2h): they paid for foretell's special action and exiled the card from their hand.
+    /// `card` names it where it is in exile. An effect that says a card becomes foretold (CR 702.143d) is no foretelling of it, and
+    /// neither is casting it later: "the first card you foretell each turn" (Ranar the Ever-Watchful's ruling).
+    Foretold { card: ObjectId, player: PlayerId },
     /// A permanent became saddled (CR 702.171a-b): the resolution of a saddle ability, as the permanent is given the designation. A
     /// permanent that was already saddled this turn becomes saddled again when another saddle ability resolves (it is "saddle N"
     /// that makes it so, whatever it was), which is why "becomes saddled for the first time each turn" is a limit (Stubborn
@@ -970,6 +974,7 @@ impl Event {
             | Event::AbilityActivated { player, .. }
             | Event::Cycled { player, .. }
             | Event::Plotted { player, .. }
+            | Event::Foretold { player, .. }
             | Event::Searched { player, .. }
             | Event::AttackersDeclared { player, .. }
             | Event::Tapped { player, .. }
@@ -1052,7 +1057,7 @@ impl Event {
             Event::EntryAttemptFailed { entering } => entering == object,
             Event::Damage { source, target, .. } => source == object || target == Target::Object(object),
             Event::DamagePrevented { source, target, by, .. } => source == object || by == object || target == Target::Object(object),
-            Event::Drew { card, .. } | Event::Discarded { card, .. } | Event::Revealed { card, .. } | Event::Looked { card, .. } | Event::Cycled { card, .. } | Event::Plotted { card, .. } | Event::Shown { card, .. } | Event::Randomized { card, .. } => {
+            Event::Drew { card, .. } | Event::Discarded { card, .. } | Event::Revealed { card, .. } | Event::Looked { card, .. } | Event::Cycled { card, .. } | Event::Plotted { card, .. } | Event::Foretold { card, .. } | Event::Shown { card, .. } | Event::Randomized { card, .. } => {
                 card == object
             }
             Event::AbilityActivated { source, .. }
@@ -1241,6 +1246,8 @@ impl EventMask {
     pub const COLLECTED_EVIDENCE: EventMask = EventMask(1 << 71);
     /// A card became plotted (CR 702.170a).
     pub const PLOTTED: EventMask = EventMask(1 << 72);
+    /// A card was foretold (CR 702.143a): recorded only, for the history.
+    pub const FORETOLD: EventMask = EventMask(1 << 99);
     /// A creature could have been declared as an attacker (CR 508.1, `Event::CouldAttack`): recorded only, for the history.
     pub const COULD_ATTACK: EventMask = EventMask(1 << 78);
     /// A player proliferated (CR 701.34a).
@@ -1387,6 +1394,7 @@ impl EventMask {
             Event::Crewed { .. } => EventMask::CREWED,
             Event::Saddled { .. } => EventMask::SADDLED,
             Event::Plotted { .. } => EventMask::PLOTTED,
+            Event::Foretold { .. } => EventMask::FORETOLD,
             Event::BecameSaddled { .. } => EventMask::BECAME_SADDLED,
             Event::BecameCrewed { .. } => EventMask::BECAME_CREWED,
             Event::BecameMonarch { .. } => EventMask::BECAME_MONARCH,
