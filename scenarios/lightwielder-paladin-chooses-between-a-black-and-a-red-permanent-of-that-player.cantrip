@@ -1,0 +1,57 @@
+# Bot2 controls a black, a red and a blue creature and colorless Moxen; Bot1 has a black creature of its own. When Lightwielder Paladin hits
+# Bot2, the blue creature, a Mox and Bot1's own black creature are refused as targets. Bot1 chooses the red one and exiles it; the black
+# one, legal too, stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Lightwielder Paladin
+Swamp
+Zombie Cannibal
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Zombie Cannibal
+Raging Goblin
+Merfolk of the Pearl Trident
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lightwielder Paladin.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Zombie Cannibal.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Zombie Cannibal.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lightwielder Paladin > Bot2)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot2.Battlefield.Merfolk of the Pearl Trident)
+! Bot1.Target(Bot2.Battlefield.Mox Jet)
+! Bot1.Target(Bot1.Battlefield.Zombie Cannibal)
+Bot1.Target(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Exile = Raging Goblin
+Bot2.Battlefield.Zombie Cannibal.Power = 1
+Bot1.Battlefield.Zombie Cannibal.Power = 1
