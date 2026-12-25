@@ -1,0 +1,11 @@
+{
+  "name": "Ryusei, the Falling Star",
+  "manaCost": "{5}{R}",
+  "type": "Legendary Creature — Dragon Spirit",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen Ryusei dies, it deals 5 damage to each creature without flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
