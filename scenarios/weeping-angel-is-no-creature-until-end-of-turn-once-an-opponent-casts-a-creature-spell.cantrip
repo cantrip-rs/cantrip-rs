@@ -1,0 +1,66 @@
+# Weeping Angel (2/2 artifact creature - Alien Angel): "Whenever an opponent casts a creature spell, this creature isn't a creature until end of turn" (CR
+# 603.2, 205.1a). Bot1's own Memnite and Bot2's Mox Emerald, an opponent's noncreature spell, leave it a creature. Bot2's
+# Elvish Mystic does not: before the Mystic resolves it is a plain artifact, with no creature types, power or toughness, and Bot2's Shock
+# has no creature there to target, while it can target Memnite. On Bot1's turn 3 it is a creature again (CR 514.2), first strike and vigilance and all.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Weeping Angel
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Elvish Mystic
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weeping Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Weeping Angel.Types = Artifact; Creature
+? Bot1.Battlefield.Weeping Angel.Subtypes = Alien; Angel
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Weeping Angel.Types = Artifact
+? Bot1.Battlefield.Weeping Angel.Subtypes = (absent)
+? Bot1.Battlefield.Weeping Angel.Power = (absent)
+? Bot1.Battlefield.Weeping Angel.Toughness = (absent)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Weeping Angel)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Weeping Angel.Types = Artifact; Creature
+Bot1.Battlefield.Weeping Angel.Subtypes = Alien; Angel
+Bot1.Battlefield.Weeping Angel.Power = 2
+Bot1.Battlefield.Weeping Angel.Toughness = 2
+Bot1.Battlefield.Weeping Angel.Keywords = FirstStrike; Flash; Vigilance
