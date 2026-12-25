@@ -1,0 +1,65 @@
+# Oskar triggers once for each nonland card discarded. On turn 3 Bot1's Faithless Looting discards Shock and Lightning Bolt: two
+# triggers. Bot2's Tormod's Crypt, used in response, exiles the graveyard: neither is asked about, though Bot1 has mana for
+# both.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Oskar, Rubbish Reclaimer
+Faithless Looting
+Shock
+Lightning Bolt
+Gleemox
+Island x25
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Oskar, Rubbish Reclaimer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock; Lightning Bolt)
+Bot1.Triggers(Oskar, Rubbish Reclaimer; Oskar, Rubbish Reclaimer)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 0
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Exile = Black Lotus; Faithless Looting; Lightning Bolt; Shock

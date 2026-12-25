@@ -1,0 +1,40 @@
+# Oskar, Rubbish Reclaimer: "costs {1} less to cast for each different mana value among cards in your graveyard." Oskar costs {3}{U}{B},
+# five mana. On turn 1 Faithless Looting (mana value 1) discards a Lightning Bolt (1) and a Plains (0), so the graveyard has two different
+# mana values: Oskar costs {1}{U}{B}, three mana, and is cast with the three Moxes left (Jet, Sapphire, Pearl).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Oskar, Rubbish Reclaimer
+Faithless Looting
+Lightning Bolt
+Plains
+Swamp x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Lightning Bolt; Plains)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oskar, Rubbish Reclaimer.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Oskar, Rubbish Reclaimer; Mox Jet; Mox Sapphire; Mox Pearl; Mox Ruby
+Bot1.Graveyard.Count = 3
+Bot1.Hand = Swamp
