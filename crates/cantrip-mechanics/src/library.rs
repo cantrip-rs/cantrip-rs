@@ -2287,9 +2287,11 @@ pub fn put_what_this_became_into_library(g: &mut dyn Game, item: &StackItem, pla
 const PUT_IT_INTO_LIBRARY: Question = Question::new("PutIntoLibrary", "put it into its owner's library?", "", "Put it", "Leave it");
 
 /// "You may put it into its owner's library" as `put_what_this_became_into_library`: the controller of the ability is asked
-/// (CR 603.5) only if there is a card the source became (CR 400.7e), and nothing moves on a no. Returns whether it did.
+/// (CR 603.5) only if there is a card the source became (CR 400.7e), or if the library would be shuffled, which it is even with no
+/// card to put there (CR 701.24c); nothing happens on a no. Returns whether a card was put there.
 pub fn may_put_what_this_became_into_library(g: &mut dyn Game, item: &StackItem, place: LibraryPlace) -> Result<bool, Suspend> {
-    if g.found_all_after_move(item.object).is_empty() || !crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&PUT_IT_INTO_LIBRARY))? {
+    let nothing_to_do = place != LibraryPlace::ShuffledIn && g.found_all_after_move(item.object).is_empty();
+    if nothing_to_do || !crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&PUT_IT_INTO_LIBRARY))? {
         return Ok(false);
     }
     put_what_this_became_into_library(g, item, place)
