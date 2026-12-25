@@ -1339,6 +1339,14 @@ pub static ZOMBIE: CardDef = CardDef {
     ..token!(Zombie)
 };
 
+/// The 2/2 black Zombie creature token with decayed (CR 111.4, 702.147a): `ZOMBIE` with that keyword. Curse of the Restless Dead,
+/// Ghoulish Procession and Hobbling Zombie make it.
+pub static ZOMBIE_DECAYED: CardDef = CardDef {
+    keywords: Keywords::of(&[Keyword::Decayed]),
+    text: "Decayed (This creature can't block. When it attacks, sacrifice it at end of combat.)",
+    ..ZOMBIE
+};
+
 /// The 2/2 black Rogue creature token (CR 111.1, 111.4). Currency Converter and Girder Goons make it.
 pub static ROGUE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
@@ -3125,6 +3133,14 @@ mod tests {
 /// graveyard ability two each.
 pub fn create_zombies<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create(g, item.controller, &ZOMBIE, COUNT)?;
+    Ok(())
+}
+
+/// "Create a 2/2 black Zombie creature token with decayed" (CR 111.1, 111.4): one `ZOMBIE_DECAYED` under `item`'s controller, the
+/// one it had as it died for Hobbling Zombie's own death trigger, the card file listing it in its `EXTRA`. Curse of the Restless
+/// Dead, Ghoulish Procession and Hobbling Zombie print it.
+pub fn create_a_decayed_zombie(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &ZOMBIE_DECAYED, 1)?;
     Ok(())
 }
 
