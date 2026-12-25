@@ -1,0 +1,40 @@
+# "Target creature" is any creature: Bot1 targets Bot2's Phyrexian Walker and accepts, the Walker gains flying, and so it may block
+# the attacking Kinsbaile Balloonist (CR 702.9b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Plains
+Kinsbaile Balloonist
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Kinsbaile Balloonist.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kinsbaile Balloonist > Bot2)
+Bot1.Target(Phyrexian Walker)
+Bot1.Pass
+Bot1.Accept
+Bot2.Block(Phyrexian Walker > Kinsbaile Balloonist)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Phyrexian Walker.Keywords = Flying
+
+[Expect]
+Bot2.Life = 20

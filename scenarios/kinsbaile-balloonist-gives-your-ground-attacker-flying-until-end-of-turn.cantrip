@@ -1,0 +1,45 @@
+# Kinsbaile Balloonist (2/2 flying), Memnite and Crimson Kobolds (0/1) attack on turn three. Bot1 targets Memnite and accepts as the trigger
+# resolves: Bot2's Phyrexian Walker may block the Kobolds but not Memnite. On turn five Memnite has no flying.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Plains
+Kinsbaile Balloonist
+Memnite
+Crimson Kobolds
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Kinsbaile Balloonist.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kinsbaile Balloonist > Bot2; Memnite > Bot2; Crimson Kobolds > Bot2)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot1.Accept
+! Bot2.Block(Phyrexian Walker > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Crimson Kobolds.Keywords = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 17
