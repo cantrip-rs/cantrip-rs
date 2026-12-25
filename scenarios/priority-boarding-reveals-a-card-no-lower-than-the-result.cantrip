@@ -1,0 +1,40 @@
+# The d20 shows 1 and Savannah Lions' mana value is 1, not less: revealed, it stays on top, and nothing more is asked.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Priority Boarding
+Component Pouch
+Mox Jet
+Island
+Savannah Lions
+Shock
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Priority Boarding.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Priority Boarding.Cast
+? Bot1.Mana = {U}
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+Bot1.Accept
+? Stack.Count = 0
+! Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Mox Jet; Savannah Lions
+Exile.Count = 0
