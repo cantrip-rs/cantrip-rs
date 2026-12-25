@@ -1,0 +1,8 @@
+{
+  "name": "Satsuki, the Living Lore",
+  "manaCost": "{G}{W}",
+  "type": "Legendary Creature — Human Druid",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Put a lore counter on each Saga you control. Activate only as a sorcery.\nWhen Satsuki dies, choose up to one —\n• Return target Saga or enchantment creature you control to its owner's hand.\n• Return target Saga card from your graveyard to your hand."
+}

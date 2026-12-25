@@ -1,0 +1,48 @@
+# Satsuki, the Living Lore ({G}{W}, 1/3, "{T}: Put a lore counter on each Saga you control. Activate only as a sorcery."):
+# Bot1 casts it, The Birth of Meletis and Song of Freyalise on turn 1. On turn 3 the ability is refused in the upkeep. In
+# the main phase, with both Sagas at two lore counters, it brings both to three: Bot1 gains 2 life, and Song puts a +1/+1
+# counter on Satsuki and the Wall. Bot2's own Saga keeps its one counter.
+
+[Bot1 Deck]
+Black Lotus x2
+Satsuki, the Living Lore
+The Birth of Meletis
+Song of Freyalise
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+The Birth of Meletis
+Swamp x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Satsuki, the Living Lore.Cast
+Bot1.Hand.The Birth of Meletis.Cast
+Bot1.Hand.Song of Freyalise.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.The Birth of Meletis.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Satsuki, the Living Lore.Activate(Ability: Put a lore counter)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Birth of Meletis.Counters.Lore = 2
+? Bot1.Battlefield.Song of Freyalise.Counters.Lore = 2
+Bot1.Battlefield.Satsuki, the Living Lore.Activate(Ability: Put a lore counter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield = Satsuki, the Living Lore; Wall Token
+Bot1.Battlefield.Satsuki, the Living Lore.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Satsuki, the Living Lore.Tapped = true
+Bot1.Battlefield.Wall Token.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.The Birth of Meletis.Counters.Lore = 1
