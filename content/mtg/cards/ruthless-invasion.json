@@ -1,0 +1,6 @@
+{
+  "name": "Ruthless Invasion",
+  "manaCost": "{3}{R/P}",
+  "type": "Sorcery",
+  "oracleText": "({R/P} can be paid with either {R} or 2 life.)\nNonartifact creatures can't block this turn."
+}
