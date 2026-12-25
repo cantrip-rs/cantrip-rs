@@ -1,0 +1,65 @@
+# The other keywords: Giant Spider (2/4) has reach, 3/5; Raging Goblin (1/1) haste, 2/2; Baird (2/4) vigilance, 3/5; Wilson, Refined
+# Grizzly (2/2) reach, vigilance and trample, 5/5. Wilson's ward is not named, and choose a Background is not what "partner" refers to
+# (CR 702.124n). Bot2's Vampire Nighthawk, put in by the same Eureka, is not Bot1's: 2/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Eureka
+Akroma, Vision of Ixidor
+Giant Spider
+Raging Goblin
+Baird, Steward of Argive
+Wilson, Refined Grizzly
+Island x20
+
+[Bot2 Deck]
+Vampire Nighthawk
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Eureka.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Akroma, Vision of Ixidor)
+Bot2.Choose(Vampire Nighthawk)
+Bot1.Choose(Giant Spider)
+Bot2.Choose()
+Bot1.Choose(Raging Goblin)
+Bot2.Choose()
+Bot1.Choose(Baird, Steward of Argive)
+Bot2.Choose()
+Bot1.Choose(Wilson, Refined Grizzly)
+Bot2.Choose()
+Bot1.Choose()
+Bot2.Choose()
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Giant Spider.Power = 3
+Bot1.Battlefield.Giant Spider.Toughness = 5
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Raging Goblin.Toughness = 2
+Bot1.Battlefield.Baird, Steward of Argive.Power = 3
+Bot1.Battlefield.Baird, Steward of Argive.Toughness = 5
+Bot1.Battlefield.Wilson, Refined Grizzly.Power = 5
+Bot1.Battlefield.Wilson, Refined Grizzly.Toughness = 5
+Bot2.Battlefield.Vampire Nighthawk.Power = 2
+Bot2.Battlefield.Vampire Nighthawk.Toughness = 3
+Bot1.Battlefield.Akroma, Vision of Ixidor.Power = 6
+Bot1.Battlefield.Akroma, Vision of Ixidor.Toughness = 6
