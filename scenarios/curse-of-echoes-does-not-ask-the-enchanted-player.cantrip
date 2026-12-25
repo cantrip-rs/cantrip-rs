@@ -1,0 +1,58 @@
+# Curse of Echoes (CR 707.10c): "each other player may copy that spell" leaves out the player who cast it. On turn 2 Bot2, the
+# enchanted player, casts Divination and is asked nothing as the ability resolves; Bot3 and Bot1 decline, and Divination is alone on
+# the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Curse of Echoes
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Divination
+Island
+Island
+Island
+Island x20
+
+[Bot3 Deck]
+Island x27
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Curse of Echoes.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot2.Accept
+? Stack.Count = 1
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot2.Hand.Count = 6
+Bot3.Hand.Count = 7

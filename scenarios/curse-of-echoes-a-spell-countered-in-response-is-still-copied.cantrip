@@ -1,0 +1,67 @@
+# Curse of Echoes (CR 707.10, 608.2h): the trigger copies the spell as it last was on the stack if the spell has left. On turn 5 Bot2,
+# the enchanted player, casts Lightning Bolt at Bot3, who counters it with the Curse's trigger still on the stack. Bot3 may copy the
+# Bolt all the same, and turns the copy on Bot2; Bot1 declines.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Curse of Echoes
+Island x21
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Echoes.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Mox Sapphire.Cast
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot3)
+Bot2.Pass
+Bot3.Battlefield.Island.Activate
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Counterspell.Cast(Lightning Bolt)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Lightning Bolt
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot3.Accept
+Bot3.Target(Bot2)
+Bot1.Decline
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 20

@@ -1,0 +1,54 @@
+# Curse of Echoes (CR 603.2): "Whenever enchanted player casts an instant or sorcery spell". On turn 2 Bot2, the enchanted player, casts
+# Elvish Mystic, a creature spell, and on turn 3 Bot3 casts Dark Ritual, an instant of a player who is not enchanted: each time the
+# spell is alone on the stack once its caster has passed.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Curse of Echoes
+Island x21
+
+[Bot2 Deck]
+Mox Emerald
+Elvish Mystic
+Island x20
+
+[Bot3 Deck]
+Mox Jet
+Dark Ritual
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Echoes.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+? Stack.Count = 1
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Hand.Dark Ritual.Cast
+Bot3.Pass
+? Stack.Count = 1
+[T3 Bot3.Main2]
+
+[Expect]
+Bot2.Battlefield = Elvish Mystic; Mox Emerald
+Bot3.Graveyard = Dark Ritual
