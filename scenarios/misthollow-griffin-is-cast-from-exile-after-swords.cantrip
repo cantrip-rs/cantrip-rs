@@ -1,0 +1,54 @@
+# Misthollow Griffin {2}{U}{U}: Creature — Griffin 3/3 flying. You may cast this card from exile. Shows: Bot1 casts the Griffin from
+# hand on turn 1 (CR 601.2, the ruling); Bot2's Swords to Plowshares exiles it on turn 2; on turn 3 Bot1 casts it from exile for its
+# full cost {2}{U}{U} (CR 113.6e, 601.3). The Swords' life goes to Bot1.
+# Turn 1: Mox Sapphire (U), Mox Pearl (W), Mox Jet (B) and an Island (U) pay the four.
+
+[Bot1 Deck]
+Misthollow Griffin
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Misthollow Griffin.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Misthollow Griffin.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Misthollow Griffin)
+Bot2.Pass
+Bot1.Pass
+? Exile = Misthollow Griffin
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Exile.Misthollow Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Misthollow Griffin.Power = 3
+Bot1.Battlefield.Misthollow Griffin.Toughness = 3
+Exile.Count = 0

@@ -1,0 +1,11 @@
+{
+  "name": "Misthollow Griffin",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Griffin",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nYou may cast this card from exile.",
+  "keywords": [
+    "Flying"
+  ]
+}

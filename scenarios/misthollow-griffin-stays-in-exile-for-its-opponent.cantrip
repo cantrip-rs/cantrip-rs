@@ -1,0 +1,60 @@
+# Misthollow Griffin {2}{U}{U}: Creature — Griffin 3/3 flying. You may cast this card from exile. Shows: only its owner may cast it from exile.
+# Bot2 Swords the Griffin on turn 2, so it is in exile, and on turn 4 Bot2 has Islands and Moxes for {2}{U}{U} (Island U, Mox Sapphire U,
+# Mox Jet, Mox Pearl). Bot2 is refused: the permission belongs to the Griffin's owner, Bot1 (CR 113.6).
+
+[Bot1 Deck]
+Misthollow Griffin
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Swords to Plowshares
+Plains
+Island
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Misthollow Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Misthollow Griffin)
+Bot2.Pass
+Bot1.Pass
+? Exile = Misthollow Griffin
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+! Bot2.Exile.Misthollow Griffin.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Misthollow Griffin
+Bot2.Battlefield.Misthollow Griffin = (absent)

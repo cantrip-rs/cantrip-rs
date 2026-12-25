@@ -1,0 +1,42 @@
+# Misthollow Griffin {2}{U}{U}: Creature — Griffin 3/3 flying. You may cast this card from exile. Shows: flying. Cast on turn 1 with four
+# mana, it attacks on turn 3. Bot2's Memnite, cast on turn 2, cannot block the flier, so the refused block line holds (CR 702.9b).
+
+[Bot1 Deck]
+Misthollow Griffin
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Misthollow Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Misthollow Griffin > Bot2)
+! Bot2.Block(Memnite > Misthollow Griffin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Misthollow Griffin.Power = 3
