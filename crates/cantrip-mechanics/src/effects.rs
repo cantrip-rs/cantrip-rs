@@ -5545,7 +5545,8 @@ pub fn becomes_subtype_until_end_of_turn(g: &mut dyn Game, source: ObjectId, tar
 }
 
 /// "If this permanent is an enchantment" (CR 603.4), as a triggered ability's condition: as it is now, or as it last was on the
-/// battlefield once it has left (CR 608.2h). Opal Guardian and Opal Titan print it.
+/// battlefield once it has left (CR 608.2h). Of two such triggers waiting, the first to resolve makes the other do nothing. The Hidden,
+/// Opal and Veiled enchantments of Urza's block, Lurking Jackals and Lurking Skirge print it.
 pub fn this_is_an_enchantment(q: &dyn Query, asker: &Asker) -> bool {
     q.chars(asker.source).is(CardType::Enchantment)
 }
@@ -5556,22 +5557,7 @@ pub fn this_is_an_enchantment(q: &dyn Query, asker: &Asker) -> bool {
 /// own text (CR 612); `protection` is the colors as they are now. Nothing if it has left the battlefield (CR 400.7). Opal Guardian
 /// and Opal Titan print it.
 pub fn this_becomes_only_a_creature(g: &mut dyn Game, item: &StackItem, creature_type: Subtype, (power, toughness): (i32, i32), keywords: Keywords, protection: ColorSet) {
-    let this = item.object;
-    if !crate::targets::permanent(g, this) {
-        return;
-    }
-    let creature_type = g.words(this).subtype(creature_type);
-    instruction(g, |g| {
-        for kind in [
-            EffectKind::SetTypes(TypeSet::of(&[CardType::Creature])),
-            EffectKind::SetCreatureType(creature_type),
-            EffectKind::SetPt(power, toughness),
-            EffectKind::AddKeywords(keywords),
-            EffectKind::Protection(protection),
-        ] {
-            g.add_effect(this, this, kind, Duration::Indefinite);
-        }
-    });
+    becomes_creature_with_protection(g, item, &CreatureForm { keywords, ..CreatureForm::new(power, toughness, &[creature_type]) }, protection);
 }
 
 /// "Put `COUNTERS` +1/+1 counters on target creature. It gains [keywords] until end of turn" (CR 122.1, 611.2a, 608.2c): the first
@@ -5983,6 +5969,98 @@ pub fn loses_all_abilities_and_becomes_a_creature_for_good(
         g.add_effect(source, target, EffectKind::SetColors(words.colors(ColorSet::of(color))), Duration::Indefinite);
         g.add_effect(source, target, EffectKind::SetPt(power, toughness), Duration::Indefinite);
     });
+}
+
+/// The creature a permanent becomes in "it becomes a [P/T] [creature types] creature [with keywords] [and an ability]"
+/// (`becomes_creature_for_good`, `becomes_creature_in_addition`): the creature types as the text prints them, read through the
+/// permanent's words as it is made (CR 612).
+#[derive(Clone, Copy)]
+pub struct CreatureForm<'a> {
+    pub power: i32,
+    pub toughness: i32,
+    pub subtypes: &'a [Subtype],
+    pub keywords: Keywords,
+    /// The ability the text gives it in quotation marks (Veiled Apparition), if any.
+    pub ability: Option<AbilityRef>,
+}
+
+impl<'a> CreatureForm<'a> {
+    /// "a [power]/[toughness] [subtypes] creature".
+    pub const fn new(power: i32, toughness: i32, subtypes: &'a [Subtype]) -> Self {
+        Self { power, toughness, subtypes, keywords: Keywords::NONE, ability: None }
+    }
+
+    /// "... with [keywords]".
+    pub const fn with(self, keywords: &[Keyword]) -> Self {
+        Self { keywords: Keywords::of(keywords), ..self }
+    }
+
+    /// "... with "[ability]"".
+    pub const fn with_ability(self, ability: AbilityRef) -> Self {
+        Self { ability: Some(ability), ..self }
+    }
+}
+
+/// "This enchantment becomes a [P/T] [creature types] creature [with keywords] in addition to its other types" and "... It's still an
+/// enchantment" (CR 205.1b, 613.1d), for `duration`: `animate`, which keeps every type it had. Still Life, Halcyon Glaze, Riddleform,
+/// Testament of Faith, Reptilian Reflection, Cacophony Unleashed, Daxos's Torment and Reverberating Summons print it until end of turn.
+pub fn becomes_creature_in_addition(g: &mut dyn Game, item: &StackItem, form: &CreatureForm, duration: Duration) -> Result<(), Suspend> {
+    let words = g.words(item.object);
+    let subtypes: Vec<Subtype> = form.subtypes.iter().map(|&subtype| words.subtype(subtype)).collect();
+    let animation = crate::Animation {
+        power: form.power,
+        toughness: form.toughness,
+        colors: None,
+        types: TypeSet::NONE,
+        subtypes: &subtypes,
+        all_creature_types: false,
+        replaces_creature_types: false,
+        keywords: form.keywords,
+        ability: form.ability,
+    };
+    crate::animate(g, item.object, item.object, &animation, duration);
+    Ok(())
+}
+
+/// "It becomes a [P/T] [creature types] creature [with keywords] [and an ability]", with no "in addition" and no duration (CR
+/// 205.1a, 611.2a): Creature replaces the card types it had, the creature types it had give way to the ones named, and nothing ends
+/// it but another effect. Its name, colors, supertypes, abilities, counters and whatever is attached to it stay. One instruction (CR
+/// 608.2c), so one timestamp. The Hidden, Opal and Veiled enchantments of Urza's block print it, each "if this permanent is an
+/// enchantment" (`this_is_an_enchantment`), and Lurking Evil as an activated ability.
+pub fn becomes_creature_for_good(g: &mut dyn Game, item: &StackItem, form: &CreatureForm) -> Result<(), Suspend> {
+    becomes_creature_with_protection(g, item, form, ColorSet(0));
+    Ok(())
+}
+
+/// The one instruction of `becomes_creature_for_good` and `this_becomes_only_a_creature`, `protection` the colors it has protection
+/// from as well. Nothing if the permanent has left the battlefield (CR 400.7).
+fn becomes_creature_with_protection(g: &mut dyn Game, item: &StackItem, form: &CreatureForm, protection: ColorSet) {
+    let me = item.object;
+    if !crate::targets::permanent(g, me) {
+        return;
+    }
+    let words = g.words(me);
+    instruction(g, |g| {
+        g.add_effect(me, me, EffectKind::SetTypes(TypeSet::of(&[CardType::Creature])), Duration::Indefinite);
+        g.add_effect(me, me, EffectKind::LoseAllCreatureTypes, Duration::Indefinite);
+        for &subtype in form.subtypes {
+            g.add_effect(me, me, EffectKind::AddSubtype(words.subtype(subtype)), Duration::Indefinite);
+        }
+        g.add_effect(me, me, EffectKind::AddKeywords(form.keywords), Duration::Indefinite);
+        g.add_effect(me, me, EffectKind::Protection(protection), Duration::Indefinite);
+        if let Some(ability) = form.ability {
+            g.add_effect(me, me, EffectKind::AddAbility(ability), Duration::Indefinite);
+        }
+        g.add_effect(me, me, EffectKind::SetPt(form.power, form.toughness), Duration::Indefinite);
+    });
+}
+
+/// "This permanent becomes an enchantment" (CR 205.1a, 611.2a): for good, Enchantment replaces the card types it had, and its creature
+/// types go with Creature. The power, toughness and keywords given to the creature it was stay under it, unused while it isn't one.
+/// Opal Acrolith and Hidden Stag print it.
+pub fn becomes_an_enchantment(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_effect(item.object, item.object, EffectKind::SetTypes(TypeSet::of(&[CardType::Enchantment])), Duration::Indefinite);
+    Ok(())
 }
 
 /// A Gideon's "Until end of turn, Gideon becomes a P/T [colors] [creature types] creature [with keywords] that's still a
