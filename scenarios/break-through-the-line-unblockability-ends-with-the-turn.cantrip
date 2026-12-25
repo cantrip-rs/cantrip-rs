@@ -1,0 +1,55 @@
+# Break Through the Line: "can't be blocked this turn" lasts only until the end of the turn it was given (CR 611.2a, 509.1b). Bot1 casts it on
+# turn 1 (Mox Ruby and Mountain). On turn 3 Bot1 casts Savannah Lions (Plains) and pays {R} with Mox Ruby to give the Lions haste and
+# unblockability: Bot2's Ornithopter may not block them, so Bot2 takes 2. On turn 5 the Lions attack again with no pump: the Ornithopter
+# may block now, and it dies to the Lions' 2 damage. Bot2 stays at 18.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Break Through the Line
+Savannah Lions
+Plains
+Mountain
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Break Through the Line.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Break Through the Line.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+! Bot2.Block(Ornithopter > Savannah Lions)
+Bot2.Pass
+[T3 Bot1.Main2]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Ornithopter > Savannah Lions)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter; Island
+Bot1.Battlefield.Savannah Lions.Types = Creature
