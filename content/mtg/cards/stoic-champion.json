@@ -1,0 +1,8 @@
+{
+  "name": "Stoic Champion",
+  "manaCost": "{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a player cycles a card, this creature gets +2/+2 until end of turn."
+}
