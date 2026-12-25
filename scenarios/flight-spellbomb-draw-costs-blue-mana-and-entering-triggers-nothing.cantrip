@@ -1,0 +1,56 @@
+# Flight Spellbomb: the draw is asked for when it is put into a graveyard, not when it enters, and costs exactly its colored mana. With only
+# red mana in the pool Bot1 can't pay for the first one (CR 118.3) and draws nothing; with blue mana it pays for the second and draws.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Flight Spellbomb
+Flight Spellbomb
+Ornithopter
+Mox Sapphire
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Flight Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Flight Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Flight Spellbomb.Activate(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.PayCost
+Bot1.Decline
+? Bot1.Hand.Count = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Flight Spellbomb.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Flight Spellbomb; Flight Spellbomb

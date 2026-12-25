@@ -1,0 +1,64 @@
+# Flight Spellbomb, same setup as its declining scenario: on turn 5 the Bears gain flying and Bot2's Grizzly Bears cannot block them
+# (20 -> 18). When the Spellbomb dies Bot1 pays {U} from the untapped Island and draws the top card of the library: hand 4 -> 5.
+
+[Bot1 Deck]
+Forest
+Flight Spellbomb
+Grizzly Bears
+Forest
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Flight Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Flight Spellbomb.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Grizzly Bears > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Graveyard = Flight Spellbomb
+Bot1.Hand.Count = 5
