@@ -1,0 +1,54 @@
+# In response to Kjeldoran Javelineer's ability Vampire Hexmage removes its age counter: the ability counts as it resolves (CR
+# 608.2h) and deals no damage to the attacking Balduvian Bears.
+
+[Bot1 Deck]
+Kjeldoran Javelineer
+Gleemox x2
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Balduvian Bears
+Vampire Hexmage
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kjeldoran Javelineer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Vampire Hexmage.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Balduvian Bears)
+Bot2.Pass
+Bot1.Battlefield.Kjeldoran Javelineer.Activate(Bot2.Battlefield.Balduvian Bears)
+Bot1.Pass
+Bot2.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Kjeldoran Javelineer)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+? Bot2.Battlefield.Balduvian Bears.Damage = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Kjeldoran Javelineer.Counters.Age = (absent)
