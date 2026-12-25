@@ -1,0 +1,6 @@
+{
+  "name": "Dwell on the Past",
+  "manaCost": "{G}",
+  "type": "Sorcery",
+  "oracleText": "Target player shuffles up to four target cards from their graveyard into their library."
+}

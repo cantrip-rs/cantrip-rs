@@ -1,0 +1,47 @@
+# Dwell on the Past whose target cards have left the graveyard (CR 608.2b): Tormod's Crypt exiles Bot2's graveyard in response. Bot2, the target
+# player, is still legal, so the spell resolves and Bot2 shuffles their library, with nothing added to it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Thought Scour
+Dwell on the Past
+Tormod's Crypt
+Forest x11
+
+[Bot2 Deck]
+Island x7
+Sol Ring
+Memnite
+Island x5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dwell on the Past.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Graveyard.Sol Ring; Bot2.Graveyard.Memnite)
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Sol Ring; Memnite
+Bot2.Library.Count = 5
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0

@@ -1,0 +1,53 @@
+# Dwell on the Past whose target player has become illegal (CR 608.2b): Bot2 answers it with Blossoming Calm and has hexproof, while the card in
+# their graveyard is still a legal target. An illegal player does nothing the spell says, so Bot2 does not shuffle and the Sol Ring stays in the
+# graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Thought Scour
+Dwell on the Past
+Forest x12
+
+[Bot2 Deck]
+Mox Pearl
+Blossoming Calm
+Island x6
+Sol Ring
+Memnite
+Island x8
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dwell on the Past.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Graveyard.Sol Ring)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Blossoming Calm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Shuffles = 0
+Bot2.Life = 22
+Bot2.Graveyard = Memnite; Sol Ring
+Bot1.Graveyard = Dwell on the Past; Black Lotus; Thought Scour
