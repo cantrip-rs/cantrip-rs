@@ -1,0 +1,44 @@
+# Displace chooses Memnite and Thraben Inspector, and Bot2 kills the Memnite with Lightning Bolt in response. The
+# Memnite is no legal target any more and stays in the graveyard; the Inspector is still exiled and returned (CR
+# 608.2b), and investigates again: a second Clue.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Gleemox
+Thraben Inspector
+Displace
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Clue Token; Gleemox; Memnite; Thraben Inspector
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Displace.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Thraben Inspector)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot1.Hand.Count = 3
+Bot1.Battlefield = Clue Token; Clue Token; Gleemox; Thraben Inspector
