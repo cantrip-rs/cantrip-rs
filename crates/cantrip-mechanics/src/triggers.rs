@@ -3077,6 +3077,16 @@ pub fn each_opponents_upkeep(q: &dyn Query, me: &Asker, event: &Event) -> Option
     }
 }
 
+/// "At the beginning of each opponent's end step" (CR 513.1, 603.2): an end step began on an opponent's turn. The ability is about
+/// that player (`StackItem::subject`, "that player"), fixed as it triggers. Predatory Advantage and Archfiend of Depravity print it.
+pub fn each_opponents_end_step(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let active = q.state().turn.active;
+    match event {
+        Event::StepBegan { step: Step::End } if q.state().opponents(me.controller).any(|o| o == active) => Fired::about(Target::Player(active)),
+        _ => None,
+    }
+}
+
 /// "At the beginning of the chosen player's upkeep" (CR 603.2, 503.1a): the upkeep of the player this ability's source chose as it
 /// entered (CR 614.12a); the trigger is about that player. Black Vise and The Rack print it.
 pub fn chosen_players_upkeep(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -4775,6 +4785,7 @@ pub const YOUR_FIRST_MAIN_PHASE: Trigger = when_asked(EventMask::STEP_BEGAN, you
 pub const YOUR_SECOND_MAIN_PHASE: Trigger = when_asked(EventMask::STEP_BEGAN, your_second_main_phase);
 pub const EACH_OF_YOUR_POSTCOMBAT_MAIN_PHASES: Trigger = when_asked(EventMask::STEP_BEGAN, each_of_your_postcombat_main_phases);
 pub const EACH_OPPONENTS_UPKEEP: Trigger = when_asked(EventMask::STEP_BEGAN, each_opponents_upkeep);
+pub const EACH_OPPONENTS_END_STEP: Trigger = when_asked(EventMask::STEP_BEGAN, each_opponents_end_step);
 pub const BEGINNING_OF_YOUR_COMBAT: Trigger = when_asked(EventMask::STEP_BEGAN, beginning_of_your_combat);
 pub const YOUR_END_STEP: Trigger = when_asked(EventMask::STEP_BEGAN, your_end_step);
 pub const ENCHANTED_PERMANENTS_CONTROLLERS_UPKEEP: Trigger = when(EventMask::STEP_BEGAN, enchanted_permanents_controllers_upkeep);
