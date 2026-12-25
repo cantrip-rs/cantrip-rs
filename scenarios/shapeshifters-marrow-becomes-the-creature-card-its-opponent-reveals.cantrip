@@ -1,0 +1,46 @@
+# Shapeshifter's Marrow: turn 2, Bot2 reveals an Island, which stays on top and is drawn. Turn 4 Bot2 reveals Hill Giant: it goes to
+# the graveyard and the enchantment becomes a copy of it, for good (CR 611.2a). No longer having the ability, it does nothing on
+# turn 6, when Memnite is drawn. Bot1's own upkeep triggers nothing.
+
+[Variant]
+Bot1: hand 3; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Shapeshifter's Marrow
+Island x30
+
+[Bot2 Deck]
+Island
+Hill Giant
+Island
+Memnite x2
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shapeshifter's Marrow.Cast
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Revealed = Island
+[T2 Bot2.Main1]
+? Bot1.Battlefield = Shapeshifter's Marrow
+? Bot2.Graveyard.Count = 0
+? Bot2.Hand.Count = 1
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Bot1.Battlefield = Hill Giant
+? Bot2.Graveyard = Hill Giant
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Hill Giant
+Bot1.Battlefield.Hill Giant.Types = Creature
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot2.Graveyard = Hill Giant
