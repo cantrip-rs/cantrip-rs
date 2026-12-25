@@ -3,15 +3,6 @@ use cantrip_mechanics::triggers::{CREATURE_YOU_CONTROL_ATTACKS_ALONE, DEALS_COMB
 use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
-/// "It gains double strike until end of turn" (CR 702.4a, 611.2a): the creature the trigger is about (its subject, the attacker),
-/// which gains it only if it is still the object it was.
-fn subject_gains_double_strike(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Target::Object(creature) = item.subject {
-        effects::gain_until_end_of_turn(g, item.object, creature, Keyword::DoubleStrike);
-    }
-    Ok(())
-}
-
 /// "Whenever a creature you control attacks alone, it gains double strike until end of turn" (CR 506.5, 702.4a, 611.2a): any
 /// creature of its controller's, Seifer Almasy himself included, when it is the only creature declared as an attacker.
 ///
@@ -22,7 +13,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             CREATURE_YOU_CONTROL_ATTACKS_ALONE,
-            subject_gains_double_strike,
+            effects::subject_gains_until_end_of_turn::<{ Keywords::of(&[Keyword::DoubleStrike]).0 }>,
             "Whenever a creature you control attacks alone, it gains double strike until end of turn.",
         ),
         triggered(

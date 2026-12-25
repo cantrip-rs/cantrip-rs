@@ -17,15 +17,6 @@ fn creature_with_a_plus_one_counter_attacks_an_opponent(q: &dyn Query, me: &Aske
     }
 }
 
-/// "that creature gains deathtouch until end of turn" (CR 611.2a, 702.2): the attacking creature, for the rest of the turn,
-/// from this creature's ability. Soulblade Corrupter's own deathtouch is its printed keyword, not this grant.
-fn that_creature_gains_deathtouch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Target::Object(attacker) = item.subject {
-        effects::gain_until_end_of_turn(g, item.object, attacker, Keyword::Deathtouch);
-    }
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         partner_with!(
@@ -34,7 +25,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             when_asked(EventMask::ATTACKS, creature_with_a_plus_one_counter_attacks_an_opponent),
-            that_creature_gains_deathtouch,
+            effects::subject_gains_until_end_of_turn::<{ Keywords::of(&[Keyword::Deathtouch]).0 }>,
             "Whenever a creature with a +1/+1 counter on it attacks one of your opponents, that creature gains deathtouch until end of turn.",
         ),
     ],

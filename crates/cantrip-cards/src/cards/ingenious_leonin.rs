@@ -1,13 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::effects::gain_until_end_of_turn;
-use cantrip_mechanics::targets::{self, other_creature_you_control_filter};
+use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
-
-/// "Another target attacking creature you control" (CR 115.1, 506.4, 109.5): a creature under your control, other than this one,
-/// that is attacking when it is chosen.
-fn another_attacking_creature_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    other_creature_you_control_filter(q, asker, t) && matches!(t, Target::Object(id) if q.is_attacking(id))
-}
 
 /// "Put a +1/+1 counter on another target attacking creature you control. If that creature is a Cat, it gains first strike until end
 /// of turn." (CR 122.1a, 205.3m, 611.2a, 702.7): both lost if the target is no longer legal as it resolves (CR 608.2b).
@@ -29,6 +23,6 @@ pub static CARD: CardDef = CardDef {
         counter_and_first_strike_if_a_cat,
         "{3}{W}: Put a +1/+1 counter on another target attacking creature you control. If that creature is a Cat, it gains first strike until end of turn. (It deals combat damage before creatures without first strike.)",
     )
-    .targets(&[target(another_attacking_creature_you_control)])],
+    .targets(&[targets::ANOTHER_ATTACKING_CREATURE_YOU_CONTROL])],
     ..oracle::INGENIOUS_LEONIN
 };

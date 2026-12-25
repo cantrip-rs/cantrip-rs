@@ -15,13 +15,6 @@ fn attacker_becomes_blocked_by_two(q: &dyn Query, asker: &Asker, event: &Event) 
     }
 }
 
-/// "that attacking creature gains deathtouch until end of turn" (CR 611.2a, 702.2): the attacker the trigger is about.
-fn attacker_gains_deathtouch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(attacker) = item.subject.object() else { return Ok(()) };
-    effects::gain_until_end_of_turn(g, item.object, attacker, Keyword::Deathtouch);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -32,7 +25,7 @@ pub static CARD: CardDef = CardDef {
         .targets(&[target(targets::creature_that_player_controls)]),
         triggered(
             when_asked(EventMask::BLOCKS, attacker_becomes_blocked_by_two),
-            attacker_gains_deathtouch,
+            effects::subject_gains_until_end_of_turn::<{ Keywords::of(&[Keyword::Deathtouch]).0 }>,
             "Whenever a creature attacking one of your opponents becomes blocked by two or more creatures, that attacking creature gains deathtouch until end of turn.",
         ),
     ],
