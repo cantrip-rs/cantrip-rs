@@ -4764,6 +4764,24 @@ mod tests {
     fn first_draw(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
         you_would_draw(q, asker, proposal) && q.history().drawn(asker.controller) == 0
     }
+    fn you_would_draw_two_or_more(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+        matches!(proposal, Proposal::DrawInstruction(d) if d.player == asker.controller && d.count >= 2)
+    }
+    fn none_of_them(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+        if let Proposal::DrawInstruction(d) = proposal { d.count = 0; }
+    }
+    fn gain_one_and_draw_one(g: &mut dyn cantrip_api::Game, asker: &Asker, parts: &[Replaced]) -> Vec<Together> {
+        assert!(matches!(parts, [Replaced { before: Proposal::DrawInstruction(b), .. }] if b.player == asker.controller && b.count >= 2));
+        g.gain_life(asker.controller, 1);
+        g.draw(asker.controller, 1);
+        Vec::new()
+    }
+    /// "If you would draw two or more cards, instead you gain 1 life and draw a card."
+    static COUNT_COLLECTOR: CardDef = CardDef {
+        name: "Draw instruction collector",
+        replacements: &[replacement(ReplacementKind::DrawInstruction, you_would_draw_two_or_more, none_of_them, "gain 1 life and draw a card instead").then(gain_one_and_draw_one)],
+        ..DOUBLER
+    };
     static FIRST_DOUBLER: CardDef = CardDef {
         name: "Draw receipt first draw doubler",
         replacements: &[replacement(ReplacementKind::Draw, first_draw, instead, "draws two the first time").then(draw_two)],
@@ -4775,7 +4793,7 @@ mod tests {
     fn game(cards: &[(&'static CardDef, Zone)], answers: Vec<Answer>) -> Game {
         let table: &'static CardTable =
             Box::leak(Box::new(CardTable::new([&FILLER, &DOUBLER, &GAINER, &GRAVE_GAINER, &LIMITER, &DENIER, &PEACE, &LASTING_DENIER, &LASTING_ONCE, &LASTING_MANA, &PRINTED_DAMAGE, &LASTING_DAMAGE, &ONCE_DAMAGE, &LASTING_TOKENS,
-                &COUNT_BOOSTER, &COUNT_SAME, &COUNT_OPTIONAL, &FIRST_DOUBLER,
+                &COUNT_BOOSTER, &COUNT_SAME, &COUNT_OPTIONAL, &COUNT_COLLECTOR, &FIRST_DOUBLER,
                 &CAPTURE, &PRIVATE, &CAPTURE_NESTED, &CAPTURE_MANA, &CAPTURE_DAMAGE, &NAMED_PLAYER, &NAMED_THEN, &CAPTURE_CHOICE])));
         let deck: Vec<CardId> = std::iter::repeat_n(table.id_of(&FILLER), 17).collect();
         let mut game = Game::new(table, &crate::Setup { decks: vec![deck, Vec::new()], ..Default::default() });
@@ -4852,6 +4870,23 @@ mod tests {
             assert!(draw_receipt(&mut game, 1).is_empty());
             assert_eq!(game.history().drawn(ME), actual);
         }
+    }
+
+    /// CR 121.2a, 614.11: what an effect does instead of an instruction to draw several cards is done once, before any draw left.
+    #[test]
+    fn what_replaces_a_draw_instruction_is_done_once_and_not_for_one_card() {
+        let cards = [(&COUNT_COLLECTOR, Zone::BATTLEFIELD)];
+        assert_eq!(draw(&mut game(&cards, vec![]), 3), (8, 9, 21));
+        assert_eq!(draw(&mut game(&cards, vec![]), 1), (8, 9, 20));
+        assert_eq!(draw(&mut game(&cards, vec![]), 0), (7, 10, 20));
+        assert!(draw_receipt(&mut game(&cards, vec![]), 3).is_empty());
+    }
+
+    /// CR 614.5: the draw made instead can be doubled, and those two are not replaced by the same effect again.
+    #[test]
+    fn what_replaces_a_draw_instruction_is_open_to_other_replacements_but_not_itself() {
+        let cards = [(&COUNT_COLLECTOR, Zone::BATTLEFIELD), (&DOUBLER, Zone::BATTLEFIELD)];
+        assert_eq!(draw(&mut game(&cards, vec![]), 3), (9, 8, 21));
     }
 
     #[test]
