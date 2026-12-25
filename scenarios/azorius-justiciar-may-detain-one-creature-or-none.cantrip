@@ -1,0 +1,61 @@
+# Azorius Justiciar: "up to two" may be one or none. On turn 3 the Justiciar enters and Bot1 chooses only Bot2's Llanowar Elves:
+# on turn 4 the Elves can't attack and the Ornithopter can. On turn 5 Essence Flux returns the Justiciar and Bot1 chooses no
+# target: on turn 6 the Elves and the Ornithopter both attack.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Azorius Justiciar
+Mox Jet
+Plains
+Essence Flux
+Island x24
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Mox Ruby
+Plains x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Azorius Justiciar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+[T4 Bot2.Main1]
+! Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+? Turn = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Essence Flux.Cast(Bot1.Battlefield.Azorius Justiciar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+[T6 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot1; Ornithopter > Bot1)
+? Turn = 6
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
+Bot2.Life = 20
