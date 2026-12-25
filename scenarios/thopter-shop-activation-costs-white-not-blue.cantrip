@@ -1,0 +1,62 @@
+# Thopter Shop: "{2}{W}, {T}: Create a 1/1 colorless Thopter artifact creature token with flying." On turn 5 Bot1 has only Plains (white),
+# Mox Pearl (white) and Mountain (red) to spend, with no blue source. It pays {2}{W} and gets a Thopter token, so the cost is white
+# generic-plus-W and not {2}{U}. Hand: 7, minus 3 on turn 1 (Plains, Mox Pearl, Ornithopter), plus 1 on turn 3, minus 2 (Mountain,
+# Thopter Shop), plus 1 on turn 5 (Island stays in hand), = 4.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Mountain
+Thopter Shop
+Ornithopter
+Lightning Bolt
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thopter Shop.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Thopter Shop.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Thopter Token.Power = 1

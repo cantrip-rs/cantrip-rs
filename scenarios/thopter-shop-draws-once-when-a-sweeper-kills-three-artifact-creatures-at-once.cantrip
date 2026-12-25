@@ -1,0 +1,41 @@
+# Thopter Shop: "Whenever one or more artifact creatures you control die, draw a card." Pyroclasm destroys Bot1's Ornithopter and two
+# Memnites at the same time (CR 704.3): one trigger, one card (CR 603.2c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Thopter Shop
+Ornithopter
+Memnite
+Memnite
+Pyroclasm
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Thopter Shop.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Pearl; Mox Ruby; Thopter Shop
+? Bot1.Hand.Count = 0
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 1

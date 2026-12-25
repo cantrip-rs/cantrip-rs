@@ -1,0 +1,65 @@
+# Thopter Shop: "{2}{W}, {T}: Create a 1/1 colorless Thopter artifact creature token with flying." Bot1 has the same start as the
+# first scenario. On turn 5 it pays {2}{W} with Plains, Mox Pearl and Island to make a Thopter, then Bolts that Thopter with Mountain.
+# The Thopter is an artifact creature Bot1 controls, so it dies and Thopter Shop draws a card. Hand: 7, minus 3 on turn 1, plus 1 on
+# turn 3, minus 2 (Mountain, Thopter Shop), plus 1 on turn 5, minus 2 (Island, Bolt), plus 1 for the draw = 3.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Mountain
+Thopter Shop
+Ornithopter
+Lightning Bolt
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thopter Shop.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Thopter Shop.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Thopter Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Lightning Bolt
