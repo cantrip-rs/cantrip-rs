@@ -1,0 +1,49 @@
+# Bomber Corps ({1}{R}, 1/2): "Battalion — Whenever this creature and at least two other creatures attack, this creature deals 1
+# damage to any target." Turn 1 Bot1 plays Plains and casts Thraben Inspector ({W}, 1/2). Turn 3 Bot1 plays Mountain and casts
+# Bomber Corps with the Plains and the Mountain. Turn 5 Bot1 plays a Plains and casts Akrasan Squire. Turn 7 Inspector, Bomber Corps
+# and Squire all attack Bot2 (no creatures): three attackers, so the trigger deals 1 to Bot2 and combat deals 3: Bot2 goes 20 -> 16.
+
+[Bot1 Deck]
+Plains
+Thraben Inspector
+Akrasan Squire
+Bomber Corps
+Mountain
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bomber Corps.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Attack(Thraben Inspector > Bot2; Bomber Corps > Bot2; Akrasan Squire > Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Battlefield.Count = 7

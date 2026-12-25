@@ -1,0 +1,46 @@
+# Bomber Corps with two creatures attacking: Bomber Corps and Thraben Inspector. Two attackers is not "at least two other creatures",
+# so no trigger: no damage to Bot2 beyond combat. Akrasan Squire stays home. Bot2 goes 20 -> 18 (Inspector 1, Bomber Corps 1).
+
+[Bot1 Deck]
+Plains
+Thraben Inspector
+Akrasan Squire
+Bomber Corps
+Mountain
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bomber Corps.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Attack(Thraben Inspector > Bot2; Bomber Corps > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Count = 7
