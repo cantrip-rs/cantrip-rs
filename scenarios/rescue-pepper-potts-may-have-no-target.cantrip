@@ -1,0 +1,28 @@
+# "Up to one other target artifact or creature" may be none (CR 115.6): nothing returns and Rescue gets no counter.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Ornithopter
+Rescue, Pepper Potts
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rescue, Pepper Potts.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Sapphire; Ornithopter; Rescue, Pepper Potts
+Bot1.Battlefield.Rescue, Pepper Potts.Power = 2
