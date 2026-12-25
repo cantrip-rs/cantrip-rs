@@ -282,6 +282,22 @@ pub const fn of_color(color: Color) -> Part {
     part(&(color_rule as SelectFn), color as u32, "")
 }
 
+fn either_color_rule<const A: u8, const B: u8>(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let words = q.words(choice.source);
+    let (a, b) = (words.color(Color::ALL[A as usize]), words.color(Color::ALL[B as usize]));
+    Verdict::each(choice, |card| {
+        let colors = q.chars(card).colors;
+        colors.has(a) || colors.has(b)
+    })
+}
+
+/// "[Color A] or [color B]" (CR 105.2, 612.2): an object that is either color, or both, the two colors read through the words of
+/// the source's text as `targets::creature_of_either_color` reads them. "A black or red creature you control" (Lava Zombie, Razing
+/// Snidd); `A` and `B` are `Color`s as `u8`, as in `of_printed_color`.
+pub const fn of_either_color<const A: u8, const B: u8>() -> Part {
+    part(&(either_color_rule::<A, B> as SelectFn), 0, "")
+}
+
 fn controlled_by_chooser(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     Verdict::each(choice, |card| q.controller(card) == choice.chooser)
 }
