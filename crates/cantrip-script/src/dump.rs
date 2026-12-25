@@ -517,11 +517,16 @@ impl StateDump {
                 d.set(format!("{b}.LostTo"), format!("{reason:?}"));
             }
             // "Skips their next untap step", "draw step", "combat phase" (CR 500.11, 614.10): how many still to skip.
-            for (part, name) in [(SkippedPart::UntapStep, "UntapStepsToSkip"), (SkippedPart::DrawStep, "DrawStepsToSkip"), (SkippedPart::CombatPhase, "CombatPhasesToSkip")] {
-                let skips = s.effects.iter().filter(|e| e.kind == EffectKind::SkipNext { player: p, part }).count();
-                if skips > 0 {
-                    d.set(format!("{b}.{name}"), skips);
-                }
+            let skips = |part: SkippedPart| s.effects.iter().filter(|e| e.kind == EffectKind::SkipNext { player: p, part }).count();
+            let (untaps, draws, combats) = (skips(SkippedPart::UntapStep), skips(SkippedPart::DrawStep), skips(SkippedPart::CombatPhase));
+            if untaps > 0 {
+                d.set(format!("{b}.UntapStepsToSkip"), untaps);
+            }
+            if draws > 0 {
+                d.set(format!("{b}.DrawStepsToSkip"), draws);
+            }
+            if combats > 0 {
+                d.set(format!("{b}.CombatPhasesToSkip"), combats);
             }
             d.set(format!("{b}.Energy"), player.energy());
             if player.experience() > 0 {

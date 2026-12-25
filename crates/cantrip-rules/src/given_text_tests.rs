@@ -1238,9 +1238,10 @@ static RULES: CardDef = CardDef {
     play_rules: &[
         PlayRule::LibraryTop,
         PlayRule::LibraryTopSpells(|q, me, _| hear(q, me.source, "library top", false), None),
-        PlayRule::LibraryTopSpellsGaining(|q, me, _| hear(q, me.source, "library top", false), &[]),
+        PlayRule::LibraryTopSpellsGaining(|q, me, _| hear(q, me.source, "library top gaining", false), &[]),
         PlayRule::MaximumHandSizeOf(|q, me, _| hear(q, me.source, "hand size", false), |_, _| None),
         PlayRule::MaximumHandSizeReducedOf(|q, me, _| hear(q, me.source, "hand size reduced", false), 1),
+        PlayRule::RevealsCardsDrawn(|q, me, _| hear(q, me.source, "cards drawn revealed", false)),
     ],
     block_rules: &[|q, source, _, _| hear(q, source, "block", true)],
     landwalk_exceptions: &[|q, me, _, _| hear(q, me.source, "landwalk", Keywords::NONE)],
@@ -1343,6 +1344,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     cx(&mut g).as_ability(source, Words::NONE, |cx| {
         crate::actions::payable_options(cx, YOU);
         crate::permissions::maximum_hand_size(cx, YOU);
+        crate::permissions::reveals_cards_drawn(cx, cards, YOU);
         crate::permissions::has_granted_way(cx, cards, dead);
         let opponent = Target::Player(PlayerId(1));
         let item = crate::actions::stack_item(StackKind::Triggered, source, AbilityRef { card: cards.id_of(&ANY_TAP), index: 0 }, YOU, &[]);
@@ -1410,7 +1412,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 64, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 67, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.
