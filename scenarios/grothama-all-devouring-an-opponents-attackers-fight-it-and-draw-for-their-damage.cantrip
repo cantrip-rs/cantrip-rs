@@ -1,0 +1,85 @@
+# Grothama gives every other creature "Whenever this creature attacks, you may have it fight Grothama". On turn 6 Bot2 attacks
+# with Colossal Dreadmaw (6/6) and Craw Wurm (6/4). Both abilities are accepted: the first fight deals 6 to Grothama (10/8),
+# the second 6 more kills it, and both attackers die to its 10 damage. Grothama leaving draws Bot2 twelve cards for its
+# sources' damage and Bot1 none.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Grothama, All-Devouring
+Forest x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Colossal Dreadmaw
+Craw Wurm
+Forest
+Forest
+Black Lotus
+Forest x33
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grothama, All-Devouring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Colossal Dreadmaw.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T12 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+[T14 Bot2.DeclareAttackers]
+? Bot2.Library.Count = 26
+Bot2.Attack(Colossal Dreadmaw > Bot1; Craw Wurm > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[T14 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Grothama, All-Devouring = (absent)
+Bot2.Battlefield.Colossal Dreadmaw = (absent)
+Bot2.Battlefield.Craw Wurm = (absent)
+Bot1.Life = 20
+Bot2.Library.Count = 14
+Bot1.Library.Count = 11
