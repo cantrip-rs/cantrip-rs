@@ -1,0 +1,62 @@
+# Outmaneuver with X = 2 on two blocked creatures. Hill Giant's blocker is killed before Outmaneuver is cast: the Giant stays blocked
+# (CR 509.1h), so it is a legal target, and it deals its 3 to Bot2, where a blocked creature with no blocker would deal none. Goblin
+# Piker deals its 2 past Memnite as well. Memnite still deals its 1 to the Piker, killing it (2/1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Hill Giant
+Goblin Piker
+Lightning Bolt
+Outmaneuver
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Goblin Piker.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Hill Giant > Bot2; Goblin Piker > Bot2)
+Bot2.Block(Phyrexian Walker > Hill Giant; Memnite > Goblin Piker)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker = (absent)
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Outmaneuver.Cast(X: 2)
+Bot1.Target(Hill Giant; Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Goblin Piker = (absent)
+Bot1.Battlefield.Hill Giant.Damage = 0
