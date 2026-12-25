@@ -1,0 +1,82 @@
+# Mirage Mirror: a planeswalker is no legal target, nor a player (CR 115.1). With four activations on the stack at once it becomes
+# an Exploration, then a Hill Giant, then an Island and at last a Mox Sapphire (CR 707.2). On turn 2 it is Mirage Mirror again. On
+# turn 3 the ability costs {2} of three mana.
+
+[Variant]
+Bot1: hand 16; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mirage Mirror
+Mox Sapphire
+Island
+Black Lotus
+Exploration
+Black Lotus x2
+Tyvar, Jubilant Brawler
+Black Lotus x2
+Hill Giant
+Black Lotus x4
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirage Mirror.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tyvar, Jubilant Brawler.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Tyvar, Jubilant Brawler)
+! Bot1.Battlefield.Mirage Mirror.Activate(Bot2)
+Bot1.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Mox Sapphire)
+Bot1.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Island)
+Bot1.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Hill Giant)
+Bot1.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Exploration)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Exploration; Exploration; Hill Giant; Island; Mox Sapphire; Tyvar, Jubilant Brawler
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Exploration; Hill Giant; Hill Giant; Island; Mox Sapphire; Tyvar, Jubilant Brawler
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Exploration; Hill Giant; Island; Island; Mox Sapphire; Tyvar, Jubilant Brawler
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Exploration; Hill Giant; Island; Mox Sapphire; Mox Sapphire; Tyvar, Jubilant Brawler
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Mirage Mirror.Types = Artifact
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Island)
+? Bot1.Mana = {U}
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Exploration; Hill Giant; Island; Mirage Mirror; Mox Sapphire; Tyvar, Jubilant Brawler
+Stack.Count = 0
