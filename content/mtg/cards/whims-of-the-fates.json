@@ -1,0 +1,6 @@
+{
+  "name": "Whims of the Fates",
+  "manaCost": "{5}{R}",
+  "type": "Sorcery",
+  "oracleText": "Starting with you, each player separates all permanents they control into three piles. Then each player chooses one of their piles at random and sacrifices those permanents. (Piles can be empty.)"
+}

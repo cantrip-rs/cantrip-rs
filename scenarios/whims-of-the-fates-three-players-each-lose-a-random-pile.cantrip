@@ -1,0 +1,63 @@
+# Whims of the Fates ({5}{R}), three players. Bot1, the caster, separates first, then Bot2, then Bot3; nothing is sacrificed until all
+# three have. Bot1's piles are Memnite and Ornithopter, Mox Jet, and the other two Moxen (the rest); the die says 2, so only Mox Jet
+# goes. Bot2's second pile is empty, and the die says 2 again: Bot2 sacrifices nothing. Bot3 puts the Mountain in the third pile by
+# choosing none twice, and the die says 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Whims of the Fates
+Memnite
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Dice]
+2; 2; 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Whims of the Fates.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Mox Jet)
+? Bot1.Battlefield = Memnite; Mox Jet; Mox Pearl; Mox Ruby; Ornithopter
+Bot2.Choose(Memnite)
+Bot2.Choose()
+? Bot1.Battlefield = Memnite; Mox Jet; Mox Pearl; Mox Ruby; Ornithopter
+? Bot2.Battlefield = Island; Memnite
+Bot3.Choose()
+Bot3.Choose()
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Memnite; Mox Pearl; Mox Ruby; Ornithopter
+Bot1.Graveyard = Whims of the Fates; Mox Jet; Black Lotus
+Bot2.Battlefield = Island; Memnite
+Bot3.Battlefield =
+Bot3.Graveyard = Mountain
