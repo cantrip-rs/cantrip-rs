@@ -1,0 +1,59 @@
+# Silver Wyvern: "{U}: Change the target of target spell or ability that targets only this creature." Bot2's Lightning Bolt targets Bot2's
+# own Ornithopter, not Silver Wyvern, so the spell does not target only this creature. Bot1's activation is refused (CR 601.2c), the
+# Bolt resolves and kills the Ornithopter, and Silver Wyvern takes no damage.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Silver Wyvern
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silver Wyvern.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Silver Wyvern.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Silver Wyvern.Damage = 0
+Bot2.Life = 20

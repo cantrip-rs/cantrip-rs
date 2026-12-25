@@ -1,0 +1,52 @@
+# Silver Wyvern also changes the target of an ability (CR 115.7a, 115.9c): Bot2's Prodigal Sorcerer aims its 1 damage at the Wyvern. The new
+# target must be a creature, so Bot2, whom the ability could otherwise target, isn't a choice; Bot1 picks the Sorcerer itself over its
+# own Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Silver Wyvern
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silver Wyvern.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Silver Wyvern)
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Silver Wyvern.Activate(Stack.Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Prodigal Sorcerer)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Prodigal Sorcerer; Black Lotus
+Bot1.Battlefield.Silver Wyvern.Damage = 0
+Bot1.Battlefield.Memnite.Damage = 0
+Bot2.Life = 20
