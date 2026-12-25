@@ -1,0 +1,26 @@
+# No damage to an opponent: Blood Ogre is the printed 2/2 with first strike and no counters.
+[Bot1 Deck]
+Gleemox x3
+Blood Ogre
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Blood Ogre.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blood Ogre.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Blood Ogre.Power = 2
+Bot1.Battlefield.Blood Ogre.Toughness = 2
+Bot1.Battlefield.Blood Ogre.Keywords = FirstStrike

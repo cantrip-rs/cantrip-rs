@@ -1,0 +1,33 @@
+# Bloodthirst 1 (CR 702.54a): after Scorching Spear, Blood Ogre (2R) enters as a 3/3 with first strike (checked by name).
+[Bot1 Deck]
+Gleemox x4
+Scorching Spear
+Blood Ogre
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Blood Ogre.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blood Ogre.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Blood Ogre.Power = 3
+Bot1.Battlefield.Blood Ogre.Toughness = 3
+Bot1.Battlefield.Blood Ogre.Keywords = FirstStrike
