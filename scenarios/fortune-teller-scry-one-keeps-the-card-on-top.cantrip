@@ -1,0 +1,43 @@
+# "Visit — Scry 1" (CR 701.22a): on a 2, a lit number, Bot1 looks at the top card, the Swamp, and keeps it on top. Bot1's draw
+# on Turn 3 takes the Forest first, so the Swamp is the card scry 1 looks at.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Island
+Island
+Island
+Island
+Fortune Teller
+Forest
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 2
+? Stack = Fortune Teller
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp | )
+? Bot1.Library.Top = Swamp
+
+[Expect]
+Turn = 3
+Bot1.Library.Top = Swamp

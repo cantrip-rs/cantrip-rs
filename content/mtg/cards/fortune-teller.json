@@ -1,0 +1,10 @@
+{
+  "name": "Fortune Teller",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    2,
+    3,
+    6
+  ],
+  "oracleText": "Visit — Scry 1."
+}
