@@ -1,0 +1,38 @@
+# Death's-Head Buzzard (2/1 flying): flying. On turn 3 the Buzzard attacks Bot2, and Bot2's Memnite (no flying) cannot block it,
+# so the block is refused and the Buzzard deals its 2 combat damage.
+
+[Bot1 Deck]
+Black Lotus
+Death's-Head Buzzard
+Swamp x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Death's-Head Buzzard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Death's-Head Buzzard > Bot2)
+! Bot2.Block(Memnite > Death's-Head Buzzard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield = Memnite
