@@ -1,0 +1,6 @@
+{
+  "name": "Brightflame",
+  "manaCost": "{X}{R}{R}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Radiance — Brightflame deals X damage to target creature and each other creature that shares a color with it. You gain life equal to the damage dealt this way."
+}
