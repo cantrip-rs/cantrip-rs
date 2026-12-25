@@ -262,7 +262,7 @@ pub fn decide(game: &Game, random: &mut Random, request: &Request) -> Answer {
         RequestKind::DeclareAttackers { requirements, players, .. } if requirements.most > 0 && !players.is_empty() => {
             Answer::Attack(requirements.suggested.clone())
         }
-        RequestKind::DeclareAttackers { eligible, players, requirements, .. } => {
+        RequestKind::DeclareAttackers { eligible, players, requirements, costs, .. } => {
             let n = random.below(eligible.len() + 1);
             let attackers = random.some(eligible, n);
             // A player a restriction forbids the creature to attack (CR 508.1c) is not chosen; a creature forbidden every
@@ -274,6 +274,11 @@ pub fn decide(game: &Game, random: &mut Random, request: &Request) -> Answer {
                     (!open.is_empty()).then(|| (a, Target::Player(open[random.below(open.len())])))
                 })
                 .collect();
+            // "If a creature attacks, all of them attack if able" (CR 508.1d: War's Toll) binds any declaration but the empty.
+            if !requirements.if_any.is_empty() && !drawn.is_empty() {
+                let targets: Vec<Target> = players.iter().map(|&p| Target::Player(p)).collect();
+                return Answer::Attack(requirements.with_an_attacker().solve(eligible, &targets, costs).1);
+            }
             // Permanents to sacrifice the attacks share (CR 508.1j: Flooded Woodlands) may be too few for all of them: then each
             // attack is kept, in the order drawn, while the ones kept can still be paid for.
             if requirements.unpaid(&drawn).is_none() {
