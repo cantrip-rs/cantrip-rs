@@ -512,6 +512,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the basic Islands its controller controls, and the synthetic boards hold none; its scenario shows +1/+0 for each basic Island, and none for an opponent's Island or a nonbasic one",
     ),
     (
+        "Skill Borrower",
+        "its effect copies the activated abilities of the artifact or creature card on top of its controller's library, and the synthetic libraries hold no such card with an activated ability; its scenarios show the mana ability of a creature and of an artifact on top, the ability of the top card of its controller's library when its owner is another player, and none for a land on top",
+    ),
+    (
         "Marvin, Murderous Mimic",
         "its effect copies the activated abilities of the other creatures its controller controls, and the synthetic boards hold no creature with an activated ability; its scenarios show the abilities of its controller's creatures (a granted one too), none of an opponent's, and none from a creature with its own name",
     ),
