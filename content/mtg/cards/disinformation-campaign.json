@@ -1,0 +1,6 @@
+{
+  "name": "Disinformation Campaign",
+  "manaCost": "{1}{U}{B}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, you draw a card and each opponent discards a card.\nWhenever you surveil, return this enchantment to its owner's hand."
+}
