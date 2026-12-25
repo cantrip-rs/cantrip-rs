@@ -1,0 +1,53 @@
+# Smoke Teller, a green creature: "{1}{U}: Look at target face-down creature." Bot2 casts Ainok Tracker face down for its morph on
+# turn 2. On turn 5 Bot1 looks at it once (CR 708.5), with no leave to go on looking, and the creature stays face down.
+
+[Bot1 Deck]
+Forest
+Smoke Teller
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ainok Tracker
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Ainok Tracker.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Smoke Teller.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Sees.Bot2.FaceDown =
+! Bot1.Battlefield.Smoke Teller.Activate(Bot1.Battlefield.Smoke Teller)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Smoke Teller.Activate(Bot2.Battlefield.#1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Looked.Count = 1
+Bot1.Sees.Bot2.FaceDown =
+Bot2.Battlefield..FaceDown = true
