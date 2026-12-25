@@ -1,0 +1,11 @@
+{
+  "name": "Seraph of the Sword",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nPrevent all combat damage that would be dealt to this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

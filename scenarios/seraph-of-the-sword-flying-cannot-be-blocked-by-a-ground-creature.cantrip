@@ -1,0 +1,44 @@
+# Seraph of the Sword has flying (CR 702.9b). Bot2's Goblin Piker has neither flying nor reach, so it cannot block the flyer and the Block
+# is refused. Its unblocked damage goes through: 20 -> 17 (3 power).
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Seraph of the Sword
+Plains x4
+Plains x20
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Seraph of the Sword.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Seraph of the Sword > Bot2)
+! Bot2.Block(Goblin Piker > Seraph of the Sword)
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Life = 17
