@@ -1,0 +1,6 @@
+{
+  "name": "Lucky Clover",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever you cast an Adventure instant or sorcery spell, copy it. You may choose new targets for the copy."
+}
