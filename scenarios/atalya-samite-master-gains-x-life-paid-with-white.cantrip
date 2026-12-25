@@ -1,0 +1,39 @@
+# Atalya, Samite Master: "{X}, {T}: Choose one — ... You gain X life. Spend only white mana on X." (CR 119.3, 107.3). X = 3, paid by three Plains
+# (white): 20 -> 23. Atalya is cast with Black Lotus (WWW) and two Plains, and its ability is first used on T5, after it has been under control since T3.
+[Bot1 Deck]
+Black Lotus
+Atalya, Samite Master
+Plains x20
+[Bot2 Deck]
+Mountain x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Atalya, Samite Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Atalya, Samite Master.Activate(X: 3)
+Bot1.Modes(You gain X life)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 23
