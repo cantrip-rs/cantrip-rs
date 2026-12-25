@@ -1,0 +1,71 @@
+# Three players. Eternal Dominion targets an opponent, never its controller, and takes any of its four kinds of card from that player's
+# library, never an instant (CR 701.23a), onto Bot1's battlefield. Epic (CR 702.50a) copies it at each of Bot1's upkeeps, with a new
+# target if Bot1 chooses one (CR 707.10c): a creature from Bot2 as it resolves, an enchantment from Bot3 on turn 4, an artifact
+# from Bot2 again on turn 7, as the copy keeps the spell's own target where none is chosen, and a land from Bot3 on turn 10.
+# Only the library searched is shuffled.
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Mox Jet
+Eternal Dominion
+Island x20
+
+[Bot2 Deck]
+Mountain x15
+Lightning Bolt
+Hill Giant
+Sol Ring
+Mountain x3
+
+[Bot3 Deck]
+Swamp x15
+Lightning Bolt
+Crusade
+Forest
+Swamp x3
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Eternal Dominion.Cast(Bot1)
+Bot1.Hand.Eternal Dominion.Cast(Bot2)
+? Bot1.Mana =
+! Bot1.Search(Lightning Bolt)
+Bot1.Search(Hill Giant)
+? Bot1.Battlefield = Hill Giant; Mox Sapphire
+? Bot2.Shuffles = 1
+! Bot1.Hand.Mox Jet.Cast
+[T4 Bot1.Upkeep]
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+! Bot1.Search(Lightning Bolt)
+Bot1.Search(Crusade)
+? Bot3.Shuffles = 1
+[T7 Bot1.Upkeep]
+Bot1.Search(Sol Ring)
+? Bot2.Shuffles = 2
+[T10 Bot1.Upkeep]
+Bot1.Target(Bot3)
+Bot1.Search(Forest)
+? Turn = 10
+[T10 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Crusade; Forest; Hill Giant; Mox Sapphire; Sol Ring
+Bot1.Shuffles = 0
+Bot2.Shuffles = 2
+Bot3.Shuffles = 2
+Bot2.Battlefield.Count = 0
