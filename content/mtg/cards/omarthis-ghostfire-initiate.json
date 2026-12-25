@@ -1,0 +1,8 @@
+{
+  "name": "Omarthis, Ghostfire Initiate",
+  "manaCost": "{X}{X}",
+  "type": "Legendary Creature — Spirit Snake",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Omarthis enters with X +1/+1 counters on it.\nWhenever you put one or more +1/+1 counters on another colorless creature, you may put a +1/+1 counter on Omarthis.\nWhen Omarthis dies, manifest a number of cards from the top of your library equal to the number of counters on it."
+}
