@@ -1,0 +1,51 @@
+# Captain Lannery Storm {2}{R}, 2/2 haste legendary: whenever it attacks, create a Treasure; whenever you sacrifice a Treasure, it gets +1/+0 until end of turn.
+# Bot1 casts it on turn 1 by sacrificing Black Lotus for red mana, then attacks with haste: Bot2 takes 2 and Bot1 gets a Treasure. In the
+# second main phase Bot1 sacrifices the Treasure for mana: Captain Lannery Storm is 3/2 that turn, and back to 2/2 on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Captain Lannery Storm
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+Bot1.Hand.Captain Lannery Storm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Captain Lannery Storm.Power = 2
+? Bot1.Battlefield.Captain Lannery Storm.Toughness = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+? Bot1.Battlefield.Captain Lannery Storm.Power = 2
+? Bot1.Battlefield.Captain Lannery Storm.Toughness = 2
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Captain Lannery Storm > Bot2)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Battlefield.Treasure Token.Activate(Ability: Sacrifice; Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Captain Lannery Storm.Power = 3
+? Bot1.Battlefield.Captain Lannery Storm.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Captain Lannery Storm.Power = 2
+
+[Expect]
+Bot1.Battlefield.Captain Lannery Storm.Power = 2
+Bot1.Battlefield.Captain Lannery Storm.Toughness = 2
