@@ -1,0 +1,42 @@
+# Rubblehulk's bloodrush counts the lands once (CR 608.2h): Bot1 controls one Forest as it resolves, so Memnite is a 2/2 and hits for 2.
+# After combat it is still a 2/2 (CR 611.2a), and stays one when Bot1 plays a second land. On turn 4 it is a 1/1.
+
+[Bot1 Deck]
+Rubblehulk
+Memnite
+Forest
+Forest
+Mox Ruby
+Mox Jet
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rubblehulk.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

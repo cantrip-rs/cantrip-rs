@@ -1,0 +1,37 @@
+# Rubblehulk is a 1/1 with Bot1's one Forest. Bot2's Strip Mine destroys the Forest, Rubblehulk is a 0/0 and dies (CR 704.5f); in the
+# graveyard its ability still defines it, as 0/0 (CR 604.3).
+
+[Bot1 Deck]
+Rubblehulk
+Forest
+Mox Emerald
+Black Lotus
+Sol Ring
+Forest x15
+
+[Bot2 Deck]
+Strip Mine
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rubblehulk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+? Bot1.Battlefield.Rubblehulk.Toughness = 1
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Forest; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Rubblehulk; Forest; Black Lotus
+Bot1.Graveyard.Rubblehulk.Power = 0
+Bot1.Graveyard.Rubblehulk.Toughness = 0

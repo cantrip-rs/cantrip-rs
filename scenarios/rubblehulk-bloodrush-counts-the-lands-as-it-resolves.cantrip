@@ -1,0 +1,58 @@
+# Rubblehulk's bloodrush for exactly {1}{R}{G}: X is the number of lands Bot1 controls as the ability resolves (CR 608.2h). Bot1 has two
+# lands as it activates it; Bot2 answers with Strip Mine on the Mountain, so X is 1 and the attacking Memnite is a 2/2, not a 3/3. The
+# blocking creature and the Memnite at home may not be the target.
+
+[Bot1 Deck]
+Rubblehulk
+Memnite
+Memnite
+Forest
+Mountain
+Mox Jet
+Forest x14
+
+[Bot2 Deck]
+Strip Mine
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Rubblehulk.Activate
+Bot1.Attack(Memnite#1 > Bot2)
+Bot2.Block(Ornithopter > Memnite#1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Rubblehulk.Activate(Bot1.Battlefield.Memnite#2)
+! Bot1.Hand.Rubblehulk.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Rubblehulk.Activate(Bot1.Battlefield.Memnite#1)
+? Bot1.Mana =
+? Bot1.Graveyard = Rubblehulk
+? Bot1.Graveyard.Rubblehulk.Power = 2
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Mountain; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 2
+? Bot1.Battlefield.Memnite#1.Toughness = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter; Strip Mine
+Bot1.Battlefield.Memnite#1.Power = 2
+Bot1.Battlefield.Memnite#1.Toughness = 2
+Bot1.Battlefield.Memnite#2.Power = 1
