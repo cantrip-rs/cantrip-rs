@@ -1,0 +1,112 @@
+# Kor Chant: "All damage that would be dealt this turn to target creature you control by a source of your choice is
+# dealt to another target creature instead" (CR 609.7a, 614.9). {2}{W} can't be paid with red mana. Bot2's Boros
+# Swiftblade (1/2 double strike) attacks, and Bot1's Phyrexian Walker (0/3) blocks. Bot2's Swiftblade is refused as the
+# first target, and the Walker for both ("another", CR 115.3). From the Walker to Bot2's Hill Giant (3/3), with the
+# Swiftblade as the source: both of its hits are dealt to the Giant. Bot2's Shock at the Walker is another source, and
+# is dealt to it.
+
+[Variant]
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x3
+Phyrexian Walker
+Memnite
+Mox Pearl
+Kor Chant
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Ruby x4
+Boros Swiftblade
+Hill Giant
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kor Chant.Cast(Mana: short)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Boros Swiftblade.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Boros Swiftblade > Bot1)
+Bot1.Block(Phyrexian Walker > Boros Swiftblade)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kor Chant.Cast
+! Bot1.Target(Bot2.Battlefield.Boros Swiftblade)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+! Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Boros Swiftblade)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Hill Giant.Damage = 2
+? Bot1.Battlefield.Phyrexian Walker.Damage = 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Battlefield.Hill Giant.Damage = 2
