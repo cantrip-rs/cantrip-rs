@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Vitality",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nWhenever enchanted player is attacked, you gain 2 life. Each opponent attacking that player does the same."
+}

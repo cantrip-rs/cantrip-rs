@@ -1,0 +1,52 @@
+# Curse of Vitality (CR 506.4, 608.2h): "Each opponent attacking that player" is read as the ability resolves. On turn 6 Bot3 attacks
+# Bot2 with Elvish Mystic and Bot1 with Llanowar Elves, and Bot2 kills the Mystic with Lightning Bolt while the ability is on the
+# stack. Bot3 is then attacking Bot1 alone and gains nothing. Bot1, the Curse's controller, gains 2 and takes 1 from the Elves.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Curse of Vitality
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Mox Emerald
+Llanowar Elves
+Forest
+Elvish Mystic
+Forest x15
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Curse of Vitality.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Llanowar Elves.Cast
+[T6 Bot3.DeclareAttackers]
+Bot3.Attack(Elvish Mystic > Bot2; Llanowar Elves > Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Elvish Mystic)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot3.Life = 20

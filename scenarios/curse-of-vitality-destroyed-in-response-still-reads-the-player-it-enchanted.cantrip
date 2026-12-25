@@ -1,0 +1,51 @@
+# Curse of Vitality (CR 113.7a, 608.2h): Bot3's Elvish Mystic attacks Bot2 on turn 6, and Bot2 destroys the Curse with Disenchant while
+# its ability is on the stack. The ability still knows which player it enchanted: Bot1 gains 2, and so does Bot3, who is attacking that
+# player.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Curse of Vitality
+Plains x14
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Island x20
+
+[Bot3 Deck]
+Forest
+Elvish Mystic
+Forest x15
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Curse of Vitality.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+[T6 Bot3.DeclareAttackers]
+Bot3.Attack(Elvish Mystic > Bot2)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Curse of Vitality)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Graveyard = Curse of Vitality
+Bot1.Life = 22
+Bot2.Life = 19
+Bot3.Life = 22
