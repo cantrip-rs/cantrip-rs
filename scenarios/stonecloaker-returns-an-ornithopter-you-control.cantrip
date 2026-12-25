@@ -1,0 +1,45 @@
+# Stonecloaker {2}{W} has flash: Bot1 casts it in Bot2's turn 2 (CR 702.8a). "Return a creature you control to its owner's hand": Bot1's
+# Mox and Bot2's Phyrexian Walker are refused; the Ornithopter returns (CR 608.2d). With every graveyard empty the exile trigger has no
+# target and leaves the stack (CR 603.3d). On turn 3 Stonecloaker flies over the Walker (CR 702.9b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Ornithopter
+Memnite
+Stonecloaker
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stonecloaker.Cast
+! Bot1.Choose()
+! Bot1.Choose(Mox Pearl)
+! Bot1.Choose(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Choose(Ornithopter)
+? Bot1.Hand.Ornithopter.Power = 0
+? Turn = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stonecloaker > Bot2; Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Stonecloaker)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Jet; Mox Pearl; Mox Sapphire; Stonecloaker
