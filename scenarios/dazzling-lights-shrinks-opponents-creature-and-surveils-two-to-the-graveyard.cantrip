@@ -1,0 +1,43 @@
+# Dazzling Lights {U}: Bot2's 1/1 Memnite gets -3/-0 until end of turn, so its power is -2 (CR 107.1b). Then Surveil 2: Bot1 keeps the
+# Forest on top and puts the Island into the graveyard (CR 701.25a).
+
+[Bot1 Deck]
+Island
+Plains
+Dazzling Lights
+Plains
+Island
+Plains
+Island
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Dazzling Lights.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Island)
+? Bot2.Battlefield.Memnite.Power = -2
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot1.Mana =
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Dazzling Lights; Island
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1

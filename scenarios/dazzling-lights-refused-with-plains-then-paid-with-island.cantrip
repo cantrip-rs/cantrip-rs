@@ -1,0 +1,39 @@
+# Dazzling Lights {U}: refused while only a Plains (white) is untapped (CR 601.2h), then cast with an Island. Bot2's Memnite gets -3/-0 and its
+# power is -2; surveil 2 is left in place by default, and the spell then goes to the graveyard with the pool empty afterwards.
+
+[Bot1 Deck]
+Plains
+Island
+Dazzling Lights
+Island
+Plains
+Plains
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Dazzling Lights.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Hand.Dazzling Lights.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = -2
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Dazzling Lights
+Bot1.Mana =
