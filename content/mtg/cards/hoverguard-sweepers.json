@@ -1,0 +1,11 @@
+{
+  "name": "Hoverguard Sweepers",
+  "manaCost": "{6}{U}{U}",
+  "type": "Creature — Drone",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Flying\nWhen this creature enters, you may return up to two target creatures to their owners' hands.",
+  "keywords": [
+    "Flying"
+  ]
+}
