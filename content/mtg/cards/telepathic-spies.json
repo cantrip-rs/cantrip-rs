@@ -1,0 +1,8 @@
+{
+  "name": "Telepathic Spies",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, look at target opponent's hand."
+}
