@@ -1,0 +1,8 @@
+{
+  "name": "Yume, Chronicler of Valor",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Human Druid",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "The first spell you cast during each of your turns has assist. When you cast that spell, if another player spent mana to cast it, you and that player each draw a card. (As you cast a spell with assist, you may choose another player. They may pay some or all of the generic mana in the spell's cost.)"
+}

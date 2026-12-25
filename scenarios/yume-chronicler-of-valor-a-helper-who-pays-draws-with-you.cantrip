@@ -1,0 +1,46 @@
+# Yume gives the first spell you cast on your turn assist (CR 702.132a). On turn 4 Bot2 pays the {1} of Silvercoat Lion with a
+# Forest; because another player spent mana to cast it, Bot1 and Bot2 each draw a card. Bot3, who paid nothing, does not.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Yume, Chronicler of Valor
+Silvercoat Lion
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yume, Chronicler of Valor.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 6
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+Bot1.Hand.Silvercoat Lion.Cast
+Bot1.Accept
+Bot2.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot2.PayCost(X: 1)
+Bot1.Pass
+? Bot1.Mana =
+[T4 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Silvercoat Lion.Power = 2
+Bot2.Battlefield.Forest.Tapped = true
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 8
+Bot3.Hand.Count = 7

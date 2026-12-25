@@ -1,0 +1,46 @@
+# Yume: "when you cast that spell" is about her controller's own spell. On turn 4 Bot2 casts Magma Hellion, {6}{R}, which has
+# assist itself, as its first spell of its own turn, and Bot1, who controls Yume, pays {1} of it. Nobody draws.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Yume, Chronicler of Valor
+Plains x20
+
+[Bot2 Deck]
+Black Lotus x2
+Magma Hellion
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yume, Chronicler of Valor.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 7
+Bot2.Hand.Magma Hellion.Cast
+Bot2.Accept
+Bot1.Battlefield.Plains.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.PayCost(X: 1)
+? Stack.Count = 1
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Magma Hellion.Tapped = false
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 6
