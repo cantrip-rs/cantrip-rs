@@ -1,0 +1,54 @@
+# Out of Time under Opalescence is a creature as its ability resolves, so it phases out with Memnite. It has not left the
+# battlefield (CR 702.26d), it holds itself too, and its counters are never removed: on turn 7 both are still out.
+
+[Bot1 Deck]
+Gleemox x4
+Opalescence
+Memnite
+Out of Time
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Out of Time.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Out of Time.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Memnite; Out of Time
+? Stack.Count = 0
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot1.PhasedOut = Memnite; Out of Time
+Bot1.Graveyard.Count = 0
