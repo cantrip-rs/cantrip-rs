@@ -1,0 +1,8 @@
+{
+  "name": "Sanity Gnawers",
+  "manaCost": "{1}{B}{R}",
+  "type": "Creature — Rat",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, target player discards a card at random."
+}
