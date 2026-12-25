@@ -1,0 +1,6 @@
+{
+  "name": "Run Out of Town",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "The owner of target nonland permanent puts it on their choice of the top or bottom of their library."
+}

@@ -1,0 +1,39 @@
+# Run Out of Town targets a "nonland permanent" (CR 601.2c): Bot2's Island is refused, and Bot2's Ornithopter is legal. With two Plains left in the
+# library, declining the top puts the Ornithopter under them.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Run Out of Town
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x7
+Plains x2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Run Out of Town.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Run Out of Town.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Island
+Bot2.Library = Plains; Plains; Ornithopter

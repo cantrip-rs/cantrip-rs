@@ -1,0 +1,36 @@
+# Run Out of Town {3}{U} (CR 401.4): Bot1 targets its own Mox Sapphire, a nonland permanent. Bot1 is the owner, so Bot1 chooses the bottom; the Mox
+# leaves the battlefield and Bot1's library gains it at the bottom (Bot1 drew one card on turn 3, so 15 cards become 16).
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Run Out of Town
+Island x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Run Out of Town.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Mox Sapphire = (absent)
+? Bot1.Library.Count = 16
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Run Out of Town; Black Lotus

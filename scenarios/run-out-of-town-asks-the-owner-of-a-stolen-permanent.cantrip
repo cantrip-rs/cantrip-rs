@@ -1,0 +1,53 @@
+# Run Out of Town: "The owner of target nonland permanent puts it on their choice of the top or bottom of their library" (CR 108.3, 401.4). Bot1
+# controls Bot2's Ornithopter with Control Magic. Bot2, the owner, is the one asked, and declining the top puts the Ornithopter under the two
+# Mountains left in Bot2's library.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Control Magic
+Run Out of Town
+Mox Sapphire
+Mox Jet
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x7
+Mountain x2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Run Out of Town.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Library = Mountain; Mountain; Ornithopter
+Bot2.Shuffles = 0

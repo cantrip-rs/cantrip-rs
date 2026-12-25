@@ -1,0 +1,38 @@
+# Run Out of Town {3}{U} (CR 401.4): the owner of the targeted Ornithopter, Bot2, chooses the top; Bot2 accepts, so the Ornithopter is on top of
+# Bot2's library and is the next card Bot2 draws on turn 4.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Run Out of Town
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Run Out of Town.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot2.Library.Top = Ornithopter
+? Bot2.Library.Count = 15
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Run Out of Town; Black Lotus
