@@ -1,0 +1,44 @@
+# Declining to exile the creature card on top of the graveyard sacrifices the second Barrow Ghoul, which joins the first in the graveyard (CR 701.21a, 608.2).
+[Bot1 Deck]
+Barrow Ghoul
+Barrow Ghoul
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Barrow Ghoul.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Barrow Ghoul.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Exile =
+Bot1.Graveyard.Count = 2

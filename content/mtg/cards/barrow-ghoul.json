@@ -1,0 +1,8 @@
+{
+  "name": "Barrow Ghoul",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, sacrifice this creature unless you exile the top creature card of your graveyard."
+}

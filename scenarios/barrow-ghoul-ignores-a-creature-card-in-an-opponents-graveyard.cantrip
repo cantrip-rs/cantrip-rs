@@ -1,0 +1,41 @@
+# Barrow Ghoul reads its controller's graveyard: Bot2's holds a Memnite and Bot1's no creature card, so Bot1 is not asked and
+# the Ghoul is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Barrow Ghoul
+Swamp x25
+
+[Bot2 Deck]
+Gleemox
+Entomb
+Island x6
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Barrow Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Memnite)
+? Bot2.Graveyard = Entomb; Memnite
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Exile =
+Bot1.Graveyard = Barrow Ghoul; Black Lotus
+Bot2.Graveyard = Entomb; Memnite
