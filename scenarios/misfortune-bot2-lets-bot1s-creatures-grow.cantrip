@@ -1,0 +1,46 @@
+# Misfortune: Bot2 chooses the first mode, so each creature Bot1 controls gets a +1/+1 counter and Bot1 gains 4 life;
+# Bot2's own Memnite and life are untouched. Five mana without green can't cast it.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Misfortune
+Memnite
+Island x6
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Misfortune.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Misfortune.Cast
+Bot2.Modes(You put a +1/+1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Life = 24
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Life = 20
