@@ -1,0 +1,38 @@
+# Karplusan Strider: "can't be the target of blue or black spells" (CR 101.2). Bot2's black Terror is refused on it; Terror stays in Bot2's
+# hand. Bot2's red Lightning Bolt is offered and is the positive control: it lands on the Strider and leaves 3 damage.
+[Bot1 Deck]
+Black Lotus
+Karplusan Strider
+Forest
+Forest x4
+Forest x20
+[Bot2 Deck]
+Swamp
+Mountain
+Terror
+Lightning Bolt
+Swamp x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Karplusan Strider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Terror.Cast(Bot1.Battlefield.Karplusan Strider)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Karplusan Strider)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Karplusan Strider.Damage = 3
+Bot2.Graveyard = Lightning Bolt

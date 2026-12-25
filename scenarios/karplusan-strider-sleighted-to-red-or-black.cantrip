@@ -1,0 +1,48 @@
+# Karplusan Strider: "blue" is a word of its text (CR 612.1). Sleight of Mind, cast on it as a spell, changes it to "red" and the
+# change stays as it enters (CR 400.7a): Bot2's Lightning Bolt can't target it, and Bot2's Unsummon can.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Sleight of Mind
+Karplusan Strider
+Forest x20
+[Bot2 Deck]
+Island
+Mox Ruby
+Unsummon
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Karplusan Strider.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Karplusan Strider)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Karplusan Strider)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Karplusan Strider)
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+[Expect]
+Bot1.Hand.Karplusan Strider.Colors = Green
+Bot2.Graveyard = Unsummon
