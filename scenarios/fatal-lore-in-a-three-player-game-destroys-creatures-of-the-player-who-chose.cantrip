@@ -1,0 +1,66 @@
+# Fatal Lore in a three-player game: Bot1 names Bot3, who chooses the second mode. "That player" is Bot3, so Bot2's
+# Memnite is refused as a target, and so are three creatures of Bot3; its Drudge Skeletons, with a regeneration shield,
+# and Memnite are destroyed all the same, and Bot3 draws two of up to three cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Fatal Lore
+Island x4
+Swamp
+Island x6
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Black Lotus
+Mox Jet
+Memnite
+Drudge Skeletons
+Ornithopter
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Black)
+Bot3.Hand.Drudge Skeletons.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fatal Lore.Cast
+Bot1.ChoosePlayer(Bot3)
+Bot3.Modes(You destroy)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot3.Battlefield.Drudge Skeletons; Bot3.Battlefield.Memnite; Bot3.Battlefield.Ornithopter)
+Bot1.Target(Bot3.Battlefield.Drudge Skeletons; Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Drudge Skeletons.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot3.Number(4)
+Bot3.Number(2)
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot3.Battlefield = Mox Jet; Ornithopter
+Bot3.Graveyard.Drudge Skeletons.Power = 1
+Bot3.Hand.Count = 5
+Bot2.Battlefield = Memnite
+Bot2.Hand.Count = 7
