@@ -1,0 +1,50 @@
+# Bedlam: "Creatures can't block." (CR 509.1b). Bot1 casts Grizzly Bears on turn 1 (Mox Emerald and Forest) and Bedlam on turn 3
+# (Mountain, Mox Ruby, Forest and Mox Emerald). Bot2's Ornithopter may not block the Bears: the block is refused, so the Bears
+# deal their 2 damage to Bot2.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Mox Ruby
+Bedlam
+Mountain
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bedlam.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Ornithopter > Grizzly Bears)
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Bedlam.Types = Enchantment

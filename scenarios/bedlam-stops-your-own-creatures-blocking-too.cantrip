@@ -1,0 +1,53 @@
+# Bedlam: "Creatures can't block." applies to every creature, Bot1's own included (CR 509.1b). Bot1 casts Grizzly Bears on turn 1 and Bedlam
+# on turn 3 (Mountain, Mox Ruby, Forest and Mox Emerald). On turn 4 Bot2's Savannah Lions attacks Bot1: Bot1's Bears may not block it
+# (the refusal), so the Lions deal their 2 damage and Bot1 goes to 18.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Mox Ruby
+Bedlam
+Mountain
+Plains x14
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bedlam.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+! Bot1.Block(Grizzly Bears > Savannah Lions)
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Grizzly Bears.Types = Creature
+Bot1.Battlefield.Bedlam.Types = Enchantment
