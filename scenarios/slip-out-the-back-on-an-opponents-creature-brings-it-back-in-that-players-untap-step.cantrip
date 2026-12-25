@@ -1,0 +1,39 @@
+# Slip Out the Back targets any creature, not a land: on turn 3 Bot1 casts it on Bot2's Memnite (Bot2's Island is
+# refused), which is gone for Bot1's turn and phases in, one counter bigger, in the untap step of its own controller,
+# turn 4 (CR 702.26a, 502.1).
+
+[Bot1 Deck]
+Gleemox
+Slip Out the Back
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Slip Out the Back.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Slip Out the Back.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Memnite
+[T4 Bot2.Upkeep]
+
+[Expect]
+Turn = 4
+Bot2.PhasedOut.Count = 0
+Bot2.Battlefield.Memnite.Power = 2

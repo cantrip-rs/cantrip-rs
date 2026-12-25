@@ -1,0 +1,49 @@
+# Slip Out the Back: "Put a +1/+1 counter on target creature. It phases out." In response to Lightning Bolt, Bot1's
+# Memnite gets the counter and phases out; the Bolt's target doesn't exist and it does nothing (CR 608.2b, 702.26b). The
+# counter stays on the Memnite while it is phased out and after it phases in on turn 3 (CR 702.26d).
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Gleemox
+Slip Out the Back
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Slip Out the Back.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Memnite
+? Bot1.PhasedOut.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.PhasedOut.Memnite.Damage = 0
+[T3 Bot1.Upkeep]
+
+[Expect]
+Turn = 3
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Lightning Bolt
