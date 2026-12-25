@@ -2383,6 +2383,19 @@ pub fn you_cast_a_spell(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fire
     }
 }
 
+/// "Whenever you cast a kicked spell" (CR 702.33d, 603.2, 601.2i): a spell the ability's controller casts that was kicked, as it was
+/// cast (`kicker::spell_was_kicked`). Merfolk Falconer and Risen Riptide print it, and Bloodstone Goblin as "whenever you cast a
+/// spell, if that spell was kicked": what was kicked stays so, so there is nothing for that "if" to find changed as the ability
+/// resolves (CR 603.4).
+pub fn you_cast_a_kicked_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. } if *player == me.controller && crate::kicker::spell_was_kicked(q, *spell) => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+pub const YOU_CAST_A_KICKED_SPELL: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_a_kicked_spell);
+
 /// "Whenever you cast a historic spell" (CR 603.2, 601.2i, 700.6): a spell `me`'s controller casts - from any zone; a copy is
 /// not cast (CR 707.10) - that is historic as it is on the stack: legendary, an artifact or a Saga. One cast is one trigger,
 /// however many of the three it is (CR 603.2c). Jhoira, Weatherlight Captain and Glóin, Dwarf Emissary print it.
