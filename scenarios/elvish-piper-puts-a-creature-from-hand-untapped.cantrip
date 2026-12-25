@@ -1,0 +1,41 @@
+# Elvish Piper: "{G}, {T}: You may put a creature card from your hand onto the battlefield." Turn 1 Bot1 casts the Piper for
+# {3}{G} (three Moxen and the Forest). On turn 3 Bot1 pays {G} with the Forest and taps the Piper; Drover Grizzly from hand
+# enters untapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest
+Elvish Piper
+Drover Grizzly
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Piper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Elvish Piper.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Drover Grizzly)
+? Bot1.Battlefield.Drover Grizzly.Tapped = false
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Elvish Piper.Tapped = true
+Bot1.Battlefield.Drover Grizzly.Tapped = false
+Bot1.Battlefield.Count = 6
