@@ -1,0 +1,50 @@
+# Entering opens Pick-a-Beeble, for one +1/+1 counter. On turn 3 the visit rolls a 6 and Bot1 claims the prize (CR
+# 702.159b): it opens Drop Tower, for a second counter, and "whenever you claim the prize of an Attraction" destroys Bot2's
+# Island, any permanent being a legal target. Attacking opens Information Booth, for a third: Bot2 takes 5. It has deathtouch.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+The Most Dangerous Gamer
+Pick-a-Beeble
+Drop Tower
+Information Booth
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2; 6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Most Dangerous Gamer.Cast
+[T1 Bot1.Main2]
+? Bot1.Battlefield = Mox Jet; The Most Dangerous Gamer; Pick-a-Beeble
+? Bot1.Battlefield.The Most Dangerous Gamer.Counters.PlusOnePlusOne = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Island
+? Bot1.Battlefield.The Most Dangerous Gamer.Counters.PlusOnePlusOne = 2
+Bot1.Attack(The Most Dangerous Gamer > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Junkyard = Pick-a-Beeble
+Bot1.AttractionDeck = (absent)
+Bot1.Battlefield.The Most Dangerous Gamer.Power = 5
+Bot1.Battlefield.The Most Dangerous Gamer.Keywords = Deathtouch
+Bot2.Life = 15

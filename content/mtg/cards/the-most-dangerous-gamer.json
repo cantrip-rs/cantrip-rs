@@ -1,0 +1,11 @@
+{
+  "name": "The Most Dangerous Gamer",
+  "manaCost": "{2}{B}{G}",
+  "type": "Legendary Creature — Human Gamer Guest",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nWhenever The Most Dangerous Gamer enters or attacks, open an Attraction.\nWhenever you open an Attraction, put a +1/+1 counter on The Most Dangerous Gamer.\nWhenever you claim the prize of an Attraction, destroy target permanent.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
