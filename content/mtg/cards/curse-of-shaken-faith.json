@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Shaken Faith",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nWhenever enchanted player casts a spell other than the first spell they cast each turn or copies a spell, this Aura deals 2 damage to them."
+}

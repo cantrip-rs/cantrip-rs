@@ -1,0 +1,48 @@
+# Curse of Shaken Faith (CR 707.10): "or copies a spell" is not copying an ability. On turn 4 Bot2, the enchanted player, casts Elvish
+# Visionary, its first spell of the turn, and copies the draw trigger with Strionic Resonator: two cards drawn and no damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Curse of Shaken Faith
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Jet
+Strionic Resonator
+Elvish Visionary
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Strionic Resonator.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Curse of Shaken Faith.Cast(Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Visionary.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Strionic Resonator.Activate(Stack.Elvish Visionary)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 5

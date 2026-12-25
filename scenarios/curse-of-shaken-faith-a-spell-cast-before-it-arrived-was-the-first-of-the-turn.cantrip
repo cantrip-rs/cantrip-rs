@@ -1,0 +1,40 @@
+# Curse of Shaken Faith (CR 603.2, 601.2i): "the first spell they cast each turn" may have been cast before the Curse was attached. On
+# turn 3 Bot2 casts Dark Ritual in response to the Curse, which deals nothing; once the Curse has resolved, Bot2's second Dark Ritual
+# that turn is another spell than the first and deals 2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Curse of Shaken Faith
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Dark Ritual
+Dark Ritual
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Curse of Shaken Faith.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Hand.Dark Ritual.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
