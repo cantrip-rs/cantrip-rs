@@ -1,0 +1,8 @@
+{
+  "name": "Disciple of Phenax",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature enters, target player reveals a number of cards from their hand equal to your devotion to black. You choose one of them. That player discards that card. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)"
+}

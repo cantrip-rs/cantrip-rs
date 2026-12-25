@@ -1,0 +1,51 @@
+# Sleight of Mind on the Disciple of Phenax spell changes its "black" to "red" (CR 612.2), and it enters with that text (CR 400.7a). A mana
+# symbol is not a color word, so the Disciple itself adds nothing: Raging Goblin's {R} is devotion one, and Bot2 reveals one card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Raging Goblin
+Disciple of Phenax
+Sleight of Mind
+Swamp x20
+
+[Bot2 Deck]
+Shock
+Plains
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Disciple of Phenax.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Disciple of Phenax)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Shock; Plains)
+Bot2.Choose(Plains)
+Bot1.Choose(Plains)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot2.Revealed = Plains
+Bot2.Graveyard = Plains

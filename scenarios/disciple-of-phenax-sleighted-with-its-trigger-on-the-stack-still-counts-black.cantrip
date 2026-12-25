@@ -1,0 +1,43 @@
+# Sleight of Mind changes "black" to "red" on the Disciple of Phenax permanent while its ability is on the stack. The ability is an object of
+# its own and keeps its words (CR 113.7a): devotion to black is two, so Bot2 reveals two cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Disciple of Phenax
+Sleight of Mind
+Swamp x20
+
+[Bot2 Deck]
+Shock
+Plains
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Disciple of Phenax.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Disciple of Phenax)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock; Plains)
+Bot1.Choose(Shock)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot2.Revealed = Shock; Plains
+Bot2.Graveyard = Shock

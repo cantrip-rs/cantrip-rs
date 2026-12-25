@@ -1,0 +1,44 @@
+# With "black" changed to "red" and no red mana symbol among Bot1's permanents, devotion is zero (CR 700.5): Bot2 reveals no card, nobody
+# is asked anything, and nothing is discarded.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Disciple of Phenax
+Sleight of Mind
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Shock
+Plains
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Disciple of Phenax.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Disciple of Phenax)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Swamp.Play
+
+[Expect]
+Turn = 1
+Step = Main1
+Bot2.Revealed = (absent)
+Bot2.Hand.Count = 7
