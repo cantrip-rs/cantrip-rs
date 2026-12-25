@@ -1,0 +1,61 @@
+# Stoic Rebuttal (printed {1}{U}{U}) under Lodestone Golem's {1} tax costs {2}{U}{U}; metalcraft (Bot2's three Memnites) takes off one,
+# so it costs {1}{U}{U}, three mana. Bot2 has two Islands on T5 and is refused one mana short. A reduction of two would leave {U}{U}.
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Lodestone Golem
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island
+Island
+Memnite
+Memnite
+Memnite
+Stoic Rebuttal
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lodestone Golem.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+? Stack = Sol Ring
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Stoic Rebuttal.Cast(Sol Ring; Mana: short)
+? Stack = Sol Ring
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield = Island; Island; Memnite; Memnite; Memnite

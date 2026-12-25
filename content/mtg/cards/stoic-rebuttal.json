@@ -1,0 +1,6 @@
+{
+  "name": "Stoic Rebuttal",
+  "manaCost": "{1}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Metalcraft — This spell costs {1} less to cast if you control three or more artifacts.\nCounter target spell."
+}
