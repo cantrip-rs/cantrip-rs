@@ -1,0 +1,55 @@
+# "This spell costs {2} less to cast if you control a Wolf or Werewolf." (CR 601.2f). On turn 3 Bot1 has {G}{G}{G}{G}:
+# with Memnite of its own and Bot2's Fearless Pup on the battlefield {5}{G} can't be paid. Bot1 casts two Fearless Pups
+# of its own: the Outcast costs {3}{G}, all four mana, and not {1}{G} for the two of them.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mountain
+Fearless Pup x2
+Wolfkin Outcast
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Fearless Pup
+Island x24
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Fearless Pup.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Wolfkin Outcast.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}{G}{G}{G}
+Bot1.Hand.Wolfkin Outcast.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Wolfkin Outcast.Power = 5
+Bot1.Battlefield.Wolfkin Outcast.Toughness = 4
+Bot1.Battlefield.Wolfkin Outcast.Keywords = Daybound

@@ -1,0 +1,45 @@
+# Wolfkin Outcast cast at night costs {2} less too, and enters as Wedding Crasher (the rulings: CR 601.2f, 702.145b).
+# Bot1's Harvesttide Infiltrator, a Werewolf and no Wolf, is on the battlefield; Bot2 casts nothing on turn 2, so turn 3
+# is night. {R}{R}{R}{R} is the right amount without the green, and is refused; with a {G} more, four of the five mana
+# are paid.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Harvesttide Infiltrator
+Black Lotus
+Forest
+Wolfkin Outcast
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Harvesttide Infiltrator.Cast
+[T3 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Wolfkin Outcast.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wolfkin Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Mana = {R}
+Bot1.Battlefield.Wedding Crasher.Transformed = true
+Bot1.Battlefield.Wedding Crasher.Power = 6
+Bot1.Battlefield.Wedding Crasher.Toughness = 5
