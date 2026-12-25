@@ -1,0 +1,98 @@
+# Browser
+# Liesa, Shroud of Dusk: "Rather than pay {2} for each previous time you've cast this spell from the command zone this
+# game, pay 2 life that many times" (CR 903.8). The first cast costs {2}{W}{W}{B}; the second the same mana and 2 life,
+# as the menu row says; the third the same mana and 4 life. Bot2's two Swords to Plowshares exile Liesa in between, each
+# giving Bot1 5 life and costing Bot2 2 life by Liesa's last ability.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Sol Ring
+Plains
+Swamp
+Plains x19
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Swords to Plowshares
+Island x4
+Plains x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Command.Liesa, Shroud of Dusk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Liesa, Shroud of Dusk)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Command = Liesa, Shroud of Dusk
+? Bot1.Life = 45
+? Bot2.Life = 38
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Command.Liesa, Shroud of Dusk.Cast
+? Client.Bot1.Menu = Cast Liesa, Shroud of Dusk — costs {2}{W}{W}{B} and 2 life
+? Bot1.Mana =
+? Bot1.Life = 43
+? Bot1.Commander.Liesa, Shroud of Dusk.CastCount = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Liesa, Shroud of Dusk)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Command = Liesa, Shroud of Dusk
+? Bot1.Life = 48
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Command.Liesa, Shroud of Dusk.Cast
+? Bot1.Mana =
+? Bot1.Life = 44
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 44
+Bot2.Life = 36
+Bot1.Battlefield.Liesa, Shroud of Dusk.Power = 5
