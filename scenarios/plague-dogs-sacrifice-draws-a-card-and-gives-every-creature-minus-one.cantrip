@@ -1,0 +1,56 @@
+# Plague Dogs (3/3): "{2}, Sacrifice this creature: Draw a card." With only one mana on turn 1 Bot1 cannot activate it. On turn 3
+# it pays {2} with two Swamps: it draws a card, and the Dogs' death trigger gives all creatures -1/-1, which kills Bot1's Memnite
+# and leaves Bot2's Aegis Turtle (0/5) a -1/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Plague Dogs
+Memnite
+Swamp x14
+
+[Bot2 Deck]
+Aegis Turtle
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plague Dogs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Plague Dogs.Activate(Mana: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plague Dogs.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Aegis Turtle.Power = -1
+? Bot2.Battlefield.Aegis Turtle.Toughness = 4
+? Bot1.Hand.Count = 2
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Swamp; Swamp
+Bot2.Life = 20
+Bot2.Battlefield = Aegis Turtle; Island
