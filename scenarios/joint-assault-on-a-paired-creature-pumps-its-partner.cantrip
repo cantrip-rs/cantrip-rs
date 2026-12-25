@@ -1,0 +1,48 @@
+# Joint Assault {G}: target creature gets +2/+2, and if it is paired with a creature that creature also gets +2/+2 (CR 702.95). Memnite
+# pairs with Hanweir Lancer through soulbond, so Lancer becomes 4/4 and Memnite 3/3.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Mox Pearl
+Hanweir Lancer
+Memnite
+Joint Assault
+Forest x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hanweir Lancer.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Hand.Joint Assault.Cast(Bot1.Battlefield.Hanweir Lancer)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+
+[Expect]
+Bot1.Battlefield.Hanweir Lancer.Power = 4
+Bot1.Battlefield.Hanweir Lancer.Toughness = 4
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3

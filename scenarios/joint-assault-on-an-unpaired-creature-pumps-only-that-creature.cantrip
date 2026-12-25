@@ -1,0 +1,41 @@
+# Joint Assault {G} on Hanweir Lancer with no soulbond partner: it gets +2/+2 alone (2/2 to 4/4), and the second sentence has nothing to
+# pump because it is not paired (CR 702.95).
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Mox Pearl
+Hanweir Lancer
+Memnite
+Joint Assault
+Forest x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hanweir Lancer.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Joint Assault.Cast(Bot1.Battlefield.Hanweir Lancer)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hanweir Lancer.Power = 4
+
+[Expect]
+Bot1.Battlefield.Hanweir Lancer.Toughness = 4
