@@ -1,0 +1,6 @@
+{
+  "name": "King Harald's Revenge",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Until end of turn, target creature gets +1/+1 for each creature you control and gains trample. It must be blocked this turn if able."
+}

@@ -1,0 +1,54 @@
+# King Harald's Revenge, {2}{G}: Target creature gets +1/+1 for each creature you control, gains trample, and must be blocked this turn if able. Bot1
+# controls three creatures (Memnite, Llanowar Elves and Ornithopter), so the Memnite becomes a 4/4 with trample. Bot2's only creature, Phyrexian Walker (0/3),
+# must block it (no block is refused); the Walker takes three of the four, dies, and the one that tramples over takes Bot2 to 19.
+# Forest pays the G, Mox Jet and Mox Ruby the generic; Mox Emerald's G paid for Llanowar Elves on turn 1.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Memnite
+Llanowar Elves
+Ornithopter
+King Harald's Revenge
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.King Harald's Revenge.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Phyrexian Walker
