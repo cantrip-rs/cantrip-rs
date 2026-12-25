@@ -1,0 +1,8 @@
+{
+  "name": "Auriok Transfixer",
+  "manaCost": "{W}",
+  "type": "Creature — Human Scout",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, {T}: Tap target artifact."
+}
