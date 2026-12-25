@@ -1,0 +1,61 @@
+# Rampant Elephant ({3}{W}, 2/2) is cast on turn 3 with Black Lotus's white and a Plains. On turn 5 its ability "{G}: Target creature
+# blocks this creature this turn if able", paid with a Forest, names Bot2's Grizzly Bears, which must block the attacking Elephant
+# (`! Bot2.Block(Count: 0)` refuses declining). Both 2/2s die.
+
+[Bot1 Deck]
+Black Lotus
+Rampant Elephant
+Plains
+Plains
+Forest
+Forest
+Forest
+Forest x10
+Plains x6
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rampant Elephant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Rampant Elephant.Activate(Ability: blocks this creature this turn; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Rampant Elephant > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Grizzly Bears > Rampant Elephant)
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard.Count = 2
