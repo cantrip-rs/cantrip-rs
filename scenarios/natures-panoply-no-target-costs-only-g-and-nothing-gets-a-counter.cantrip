@@ -1,0 +1,37 @@
+# Choosing no targets (any number, CR 115.6) leaves Nature's Panoply at its base cost {G}: one Forest pays it, and Memnite
+# stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Forest
+Memnite
+Ornithopter
+Nature's Panoply
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Nature's Panoply.Cast
+Bot1.Target()
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Nature's Panoply
