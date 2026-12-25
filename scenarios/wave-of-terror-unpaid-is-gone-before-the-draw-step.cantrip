@@ -1,0 +1,35 @@
+# Bot1 doesn't pay for Wave of Terror on T3: it is sacrificed in the upkeep, and Raging Goblin lives through the draw step.
+
+[Bot1 Deck]
+Wave of Terror
+Gleemox x3
+Island x3
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Raging Goblin
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Wave of Terror.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Raging Goblin.Tapped = false
+Bot1.Graveyard = Wave of Terror

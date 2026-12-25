@@ -1,0 +1,67 @@
+# Wave of Terror with one age counter destroys Raging Goblin (mana value 1) in Bot1's draw step, not Memnite (0) nor Drudge
+# Skeletons (2); with two it destroys the Skeletons, which can't be regenerated.
+
+[Bot1 Deck]
+Wave of Terror
+Gleemox x3
+Island x3
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Raging Goblin
+Drudge Skeletons
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Wave of Terror.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.PayCost
+[T3 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Raging Goblin
+? Bot2.Battlefield.Drudge Skeletons.Tapped = false
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.PayCost
+[T5 Bot1.Draw]
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Drudge Skeletons; Raging Goblin
+Bot2.Battlefield.Memnite.Tapped = false
