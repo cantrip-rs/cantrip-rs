@@ -1,0 +1,72 @@
+# Finest Hour: exalted (CR 702.83a) and "whenever a creature you control attacks alone, if it's the first combat phase of the turn".
+# Bot2's lone Firebrand on turn 2 gets nothing from it. On turn 5 Memnite and Ornithopter attack together: neither ability triggers.
+# On turn 7 Memnite attacks alone: both trigger, it untaps and hits for 2, and in the additional combat only exalted triggers: 3 more,
+# and no third combat phase.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Finest Hour
+Memnite
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Mountain
+Fanatical Firebrand
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Finest Hour.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Fanatical Firebrand.Cast
+Bot2.Attack(Fanatical Firebrand)
+? Stack.Count = 0
+Bot1.Block()
+[T3 Bot1.Main1]
+? Bot1.Life = 19
+? Bot2.Battlefield.Fanatical Firebrand.Tapped = true
+Bot1.Hand.Ornithopter.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite; Ornithopter)
+? Stack.Count = 0
+[T5 Bot1.EndCombat]
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+? Bot2.Life = 19
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+Bot1.Triggers(Finest Hour; Finest Hour)
+? Stack.Count = 2
+Bot1.Attack(Memnite)
+? Bot2.Life = 17
+? Stack.Count = 1
+[T7 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Turn = 7
+Bot2.Life = 14
+Bot1.Battlefield.Memnite.Tapped = true
