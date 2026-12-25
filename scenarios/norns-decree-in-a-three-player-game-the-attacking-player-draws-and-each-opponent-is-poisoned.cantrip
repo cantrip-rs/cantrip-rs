@@ -1,0 +1,56 @@
+# Norn's Decree with three players. On turn 5 Bot2's Memnite deals combat damage to Bot1, and Bot2 gets a poison counter. On turn 6 Bot3
+# attacks poisoned Bot2 with one Memnite and unpoisoned Bot1 with the other: "one or more players being attacked are poisoned", so the
+# attacking player, Bot3, draws one card; Bot1, who controls the enchantment, draws none. The damage to Bot1 then poisons Bot3, not
+# Bot2 again. Bot1's 5 cards are its 7, less the 4 it cast, and the draws of turns 1 and 4.
+
+[Bot1 Deck]
+Gleemox x3
+Norn's Decree
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Bot3 Deck]
+Memnite x2
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Norn's Decree.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 0
+[T5 Bot2.Main2]
+? Bot2.Poison = 1
+? Bot3.Poison = 0
+[T6 Bot3.DeclareAttackers]
+? Bot3.Hand.Count = 7
+Bot3.Attack(Memnite#1 > Bot1; Memnite#2 > Bot2)
+? Stack.Count = 1
+[T6 Bot3.Main2]
+
+
+[Expect]
+Turn = 6
+Bot3.Hand.Count = 8
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 7
+Bot2.Poison = 1
+Bot3.Poison = 1
+Bot1.Poison = 0
+Bot1.Life = 18
+Bot2.Life = 19
