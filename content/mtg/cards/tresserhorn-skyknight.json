@@ -1,0 +1,11 @@
+{
+  "name": "Tresserhorn Skyknight",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Zombie Knight",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Flying\nPrevent all damage that would be dealt to this creature by creatures with first strike.",
+  "keywords": [
+    "Flying"
+  ]
+}

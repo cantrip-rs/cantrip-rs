@@ -1,0 +1,49 @@
+# Tresserhorn Skyknight: "all damage", not only combat damage (its ruling). Prodigal Pyromancer deals it 1 on turn 4. Given first
+# strike by Lance, its 1 damage on turn 6 is prevented.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Tresserhorn Skyknight
+Swamp x20
+[Bot2 Deck]
+Black Lotus
+Prodigal Pyromancer
+Lance
+Plains x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tresserhorn Skyknight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Prodigal Pyromancer.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Pyromancer.Activate(Bot1.Battlefield.Tresserhorn Skyknight)
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+? Bot1.Battlefield.Tresserhorn Skyknight.Damage = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Lance.Cast(Bot2.Battlefield.Prodigal Pyromancer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Prodigal Pyromancer.Activate(Bot1.Battlefield.Tresserhorn Skyknight)
+Bot2.Pass
+Bot1.Pass
+? Turn = 6
+? Stack.Count = 0
+? Bot2.Battlefield.Prodigal Pyromancer.Tapped = true
+[Expect]
+Bot1.Battlefield.Tresserhorn Skyknight.Damage = 0

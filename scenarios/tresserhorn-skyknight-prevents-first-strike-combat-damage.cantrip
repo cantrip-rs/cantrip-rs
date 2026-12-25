@@ -1,0 +1,57 @@
+# Tresserhorn Skyknight: "Prevent all damage that would be dealt to this creature by creatures with first strike" (CR 615.1). Bot2's Benalish Knight
+# (2/2 first strike, white, so Tresserhorn can block it) deals its 2 first-strike damage to Tresserhorn, all prevented; Tresserhorn then deals its
+# 5 regular damage and kills the Knight.
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Tresserhorn Skyknight
+Swamp x20
+[Bot2 Deck]
+Plains
+Plains
+Benalish Knight
+Plains x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Tresserhorn Skyknight.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Plains#3.Activate
+Bot2.Hand.Benalish Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Benalish Knight > Bot1)
+Bot1.Block(Tresserhorn Skyknight > Benalish Knight)
+[T8 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Tresserhorn Skyknight.Damage = 0
+Bot2.Graveyard = Benalish Knight

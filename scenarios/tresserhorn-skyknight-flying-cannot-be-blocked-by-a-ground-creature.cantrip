@@ -1,0 +1,52 @@
+# Tresserhorn Skyknight has flying (CR 702.9b). Bot2's Benalish Knight has neither flying nor reach, so it cannot block the 5/3 flyer and
+# the Block is refused. The 5 unblocked damage goes through: 20 -> 15.
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Tresserhorn Skyknight
+Swamp x20
+[Bot2 Deck]
+Plains
+Plains
+Benalish Knight
+Plains x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Tresserhorn Skyknight.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Plains#3.Activate
+Bot2.Hand.Benalish Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Tresserhorn Skyknight > Bot2)
+! Bot2.Block(Benalish Knight > Tresserhorn Skyknight)
+[T7 Bot1.Main2]
+[Expect]
+Bot2.Life = 15
