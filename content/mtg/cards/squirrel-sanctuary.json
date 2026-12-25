@@ -1,0 +1,6 @@
+{
+  "name": "Squirrel Sanctuary",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, create a 1/1 green Squirrel creature token.\nWhenever a nontoken creature you control dies, you may pay {1}. If you do, return this enchantment to its owner's hand."
+}

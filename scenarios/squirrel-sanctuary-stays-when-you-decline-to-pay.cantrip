@@ -1,0 +1,35 @@
+# Squirrel Sanctuary: "you may pay {1}" is a choice (CR 118.12). Bot1 declines, Bot1's Ornithopter still dies to Bot2's
+# Lightning Bolt on turn 2, and the enchantment stays on the battlefield.
+[Bot1 Deck]
+Mox Emerald
+Squirrel Sanctuary
+Ornithopter
+Forest x24
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Squirrel Sanctuary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Forest; Squirrel Sanctuary; Squirrel Token
+Bot1.Graveyard = Ornithopter
