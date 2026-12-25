@@ -1,0 +1,47 @@
+# Gloom Surgeon: "If combat damage would be dealt to this creature, prevent that damage and exile that many cards from the top of your library"
+# (CR 615.1, 615.5). Bot2's Goblin Piker (2 power) is blocked by Gloom Surgeon, so its 2 combat damage is prevented and 2 cards leave the top of
+# Bot1's library (23 cards, 7 in hand, draws on T3 and T5: 14 left; minus the 2 exiled: 12). The Surgeon survives, the Piker dies to its 2 damage.
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Gloom Surgeon
+Swamp x20
+[Bot2 Deck]
+Mountain
+Mountain
+Goblin Piker
+Mountain x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gloom Surgeon.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker > Bot1)
+Bot1.Block(Gloom Surgeon > Goblin Piker)
+[T6 Bot2.Main2]
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Gloom Surgeon.Damage = 0
+Bot1.Library.Count = 12
+Bot2.Graveyard = Goblin Piker
