@@ -1,0 +1,56 @@
+# Unite the Coalition: "You may choose the same mode more than once." Four modes and six are refused. The damage mode
+# five times (CR 700.2d), three times at Bot2 and twice at Bot2's Phyrexian Walker, each with its own target (CR
+# 115.3): Bot2 loses 6 life and the 0/3 Walker, dealt 4, dies.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Unite the Coalition
+Island x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Unite the Coalition.Cast
+! Bot1.Modes(4; 4; 4; 4)
+! Bot1.Modes(4; 4; 4; 4; 4; 4)
+Bot1.Modes(4; 4; 4; 4; 4)
+Bot1.Target(Bot2)
+Bot1.Target(Phyrexian Walker)
+Bot1.Target(Bot2)
+Bot1.Target(Phyrexian Walker)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 14
+Bot2.Graveyard = Phyrexian Walker

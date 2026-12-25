@@ -1,0 +1,37 @@
+# Unite the Coalition costs {2}{W}{U}{B}{R}{G}: seven mana with no green among it doesn't pay it (CR 601.2h).
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Unite the Coalition
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Unite the Coalition.Cast(Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Unite the Coalition
