@@ -1,0 +1,23 @@
+# With one card there is no other to put back.
+
+[Bot1 Deck]
+Black Lotus
+Write into Being
+Island x5
+Lightning Bolt
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Write into Being.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield..FaceDownName = Lightning Bolt
+Bot1.Library.Count = 0

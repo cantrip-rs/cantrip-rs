@@ -1,0 +1,28 @@
+# The other card stays on top, where Bot2 can't see it.
+
+[Bot1 Deck]
+Black Lotus
+Write into Being
+Island x5
+Lightning Bolt
+Llanowar Elves
+Shock
+Island x3
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Write into Being.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Accept
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield..FaceDownName = Lightning Bolt
+Bot1.Library = Llanowar Elves; Shock; Island; Island; Island
