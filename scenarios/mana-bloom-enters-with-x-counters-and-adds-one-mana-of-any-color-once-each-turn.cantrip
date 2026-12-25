@@ -1,0 +1,39 @@
+# Mana Bloom cast with X = 2 enters with two charge counters (CR 107.3m). Removing one adds one mana of any color, once each
+# turn: a second time on turn 1 is refused though a counter is left, and on turn 2, another turn, it is allowed. In turn 3's
+# upkeep it has no counter and goes back to Bot1's hand.
+
+[Bot1 Deck]
+Mox Emerald x3
+Mana Bloom
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Mana Bloom.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mana Bloom.Counters.Charge = 2
+Bot1.Battlefield.Mana Bloom.Activate(Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Mana Bloom.Counters.Charge = 1
+! Bot1.Battlefield.Mana Bloom.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mana Bloom.Activate(Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Mana Bloom.Counters.Charge = (absent)
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Emerald; Mox Emerald
+Bot1.Hand = Island; Island; Island; Mana Bloom; Island
