@@ -1,0 +1,11 @@
+{
+  "name": "Haradrim Spearmaster",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Reach\nAt the beginning of combat on your turn, another target creature you control gets +1/+0 until end of turn.",
+  "keywords": [
+    "Reach"
+  ]
+}
