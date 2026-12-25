@@ -1,0 +1,64 @@
+# Thoughtweft Trio ({2}{W}{W}, 5/5, first strike, vigilance) champions a Kithkin (CR 702.72a): Bot1 exiles Kinsbaile Skirmisher.
+# On T3 the Trio attacks Bot2, who has no creature, and deals 5 (20 to 15). Vigilance (CR 702.20b) means it does not tap to
+# attack, so it stays untapped and can block on Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Kinsbaile Skirmisher
+Ballyrush Banneret
+Thoughtweft Trio
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kinsbaile Skirmisher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ballyrush Banneret.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Thoughtweft Trio.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Thoughtweft Trio)
+Bot1.Choose(Kinsbaile Skirmisher)
+? Exile = Kinsbaile Skirmisher
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thoughtweft Trio > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Exile = Kinsbaile Skirmisher
+Bot2.Life = 15
+Bot1.Battlefield.Thoughtweft Trio.Tapped = false

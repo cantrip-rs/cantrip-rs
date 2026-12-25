@@ -1,0 +1,62 @@
+# Thoughtweft Trio ({2}{W}{W}, 5/5, first strike) champions Kinsbaile Skirmisher (CR 702.72a). On T4 Bot2 attacks with two Memnites
+# in one declaration, and the Trio blocks both in one block declaration, since it "can block any number of creatures". First strike
+# kills each Memnite before it deals damage: Bot1 stays at 20 and the Trio has no damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Kinsbaile Skirmisher
+Thoughtweft Trio
+Island x13
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kinsbaile Skirmisher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Thoughtweft Trio.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Mox Pearl)
+! Bot1.Choose(Thoughtweft Trio)
+Bot1.Choose(Kinsbaile Skirmisher)
+? Exile = Kinsbaile Skirmisher
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot1.Block(Thoughtweft Trio > Bot2.Battlefield.Memnite#1; Thoughtweft Trio > Bot2.Battlefield.Memnite#2)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Exile = Kinsbaile Skirmisher
+Bot1.Life = 20
+Bot1.Battlefield.Thoughtweft Trio.Damage = 0

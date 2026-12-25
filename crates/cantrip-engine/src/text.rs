@@ -433,6 +433,7 @@ mod tests {
             "Test of Identity | \u{2022} I Am Klingon | label",
             "The Unbeatable Squirrel Girl | Do You Like Squirrels? | label",
             "The Unbeatable Squirrel Girl | I LOVE Squirrels! | label",
+            "Thoughtweft Trio | Champion a Kithkin | rules text",
             "Thunder Magic | {0} | rules text",
             "Thunder Magic | {3} | rules text",
             "Thunder Magic | {5}{R} | rules text",
