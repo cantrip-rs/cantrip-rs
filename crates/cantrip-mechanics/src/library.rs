@@ -2312,7 +2312,7 @@ static EXILE_TOP: pay::PayRule = pay::PayRule {
 };
 
 /// "Exile the top card of your library" or "Exile the top `n` cards of your library" as a cost (CR 118.3, 601.2h), joined to the
-/// rest of it with `Cost::and`. Royal Herbalist and Storm Elemental print it.
+/// rest of it with `Cost::and`. Royal Herbalist, Storm Elemental and Phyrexian Devourer print it.
 pub const fn exile_top_cost(n: u32) -> Cost {
     Cost { parts: pay::PayParts::of(pay::PayPart::new(&EXILE_TOP, n)), ..Cost::NONE }
 }
