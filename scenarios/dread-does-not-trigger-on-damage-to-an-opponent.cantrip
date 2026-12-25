@@ -1,0 +1,65 @@
+# Bot1's Zombie Cannibal (cast turn 1) attacks Bot2 on turn 7 while Dread is on Bot1's battlefield. Dread only reacts to damage dealt to
+# its controller, so Bot2 takes 1 (20 -> 19), nothing is destroyed, and the Cannibal stays on the battlefield with power 1.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Zombie Cannibal
+Dread
+Swamp x17
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Zombie Cannibal.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Dread.Cast
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Zombie Cannibal > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Zombie Cannibal.Power = 1
+Bot1.Battlefield.Dread.Power = 6
