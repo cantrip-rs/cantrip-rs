@@ -1,0 +1,62 @@
+# Ghost of Ramirez DePietro ({2}{U}, 2/3) is cast on turn 1 with Black Lotus's blue, which sacrifices the Lotus into Bot1's graveyard. On turn 5,
+# Hymn to Tourach makes Bot2 discard two Forests (the only cards in Bot2's hand, so the choice is unambiguous). Ghost attacks Bot2 unblocked
+# (20 to 18), and its trigger offers the discarded Forests but not Bot1's Black Lotus, which was not discarded or put there from a library this turn.
+# Bot1 refuses to target its Black Lotus (refused), then targets a Forest discarded this turn; Bot2 is left with 1 card in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Ghost of Ramirez DePietro
+Hymn to Tourach
+Island
+Swamp
+Swamp
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ghost of Ramirez DePietro.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hymn to Tourach.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Ghost of Ramirez DePietro > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot2.Graveyard.Forest)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard.Count = 2
