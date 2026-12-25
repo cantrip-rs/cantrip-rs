@@ -1,0 +1,48 @@
+# Squee, the Immortal {1}{R}{R}: Legendary Creature — Goblin 2/1. You may cast this card from your graveyard or from exile. Shows: Bolt
+# kills Squee on turn 2 and it goes to its owner's graveyard; on turn 3 Bot1 casts it from the graveyard for its full cost
+# {1}{R}{R} (CR 113.6e, 601.3). Turn 1: Mountain, Mox Ruby (R) and Mox Jet (B) pay the three.
+
+[Bot1 Deck]
+Squee, the Immortal
+Mox Ruby
+Mox Jet
+Mountain
+Mountain
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Squee, the Immortal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Squee, the Immortal)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Squee, the Immortal
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Squee, the Immortal.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Squee, the Immortal.Power = 2
+Bot1.Graveyard.Count = 0
