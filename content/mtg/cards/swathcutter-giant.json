@@ -1,0 +1,11 @@
+{
+  "name": "Swathcutter Giant",
+  "manaCost": "{4}{R}{W}",
+  "type": "Creature — Giant Soldier",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Vigilance\nWhenever this creature attacks, it deals 1 damage to each creature defending player controls.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
