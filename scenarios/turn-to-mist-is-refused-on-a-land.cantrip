@@ -1,0 +1,40 @@
+# Turn to Mist: "Exile target creature." A land is not a legal target, so the cast is refused and the Plains stays on the battlefield and
+# Turn to Mist stays in hand. Bot1 has a creature of its own (Thraben Inspector) that is not chosen: the refusal is about the land.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Thraben Inspector
+Turn to Mist
+Island
+Island
+Ephemerate
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Turn to Mist.Cast(Plains)
+? Bot1.Hand = Ephemerate; Island; Plains; Plains; Turn to Mist
+[T5 Bot1.Main2]
+? Exile.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Hand = Ephemerate; Island; Plains; Plains; Turn to Mist
+Bot1.Battlefield.Thraben Inspector.Tapped = false

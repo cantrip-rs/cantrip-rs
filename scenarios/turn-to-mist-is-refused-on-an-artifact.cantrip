@@ -1,0 +1,32 @@
+# Turn to Mist targets a creature. With the mana in the pool it is refused on Bot1's Mox Pearl, an artifact that is no
+# creature, and accepted on its Memnite, exiled until the end step.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Turn to Mist
+Memnite
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Turn to Mist.Cast(Mox Pearl)
+Bot1.Hand.Turn to Mist.Cast(Memnite)
+[T1 Bot1.Main2]
+? Exile = Memnite
+[T2 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot1.Battlefield = Plains; Memnite; Mox Pearl
+Bot1.Graveyard = Turn to Mist; Black Lotus
