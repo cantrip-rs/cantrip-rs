@@ -1,0 +1,42 @@
+# Fallaji Wayfarer: spells "you cast". Bot1 has the Wayfarer. On turn 2 Bot2 controls a Llanowar Elves and has {W}: its Watchwolf
+# ({G}{W}) can't be cast with the summoning-sick Elves convoked for {G}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Fallaji Wayfarer
+Llanowar Elves
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Llanowar Elves
+Watchwolf
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Fallaji Wayfarer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+! Bot2.Hand.Watchwolf.Cast(Convoke: Llanowar Elves; Mana: short)
+
+[Expect]
+Turn = 2
+Bot2.Hand.Count = 5

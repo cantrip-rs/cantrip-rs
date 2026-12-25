@@ -1,0 +1,39 @@
+# Fallaji Wayfarer: "Fallaji Wayfarer is all colors" (CR 604.3) and "Multicolored spells you cast have convoke" (CR 702.51a).
+# Turn 1 Bot1 casts the Wayfarer and Llanowar Elves, then Watchwolf ({G}{W}) with no mana: the Elves pay {G} and the Wayfarer,
+# which is white too, {W}. Grizzly Bears ({1}{G}) is one color and has no convoke.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Fallaji Wayfarer
+Llanowar Elves
+Watchwolf
+Grizzly Bears
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Fallaji Wayfarer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Fallaji Wayfarer.Colors = Black; Blue; Green; Red; White
+! Bot1.Hand.Grizzly Bears.Cast(Convoke: Fallaji Wayfarer, Llanowar Elves; Mana: short)
+Bot1.Hand.Watchwolf.Cast(Convoke: Fallaji Wayfarer, Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Watchwolf.Power = 3
+Bot1.Battlefield.Fallaji Wayfarer.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Tapped = true
