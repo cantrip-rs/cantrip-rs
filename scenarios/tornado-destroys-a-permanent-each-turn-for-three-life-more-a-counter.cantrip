@@ -1,0 +1,74 @@
+# Tornado destroys Bot2's Plains for {2}{G} and no life, then has a velocity counter; it can't be activated again that turn, and
+# the next activation costs 3 life.
+
+[Bot1 Deck]
+Tornado
+Gleemox x5
+Mountain
+Forest x3
+Island x20
+
+[Bot2 Deck]
+Plains
+Memnite
+Gleemox
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Tornado.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Tornado.Activate(Bot2.Battlefield.Plains)
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Plains
+? Bot1.Battlefield.Tornado.Counters.Velocity = 1
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Battlefield.Tornado.Activate(Bot2.Battlefield.Memnite)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Tornado.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite; Plains
+Bot2.Battlefield = Gleemox
+Bot1.Battlefield.Tornado.Counters.Velocity = 2
+Bot1.Life = 17
