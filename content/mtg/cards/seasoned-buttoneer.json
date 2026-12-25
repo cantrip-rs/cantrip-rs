@@ -1,0 +1,8 @@
+{
+  "name": "Seasoned Buttoneer",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Vedalken Employee",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, open an Attraction. (Put the top card of your Attraction deck onto the battlefield.)"
+}
