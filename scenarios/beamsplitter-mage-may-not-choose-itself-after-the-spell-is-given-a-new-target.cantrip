@@ -1,0 +1,62 @@
+# Beamsplitter Mage: "one of those creatures" is one other than the Mage. With the trigger on the stack Bot2's Redirect moves
+# Giant Growth from the Mage to Bot2's Memnite (CR 115.7d); Bot1 may choose Ornithopter or its own Memnite for the copy, and not
+# the Mage, though the spell no longer targets it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Beamsplitter Mage
+Memnite
+Ornithopter
+Mox Emerald
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Mox Sapphire
+Redirect
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Beamsplitter Mage.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Beamsplitter Mage)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Redirect.Cast(Stack.Giant Growth)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Beamsplitter Mage)
+Bot1.Target(Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Beamsplitter Mage.Power = 2
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot2.Battlefield.Memnite.Power = 4
