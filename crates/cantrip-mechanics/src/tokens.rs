@@ -902,7 +902,7 @@ pub fn is_incubator_token(q: &dyn Query, id: ObjectId) -> bool {
 }
 
 /// "Target Incubator token you control" (CR 115.1): `is_incubator_token` on the battlefield, under the ability's controller.
-/// Elvish Vatkeeper and Progenitor Exarch print it.
+/// Elvish Vatkeeper, Progenitor Exarch and Attentive Skywarden print it.
 fn incubator_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if crate::targets::permanent(q, id) && q.controller(id) == asker.controller && is_incubator_token(q, id))
 }
@@ -911,7 +911,7 @@ pub const INCUBATOR_YOU_CONTROL: TargetSpec = target(incubator_you_control_filte
 
 /// "Transform target Incubator token you control" (CR 701.27a): the target, if it is still a legal target as this resolves
 /// (CR 608.2b), transforms. Nothing when it has left or has already transformed; the Incubator that is not there is no
-/// Phyrexian to make.
+/// Phyrexian to make. Attentive Skywarden prints it of up to one.
 pub fn transform_target_incubator(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(incubator) = crate::targets::object(g, item, 0) else { return Ok(()) };
     g.transform_by(incubator, item)
