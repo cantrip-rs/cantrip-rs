@@ -1,0 +1,62 @@
+# Impetuous Devils (6/1, trample, haste) is cast on turn 5 with Black Lotus's red (Lotus cast on turn 3, kept) and a Mountain. Bot2 has two
+# creatures, Llanowar Elves and Grizzly Bears, so the optional attack target is asked: Bot1 targets the Bears, which must block it this
+# combat (`! Bot2.Block(Count: 0)` refuses declining). The Bears take 2 lethal damage, 4 tramples over to Bot2, and the 1-toughness Devils
+# die to the Bears' 2 damage; the Elves are not targeted and survive.
+
+[Bot1 Deck]
+Black Lotus
+Impetuous Devils
+Mountain x18
+
+[Bot2 Deck]
+Llanowar Elves
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Impetuous Devils.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Impetuous Devils > Bot2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot2.Block(Count: 0)
+Bot2.Block(Grizzly Bears > Impetuous Devils)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard.Count = 2
