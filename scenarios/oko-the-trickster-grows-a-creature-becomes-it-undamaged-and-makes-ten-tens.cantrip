@@ -1,0 +1,86 @@
+# Oko, the Trickster: turn 1, +1 puts two +1/+1 counters on Memnite. Turn 3, 0: he becomes a copy of Memnite, no planeswalker, and a
+# Lightning Bolt on him is prevented (CR 615.3). Turn 4 he is a planeswalker with his loyalty. Turns 5 and 7, +1 with no target
+# chosen. Turn 9, -7: Bot1's creatures have base 10/10 and trample, Memnite 12/12 with its counters (CR 613.4b); one cast later
+# doesn't.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Oko, the Trickster
+Memnite
+Black Lotus
+Lightning Bolt
+Black Lotus
+Llanowar Elves
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Oko, the Trickster.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Oko, the Trickster.Activate(Bot1.Battlefield.Memnite; Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Oko, the Trickster.Counters.Loyalty = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Oko, the Trickster.Activate(Bot1.Battlefield.Memnite; Ability: 0:)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Memnite; Memnite
+? Bot1.Battlefield.Memnite#1.Types = Artifact; Creature
+? Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Memnite
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Oko, the Trickster.Types = Planeswalker
+? Bot1.Battlefield.Oko, the Trickster.Counters.Loyalty = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Oko, the Trickster.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Oko, the Trickster.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Oko, the Trickster.Activate(Ability: base power)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Ornithopter; Llanowar Elves
+? Bot1.Battlefield.Memnite.Power = 12
+? Bot1.Battlefield.Memnite.Toughness = 12
+? Bot1.Battlefield.Memnite.Keywords = Trample
+? Bot1.Battlefield.Llanowar Elves.Power = 10
+? Bot1.Battlefield.Llanowar Elves.Keywords = Trample
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Llanowar Elves.Power = 1

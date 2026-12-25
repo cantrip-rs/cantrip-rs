@@ -1,0 +1,7 @@
+{
+  "name": "Oko, the Trickster",
+  "manaCost": "{4}{G}{U}",
+  "type": "Legendary Planeswalker — Oko",
+  "loyalty": 4,
+  "oracleText": "+1: Put two +1/+1 counters on up to one target creature you control.\n0: Until end of turn, Oko becomes a copy of target creature you control. Prevent all damage that would be dealt to him this turn.\n−7: Until end of turn, each creature you control has base power and toughness 10/10 and gains trample."
+}
