@@ -1,0 +1,11 @@
+{
+  "name": "Air-Cult Elemental",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Flying\nWhirlwind — When this creature enters, return up to one other target creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
