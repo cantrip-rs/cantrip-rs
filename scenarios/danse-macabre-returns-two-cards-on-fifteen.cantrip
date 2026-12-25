@@ -1,0 +1,50 @@
+# The d20 shows 13 and Ornithopter's toughness makes it 15: up to two creature cards return, Ornithopter and Grizzly Bears, both
+# under Bot1's control.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Danse Macabre
+Memnite
+Ornithopter
+Swamp
+Island x9
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x12
+
+[Dice]
+13
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Danse Macabre.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Danse Macabre.Cast
+? Bot1.Mana = {R}{R}{R}
+Bot1.Choose(Ornithopter)
+Bot1.Choose(Grizzly Bears; Ornithopter)
+
+[Expect]
+Bot1.DiceRolled = d20: 15 (natural 13)
+Bot1.Battlefield = Grizzly Bears; Memnite; Mox Jet; Ornithopter; Swamp
+Bot2.Graveyard =
