@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 
 /// "A green or white creature card": the color words follow a change of the text (CR 612.2).
 const GREEN_OR_WHITE_CREATURE: Selection =
-    Selection::of(as_many_as_can(1), &[select::CREATURE, select::of_either_printed_color::<{ Color::Green as u8 }, { Color::White as u8 }>()]).called("green or white creature");
+    Selection::of(as_many_as_can(1), &[select::CREATURE, select::of_either_color::<{ Color::Green as u8 }, { Color::White as u8 }>()]).called("green or white creature");
 
 /// "When this creature enters, target opponent reveals their hand. You choose a green or white creature card from it and exile that
 /// card." (CR 701.20a, 701.13a, 608.2d): with no such card in the hand nothing is chosen. Nothing happens if the opponent is no longer

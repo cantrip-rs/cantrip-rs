@@ -5003,8 +5003,8 @@ pub fn return_a_permanent_you_control_to_hand(g: &mut dyn Game, item: &StackItem
 
 /// "Return a [color A] or [color B] creature you control to its owner's hand" (CR 608.2d): nothing is targeted. As the ability
 /// resolves its controller chooses one creature they control that is either color (`select::of_either_color`), the ability's own
-/// source among them when it is one; with none nothing returns. Lava Zombie and Razing Snidd (black or red), Cavern Harpy and
-/// Doomsday Specter (blue or black), Silver Drake and Sawtooth Loon (white or blue), Horned Kavu, Sparkcaster and Shivan Wurm
+/// source among them when it is one; with none nothing returns. Lava Zombie and Razing Snidd (black or red), Cavern Harpy,
+/// Doomsday Specter and Marsh Crocodile (blue or black), Silver Drake and Sawtooth Loon (white or blue), Horned Kavu, Sparkcaster and Shivan Wurm
 /// (red or green), Steel Leaf Paladin and Fleetfoot Panther (green or white) print it.
 pub fn return_a_creature_of_either_color_you_control<const A: u8, const B: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let rule = crate::select::creature_permanents(crate::select::exactly(1)).with(crate::select::of_either_color::<A, B>()).called("creature");
