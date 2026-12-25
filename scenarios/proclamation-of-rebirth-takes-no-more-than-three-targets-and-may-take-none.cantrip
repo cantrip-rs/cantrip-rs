@@ -1,0 +1,46 @@
+# "Up to three" (CR 115.1): with four legal cards in the graveyard Proclamation of Rebirth refuses four targets and may
+# be cast with none, which returns nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Buried Alive
+Entomb
+Proclamation of Rebirth
+Mox Pearl
+Mox Sapphire
+Plains x8
+Memnite
+Ornithopter
+Birds of Paradise
+Llanowar Elves
+Plains x6
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Memnite; Ornithopter; Birds of Paradise)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Llanowar Elves)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Proclamation of Rebirth.Cast
+! Bot1.Target(Count: 4)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Graveyard.Count = 8
