@@ -1,0 +1,48 @@
+# Power Pack exiles Lightning Bolt from Bot1's graveyard on turn 1. On turn 3 Bot1 declines to cast it. The chance was only that upkeep: the
+# Bolt stays in exile and can't be cast later in the turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Power Pack
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Power Pack.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Power Pack > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 13
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Turn = 3
+Bot2.Life = 13
+Exile = Lightning Bolt
+Bot1.Graveyard = Black Lotus

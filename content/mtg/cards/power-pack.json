@@ -1,0 +1,14 @@
+{
+  "name": "Power Pack",
+  "manaCost": "{1}{R}{G}{W}{U}",
+  "type": "Legendary Creature — Human Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, vigilance, trample, haste\nWhenever Power Pack deals combat damage to a player, exile target instant or sorcery card from your graveyard chosen at random. At the beginning of your next upkeep, you may cast that card without paying its mana cost. If that spell would be put into your graveyard, exile it instead.",
+  "keywords": [
+    "Flying",
+    "Vigilance",
+    "Trample",
+    "Haste"
+  ]
+}
