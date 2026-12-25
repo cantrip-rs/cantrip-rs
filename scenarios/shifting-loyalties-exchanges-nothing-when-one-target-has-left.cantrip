@@ -1,0 +1,48 @@
+# Shifting Loyalties with one of its two targets gone: Bot2 sacrifices the targeted Black Lotus for mana in response, so the exchange can't
+# be completed and no part of it occurs (CR 701.12a, 608.2b): Bot1 keeps the Sol Ring.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Sol Ring
+Shifting Loyalties
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Forest x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Shifting Loyalties.Cast
+Bot1.Target(Bot1.Battlefield.Sol Ring; Bot2.Battlefield.Black Lotus)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Graveyard = Shifting Loyalties
+Bot2.Battlefield = Mox Jet
+Bot2.Graveyard = Black Lotus
