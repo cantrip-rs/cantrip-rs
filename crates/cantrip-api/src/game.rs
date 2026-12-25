@@ -2478,8 +2478,8 @@ pub trait Game: Query {
     /// Goblin" (A Killer Among Us). Kept as `remember_chosen_name` keeps a name, and read with `GameState::secret_subtype`, but
     /// no other player is shown it - not in their view of the permanent, nor in what they are asked or told - until it is
     /// revealed as a cost is paid (`pay::source::REVEAL_SECRET_TYPE`). A later choice by the same ability replaces it. Nothing if the
-    /// permanent is no longer on the battlefield.
-    fn remember_secret_subtype(&mut self, by: Linked, subtype: Subtype, player: PlayerId);
+    /// permanent is no longer on the battlefield. `among` is what it was chosen among, which every player knows.
+    fn remember_secret_subtype(&mut self, by: Linked, subtype: Subtype, among: [Subtype; 3], player: PlayerId);
     fn exile(&mut self, object: ObjectId) -> ObjectId {
         let owner = self.obj(object).owner;
         self.move_to(object, Zone::exile(owner))

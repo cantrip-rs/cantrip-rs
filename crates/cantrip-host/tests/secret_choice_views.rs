@@ -13,12 +13,14 @@ const THEM: PlayerId = PlayerId(1);
 
 static FILLER: CardDef = CardDef { name: "Secret View Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 
-/// "{0}: Secretly choose Human or Goblin."
+const AMONG: [Subtype; 3] = [Subtype::Human, Subtype::Merfolk, Subtype::Goblin];
+
+/// "{0}: Secretly choose Human, Merfolk, or Goblin."
 fn choose_in_secret(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
-    let ask = RequestKind::ChooseSubtype { source: item.object, choices: vec![Subtype::Human, Subtype::Goblin], purpose: WordUse::Chosen };
+    let ask = RequestKind::ChooseSubtype { source: item.object, choices: AMONG.to_vec(), purpose: WordUse::Chosen };
     let Answer::Subtype(chosen) = g.ask(item.controller, ask)? else { unreachable!("a subtype") };
     let by = g.linked(item);
-    g.remember_secret_subtype(by, chosen, item.controller);
+    g.remember_secret_subtype(by, chosen, AMONG, item.controller);
     Ok(())
 }
 
@@ -30,7 +32,7 @@ static ENCHANTMENT: CardDef = CardDef {
     name: "Secret View Enchantment",
     types: TypeSet::of(&[CardType::Enchantment]),
     abilities: &[
-        ability(Cost::NONE, choose_in_secret, "{0}: Secretly choose Human or Goblin."),
+        ability(Cost::NONE, choose_in_secret, "{0}: Secretly choose Human, Merfolk, or Goblin."),
         ability(SACRIFICE_THIS.and(REVEAL_SECRET_TYPE), nothing, "Sacrifice this enchantment, Reveal the creature type you chose: Nothing."),
     ],
     ..CardDef::BLANK

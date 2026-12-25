@@ -4137,8 +4137,8 @@ impl cantrip_api::Game for Cx<'_> {
         ops::remember_chosen(self, by, cantrip_state::Kept::Player(player));
     }
 
-    fn remember_secret_subtype(&mut self, by: Linked, subtype: Subtype, player: PlayerId) {
-        ops::remember_chosen(self, by, cantrip_state::Kept::SecretSubtype(subtype, player));
+    fn remember_secret_subtype(&mut self, by: Linked, subtype: Subtype, among: [Subtype; 3], player: PlayerId) {
+        ops::remember_chosen(self, by, cantrip_state::Kept::secret_subtype(subtype, among, player));
     }
 
     fn move_together(&mut self, moves: &[(ObjectId, Zone)], reason: MoveReason) -> Vec<ObjectId> {

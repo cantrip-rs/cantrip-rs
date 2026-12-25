@@ -1607,3 +1607,68 @@ Turn = 1
     }
     assert_eq!(dealt, BTreeSet::from([0, 1]), "Bot1 may have voted for either");
 }
+
+/// A creature type chosen in secret and kept by the enchantment (A Killer Among Us, CR 607.2d) is no part of another seat's
+/// world: two games that differ only in the type chosen give the opponent the same worlds, in which it is each of the three
+/// types, before and after a rollback; the chooser's own worlds keep theirs, and so does Full mode.
+#[test]
+fn a_type_chosen_in_secret_is_not_in_the_opponents_worlds() {
+    let chosen = |subtype: &str| {
+        let text = "
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+A Killer Among Us
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.A Killer Among Us.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(TYPE)
+Bot1.Pass
+[Handover Bot2.Pass]
+
+[Expect]
+Turn = 1
+";
+        handed_over(&text.replace("TYPE", subtype))
+    };
+    let kept = |g: &Game| {
+        let holder = *g.state.battlefield().iter().find(|&&id| g.cards.get(g.state.obj(id).card).name == "A Killer Among Us").expect("the enchantment");
+        g.state.secret_subtype(g.cards.linked_to(&g.state, holder)).expect("a type chosen").0
+    };
+    let world = |game: &Game, seat: PlayerId, mode: InfoMode, seed: u64| {
+        let mut world = game.fork_for_search();
+        world.reseed(seed);
+        determinize(&mut world, &Knowledge::of(game, seat), seat, mode, prior(), &mut Rng::new(seed));
+        world
+    };
+    let (human, goblin) = (chosen("Human"), chosen("Goblin"));
+    let mut dealt = BTreeSet::new();
+    for seed in 0..32 {
+        let (mut a, b) = (world(&human, PlayerId(1), InfoMode::Decklist, seed), world(&goblin, PlayerId(1), InfoMode::Decklist, seed));
+        same_worlds("a type chosen in secret", 0, &a, &b);
+        dealt.insert(kept(&a));
+        let (was, root) = (kept(&a), a.at);
+        let request = a.pending().cloned().expect("Bot2's priority");
+        a.answer(request.id, request.player, Answer::Pass).unwrap();
+        a.goto(root);
+        assert_eq!(kept(&a), was, "seed {seed}: a rollback keeps the world's");
+        assert_eq!(kept(&world(&human, PlayerId(0), InfoMode::Decklist, seed)), Subtype::Human, "Bot1 knows their own");
+        assert_eq!(kept(&world(&goblin, PlayerId(1), InfoMode::Full, seed)), Subtype::Goblin);
+    }
+    assert_eq!(dealt, BTreeSet::from([Subtype::Human, Subtype::Merfolk, Subtype::Goblin]), "Bot1 may have chosen any of the three");
+}

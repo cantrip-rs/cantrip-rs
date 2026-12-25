@@ -308,8 +308,9 @@ pub enum Kept {
     Object(ObjectId),
     Player(PlayerId),
     /// A creature type chosen in secret (CR 607.2d), by the player who chose it: only that player is shown it, until it is
-    /// revealed (`pay::source::REVEAL_SECRET_TYPE`).
-    SecretSubtype(Subtype, PlayerId),
+    /// revealed (`pay::source::REVEAL_SECRET_TYPE`). The type chosen is first, then the others it was chosen among, in the order
+    /// of their numbers: what any other player knows it may be (`GameState::guess_secret_subtypes`).
+    SecretSubtype([Subtype; 3], PlayerId),
     /// On an emblem, no choice but what its text names: the object whose ability made it, as the object it was then (CR
     /// 114.2, 400.7), that ability being the `Chosen`'s text and way of acquiring it. Read with `Choices::maker`, by any
     /// ability of the emblem, whatever has become of that object.
@@ -323,6 +324,12 @@ impl Kept {
     /// A name chosen by an ability that keeps every one it chooses (`Kept::Names`), for `Choices::keep`.
     pub fn another_name(name: CardId) -> Kept {
         Kept::Names([name; Kept::NAMES])
+    }
+
+    /// `chosen`, one of `among`, chosen in secret by `player` (`Kept::SecretSubtype`).
+    pub fn secret_subtype(chosen: Subtype, mut among: [Subtype; 3], player: PlayerId) -> Kept {
+        among.sort_by_key(|&subtype| (subtype != chosen, subtype as u16));
+        Kept::SecretSubtype(among, player)
     }
 
     fn same_kind(self, other: Kept) -> bool {
@@ -531,7 +538,25 @@ impl Choices {
 
     /// The creature type `by` chose in secret and the player who chose it (`Kept::SecretSubtype`).
     pub fn secret_subtype(&self, by: Linked) -> Option<(Subtype, PlayerId)> {
-        self.kept_to(by, |k| match k { Kept::SecretSubtype(subtype, chooser) => Some((subtype, chooser)), _ => None })
+        self.kept_to(by, |k| match k { Kept::SecretSubtype([subtype, ..], chooser) => Some((subtype, chooser)), _ => None })
+    }
+
+    /// Has each creature type chosen in secret by a player `guessed` takes be the one `pick` says among the `n` it was chosen
+    /// from (`GameState::guess_secret_subtypes`).
+    pub(crate) fn guess_secret_subtypes(&mut self, guessed: &dyn Fn(PlayerId) -> bool, pick: &dyn Fn(usize) -> usize) {
+        for kept in self.kept.iter_mut().flatten() {
+            if let Kept::SecretSubtype(mut among, chooser) = kept.value
+                && guessed(chooser)
+            {
+                among.sort_by_key(|&subtype| subtype as u16);
+                kept.value = Kept::secret_subtype(among[pick(among.len())], among, chooser);
+            }
+        }
+    }
+
+    /// Whether it holds a creature type chosen in secret by a player `whose` takes.
+    pub(crate) fn has_secret_subtype(&self, whose: &dyn Fn(PlayerId) -> bool) -> bool {
+        self.kept.iter().flatten().any(|c| matches!(c.value, Kept::SecretSubtype(_, chooser) if whose(chooser)))
     }
 
     /// The word chosen, to `by`.

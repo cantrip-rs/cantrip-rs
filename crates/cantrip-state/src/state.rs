@@ -2316,6 +2316,38 @@ impl GameState {
         self.chars_epoch += 1;
     }
 
+    /// Has each creature type an object keeps as chosen in secret (`Kept::SecretSubtype`) by a player `guessed` takes be another
+    /// of those it was chosen among, for a search's world of a seat that may not know it: `random` is given how many there are and
+    /// says which. Never on a real game, and not journalled, the journal's stored copies of the object rewritten to the same type
+    /// too, so that a rollback inside the fork keeps the world's. Whether there was any.
+    pub fn guess_secret_subtypes(&mut self, guessed: impl Fn(PlayerId) -> bool, mut random: impl FnMut(usize) -> usize) -> bool {
+        let holders: Vec<ObjectId> = (0..self.objects.len()).map(|i| ObjectId(i as u32)).filter(|id| self.objects[id.index()].marks.choices.has_secret_subtype(&guessed)).collect();
+        for &id in &holders {
+            // Each it was chosen among as likely as another, and one pick for the object as it is and as the journal has it.
+            let place = random(3);
+            let pick = |n: usize| place % n;
+            self.objects[id.index()].marks.choices.guess_secret_subtypes(&guessed, &pick);
+            let mut len = self.objects.len();
+            for entry in self.journal.entries.iter_mut().rev() {
+                match entry {
+                    Undo::ObjectPushed => len -= 1,
+                    Undo::ObjectPopped(obj) => {
+                        if len == id.index() {
+                            obj.marks.choices.guess_secret_subtypes(&guessed, &pick);
+                        }
+                        len += 1;
+                    }
+                    Undo::Object(at, obj) if *at == id => obj.marks.choices.guess_secret_subtypes(&guessed, &pick),
+                    _ => {}
+                }
+            }
+        }
+        if !holders.is_empty() {
+            self.epoch += 1;
+        }
+        !holders.is_empty()
+    }
+
     /// Puts a library's objects in another order, for a search's world: never on a real game. Not journalled, as
     /// `rebind_hidden` is not. The journal's tail keeps up: a removal it records names the object it puts back, and that
     /// name is changed as the object's place is, so that a rollback inside the fork lays the library out in the new order

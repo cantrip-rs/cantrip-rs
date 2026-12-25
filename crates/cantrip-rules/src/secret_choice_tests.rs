@@ -1,5 +1,5 @@
 //! A creature type chosen in secret and revealed as a cost (`Kept::SecretSubtype`, `pay::source::REVEAL_SECRET_TYPE`; CR 118.3,
-//! 400.7, 601.2h, 607.2d, 608.2h), over a test permanent shaped as A Killer Among Us is: "Secretly choose Human or Goblin" and
+//! 400.7, 601.2h, 607.2d, 608.2h), over a test permanent shaped as A Killer Among Us is: "Secretly choose Human, Merfolk, or Goblin" and
 //! "Sacrifice this, Reveal the creature type you chose: Note the type revealed". No card in content has one yet, so no scenario
 //! can hold this: A Killer Among Us's own will.
 //!
@@ -25,12 +25,14 @@ thread_local! {
 
 static FILLER: CardDef = CardDef { name: "Secret Choice Test Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 
-/// "Secretly choose Human or Goblin."
+const AMONG: [Subtype; 3] = [Subtype::Human, Subtype::Merfolk, Subtype::Goblin];
+
+/// "Secretly choose Human, Merfolk, or Goblin."
 fn choose_in_secret(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
-    let ask = RequestKind::ChooseSubtype { source: item.object, choices: vec![Subtype::Human, Subtype::Goblin], purpose: WordUse::Chosen };
+    let ask = RequestKind::ChooseSubtype { source: item.object, choices: AMONG.to_vec(), purpose: WordUse::Chosen };
     let Answer::Subtype(chosen) = g.ask(item.controller, ask)? else { unreachable!("a subtype") };
     let by = g.linked(item);
-    g.remember_secret_subtype(by, chosen, item.controller);
+    g.remember_secret_subtype(by, chosen, AMONG, item.controller);
     Ok(())
 }
 
@@ -50,7 +52,7 @@ static CHOOSER: CardDef = CardDef {
     has_cost: true,
     types: TypeSet::of(&[CardType::Enchantment]),
     abilities: &[
-        ability(cost("{0}"), choose_in_secret, "{0}: Secretly choose Human or Goblin."),
+        ability(cost("{0}"), choose_in_secret, "{0}: Secretly choose Human, Merfolk, or Goblin."),
         ability(SACRIFICE_THIS.and(REVEAL_SECRET_TYPE), note_the_type, "Sacrifice this enchantment, Reveal the creature type you chose: Note it."),
         ability(cost("{0}").and(REVEAL_SECRET_TYPE), note_the_type, "{0}, Reveal the creature type you chose: Note it."),
     ],

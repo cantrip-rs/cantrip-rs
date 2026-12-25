@@ -12,10 +12,10 @@ fn create_tokens_and_secretly_choose(g: &mut dyn Game, item: &StackItem) -> Resu
     let created: Vec<(CardId, PlayerId)> = [&tokens::HUMAN, &tokens::MERFOLK, &tokens::GOBLIN].iter().map(|&def| (g.card_id(def), you)).collect();
     g.create_tokens_worded(&created, false, None, g.words(item.object))?;
     let words = g.words(item.object);
-    let choices = vec![words.subtype(Subtype::Human), words.subtype(Subtype::Merfolk), words.subtype(Subtype::Goblin)];
-    let chosen = text_change::one_subtype(g, you, item.object, choices, WordUse::Chosen)?;
+    let choices = [Subtype::Human, Subtype::Merfolk, Subtype::Goblin].map(|subtype| words.subtype(subtype));
+    let chosen = text_change::one_subtype(g, you, item.object, choices.to_vec(), WordUse::Chosen)?;
     let by = g.linked(item);
-    g.remember_secret_subtype(by, chosen, you);
+    g.remember_secret_subtype(by, chosen, choices, you);
     Ok(())
 }
 
