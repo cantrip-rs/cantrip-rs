@@ -1,0 +1,44 @@
+# Spatial Binding: "Pay 1 life: Until your next upkeep, target permanent can't phase out." (CR 118.3, 502.1, 611.2a, 702.26a). Bot1 pays 1
+# life on turn 1 for its Breezekeeper, which has phasing: it does not phase out in Bot1's untap step on turn 3, before that turn's upkeep,
+# and attacks for 4. The effect has ended by turn 5, when Breezekeeper phases out.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Island
+Spatial Binding
+Breezekeeper
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spatial Binding.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Breezekeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Spatial Binding.Activate(Bot1.Battlefield.Breezekeeper)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Bot1.PhasedOut.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Breezekeeper > Bot2)
+[T5 Bot1.Upkeep]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 16
+Bot1.PhasedOut = Breezekeeper

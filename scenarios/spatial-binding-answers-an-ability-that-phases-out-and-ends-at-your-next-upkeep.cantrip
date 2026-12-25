@@ -1,0 +1,50 @@
+# Vodalian Illusionist's "{U}{U}, {T}: Target creature phases out." does nothing to Bot2's Ornithopter once Bot1 has answered it with
+# Spatial Binding on turn 3 (CR 101.2): any permanent may be the target, and an effect may not phase it out either. "Until your next
+# upkeep" is over when the Illusionist does it again on turn 5.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Spatial Binding
+Vodalian Illusionist
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spatial Binding.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Vodalian Illusionist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Vodalian Illusionist.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Spatial Binding.Activate(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.PhasedOut.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Vodalian Illusionist.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.PhasedOut = Ornithopter

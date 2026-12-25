@@ -1,0 +1,6 @@
+{
+  "name": "Spatial Binding",
+  "manaCost": "{U}{B}",
+  "type": "Enchantment",
+  "oracleText": "Pay 1 life: Until your next upkeep, target permanent can't phase out."
+}
