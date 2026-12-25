@@ -1,0 +1,48 @@
+# Niv-Mizzet Reborn reveals exactly ten cards and takes those of exactly two colors: the tenth, Lightning Helix, is taken;
+# Mantis Rider, of three colors, is not (CR 105.2b), nor Terminate, the eleventh card, which is on top of the library
+# afterwards.
+
+[Bot1 Deck]
+Niv-Mizzet Reborn
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Swamp
+Mantis Rider
+Island x8
+Lightning Helix
+Terminate
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Niv-Mizzet Reborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Helix)
+
+[Expect]
+Bot1.Hand = Lightning Helix; Swamp
+Bot1.Library.Top = Terminate
+Bot1.Library.Count = 35

@@ -1,0 +1,58 @@
+# Niv-Mizzet Reborn has flying (CR 702.9b): cast on turn 1 with no pair card revealed (so no choice), it attacks on turn 3 as a 6/6. Bot2's
+# Memnite cannot block it, and the 6 damage takes Bot2 from 20 to 14.
+[Bot1 Deck]
+Niv-Mizzet Reborn
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Forest
+Island
+Lightning Bolt
+Ornithopter
+Island x8
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Niv-Mizzet Reborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Niv-Mizzet Reborn > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Niv-Mizzet Reborn)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
