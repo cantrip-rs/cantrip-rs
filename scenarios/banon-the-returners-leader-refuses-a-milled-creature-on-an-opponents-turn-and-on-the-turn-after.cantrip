@@ -1,0 +1,41 @@
+# Banon, the Returners' Leader: "Once during each of your turns, you may cast a creature spell from among cards in your graveyard that were
+# put there ... this turn." Shows: Ashcoat Bear (flash), milled on Bot2's turn 2, is refused then though its timing fits (not Bot1's turn), and
+# refused on turn 3 (it came to the graveyard on an earlier turn).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Banon, the Returners' Leader
+Thought Scour
+Island
+Island
+Ashcoat Bear
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Banon, the Returners' Leader.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+? Turn = 2
+? Bot1.Graveyard = Thought Scour; Island; Ashcoat Bear
+! Bot1.Graveyard.Ashcoat Bear.Cast
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Ashcoat Bear.Cast
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Banon, the Returners' Leader
