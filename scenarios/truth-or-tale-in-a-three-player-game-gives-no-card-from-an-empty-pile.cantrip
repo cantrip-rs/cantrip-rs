@@ -1,0 +1,39 @@
+# Truth or Tale in a three-player game: Bot1 chooses Bot3, not Bot2, as the opponent. Bot1 leaves the first pile empty
+# and Bot3 chooses it, so there is no card to take and both revealed cards go to the bottom of the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Truth or Tale
+Island x4
+Swamp
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Truth or Tale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot1.Choose()
+Bot3.Modes(First pile: nothing)
+Bot1.Arrange(Counterspell; Lightning Bolt)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Swamp
+Bot1.Library = Counterspell; Lightning Bolt
+Bot1.Graveyard = Truth or Tale; Black Lotus
