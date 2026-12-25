@@ -523,7 +523,8 @@ shapes have an example:
   (The Mind Stone). `Duration::UntilNextTurnOf(p)` is "until your next turn".
 - **Cost changes** are `CardDef.cost_changes` (Thalia-likes, Bilbo, Anointed Peacekeeper), a spell's own
   `own_cost_changes` (affinity; asked by the core only as the card is cast, never for an ability of it or a special
-  action, so it needs no `Costed` check), a way's own `.cost_change(f)` ("this spell
+  action, so it needs no `Costed` check), `commander_tax_in_life` ("pay 2 life that many times" rather than the commander
+  tax, Liesa, Shroud of Dusk), a way's own `.cost_change(f)` ("this spell
   costs {X} less to cast this way" after a flashback cost, Visions of Duplicity), and an ability's own `.cost_change(f)`
   ("this ability costs ... less", channel, power-up). Each
   returns a `CostDelta`: `more(n)` generic, `less(n)` generic, `less_mana(cost)` for an amount that may be colored,

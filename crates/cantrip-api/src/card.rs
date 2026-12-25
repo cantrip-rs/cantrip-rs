@@ -1949,6 +1949,7 @@ pub fn fused_half_unbuilt(half: &CardDef) -> Option<&'static str> {
         (half.pay_with.any(), "convoke, delve or improvise"),
         (half.cast_as_though_flash, "a cast as though it had flash"),
         (half.flash_if.is_some(), "a conditional cast as though it had flash"),
+        (half.commander_tax_in_life, "its own commander tax"),
         (half.paradigm.is_some(), "paradigm"),
         (half.rebound, "rebound"),
         (half.splice.is_some(), "splice"),
@@ -2448,10 +2449,10 @@ pub struct WayDef {
 }
 
 impl CardDef {
-    /// Whether the card says anything of its own spell's cost (CR 601.2f): a change of it however it is cast, or of one of its
-    /// ways (`WayDef::cost_change`).
+    /// Whether the card says anything of its own spell's cost (CR 601.2f): a change of it however it is cast, of its
+    /// commander tax (`CardDef::commander_tax_in_life`), or of one of its ways (`WayDef::cost_change`).
     pub fn changes_its_cost(&self) -> bool {
-        !self.own_cost_changes.is_empty() || self.ways.iter().any(|way| way.cost_change.is_some())
+        !self.own_cost_changes.is_empty() || self.commander_tax_in_life || self.ways.iter().any(|way| way.cost_change.is_some())
     }
 }
 
@@ -4975,6 +4976,10 @@ pub struct CardDef {
     /// change here need not look at what is costed: "this ability costs ... less to activate" (channel) is the ability's own
     /// (`ActivatedDef::cost_change`).
     pub own_cost_changes: &'static [CostChange],
+    /// "Rather than pay {2} for each previous time you've cast this spell from the command zone this game, pay 2 life that many
+    /// times" (Liesa, Shroud of Dusk): the commander tax (CR 903.8) is no mana but that many payments of 2 life, each a payment
+    /// of its own. No choice of the caster's, who can't cast it so without the life for all of them (CR 119.4).
+    pub commander_tax_in_life: bool,
     /// The cost changes its resolving spells and abilities make for a duration (CR 611.2c, 601.2f): `EffectKind::SpellCostChange`
     /// names the nth. Not standing abilities: they function only while such an effect lasts.
     pub lasting_cost_changes: &'static [LastingCostChange],
@@ -5507,6 +5512,7 @@ impl CardDef {
         cost_additions: &[],
         cost_changes_function_in: crate::ability::ON_THE_BATTLEFIELD,
         own_cost_changes: &[],
+        commander_tax_in_life: false,
         lasting_cost_changes: &[],
         mana_cost_spend_rules: &[],
         lasting_block_rules: &[],

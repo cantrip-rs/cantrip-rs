@@ -13,6 +13,8 @@ pub enum CostOrigin {
     Kicker(usize),
     Modal(usize),
     Targets,
+    /// A payment of a commander tax that is not mana (CR 903.8, `CardDef::commander_tax_in_life`).
+    CommanderTax,
     /// The splice cost of this card, spliced onto the spell (CR 702.47a).
     Splice(crate::ObjectId),
     GrantedOptional(usize),
