@@ -1,0 +1,62 @@
+# Djinn of Infinite Deceits in a game of three: the two creatures may be those of two other players, who exchange them with each other; Bot1 keeps
+# all it has (CR 701.12b). Holy Strength stays on the Memnite and with the player who cast it (CR 701.12, 303.4e).
+# One target is refused, and so are three (CR 601.2c).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Djinn of Infinite Deceits
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Holy Strength
+Forest x16
+
+[Bot3 Deck]
+Ornithopter
+Forest x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Djinn of Infinite Deceits.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Djinn of Infinite Deceits.Activate
+! Bot1.Target(Count: 1)
+! Bot1.Target(Count: 3)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot3.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Holy Strength; Ornithopter
+Bot3.Battlefield = Memnite
+Bot3.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Djinn of Infinite Deceits.Tapped = true
