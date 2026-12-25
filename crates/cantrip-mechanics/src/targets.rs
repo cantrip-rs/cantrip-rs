@@ -351,6 +351,14 @@ fn another_attacking_creature_filter(q: &dyn Query, asker: &Asker, t: Target) ->
 /// Helitrooper and Thousand-Faced Shadow print it.
 pub const ANOTHER_ATTACKING_CREATURE: TargetSpec = target(another_attacking_creature_filter);
 
+fn another_attacking_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    another_attacking_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
+}
+
+/// "Another target attacking creature you control" (CR 115.1, 506.4, 109.5): an attacking creature of the asker's controller other
+/// than the source. Fey Steed, Ingenious Leonin and Fireflux Squad print it.
+pub const ANOTHER_ATTACKING_CREATURE_YOU_CONTROL: TargetSpec = target(another_attacking_creature_you_control_filter);
+
 /// "Target attacking or blocking creature" (CR 506.4, 508.1, 509.1): a creature on the battlefield that is attacking or
 /// blocking now. Gideon's Memorial and Eiganjo, Seat of the Empire print it.
 pub fn attacking_or_blocking_creature_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
@@ -1073,7 +1081,8 @@ fn attacking_creature_without_flying_filter(q: &dyn Query, asker: &Asker, t: Tar
     attacking_creature_filter(q, asker, t) && creature_without_flying_filter(q, asker, t)
 }
 
-/// "Target attacking creature without flying" (CR 115.1, 506.4, 702.9). Oteclan Landmark (Oteclan Levitator) and Pit Trap print it.
+/// "Target attacking creature without flying" (CR 115.1, 506.4, 702.9). Oteclan Landmark (Oteclan Levitator), Pit Trap,
+/// Blessed Hippogriff and Roc Charger print it.
 pub const ATTACKING_CREATURE_WITHOUT_FLYING: TargetSpec = target(attacking_creature_without_flying_filter);
 
 fn another_attacking_creature_without_flying_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {

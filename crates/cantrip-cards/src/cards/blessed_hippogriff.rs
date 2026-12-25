@@ -2,12 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "Target attacking creature without flying" (CR 115.1, 506.4, 702.9): an attacking creature on the battlefield that does not have
-/// flying, as the layers have it, chosen as the trigger is put on the stack and still so as it resolves (CR 608.2b).
-fn attacking_creature_without_flying(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::attacking_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !targets::has_flying_creature(q, id))
-}
-
 /// "Whenever this creature attacks, target attacking creature without flying gains flying until end of turn." (CR 603.1, 611.2a):
 /// the Hippogriff's own flying is from its JSON and not this ability. The granted flying is one continuous effect until the
 /// cleanup step; a trigger whose target is no longer a legal target as it resolves does nothing (CR 608.2b), and with no
@@ -15,10 +9,10 @@ fn attacking_creature_without_flying(q: &dyn Query, asker: &Asker, t: Target) ->
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         triggers::THIS_ATTACKS,
-        effects::first_target_gains_until_end_of_turn::<{ Keywords::of(&[Keyword::Flying]).0 }>,
+        effects::first_target_gains_flying,
         "Whenever this creature attacks, target attacking creature without flying gains flying until end of turn.",
     )
-    .targets(&[target(attacking_creature_without_flying)])],
+    .targets(&[targets::ATTACKING_CREATURE_WITHOUT_FLYING])],
     adventure: Some(&TYRS_BLESSING),
     ..oracle::BLESSED_HIPPOGRIFF
 };

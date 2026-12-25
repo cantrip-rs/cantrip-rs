@@ -4253,6 +4253,18 @@ pub fn may_pay_to_gain_life(g: &mut dyn Game, item: &StackItem, cost: Cost) -> R
     Ok(())
 }
 
+const PAY_TO_GAIN_FLYING: Question = Question::new("GainFlying", "pay {cost} for flying until end of turn?", "", "Pay {cost}", "Don't pay").no_default();
+
+/// "You may pay [cost]. If you do, [this creature] gains flying until end of turn." (CR 608.2d, 118.12, 702.9) as the ability
+/// resolves: its controller is asked whether to pay `cost`, and the ability's source gains flying only if they did. Skyline Scout,
+/// Order of the Golden Cricket and Arrogant Poet (2 life) print it.
+pub fn may_pay_to_gain_flying(g: &mut dyn Game, item: &StackItem, cost: Cost) -> Result<(), Suspend> {
+    if g.may_pay(g.item_asker(item, item.controller), item.object, cost, &PAY_TO_GAIN_FLYING)? {
+        this_gains_flying(g, item)?;
+    }
+    Ok(())
+}
+
 const PAY_TO_RETURN_THIS_TO_HAND: Question =
     Question::new("ReturnToHand", "pay {cost} to return {subject} to your hand?", "It is in your graveyard", "Pay {cost}", "Leave it");
 
@@ -5481,6 +5493,18 @@ pub fn first_target_gains_vigilance_and_gets_plus_x_creatures_you_control(g: &mu
 pub fn first_target_gains_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
     g.add_effect(item.object, creature, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "It gains [keywords] until end of turn" (CR 611.2a), "it" being the creature the trigger is about (`StackItem::subject`): one
+/// layer 6 change for the rest of the turn from the ability's source; an effect on a creature that is no longer the object it was
+/// does nothing (CR 400.7). `KEYWORDS` as for `first_target_gains_until_end_of_turn`. Seifer Almasy, Atarka, World Render and
+/// Reyav, Master Smith (double strike), Soulblade Corrupter and Seifer, Balamb Rival (deathtouch), Peggy Carter, Secret Agent
+/// (indestructible) and Stonehoof Chieftain (trample and indestructible) print it.
+pub fn subject_gains_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(creature) = item.subject {
+        g.add_effect(item.object, creature, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+    }
     Ok(())
 }
 

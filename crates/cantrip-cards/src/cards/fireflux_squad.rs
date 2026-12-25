@@ -10,11 +10,6 @@ static EXILE: Question = Question::new(
     "Don't exile",
 );
 
-/// "Another target attacking creature you control" (CR 115.1, 506.4, 109.5).
-fn another_attacking_creature_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    (targets::ANOTHER_ATTACKING_CREATURE.filter)(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
-}
-
 /// "You may exile another target attacking creature you control. If you do, reveal cards from the top of your library until you reveal
 /// a creature card. Put that card onto the battlefield tapped and attacking ..." (CR 608.2c-d): "if you do" is the choice to exile it.
 fn may_exile_then_reveal_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -31,6 +26,6 @@ pub static CARD: CardDef = CardDef {
         may_exile_then_reveal_a_creature,
         "Whenever this creature attacks, you may exile another target attacking creature you control. If you do, reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield tapped and attacking and the rest on the bottom of your library in a random order.",
     )
-    .targets(&[target(another_attacking_creature_you_control)])],
+    .targets(&[targets::ANOTHER_ATTACKING_CREATURE_YOU_CONTROL])],
     ..oracle::FIREFLUX_SQUAD
 };
