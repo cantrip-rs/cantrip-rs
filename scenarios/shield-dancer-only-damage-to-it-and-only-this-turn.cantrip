@@ -1,0 +1,63 @@
+# Shield Dancer turns back only damage that would be dealt to it, and only "this turn" (CR 611.2a). On turn 4 Bot2's
+# Fencing Ace (1/1 double strike) attacks unblocked with the ability activated on it: both its hits are dealt to Bot1.
+# On turn 6 the Dancer blocks it, and is dealt both hits.
+
+[Bot1 Deck]
+Mox Pearl x3
+Shield Dancer
+Island x25
+
+[Bot2 Deck]
+Mox Pearl x2
+Fencing Ace
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shield Dancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Fencing Ace.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Fencing Ace > Bot1)
+Bot1.Block()
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shield Dancer.Activate(Bot2.Battlefield.Fencing Ace)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Fencing Ace > Bot1)
+Bot1.Block(Shield Dancer > Fencing Ace)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Shield Dancer.Damage = 2
+Bot2.Graveyard = Fencing Ace

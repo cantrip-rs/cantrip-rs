@@ -1,0 +1,77 @@
+# Shield Dancer's ability is about combat damage alone (CR 120.2a). It blocks Bot2's Triskelion (1/1 with three +1/+1
+# counters), and Bot1 activates it. Bot2 removes a counter to have Triskelion deal it 1 damage: that is dealt to the
+# Dancer (1/3). Then Triskelion, now 3/3, deals its 3 combat damage to itself and dies.
+
+[Bot1 Deck]
+Mox Pearl x3
+Shield Dancer
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x6
+Triskelion
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shield Dancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Triskelion.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Triskelion > Bot1)
+Bot1.Block(Shield Dancer > Triskelion)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shield Dancer.Activate(Bot2.Battlefield.Triskelion)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Triskelion.Activate(Bot1.Battlefield.Shield Dancer)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Shield Dancer.Damage = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Triskelion
+Bot1.Battlefield.Shield Dancer.Damage = 1
