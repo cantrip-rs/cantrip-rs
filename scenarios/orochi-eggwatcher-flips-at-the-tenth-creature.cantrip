@@ -1,0 +1,117 @@
+# Orochi Eggwatcher: "{2}{G}, {T}: Create a 1/1 green Snake creature token. If you control ten or more creatures, flip this creature." (CR 608.2c, 710.4)
+# Bot1 casts it on T5 with three Forests, then makes one Snake on each of its turns from T7 (summoning sickness stops the T5 activation).
+# The Eggwatcher and eight Snakes are nine creatures on T21, so it is still face up there (Bot2's Ornithopter does not count); the ninth Snake on T23 makes ten and flips it to
+# Shidako, Broodmistress.
+
+[Bot1 Deck]
+Orochi Eggwatcher
+Forest x30
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Orochi Eggwatcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T17 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T19 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+[T21 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orochi Eggwatcher.Flipped = (absent)
+[T23 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Orochi Eggwatcher.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shidako, Broodmistress.Flipped = true
+Bot1.Battlefield.Shidako, Broodmistress.Power = 3
+Bot1.Battlefield.Shidako, Broodmistress.Toughness = 3
+Bot1.Battlefield.Snake Token#1.Colors = Green
+Bot1.Battlefield.Snake Token#1.Power = 1
+Bot1.Battlefield.Snake Token#1.Toughness = 1
+Bot1.Battlefield.Snake Token#1.Subtypes = Snake
+Bot1.Battlefield.Snake Token#1.Types = Creature
