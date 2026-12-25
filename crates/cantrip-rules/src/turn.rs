@@ -2988,15 +2988,16 @@ fn combat_defender_present(cx: &Cx, target: Target) -> bool {
     }
 }
 
-/// Lethal damage for each of `creatures` from `source` (CR 702.19b, 120.4a): its toughness less the damage marked on it, or
-/// any 1 more from a source with deathtouch (CR 702.2c), unless it already has lethal damage marked.
+/// Lethal damage for each of `creatures` from `source` (CR 702.19b, 120.4a): its toughness (`static_rules::lethal_damage_to`)
+/// less the damage marked on it, or any 1 more from a source with deathtouch (CR 702.2c), unless it already has lethal damage
+/// marked.
 fn lethal_for(cx: &Cx, source: ObjectId, creatures: &[ObjectId]) -> Vec<u32> {
     let deathtouch = cx.chars(source).has(Keyword::Deathtouch);
     creatures
         .iter()
         .map(|&c| {
             let chars = cx.chars(c);
-            let remaining = (i64::from(chars.toughness.unwrap_or(0)) - i64::from(cx.s().obj(c).damage)).max(0) as u32;
+            let remaining = (i64::from(crate::static_rules::lethal_damage_to(cx, c, &chars)) - i64::from(cx.s().obj(c).damage)).max(0) as u32;
             if deathtouch { remaining.min(1) } else { remaining }
         })
         .collect()

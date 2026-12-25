@@ -325,7 +325,7 @@ fn check_once(cx: &mut Cx) -> R<bool> {
                 to_graveyard.push(id);
                 continue;
             }
-            if i64::from(obj.damage) >= i64::from(toughness) || obj.deathtouched {
+            if obj.deathtouched || obj.damage > 0 && i64::from(obj.damage) >= i64::from(crate::static_rules::lethal_damage_to(cx, id, &chars)) {
                 destroyed.push(id);
                 continue;
             }

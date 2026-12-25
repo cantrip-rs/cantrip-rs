@@ -759,6 +759,21 @@ pub fn may_attack_despite_defender(q: &dyn Query, cards: &'static CardTable, cre
     })
 }
 
+/// The damage that would be lethal to `creature`, whose characteristics are `chars`, were none marked on it (CR 120.4a, 120.6,
+/// 704.5g): its toughness, or its power where a static ability has it so (`CardDef::lethal_by_power`), of which a
+/// creature with 0 or less power still takes 1 (Zilortha, Strength Incarnate's ruling: no damage isn't lethal damage).
+pub fn lethal_damage_to(cx: &Cx, creature: ObjectId, chars: &Chars) -> i32 {
+    let s = cx.s();
+    let by_power = s.battlefield().iter().any(|&id| {
+        cx.cards().texts_linked(s, id).map(|(c, by)| RuleText::of(cx, id, c, by)).any(|t| {
+            !t.def.lethal_by_power.is_empty() && !cx.lost_all_abilities(id) && {
+                t.def.lethal_by_power.iter().enumerate().any(|(k, rule)| rule(cx, &t.asker(cx, RuleList::LethalByPower, k), creature))
+            }
+        })
+    });
+    if by_power { chars.power.unwrap_or(0).max(1) } else { chars.toughness.unwrap_or(0) }
+}
+
 /// Live sources of attack-only summoning-sickness exceptions (CR 302.6, 609.4).
 /// Asked lazily only when an otherwise eligible creature is summoning sick.
 /// Empty sources allocate nothing and read no extra characteristics.

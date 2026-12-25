@@ -44,13 +44,19 @@ static UNBLOCKED: CardDef = CardDef {
     damage_as_though_unblocked: &[creatures_you_control],
     ..CardDef::BLANK
 };
+static LETHAL_BY_POWER: CardDef = CardDef {
+    name: "Assignment Test Lethal By Power",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    lethal_by_power: &[creatures_you_control],
+    ..CardDef::BLANK
+};
 
 fn cx(game: &mut Game) -> Cx<'_> {
     Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
 }
 
 fn table(cards: &[(&'static CardDef, PlayerId)]) -> (Game, Vec<ObjectId>) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&NEGATIVE, &ABSOLUTE, &TOUGHNESS, &UNBLOCKED])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&NEGATIVE, &ABSOLUTE, &TOUGHNESS, &UNBLOCKED, &LETHAL_BY_POWER])));
     let mut game = Game::new(table, &crate::Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     let ids = cards.iter().map(|&(def, owner)| {
         let id = game.state.push_obj(Obj::new(table.id_of(def), owner, Zone::BATTLEFIELD));
@@ -748,4 +754,41 @@ fn the_choice_to_assign_as_though_unblocked_is_for_each_creature_it_changes() {
     cantrip_api::Game::add_effect(&mut cx(&mut without), ids[0], ids[0], EffectKind::LoseAllAbilities, Duration::EndOfTurn);
     deal_answering(&mut without, &[]);
     assert_eq!(without.state.player(THEM).life, 18);
+}
+
+/// CR 120.4a, 120.6: what is lethal to the creatures of the rule's controller is their power, at least 1, and to every other
+/// creature its toughness; the source's ability gone, toughness again (CR 611.3a). Excess damage is measured the same way.
+#[test]
+fn lethal_damage_is_measured_by_power_only_for_the_rules_creatures() {
+    for (power, lethal) in [(-2, 1), (0, 1), (2, 2), (6, 6)] {
+        let (mut game, ids) = table(&[(&NEGATIVE, ME), (&NEGATIVE, THEM), (&LETHAL_BY_POWER, ME)]);
+        let card = game.cards.id_of(&NEGATIVE);
+        for &id in &ids[..2] {
+            game.state.update_obj(id, |o| o.copy = Some(Copiable::of(card).sized(power, 4)));
+        }
+        let mut cx = cx(&mut game);
+        let measured = |cx: &Cx, id| static_rules::lethal_damage_to(cx, id, &cx.chars(id));
+        assert_eq!(measured(&cx, ids[0]), lethal, "power {power}");
+        assert_eq!(measured(&cx, ids[1]), 4, "an opponent's creature");
+        let excess = cantrip_api::Game::damage_result(&mut cx, ids[1], Target::Object(ids[0]), 7).expect("damage was dealt").excess;
+        assert_eq!(excess, 7 - lethal as u32, "power {power}");
+        cantrip_api::Game::add_effect(&mut cx, ids[2], ids[2], EffectKind::LoseAllAbilities, Duration::EndOfTurn);
+        assert_eq!(measured(&cx, ids[0]), 4, "the rule's source lost its abilities");
+    }
+}
+
+/// CR 704.5g, 704.5f: the state-based actions destroy by that measure, and a creature with 0 toughness dies by its toughness.
+#[test]
+fn the_state_based_actions_ask_what_is_lethal() {
+    let (mut game, ids) = table(&[(&NEGATIVE, ME), (&NEGATIVE, ME), (&NEGATIVE, ME), (&NEGATIVE, ME), (&LETHAL_BY_POWER, ME)]);
+    let card = game.cards.id_of(&NEGATIVE);
+    for (&id, (power, toughness, damage)) in ids.iter().zip([(6, 2, 5), (0, 4, 1), (0, 4, 0), (3, 0, 0)]) {
+        game.state.update_obj(id, |o| {
+            o.copy = Some(Copiable::of(card).sized(power, toughness));
+            o.damage = damage;
+        });
+    }
+    crate::settle::state_based_actions_alone(&mut cx(&mut game)).expect("no choices");
+    let there: Vec<bool> = ids[..4].iter().map(|&id| game.state.battlefield().contains(&id)).collect();
+    assert_eq!(there, [true, false, true, false]);
 }
