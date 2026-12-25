@@ -1,0 +1,59 @@
+# Curse of Death's Hold enchanting its own controller (CR 303.4, 613.4c): Bot1 enchants itself on turn 1. On turn 4 Bot1 casts
+# Elvish Mystic, a 1/1 that the Curse makes 0/0, so it dies on entering (CR 704.5f). The Curse reaches the enchanted player's
+# creatures, and this one is Bot1's, so Bot1's graveyard gains the Mystic. Bot2 and Bot3 play a land each turn and lose nothing.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Curse of Death's Hold
+Elvish Mystic
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Curse of Death's Hold.Cast(Bot1)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard.Count = 0
+Bot3.Graveyard.Count = 0
+Bot1.Life = 20
