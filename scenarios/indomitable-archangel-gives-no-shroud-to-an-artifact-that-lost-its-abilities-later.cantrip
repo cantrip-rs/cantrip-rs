@@ -1,0 +1,56 @@
+# Indomitable Archangel's grant is as old as the Archangel (CR 613.7a), so Turn to Frog, cast on Bot1's Memnite while only two artifacts were
+# out, is the later effect in layer 6 (CR 613.1f): when Mox Jet makes three, both Moxen get shroud and the Frog has none until the turn
+# ends. Bot2's own Memnite is not one of "artifacts you control" and never has shroud.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Memnite
+Black Lotus
+Indomitable Archangel
+Mox Jet
+Plains x14
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Memnite
+Turn to Frog
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Indomitable Archangel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Keywords = Shroud
+? Bot1.Battlefield.Mox Pearl.Keywords = Shroud
+? Bot1.Battlefield.Memnite.Subtypes = Frog
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite.Keywords = Shroud
+Bot2.Battlefield.Memnite.Keywords = (absent)
