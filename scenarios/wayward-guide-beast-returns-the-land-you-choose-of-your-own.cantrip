@@ -1,0 +1,37 @@
+# Wayward Guide-Beast: "a land you control" is Bot1's choice of its own. On turn 3 Bot1 has a Mountain and a Swamp; Bot2's
+# Island and Bot1's Mox Jet are refused, and the Swamp returns.
+
+[Bot1 Deck]
+Wayward Guide-Beast
+Mountain
+Swamp
+Mox Jet
+Mountain x11
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wayward Guide-Beast.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Attack()
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Wayward Guide-Beast > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Island)
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Swamp)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Island
+Bot1.Battlefield = Mountain; Mox Jet; Wayward Guide-Beast
+Bot1.Hand = Mountain; Mountain; Mountain; Mountain; Swamp
