@@ -1,0 +1,54 @@
+# Smogsteed Rider: "Whenever this creature attacks, each other attacking creature gains fear until end of turn." Bot1's first
+# Rider attacks on turn nine with Ornithopter: Ornithopter gains fear and the Rider does not give itself fear. On turn eleven
+# both Riders and Ornithopter attack: each Rider gives fear to the other and to Ornithopter. The fear ends at turn eleven's
+# cleanup, so Ornithopter has none on turn thirteen.
+
+[Bot1 Deck]
+Smogsteed Rider
+Smogsteed Rider
+Ornithopter
+Swamp x4
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Smogsteed Rider.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Smogsteed Rider.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Smogsteed Rider#1 > Bot2; Ornithopter > Bot2)
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Smogsteed Rider#1.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Keywords = Fear; Flying
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Smogsteed Rider#1 > Bot2; Smogsteed Rider#2 > Bot2; Ornithopter > Bot2)
+[T11 Bot1.Main2]
+? Bot1.Battlefield.Smogsteed Rider#1.Keywords = Fear
+? Bot1.Battlefield.Smogsteed Rider#2.Keywords = Fear
+? Bot1.Battlefield.Ornithopter.Keywords = Fear; Flying
+[T13 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Bot2.Life = 14
