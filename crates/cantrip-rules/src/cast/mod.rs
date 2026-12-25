@@ -879,11 +879,15 @@ pub(crate) fn cast(
     // (CR 601.2h), after the mana abilities that may gain life first (CR 601.2g): the cast is taken back now where none
     // of them could make the whole of it payable (CR 119.4, 118.3) - the offer's question (`life_payable_fed`) - and
     // otherwise the payment refuses it where the life total then can't cover it.
-    cost = cost.try_plus_life(added_life).ok_or(Stop::Cancel)?;
+    // A commander tax of "pay 2 life that many times" is so many payments of the added life, each a part of its own.
+    let taxes = cost::tax_life_payments(cx, spell);
+    let tax_life = 2 * taxes;
+    extra_parts.extend((0..taxes).map(|_| (CostOrigin::CommanderTax, Cost::pay_life(2), None)));
+    cost = cost.try_plus_life(added_life - tax_life).ok_or(Stop::Cancel)?;
     // What may take a permanent first is what this cast pays: the way's or alternative cost (emerge's), the additional and
     // optional costs chosen and what the permission adds (`extra`), the parts the targets and the static abilities add.
     let takes = || takes_a_permanent(&cost) || takes_a_permanent(&extra) || extra_parts.iter().any(|(_, c, _)| takes_a_permanent(c));
-    if added_life > 0 && !life_payable_fed(cx, player, cost.life() + extra.life() + life + x_life, Some(CostFor::Spell), takes, || mana_feed(cx, player)) {
+    if added_life > 0 && !life_payable_fed(cx, player, cost.life() + tax_life + extra.life() + life + x_life, Some(CostFor::Spell), takes, || mana_feed(cx, player)) {
         return Err(Stop::Cancel);
     }
     // The generic mana the cast's own reductions take off after the cost changes', all of it known before the order is.
@@ -917,7 +921,7 @@ pub(crate) fn cast(
     let waterbend = def.kicker.filter(|k| k.waterbend).map_or(0, |k| k.cost.generic * kicks)
         + bend.generic
         + u32::from(bend.x) * u32::from(item.x);
-    let life_owed = cost.life() + extra.life() + life + u32::from(x_life);
+    let life_owed = cost.life() + tax_life + extra.life() + life + u32::from(x_life);
     // CR 601.2f-h: what besides mana may pay for it, its own convoke, delve and improvise and what a permanent gives the spell.
     let with = pay_with(cx, &pay_with_grantors(cx), player, spell, def, None);
     let no_mana = def.keywords.has(Keyword::CantSpendManaToCast);

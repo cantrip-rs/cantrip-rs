@@ -56,6 +56,10 @@ static DRAGON: CardDef = CardDef {
 /// A Dragon whose cost has no generic mana: {R}{R} (CR 118.7a).
 static RED_DRAGON: CardDef = CardDef { name: "Red Cost Dragon", cost: mana("{R}{R}"), ..DRAGON };
 
+/// "Rather than pay {2} for each previous time you've cast this spell from the command zone this game, pay 2 life that many
+/// times": {R}{R}.
+static LIFE_TAXED: CardDef = CardDef { name: "Life Taxed Dragon", commander_tax_in_life: true, ..RED_DRAGON };
+
 /// A Goblin, no Dragon: {2}{R}.
 static GOBLIN: CardDef = CardDef { name: "Plain Cost Goblin", subtypes: SubtypeSet::of(&[Subtype::Goblin]), ..DRAGON };
 
@@ -67,7 +71,7 @@ static FILLER: CardDef = CardDef { name: "Command Cost Filler", types: TypeSet::
 static EMBLEM: CardDef = CardDef { name: "Command Cost Emblem", cost_changes: &[DRAGONS_COST_LESS], ..CardDef::BLANK };
 
 fn table() -> &'static CardTable {
-    Box::leak(Box::new(CardTable::new([&EMINENT, &BATTLEFIELD_ONLY, &COMMAND_ONLY, &DRAGON, &RED_DRAGON, &GOBLIN, &FILLER, &EMBLEM])))
+    Box::leak(Box::new(CardTable::new([&EMINENT, &BATTLEFIELD_ONLY, &COMMAND_ONLY, &DRAGON, &RED_DRAGON, &LIFE_TAXED, &GOBLIN, &FILLER, &EMBLEM])))
 }
 
 /// A Commander game in `YOU`'s first main phase with `YOU` holding priority, each player's commanders those given, in the
@@ -376,6 +380,39 @@ fn the_menu_row_of_a_recast_commander_shows_the_tax() {
     let option = options(&mut g).into_iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(red)).expect("offered");
     assert_eq!(crate::advice::cast_total(&crate::advice::Advice::new(&g), YOU, &option), Some((mana("{R}{R}"), mana("{2}{R}{R}"), 0)));
     assert_eq!(total(&mut g, red), mana("{2}{R}{R}"), "the total the cast pays");
+}
+
+/// A commander tax of life (CR 903.8, `CardDef::commander_tax_in_life`): no mana, 2 life for each time it was cast from the
+/// command zone before, each a payment of its own. With less life than all of them it isn't offered (CR 119.4), and a card like
+/// it elsewhere pays none.
+#[test]
+fn a_commander_tax_of_life_is_paid_in_so_many_payments() {
+    let (mut g, commanders) = setup(&[&LIFE_TAXED], &[]);
+    let taxed = commanders[0];
+    for _ in 0..2 {
+        g.log.push(Record {
+            serial: 0,
+            turn: 1,
+            step: Step::PrecombatMain,
+            active: YOU,
+            cause: Cause::Turn,
+            event: Event::Cast(Cast { spell: taxed, player: YOU, types: TypeSet::of(&[CardType::Creature]), from: ZoneKind::Command, way: 0, by: Grant::NONE, fact: 0 }),
+        });
+    }
+    give(&mut g, &[(Mana::R, 2)]);
+    assert_eq!(total(&mut g, taxed), mana("{R}{R}"));
+    let option = options(&mut g).into_iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(taxed)).expect("offered");
+    assert_eq!(crate::advice::cast_total(&crate::advice::Advice::new(&g), YOU, &option), Some((mana("{R}{R}"), mana("{R}{R}"), 4)));
+    let mut poor = g.clone();
+    poor.state.update_player(YOU, |p| p.life = 3);
+    assert!(!crate::advice::looks_payable(&crate::advice::Advice::new(&poor), YOU, &option), "3 life can't pay 2 twice");
+    assert!(crate::advice::looks_payable(&crate::advice::Advice::new(&g), YOU, &option));
+
+    let life = g.state.player(YOU).life;
+    cast(&mut g, taxed);
+    assert_eq!(g.state.player(YOU).life, life - 4);
+    let paid: Vec<i32> = g.log.iter().filter_map(|r| match r.event { Event::LifeChange { player: YOU, delta, .. } => Some(delta), _ => None }).collect();
+    assert_eq!(paid, [-2, -2]);
 }
 
 /// "Dragon" is a word of its text (CR 612): changed to "Goblin" on the card in the command zone, it reduces Goblin spells.

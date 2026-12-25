@@ -316,6 +316,17 @@ fn commander_taxed(game: &crate::Game, card: ObjectId) -> bool {
         && obj.commander_id.is_some_and(|identity| game.history().commander_casts_from_command_zone(&game.state, identity) > 0)
 }
 
+/// How many payments of 2 life the commander tax of the spell `id` being cast is (`CardDef::commander_tax_in_life`, CR 903.8):
+/// one for each time it was cast from the command zone before, and none for a spell whose tax is mana. Their life is in
+/// `Deltas::life`.
+pub(super) fn tax_life_payments(cx: &Cx, id: ObjectId) -> u32 {
+    let obj = cx.s().obj(id);
+    if !cx.s().commander || obj.cast_from != Some(ZoneKind::Command) || !cx.card(cx.cards().cast_as(obj)).commander_tax_in_life {
+        return 0;
+    }
+    obj.commander_id.map_or(0, |identity| cx.history().commander_casts_from_command_zone(cx.s(), identity))
+}
+
 /// The cost changes the spell `id` being cast carries itself (CR 601.2f): its card's, or a copy's. Asked only of a spell
 /// (`deltas_watched`), which is never a merged permanent.
 fn own_cost_changes(cx: &Cx, id: ObjectId) -> &'static [CostChange] {
@@ -739,10 +750,15 @@ fn deltas_each(
         }
         None => announced_q,
     };
-    let mut more = ManaCost { generic: commander_tax, ..ManaCost::ZERO };
+    // The tax "pay 2 life that many times" takes the place of (`CardDef::commander_tax_in_life`): the same number, of life.
+    let tax_in_life = commander_tax > 0 && match costed {
+        Costed::Spell(spell) => cx.card(face.unwrap_or_else(|| cx.cards().cast_as(cx.s().obj(spell)))).commander_tax_in_life,
+        _ => false,
+    };
+    let mut more = ManaCost { generic: if tax_in_life { 0 } else { commander_tax }, ..ManaCost::ZERO };
     let mut less = ManaCost::ZERO;
     let mut colored = [0u32; 5];
-    let mut life = 0u32;
+    let mut life = if tax_in_life { commander_tax } else { 0 };
     let mut least = 0u8;
     let mut discount = 0u32;
     let (mut only, mut spilling) = (false, false);
