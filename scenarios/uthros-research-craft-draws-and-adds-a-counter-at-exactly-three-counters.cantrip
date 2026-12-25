@@ -1,0 +1,65 @@
+# Uthros Research Craft: the "3+" striation is active at exactly three charge counters (CR 722.2a). Bot1 stations Agent of Horizons
+# (power 3) on turn 3, giving three counters. Twiddle is no artifact spell and triggers nothing; Black Lotus is one, and the trigger draws a
+# card and adds one counter, four in all.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Uthros Research Craft
+Black Lotus
+Twiddle
+Agent of Horizons
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Uthros Research Craft.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Agent of Horizons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Uthros Research Craft.Activate(Ability: Station)
+Bot1.Choose(Agent of Horizons)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Uthros Research Craft.Counters.Charge = 3
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Mox Ruby)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Uthros Research Craft.Counters.Charge = 3
+Bot1.Hand.Black Lotus.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Uthros Research Craft.Counters.Charge = 4
+Bot1.Hand.Count = 1

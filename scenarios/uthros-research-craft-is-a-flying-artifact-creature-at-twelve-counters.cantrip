@@ -1,0 +1,73 @@
+# Uthros Research Craft: "12+ | Flying", "It's an artifact creature at 12+" and "This Spacecraft gets +1/+0 for each artifact you control"
+# (base 0/8). Bot1 stations Phyrexian Soulgorger (power 8) on turn 3 and Frostbite Pyromental (power 4) on turn 5: twelve counters.
+# Bot1 controls four artifacts (the Craft and three Moxes), so it is a 4/8 artifact creature with flying (CR 702.9, 722.2b).
+
+[Bot1 Deck]
+Island
+Mountain
+Mountain
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Uthros Research Craft
+Phyrexian Soulgorger
+Frostbite Pyromental
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Uthros Research Craft.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Phyrexian Soulgorger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Uthros Research Craft.Activate(Ability: Station)
+Bot1.Choose(Phyrexian Soulgorger)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Frostbite Pyromental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Uthros Research Craft.Activate(Ability: Station)
+Bot1.Choose(Frostbite Pyromental)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Uthros Research Craft.Counters.Charge = 12
+Bot1.Battlefield.Uthros Research Craft.Types = Artifact; Creature
+Bot1.Battlefield.Uthros Research Craft.Power = 4
+Bot1.Battlefield.Uthros Research Craft.Toughness = 8
+Bot1.Battlefield.Uthros Research Craft.Keywords = Flying
