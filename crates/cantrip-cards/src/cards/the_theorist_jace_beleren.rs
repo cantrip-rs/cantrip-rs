@@ -1,16 +1,8 @@
 use cantrip_api::*;
 use cantrip_mechanics::targets;
 use cantrip_mechanics::targets::filters;
+use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
-
-/// "At the beginning of each opponent's draw step" (CR 503.1a, 603.2b): the draw step of a turn that is not its
-/// controller's.
-fn opponents_draw_step(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::StepBegan { step: Step::Draw } if q.state().turn.active != q.controller(source) => Fired::PLAIN,
-        _ => None,
-    }
-}
 
 /// "You draw a card."
 fn draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -54,7 +46,7 @@ fn ultimate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(when(EventMask::STEP_BEGAN, opponents_draw_step), draw_a_card, "At the beginning of each opponent's draw step, you draw a card."),
+        triggered(triggers::EACH_OPPONENTS_DRAW_STEP, draw_a_card, "At the beginning of each opponent's draw step, you draw a card."),
         ability(loyalty(1), make_illusion, "+1: Create a 1/1 blue Illusion creature token."),
         ability(loyalty(-2), cantrip_mechanics::effects::return_each_target_to_hand, "\u{2212}2: For each opponent, return up to one target artifact or creature that player controls to its owner's hand.")
             .targets(&[FOR_EACH_OPPONENT]),

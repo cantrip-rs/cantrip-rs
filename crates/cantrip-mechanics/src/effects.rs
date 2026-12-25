@@ -610,14 +610,15 @@ pub fn creatures_you_control_gain_keywords_they_have(g: &mut dyn Game, item: &St
 /// X it was cast with (CR 202.3e), which `Query::mana_value` reads. The mana-value-bounded destruction both halves of
 /// Austere Command use; the two wrappers below name each half.
 pub fn destroy_creatures_with_mana_value_between(g: &mut dyn Game, min: u32, max: u32) -> LeftBattlefield {
-    let doomed: Vec<ObjectId> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| g.chars(id).is(CardType::Creature) && (min..=max).contains(&g.mana_value(id)))
-        .collect();
+    let doomed = creatures_with_mana_value_between(g, min, max);
     g.destroy_all(&doomed)
+}
+
+/// The creatures on the battlefield with mana value `min` or more and `max` or less (CR 202.3), for an effect that does to them what
+/// `destroy_creatures_with_mana_value_between` doesn't: Wave of Terror's "they can't be regenerated".
+pub fn creatures_with_mana_value_between(q: &dyn Query, min: u32, max: u32) -> Vec<ObjectId> {
+    let battlefield = q.state().battlefield().iter().copied();
+    battlefield.filter(|&id| q.chars(id).is(CardType::Creature) && (min..=max).contains(&q.mana_value(id))).collect()
 }
 
 /// "Destroy all creatures with mana value `N` or less" (CR 701.8a): `destroy_creatures_with_mana_value_between` from 0.
@@ -1617,6 +1618,13 @@ pub fn reveal_top_card_to_hand_you_lose_life_equal_to_its_mana_value(g: &mut dyn
 pub fn draw_then_put_two_back(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
     g.draw(item.controller, n);
     put_cards_from_hand_on_top(g, item.controller, item.object, 2)
+}
+
+/// "Draw two cards, then put a card from your hand on top of your library" (CR 121.1, 401.4): any card in the hand by then. Conch
+/// Horn and Survivor of the Unseen print it.
+pub fn draw_two_then_put_a_card_on_top(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.draw(item.controller, 2);
+    put_cards_from_hand_on_top(g, item.controller, item.object, 1)
 }
 
 /// "[Player] chooses N cards from their hand and puts them on top of their library in any order" (CR 608.2d, 401.4): the cards are
@@ -5006,6 +5014,21 @@ pub fn damage_each_creature_defending_player_controls(g: &mut dyn Game, item: &S
         .filter(|&id| g.chars(id).is(CardType::Creature))
         .map(|id| (item.object, Target::Object(id), n))
         .collect();
+    g.damage_together(&hits);
+}
+
+/// "[This] deals `n` damage to target player or planeswalker and each creature that player or that planeswalker's controller
+/// controls" (CR 120.3), the target the item's first: one damage event for the target and each such creature, all dealt together. A
+/// planeswalker that is a creature too is dealt it once. Bonfire of the Damned and Heart of Bogardan print it, each with its own X.
+pub fn damage_target_and_each_creature_its_player_controls(g: &mut dyn Game, item: &StackItem, n: u32) {
+    let target = g.state().target(item, 0);
+    let controller = match target {
+        Target::Player(player) => player,
+        Target::Object(planeswalker) => g.controller(planeswalker),
+        _ => return,
+    };
+    let creatures = g.permanents_of(controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature) && target != Target::Object(id));
+    let hits: Vec<(ObjectId, Target, u32)> = std::iter::once(target).chain(creatures.map(Target::Object)).map(|hit| (item.object, hit, n)).collect();
     g.damage_together(&hits);
 }
 
