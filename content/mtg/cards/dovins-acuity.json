@@ -1,0 +1,6 @@
+{
+  "name": "Dovin's Acuity",
+  "manaCost": "{1}{W}{U}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, you gain 2 life and draw a card.\nWhenever you cast an instant spell during your main phase, you may return this enchantment to its owner's hand."
+}

@@ -1,0 +1,44 @@
+# Dovin's Acuity: "you may", and "your main phase" is either main phase (CR 505.1). On turn 3 Bot1 casts Shock in its first main
+# phase and declines, so the Acuity stays; it casts another in its second main phase and returns the Acuity.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby x2
+Dovin's Acuity
+Shock x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dovin's Acuity.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dovin's Acuity.Types = Enchantment
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand = Island; Island; Dovin's Acuity
