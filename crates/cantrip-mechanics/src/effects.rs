@@ -4807,6 +4807,23 @@ pub fn return_any_permanent_you_control_to_hand(g: &mut dyn Game, item: &StackIt
     return_a_permanent_you_control_to_hand(g, item, rule)
 }
 
+/// "Return each creature your opponents control with toughness X or less to its owner's hand, where X is the number of Islands you
+/// control" (CR 608.2h, 612.2): X is counted as this resolves, "Islands" as the source's text has the word, and the creatures return
+/// together. Spectral Deluge and Scourge of Fleets print it.
+pub fn return_opponents_creatures_with_toughness_up_to_your_islands(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let island = crate::lands::word(g, item.object, crate::lands::sub(Subtype::Island));
+    let x = crate::permanents_with_subtype_you_control(g, you, island) as i32;
+    let creatures: Vec<ObjectId> = g
+        .state()
+        .opponents(you)
+        .flat_map(|opponent| g.permanents_of(opponent))
+        .filter(|&id| g.chars(id).is(CardType::Creature) && g.chars(id).toughness.is_some_and(|toughness| toughness <= x))
+        .collect();
+    g.return_to_hand(&creatures);
+    Ok(())
+}
+
 /// "Put this card from your graveyard into your library [second, third] from the top" (CR 401.7): the ability's own source, with
 /// `ABOVE` cards left on top of it, or on the bottom of a library with fewer. Nothing if it is no longer the object it was by
 /// the time the ability resolves (CR 400.7). Screaming Swarm (second from the top, one above), Bookwurm (third, two) and
