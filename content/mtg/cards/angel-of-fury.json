@@ -1,0 +1,11 @@
+{
+  "name": "Angel of Fury",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature dies, you may shuffle it into its owner's library.",
+  "keywords": [
+    "Flying"
+  ]
+}
