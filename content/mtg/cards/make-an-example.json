@@ -1,0 +1,6 @@
+{
+  "name": "Make an Example",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each opponent separates the creatures they control into two piles. For each opponent, you choose one of their piles. Each opponent sacrifices the creatures in their chosen pile. (Piles can be empty.)"
+}
