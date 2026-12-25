@@ -3959,6 +3959,14 @@ pub fn may_untap_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
+/// "Sacrifice this creature unless you pay {1} for each card in your hand" (CR 118.12a, 608.2c, 701.21a): the hand is counted as the
+/// ability resolves; with an empty hand the payment is {0}, which the player still chooses to pay (CR 118.5). Megatherium prints it
+/// as it enters and Extravagant Spirit at its controller's upkeep.
+pub fn sacrifice_this_unless_pay_one_for_each_card_in_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let hand = crate::cards_in_hand(g, item.controller) as u32;
+    sacrifice_this_unless_pay(g, item, Cost::mana(generic(hand)))
+}
+
 /// "Sacrifice this [permanent] unless you pay [cost]" (CR 608.2c, 701.21a, 118.1): the resolving ability's controller pays
 /// `payment` or sacrifices the source. Arcades Sabboth and Phantasmal Forces print it at the beginning of their controller's upkeep.
 pub fn sacrifice_this_unless_pay(g: &mut dyn Game, item: &StackItem, payment: Cost) -> Result<(), Suspend> {
