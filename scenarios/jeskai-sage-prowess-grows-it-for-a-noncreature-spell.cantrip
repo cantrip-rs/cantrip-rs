@@ -1,0 +1,39 @@
+# Jeskai Sage: prowess (CR 702.108a). Consider makes the 1/1 a 2/2 until end of turn; the Memnite, a creature spell, does not
+# grow it further. On turn 2 it is a 1/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Jeskai Sage
+Mox Sapphire
+Memnite
+Giant Growth
+Consider
+Island x15
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jeskai Sage.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jeskai Sage.Power = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot1.Battlefield.Jeskai Sage.Power = 2
+? Bot1.Battlefield.Jeskai Sage.Toughness = 2
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Jeskai Sage.Power = 1
+Bot1.Battlefield.Jeskai Sage.Toughness = 1
