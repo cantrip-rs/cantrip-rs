@@ -1,0 +1,22 @@
+# "Return a creature you control" isn't "another": with an Ornithopter in play Bot1 may still choose the Drake itself (CR 608.2d).
+
+[Bot1 Deck]
+Mox Sapphire
+Ornithopter
+Shrieking Drake
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shrieking Drake.Cast
+Bot1.Choose(Shrieking Drake)
+? Bot1.Hand.Shrieking Drake.Power = 1
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Ornithopter
