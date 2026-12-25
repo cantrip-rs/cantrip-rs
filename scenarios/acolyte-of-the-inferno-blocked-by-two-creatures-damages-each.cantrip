@@ -1,0 +1,47 @@
+# "Whenever this creature becomes blocked by a creature, it deals 2 damage to that creature" triggers once for each blocker (CR
+# 509.3d). Bot2's Ornithopter and Wall of Wood both block Acolyte of the Inferno: each is dealt 2, which kills the Ornithopter
+# (0/2) and leaves the Wall (0/4) with 2 damage before combat damage.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Acolyte of the Inferno
+Mountain x16
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Ornithopter
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Acolyte of the Inferno.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Acolyte of the Inferno > Bot2)
+Bot2.Block(Ornithopter > Acolyte of the Inferno; Wall of Wood > Acolyte of the Inferno)
+Bot1.Triggers(Acolyte of the Inferno; Acolyte of the Inferno)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Step = Blockers
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Wall of Wood.Damage = 2
+Bot1.Battlefield.Acolyte of the Inferno.Damage = 0
