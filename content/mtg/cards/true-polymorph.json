@@ -1,0 +1,6 @@
+{
+  "name": "True Polymorph",
+  "manaCost": "{4}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Target artifact or creature becomes a copy of another target artifact or creature."
+}
