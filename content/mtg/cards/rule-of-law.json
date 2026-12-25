@@ -1,0 +1,6 @@
+{
+  "name": "Rule of Law",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Each player can't cast more than one spell each turn."
+}

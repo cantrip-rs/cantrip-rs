@@ -1,0 +1,52 @@
+# Rule of Law: "Each player can't cast more than one spell each turn" (CR 101.2). Bot1 casts Mox Pearl on turn 1 and, on turn 3,
+# Rule of Law (paid with two Plains and Mox Pearl); Mox Sapphire is then refused that turn. On turn 4 Bot2 casts Mox Emerald and its
+# Mox Ruby is refused. On turn 5 a new turn: Bot1 casts Mox Sapphire.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Plains
+Rule of Law
+Mox Sapphire
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rule of Law.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mox Sapphire.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Rule of Law.Types = Enchantment
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Mox Ruby = (absent)
