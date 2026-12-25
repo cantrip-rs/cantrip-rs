@@ -1,0 +1,59 @@
+# Child of Alara: "They can't be regenerated." Bot2 Terminates the Child on turn 4 and, with the death trigger on the stack, pays
+# {B} to regenerate Drudge Skeletons. The shield does not save it (CR 701.19c): the Skeletons are destroyed with everything else
+# but the lands.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Child of Alara
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Terminate
+Drudge Skeletons
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Child of Alara.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Drudge Skeletons.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Child of Alara)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield = Drudge Skeletons; Mox Jet; Mox Ruby; Swamp
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield = Swamp
+Bot2.Graveyard.Count = 4

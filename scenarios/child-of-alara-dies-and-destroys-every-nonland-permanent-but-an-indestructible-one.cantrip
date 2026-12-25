@@ -1,0 +1,50 @@
+# Child of Alara: "When Child of Alara dies, destroy all nonland permanents." Bot2 Terminates the Child on turn 2. Bot1's Moxen
+# and Bot2's own Moxen and Memnite are destroyed; each player's Island, being a land, and Bot2's indestructible Darksteel Relic
+# stay.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Child of Alara
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Terminate
+Memnite
+Darksteel Relic
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Child of Alara.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Darksteel Relic.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Child of Alara)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Graveyard.Count = 6
+Bot2.Battlefield = Darksteel Relic; Island
+Bot2.Graveyard.Count = 4
