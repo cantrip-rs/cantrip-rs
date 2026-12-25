@@ -554,6 +554,42 @@ fn given_away(_: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<
     Ok(())
 }
 
+/// "This land enters under the control of an opponent of your choice" (`CardDef::enters_under`, CR 616.1b): applied before the
+/// others, so it is under that player's control as its own "enters tapped" and another's "enter untapped" are ordered, and that
+/// player orders them (CR 616.1, 616.1f).
+#[test]
+fn a_permanent_given_to_an_opponent_as_it_enters_has_that_player_order_the_rest() {
+    static HANDED_OVER: CardDef = CardDef { name: "Entry Order Handed Over", enters_under: Some(given_away), ..TAPLAND };
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &UNTAPPER, &HANDED_OVER])));
+    let mut g = Game::new(table, &Setup { decks: vec![vec![table.id_of(&FILLER); 20]; 2], ..Default::default() });
+    while !g.state.agenda.is_empty() {
+        g.state.frame_remove(0);
+    }
+    g.state.update_turn(|t| {
+        t.active = YOU;
+        t.priority = YOU;
+        t.set_step(Step::PrecombatMain);
+    });
+    g.state.frame_push(Frame::new(FrameKind::Priority));
+    g.state.update_player(YOU, |p| p.turn_began = 1);
+    let untapper = put(&mut g, &UNTAPPER, YOU, Zone::BATTLEFIELD);
+    let land = put(&mut g, &HANDED_OVER, YOU, Zone::hand(YOU));
+    g.run();
+    let r = g.pending().cloned().expect("a question");
+    let RequestKind::Priority { options } = &r.kind else { panic!("priority") };
+    let option = options.iter().find(|o| o.source == Some(land)).cloned().expect("the land play is offered");
+    g.answer(r.id, YOU, Answer::Act(Action::of(&option))).expect("a legal answer");
+    g.run();
+    let r = g.pending().cloned().expect("the order is asked");
+    let RequestKind::ChooseReplacement { sources, .. } = &r.kind else { panic!("the order of replacements: {:?}", r.kind) };
+    assert_eq!(r.player, THEM, "its controller as it enters orders the effects");
+    let last = sources.iter().position(|&s| s == untapper).expect("the other effect is offered");
+    g.answer(r.id, THEM, Answer::Index(last as u8)).expect("a legal answer");
+    g.run();
+    let new = g.state.obj(g.state.obj(land).became.expect("the land entered"));
+    assert_eq!((new.controller, new.owner, new.tapped), (THEM, YOU, true));
+}
+
 /// "... enters transformed" written as `CardDef::enters` (CR 616.1d).
 fn turned_over(_: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
     entering.transformed = true;
