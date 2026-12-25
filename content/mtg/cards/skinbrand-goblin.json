@@ -1,0 +1,8 @@
+{
+  "name": "Skinbrand Goblin",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Bloodrush — {R}, Discard this card: Target attacking creature gets +2/+1 until end of turn."
+}
