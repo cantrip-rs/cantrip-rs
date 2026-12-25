@@ -1,0 +1,6 @@
+{
+  "name": "Swift Justice",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, target creature gets +1/+0 and gains first strike and lifelink."
+}
