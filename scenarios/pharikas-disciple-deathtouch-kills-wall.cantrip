@@ -1,0 +1,40 @@
+# Pharika's Disciple (2/3, deathtouch, renown 1): cast on turn 1 with Forest, Mox Emerald, Mox Jet and Mox Pearl ({3}{G}). Bot2's
+# Wall of Wood (0/4) blocks it on turn 3: the 2 deathtouch damage destroys the Wall, which has 4 toughness. The Disciple takes nothing.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Pharika's Disciple
+Forest x20
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pharika's Disciple.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pharika's Disciple > Bot2)
+Bot2.Block(Wall of Wood > Pharika's Disciple)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Wall of Wood = (absent)
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Wall of Wood
+Bot1.Battlefield.Pharika's Disciple.Damage = 0
