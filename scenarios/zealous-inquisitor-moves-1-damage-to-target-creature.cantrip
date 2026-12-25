@@ -1,0 +1,73 @@
+# Zealous Inquisitor (2/2): "{1}{W}: The next 1 damage that would be dealt to this creature this turn is dealt to target
+# creature instead" (CR 614.9). Neither {2}{W} nor {1}{W} can be paid with red mana alone. Bot2 casts Shock at it; Bot1
+# activates it: a player is refused as a target, Bot2's Memnite is taken. 1 damage kills the Memnite and the other 1 is
+# dealt to the Inquisitor.
+
+[Bot1 Deck]
+Mox Ruby x3
+Zealous Inquisitor
+Mox Pearl
+Mox Ruby
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zealous Inquisitor.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zealous Inquisitor.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Zealous Inquisitor.Activate(Bot1.Battlefield.Zealous Inquisitor; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Zealous Inquisitor)
+Bot2.Pass
+! Bot1.Battlefield.Zealous Inquisitor.Activate(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Zealous Inquisitor.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Zealous Inquisitor.Damage = 1
+Bot2.Graveyard = Memnite; Shock
