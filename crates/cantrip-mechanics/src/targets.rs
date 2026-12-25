@@ -1859,6 +1859,20 @@ pub fn card_in_an_opponents_graveyard(q: &dyn Query, asker: &Asker, t: Target) -
 /// "Target card from an opponent's graveyard": see `card_in_an_opponents_graveyard`.
 pub const CARD_IN_AN_OPPONENTS_GRAVEYARD: TargetSpec = target(card_in_an_opponents_graveyard);
 
+/// "Target card in a graveyard other than a basic land card" (CR 115.1, 205.4a): any player's graveyard; a nonbasic land card is
+/// one, and so is a basic card that isn't a land. Extirpate and Surgical Extraction print it.
+pub fn card_in_a_graveyard_other_than_a_basic_land(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_a_graveyard_filter(q, asker, t) && matches!(t, Target::Object(card) if !crate::lands::is_basic_land_card(q, card))
+}
+
+/// "Target card from a graveyard" of the player an earlier slot of the same spell or ability chose (CR 115.1, 601.2c): a card in
+/// that player's graveyard, still that card (CR 400.7). Rite of Renewal, Dwell on the Past and Stream of Consciousness print it.
+pub fn card_in_their_graveyard(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    let Target::Object(id) = t else { return false };
+    let Some(Target::Player(player)) = q.chosen_targets().iter().copied().find(|chosen| matches!(chosen, Target::Player(_))) else { return false };
+    q.obj(id).zone == Zone::graveyard(player) && q.obj(id).is_card() && q.obj(id).became.is_none()
+}
+
 /// "Target card from defending player's graveyard" (CR 115.1, 508.5): any card in the graveyard of the defending player of
 /// the ability's source - the player it attacks, or, once it has left combat, the one it was attacking
 /// (`Query::defending_player`) - still that card (CR 400.7). Hive of the Eye Tyrant and Graven Abomination print it.

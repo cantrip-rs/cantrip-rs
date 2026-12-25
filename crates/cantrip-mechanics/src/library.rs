@@ -2139,8 +2139,8 @@ pub fn put_first_target_on_the_bottom(g: &mut dyn Game, item: &StackItem) -> Res
 }
 
 /// "Shuffle target [permanent] into its owner's library" (CR 701.24a, 400.3), or "its owner shuffles it into their library": the
-/// first target, if it is still legal as the ability resolves (CR 608.2b). Ice Magic, Living Library and Teferi Akosa of
-/// Zhalfir print it.
+/// first target, if it is still legal as the ability resolves (CR 608.2b). Ice Magic, Living Library, Unravel the Aether, Deglamer
+/// and Teferi Akosa of Zhalfir print it.
 pub fn shuffle_first_target_in(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
     g.put_into_library(&[permanent], LibraryPlace::ShuffledIn);
@@ -2194,6 +2194,34 @@ pub fn owner_puts_first_target_on_top_or_bottom_then_surveil<const N: usize>(g: 
     owner_puts_on_top_or_bottom(g, item.object, permanent)?;
     g.end_sentence();
     crate::effects::surveil(g, item, N)
+}
+
+/// "Shuffles up to N target cards from their graveyard into their library" for the cards already chosen (CR 701.24a): they go
+/// on top of their owners' libraries and `player`'s library is shuffled even when no card is left to go in, since the shuffle
+/// is an instruction of its own. Rite of Renewal, Dwell on the Past and Stream of Consciousness print it of cards in a
+/// graveyard; Piper's Melody and Renewing Touch of creature cards in their controller's graveyard.
+pub fn shuffle_cards_into_library(g: &mut dyn Game, player: PlayerId, cards: &[ObjectId]) {
+    g.put_into_library(cards, LibraryPlace::Top);
+    g.shuffle(player);
+}
+
+/// "Target player shuffles up to four target cards from their graveyard into their library" (CR 701.24a, 115.1): the player is the
+/// first target, the cards the second, all in that player's graveyard (`targets::card_in_their_graveyard`). With the player no
+/// longer a legal target nothing is shuffled, the cards with it (CR 608.2b). Dwell on the Past and Stream of Consciousness print it.
+pub fn target_player_shuffles_chosen_graveyard_cards(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let cards: Vec<ObjectId> = g.state().spec_targets(item, 1).filter_map(|slot| crate::targets::object(g, item, slot)).collect();
+    shuffle_cards_into_library(g, player, &cards);
+    Ok(())
+}
+
+/// "Shuffle any number of target creature cards from your graveyard into your library" (CR 701.24a): the cards still legal go
+/// into your library and it is shuffled even when none is left, a shuffle being an instruction of its own. Piper's Melody and
+/// Renewing Touch print it.
+pub fn shuffle_chosen_targets_into_your_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let cards = crate::targets::legal_objects(g, item);
+    shuffle_cards_into_library(g, item.controller, &cards);
+    Ok(())
 }
 
 /// "Mill `count` cards, then return [`rule`] from your graveyard to your hand" (CR 701.17, 608.2c): the choice is made from the

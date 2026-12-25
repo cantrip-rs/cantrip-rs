@@ -1,14 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{library, targets};
 use cantrip_oracle as oracle;
-
-/// "Up to four target cards from their graveyard": in the graveyard of the player an earlier slot chose (CR 115.1, 601.2c),
-/// not merely in some graveyard.
-fn card_in_their_graveyard(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    let Target::Object(id) = t else { return false };
-    let Some(Target::Player(player)) = q.chosen_targets().iter().copied().find(|chosen| matches!(chosen, Target::Player(_))) else { return false };
-    q.obj(id).zone == Zone::graveyard(player) && q.obj(id).is_card() && q.obj(id).became.is_none()
-}
 
 /// "Return up to two target permanent cards from your graveyard to your hand. Target player shuffles up to four target cards
 /// from their graveyard into their library. Exile Rite of Renewal." Each sentence is its own instruction (CR 608.2c): the cards
@@ -21,8 +13,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.end_sentence();
     if let Some(player) = g.state().spec_targets(item, 1).find_map(|slot| targets::player(g, item, slot)) {
         let shuffling: Vec<ObjectId> = g.state().spec_targets(item, 2).filter_map(|slot| targets::object(g, item, slot)).collect();
-        g.put_into_library(&shuffling, LibraryPlace::Top);
-        g.shuffle(player);
+        library::shuffle_cards_into_library(g, player, &shuffling);
     }
     g.end_sentence();
     g.exile(item.object);
@@ -30,6 +21,6 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[targets::PERMANENT_CARD_IN_YOUR_GRAVEYARD.between(0, 2), targets::PLAYER, target(card_in_their_graveyard).between(0, 4)], effect),
+    spell: spell(&[targets::PERMANENT_CARD_IN_YOUR_GRAVEYARD.between(0, 2), targets::PLAYER, target(targets::card_in_their_graveyard).between(0, 4)], effect),
     ..oracle::RITE_OF_RENEWAL
 };
