@@ -1,0 +1,68 @@
+# Lavabrink Venturer (3/3) with even chosen has protection from each even mana value, zero among them (CR 702.16a, the card's reminder):
+# Memnite (0) may not block it and Elvish Mystic (1) may. Lightning Strike (2) can't target it and Lightning Bolt (1) can, killing it.
+# Bot1's own Lightning Greaves (2) can't be attached to it either (CR 702.16c), though they can be to Bot1's Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Lavabrink Venturer
+Mox Pearl
+Mox Ruby
+Lightning Greaves
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Mountain
+Elvish Mystic
+Memnite
+Lightning Bolt
+Lightning Strike
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lavabrink Venturer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Even)
+? Bot1.Battlefield.Lavabrink Venturer.ProtectionFromManaValue = each even mana value
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Lightning Greaves.Activate(Lavabrink Venturer; Ability: Equip)
+Bot1.Battlefield.Lightning Greaves.Activate(Ornithopter; Ability: Equip)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Lightning Greaves.AttachedTo = Ornithopter
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Lavabrink Venturer > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Lavabrink Venturer)
+Bot2.Block(Elvish Mystic > Lavabrink Venturer)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Elvish Mystic
+? Bot1.Battlefield.Lavabrink Venturer.Damage = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Strike.Cast(Bot1.Battlefield.Lavabrink Venturer)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lavabrink Venturer)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Lavabrink Venturer; Black Lotus

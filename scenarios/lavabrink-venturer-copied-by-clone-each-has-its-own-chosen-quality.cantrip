@@ -1,0 +1,52 @@
+# A Clone entering as Lavabrink Venturer makes the choice of its text for itself (CR 707.5, 614.12a): Bot1's Venturer has odd, and
+# Bot2, asked the same question for the copy, chooses even. Bot1's Lightning Bolt (mana value 1) can't target Bot1's own Venturer,
+# and may target the copy, whose 3 toughness it kills; Lightning Strike (mana value 2) can't target the copy.
+
+[Bot1 Deck]
+Black Lotus
+Lavabrink Venturer
+Mox Ruby
+Mox Pearl
+Lightning Bolt
+Lightning Strike
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Clone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lavabrink Venturer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Odd)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Name(Even)
+? Bot1.Battlefield.Lavabrink Venturer.ProtectionFromManaValue = each odd mana value
+? Bot2.Battlefield.Lavabrink Venturer.ProtectionFromManaValue = each even mana value
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Hand.Lightning Strike.Cast(Bot2.Battlefield.Lavabrink Venturer)
+! Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lavabrink Venturer)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Lavabrink Venturer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Clone; Black Lotus
+Bot1.Battlefield.Lavabrink Venturer.Damage = 0
