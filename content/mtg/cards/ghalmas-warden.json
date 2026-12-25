@@ -1,0 +1,8 @@
+{
+  "name": "Ghalma's Warden",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Elephant Soldier",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Metalcraft — This creature gets +2/+2 as long as you control three or more artifacts."
+}
