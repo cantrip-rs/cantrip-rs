@@ -1,0 +1,8 @@
+{
+  "name": "Ride Guide",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Human Employee",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, open an Attraction. (Put the top card of your Attraction deck onto the battlefield.)"
+}
