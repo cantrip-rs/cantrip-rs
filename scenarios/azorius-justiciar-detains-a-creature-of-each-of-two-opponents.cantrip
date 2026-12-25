@@ -1,0 +1,83 @@
+# Azorius Justiciar {2}{W}{W} (2/2): "When this creature enters, detain up to two target creatures your opponents control." A
+# Plains, an Island, a Mox Sapphire and a Mox Jet can't pay for it, having only one white. The Justiciar itself, Bot2's Mox
+# Ruby and Bot2's Forest are refused as targets, and so are three creatures at once. It detains Bot2's and Bot3's Llanowar
+# Elves: neither attacks or taps for mana in its controller's turn, 5 and 6, while each player's Ornithopter attacks. Both
+# detains last until Bot1's next turn, turn 7 (CR 701.35a): in its upkeep both Elves make {G}.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Jet
+Island
+Azorius Justiciar
+Mox Pearl
+Island x24
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Mox Ruby
+Plains x24
+
+[Bot3 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Plains x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Azorius Justiciar.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Azorius Justiciar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1.Battlefield.Azorius Justiciar)
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves; Bot2.Battlefield.Ornithopter; Bot3.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves; Bot3.Battlefield.Llanowar Elves)
+[T5 Bot2.Main1]
+! Bot2.Battlefield.Llanowar Elves.Activate
+! Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+? Turn = 5
+[T6 Bot3.Main1]
+! Bot3.Battlefield.Llanowar Elves.Activate
+! Bot3.Attack(Llanowar Elves > Bot1)
+Bot3.Attack(Ornithopter > Bot1)
+? Turn = 6
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Llanowar Elves.Activate
+? Bot2.Mana = {G}
+Bot2.Pass
+Bot3.Battlefield.Llanowar Elves.Activate
+? Bot3.Mana = {G}
+? Step = Upkeep
+
+[Expect]
+Turn = 7
+Bot1.Life = 20
