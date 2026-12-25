@@ -1,0 +1,61 @@
+# On turn 3 two of Bot2's creatures, a Memnite and an Ornithopter, block Sisters of Stone Death and {B}{G} exiles each. {2}{B} then puts one of them,
+# chosen as the ability resolves, onto the battlefield under Bot1's control: Bot1 takes the Memnite and the Ornithopter stays exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sisters of Stone Death
+Swamp
+Forest
+Mox Jet
+Mox Emerald
+Mox Jet
+Mox Emerald
+Island x11
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sisters of Stone Death.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Sisters of Stone Death > Bot2)
+Bot2.Block(Memnite > Sisters of Stone Death; Ornithopter > Sisters of Stone Death)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sisters of Stone Death.Activate(Ability: Exile target creature blocking; Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sisters of Stone Death.Activate(Ability: Exile target creature blocking; Bot2.Battlefield.Ornithopter)
+
+[T5 Bot1.Main1]
+? Exile.Count = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sisters of Stone Death.Activate(Ability: Put a creature card exiled with Sisters)
+Bot1.Choose(Memnite)
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Exile = Ornithopter

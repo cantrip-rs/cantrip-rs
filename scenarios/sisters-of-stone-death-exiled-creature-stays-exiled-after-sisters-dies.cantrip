@@ -1,0 +1,104 @@
+# Sisters of Stone Death (7/5) is cast on turn 9 for its 8 mana. On turn 11 Bot2's Grizzly Bears block it and {B}{G} exiles the Bears
+# permanently. Bot1 then deals 6 damage with two Lightning Bolts in its second main phase, Sisters dies, and the Bears stay in exile
+# (Bot2 still has no Grizzly Bears on the battlefield, and Bot2 stays at 20).
+
+[Bot1 Deck]
+Black Lotus
+Sisters of Stone Death
+Forest
+Swamp
+Forest
+Swamp
+Forest
+Lightning Bolt
+Mountain
+Lightning Bolt
+Mountain
+Swamp
+Forest x6
+Swamp x6
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sisters of Stone Death.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Sisters of Stone Death > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Block(Grizzly Bears > Sisters of Stone Death)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sisters of Stone Death.Activate(Ability: Exile target creature blocking; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T11 Bot1.Main2]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sisters of Stone Death)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sisters of Stone Death)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot2.Exile.Grizzly Bears.Power = 2
+Bot1.Graveyard.Count = 4

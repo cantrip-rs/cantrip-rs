@@ -1,0 +1,90 @@
+# Sisters of Stone Death (7/5) is cast on turn 9 with Black Lotus's black and five lands (eight mana, the Lotus kept from turn 1). On turn 11
+# it attacks Bot2, and its {G} ability makes Bot2's Grizzly Bears block it this turn if able: `! Bot2.Block(Count: 0)` refuses declining.
+# The Bears deal 2 to Sisters (Sisters' damage shows the block) and take 7; Bot2 takes nothing. Bot2's graveyard also holds discarded Forests, so it is not checked.
+
+[Bot1 Deck]
+Black Lotus
+Sisters of Stone Death
+Forest
+Swamp
+Forest
+Swamp
+Forest
+Swamp
+Forest x6
+Swamp x6
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sisters of Stone Death.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Sisters of Stone Death > Bot2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sisters of Stone Death.Activate(Ability: Target creature blocks Sisters; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot2.Block(Count: 0)
+Bot2.Block(Grizzly Bears > Sisters of Stone Death)
+[T11 Bot1.Main2]
+? Bot1.Battlefield.Sisters of Stone Death.Damage = 2
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
