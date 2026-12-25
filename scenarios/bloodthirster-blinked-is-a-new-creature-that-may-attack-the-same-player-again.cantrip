@@ -1,0 +1,69 @@
+# Bloodthirster attacks Bot2 on turn 3 (Mass Hysteria gives haste), and its damage adds a combat phase. At the beginning of that combat
+# Ephemerate exiles it and returns it: a new object that has attacked nobody (CR 400.7), which may attack Bot2. In the third combat
+# phase it is untapped and hasty again, but has attacked Bot2 and can't do so, while Memnite can.
+
+[Bot1 Deck]
+Bloodthirster
+Black Lotus
+Mox Ruby
+Mox Jet
+Plains
+Ephemerate
+Memnite
+Mass Hysteria
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bloodthirster.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mass Hysteria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Bloodthirster > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 14
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Bloodthirster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = Attackers
+Bot1.Attack(Bloodthirster > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 8
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+? Step = Attackers
+? Bot1.Battlefield.Bloodthirster.Tapped = false
+! Bot1.Attack(Bloodthirster > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Turn = 3
+Bot2.Life = 7
