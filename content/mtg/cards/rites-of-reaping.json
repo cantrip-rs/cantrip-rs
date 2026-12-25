@@ -1,0 +1,6 @@
+{
+  "name": "Rites of Reaping",
+  "manaCost": "{4}{B}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets +3/+3 until end of turn. Another target creature gets -3/-3 until end of turn."
+}
