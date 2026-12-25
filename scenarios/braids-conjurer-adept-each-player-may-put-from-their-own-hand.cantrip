@@ -1,0 +1,34 @@
+# Braids, Conjurer Adept: in Bot2's upkeep on turn 2 it is Bot2 who is asked, about Bot2's hand: Drover Grizzly (a creature)
+# enters untapped under Bot2's control. Bot1 is not asked, since Bot1's upkeep is not this one.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Braids, Conjurer Adept
+Forest x12
+
+[Bot2 Deck]
+Drover Grizzly
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Braids, Conjurer Adept.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Choose(Drover Grizzly)
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Drover Grizzly
+Bot2.Battlefield.Drover Grizzly.Tapped = false
