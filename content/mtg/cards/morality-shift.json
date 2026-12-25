@@ -1,0 +1,6 @@
+{
+  "name": "Morality Shift",
+  "manaCost": "{5}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Exchange your graveyard and library. Then shuffle your library."
+}

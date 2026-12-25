@@ -1,0 +1,40 @@
+# Morality Shift: "Exchange your graveyard and library. Then shuffle your library." (CR 701.12d). On turn 1 Bot1 sacrifices Black Lotus
+# (BBB) and taps four Moxen for the {5}{B}{B} cost. The graveyard (Lotus) and library (Island, Forest) trade places, the library is
+# shuffled, and the resolved Shift goes to the graveyard after the exchange, so the graveyard ends as Island, Forest, Morality Shift.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Morality Shift
+Memnite
+Island
+Forest
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Morality Shift.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 1
+Bot1.Library.Top = Black Lotus
+Bot1.Graveyard = Morality Shift; Forest; Island
+Bot1.Hand = Memnite
+Bot1.Shuffles = 1
