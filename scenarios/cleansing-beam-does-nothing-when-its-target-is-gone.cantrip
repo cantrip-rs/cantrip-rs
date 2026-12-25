@@ -1,0 +1,55 @@
+# Bot2 answers Cleansing Beam with Unsummon on its target, Mons's Goblin Raiders. The only target is illegal, so nothing happens
+# (CR 608.2b): Bot2's other red creature, Raging Goblin, is not damaged.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mountain
+Cleansing Beam
+Island x15
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mons's Goblin Raiders
+Raging Goblin
+Unsummon
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Cleansing Beam.Cast(Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Mons's Goblin Raiders)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mons's Goblin Raiders = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Cleansing Beam
+Bot2.Battlefield.Raging Goblin.Damage = 0

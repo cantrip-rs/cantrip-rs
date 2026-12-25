@@ -1,0 +1,69 @@
+# Cleansing Beam deals 2 damage to its target and to each other creature that shares a color with it. Slippery Bogle, green and blue,
+# has hexproof: Bot1 can't target it, but the Beam at Giant Spider kills it, since it isn't targeted. The Spider and Bot1's own green
+# Wall of Wood have 2 damage each; the red Raging Goblin has none.
+# With no red mana the Beam can't be cast.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island
+Cleansing Beam
+Wall of Wood
+Mountain
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Ruby
+Giant Spider
+Slippery Bogle
+Raging Goblin
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wall of Wood.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Slippery Bogle.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Spider.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Cleansing Beam.Cast(Giant Spider; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Cleansing Beam.Cast(Slippery Bogle)
+Bot1.Hand.Cleansing Beam.Cast(Giant Spider)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Slippery Bogle; Black Lotus
+Bot2.Battlefield.Giant Spider.Damage = 2
+Bot1.Battlefield.Wall of Wood.Damage = 2
+Bot2.Battlefield.Raging Goblin.Damage = 0
+Bot1.Life = 20
+Bot2.Life = 20
