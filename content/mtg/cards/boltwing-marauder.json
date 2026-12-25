@@ -1,0 +1,11 @@
+{
+  "name": "Boltwing Marauder",
+  "manaCost": "{3}{B}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever another creature you control enters, target creature gets +2/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

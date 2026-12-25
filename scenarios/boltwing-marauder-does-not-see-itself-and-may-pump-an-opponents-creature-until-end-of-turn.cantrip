@@ -1,0 +1,67 @@
+# Boltwing Marauder triggers for "another creature": not for its own entry on turn 1. On turn 3 Ornithopter enters, and the target is
+# any "target creature": Bot2's Memnite is 3/1. On turn 4 it is 1/1 again (CR 514.2).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Sol Ring
+Black Lotus
+Boltwing Marauder
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boltwing Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Boltwing Marauder.Power = 5
+? Bot1.Battlefield.Boltwing Marauder.Toughness = 4
+? Bot1.Battlefield.Boltwing Marauder.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Boltwing Marauder.Power = 5
+? Bot1.Battlefield.Boltwing Marauder.Toughness = 4
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Boltwing Marauder.Power = 5
+Bot1.Battlefield.Boltwing Marauder.Toughness = 4
