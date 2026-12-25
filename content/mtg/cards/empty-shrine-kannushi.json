@@ -1,0 +1,8 @@
+{
+  "name": "Empty-Shrine Kannushi",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature has protection from each color among permanents you control."
+}
