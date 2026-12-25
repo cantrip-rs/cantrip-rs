@@ -1,0 +1,6 @@
+{
+  "name": "Savage Beating",
+  "manaCost": "{3}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Cast this spell only during combat on your turn.\nChoose one —\n• Creatures you control gain double strike until end of turn.\n• Untap all creatures you control. After this phase, there is an additional combat phase.\nEntwine {1}{R} (Choose both if you pay the entwine cost.)"
+}
