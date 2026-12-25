@@ -1,0 +1,8 @@
+{
+  "name": "Rushing-Tide Zubera",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Zubera Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature dies, if 4 or more damage was dealt to it this turn, draw three cards."
+}

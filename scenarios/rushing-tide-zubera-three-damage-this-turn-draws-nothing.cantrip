@@ -1,0 +1,55 @@
+# Rushing-Tide Zubera: "if 4 or more damage was dealt to it this turn" (CR 603.10a). Bot2 Shocks the Zubera on turn 2
+# (2 damage, it survives); on turn 4 a Lightning Bolt deals 3 and it dies. The 2 damage of the earlier turn is gone and
+# 3 is not 4 or more this turn, so no card is drawn: the hand stays at 3 (the turn-3 draw).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Rushing-Tide Zubera
+Island x20
+
+[Bot2 Deck]
+Mountain x3
+Shock x2
+Lightning Bolt
+Mountain x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rushing-Tide Zubera.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Rushing-Tide Zubera)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Rushing-Tide Zubera.Damage = 2
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rushing-Tide Zubera)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Rushing-Tide Zubera = (absent)
+Bot1.Graveyard = Rushing-Tide Zubera
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 16
+Bot2.Graveyard = Lightning Bolt; Shock
