@@ -1,0 +1,54 @@
+# Shrewd Negotiation: "Exchange control of target artifact you control and target artifact or creature you don't control." An artifact for a
+# creature: they need no type in common. Bot2's Forest is neither, Bot1's own Sol Ring isn't one Bot1 doesn't control, and Bot1's Island
+# isn't an artifact (CR 601.2c). Llanowar Elves is new to Bot1's side and can't be tapped yet (CR 302.6).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Sol Ring
+Shrewd Negotiation
+Island x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mox Jet
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Shrewd Negotiation.Cast
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot1.Battlefield.Sol Ring)
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot1.Battlefield.Gleemox#1)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Llanowar Elves.Activate
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Island; Llanowar Elves
+Bot1.Graveyard = Shrewd Negotiation
+Bot2.Battlefield = Forest; Mox Jet; Sol Ring
