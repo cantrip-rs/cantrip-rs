@@ -1,0 +1,11 @@
+{
+  "name": "Oculus Whelp",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Phyrexian Dragon",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nAs long as you control a transformed permanent, this creature has \"When this creature dies, draw a card.\"",
+  "keywords": [
+    "Flying"
+  ]
+}
