@@ -1,0 +1,56 @@
+# Hoverguard Sweepers {6}{U}{U}: "you may return up to two target creatures to their owners' hands". Three targets and a land are refused;
+# Bot1's Ornithopter and Bot2's Phyrexian Walker return together (CR 115.1, 608.2c). Recast, the Walker can block the Memnite on turn 7
+# but not the flying Sweepers (CR 702.9b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Hoverguard Sweepers
+Memnite
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hoverguard Sweepers.Cast
+! Bot1.Target(Ornithopter; Memnite; Bot2.Battlefield.Phyrexian Walker)
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Ornithopter; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Accept
+? Bot1.Hand.Ornithopter.Power = 0
+? Bot2.Battlefield.Count = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Hoverguard Sweepers > Bot2; Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Hoverguard Sweepers)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T7 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot1.Battlefield = Hoverguard Sweepers; Island; Memnite; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
