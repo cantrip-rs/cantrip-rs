@@ -1,0 +1,51 @@
+# Wojek Embermage taps for its target's color, not its own: aimed at Bot2's green Norwood Ranger it damages the Ranger and the green Wall of
+# Wood, and neither itself nor the red Raging Goblin.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Wojek Embermage
+Wall of Wood
+Mox Emerald
+Island x12
+
+[Bot2 Deck]
+Forest
+Mox Ruby
+Raging Goblin
+Norwood Ranger
+Island x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wojek Embermage.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wall of Wood.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Norwood Ranger.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wojek Embermage.Activate(Norwood Ranger)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Norwood Ranger.Damage = 1
+Bot1.Battlefield.Wall of Wood.Damage = 1
+Bot1.Battlefield.Wojek Embermage.Damage = 0
+Bot2.Battlefield.Raging Goblin.Damage = 0
