@@ -11,17 +11,6 @@ pub fn this_becomes_blocked(_: &dyn Query, source: ObjectId, event: &Event) -> O
     }
 }
 
-/// "Whenever a creature you control becomes blocked" (CR 509.3c, 603.2): the creature that became blocked is the subject, once
-/// for it however many creatures block it. General Marhault Elsdragon and Norin, Swift Survivalist print it, and Hezrou asks it
-/// once for blocks declared together.
-pub fn creature_you_control_becomes_blocked(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    let Event::BecameBlocked { attacker } = event else { return None };
-    if q.controller(*attacker) == asker.controller && q.chars(*attacker).is(CardType::Creature) {
-        return Fired::about(Target::Object(*attacker));
-    }
-    None
-}
-
 /// "It gets +P/+T until end of turn for each creature blocking it" (CR 608.2h, 611.2a) of an ability that triggers when a creature
 /// becomes blocked: the creature the trigger is about, or this creature when it is about nothing, gets P/T for each creature
 /// still blocking it as the ability resolves. Sparring Golem, Gang of Elk, Rabid Elephant and Elvish Berserker print it of

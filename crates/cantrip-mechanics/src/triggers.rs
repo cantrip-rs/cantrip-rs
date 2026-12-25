@@ -1762,7 +1762,8 @@ pub const fn cycling(mana: ManaCost, text: &'static str) -> AbilityDef {
         .cycling()
 }
 
-/// "Whenever a creature you control becomes blocked" (CR 509.1h, 603.2): once for each creature of yours that becomes blocked, however
+/// "Whenever a creature you control becomes blocked" (CR 509.1h, 603.2), as General Marhault Elsdragon, Gustcloak Savior and Cunning
+/// Evasion print it: once for each creature of yours that becomes blocked, however
 /// many creatures block it, that creature the subject; with `once_per_batch`, "whenever one or more creatures you control become
 /// blocked" (CR 603.2c). Hezrou, Norin, Swift Survivalist, Neyith of the Dire Hunt and Unstoppable Ash print it.
 pub fn creature_you_control_becomes_blocked(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
