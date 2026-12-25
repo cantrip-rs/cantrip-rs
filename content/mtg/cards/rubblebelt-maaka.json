@@ -1,0 +1,8 @@
+{
+  "name": "Rubblebelt Maaka",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Cat",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Bloodrush — {R}, Discard this card: Target attacking creature gets +3/+3 until end of turn."
+}
