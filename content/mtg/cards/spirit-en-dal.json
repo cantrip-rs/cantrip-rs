@@ -1,0 +1,11 @@
+{
+  "name": "Spirit en-Dal",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nForecast — {1}{W}, Reveal this creature from your hand: Target creature gains shadow until end of turn. (Activate only during your upkeep and only once each turn.)",
+  "keywords": [
+    "Shadow"
+  ]
+}

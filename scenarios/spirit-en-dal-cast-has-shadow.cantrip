@@ -1,0 +1,47 @@
+# Spirit en-Dal, {2}{W}, 2/1 with shadow: Bot2's Memnite can't block it on turn 3, and on turn 4 a second Spirit en-Dal,
+# still untapped, can't block Memnite, while Bot1's Ornithopter can (CR 702.28b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Spirit en-Dal x2
+Ornithopter
+Plains
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spirit en-Dal.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spirit en-Dal > Bot2)
+! Bot2.Block(Memnite > Spirit en-Dal)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spirit en-Dal.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Spirit en-Dal#2 > Memnite)
+Bot1.Block(Ornithopter > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
