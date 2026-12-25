@@ -1,0 +1,39 @@
+# Iroas, God of Victory: only attacking creatures you control are covered, and only creatures you control have menace. Bot2's Goblin
+# Piker attacks; Bot1's Goblin Piker blocks it alone, which menace would forbid (CR 702.111b), and each deals the other its 2 damage
+# (CR 510.2): both 2/1s die.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Goblin Piker
+Iroas, God of Victory
+Plains x20
+[Bot2 Deck]
+Black Lotus
+Goblin Piker
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Iroas, God of Victory.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker > Bot1)
+Bot1.Block(Goblin Piker > Bot2.Battlefield.Goblin Piker)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Graveyard = Goblin Piker; Black Lotus; Black Lotus
+Bot2.Graveyard = Goblin Piker; Black Lotus
+Bot1.Life = 20

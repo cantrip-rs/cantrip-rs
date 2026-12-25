@@ -1,0 +1,45 @@
+# Iroas, God of Victory: "As long as your devotion to red and white is less than seven, Iroas isn't a creature" (CR 613.1d, 700.5).
+# Iroas (RW) and Goblin Piker (R) give devotion three, so Iroas cannot attack; Goblin Piker can.
+[Bot1 Deck]
+Black Lotus
+Mountain
+Goblin Piker
+Plains
+Iroas, God of Victory
+Mountain x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Iroas, God of Victory.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Iroas, God of Victory > Bot2)
+Bot1.Attack(Goblin Piker > Bot2)
+[T7 Bot1.Main2]
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Goblin Piker.Damage = 0
