@@ -4714,6 +4714,23 @@ fn you_cast_your_nth_spell<const N: u32>(q: &dyn Query, source: ObjectId, event:
 
 pub const YOU_CAST_YOUR_SECOND_SPELL: Trigger = when(EventMask::SPELL_CAST, you_cast_your_nth_spell::<2>);
 pub const YOU_CAST_YOUR_THIRD_SPELL: Trigger = when(EventMask::SPELL_CAST, you_cast_your_nth_spell::<3>);
+
+/// "Whenever you cast your first spell each turn" (CR 603.2, 601.2i): the first spell its controller has cast this turn, one cast
+/// before this came to the battlefield included (so never the turn it was itself cast: it was the first spell, and was on the
+/// stack, `cost_reduction::first_spell_you_cast_this_turn`). The spell is the subject (`Fired::about`), for "that spell" and its
+/// mana value. Rodeo Pyromancers' mana and Rashmi, Eternities Crafter's reveal print it.
+pub fn first_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. }
+            if *player == me.controller && crate::cost_reduction::first_spell_you_cast_this_turn(q, *spell, *player, |_| true) =>
+        {
+            Fired::about(Target::Object(*spell))
+        }
+        _ => None,
+    }
+}
+
+pub const YOU_CAST_YOUR_FIRST_SPELL: Trigger = when_asked(EventMask::SPELL_CAST, first_spell_you_cast);
 pub const THIS_ENTERS_OR_YOU_SACRIFICE_IT: Trigger = when_asked(EventMask::ZONE_CHANGE, this_enters_or_you_sacrifice_it);
 pub const THIS_ENTERS_OR_DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger =
     when(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::DAMAGE.0), this_enters_or_deals_combat_damage_to_player);
