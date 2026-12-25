@@ -1,0 +1,46 @@
+# The d20 shows 10: of the two cards found Bot1 puts Swamp onto the battlefield tapped, exactly one, and Plains goes to the
+# hand.
+
+[Bot1 Deck]
+Black Lotus
+Druid of the Emerald Grove
+Mox Ruby
+Forest
+Island
+Island
+Island
+Plains
+Swamp
+Darksteel Citadel
+Forest
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Druid of the Emerald Grove.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Druid of the Emerald Grove.Cast
+? Bot1.Mana = {R}
+Bot1.Search(Plains; Swamp)
+! Bot1.Choose()
+! Bot1.Choose(Plains; Swamp)
+Bot1.Choose(Swamp)
+
+[Expect]
+Bot1.DiceRolled = d20: 10
+Bot1.Hand = Island; Island; Island; Plains
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Battlefield.Count = 4
+Bot1.Library.Count = 5

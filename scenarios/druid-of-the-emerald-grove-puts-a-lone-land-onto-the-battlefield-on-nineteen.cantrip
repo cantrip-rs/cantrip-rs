@@ -1,0 +1,41 @@
+# Only Plains is found; on 19 "one of those cards" is that one: it enters tapped and there is no other for the hand.
+
+[Bot1 Deck]
+Black Lotus
+Druid of the Emerald Grove
+Mox Ruby
+Forest
+Island
+Island
+Island
+Plains
+Swamp
+Darksteel Citadel
+Forest
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Druid of the Emerald Grove.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Druid of the Emerald Grove.Cast
+? Bot1.Mana = {R}
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.DiceRolled = d20: 19
+Bot1.Hand = Island; Island; Island
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Library.Count = 6

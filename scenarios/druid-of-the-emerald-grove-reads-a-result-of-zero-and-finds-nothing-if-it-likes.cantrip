@@ -1,0 +1,39 @@
+# The 1 is made 0 by Xenosquirrels: "9 or less" holds, and with only Plains found it goes to the hand.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Black Lotus
+Forest
+Xenosquirrels
+Druid of the Emerald Grove
+Island
+Plains
+Swamp
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Druid of the Emerald Grove.Cast
+Bot1.Search(Plains)
+Bot1.Modes(to make it 0)
+
+[Expect]
+Bot1.DiceRolled = d20: 0 (natural 1)
+Bot1.Hand = Forest; Island; Plains

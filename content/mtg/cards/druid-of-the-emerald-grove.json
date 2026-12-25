@@ -1,0 +1,8 @@
+{
+  "name": "Druid of the Emerald Grove",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Dwarf Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, search your library for up to two basic land cards and reveal them, then roll a d20.\n9 or less | Put those cards into your hand, then shuffle.\n10—19 | Put one of those cards onto the battlefield tapped and the other into your hand, then shuffle.\n20+ | Put those cards onto the battlefield tapped, then shuffle."
+}

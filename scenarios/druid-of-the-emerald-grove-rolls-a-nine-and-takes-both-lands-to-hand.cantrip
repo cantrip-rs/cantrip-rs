@@ -1,0 +1,45 @@
+# Four red mana can't cast {3}{G}. Two basic land cards are found, Darksteel Citadel, no basic land, and a third basic refused.
+# The d20 shows 9: both go to the hand.
+
+[Bot1 Deck]
+Black Lotus
+Druid of the Emerald Grove
+Mox Ruby
+Forest
+Island
+Island
+Island
+Plains
+Swamp
+Darksteel Citadel
+Forest
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Druid of the Emerald Grove.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Druid of the Emerald Grove.Cast
+? Bot1.Mana = {R}
+! Bot1.Search(Darksteel Citadel)
+! Bot1.Search(Plains; Swamp; Forest)
+Bot1.Search(Plains; Swamp)
+
+[Expect]
+Bot1.DiceRolled = d20: 9
+Bot1.Revealed = Plains; Swamp
+Bot1.Hand = Island; Island; Island; Plains; Swamp
+Bot1.Battlefield = Druid of the Emerald Grove; Forest; Mox Ruby
+Bot1.Library.Count = 5

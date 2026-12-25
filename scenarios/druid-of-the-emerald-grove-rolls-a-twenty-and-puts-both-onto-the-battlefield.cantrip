@@ -1,0 +1,46 @@
+# The d20 shows 20: both lands enter tapped, and the library is shuffled afterwards: Reverse turns Darksteel Citadel, Forest,
+# Island, Island, Island over.
+
+[Bot1 Deck]
+Black Lotus
+Druid of the Emerald Grove
+Mox Ruby
+Forest
+Island
+Island
+Island
+Plains
+Swamp
+Darksteel Citadel
+Forest
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Druid of the Emerald Grove.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Druid of the Emerald Grove.Cast
+? Bot1.Mana = {R}
+Bot1.Search(Plains; Swamp)
+
+[Expect]
+Bot1.DiceRolled = d20: 20
+Bot1.Hand = Island; Island; Island
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Library = Island; Island; Island; Forest; Darksteel Citadel
