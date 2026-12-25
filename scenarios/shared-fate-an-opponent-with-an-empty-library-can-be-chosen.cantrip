@@ -1,0 +1,57 @@
+# Shared Fate with three players, one of them with no library: any opponent can be chosen. On turn 2 Bot2 chooses Bot1, whose library
+# is empty: nothing is exiled, and the draw is still replaced (CR 614.6, and the ruling of 2004-12-01). On turn 3 Bot3 has the same
+# choice, picks Bot2 and exiles Memnite, the top card of its library.
+
+[Bot1 Deck]
+Gleemox x5
+Shared Fate
+Swamp
+Plains
+
+[Bot2 Deck]
+Island x7
+Memnite
+Forest x12
+
+[Bot3 Deck]
+Island x7
+Forest x11
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Shared Fate.Cast
+? Bot1.Library.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.ChoosePlayer(Bot1)
+? Exile.Count = 0
+? Bot2.Hand.Count = 7
+? Bot2.Library.Count = 13
+? Bot3.Library.Count = 11
+[T3 Bot3.Upkeep]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.ChoosePlayer(Bot2)
+? Bot3.Sees.Bot2.FaceDownExile = Memnite
+
+[Expect]
+Turn = 3
+Bot1.LostTo = (absent)
+Bot2.Library.Count = 12
+Bot3.Hand.Count = 7
+Bot3.Library.Count = 11

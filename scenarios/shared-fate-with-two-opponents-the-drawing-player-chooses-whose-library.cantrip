@@ -1,0 +1,62 @@
+# Shared Fate with three players: "one of their opponents' libraries" is chosen by the player who would have drawn (CR 608.2d), an
+# opponent of theirs and not of Shared Fate's controller only. On turn 2 Bot2 chooses Bot3 and exiles Memnite; Bot3, who owns it, may
+# neither look at it nor cast it. On turn 3 Bot3 cannot choose itself, chooses Bot1 and exiles Ornithopter, which it casts.
+
+[Bot1 Deck]
+Gleemox x5
+Shared Fate
+Swamp
+Plains
+Ornithopter
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x7
+Memnite
+Forest x10
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Shared Fate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot2.ChoosePlayer(Bot2)
+Bot2.ChoosePlayer(Bot3)
+? Bot2.Hand.Count = 7
+? Bot2.Sees.Bot3.FaceDownExile = Memnite
+? Bot3.Sees.Bot3.FaceDownExile =
+[T3 Bot3.Upkeep]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot3.ChoosePlayer(Bot3)
+Bot3.ChoosePlayer(Bot1)
+[T3 Bot3.Main1]
+! Bot3.Exile.Memnite.Cast
+Bot3.Exile.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot3.Battlefield = Ornithopter
+Bot3.Hand.Count = 7
+Exile = (face down)

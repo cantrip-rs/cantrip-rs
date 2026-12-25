@@ -1,0 +1,38 @@
+# Shared Fate with Bot1's library empty: on turn 2 Bot2's draw is still replaced, by nothing, since there is no top card to exile (its
+# ruling). On turn 3 Bot1 does not draw from its own empty library, so it does not lose (CR 704.5b): it exiles the top card of Bot2's
+# library instead.
+
+[Bot1 Deck]
+Gleemox x5
+Shared Fate
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Shared Fate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 7
+? Bot2.Library.Count = 13
+? Exile.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.LostTo = (absent)
+Bot1.Hand = Swamp
+Exile = (face down)
+Bot2.Library.Count = 12
