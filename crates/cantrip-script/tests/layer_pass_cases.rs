@@ -428,6 +428,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the opponents whose life total is less than half their starting life total, and the synthetic boards sit at starting life; its scenarios show +3/+3 for each opponent at 8 life, none at exactly half, and indestructible while one is below half",
     ),
     (
+        "Bloodbraid Marauder",
+        "its effect gives cascade while four or more card types are among cards in its controller's graveyard, and the synthetic graveyards hold only creature cards; its scenarios show cascade with four types and none with three",
+    ),
+    (
         "Grand Nagus Zek",
         "its effect counts Treasures its controller controls, and the synthetic boards hold none; a scenario of the card shows the +1/+1 for each",
     ),
