@@ -1,0 +1,37 @@
+# "Any number" may be none (CR 115.6): Silence the Believers with no target costs {2}{B}{B}, resolves and exiles nothing.
+
+[Bot1 Deck]
+Memnite
+Mox Jet
+Mox Jet
+Mox Ruby
+Mox Pearl
+Silence the Believers
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silence the Believers.Cast
+Bot1.Target()
+? Stack = Silence the Believers
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Exile.Count = 0
+Bot1.Battlefield = Memnite; Mox Jet; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Silence the Believers

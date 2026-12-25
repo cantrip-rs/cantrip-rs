@@ -1,0 +1,65 @@
+# Bot2 Forks Bot1's Silence the Believers: the copy has two targets as the spell has (CR 707.10), costs Bot2 nothing beyond Fork's {R}{R}, and may
+# be given two new ones (CR 707.10c). The copy exiles Bot1's Memnite and Ornithopter, the spell Bot2's two Walkers.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Mox Jet
+Mox Ruby
+Black Lotus
+Black Lotus
+Silence the Believers
+Mox Pearl
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Phyrexian Walker
+Mox Ruby
+Mox Ruby
+Fork
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silence the Believers.Cast
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker#1; Bot2.Battlefield.Phyrexian Walker#2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Fork.Cast(Stack.Silence the Believers)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Memnite)
+Bot2.Target(Bot1.Battlefield.Ornithopter)
+? Bot2.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Ornithopter
+? Stack = Silence the Believers
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Memnite; Ornithopter; Phyrexian Walker; Phyrexian Walker
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot2.Battlefield = Mox Ruby; Mox Ruby
