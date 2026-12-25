@@ -1,0 +1,70 @@
+# Wild-Magic Sorcerer: "The first spell you cast from exile each turn has cascade." Shows: Shock, Bot1's first spell of turn 3, is cast from the
+# hand and does not cascade. On turn 4 Bot2 casts Grizzly Bears from exile, exiled by its own Reckless Impulse: it is not Bot1's spell
+# (CR 109.5), so it does not cascade either.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Wild-Magic Sorcerer
+Island
+Shock
+Memnite
+Island x12
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Reckless Impulse
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Wild-Magic Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Reckless Impulse.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Exile.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Grizzly Bears
+Bot2.Library.Top = Memnite
