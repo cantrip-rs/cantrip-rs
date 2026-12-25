@@ -4259,6 +4259,11 @@ pub enum PlayRule {
     /// Insight, Wizened Snitches. `RevealLibraryTop` for every player in the game, whoever controls the permanent - a player
     /// who controls nothing too. Two such rules, or one beside a player's own `RevealLibraryTop`, reveal the one top once.
     PlayersRevealLibraryTop,
+    /// "The chosen player reveals each card they draw" (CR 121.1, 701.20a): Booby Trap. Each card a player the predicate
+    /// passes draws is revealed as it is drawn, one at a time - a reveal, seen by every player and over at once, not a hand
+    /// kept open (`HandRevealed`). A draw something replaced reveals nothing. The predicate is asked with the rule's
+    /// source/controller and the player who draws; several such rules reveal the card once.
+    RevealsCardsDrawn(fn(&dyn Query, &Asker, PlayerId) -> bool),
     /// The selected players play with their hands revealed: Enduring Renewal, Revelation, Zur's Weirding.
     /// The predicate is asked with the rule's source/controller and the player whose hand it opens.
     HandRevealed(fn(&dyn Query, &Asker, PlayerId) -> bool),

@@ -36,6 +36,11 @@ static GIVEN: CardDef = CardDef {
     )],
     ..OPEN
 };
+static DRAWS_SHOWN: CardDef = CardDef {
+    name: "Reveals-draws fixture",
+    play_rules: &[PlayRule::While(tapped, &[PlayRule::RevealsCardsDrawn(you)])],
+    ..OPEN
+};
 static FILL: CardDef = CardDef {
     name: "Visibility filler",
     ..CardDef::BLANK
@@ -47,6 +52,7 @@ fn game() -> Game {
         &OWN,
         &CONDITIONAL,
         &GIVEN,
+        &DRAWS_SHOWN,
         &FILL,
     ])));
     Game::new(
@@ -273,4 +279,32 @@ fn the_interest_cache_survives_temporary_queries_without_reusing_their_position(
     assert_eq!(g.revealed_hands(), 0);
     put(&mut g, &OPEN, A, Zone::BATTLEFIELD);
     assert_eq!(g.revealed_hands(), 3);
+}
+
+#[test]
+fn a_rule_that_reveals_cards_drawn_reveals_each_once_before_the_draw_and_opens_no_hand() {
+    let mut g = game();
+    let first = put(&mut g, &DRAWS_SHOWN, A, Zone::BATTLEFIELD);
+    let second = put(&mut g, &DRAWS_SHOWN, A, Zone::BATTLEFIELD);
+    for player in [A, A, A, B] {
+        put(&mut g, &FILL, player, Zone::library(player));
+    }
+    let revealed = |g: &Game| g.log.iter().filter(|r| matches!(r.event, Event::Revealed { .. })).count();
+    // Neither source is tapped, so neither rule applies.
+    ops::draw(&mut cx(&mut g), A);
+    assert_eq!(revealed(&g), 0);
+    ops::tap(&mut cx(&mut g), first, A);
+    ops::tap(&mut cx(&mut g), second, A);
+    // Two rules reveal each card once, and the other player's not at all.
+    ops::draw_cards(&mut cx(&mut g), A, 2);
+    ops::draw(&mut cx(&mut g), B);
+    assert_eq!(revealed(&g), 2);
+    let events: Vec<_> = g.log.iter().map(|r| &r.event).collect();
+    for (at, event) in events.iter().enumerate() {
+        if let Event::Revealed { player, card } = event {
+            assert_eq!(*player, A);
+            assert!(events[at + 1..].iter().any(|e| matches!(e, Event::Drew { player: A, card: c, .. } if c == card)));
+        }
+    }
+    assert_eq!(g.revealed_hands(), 0);
 }
