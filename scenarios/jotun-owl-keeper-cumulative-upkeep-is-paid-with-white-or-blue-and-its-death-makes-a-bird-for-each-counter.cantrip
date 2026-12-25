@@ -1,0 +1,49 @@
+# Jötun Owl Keeper: "Cumulative upkeep {W} or {U}", chosen for each age counter (CR 702.24a). Bot1 pays {U} for one, then {W}{U}
+# for two, which {U} and {B} do not pay, and nothing for three: sacrificed with three age counters, it leaves three 1/1 Birds
+# with flying (CR 608.2h).
+
+[Bot1 Deck]
+Jötun Owl Keeper
+Gleemox x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Jötun Owl Keeper.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.PayCost
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.PayCost
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.PayCost(Spend: W, U)
+Bot1.Choose(Assign mana)
+? Bot1.Mana = {B}
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Jötun Owl Keeper
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Bird Token; Bird Token; Bird Token
+Bot1.Battlefield.Bird Token#1.Power = 1
+Bot1.Battlefield.Bird Token#3.Toughness = 1
+Bot1.Battlefield.Bird Token#3.Keywords = Flying

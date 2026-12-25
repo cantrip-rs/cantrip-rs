@@ -1,0 +1,8 @@
+{
+  "name": "Jötun Owl Keeper",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Giant",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Cumulative upkeep {W} or {U} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nWhen this creature dies, create a 1/1 white Bird creature token with flying for each age counter on it."
+}
