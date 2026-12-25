@@ -1,0 +1,38 @@
+# Jötun Owl Keeper destroyed with no age counter on it makes no Bird (CR 608.2h): its ability triggers and creates nothing.
+
+[Bot1 Deck]
+Jötun Owl Keeper
+Gleemox x5
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Jötun Owl Keeper.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Jötun Owl Keeper)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Murder; Jötun Owl Keeper
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox
