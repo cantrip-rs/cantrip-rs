@@ -1,0 +1,91 @@
+# Visions of Duplicity's flashback costs {X} less for "a commander you own on the battlefield" whoever controls it (CR 903.3):
+# Bot2 has taken Bot1's commander Juggernaut (mana value 4) with Control Magic, and the flashback costs {4}{U}{U}. Bot3's
+# commander, Kozilek, Butcher of Truth, has mana value 10, but Bot1 doesn't own it: five mana is not enough. Juggernaut is a
+# creature Bot1 doesn't control, so it may be one of the two targets: it goes to Bot3 for the Memnite.
+# One target is refused, and so are three (CR 601.2c).
+
+[Format]
+Commander
+[Bot1 Commander]
+Juggernaut
+[Bot3 Commander]
+Kozilek, Butcher of Truth
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Visions of Duplicity
+Island
+Island
+Island
+Gleemox
+Island x40
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Control Magic
+Ornithopter
+Forest x40
+[Bot3 Deck]
+Memnite
+Forest x40
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Command.Juggernaut.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Juggernaut)
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+? Bot2.Battlefield.Juggernaut.Power = 5
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Visions of Duplicity.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter; Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Battlefield = Ornithopter
+[T7 Bot1.Main1]
+! Bot1.Graveyard.Visions of Duplicity.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Graveyard.Visions of Duplicity.Cast(Ability: Flashback)
+! Bot1.Target(Count: 1)
+! Bot1.Target(Count: 3)
+Bot1.Target(Bot2.Battlefield.Juggernaut; Bot3.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot3.Battlefield.Juggernaut.Power = 5
+Bot2.Battlefield.Ornithopter.Power = 0

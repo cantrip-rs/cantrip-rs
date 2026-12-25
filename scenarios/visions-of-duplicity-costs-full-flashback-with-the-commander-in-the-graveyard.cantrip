@@ -1,0 +1,84 @@
+# Visions of Duplicity counts only a commander "on the battlefield or in the command zone": Bot1's commander Grizzly Bears (mana
+# value 2) was destroyed by Lightning Bolt and its owner left it in the graveyard (CR 903.9a). X is 0 and the flashback costs all
+# of {8}{U}{U} (CR 601.2f): nine mana is not enough, ten is.
+
+[Format]
+Commander
+[Bot1 Commander]
+Grizzly Bears
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Visions of Duplicity
+Gleemox
+Gleemox
+Gleemox
+Island x40
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Memnite
+Forest x40
+[Bot3 Deck]
+Ornithopter
+Forest x40
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Command.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Decline
+[T3 Bot3.Main1]
+? Bot1.Graveyard = Grizzly Bears
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Visions of Duplicity.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot3.Battlefield.Ornithopter)
+[T7 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T10 Bot1.Main1]
+! Bot1.Graveyard.Visions of Duplicity.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Graveyard.Visions of Duplicity.Cast(Ability: Flashback)
+Bot1.Target(Bot2.Battlefield.Ornithopter; Bot3.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Exile = Visions of Duplicity
+Bot3.Battlefield = Ornithopter

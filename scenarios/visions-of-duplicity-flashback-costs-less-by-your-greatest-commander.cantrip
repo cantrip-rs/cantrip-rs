@@ -1,0 +1,77 @@
+# Visions of Duplicity: "Exchange control of two target creatures you don't control. Flashback {8}{U}{U}. This spell costs {X}
+# less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in the command zone."
+# Bot1's commanders, both in the command zone, are Juggernaut (mana value 4) and Grizzly Bears (2). From the hand Visions costs
+# its {2}{U} all the same: all three mana of the pool are spent. Its targets are other players' creatures only, and
+# Bot2's Memnite and Bot3's Ornithopter change hands (CR 701.12b). From the graveyard it costs {4}{U}{U}, the greatest of the
+# two and not their sum (CR 601.2f): five mana is not enough, six is. It is then exiled (CR 702.34a).
+
+[Format]
+Commander
+[Bot1 Commander]
+Juggernaut
+Grizzly Bears
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Visions of Duplicity
+Memnite
+Ornithopter
+Island
+Gleemox
+Island x40
+[Bot2 Deck]
+Memnite
+Forest x40
+[Bot3 Deck]
+Ornithopter
+Forest x40
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Visions of Duplicity.Cast
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot3.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield = Ornithopter
+? Bot3.Battlefield = Memnite
+[T7 Bot1.Main1]
+! Bot1.Graveyard.Visions of Duplicity.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Graveyard.Visions of Duplicity.Cast(Ability: Flashback)
+Bot1.Target(Bot2.Battlefield.Ornithopter; Bot3.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot3.Battlefield = Ornithopter
+Bot1.Battlefield.Memnite.Tapped = false
+Exile = Visions of Duplicity
+Bot1.Graveyard =
