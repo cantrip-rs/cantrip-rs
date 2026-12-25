@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
 
 /// "Prevent all damage that would be dealt to this creature by creatures it's blocking." (CR 615.1).
@@ -40,11 +41,6 @@ fn only_walls(q: &dyn LayerQuery, _: ObjectId, asker: &Asker, _: &Chars) -> bool
     Targeter::any(&ONLY_WALLS, q, asker)
 }
 
-/// This creature's own rule.
-fn itself(_: &dyn LayerQuery, source: ObjectId, subject: ObjectId) -> bool {
-    source == subject
-}
-
 /// The names of the implemented cards whose text targets a Wall and which are not on the list above, with why.
 #[cfg(test)]
 static NOT_ONLY_WALLS: [(&str, &str); 2] = [
@@ -80,7 +76,7 @@ pub static CARD: CardDef = CardDef {
         amount: PreventionAmount::All,
         then: None,
     }],
-    targeting_rules: &[TargetingRule { kind: TargetingRuleKind::Forbid(only_walls), applies: itself }],
+    targeting_rules: &[TargetingRule { kind: TargetingRuleKind::Forbid(only_walls), applies: targets::is_rule_source }],
     ..oracle::WALL_OF_SHADOWS
 };
 

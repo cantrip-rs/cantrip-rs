@@ -30,7 +30,10 @@ fn creature_planeswalker_or_battle_filter(q: &dyn Query, _: &Asker, t: Target) -
 /// the Source and Tandem Takedown print it.
 pub const CREATURE_PLANESWALKER_OR_BATTLE: TargetSpec = target(creature_planeswalker_or_battle_filter);
 
-fn is_rule_source(_: &dyn LayerQuery, source: ObjectId, subject: ObjectId) -> bool {
+/// "[This creature] can't be the target of ..." (CR 604.1) as a `TargetingRule::applies`: the object the static ability is on, alone.
+/// Fiendslayer Paladin, Gaea's Revenge, Karplusan Strider, Shanna, Sisay's Legacy, Species 8472, Thrun, Breaker of Silence and Wall
+/// of Shadows say themselves what can't target it.
+pub fn is_rule_source(_: &dyn LayerQuery, source: ObjectId, subject: ObjectId) -> bool {
     subject == source
 }
 
