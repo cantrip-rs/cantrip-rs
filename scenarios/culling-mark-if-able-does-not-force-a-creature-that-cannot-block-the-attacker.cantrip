@@ -1,0 +1,55 @@
+# Culling Mark's "blocks this turn if able" (CR 509.1c): Bot2's Grizzly Bears is the target, but it cannot block Bot1's Ornithopter,
+# which has flying. The requirement binds only what the creature is able to do. With no creature able to block, the engine offers
+# Bot2 no block choice at all (no `Bot2.Block` line can become possible), so the attack goes through unblocked. Bot1 casts the
+# Ornithopter (cost {0}) on turn 1 so it can attack on turn 3. Ornithopter has no power, so Bot2 stays at 20 and the Bears is
+# untouched; the flying keyword is what makes the Bears unable to block it.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Culling Mark
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Culling Mark.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Battlefield.Grizzly Bears.Power = 2

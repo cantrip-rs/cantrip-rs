@@ -1,0 +1,61 @@
+# Culling Mark's target is "target creature", so Bot1's own Llanowar Elves is a legal target too (CR 509.1c). Bot1 targets its Elves on
+# turn 3 and attacks with it: the requirement is on Bot1's own creature, and it binds nothing on Bot2's side. Bot2's Grizzly Bears is
+# not forced: Bot2 declines to block (`Bot2.Block(Count: 0)`), so the Elves deals 1 damage (Bot2 at 19). The Bears on Bot2's side is
+# left alone, and a creature that is not targeted is never forced.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Llanowar Elves
+Grizzly Bears
+Culling Mark
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Culling Mark.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Grizzly Bears.Power = 2
