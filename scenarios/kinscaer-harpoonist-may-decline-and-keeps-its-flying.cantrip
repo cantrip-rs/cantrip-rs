@@ -1,0 +1,41 @@
+# Kinscaer Harpoonist: "you may have target creature lose flying until end of turn" (CR 603.1, 608.2d). The same turn 1 setup as the accept
+# scenario: four Moxen pay for the Harpoonist ({3}{U}). On turn 3 it attacks alone, its only legal target is itself, and Bot1 declines
+# the "may". It keeps flying and deals 2 (Bot2 18).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Kinscaer Harpoonist
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kinscaer Harpoonist.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Kinscaer Harpoonist > Bot2)
+Bot1.Pass
+Bot1.Decline
+? Bot1.Battlefield.Kinscaer Harpoonist.Keywords = Flying
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Kinscaer Harpoonist.Keywords = Flying
