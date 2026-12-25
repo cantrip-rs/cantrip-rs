@@ -1,0 +1,47 @@
+# Curse of the Restless Dead, an Aura that enchants a player (CR 303.4): "Whenever a land enchanted player controls enters, you
+# create a 2/2 black Zombie creature token with decayed." Bot1 enchants Bot2 on turn 1. On turn 2 Bot2, the enchanted player, plays
+# an Island and casts Mox Jet, which is no land: Bot1, the Curse's controller, gets one Zombie. Decayed is the token's own ability,
+# not a counter on it. On turn 3 Bot3, who is not the enchanted player, plays a Forest, and nobody gets a token.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Curse of the Restless Dead
+Swamp x14
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Bot3 Deck]
+Forest
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of the Restless Dead.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Zombie Token.Tapped = false
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Curse of the Restless Dead; Mox Jet; Mox Pearl; Swamp; Zombie Token
+Bot1.Battlefield.Zombie Token.Counters.Decayed = (absent)
+Bot2.Battlefield = Island; Mox Jet
+Bot3.Battlefield = Forest
