@@ -1,0 +1,63 @@
+# Pristine Angel (4/4 flying): "As long as this creature is untapped, it has protection from artifacts and from each color" (CR 702.16a).
+# Untapped on turn 2, it can't be the target of a red Lightning Bolt nor of the ability of Pyrite Spellbomb, a colorless artifact. On
+# turn 3 it attacks, over Bot2's Memnite, which has no flying, and so is tapped: on turn 4 the same two are legal, and the Bolt marks 3 damage and the Spellbomb the last 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains
+Pristine Angel
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Mox Jet
+Lightning Bolt
+Pyrite Spellbomb
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pristine Angel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Pyrite Spellbomb.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Pristine Angel.ProtectionFrom = Black; Blue; Green; Red; White
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Pristine Angel)
+! Bot2.Battlefield.Pyrite Spellbomb.Activate(Bot1.Battlefield.Pristine Angel; Ability: damage)
+[T3 Bot1.Main1]
+Bot1.Attack(Pristine Angel > Bot2)
+! Bot2.Block(Memnite > Pristine Angel)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Pristine Angel.ProtectionFrom = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Pristine Angel)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Pristine Angel.Damage = 3
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Pyrite Spellbomb.Activate(Bot1.Battlefield.Pristine Angel; Ability: damage)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Pristine Angel; Black Lotus

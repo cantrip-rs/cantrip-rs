@@ -1,0 +1,58 @@
+# Pristine Angel, "Whenever you cast a spell, you may untap this creature" (CR 603.2, 608.2d). Tapped from attacking on turn 3, Bot1's
+# Ornithopter triggers it and Bot1 declines: it stays tapped, without protection. Bot1's Memnite triggers it and Bot1 accepts: it is
+# untapped before Memnite resolves and has its protection again. Tapped again on turn 5, it is not untapped by a spell Bot2 casts on
+# turn 6, which triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains
+Pristine Angel
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pristine Angel.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Pristine Angel > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Pristine Angel.Tapped = true
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Pristine Angel.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+? Bot1.Battlefield.Pristine Angel.Tapped = false
+? Bot1.Battlefield.Pristine Angel.ProtectionFrom = Black; Blue; Green; Red; White
+[T5 Bot1.Main1]
+Bot1.Attack(Pristine Angel > Bot2)
+[T6 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 1
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Pristine Angel.Tapped = true
+Bot2.Life = 12
