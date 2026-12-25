@@ -1,0 +1,9 @@
+{
+  "name": "Haunted House",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    3,
+    6
+  ],
+  "oracleText": "Visit — Return target creature card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of your next end step."
+}

@@ -1,0 +1,56 @@
+# "Visit — Return target creature card from your graveyard": Shatter destroys Bot1's own Mox Sapphire on turn 1, an artifact
+# that is no creature, so it lies in Bot1's graveyard. Deadbeat Attendant opens Haunted House. On turn 3 the roll is 6, a lit
+# number (CR 702.159a), and the visit has no creature card to return: the Mox is not a legal target, so it stays in the
+# graveyard and nothing is put on the stack. A visit that took an artifact card as its target would return the Mox to the
+# battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Shatter
+Deadbeat Attendant
+Mountain
+Haunted House
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+6
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shatter.Cast(Mox Sapphire; Spend: R, U)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Deadbeat Attendant.Cast(Spend: B, R)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 6
+? Stack.Count = 0
+? Bot1.Battlefield.Mox Sapphire = (absent)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Mountain; Haunted House
+Bot1.Graveyard = Shatter; Mox Sapphire

@@ -1,0 +1,55 @@
+# "Visit — Return target creature card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of your
+# next end step" (CR 702.10): on a 3, a lit number, Bot1's Memnite (traded with Bot2's Elvish Mystic on turn 3, so it is in Bot1's
+# graveyard) returns with haste and is exiled at the end of turn 5, Bot1's own turn. Deadbeat Attendant's ETB opens Haunted House.
+# The turn-3 roll is 1, unlit, so it does nothing then.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Memnite
+Haunted House
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Dice]
+1; 3
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Elvish Mystic > Memnite)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1; d6: 3
+? Stack = Haunted House
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Exile = Memnite
+Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Haunted House
+Bot2.Battlefield = Forest
