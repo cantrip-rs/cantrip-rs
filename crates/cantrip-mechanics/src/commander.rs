@@ -10,6 +10,17 @@ pub fn colors(q: &dyn Query, asker: &Asker) -> ColorSet {
     q.commander_color_identity(asker.controller).unwrap_or(ColorSet::NONE)
 }
 
+/// "Your commanders" and "a commander you own" (CR 903.3): the cards designated as commanders that `player` owns, whichever zone
+/// they are in and whoever controls them. `Obj::became` leaves out the objects a commander was before it changed zones (CR 400.7),
+/// and a phased-out one is treated as though it does not exist (CR 702.26b). Tangleweave Armor and Visions of Duplicity ask the
+/// greatest mana value among them, the latter of those on the battlefield or in the command zone alone.
+pub fn owned_by(state: &GameState, player: PlayerId) -> impl Iterator<Item = ObjectId> + '_ {
+    (0..state.objects.len() as u32).map(ObjectId).filter(move |&id| {
+        let o = state.obj(id);
+        o.commander && o.owner == player && o.became.is_none() && o.marks.phased.is_none()
+    })
+}
+
 /// "If you control your commander" (CR 903.3, 903.3d): a permanent on the battlefield, under your control, that is
 /// your commander - a card designated as a commander that you own (the deck's commander is its owner's), or the
 /// merged permanent one is part of (CR 903.3c, `Obj::commander`). Another player's commander you control does not
