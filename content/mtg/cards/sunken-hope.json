@@ -1,0 +1,6 @@
+{
+  "name": "Sunken Hope",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each player's upkeep, that player returns a creature they control to its owner's hand."
+}

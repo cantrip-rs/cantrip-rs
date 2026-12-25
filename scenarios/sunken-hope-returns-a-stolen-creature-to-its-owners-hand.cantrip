@@ -1,0 +1,42 @@
+# Sunken Hope returns a creature the player controls to "its owner's hand" (CR 400.3). Bot1 takes Bot2's Ornithopter with
+# Control Magic on turn 3. On turn 4 Bot2, who no longer controls it, returns nothing; on turn 5 Bot1 returns it, to Bot2's
+# hand.
+
+[Bot1 Deck]
+Mox Sapphire x5
+Sunken Hope
+Control Magic
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Battlefield.Mox Sapphire#5.Activate
+Bot1.Hand.Sunken Hope.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Ornithopter)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Hand = Island; Island
+Bot2.Hand.Ornithopter.Power = 0
