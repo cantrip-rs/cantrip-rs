@@ -1,0 +1,79 @@
+# Foundry Street Denizen triggers for "another red creature you control": not for itself, nor for Bot2's Raging Goblin. On turn 3
+# Sleight of Mind turns its "red" into "blue" (CR 612.2): Bot1's Raging Goblin no longer triggers it, and Fugitive Wizard, a blue
+# creature, does: 2/1. On turn 4 it is 1/1 again (CR 514.2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Foundry Street Denizen
+Sleight of Mind
+Raging Goblin
+Fugitive Wizard
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Foundry Street Denizen.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Foundry Street Denizen.Power = 1
+? Bot1.Battlefield.Foundry Street Denizen.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Foundry Street Denizen.Power = 1
+? Bot1.Battlefield.Foundry Street Denizen.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Foundry Street Denizen)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Foundry Street Denizen.Power = 1
+? Bot1.Battlefield.Foundry Street Denizen.Toughness = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Foundry Street Denizen.Power = 2
+? Bot1.Battlefield.Foundry Street Denizen.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Foundry Street Denizen.Power = 1
+? Bot1.Battlefield.Foundry Street Denizen.Toughness = 1
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Foundry Street Denizen.Power = 1
+Bot1.Battlefield.Foundry Street Denizen.Toughness = 1
