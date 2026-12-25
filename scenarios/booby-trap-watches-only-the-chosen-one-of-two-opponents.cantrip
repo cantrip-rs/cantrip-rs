@@ -1,0 +1,46 @@
+# Booby Trap, three players: Bot1 chooses Bot3 and Lightning Bolt. Bot2 draws a Lightning Bolt on turn 2: not revealed, no damage. Bot3
+# draws one on turn 3 and is dealt 10 damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Booby Trap
+Island x20
+
+[Bot2 Deck]
+Island x7
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x7
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Booby Trap.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot1.Name(Lightning Bolt)
+[T2 Bot2.Draw]
+? Stack.Count = 0
+? Bot2.Hand.Count = 8
+? Bot2.Revealed = (absent)
+[T3 Bot3.Draw]
+? Stack.Count = 1
+? Bot3.Revealed = Lightning Bolt
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 10
+Bot1.Battlefield =

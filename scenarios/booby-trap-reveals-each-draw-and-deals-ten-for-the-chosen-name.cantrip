@@ -1,0 +1,54 @@
+# Booby Trap: "As this artifact enters, choose an opponent and a card name other than a basic land card name. The chosen player reveals each
+# card they draw. When the chosen player draws a card with the chosen name, sacrifice this artifact. If you do, this artifact deals 10
+# damage to that player." Bot1 can't choose itself or name Island (CR 201.4). Bot2 draws and reveals a Shock on turn 2, another name;
+# Bot1's own Lightning Bolt on turn 3 is neither revealed nor a trigger; Bot2's Lightning Bolt on turn 4 costs it 10 life. The Mountain
+# it draws on turn 6, with the trap gone, is not revealed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Booby Trap
+Island x4
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x7
+Shock
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Booby Trap.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot2)
+! Bot1.Name(Island)
+Bot1.Name(Lightning Bolt)
+[T2 Bot2.Draw]
+? Stack.Count = 0
+? Bot2.Revealed = Shock
+[T3 Bot1.Draw]
+? Bot1.Hand = Island; Island; Island; Island; Lightning Bolt
+? Stack.Count = 0
+? Bot1.Revealed = (absent)
+[T4 Bot2.Draw]
+? Stack.Count = 1
+? Bot2.Revealed = Lightning Bolt; Shock
+? Bot2.Life = 20
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 10
+? Bot1.Graveyard = Booby Trap; Black Lotus; Black Lotus
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 10
+Bot1.Life = 20
+Bot2.Revealed = Lightning Bolt; Shock
