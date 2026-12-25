@@ -1,0 +1,49 @@
+# Rashmi, Eternities Crafter on the battlefield: on T3 the first spell Bot1 casts is Lightning Bolt (mana value 1). The revealed top card, Mox Jet (mana value 0, a spell that is not a land), is cast without paying its mana cost and enters. Bot2 goes to 17 from the Bolt. CR 603.2, 601.2i, 608.2g, 202.3e.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Rashmi, Eternities Crafter
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island
+Mox Jet
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rashmi, Eternities Crafter.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Rashmi, Eternities Crafter
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 11
