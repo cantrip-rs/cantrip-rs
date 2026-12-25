@@ -1,0 +1,8 @@
+{
+  "name": "Ogre Savant",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Ogre Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, if {U} was spent to cast it, return target creature to its owner's hand."
+}
