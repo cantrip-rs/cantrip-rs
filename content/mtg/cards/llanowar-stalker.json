@@ -1,0 +1,8 @@
+{
+  "name": "Llanowar Stalker",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever another creature you control enters, this creature gets +1/+0 until end of turn."
+}

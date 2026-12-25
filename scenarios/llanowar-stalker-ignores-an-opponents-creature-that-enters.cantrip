@@ -1,0 +1,37 @@
+# Llanowar Stalker stays 1/1 when Bot2's Memnite enters on turn 2 (an opponent's creature, not one you control).
+
+[Bot1 Deck]
+Mox Emerald
+Llanowar Stalker
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Stalker.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Llanowar Stalker.Power = 1
+
+[Expect]
+Bot1.Battlefield.Llanowar Stalker.Power = 1
+Bot1.Battlefield.Llanowar Stalker.Toughness = 1
