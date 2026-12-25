@@ -1,0 +1,49 @@
+# Sivvi's Valor: "If you control a Plains, you may tap an untapped creature you control rather than pay this spell's
+# mana cost" (CR 118.9). Bot2's Plains doesn't count, so Bot1 is refused that way of casting it. With a Tundra, a land
+# of the Plains type (CR 305.6), Bot1 taps Memnite for it, having no mana, and Bot2's Shock at Ornithopter is dealt to
+# Bot1.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Sivvi's Valor
+Tundra
+Island x25
+
+[Bot2 Deck]
+Plains
+Mox Ruby
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Sivvi's Valor.Cast(Bot1.Battlefield.Ornithopter; Ability: Tap)
+Bot1.Hand.Tundra.Play
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Hand.Sivvi's Valor.Cast(Bot1.Battlefield.Ornithopter; Ability: Tap)
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Tundra.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Ornithopter.Damage = 0
