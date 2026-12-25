@@ -1,0 +1,60 @@
+# Cryptic Pursuit ({2}{U}{R}): Lightning Bolt cast from Bot1's hand manifests a Shock. The second Bolt manifests a Forest and kills the
+# face-down Shock, which is exiled: Bot1 casts it from exile on turn 3, its next turn, for {R}, and that manifests nothing, as it
+# isn't cast from hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby x2
+Cryptic Pursuit
+Lightning Bolt x2
+Mountain
+Shock
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Cryptic Pursuit.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Shock
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.#2.FaceDownName = Forest
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Shock
+[T2 Bot2.Main1]
+? Exile = Shock
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Exile.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Exile =
+Bot1.Library.Count = 9

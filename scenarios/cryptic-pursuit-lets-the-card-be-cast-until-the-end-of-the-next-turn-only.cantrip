@@ -1,0 +1,49 @@
+# The exiled Dragon Fodder, a sorcery, is not cast on turn 3; on turn 5 it may no longer be.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby x2
+Cryptic Pursuit
+Lightning Bolt x2
+Mountain
+Dragon Fodder
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Cryptic Pursuit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Dragon Fodder
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Exile.Dragon Fodder.Cast
+Bot1.Pass
+
+[Expect]
+Exile = Dragon Fodder
+Bot2.Life = 17

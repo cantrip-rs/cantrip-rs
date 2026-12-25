@@ -1,0 +1,52 @@
+# Bot2's Soul Summons from its hand manifests one card, for Bot2 alone. Bot1's Lightning Bolt kills that face-down Shock: it isn't a creature
+# Bot1 controls, and the Shock stays in Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby x2
+Cryptic Pursuit
+Lightning Bolt
+Island x2
+Forest
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Soul Summons
+Swamp x5
+Shock
+Swamp x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Cryptic Pursuit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Soul Summons.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield..FaceDown = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Exile =
+Bot2.Graveyard = Shock; Soul Summons
