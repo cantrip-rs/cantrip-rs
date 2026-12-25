@@ -1,0 +1,65 @@
+# Cemetery Illuminator {1}{U}{U}: Creature — Spirit 2/3 flying. Once each turn, you may cast a spell from the top of your library if it
+# shares a card type with a card exiled with it. Shows "once each turn" (CR 601.3): an instant is exiled with it. On turn 3 Bot1 casts
+# the Lightning Bolt on top with Mox Ruby; the next top card is another Bolt, and with a Mountain untapped it is refused, for the one
+# cast is used up. On turn 4, Bot2's turn, it is another turn, so the same Bolt is cast with the same Mountain (20 - 3 x 3 = 11).
+
+[Bot1 Deck]
+Cemetery Illuminator
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Island
+Lightning Bolt
+Mox Jet
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cemetery Illuminator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Library.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Bot1.Library.Top = Lightning Bolt
+! Bot1.Library.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Library.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 11
+Bot1.Library.Top = Island

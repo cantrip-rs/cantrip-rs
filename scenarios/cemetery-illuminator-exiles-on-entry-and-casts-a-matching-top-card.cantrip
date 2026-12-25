@@ -1,0 +1,55 @@
+# Cemetery Illuminator {1}{U}{U}: Creature — Spirit 2/3 flying. Whenever it enters or attacks, exile a card from a graveyard. You may
+# look at the top card of your library any time. Once each turn, you may cast a spell from the top of your library if it shares a card
+# type with a card exiled with it. Shows: Lightning Bolt in Bot1's graveyard is exiled on entry (CR 603.2, 607.2a); the Bolt on top of the
+# library is an instant like it, so Bot1 casts it from the top on turn 3.
+
+[Bot1 Deck]
+Cemetery Illuminator
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Island
+Lightning Bolt
+Mox Jet
+Plains
+Lightning Bolt
+Forest
+Island x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cemetery Illuminator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Graveyard.Lightning Bolt)
+? Exile = Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Library.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot2.Life = 14
+Bot1.Library.Top = Forest
