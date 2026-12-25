@@ -1,0 +1,11 @@
+{
+  "name": "Air Servant",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\n{2}{U}: Tap target creature with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
