@@ -1,0 +1,53 @@
+# Nimble Larcenist, three players: "target opponent" is not Bot1 itself (CR 115.1). Bot3 reveals its hand to everyone and Bot1 must choose
+# an artifact, instant, or sorcery card (CR 701.20a, 608.2d): the creature, the enchantment, the land can't be chosen, nor can no card. Lightning Bolt is
+# exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Nimble Larcenist
+Swamp x20
+
+[Bot2 Deck]
+Shock
+Island x20
+
+[Bot3 Deck]
+Grizzly Bears
+Pacifism
+Island
+Mox Pearl
+Lightning Bolt
+Divination
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nimble Larcenist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Revealed = Grizzly Bears; Pacifism; Island; Mox Pearl; Lightning Bolt; Divination; Island
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Pacifism)
+! Bot1.Choose(Island)
+! Bot1.Choose()
+Bot1.Choose(Lightning Bolt)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Exile = Lightning Bolt
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 6

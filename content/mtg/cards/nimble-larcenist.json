@@ -1,0 +1,11 @@
+{
+  "name": "Nimble Larcenist",
+  "manaCost": "{W}{U}{B}",
+  "type": "Creature — Bird Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, target opponent reveals their hand. You choose an artifact, instant, or sorcery card from it and exile that card.",
+  "keywords": [
+    "Flying"
+  ]
+}
