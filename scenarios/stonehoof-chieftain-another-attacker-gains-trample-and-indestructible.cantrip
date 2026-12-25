@@ -1,0 +1,68 @@
+# Stonehoof Chieftain: "Whenever another creature you control attacks, it gains trample and indestructible until end of turn."
+# Bot1 casts the Chieftain on turn thirteen (eight mana: four Forests, three Islands, Llanowar Elves). On turn fifteen the
+# Chieftain attacks alone and no trigger goes on the stack: "another" excludes the Chieftain itself. On turn seventeen Llanowar
+# Elves and Grizzly Bears attack without it, and each gains trample and indestructible; both lose them at the next turn.
+# On turn fourteen Bot2's Memnite attacks and gains nothing: it is not a creature Bot1 controls. Bot2 blocks nothing: the damage is Chieftain 8 on turn fifteen, then Elves 1 and Bears 2 on turn seventeen.
+
+[Bot1 Deck]
+Forest x4
+Llanowar Elves
+Grizzly Bears
+Stonehoof Chieftain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest#1.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Hand.Stonehoof Chieftain.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+[T14 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T14 Bot2.Main2]
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T15 Bot1.DeclareAttackers]
+Bot1.Attack(Stonehoof Chieftain > Bot2)
+Bot1.Pass
+? Stack.Count = 0
+[T15 Bot1.Main2]
+? Bot1.Battlefield.Stonehoof Chieftain.Keywords = Indestructible; Trample
+[T17 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2; Grizzly Bears > Bot2)
+[T17 Bot1.Main2]
+? Bot1.Battlefield.Llanowar Elves.Keywords = Indestructible; Trample
+? Bot1.Battlefield.Grizzly Bears.Keywords = Indestructible; Trample
+[T19 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 9
