@@ -1,0 +1,6 @@
+{
+  "name": "Psychic Vortex",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Cumulative upkeep—Draw a card. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nAt the beginning of your end step, sacrifice a land and discard your hand."
+}
