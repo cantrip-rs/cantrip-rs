@@ -1,0 +1,35 @@
+# Horn of Greed: a land an effect puts onto the battlefield is not played (CR 305.4). Bot1 plays an Island and draws; then Crop Rotation
+# sacrifices it and puts a Plains onto the battlefield, and nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Horn of Greed
+Crop Rotation
+Island
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Horn of Greed.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Crop Rotation; Island; Island; Plains
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Crop Rotation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Horn of Greed; Mox Emerald; Plains
+Bot1.Hand = Island; Island; Plains

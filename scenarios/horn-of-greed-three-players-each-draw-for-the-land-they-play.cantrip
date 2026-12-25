@@ -1,0 +1,45 @@
+# Horn of Greed: "Whenever a player plays a land, that player draws a card." Bot1 controls it. Each of the three players plays a land on
+# their own turn, and only the player who played it draws. Every player draws for their first turn (CR 103.8a).
+
+[Bot1 Deck]
+Black Lotus
+Horn of Greed
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Horn of Greed.Cast
+? Bot1.Mana =
+Bot1.Hand.Island.Play
+? Stack.Count = 1
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 8
+? Bot1.Hand.Count = 6
+? Bot3.Hand.Count = 7
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot3.Hand.Count = 8
+Bot1.Hand.Count = 6
