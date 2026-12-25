@@ -1,0 +1,11 @@
+{
+  "name": "Akroan Sergeant",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "First strike (This creature deals combat damage before creatures without first strike.)\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

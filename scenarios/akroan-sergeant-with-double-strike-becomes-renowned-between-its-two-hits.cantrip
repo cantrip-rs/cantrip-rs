@@ -1,0 +1,47 @@
+# A creature with double strike deals combat damage in both combat damage steps (CR 702.4b). Assault Strobe gives Akroan Sergeant
+# (2/2) double strike on turn 3: its first 2 damage triggers renown, which resolves before the second step. The second hit is for
+# 3 and triggers nothing, as the Sergeant is renowned by then (CR 603.4): it has one counter.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Akroan Sergeant
+Assault Strobe
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Akroan Sergeant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Assault Strobe.Cast(Akroan Sergeant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Akroan Sergeant > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 18
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Akroan Sergeant.Renowned = true
+? Bot1.Battlefield.Akroan Sergeant.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot1.Battlefield.Akroan Sergeant.Counters.PlusOnePlusOne = 1

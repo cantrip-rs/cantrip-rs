@@ -1,0 +1,41 @@
+# Akroan Sergeant (2/2, first strike, renown 1): Bot2's Grizzly Bears (2/2) blocks it on turn 3. First strike deals the 2 damage
+# first, so the Bears die before they can deal damage: the Sergeant survives at 2 power. Blocked, it is not renowned.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Akroan Sergeant
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Akroan Sergeant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Akroan Sergeant > Bot2)
+Bot2.Block(Grizzly Bears > Akroan Sergeant)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Akroan Sergeant.Renowned = (absent)
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Akroan Sergeant.Power = 2
+Bot1.Battlefield.Akroan Sergeant.Damage = 0
