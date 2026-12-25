@@ -1,0 +1,40 @@
+# Bot1 answers their own Glowering Rogon spell with Artificial Evolution, Beast to Goblin, and the permanent it becomes is a Goblin (CR 400.7a).
+# Its reminder text says "Beast cards", but the rule asks what shares a creature type with it (CR 702.38a, 614.12): Goblin Piker can be
+# revealed, and Brushstrider, a Beast, cannot.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Glowering Rogon
+Artificial Evolution
+Brushstrider
+Goblin Piker
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Glowering Rogon.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Glowering Rogon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Beast)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Brushstrider)
+Bot1.Choose(Goblin Piker)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Glowering Rogon.Subtypes = Goblin
+Bot1.Battlefield.Glowering Rogon.Counters.PlusOnePlusOne = 1

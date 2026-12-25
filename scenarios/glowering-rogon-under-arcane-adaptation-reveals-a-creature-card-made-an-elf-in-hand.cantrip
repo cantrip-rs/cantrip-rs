@@ -1,0 +1,39 @@
+# Arcane Adaptation (Elf): "Creatures you control are the chosen type in addition to their other types. The same is true for creature spells you control and
+# creature cards you own that aren't on the battlefield." Glowering Rogon enters a Beast Elf, and a card in hand counts with the types it has there
+# (CR 702.38a, 611.3a): Memnite, a Construct Elf in the hand, can be revealed; Lightning Bolt, no creature card, is no Elf and can't.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Arcane Adaptation
+Glowering Rogon
+Memnite
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#3.Activate(Color: Blue)
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot1.Modes(Elf)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Glowering Rogon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Memnite)
+
+[Expect]
+Turn = 1
+Bot1.Revealed = Memnite
+Bot1.Battlefield.Glowering Rogon.Subtypes = Beast; Elf
+Bot1.Battlefield.Glowering Rogon.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,39 @@
+# The creature types that count are those Glowering Rogon will have on the battlefield (CR 614.12). Hivestone's "Creatures you control are Slivers
+# in addition to their other creature types" says nothing of the spell or of a card in hand, but Rogon enters as a Beast Sliver: Metallic Sliver
+# and Brushstrider (a Beast) can both be revealed.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Black Lotus
+Black Lotus
+Hivestone
+Glowering Rogon
+Metallic Sliver
+Brushstrider
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hivestone.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Glowering Rogon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Metallic Sliver; Brushstrider)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Glowering Rogon.Subtypes = Beast; Sliver
+Bot1.Battlefield.Glowering Rogon.Counters.PlusOnePlusOne = 2

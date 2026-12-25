@@ -1,0 +1,47 @@
+# Clone (a Shapeshifter) enters as a copy of Bot2's Glowering Rogon and so has its amplify, and is a Beast (CR 707.2, 614.12). Bot1, who it enters
+# under, may reveal Arboreal Grazer from their own hand, but not the second Clone. Bot2's Rogon has no counter, and a copy gets none from it.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Clone
+Clone
+Arboreal Grazer
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Glowering Rogon
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Glowering Rogon.Cast
+Bot2.Choose()
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+! Bot1.Choose(Clone)
+Bot1.Choose(Arboreal Grazer)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Glowering Rogon.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Glowering Rogon.Power = 5
+Bot2.Battlefield.Glowering Rogon.Counters.PlusOnePlusOne = (absent)

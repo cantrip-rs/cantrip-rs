@@ -1,0 +1,37 @@
+# Six mana, none of it green, does not cast Glowering Rogon ({5}{G}). With Mox Emerald's {G} as well it is cast. Bot1's hand holds no Beast card,
+# only Islands: it is asked what to reveal all the same, so that the question tells nobody what the hand holds (CR 400.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glowering Rogon
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Glowering Rogon.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glowering Rogon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose()
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Glowering Rogon.Power = 4
+Bot1.Battlefield.Glowering Rogon.Toughness = 4
