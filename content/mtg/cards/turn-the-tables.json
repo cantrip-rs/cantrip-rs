@@ -1,0 +1,6 @@
+{
+  "name": "Turn the Tables",
+  "manaCost": "{3}{W}{W}",
+  "type": "Instant",
+  "oracleText": "All combat damage that would be dealt to you this turn is dealt to target attacking creature instead."
+}
