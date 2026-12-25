@@ -1,0 +1,87 @@
+# Daughter of Autumn (2/4): "{W}: The next 1 damage that would be dealt to target white creature this turn is dealt to
+# Daughter of Autumn instead" (CR 614.9). Neither {2}{G}{G} with one green nor {W} with red mana can be paid. The target
+# may be any player's: Bot1 takes Bot2's Yoked Ox (white) and is refused Bot2's Memnite (colorless). Bot1's own Shock
+# then deals 1 to the Daughter and 1 to the Ox.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x3
+Mox Emerald
+Daughter of Autumn
+Mox Emerald
+Mox Pearl
+Shock
+Island x25
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Daughter of Autumn.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Daughter of Autumn.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Daughter of Autumn.Activate(Bot2.Battlefield.Yoked Ox; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Yoked Ox)
+! Bot1.Battlefield.Daughter of Autumn.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Daughter of Autumn.Activate(Bot2.Battlefield.Yoked Ox)
+? Bot1.Mana = {R}{R}{G}{G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Daughter of Autumn.Damage = 1
+Bot2.Battlefield.Yoked Ox.Damage = 1
