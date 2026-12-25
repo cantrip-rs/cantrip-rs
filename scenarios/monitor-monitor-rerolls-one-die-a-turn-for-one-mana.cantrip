@@ -1,0 +1,55 @@
+# "Once each turn, you may pay {1} to reroll one or more dice you rolled." On turn 3 the roll to visit is a 1, lit up on
+# nothing. Bot1 pays, and the 2 rolled instead visits Information Booth: the 1 was never a roll anything sees. Line Cutter's
+# roll of a 3 in the same turn can't be rerolled, though Bot1 has mana left for it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Monitor Monitor
+Black Lotus
+Mox Jet
+Mox Ruby
+Line Cutter
+Information Booth
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 2; 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Monitor Monitor.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield = Mox Sapphire; Monitor Monitor; Information Booth
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+? Bot1.DiceRolled = d6: 2
+? Stack = Information Booth
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Line Cutter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+
+[Expect]
+Turn = 3
+Bot1.DiceRolled = d6: 2; d6: 3

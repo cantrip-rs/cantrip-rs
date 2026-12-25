@@ -1,0 +1,8 @@
+{
+  "name": "Monitor Monitor",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Human Employee",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "When this creature enters, open an Attraction. (Put the top card of your Attraction deck onto the battlefield.)\nOnce each turn, you may pay {1} to reroll one or more dice you rolled."
+}
