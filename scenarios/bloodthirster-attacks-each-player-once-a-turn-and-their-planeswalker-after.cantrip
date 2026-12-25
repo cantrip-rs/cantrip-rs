@@ -1,0 +1,85 @@
+# Bloodthirster, three players. On turn 4 it attacks Bot2 and Memnite attacks Bot3. The 6 damage untaps Bloodthirster, not Memnite, and
+# adds a combat phase. There it can't attack Bot2 again, but may attack Bot3, whom only Memnite attacked: 6 more, and another combat
+# phase. In that one it can attack neither player, only Bot2's Karn, a planeswalker and no player: its damage there triggers nothing,
+# and the second main phase follows. On turn 7 it may attack Bot2 again.
+
+[Bot1 Deck]
+Bloodthirster
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Memnite
+Island
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Island
+Karn, Scion of Urza
+Island x17
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bloodthirster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Bloodthirster > Bot2; Memnite > Bot3)
+[T4 Bot1.EndCombat]
+? Bot2.Life = 14
+? Bot3.Life = 19
+? Bot1.Battlefield.Bloodthirster.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = Attackers
+! Bot1.Attack(Bloodthirster > Bot2)
+Bot1.Attack(Bloodthirster > Bot3)
+[T4 Bot1.EndCombat]
+? Bot3.Life = 13
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = Attackers
+! Bot1.Attack(Bloodthirster > Bot2)
+! Bot1.Attack(Bloodthirster > Bot3)
+Bot1.Attack(Bloodthirster > Bot2.Battlefield.Karn, Scion of Urza)
+[T4 Bot1.EndCombat]
+? Bot2.Battlefield.Karn, Scion of Urza = (absent)
+? Bot1.Battlefield.Bloodthirster.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = Main2
+[T7 Bot1.Main1]
+Bot1.Attack(Bloodthirster > Bot2)
+[T7 Bot1.EndCombat]
+? Bot2.Life = 8
+
+[Expect]
+Bot3.Life = 13
