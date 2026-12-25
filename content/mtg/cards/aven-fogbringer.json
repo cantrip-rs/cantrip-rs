@@ -1,0 +1,11 @@
+{
+  "name": "Aven Fogbringer",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Bird Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, return target land to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
