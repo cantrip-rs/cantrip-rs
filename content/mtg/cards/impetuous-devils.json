@@ -1,0 +1,12 @@
+{
+  "name": "Impetuous Devils",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Devil",
+  "power": 6,
+  "toughness": 1,
+  "oracleText": "Trample, haste\nWhen this creature attacks, up to one target creature defending player controls blocks it this combat if able.\nAt the beginning of the end step, sacrifice this creature.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}

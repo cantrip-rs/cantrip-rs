@@ -1,0 +1,44 @@
+# Impetuous Devils is cast on turn 3 with Black Lotus's red and a Mountain, and attacks at once (haste) into an empty board: its attack
+# trigger has no creature to target, so Bot2 takes the 6 trample damage to 14. At Bot1's end step its sacrifice trigger puts it into the
+# graveyard, beside the Black Lotus that paid for it.
+
+[Bot1 Deck]
+Black Lotus
+Impetuous Devils
+Mountain x18
+
+[Bot2 Deck]
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Impetuous Devils.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Impetuous Devils > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard.Count = 2
