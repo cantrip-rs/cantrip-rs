@@ -1,0 +1,48 @@
+# Cait Sith, Fortune Teller: the card exiled by its beginning-of-combat scry is a Forest (mana value 0), so the reflexive ability gives
+# Cait Sith +0/+0 and stays at 3 power (CR 202.3). Bot1 has played no land this turn, so the exiled Forest is played from exile as the
+# turn's land drop (CR 305.1, 601.3) in the second main phase.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Cait Sith, Fortune Teller
+Mountain
+Island
+Island
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Cait Sith, Fortune Teller.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | )
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Exile.Forest.Play
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Battlefield.Cait Sith, Fortune Teller.Power = 3
+Bot1.Battlefield.Count = 4

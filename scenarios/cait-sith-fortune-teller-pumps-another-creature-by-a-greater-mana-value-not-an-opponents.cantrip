@@ -1,0 +1,54 @@
+# Cait Sith, Fortune Teller exiles Divination on turn 3: "target creature you control gets +X/+0", X being its mana value, 3.
+# Bot2's Memnite is no legal target; Bot1's own Memnite is chosen over Cait Sith and is 4/1, and Cait Sith stays 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Cait Sith, Fortune Teller
+Memnite
+Island
+Island
+Island
+Island
+Divination
+Shock
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T1 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Cait Sith, Fortune Teller.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Divination | )
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Cait Sith, Fortune Teller.Power = 3
+Bot2.Battlefield.Memnite.Power = 1
+Exile = Divination
+Bot1.Library.Top = Shock

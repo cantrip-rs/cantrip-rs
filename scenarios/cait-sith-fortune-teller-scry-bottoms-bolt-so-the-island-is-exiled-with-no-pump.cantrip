@@ -1,0 +1,48 @@
+# Cait Sith, Fortune Teller: "scry 1, then exile the top card". The scry puts the Lightning Bolt on the bottom, so the card the turn-5
+# beginning-of-combat trigger exiles is the Island beneath it: mana value 0, so Cait Sith stays at 3 power. Had the exile come first
+# the Bolt would have been exiled and Cait Sith would be 4 power (CR 608.2c, the order shown).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Cait Sith, Fortune Teller
+Mountain
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Cait Sith, Fortune Teller.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Exile = Island
+Bot1.Battlefield.Cait Sith, Fortune Teller.Power = 3
