@@ -1,0 +1,40 @@
+# On turn three Wingshield Agent attacks and Bot1 chooses no target, though Memnite and Bot2's Phyrexian Walker are there to choose
+# (CR 115.1): neither gains flying. On turn five Bot1 targets the Walker, any other creature, and it gains flying.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Wingshield Agent
+Memnite
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Wingshield Agent.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wingshield Agent > Bot2)
+Bot1.Target()
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Phyrexian Walker.Keywords = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Wingshield Agent > Bot2)
+Bot1.Target(Phyrexian Walker)
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Phyrexian Walker.Keywords = Flying
+
+[Expect]
+Bot2.Life = 16
