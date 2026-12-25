@@ -2461,6 +2461,10 @@ pub trait Game: Query {
     /// "[These permanents] phase out" (CR 702.26b), all at once: each one still on the battlefield, and indirectly what is
     /// attached to it (CR 702.26g). They phase in during the untap step of the player who controlled them (CR 502.1).
     fn phase_out(&mut self, permanents: &[ObjectId]);
+    /// "Simultaneously, [`coming`] phase in and [`going`] phase out" (CR 702.26b-c), one event, as an untap step's phasing is (CR
+    /// 502.1): each of `coming` that is phased out, with what phased out indirectly with it, and each of `going` that is on the
+    /// battlefield. The caller reads both before either moves. Time and Tide.
+    fn phase_in_and_out(&mut self, coming: &[ObjectId], going: &[ObjectId]);
     /// "[It] phases out until [source] leaves the battlefield" (CR 610.4): it phases in once `source` has left, not in an
     /// untap step, and is tapped as it does if `tapped` ("tap that creature as it phases in this way"). Nothing if `source`
     /// has already left (CR 610.4b).

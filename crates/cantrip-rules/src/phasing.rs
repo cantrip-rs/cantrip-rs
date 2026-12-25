@@ -16,14 +16,15 @@ pub fn still_on_battlefield(s: &GameState, id: ObjectId) -> bool {
     live(s, id) && (s.obj(id).zone.is(ZoneKind::Battlefield) || s.obj(id).zone.is(ZoneKind::PhasedOut))
 }
 
-/// The permanents attached to any of `hosts`, and those attached to them, found in `list`.
+/// The permanents attached to any of `hosts`, and those attached to them, found in `list`: one of `hosts` too, if it is attached
+/// to another (CR 702.26h).
 fn attached_to_any(s: &GameState, list: &[ObjectId], hosts: &[ObjectId], only: impl Fn(ObjectId, &Obj) -> bool) -> Vec<ObjectId> {
     let mut found: Vec<ObjectId> = Vec::new();
     let mut frontier: Vec<ObjectId> = hosts.to_vec();
     while let Some(host) = frontier.pop() {
         for &id in list {
             let obj = s.obj(id);
-            if obj.attached_to == Some(host) && only(id, obj) && !found.contains(&id) && !hosts.contains(&id) {
+            if obj.attached_to == Some(host) && only(id, obj) && !found.contains(&id) {
                 found.push(id);
                 frontier.push(id);
             }
@@ -223,16 +224,22 @@ pub fn untap_step(cx: &mut Cx, active: PlayerId) {
             s.obj(id).marks.phased.is_some_and(|p| !p.indirect && p.until_leaves.is_none() && (p.under == active || would_have_begun(p.under)))
         })
         .collect();
-    if due.is_empty() && phasing.is_empty() {
+    // Phasing in and out are simultaneous turn-based actions (CR 502.1).
+    phase_in_and_out(cx, &due, &phasing);
+}
+
+/// Phases `coming` in and `going` out simultaneously (CR 702.26b-c): both are what they were before anything moved, so nothing
+/// that phases in here phases out again. What they trigger is looked for, and the state checked, once both are done. One of
+/// `coming` that phased out indirectly phases in only with what it is attached to (CR 702.26g).
+pub fn phase_in_and_out(cx: &mut Cx, coming: &[ObjectId], going: &[ObjectId]) {
+    if coming.is_empty() && going.is_empty() {
         return;
     }
-    // Phasing in and out are simultaneous turn-based actions (CR 502.1): what they trigger is looked for, and the state
-    // checked, once both are done.
     cx.instruction(
         |cx| {
-            as_one_event(cx, !phasing.is_empty(), |cx| {
-                let mut events = phase_in(cx, &due);
-                events.extend(phase_out_event(cx, &phasing, None, false));
+            as_one_event(cx, !going.is_empty(), |cx| {
+                let mut events = phase_in(cx, coming);
+                events.extend(phase_out_event(cx, going, None, false));
                 events
             });
         },
@@ -320,6 +327,35 @@ mod tests {
         assert!(cx.s().obj(first).zone.is(ZoneKind::Battlefield));
         assert!(cx.s().obj(second).zone.is(ZoneKind::PhasedOut));
         assert!(cx.s().triggers.is_empty(), "the temporary two-phaser board is not a game state");
+    }
+
+    #[test]
+    fn a_player_can_have_creatures_phase_in_and_out_at_once_outside_the_untap_step() {
+        let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&PHASER, &WATCH])));
+        let mut game = Game::new(table, &crate::Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+        let mut put = |def: &'static CardDef, p: u8| { let id = game.state.push_obj(Obj::new(table.id_of(def), PlayerId(p), Zone::BATTLEFIELD)); game.state.zone_push(Zone::BATTLEFIELD, id); id };
+        let (first, second) = (put(&PHASER, 0), put(&PHASER, 1)); put(&WATCH, 0);
+        let mut cx = cx(&mut game);
+        phase_out(&mut cx, &[first], None, false);
+        phase_in_and_out(&mut cx, &[first], &[second]);
+        assert!(cx.s().obj(first).zone.is(ZoneKind::Battlefield));
+        assert!(cx.s().obj(second).zone.is(ZoneKind::PhasedOut));
+        assert!(cx.s().triggers.is_empty(), "the two are never on the battlefield together");
+    }
+
+    /// CR 702.26h: an Aura that would phase out both by itself and with its creature phases out only with it, so it is back as soon
+    /// as the creature is, whatever brings the creature alone back.
+    #[test]
+    fn what_would_phase_out_both_ways_phases_out_and_in_with_what_it_is_attached_to() {
+        let (mut game, bear, aura, warden) = game();
+        let mut cx = cx(&mut game);
+        phase_out(&mut cx, &[aura, bear, warden], None, false);
+        let indirect = |cx: &Cx, id: ObjectId| cx.s().obj(id).marks.phased.map(|p| p.indirect);
+        assert_eq!([bear, aura, warden].map(|id| indirect(&cx, id)), [Some(false), Some(true), Some(false)]);
+        phase_in_and_out(&mut cx, &[bear], &[]);
+        assert!([bear, aura].iter().all(|&id| cx.s().obj(id).zone.is(ZoneKind::Battlefield)));
+        assert_eq!(cx.s().obj(aura).attached_to, Some(bear));
+        assert!(cx.s().obj(warden).zone.is(ZoneKind::PhasedOut));
     }
 
     fn unbuffed_phaser_is_present(q: &dyn Query, _: &Asker) -> bool {

@@ -4109,6 +4109,10 @@ impl cantrip_api::Game for Cx<'_> {
         self.instruction(|cx| phasing::phase_out(cx, permanents, None, false), |_| true);
     }
 
+    fn phase_in_and_out(&mut self, coming: &[ObjectId], going: &[ObjectId]) {
+        phasing::phase_in_and_out(self, coming, going);
+    }
+
     fn phase_out_until_leaves(&mut self, permanent: ObjectId, source: ObjectId, tapped: bool) {
         self.instruction(|cx| phasing::phase_out(cx, &[permanent], Some(source), tapped), |_| true);
     }
