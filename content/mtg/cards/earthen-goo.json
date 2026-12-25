@@ -1,0 +1,11 @@
+{
+  "name": "Earthen Goo",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Ooze",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Trample\nCumulative upkeep {R} or {G} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nThis creature gets +1/+1 for each age counter on it.",
+  "keywords": [
+    "Trample"
+  ]
+}
