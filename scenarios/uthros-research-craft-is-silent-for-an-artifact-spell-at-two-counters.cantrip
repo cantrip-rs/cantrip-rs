@@ -1,0 +1,55 @@
+# Uthros Research Craft: the "3+" striation is not active at two charge counters (CR 722.2a). Bot1 stations Ashmouth Hound (power 2) on
+# turn 3, giving two counters, then casts Black Lotus: no trigger, so no card is drawn and no counter is added. The hand is empty.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Uthros Research Craft
+Black Lotus
+Island
+Ashmouth Hound
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Uthros Research Craft.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashmouth Hound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Uthros Research Craft.Activate(Ability: Station)
+Bot1.Choose(Ashmouth Hound)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Uthros Research Craft.Counters.Charge = 2
+Bot1.Hand.Count = 0

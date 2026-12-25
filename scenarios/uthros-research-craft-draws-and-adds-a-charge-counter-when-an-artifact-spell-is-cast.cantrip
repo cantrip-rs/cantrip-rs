@@ -1,0 +1,59 @@
+# Uthros Research Craft: "3+ | Whenever you cast an artifact spell, draw a card. Put a charge counter on this Spacecraft." Bot1 casts the
+# Craft on turn 1 with three Moxes, stations it with Phyrexian Soulgorger (power 8) on turn 3 to reach eight counters, then casts
+# Black Lotus (an artifact spell, {0}). The cast trigger draws a card and adds one counter: nine counters, and a hand of one.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Uthros Research Craft
+Black Lotus
+Island
+Phyrexian Soulgorger
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Uthros Research Craft.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Phyrexian Soulgorger.Cast
+Bot1.Pass
+Bot2.Pass
+?Bot1.Battlefield.Uthros Research Craft.Types = Artifact
+Bot1.Battlefield.Uthros Research Craft.Activate(Ability: Station)
+Bot1.Choose(Phyrexian Soulgorger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Uthros Research Craft.Counters.Charge = 9
+Bot1.Battlefield.Uthros Research Craft.Types = Artifact
+Bot1.Hand.Count = 1
