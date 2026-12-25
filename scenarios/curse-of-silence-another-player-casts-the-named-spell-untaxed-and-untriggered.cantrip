@@ -1,0 +1,37 @@
+# Curse of Silence (CR 601.2f, 603.2): Bot1 names Sol Ring on Bot2. Bot3 is not the enchanted player, so Bot3's Sol Ring
+# costs its printed {1} and Bot3's cast raises no trigger; Bot1 is not asked about the Aura.
+
+[Bot1 Deck]
+Plains
+Curse of Silence
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island
+Sol Ring
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Curse of Silence.Cast(Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Name(Sol Ring)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Battlefield.Island.Activate
+Bot3.Hand.Sol Ring.Cast
+? Stack.Count = 1
+Bot3.Pass
+[T3 Bot3.Main2]
+
+[Expect]
+Turn = 3
+Bot3.Battlefield = Island; Sol Ring
+Bot1.Battlefield = Plains; Curse of Silence

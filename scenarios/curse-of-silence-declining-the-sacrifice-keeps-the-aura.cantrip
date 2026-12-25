@@ -1,0 +1,40 @@
+# Curse of Silence: the same taxed cast of Sol Ring by Bot2, but Bot1 declines the optional sacrifice. The Aura stays on
+# Bot2, Bot1 draws nothing, and Sol Ring still resolves for Bot2 because the tax was paid.
+
+[Bot1 Deck]
+Plains
+Curse of Silence
+Plains x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Sol Ring
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Curse of Silence.Cast(Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Name(Sol Ring)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot1.Decline
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Plains; Curse of Silence
+Bot1.Hand.Count = 5
+Bot2.Battlefield.Count = 4
+Bot2.Hand.Count = 4

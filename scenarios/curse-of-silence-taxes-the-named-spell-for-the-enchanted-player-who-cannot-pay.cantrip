@@ -1,0 +1,36 @@
+# Curse of Silence (CR 601.2f): Bot1 names Sol Ring as the Aura enters on Bot2. Sol Ring costs {1}, so with the tax Bot2 needs
+# {3}. Bot2 has only two moxes (two mana), so the cast is refused and Sol Ring stays in Bot2's hand.
+
+[Bot1 Deck]
+Plains
+Curse of Silence
+Plains x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Sol Ring
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Curse of Silence.Cast(Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Name(Sol Ring)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+! Bot2.Hand.Sol Ring.Cast(Mana: short)
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot2.Hand.Count = 6
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Count = 2
