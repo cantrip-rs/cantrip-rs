@@ -1,0 +1,47 @@
+# Ranar the Ever-Watchful: "The first card you foretell each turn costs {0} to foretell" (CR 702.143a, 118.7a). With no
+# mana Behold the Multiverse is foretold; Augury Raven, the second, costs {2}. Each card exiled from hand makes a 1/1
+# white Spirit with flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ranar the Ever-Watchful
+Behold the Multiverse
+Augury Raven
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ranar the Ever-Watchful.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ranar the Ever-Watchful.Keywords = Flying; Vigilance
+Bot1.Hand.Behold the Multiverse.Activate(Ability: Foretell)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 1
+! Bot1.Hand.Augury Raven.Activate(Ability: Foretell; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Augury Raven.Activate(Ability: Foretell)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire; Ranar the Ever-Watchful; Spirit Token; Spirit Token
+Bot1.Battlefield.Spirit Token#1.Keywords = Flying
+Bot1.Battlefield.Spirit Token#1.Colors = White
+Exile.Count = 2

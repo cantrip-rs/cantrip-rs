@@ -1,0 +1,70 @@
+# Ranar the Ever-Watchful: on turn 2 Bot1's Swords to Plowshares exiles Bot2's Memnite, a permanent, and makes a Spirit.
+# Bot2's Swords exiles that Spirit: a spell Bot1 doesn't control, so nothing is made. Bot1 answers the next Swords with
+# Force of Will, exiling Opt from its hand as a cost: a card put into exile from its hand, which makes one.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Ranar the Ever-Watchful
+Swords to Plowshares
+Force of Will
+Opt
+Island x13
+
+[Bot2 Deck]
+Memnite
+Swords to Plowshares
+Swords to Plowshares
+Plains
+Mox Pearl
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ranar the Ever-Watchful.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Spirit Token.Power = 1
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Spirit Token)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Spirit Token = (absent)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Ranar the Ever-Watchful)
+Bot2.Pass
+Bot1.Hand.Force of Will.Cast(Stack.Swords to Plowshares; Ability: exile a blue card)
+Bot1.Choose(Opt)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Ranar the Ever-Watchful; Spirit Token
+Bot1.Life = 20
