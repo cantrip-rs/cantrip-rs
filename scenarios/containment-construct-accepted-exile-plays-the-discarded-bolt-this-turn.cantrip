@@ -1,0 +1,43 @@
+# Containment Construct: "Whenever you discard a card, you may exile that card from your graveyard. If you do, you may play that card
+# this turn." Faithless Looting discards a Lightning Bolt and a Plains on turn 1. The Plains' exile is declined and the Bolt's accepted,
+# so the Bolt is exiled and can be cast from exile that same turn (paid with the Mountain played as the land drop).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Containment Construct
+Faithless Looting
+Lightning Bolt
+Mountain
+Plains
+Swamp x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Containment Construct.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Lightning Bolt; Plains)
+Bot1.Decline
+Bot1.Accept
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield = Containment Construct; Mox Jet; Mox Pearl; Mox Ruby; Mountain

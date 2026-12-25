@@ -1,0 +1,72 @@
+# Containment Construct: Bot2's discards on turn 2 trigger nothing. On turn 3 Bot1's Faithless Looting discards an Island and a
+# Shock, two triggers; Bot2's Tormod's Crypt exiles Bot1's graveyard in response, so neither card can be exiled from it by the
+# Construct, nothing is asked, and the Shock can't be cast.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Containment Construct
+Faithless Looting
+Shock
+Island
+Gleemox
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Faithless Looting
+Shock
+Memnite
+Tormod's Crypt
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Containment Construct.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Shock; Memnite)
+? Bot2.Graveyard.Count = 3
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock; Island)
+Bot1.Triggers(Containment Construct; Containment Construct)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+! Bot1.Exile.Shock.Cast(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Exile = Faithless Looting; Island; Shock
