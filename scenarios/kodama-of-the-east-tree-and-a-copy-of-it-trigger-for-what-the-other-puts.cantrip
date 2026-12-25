@@ -1,0 +1,57 @@
+# Spark Double enters as a nonlegendary copy of Kodama of the East Tree on turn 7. "This ability" is each Kodama's own: the
+# first puts Ornithopter for the copy, the copy triggers for it and puts Plains, the first triggers for that and puts Island.
+# Neither triggers for a card it put itself, and the copy, "another permanent", does not see itself enter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Kodama of the East Tree
+Spark Double
+Forest
+Ornithopter
+Plains
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kodama of the East Tree.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Spark Double.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Forest; Island; Kodama of the East Tree; Kodama of the East Tree; Mox Emerald; Mox Ruby; Mox Sapphire; Ornithopter; Plains
+Bot1.LandsPlayed = 0
