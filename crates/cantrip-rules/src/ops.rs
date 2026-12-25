@@ -2087,7 +2087,11 @@ fn keep_chosen(cx: &Cx, entering: &Entering) -> Choices {
         object: entering.chosen_object,
     };
     let text = if made.any() { cx.cards().linked_card(entering_card(cx, entering)) } else { CardId(0) };
-    Choices::entered(text, made)
+    let mut choices = Choices::entered(text, made);
+    if let Some(other) = entering.other_chosen_card {
+        choices.keep(Linked { object: entering.object, text, acquired: Acquired::OWN }, Kept::another_name(other));
+    }
+    choices
 }
 
 /// The replacement effects that modify how a permanent enters (CR 614.12) applied to its entry `proposed`: its own
@@ -2357,6 +2361,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         chosen_player: _,
         secret_player: _,
         chosen_card: _,
+        other_chosen_card: _,
         chosen_option: _,
         chosen_number: _,
         chosen_object: _,
