@@ -1,0 +1,91 @@
+# Haze Frog ({3}{G}{G}, 2/1, flash): "When this creature enters, prevent all combat damage that other creatures would deal this turn."
+# Bot2 attacks with Grizzly Bears, and Bot1 flashes in Haze Frog after the attack is declared. The Bears' 2 combat damage to Bot1 is
+# prevented (CR 615.1), so Bot1 stays at 20. The Frog is on the battlefield and undamaged (it is not attacking or blocking).
+# Only combat damage is: a Lightning Bolt in the second main phase of the same turn deals its 3. On turn 6 nothing is prevented any
+# more and the Bears deal 2.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Haze Frog
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Forest
+Mox Ruby
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Haze Frog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+? Bot1.Battlefield.Haze Frog.Damage = 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T6 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Life = 15
+Bot1.Battlefield.Haze Frog.Toughness = 1
+Bot1.Battlefield.Haze Frog.Damage = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2
