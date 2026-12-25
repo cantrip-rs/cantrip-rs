@@ -1,0 +1,45 @@
+# Rust Tick's ability on turn 3 is refused for Bot2's Plains, a land that is not an artifact, and for Bot2 as a player. Bot1 targets its own
+# Mox Sapphire, an artifact, which is tapped and stays tapped through Bot1's untap step on turn 5 while the Tick is kept tapped (CR 502.3, 611.2b).
+[Bot1 Deck]
+Rust Tick
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Island x20
+[Bot2 Deck]
+Ornithopter
+Plains x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rust Tick.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Rust Tick.Activate(Bot2.Battlefield.Plains)
+! Bot1.Battlefield.Rust Tick.Activate(Bot2)
+Bot1.Battlefield.Rust Tick.Activate(Bot1.Battlefield.Mox Sapphire)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Plains.Tapped = false
+? Bot1.Battlefield.Rust Tick.Tapped = true
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+[T4 Bot2.Main1]
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Rust Tick.Tapped = true
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mox Sapphire.Tapped = true
