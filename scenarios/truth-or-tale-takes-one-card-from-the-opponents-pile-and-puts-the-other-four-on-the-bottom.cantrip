@@ -1,0 +1,42 @@
+# Truth or Tale: Bot1 reveals five cards and separates them, Bot2 chooses the second pile, and Bot1 takes one card from
+# it - not Lightning Bolt, which lies in the first - then puts the other four on the bottom of the library in the order
+# it likes, under the sixth card. Two red mana can't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Truth or Tale
+Island x4
+Lightning Bolt
+Counterspell
+Dark Ritual
+Memnite
+Shock
+Hill Giant
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Truth or Tale.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Truth or Tale.Cast
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Lightning Bolt; Counterspell; Dark Ritual; Memnite; Shock
+Bot1.ChoosePlayer(Bot2)
+Bot1.Choose(Lightning Bolt; Counterspell)
+Bot2.Modes(Second pile)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Memnite)
+Bot1.Arrange(Shock; Lightning Bolt; Dark Ritual; Counterspell)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Memnite
+Bot1.Library = Hill Giant; Shock; Lightning Bolt; Dark Ritual; Counterspell
+Bot1.Graveyard = Truth or Tale; Black Lotus
