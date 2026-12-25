@@ -1,0 +1,8 @@
+{
+  "name": "Law-Rune Enforcer",
+  "manaCost": "{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{1}, {T}: Tap target creature with mana value 2 or greater."
+}
