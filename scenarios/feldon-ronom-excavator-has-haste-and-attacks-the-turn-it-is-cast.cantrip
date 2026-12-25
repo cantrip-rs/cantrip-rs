@@ -1,0 +1,27 @@
+# Feldon, Ronom Excavator: haste (CR 702.10). Cast on turn 1 with Black Lotus mana, it attacks Bot2 that same turn; Bot2 has no creature,
+# so all two damage reach Bot2 (18). Only one pass pair here: Feldon resolves, and the turn moves on to declare attackers.
+[Bot1 Deck]
+Black Lotus
+Feldon, Ronom Excavator
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Feldon, Ronom Excavator.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Feldon, Ronom Excavator > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Mountain; Feldon, Ronom Excavator

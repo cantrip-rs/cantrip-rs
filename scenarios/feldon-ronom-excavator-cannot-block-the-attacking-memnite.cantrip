@@ -1,0 +1,34 @@
+# Feldon, Ronom Excavator: "Feldon can't block." (CR 509.1a, 604.1). Bot2's Memnite attacks Bot1 on turn 4 and Feldon, untapped and able
+# to block by every other measure, is refused as a blocker; the Memnite's one damage goes through (Bot1 19).
+[Bot1 Deck]
+Black Lotus
+Feldon, Ronom Excavator
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Feldon, Ronom Excavator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Feldon, Ronom Excavator > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Mountain; Feldon, Ronom Excavator
