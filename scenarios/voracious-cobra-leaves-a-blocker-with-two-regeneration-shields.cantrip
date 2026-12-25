@@ -1,0 +1,50 @@
+# Voracious Cobra's trigger says nothing against regeneration. Drudge Skeletons blocks with two regeneration shields: the Cobra's first-
+# strike damage uses one, the trigger's destruction the other (CR 701.19a), so the Skeletons live, tapped. Removed from combat, they deal no
+# damage to the Cobra.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Voracious Cobra
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Drudge Skeletons
+Swamp
+Mox Jet
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Voracious Cobra.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Voracious Cobra > Bot2)
+Bot2.Block(Drudge Skeletons > Voracious Cobra)
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Drudge Skeletons.Tapped = true
+Bot2.Graveyard = Black Lotus
+Bot1.Battlefield.Voracious Cobra.Damage = 0

@@ -1,0 +1,44 @@
+# Voracious Cobra's trigger refers to "that creature" (CR 603.2, 400.7): Bot2's Ornithopter (0/2) blocks on turn 3 and dies to the
+# Cobra's 2 first-strike damage, so when the trigger resolves the creature is already in the graveyard and nothing is destroyed.
+# The Ornithopter stays in the graveyard, Bot2 stays at 20, and the Cobra takes no damage.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Voracious Cobra
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Voracious Cobra.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Voracious Cobra > Bot2)
+Bot2.Block(Ornithopter > Voracious Cobra)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Mox Jet; Mox Ruby; Voracious Cobra
