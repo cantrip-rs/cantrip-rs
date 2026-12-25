@@ -1,0 +1,37 @@
+# Demonfire: "deals X damage to any target. Hellbent — If you have no cards in hand, this spell can't be countered and the damage
+# can't be prevented." T1 Bot1 plays Forest, casts five Moxes, and Demonfire with X 4 (five mana) goes at Bot2 with the hand empty
+# once the spell has left it: 4 damage, Bot2 from 20 to 16.
+
+[Bot1 Deck]
+Demonfire
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Demonfire.Cast(Bot2; X: 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 0
+Bot2.Life = 16
