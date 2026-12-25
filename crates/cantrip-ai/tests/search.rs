@@ -460,6 +460,57 @@ fn a_flash_cast_that_owes_a_behold_is_searched_only_with_a_dragon_to_behold() {
     assert!(matches!(without.answer, Answer::Pass), "with no Dragon to behold only passing is left: {without:#?}");
 }
 
+/// On Bot2's turn Bot1 holds Patron of the Akki with Battle Squadron, a Goblin to offer (CR 702.48a), and one untapped Island for
+/// the {1} left of its {4}{R}{R}. Its other mana is spent. With a Goblin the cast is searched; with Air Elemental in its
+/// place it is not, whatever mana there is.
+const OFFER_IN: &str = "\
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+{creature}
+Patron of the Akki
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: {color})
+Bot1.Battlefield.Gleemox#1.Activate(Color: {color})
+Bot1.Battlefield.Gleemox#2.Activate(Color: {color})
+Bot1.Hand.{creature}.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[Handover Bot1.Pass]
+
+[Expect]
+Turn = 4
+";
+
+#[test]
+fn an_offering_cast_on_another_players_turn_is_searched_only_with_a_permanent_to_offer() {
+    let searched = |creature: &str, color: &str| {
+        let (game, request) = handed(&OFFER_IN.replace("{creature}", creature).replace("{color}", color), "offer in");
+        let k = Knowledge::of(&game, request.player);
+        let config = Config::simulations(200);
+        search::search(&game, &request, &k, InfoMode::Full, table(), &Uniform(0.0), &config, prior(), &CancelGuard::default(), &WallClock)
+            .expect("a search answers")
+    };
+    let with = searched("Battle Squadron", "Red");
+    let edges = with.search.as_ref().expect("a choice to search: the Patron or passing").root_edges;
+    assert!(edges >= 2, "the Patron's cast, offering the Goblin, is an option of the root beside passing ({edges} edges): {with:#?}");
+    let without = searched("Air Elemental", "Blue");
+    assert!(without.search.is_none(), "with no Goblin only passing is left, nothing to search: {without:#?}");
+    assert!(matches!(without.answer, Answer::Pass), "with no Goblin only passing is left: {without:#?}");
+}
+
 #[test]
 fn branch_trimming_can_be_turned_off() {
     let (game, request) = handed(BOLT_EITHER_WAY, "no prune");

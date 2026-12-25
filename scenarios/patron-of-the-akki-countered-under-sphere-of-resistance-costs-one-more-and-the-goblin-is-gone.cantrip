@@ -1,0 +1,59 @@
+# Under Sphere of Resistance ({1} more for each spell) Patron of the Akki offered Battle Squadron costs {2}: the increase is
+# added first, then the offering takes off {3}{R}{R} (CR 601.2f, 702.48c), and of three red mana one is left. Bot2 counters the
+# spell, and the Goblin sacrificed for it stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Battle Squadron
+Patron of the Akki
+Mountain
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Sphere of Resistance
+Counterspell
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Battle Squadron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Sphere of Resistance.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Patron of the Akki.Cast
+Bot1.Pass
+? Bot1.Mana = {R}
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Patron of the Akki)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Patron of the Akki; Battle Squadron; Black Lotus
+Bot1.Mana =
