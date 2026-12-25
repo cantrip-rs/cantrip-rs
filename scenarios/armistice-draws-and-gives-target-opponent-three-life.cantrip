@@ -1,0 +1,41 @@
+# Armistice ({2}{W}): "{3}{W}{W}: You draw a card and target opponent gains 3 life." Bot1 casts it on turn 5 and activates it on turn 9
+# with five Plains, targeting Bot2: Bot1 draws one card and Bot2 goes from 20 to 23 life (CR 121.1, 119.3).
+[Bot1 Deck]
+Plains x6
+Armistice
+Island x10
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Armistice.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Armistice.Activate(Bot1)
+Bot1.Battlefield.Armistice.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot2.Life = 23
+Bot1.Life = 20
+Bot1.Hand.Count = 6
