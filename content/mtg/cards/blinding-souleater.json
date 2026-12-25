@@ -1,0 +1,8 @@
+{
+  "name": "Blinding Souleater",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Phyrexian Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{W/P}, {T}: Tap target creature. ({W/P} can be paid with either {W} or 2 life.)"
+}
