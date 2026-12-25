@@ -1,0 +1,45 @@
+# Fervent Strike {R} after Bot2 blocks: Bot1's 1/1 Memnite becomes 2/1 with first strike (CR 702.7b), so it kills Bot2's 1/1 Memnite in the
+# first-strike damage step and takes no damage back. Without the first strike the two would trade. Bot2 takes no damage (life 20).
+
+[Bot1 Deck]
+Mountain
+Memnite
+Fervent Strike
+Plains
+Mountain
+Plains
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Memnite)
+Bot1.Hand.Fervent Strike.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
