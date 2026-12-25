@@ -1,0 +1,6 @@
+{
+  "name": "Piper's Melody",
+  "manaCost": "{G}",
+  "type": "Sorcery",
+  "oracleText": "Shuffle any number of target creature cards from your graveyard into your library."
+}

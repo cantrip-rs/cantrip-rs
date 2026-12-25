@@ -1,0 +1,45 @@
+# Piper's Melody whose every target has left the graveyard does not resolve (CR 608.2b): Tormod's Crypt exiles Bot1's graveyard in response. With
+# no target chosen at all it would shuffle; here Bot1 does not.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Tormod's Crypt
+Thought Scour
+Piper's Melody
+Island x2
+Memnite
+Sol Ring
+Island x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Piper's Melody.Cast
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Shuffles = 0
+Bot1.Library.Count = 3
+Bot1.Graveyard = Piper's Melody
