@@ -12,7 +12,7 @@ fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> 
     Ok(())
 }
 
-/// A Vehicle with "Crew 1" as the core reads it, and a Drum with the same tapping cost that is no crew.
+/// A Vehicle with "Crew 1", and a Drum with the same tapping cost that is no crew.
 static VAN: CardDef = CardDef {
     name: "Crewed Test Van",
     cost: ManaCost { generic: 3, ..ManaCost::ZERO },
@@ -20,11 +20,7 @@ static VAN: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Artifact]),
     power: Some(4),
     toughness: Some(4),
-    abilities: &[ability(
-        part(&cantrip_mechanics::tap_for_power::CREW, 1),
-        nothing,
-        "Crew 1",
-    )],
+    abilities: &[cantrip_mechanics::crew::crew(1, "Crew 1")],
     ..CardDef::BLANK
 };
 static DRUM: CardDef = CardDef {
@@ -174,4 +170,29 @@ fn every_creature_tapped_to_saddle_saddled_the_mount_and_crewed_nothing() {
     assert_eq!(crewed(&game, horse), []);
     assert_eq!(game.history().crewed(horse).count(), 0);
     assert!(!game.state.obj(c).tapped);
+}
+
+/// CR 702.122e: a Vehicle becomes crewed as its crew ability resolves, once for each ability however many creatures paid for it. One
+/// that has left the battlefield becomes nothing.
+#[test]
+fn a_vehicle_becomes_crewed_each_time_its_crew_ability_resolves() {
+    let became = |game: &Game, id: ObjectId| game.history().count(EventQuery::kind(EventMask::BECAME_CREWED).object(id));
+    let (mut game, van, _, [a, b, c]) = game();
+    activate(&mut game, van, &[a, b]);
+    assert_eq!(became(&game, van), 1);
+    activate(&mut game, van, &[c]);
+    assert_eq!(became(&game, van), 2);
+    assert_eq!(became(&game, a), 0, "the event is about the Vehicle, not about a creature that crewed it");
+    let mut cx = Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    cantrip_api::Game::destroy(&mut cx, van);
+    cantrip_api::Game::become_crewed(&mut cx, van);
+    assert_eq!(became(&game, van), 2);
+}
+
+/// Tapping a creature for a cost with the same words as crew's is no crewing.
+#[test]
+fn another_ability_that_taps_creatures_leaves_nothing_crewed() {
+    let (mut game, _, drum, [a, ..]) = game();
+    activate(&mut game, drum, &[a]);
+    assert_eq!(game.history().count(EventQuery::kind(EventMask::BECAME_CREWED)), 0);
 }
