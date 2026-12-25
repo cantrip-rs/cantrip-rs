@@ -1,0 +1,74 @@
+# Circu, Dimir Lobotomist: Bot1's blue Opt exiles a Shock from the top of Bot2's library (CR 607.2a). On turn 2 Bot2 can't cast
+# the Shock in its hand (CR 101.2) but casts Lightning Bolt, and Bot1, no opponent of its own, casts a Shock of its own. The
+# Bolt kills Circu, and Bot2's Shock can be cast again.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Circu, Dimir Lobotomist
+Opt
+Shock
+Gleemox
+Gleemox
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Shock
+Lightning Bolt
+Island
+Island
+Island
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Circu, Dimir Lobotomist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Opt.Cast
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Exile = Shock
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Circu, Dimir Lobotomist)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Circu, Dimir Lobotomist = (absent)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Exile = Shock

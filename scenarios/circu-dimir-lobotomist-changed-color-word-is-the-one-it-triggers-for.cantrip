@@ -1,0 +1,59 @@
+# Sleight of Mind changes Circu's "blue" to "red" (CR 612.2). Casting Sleight, a blue spell, triggers the old text and exiles a
+# card. After it, a red Shock triggers the ability and a blue Opt triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Circu, Dimir Lobotomist
+Sleight of Mind
+Black Lotus
+Shock
+Opt
+Island x25
+
+[Bot2 Deck]
+Island x7
+Swamp
+Mountain
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Circu, Dimir Lobotomist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Circu, Dimir Lobotomist)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Swamp
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Hand.Opt.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Island; Swamp
+Bot2.Library.Top = Island

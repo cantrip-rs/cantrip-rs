@@ -1,0 +1,59 @@
+# Circu exiles Fire // Ice: in exile it has the names of both halves (CR 709.4b), so Bot2 can cast neither Fire nor Ice from its
+# hand; it can cast Shock.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Circu, Dimir Lobotomist
+Opt
+Gleemox
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Fire // Ice
+Shock
+Island
+Island
+Island
+Fire // Ice
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Circu, Dimir Lobotomist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Opt.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Fire // Ice
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot2.Hand.Fire // Ice.Cast
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Exile = Fire // Ice

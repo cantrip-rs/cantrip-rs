@@ -1,0 +1,60 @@
+# Three players. The Shock Circu exiled was Bot2's, and the ban is on every opponent of Circu's controller: Bot3 can't cast a
+# Shock either, and casts Lightning Bolt.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Circu, Dimir Lobotomist
+Opt
+Gleemox
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Island x7
+Shock
+Island x25
+
+[Bot3 Deck]
+Gleemox
+Shock
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Circu, Dimir Lobotomist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Opt.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Shock
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot3.Battlefield.Gleemox.Activate(Color: Red)
+! Bot3.Hand.Shock.Cast(Bot1)
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Exile = Shock
