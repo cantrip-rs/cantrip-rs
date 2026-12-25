@@ -1,0 +1,8 @@
+{
+  "name": "Arvinox, the Mind Flail",
+  "manaCost": "{4}{B}{B}{B}",
+  "type": "Legendary Enchantment Creature — Horror",
+  "power": 9,
+  "toughness": 9,
+  "oracleText": "Arvinox isn't a creature unless you control three or more permanents you don't own.\nAt the beginning of your end step, exile the bottom card of each opponent's library face down. For as long as those cards remain exiled, you may look at them, you may cast permanent spells from among them, and you may spend mana as though it were mana of any color to cast those spells."
+}

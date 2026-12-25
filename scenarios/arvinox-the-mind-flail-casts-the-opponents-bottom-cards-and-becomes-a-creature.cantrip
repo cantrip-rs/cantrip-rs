@@ -1,0 +1,77 @@
+# Arvinox, the Mind Flail, three players: "At the beginning of your end step, exile the bottom card of each opponent's library face
+# down ... you may cast permanent spells from among them, and you may spend mana as though it were mana of any color" (CR 406.3,
+# 609.4b). Bot1 casts Bot2's Llanowar Elves and Bot3's Ornithopter on turn 4, black mana paying {G}, and Bot3's Savannah Lions on
+# turn 7. With that third permanent Bot1 doesn't own, Arvinox is a creature; before, it was only an enchantment.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Arvinox, the Mind Flail
+Island x15
+
+[Bot2 Deck]
+Island x15
+Forest
+Llanowar Elves
+
+[Bot3 Deck]
+Island x15
+Savannah Lions
+Ornithopter
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Hand.Arvinox, the Mind Flail.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Arvinox, the Mind Flail.Types = Enchantment
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 2
+? Bot1.Sees.Bot2.FaceDownExile = Llanowar Elves
+? Bot2.Sees.Bot2.FaceDownExile =
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Exile.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Exile.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Arvinox, the Mind Flail.Types = Enchantment
+[T4 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Exile.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Arvinox, the Mind Flail.Types = Enchantment; Creature
+Bot1.Attack(Arvinox, the Mind Flail > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 11
