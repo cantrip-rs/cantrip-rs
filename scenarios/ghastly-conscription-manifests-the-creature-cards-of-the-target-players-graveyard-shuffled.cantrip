@@ -1,0 +1,67 @@
+# Ghastly Conscription ({5}{B}{B}): Pyroclasm has killed Bot2's Memnite and Ornithopter; Bot2's Lightning Bolt is no creature card
+# and stays. The two are exiled face down, shuffled ([Dice] picks the second of them first), and manifested under Bot1's control; Bot2
+# can't look at them (CR 708.5). The one Bot2 kills goes to its owner's graveyard, revealed (CR 708.9).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Mox Jet
+Pyroclasm
+Ghastly Conscription
+Swamp
+Island x10
+
+[Bot2 Deck]
+Mountain x2
+Memnite
+Ornithopter
+Lightning Bolt x2
+Swamp x16
+
+[Dice]
+2; 1
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ghastly Conscription.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Graveyard = Lightning Bolt
+? Exile =
+? Bot2.Sees.Bot1.FaceDown =
+? Bot1.Battlefield.#1.FaceDownName = Ornithopter
+? Bot1.Battlefield.#2.FaceDownName = Memnite
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.#1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield..FaceDownName = Memnite
+Bot2.Graveyard = Ornithopter; Lightning Bolt; Lightning Bolt
