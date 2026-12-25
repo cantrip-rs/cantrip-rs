@@ -1,0 +1,38 @@
+# Shock is the only card to choose. 20 is made 21 by Xenosquirrels, a result on no row: Bot1 is asked nothing, and Shock stays in
+# the graveyard.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Shock
+Xenosquirrels
+Island
+Aberrant Mind Sorcerer
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aberrant Mind Sorcerer.Cast
+Bot1.Modes(to make it 21)
+! Bot1.Accept
+
+[Expect]
+Bot1.DiceRolled = d20: 21 (natural 20)
+Bot1.Graveyard = Black Lotus; Shock; Black Lotus
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 8

@@ -1,0 +1,46 @@
+# Bot2 has a Lightning Bolt in its own graveyard, which "your graveyard" leaves out; Bot1 chooses its Shock. The d20 shows 20,
+# the last of the second row, and Shock is returned to Bot1's hand.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Black Lotus
+Shock
+Shock
+Island
+Aberrant Mind Sorcerer
+Island x8
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x12
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aberrant Mind Sorcerer.Cast
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Shock)
+
+[Expect]
+Bot1.DiceRolled = d20: 20
+Bot1.Hand = Island; Shock
+Bot2.Graveyard = Lightning Bolt
