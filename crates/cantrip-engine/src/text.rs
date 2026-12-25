@@ -401,6 +401,7 @@ mod tests {
     fn every_label_that_names_a_changeable_word() {
         const DECIDED: &[&str] = &[
             "Black Market Connections | \u{2022} Hire a Mercenary | label",
+            "Boggart Mob | Champion a Goblin | rules text",
             "Breeches, Eager Pillager | Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn | rules text",
             "Changeling Hero | Champion a creature | rules text",
             "Dathon and Picard at El-Adrel | \u{2022} Shaka, When the Walls Fell | label",

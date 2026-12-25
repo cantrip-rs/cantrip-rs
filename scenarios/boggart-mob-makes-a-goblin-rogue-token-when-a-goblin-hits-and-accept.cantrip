@@ -1,0 +1,60 @@
+# Boggart Mob ({3}{B}, 5/5) champions Courageous Goblin (CR 702.72a), so Raging Goblin (haste) is free to attack on T1. Raging Goblin
+# deals 1 combat damage to Bot2 (20 to 19), a Goblin, so the Mob's "may" trigger asks Bot1: Bot1 accepts and a 1/1 black Goblin Rogue
+# creature token comes in.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Raging Goblin
+Courageous Goblin
+Boggart Mob
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Courageous Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Boggart Mob.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Boggart Mob)
+Bot1.Choose(Courageous Goblin)
+? Exile = Courageous Goblin
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Life = 19
+
+[Expect]
+Turn = 1
+Bot2.Life = 19
+Bot1.Battlefield.Goblin Rogue Token.Power = 1
+Bot1.Battlefield.Goblin Rogue Token.Toughness = 1
+Bot1.Battlefield.Goblin Rogue Token.Colors = Black
