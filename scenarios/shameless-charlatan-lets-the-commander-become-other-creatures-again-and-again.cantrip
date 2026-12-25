@@ -1,0 +1,57 @@
+# Shameless Charlatan: Bot1's commander Ragavan has "{2}{U}: This creature becomes a copy of another target creature"; Memnite, no
+# commander, has not. Ragavan becomes a Memnite for good (CR 611.2a), still a commander with the ability, which makes it Bot2's
+# Ornithopter on turn 3.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Ragavan, Nimble Pilferer
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Black Lotus
+Shameless Charlatan
+Black Lotus x2
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Ragavan, Nimble Pilferer.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shameless Charlatan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Memnite.Activate(Bot1.Battlefield.Ragavan, Nimble Pilferer)
+! Bot1.Battlefield.Ragavan, Nimble Pilferer.Activate(Bot1.Battlefield.Ragavan, Nimble Pilferer)
+Bot1.Battlefield.Ragavan, Nimble Pilferer.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Memnite; Shameless Charlatan
+? Bot1.Battlefield.Memnite#1.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Memnite#2.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Memnite#1.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Ornithopter; Shameless Charlatan
