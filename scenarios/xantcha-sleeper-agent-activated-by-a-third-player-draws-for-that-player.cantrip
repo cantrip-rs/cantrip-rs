@@ -1,0 +1,62 @@
+# Xantcha, Sleeper Agent: "{3}: Xantcha's controller loses 2 life and you draw a card. Any player may activate this ability"
+# (CR 602.2, 113.8). Bot2 controls the Xantcha Bot1 owns. On turn 3 Bot3 pays {3} and controls the ability; Bot2 answers it by
+# destroying Xantcha, and Bot2, who controlled it last, still loses 2 life while Bot3 draws (CR 608.2h).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Xantcha, Sleeper Agent
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Hero's Downfall
+Island x18
+
+[Bot3 Deck]
+Black Lotus
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Xantcha, Sleeper Agent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Xantcha, Sleeper Agent > Bot3)
+[T3 Bot3.Main1]
+? Bot3.Life = 15
+? Bot3.Hand.Count = 8
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Battlefield.Xantcha, Sleeper Agent.Activate
+? Bot3.Mana =
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Hero's Downfall.Cast(Xantcha, Sleeper Agent)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Graveyard = Xantcha, Sleeper Agent
+? Stack.Count = 1
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 15
+Bot3.Hand.Count = 8

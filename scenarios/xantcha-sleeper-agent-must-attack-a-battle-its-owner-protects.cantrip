@@ -1,0 +1,49 @@
+# Xantcha, Sleeper Agent: "can't attack its owner or planeswalkers its owner controls" names no battle (CR 508.1c-d). Two players:
+# Bot2 controls the Xantcha Bot1 owns and on turn 2 casts Invasion of Dominaria, which Bot1 protects. Xantcha can attack that and
+# nothing else, so it must, and its 5 damage defeats the battle (CR 310.4b, 310.12b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Xantcha, Sleeper Agent
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Invasion of Dominaria
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Xantcha, Sleeper Agent.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Invasion of Dominaria.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Xantcha, Sleeper Agent > Bot1)
+Bot2.Attack(Xantcha, Sleeper Agent > Bot2.Battlefield.Invasion of Dominaria)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Exile = Invasion of Dominaria
