@@ -1,0 +1,6 @@
+{
+  "name": "Avarice Totem",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{5}: Exchange control of this artifact and target nonland permanent."
+}
