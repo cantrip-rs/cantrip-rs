@@ -1,0 +1,68 @@
+# Kuldotha Phoenix with only two artifacts (Sol Ring and Memnite) stays in Bot1's graveyard on turn 7: its upkeep ability is refused although
+# three Mountains and Sol Ring supply the {4} (CR 602.5b). Bot2's Galvanic Blast kills it on turn 6 (4 damage from three Memnites).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Sol Ring
+Memnite
+Kuldotha Phoenix
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Memnite
+Memnite
+Memnite
+Galvanic Blast
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Kuldotha Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kuldotha Phoenix.Power = 4
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Galvanic Blast.Cast(Bot1.Battlefield.Kuldotha Phoenix)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kuldotha Phoenix = (absent)
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Graveyard.Kuldotha Phoenix.Activate
+? Bot1.Battlefield.Kuldotha Phoenix = (absent)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Kuldotha Phoenix = (absent)
+Bot2.Graveyard = Galvanic Blast
+Bot2.Battlefield = Memnite; Memnite; Memnite; Mountain; Mountain; Mountain
