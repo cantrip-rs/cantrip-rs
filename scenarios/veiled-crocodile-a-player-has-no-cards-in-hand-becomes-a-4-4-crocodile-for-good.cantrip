@@ -1,0 +1,56 @@
+# Veiled Crocodile: "When a player has no cards in hand, if this permanent is an enchantment, it becomes a 4/4 Crocodile creature."
+# It is a state trigger. On turn 1 Bot1 casts its whole hand: three Moxen and three Ornithopters (free), then Veiled Crocodile
+# ({2}{U}, paid by the three Moxen). Its hand is empty once the Crocodile is cast; once it resolves as an enchantment the state
+# trigger makes it a 4/4 Crocodile for good (CR 603.8, 613.1d, 613.4b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ornithopter
+Ornithopter
+Ornithopter
+Veiled Crocodile
+Forest x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Veiled Crocodile.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Veiled Crocodile.Types = Creature
+? Bot1.Battlefield.Veiled Crocodile.Power = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Veiled Crocodile.Types = Creature
+Bot1.Battlefield.Veiled Crocodile.Power = 4
+Bot1.Battlefield.Veiled Crocodile.Toughness = 4
+Bot1.Battlefield.Veiled Crocodile.Subtypes = Crocodile
