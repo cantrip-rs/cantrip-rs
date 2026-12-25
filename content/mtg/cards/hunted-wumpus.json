@@ -1,0 +1,8 @@
+{
+  "name": "Hunted Wumpus",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Beast",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "When this creature enters, each other player may put a creature card from their hand onto the battlefield."
+}

@@ -1,0 +1,44 @@
+# Hunted Wumpus with three players: Bot2 and Bot3 each put a creature card. Bot2's Drover Grizzly and Bot3's Soul Warden enter
+# together (CR 101.4), so the Warden sees the Grizzly enter and Bot3 gains 1 life (20 to 21); the Wumpus was already there.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest
+Hunted Wumpus
+Forest x12
+
+[Bot2 Deck]
+Drover Grizzly
+Island x20
+
+[Bot3 Deck]
+Soul Warden
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hunted Wumpus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Drover Grizzly)
+Bot3.Choose(Soul Warden)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot2.Battlefield = Drover Grizzly
+Bot3.Battlefield = Soul Warden
+Bot3.Life = 21
