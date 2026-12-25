@@ -1,0 +1,52 @@
+# Brinelin, the Moon Kraken (CR 109.5, 603.2): "whenever you cast". On turn 2 Bot2 casts Bewildering Blizzard, mana value 6, with Bot1's
+# Brinelin on the battlefield. Nothing triggers: the Blizzard is alone on the stack.
+
+[Bot1 Deck]
+Brinelin, the Moon Kraken
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Bewildering Blizzard
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Brinelin, the Moon Kraken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Bewildering Blizzard.Cast
+? Stack = Bewildering Blizzard
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Brinelin, the Moon Kraken; Island; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
