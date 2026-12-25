@@ -1,0 +1,41 @@
+# Gloom Surgeon blocks Excruciator, whose damage can't be prevented (CR 615.12). The 7 is dealt and the 2/1 dies, and Bot1 still
+# exiles seven cards (the Surgeon's ruling): library 20, 19 after the draw of turn 3, 12.
+[Bot1 Deck]
+Black Lotus
+Gloom Surgeon
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Excruciator
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gloom Surgeon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Excruciator.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Excruciator > Bot1)
+Bot1.Block(Gloom Surgeon > Excruciator)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Graveyard = Gloom Surgeon; Black Lotus
+Bot1.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Gloom Surgeon",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "If combat damage would be dealt to this creature, prevent that damage and exile that many cards from the top of your library."
+}
