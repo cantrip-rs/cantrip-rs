@@ -1,0 +1,8 @@
+{
+  "name": "Spider-Man 2099, Miguel O'Hara",
+  "manaCost": "{4}{U}",
+  "type": "Legendary Creature — Spider Human Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When Spider-Man 2099 enters, return up to one target creature to its owner's hand.\nWhenever one or more creatures you control deal combat damage to a player, draw a card."
+}
