@@ -1,0 +1,36 @@
+# Stalwart Aven has flying: Bot2's Memnite (no flying) may not block it (refused), and Bot2's Ornithopter (flying) may. The
+# blocked Aven deals no combat damage to Bot2, so it does not become renowned.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Stalwart Aven
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stalwart Aven.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stalwart Aven > Bot2)
+! Bot2.Block(Memnite > Stalwart Aven)
+Bot2.Block(Ornithopter > Stalwart Aven)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Stalwart Aven.Renowned = (absent)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Stalwart Aven.Counters.PlusOnePlusOne = (absent)

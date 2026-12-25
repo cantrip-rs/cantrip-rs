@@ -1,0 +1,11 @@
+{
+  "name": "Stalwart Aven",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Bird Soldier",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)",
+  "keywords": [
+    "Flying"
+  ]
+}
