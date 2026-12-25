@@ -1,0 +1,33 @@
+# Bloodthirst 1 (CR 702.54a): after Scorching Spear, Bloodscale Prowler (2R, a 3/1) enters with one counter: 4/2.
+
+[Bot1 Deck]
+Gleemox x4
+Scorching Spear
+Bloodscale Prowler
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Bloodscale Prowler.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodscale Prowler.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Bloodscale Prowler.Power = 4
+Bot1.Battlefield.Bloodscale Prowler.Toughness = 2
