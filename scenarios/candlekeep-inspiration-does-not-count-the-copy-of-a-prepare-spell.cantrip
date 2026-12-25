@@ -1,0 +1,33 @@
+# The copy of the sorcery Have a Bite in exile is no card (CR 723.3c, 108.2): X is 0, and the prepared Adventurous Eater dies.
+[Bot1 Deck]
+Adventurous Eater
+Mox Jet
+Mox Jet
+Mox Jet
+Black Lotus
+Black Lotus
+Candlekeep Inspiration
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Adventurous Eater.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Candlekeep Inspiration.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Adventurous Eater; Candlekeep Inspiration; Black Lotus; Black Lotus
