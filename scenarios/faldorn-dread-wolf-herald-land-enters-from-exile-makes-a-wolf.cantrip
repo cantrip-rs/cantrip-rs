@@ -1,0 +1,43 @@
+# Faldorn, Dread Wolf Herald: on turn 3 its ability exiles a Forest (the top card), which Bot1 then plays from exile as its land drop
+# (CR 305.1). A land you control entering the battlefield from exile makes a 2/2 green Wolf (CR 400.7, 603.2). The Mountain stays in hand.
+[Bot1 Deck]
+Forest
+Black Lotus
+Faldorn, Dread Wolf Herald
+Lightning Bolt
+Mountain
+Island
+Island
+Dark Ritual
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Faldorn, Dread Wolf Herald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Faldorn, Dread Wolf Herald.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Forest.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Forest; Faldorn, Dread Wolf Herald; Wolf Token
+Bot1.Battlefield.Wolf Token.Power = 2
+Bot1.Battlefield.Wolf Token.Colors = Green
+Bot1.Hand.Count = 4
