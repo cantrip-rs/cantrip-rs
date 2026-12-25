@@ -1,0 +1,58 @@
+# Curse of Bounty, an Aura that enchants a player (CR 303.4): "Whenever enchanted player is attacked, untap all nonland permanents
+# you control. Each opponent attacking that player untaps all nonland permanents they control." Bot1 enchants Bot2 on turn 1 (Forest
+# and Mox Emerald pay {1}{G}); on turn 4 Bot1 taps its Forest and Mox Emerald, so both are still tapped when Bot3 attacks Bot2 with
+# Elvish Mystic on turn 6. The trigger untaps Bot1's Mox Emerald (nonland) but not its Forest (a land). Bot3 taps its Forest before
+# attacking; the trigger untaps Bot3's attacking Elvish Mystic (nonland) but not Bot3's Forest (a land). Bot2, the enchanted player,
+# taps its Mox Jet on turn 5, and the Curse untaps nothing of Bot2's, so the Mox stays tapped.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Curse of Bounty
+Forest x14
+
+[Bot2 Deck]
+Mox Jet
+Island x19
+
+[Bot3 Deck]
+Forest
+Elvish Mystic
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Curse of Bounty.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Battlefield.Forest.Activate
+Bot3.Attack(Elvish Mystic > Bot2)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Forest.Tapped = true
+Bot2.Battlefield.Mox Jet.Tapped = true
+Bot3.Battlefield.Elvish Mystic.Tapped = false
+Bot3.Battlefield.Forest.Tapped = true
