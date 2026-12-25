@@ -1,0 +1,8 @@
+{
+  "name": "Bog Serpent",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Serpent",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "This creature can't attack unless defending player controls a Swamp.\nWhen you control no Swamps, sacrifice this creature."
+}

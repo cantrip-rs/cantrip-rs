@@ -1,0 +1,35 @@
+# Stone Rain destroys one of Bot1's two Swamps: the other is still controlled, so Bog Serpent stays (CR 603.8).
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Mox Sapphire
+Black Lotus
+Bog Serpent
+Island x20
+[Bot2 Deck]
+Black Lotus
+Stone Rain
+Mountain x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bog Serpent.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Swamp)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Bog Serpent.Power = 5
+Bot1.Battlefield.Swamp.Types = Land
+Bot1.Graveyard = Swamp; Black Lotus
