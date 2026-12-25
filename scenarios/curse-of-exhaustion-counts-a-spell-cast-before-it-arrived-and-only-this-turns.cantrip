@@ -1,0 +1,53 @@
+# Curse of Exhaustion (CR 101.2, 601.3): "can't cast more than one spell each turn" counts a spell cast before the Curse was attached.
+# On turn 3 Bot2 casts Dark Ritual in response to the Curse, so once the Curse has resolved Bot2 can't cast its second Dark Ritual that
+# turn, with {B}{B}{B} in its pool. On turn 4, a new turn, it may.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Curse of Exhaustion
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Dark Ritual
+Dark Ritual
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Curse of Exhaustion.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {B}{B}{B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Curse of Exhaustion.AttachedTo = Bot2
+Bot1.Pass
+! Bot2.Hand.Dark Ritual.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Ritual.Cast
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Dark Ritual; Dark Ritual
