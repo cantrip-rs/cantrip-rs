@@ -1,0 +1,53 @@
+# Elephant Grass says "attack you": the black Bog Imp may attack Bot1's planeswalker, and so may a nonblack Ornithopter without
+# paying.
+
+[Bot1 Deck]
+Elephant Grass
+Teferi, Time Raveler
+Gleemox x4
+Island
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Bog Imp
+Ornithopter
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Elephant Grass.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Teferi, Time Raveler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Bog Imp.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Bog Imp > Bot1)
+Bot2.Attack(Bog Imp > Bot1.Battlefield.Teferi, Time Raveler; Ornithopter > Bot1.Battlefield.Teferi, Time Raveler)
+? Combat.AttackCost = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Teferi, Time Raveler.Counters.Loyalty = 3
