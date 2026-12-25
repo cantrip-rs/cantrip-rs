@@ -901,9 +901,12 @@ pub fn sacrificed_creatures_mana_value(q: &dyn Query, spell: ObjectId) -> u32 {
 
 /// "The exiled card's mana value" of a card exiled to pay an activated ability's cost (CR 602.2b, 608.2h, 202.3): the card paid for
 /// the cost's `part` as it was in exile, where an X in its cost is zero (CR 202.3e), even if it has since left; zero if a
-/// replacement sent it elsewhere, so the cost exiled none. Necropolis and Ellie and Alan, Paleontologists print it.
+/// replacement sent it elsewhere, so the cost exiled none. Necropolis, Ellie and Alan, Paleontologists and Phyrexian Devourer print it.
 pub fn card_exiled_as_costs_mana_value(q: &dyn Query, item: &StackItem, part: CostPart) -> u32 {
-    let exiled = q.history().ability_cost_objects(item.serial, part).next().and_then(|paid| {
+    // A cost that takes whatever is on top of a library chooses no card, so it leaves no receipt under any `part`, only the card as it
+    // is in exile (`Query::cost_objects`).
+    let paid = q.history().ability_cost_objects(item.serial, part).next().or_else(|| q.cost_objects(item).first().copied());
+    let exiled = paid.and_then(|paid| {
         let exile = EventQuery::kind(EventMask::ZONE_CHANGE).object(paid).to(ZoneKind::Exile);
         q.history().select(exile).find_map(|r| if let Event::ZoneChange { new, .. } = r.event { Some(new) } else { None })
     });

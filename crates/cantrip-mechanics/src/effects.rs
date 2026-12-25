@@ -6973,6 +6973,15 @@ pub fn counters_on_self<const KIND: usize, const N: i32>(g: &mut dyn Game, item:
     Ok(())
 }
 
+/// "Put X [kind] counters on this creature, where X is the exiled card's mana value" (CR 122.1, 608.2h, 202.3e) of an activated ability
+/// whose cost's first part exiled the card, even if it has since left exile. KIND is CounterKind::X as usize. Necropolis prints it with
+/// +0/+1 counters and Phyrexian Devourer with +1/+1 counters.
+pub fn exiled_cards_mana_value_counters_on_self<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let value = crate::history::card_exiled_as_costs_mana_value(&*g, item, CostPart(0));
+    g.add_counters(item.object, CounterKind::ALL[KIND], value as i32);
+    Ok(())
+}
+
 /// "Put that many [kind] counters on this permanent" (CR 122.1), as many as the trigger counted (`data[0]`), where KIND is
 /// CounterKind::X as usize. Simic Ascendancy and Font of Agonies print it.
 pub fn that_many_counters_on_self<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
