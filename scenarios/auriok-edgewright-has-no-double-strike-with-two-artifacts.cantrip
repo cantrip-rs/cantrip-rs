@@ -1,0 +1,39 @@
+# Auriok Edgewright (2/2, metalcraft: double strike while its controller controls three or more artifacts). Bot1 controls only Mox Pearl and
+# Mox Emerald, two artifacts, so on turn 5 the Edgewright attacks Bot2 for 2 once (20 -> 18), without double strike.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Auriok Edgewright
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Auriok Edgewright.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Auriok Edgewright.Keywords = (absent)
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Auriok Edgewright > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
