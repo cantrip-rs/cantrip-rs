@@ -1,0 +1,8 @@
+{
+  "name": "Everdawn Champion",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Prevent all combat damage that would be dealt to this creature."
+}
