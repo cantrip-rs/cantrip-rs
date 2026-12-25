@@ -1,0 +1,39 @@
+# Clockwork Fox: "you draw two cards and each opponent draws a card" (CR 121.2c). At a table of three Bot2 kills the Fox on
+# turn 2: Bot1 draws two and both opponents, the caster and the bystander, draw one each.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Clockwork Fox
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x18
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clockwork Fox.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 5
+? Bot3.Hand.Count = 7
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Clockwork Fox)
+? Bot2.Hand.Count = 6
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Clockwork Fox = (absent)
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 8
