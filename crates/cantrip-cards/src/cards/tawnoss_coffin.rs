@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, library, select, targets, triggers};
+use cantrip_mechanics::{attach, choose, library, select, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Exile target creature and all Auras attached to it. Note the number and kind of counters that were on that creature.
@@ -13,14 +13,7 @@ use cantrip_oracle as oracle;
 /// of a merged Aura among them.
 fn exile_and_note(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    let aura = g.words(item.object).subtype(Subtype::Aura);
-    let auras: Vec<ObjectId> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| g.attached_to(id) == Some(creature) && g.chars(id).has_subtype(aura))
-        .collect();
+    let auras = attach::auras_attached_to(g, item.object, creature);
     let mut exiling = vec![creature];
     exiling.extend(&auras);
     g.exile_all(&exiling);

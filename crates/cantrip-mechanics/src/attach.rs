@@ -211,6 +211,15 @@ pub fn is_enchanted_or_equipped(q: &dyn Query, permanent: ObjectId) -> bool {
     })
 }
 
+/// "All Auras attached to [it]" (CR 303.4, 205.3h), through the layers, whoever controls them: those permanents on the battlefield
+/// that are Auras and attached to `permanent`, a creature with bestow that is an Aura now among them. "Aura" is read through the
+/// words of `source`, the spell or ability that says it (CR 612.1). Silence the Believers and Tawnos's Coffin exile them with the
+/// creature, Gauntlets of Chaos destroys them.
+pub fn auras_attached_to(q: &dyn Query, source: ObjectId, permanent: ObjectId) -> Vec<ObjectId> {
+    let aura = q.words(source).subtype(Subtype::Aura);
+    q.state().battlefield().iter().copied().filter(|&id| q.attached_to(id) == Some(permanent) && q.chars(id).has_subtype(aura)).collect()
+}
+
 /// The Equipment attached to `permanent` as an ability about it asks when it resolves (CR 608.2h, 113.7a): those attached now
 /// while it is on the battlefield, or, once it has left, those that were as it last was there, wherever they have gone since:
 /// the ones that left with it included, one that had moved or left before it not (`Event::Unattached::equipped_left`). A

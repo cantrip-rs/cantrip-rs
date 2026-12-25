@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::haste_until_end_of_turn;
+use cantrip_mechanics::effects;
 use cantrip_oracle as oracle;
 
 /// "Gain control of all artifacts your opponents control until end of turn. Untap them. They gain haste until end of turn."
@@ -15,16 +15,7 @@ fn take_over(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         .copied()
         .filter(|&id| g.chars(id).is(CardType::Artifact) && opponents.contains(&g.controller(id)))
         .collect();
-    // They change hands at once (CR 603.2c).
-    g.gain_control_of_all(item.object, &artifacts, item.controller, Duration::EndOfTurn);
-    g.end_sentence();
-    g.untap_together(&artifacts);
-    g.end_sentence();
-    instruction(g, |g| {
-        for &artifact in &artifacts {
-            haste_until_end_of_turn(g, item.object, artifact);
-        }
-    });
+    effects::gain_control_untap_and_haste_until_end_of_turn(g, item, &artifacts);
     Ok(())
 }
 

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{haste_until_end_of_turn, targets, the_ring, tokens};
+use cantrip_mechanics::{effects, targets, the_ring, tokens};
 use cantrip_oracle as oracle;
 
 /// I, II, III: "Create a 3/3 black Wraith creature token with menace. The Ring tempts you." (CR 111.1, 701.54a): two sentences,
@@ -17,16 +17,7 @@ const FOR_EACH_OPPONENT: TargetSpec = targets::UP_TO_ONE_CREATURE_OF_EACH_OPPONE
 /// no target was chosen (an ability whose chosen targets are all illegal does not resolve at all, CR 608.2b).
 fn take_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creatures = targets::legal_objects(g, item);
-    g.gain_control_of_all(item.object, &creatures, item.controller, Duration::EndOfTurn);
-    // The control and the haste are two sentences' effects (CR 608.2c, 613.6), and untapping creatures already untapped
-    // makes no event between them.
-    g.end_sentence();
-    g.untap_together(&creatures);
-    instruction(g, |g| {
-        for &creature in &creatures {
-            haste_until_end_of_turn(g, item.object, creature);
-        }
-    });
+    effects::gain_control_untap_and_haste_until_end_of_turn(g, item, &creatures);
     the_ring::the_ring_tempts_you(g, item)
 }
 
