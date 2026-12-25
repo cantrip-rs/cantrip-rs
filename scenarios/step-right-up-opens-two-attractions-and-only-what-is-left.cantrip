@@ -1,0 +1,46 @@
+# "Open two Attractions" (CR 701.51b): the top two of three, in order. The second Step Right Up finds one left and opens it
+# alone (CR 701.51a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Step Right Up
+Black Lotus
+Mox Jet
+Step Right Up
+Concession Stand
+Kiddie Coaster
+Swinging Ship
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Step Right Up.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Jet; Concession Stand; Kiddie Coaster
+? Bot1.AttractionDeck = Swinging Ship
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Step Right Up.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Mox Jet; Mox Jet; Concession Stand; Kiddie Coaster; Swinging Ship
+Bot1.AttractionDeck = (absent)
+Bot1.Hand.Count = 1

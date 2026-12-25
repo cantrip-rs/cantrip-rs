@@ -1,0 +1,6 @@
+{
+  "name": "Step Right Up",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Open two Attractions. (Put the top two cards of your Attraction deck onto the battlefield.)"
+}
