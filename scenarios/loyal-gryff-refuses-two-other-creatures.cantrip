@@ -1,0 +1,53 @@
+# Loyal Gryff (CR 603.1, 608.2d): its "may" returns up to one other creature, so Bot1 cannot choose both the Memnite and the Llanowar Elves.
+# Bot1 chooses only the Memnite, which goes to Bot1's hand; the Gryff and the Elves stay.
+
+[Bot1 Deck]
+Loyal Gryff
+Memnite
+Llanowar Elves
+Black Lotus
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Loyal Gryff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Llanowar Elves; Memnite)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Loyal Gryff.Power = 2
+Stack.Count = 0
