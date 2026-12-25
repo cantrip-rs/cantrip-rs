@@ -1,0 +1,53 @@
+# Ovinomancer (CR 302.6, 602.2b, 701.19c, 111.1): summoning sick on turn 5, it can't pay {T}. On turn 7 it is tapped and returned to hand to
+# target Bot2's Drudge Skeletons. Bot2 regenerates them in response, but they can't be regenerated: they are destroyed, and Bot2, their
+# controller, gets a 0/1 green Sheep.
+
+[Bot1 Deck]
+Ovinomancer
+Island x20
+
+[Bot2 Deck]
+Drudge Skeletons
+Mox Jet
+Mox Ruby
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Drudge Skeletons.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Ovinomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Battlefield.Ovinomancer.Activate(Bot2.Battlefield.Drudge Skeletons; Cost: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ovinomancer.Activate(Bot2.Battlefield.Drudge Skeletons)
+? Stack.Count = 1
+? Bot1.Hand.Ovinomancer.Power = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Drudge Skeletons
+Bot2.Battlefield = Mox Jet; Mox Ruby; Sheep Token
+Bot2.Battlefield.Sheep Token.Power = 0
+Bot2.Battlefield.Sheep Token.Toughness = 1
+Bot2.Battlefield.Sheep Token.Colors = Green
+Bot2.Battlefield.Sheep Token.Subtypes = Sheep
+Bot1.Battlefield.Count = 0

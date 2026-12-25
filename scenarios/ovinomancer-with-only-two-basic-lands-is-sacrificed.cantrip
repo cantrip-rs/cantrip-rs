@@ -1,0 +1,29 @@
+# Ovinomancer (CR 118.3, 205.4a): Bot1 controls two Islands and a Tundra, which has basic land types but is not basic. Bot2's Island is not
+# Bot1's to return either. Three basic lands can't be returned, so the Ovinomancer is sacrificed and all three lands stay.
+
+[Bot1 Deck]
+Ovinomancer
+Tundra
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Tundra.Activate(Ability: {U})
+Bot1.Hand.Ovinomancer.Cast
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Ovinomancer
+Bot1.Battlefield = Island; Island; Tundra
+Bot2.Battlefield = Island
