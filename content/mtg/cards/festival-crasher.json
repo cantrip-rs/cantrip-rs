@@ -1,0 +1,8 @@
+{
+  "name": "Festival Crasher",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Devil",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you cast an instant or sorcery spell, this creature gets +2/+0 until end of turn."
+}
