@@ -1,0 +1,43 @@
+# Vanish into Memory on Char-Rumbler, -1/3: a negative power counts as 0 (CR 107.1b), so no card is drawn. It returns
+# with toughness 3, and Bot1 discards the only card it holds.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Gleemox
+Char-Rumbler
+Vanish into Memory
+Swamp
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Char-Rumbler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vanish into Memory.Cast(Char-Rumbler)
+[T1 Bot1.Main2]
+? Bot1.Hand = Swamp
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+[T3 Bot1.Main1]
+
+[Expect]
+Exile =
+Bot1.Battlefield = Char-Rumbler; Gleemox; Gleemox
+Bot1.Hand = Plains
+Bot1.Graveyard = Swamp; Vanish into Memory; Black Lotus; Black Lotus

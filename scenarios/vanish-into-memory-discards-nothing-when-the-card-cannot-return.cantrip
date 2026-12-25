@@ -1,0 +1,36 @@
+# Vanish into Memory on Bot1's own Memnite, with Bot2's Containment Priest on the battlefield by the time it would
+# return: it is exiled instead of entering, so it was not returned and nothing is discarded ("If you do").
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Memnite
+Vanish into Memory
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Containment Priest
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vanish into Memory.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Containment Priest.Cast
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield = Gleemox
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Vanish into Memory; Black Lotus
