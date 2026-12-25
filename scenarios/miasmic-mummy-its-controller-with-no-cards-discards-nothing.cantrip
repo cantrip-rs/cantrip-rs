@@ -1,0 +1,34 @@
+# Miasmic Mummy: Bot1 has an empty hand as the ability resolves, so Bot1 discards nothing, and Bot2 still discards a card (CR 101.3, 701.9a).
+
+[Variant]
+Bot1: hand 3
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Miasmic Mummy
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Miasmic Mummy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 0
+Bot1.Graveyard = 
+Bot2.Graveyard = Memnite
