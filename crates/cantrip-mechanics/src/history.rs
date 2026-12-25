@@ -652,6 +652,15 @@ pub fn entered_this_turn(history: History<'_>, permanent: ObjectId) -> bool {
     history.entered_this_turn(permanent)
 }
 
+/// Whether `permanent`, which `player` controls, "came under your control this turn" (CR 108.4, 400.7): it entered the battlefield
+/// this turn, or an effect gave it to `player` this turn. Read from the history, so a later change of control does not erase an
+/// arrival. Erg Raiders and Mad Dog print it.
+pub fn came_under_control_this_turn(history: History<'_>, permanent: ObjectId, player: PlayerId) -> bool {
+    history.entered_this_turn(permanent)
+        || history.select(EventQuery::kind(EventMask::CONTROL_CHANGED).object(permanent).this_turn())
+            .any(|r| matches!(r.event, Event::ControlChanged { controller, .. } if controller == player))
+}
+
 /// `entered_this_turn` for a permanent's static ability that gives it something itself (Drownyard Behemoth). A permanent judged
 /// as it would exist on the battlefield (CR 614.12) has entered this turn too, though no event says so yet: it came under its
 /// controller's control this turn, and the history has no entry of it on any turn. One an opponent gained control of has one.
