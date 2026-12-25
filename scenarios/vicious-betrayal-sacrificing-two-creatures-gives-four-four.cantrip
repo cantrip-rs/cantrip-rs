@@ -1,0 +1,47 @@
+# Vicious Betrayal {3}{B}{B}, an additional cost "sacrifice any number of creatures": with three creatures Bot1 may not announce four,
+# though it has two other permanents and Bot2 a creature. Two Ornithopters are sacrificed as it is cast (CR 601.2h), and the Memnite
+# gets +4/+4 until end of turn. On turn 4 it is 1/1.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Ornithopter
+Black Lotus
+Mox Jet
+Swamp
+Vicious Betrayal
+Swamp x24
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vicious Betrayal.Cast(Bot1.Battlefield.Memnite)
+! Bot1.PayCost(X: 4)
+Bot1.PayCost(X: 2)
+Bot1.Choose(Ornithopter; Ornithopter)
+? Bot1.Mana =
+? Bot1.Graveyard = Ornithopter; Ornithopter; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 5
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Vicious Betrayal; Ornithopter; Ornithopter; Black Lotus

@@ -1,0 +1,32 @@
+# Vicious Betrayal {3}{B}{B}: "any number" may be zero (CR 107.1c). Nothing is sacrificed and the Memnite gets +0/+0, so it stays 1/1.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Black Lotus
+Mox Jet
+Swamp
+Vicious Betrayal
+Swamp x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vicious Betrayal.Cast(Bot1.Battlefield.Memnite; X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Vicious Betrayal; Black Lotus
