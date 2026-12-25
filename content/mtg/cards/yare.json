@@ -1,0 +1,6 @@
+{
+  "name": "Yare",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Target creature defending player controls gets +3/+0 until end of turn. That creature can block up to two additional creatures this turn."
+}
