@@ -1,0 +1,63 @@
+# Éomer, Marshal of Rohan: Isamaru and Rograkh, both legendary and attacking, die in combat at once: one trigger (CR 603.2c). Éomer and
+# Memnite untap and attack again in the additional combat phase.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Black Lotus
+Isamaru, Hound of Konda
+Rograkh, Son of Rohgahh
+Éomer, Marshal of Rohan
+Memnite
+Island x13
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Memnite
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Éomer, Marshal of Rohan.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Éomer, Marshal of Rohan; Isamaru, Hound of Konda; Rograkh, Son of Rohgahh; Memnite)
+Bot2.Block(Grizzly Bears > Isamaru, Hound of Konda; Memnite#1 > Rograkh, Son of Rohgahh; Memnite#2 > Rograkh, Son of Rohgahh)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Éomer, Marshal of Rohan.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Éomer, Marshal of Rohan.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Attack(Éomer, Marshal of Rohan; Memnite)
+Bot2.Block()
+[T3 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Turn = 3
+Bot2.Life = 10
+Bot1.Graveyard = Isamaru, Hound of Konda; Rograkh, Son of Rohgahh; Black Lotus
