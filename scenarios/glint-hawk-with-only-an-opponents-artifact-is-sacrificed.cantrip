@@ -1,0 +1,23 @@
+# Glint Hawk (CR 118.12a, 118.3): "an artifact you control". Bot2's Memnite is not one, and Bot1 controls no artifact, so nothing can be
+# returned and the Hawk is sacrificed.
+
+[Bot1 Deck]
+Glint Hawk
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Glint Hawk.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Glint Hawk
+Bot2.Battlefield = Memnite
