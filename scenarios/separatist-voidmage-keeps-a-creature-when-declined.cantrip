@@ -1,0 +1,41 @@
+# Separatist Voidmage {3}{U} (CR 608.2d): the "may" is asked as the trigger resolves, and Bot1 declines it. Bot2's Memnite,
+# the target, stays on the battlefield.
+
+[Bot1 Deck]
+Separatist Voidmage
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Separatist Voidmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot2.Battlefield = Island; Memnite
+Stack.Count = 0

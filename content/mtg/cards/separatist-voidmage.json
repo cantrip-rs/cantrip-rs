@@ -1,0 +1,8 @@
+{
+  "name": "Separatist Voidmage",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may return target creature to its owner's hand."
+}
