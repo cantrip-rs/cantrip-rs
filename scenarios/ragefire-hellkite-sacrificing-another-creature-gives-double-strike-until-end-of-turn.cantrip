@@ -1,0 +1,53 @@
+# Ragefire Hellkite (5/3 flying) cast on turn 1 with Black Lotus and three Moxen. Two Memnites are cast on turn 1 as well. On turn 3
+# it attacks and Bot1 may sacrifice one of the Memnites: choosing both is refused, and the Hellkite itself is not offered ("another").
+# It gains double strike until end of turn and deals 5 + 5 (Bot2 10). On turn 5 the double strike has ended, and it still flies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Memnite
+Ragefire Hellkite
+Memnite
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ragefire Hellkite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ragefire Hellkite > Bot2)
+Bot1.Pass
+! Bot1.Choose(Ragefire Hellkite)
+! Bot1.Choose(Mox Jet)
+! Bot1.Choose(Memnite#1; Memnite#2)
+Bot1.Choose(Memnite#1)
+? Bot1.Battlefield.Ragefire Hellkite.Keywords = DoubleStrike; Flying
+[T3 Bot1.Main2]
+? Bot2.Life = 10
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ragefire Hellkite.Keywords = Flying
+
+[Expect]
+Bot2.Life = 10
+Bot1.Life = 20
+Bot1.Battlefield.Ragefire Hellkite.Keywords = Flying
