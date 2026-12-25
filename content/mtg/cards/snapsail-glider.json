@@ -1,0 +1,8 @@
+{
+  "name": "Snapsail Glider",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Metalcraft — This creature has flying as long as you control three or more artifacts."
+}
