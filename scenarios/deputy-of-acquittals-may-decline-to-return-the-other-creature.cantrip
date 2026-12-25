@@ -1,0 +1,50 @@
+# Deputy of Acquittals {W}{U} (CR 608.2d): Bot1 declines the "may", so Memnite stays on the battlefield.
+
+[Bot1 Deck]
+Deputy of Acquittals
+Memnite
+Black Lotus
+Plains x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Deputy of Acquittals.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Deputy of Acquittals.Power = 2
+Stack.Count = 0
