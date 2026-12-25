@@ -1,0 +1,46 @@
+# Trespasser's Curse enchanting Bot2 (CR 303.4): only a creature the enchanted player controls triggers it. On turn 4 Bot1, the
+# Curse's controller, casts its own Elvish Mystic. Bot1 is not the enchanted player, so neither life total moves: Bot1 and Bot2
+# both stay at 20.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Trespasser's Curse
+Forest
+Elvish Mystic
+Swamp x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trespasser's Curse.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Battlefield = Trespasser's Curse; Mox Jet; Mox Pearl; Swamp; Forest; Elvish Mystic
