@@ -1536,6 +1536,13 @@ pub fn reveal_top_to_hand(g: &mut dyn Game, player: PlayerId) -> Option<u32> {
     Some(value)
 }
 
+/// "Put two target [permanents] on top of their owners' libraries" (CR 401.4): those still legal targets as the spell resolves (CR
+/// 608.2b), at once, an owner of both ordering them. Rebuking Ceremony (artifacts) and Plow Under (lands) print it.
+pub fn put_targets_on_top_of_their_owners_libraries(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let objects = crate::targets::legal_objects(g, item);
+    put_on_owners_libraries(g, item.object, &objects, LibraryPlace::Top)
+}
+
 /// "Put `objects` on top of their owners' libraries" or "on the bottom of their owners' libraries" (`place` is `Top` or `Bottom`,
 /// CR 401.4): the objects go at once. Each owner orders their own, in turn order from the active player (CR 101.4), as
 /// `ask_library_order` asks, and the first of an owner's cards is the topmost for `Top`. Rebuking Ceremony and Harmonic
