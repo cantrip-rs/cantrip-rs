@@ -29,8 +29,8 @@ pub fn may_reveal_card_into_hand(g: &mut dyn Game, player: PlayerId, source: Obj
 }
 
 /// "You may reveal a [quality] card you own from outside the game and put it into your hand. Exile [this spell]." (CR 400.11b,
-/// 608.2n): the spell is exiled as it resolves whether or not a card is taken. Burning Wish, Cunning Wish, Golden Wish and
-/// Glittering Wish print it.
+/// 608.2n): the spell is exiled as it resolves whether or not a card is taken. Burning Wish, Cunning Wish, Golden Wish,
+/// Glittering Wish and Living Wish print it.
 pub fn may_reveal_card_into_hand_and_exile_this(g: &mut dyn Game, item: &StackItem, selection: Selection) -> Result<(), Suspend> {
     may_reveal_card_into_hand(g, item.controller, item.object, Purpose::PutIntoHand, selection)?;
     g.exile(item.object);

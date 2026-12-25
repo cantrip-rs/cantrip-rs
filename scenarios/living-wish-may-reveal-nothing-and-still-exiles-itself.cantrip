@@ -1,0 +1,32 @@
+# Living Wish: "You may reveal a creature or land card you own from outside the game and put it into your hand. Exile Living Wish."
+# Turn 3: Bot1 casts Living Wish with its two Forests and chooses nothing. Grizzly Bears stays in Bot1's sideboard and Bot1's
+# hand gets no card; the "may" is declined (CR 400.11b). Living Wish is still exiled, its second sentence not depending on the
+# choice (CR 608.2c).
+
+[Bot1 Deck]
+Living Wish
+Forest x12
+
+[Bot1 Sideboard]
+Grizzly Bears
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Living Wish.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand.Grizzly Bears = (absent)
+Bot1.Sideboard = Grizzly Bears
+Exile = Living Wish
+Bot1.Revealed = (absent)
