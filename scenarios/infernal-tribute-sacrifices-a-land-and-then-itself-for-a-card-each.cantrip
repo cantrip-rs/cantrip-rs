@@ -1,0 +1,53 @@
+# Infernal Tribute: "{2}, Sacrifice a nontoken permanent: Draw a card" (CR 602.2b, 701.21a). On turn 1 the one mana
+# left is not enough. On turn 3 Bot1 sacrifices its Swamp and draws Plains, and then sacrifices Infernal Tribute itself, which is a
+# nontoken permanent too, and draws Mountain.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Infernal Tribute
+Swamp
+Forest
+Plains
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Infernal Tribute.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Battlefield.Infernal Tribute.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Infernal Tribute.Activate(Sacrifice: Swamp)
+? Bot1.Mana =
+? Bot1.Graveyard = Swamp
+? Bot1.Hand = Forest
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Forest; Plains
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Infernal Tribute.Activate(Sacrifice: Infernal Tribute)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Forest; Mountain; Plains
+Bot1.Graveyard = Infernal Tribute; Swamp
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Memnite

@@ -1,0 +1,6 @@
+{
+  "name": "Infernal Tribute",
+  "manaCost": "{B}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "{2}, Sacrifice a nontoken permanent: Draw a card."
+}
