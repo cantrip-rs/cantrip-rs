@@ -1,0 +1,6 @@
+{
+  "name": "Surge of Zeal",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Radiance — Target creature and each other creature that shares a color with it gain haste until end of turn."
+}

@@ -1,0 +1,65 @@
+# Bot1 casts two red creatures and a white one on turn 3. Surge of Zeal on Mons's Goblin Raiders gives haste to Goblin Piker and to
+# Bot2's Hill Giant as well, so the two red ones attack at once and the white Savannah Lions can't. On turn 4 the haste is gone.
+# White mana alone doesn't cast it.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Pearl
+Black Lotus
+Mons's Goblin Raiders
+Surge of Zeal
+Savannah Lions
+Goblin Piker
+Mountain
+Island x12
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Island x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Hand.Surge of Zeal.Cast(Mons's Goblin Raiders; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Surge of Zeal.Cast(Mons's Goblin Raiders)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Keywords = Haste
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+! Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Attack(Mons's Goblin Raiders; Goblin Piker > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Goblin Piker.Keywords = Haste
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Goblin Piker.Keywords = (absent)
+Bot1.Battlefield.Mons's Goblin Raiders.Keywords = (absent)
+Bot2.Battlefield.Hill Giant.Keywords = (absent)
