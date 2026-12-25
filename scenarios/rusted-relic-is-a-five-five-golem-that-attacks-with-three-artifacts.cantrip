@@ -1,0 +1,51 @@
+# Rusted Relic cast on turn 5 off two Mountains and Sol Ring with three artifacts (Sol Ring, Memnite, Ornithopter, and the Relic itself) is a 5/5
+# Golem artifact creature; it attacks on turn 7 with no blocker, so Bot2 goes 20 to 15.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Sol Ring
+Memnite
+Rusted Relic
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Plains x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Rusted Relic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rusted Relic.Power = 5
+? Bot1.Battlefield.Rusted Relic.Subtypes = Golem
+[T6 Bot2.End]
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Rusted Relic > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Turn = 7
+Bot2.Life = 15
+Bot1.Battlefield.Rusted Relic.Power = 5
+Bot1.Battlefield.Rusted Relic.Toughness = 5
