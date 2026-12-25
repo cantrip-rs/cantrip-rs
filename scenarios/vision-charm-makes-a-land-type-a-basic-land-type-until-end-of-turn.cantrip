@@ -1,0 +1,44 @@
+# Vision Charm's second mode. The first type may be any land type, the second only a basic one: Desert is chosen, then
+# refused, then Island. Both players' Deserts are Islands that tap for {U} (CR 305.7), Bot2's Forest stays. On turn 6
+# the Deserts are Deserts again.
+
+[Bot1 Deck]
+Desert
+Gleemox
+Vision Charm
+Island x15
+
+[Bot2 Deck]
+Desert
+Forest
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Desert.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Desert.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vision Charm.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Desert)
+! Bot1.Modes(Desert)
+Bot1.Modes(Island)
+? Bot1.Battlefield.Desert.Subtypes = Island
+? Bot2.Battlefield.Desert.Subtypes = Island
+? Bot2.Battlefield.Forest.Subtypes = Forest
+Bot1.Battlefield.Desert.Activate
+? Bot1.Mana = {U}
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Desert.Subtypes = Desert
+Bot2.Battlefield.Desert.Subtypes = Desert
