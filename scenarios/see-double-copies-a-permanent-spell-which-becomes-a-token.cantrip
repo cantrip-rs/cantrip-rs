@@ -1,0 +1,47 @@
+# See Double: no opponent has eight cards in a graveyard, so both modes can't be chosen, though each has a legal target. The
+# first copies Ornithopter on the stack, and the copy resolves first and becomes a token (CR 707.10f).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Ornithopter
+See Double
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.See Double.Cast
+! Bot1.Modes(1; 2)
+Bot1.Modes(1)
+Bot1.Target(Stack.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Token = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter#1.Token = true
+Bot1.Battlefield.Ornithopter#2.Token = (absent)
+Bot1.Graveyard = See Double; Black Lotus
