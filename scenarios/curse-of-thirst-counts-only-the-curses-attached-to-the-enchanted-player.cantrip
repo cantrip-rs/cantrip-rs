@@ -1,0 +1,55 @@
+# Curse of Thirst (CR 303.4, 503.1a, 120.3): "deals damage to that player equal to the number of Curses attached to them." Bot1 casts
+# Curse of Bounty on Bot3 on turn 1, a Curse attached to a player who is not enchanted by Thirst, then Curse of Thirst on Bot2 on turn 4.
+# At Bot2's upkeep on turn 5 only Thirst is attached to Bot2, so Thirst deals 1 and Bot2 goes from 20 to 19. Counting every Curse on the
+# battlefield would deal 2 and leave Bot2 at 18.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Curse of Bounty
+Curse of Thirst
+Swamp
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest
+Elvish Mystic
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Curse of Bounty.Cast(Bot3)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Curse of Thirst.Cast(Bot2)
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot3.Life = 20
