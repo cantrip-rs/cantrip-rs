@@ -1,0 +1,48 @@
+# Bot1's graveyard holds Memnite and Ornithopter (mana value 0), Llanowar Elves (1), Grizzly Bears (2) and Black Lotus
+# (0, no creature card). Proclamation of Rebirth, {2}{W}, may not target the Bears or the Lotus; the other three return
+# together.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Buried Alive
+Entomb
+Proclamation of Rebirth
+Mox Pearl
+Mox Sapphire
+Plains x8
+Memnite
+Ornithopter
+Grizzly Bears
+Llanowar Elves
+Plains x6
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Memnite; Ornithopter; Grizzly Bears)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Llanowar Elves)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Proclamation of Rebirth.Cast
+! Bot1.Target(Grizzly Bears)
+! Bot1.Target(Black Lotus)
+Bot1.Target(Memnite; Ornithopter; Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire; Memnite; Ornithopter; Llanowar Elves
+Bot1.Graveyard = Proclamation of Rebirth; Entomb; Buried Alive; Grizzly Bears; Black Lotus
