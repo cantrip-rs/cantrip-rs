@@ -1,0 +1,34 @@
+# Huatli's Spurring {R} with Jace, Wielder of Mysteries under Bot1's control: a planeswalker, but not a Huatli (CR 205.3j), so the
+# Memnite gets +2/+0 and not +4/+0.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Jace, Wielder of Mysteries
+Memnite
+Huatli's Spurring
+Mountain
+Forest x24
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jace, Wielder of Mysteries.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Huatli's Spurring.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace, Wielder of Mysteries.Types = Planeswalker
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 1
