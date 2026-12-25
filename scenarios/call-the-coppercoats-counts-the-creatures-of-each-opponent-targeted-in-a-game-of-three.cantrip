@@ -1,0 +1,56 @@
+# Call the Coppercoats in a game of three: at both opponents it costs {3}{W}{W} (strive: {1}{W} more, CR 601.2f). They control two creatures and one, so Bot1 creates three 1/1
+# white Human Soldiers; Bot1's own Memnite and Bot3's Mox are not counted. Bot1 is no opponent and can't be a target.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Pearl
+Black Lotus
+Call the Coppercoats
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Bot3 Deck]
+Phyrexian Walker
+Mox Jet
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Phyrexian Walker.Cast
+Bot3.Hand.Mox Jet.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Call the Coppercoats.Cast
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2; Bot3)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Human Soldier Token; Human Soldier Token; Human Soldier Token; Memnite; Mox Pearl; Mox Pearl
+Bot1.Battlefield.Human Soldier Token#1.Power = 1
+Bot1.Battlefield.Human Soldier Token#1.Toughness = 1
+Bot1.Battlefield.Human Soldier Token#1.Colors = White
+Bot1.Battlefield.Human Soldier Token#1.Types = Creature
+Bot1.Battlefield.Human Soldier Token#1.Subtypes = Human; Soldier
+Bot1.Battlefield.Human Soldier Token#1.Keywords = (absent)
+Bot1.Battlefield.Human Soldier Token#1.Token = true
+Bot1.Battlefield.Human Soldier Token#1.Tapped = false

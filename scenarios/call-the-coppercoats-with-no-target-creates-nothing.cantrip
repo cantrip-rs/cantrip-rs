@@ -1,0 +1,36 @@
+# Call the Coppercoats with no target costs {2}{W} and counts nobody's creatures (CR 115.6): no token, though both players have one.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Jet
+Mox Ruby
+Call the Coppercoats
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Call the Coppercoats.Cast
+Bot1.Target()
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Memnite; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Call the Coppercoats

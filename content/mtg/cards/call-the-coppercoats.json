@@ -1,0 +1,6 @@
+{
+  "name": "Call the Coppercoats",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Strive — This spell costs {1}{W} more to cast for each target beyond the first.\nChoose any number of target opponents. Create X 1/1 white Human Soldier creature tokens, where X is the number of creatures those opponents control."
+}
