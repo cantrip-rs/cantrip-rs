@@ -1,0 +1,35 @@
+# Fierce Invocation ({4}{R}): the manifested card, a Lightning Bolt, gets two +1/+1 counters. An instant card can't be turned face up
+# (CR 701.40b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Fierce Invocation
+Mountain x3
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fierce Invocation.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDownName = Lightning Bolt
+! Bot1.Battlefield.#1.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield..Power = 4
+Bot1.Battlefield..Toughness = 4
+Bot1.Battlefield..Counters.PlusOnePlusOne = 2
