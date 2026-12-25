@@ -38,8 +38,16 @@ static BINOX: CardDef = CardDef {
 /// The same creature without assist.
 static PLAIN_BINOX: CardDef = CardDef { name: "Assist Test Plain Binox", pay_with: PayWith::NONE, ..BINOX };
 
+/// "Spells you cast have assist."
+static GRANTER: CardDef = CardDef {
+    name: "Assist Test Granter",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    grants_pay_with: &[|q, source, caster, _| PayWith { assist: q.controller(source) == caster, ..PayWith::NONE }],
+    ..CardDef::BLANK
+};
+
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &FOREST, &BINOX, &PLAIN_BINOX])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &FOREST, &BINOX, &PLAIN_BINOX, &GRANTER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -108,6 +116,25 @@ fn pay_rest(g: &mut Game) {
         let RequestKind::PayCosts { options, .. } = &r.kind else { return };
         let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("the pool pays").clone();
         g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
+    }
+}
+
+/// CR 702.132a, 613.1f: a permanent's grant gives assist to its controller's spells and to no other player's.
+#[test]
+fn a_permanent_gives_the_spells_of_its_controller_assist() {
+    for (granted, controller) in [(false, None), (true, Some(YOU)), (false, Some(THEM))] {
+        let mut g = game();
+        if let Some(controller) = controller {
+            put(&mut g, &GRANTER, controller, Zone::BATTLEFIELD);
+        }
+        let card = put(&mut g, &PLAIN_BINOX, YOU, Zone::hand(YOU));
+        add(&mut g, YOU, Mana::G, 1);
+        add(&mut g, YOU, Mana::C, 5);
+        add(&mut g, THEM, Mana::C, 5);
+        let option = cast_option(&mut g, card).expect("the cast");
+        answer(&mut g, Answer::Act(Action::of(&option)));
+        let asked = matches!(next(&mut g).kind, RequestKind::May { purpose: Purpose::Assist, .. });
+        assert_eq!(asked, granted, "{controller:?}");
     }
 }
 

@@ -112,7 +112,7 @@ pub struct Available {
     pub(crate) takes: bool,
     /// The permanents that change what things cost.
     pub(crate) changers: Vec<ObjectId>,
-    /// The permanents that give spells convoke, delve or improvise (`CardDef::grants_pay_with`).
+    /// The permanents that give spells convoke, delve, improvise or assist (`CardDef::grants_pay_with`).
     pub(crate) grantors: Vec<ObjectId>,
     /// Restricted mana the pool and the mana sources hold, one entry per restriction (CR 106.6): its mana of stated kinds,
     /// and its mana of any one color a mana ability adds (Great Hall of the Biblioplex, Delighted Halfling). Each pays

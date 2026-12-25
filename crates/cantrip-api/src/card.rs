@@ -4639,8 +4639,8 @@ pub struct CardDef {
     /// The replacements of the declaration of blockers its resolving spells and abilities make for a duration (CR 614.1a,
     /// 509.1): `EffectKind::BlockersInstead` names the nth. Not standing abilities: they function only while such an effect lasts.
     pub blockers_instead: &'static [BlockersInstead],
-    /// Its static abilities that give the spells a player casts convoke, delve or improvise (CR 601.2f-h), while it is on the
-    /// battlefield.
+    /// Its static abilities that give the spells a player casts convoke, delve, improvise or assist (CR 601.2f-h), while it is
+    /// on the battlefield.
     pub grants_pay_with: &'static [PayWithGrant],
     /// Its static abilities that let a player pay a cost of mana rather than an activated ability's activation cost (CR
     /// 118.9, 602.2b), while it is on the battlefield.
@@ -5879,7 +5879,7 @@ pub struct CardTable {
     /// Which cards have cost changes or cost additions that function in the command zone (`CardDef::cost_changes_function_in`,
     /// CR 113.6b: eminence): the command zone is looked at for their sources, as the board is for `cost_changes`'.
     pub command_cost_changes: Vec<bool>,
-    /// Which cards give spells convoke, delve or improvise (`CardDef::grants_pay_with`): their sources are found on the board.
+    /// Which cards give spells convoke, delve, improvise or assist (`CardDef::grants_pay_with`): their sources are found on the board.
     pub pay_with_grants: Vec<bool>,
     /// Which cards forbid activating abilities (CR 602.5): their sources are found on the board, as cost changes' are.
     pub activation_rules: Vec<bool>,

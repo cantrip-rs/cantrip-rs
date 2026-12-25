@@ -1128,7 +1128,7 @@ fn way_covered(
     })
 }
 
-/// The permanents on the battlefield that give spells convoke, delve or improvise (`CardDef::grants_pay_with`, CR 601.2f-h):
+/// The permanents on the battlefield that give spells convoke, delve, improvise or assist (`CardDef::grants_pay_with`, CR 601.2f-h):
 /// found from the board, as the cost changers are, and empty in nearly every game.
 pub(crate) fn pay_with_grantors(cx: &Cx) -> Vec<ObjectId> {
     cx.s()
@@ -1139,10 +1139,10 @@ pub(crate) fn pay_with_grantors(cx: &Cx) -> Vec<ObjectId> {
         .collect()
 }
 
-/// What besides mana may pay the total cost of `spell`, cast by `player` as `def` (CR 601.2f-h): its own convoke, delve and
-/// improvise (CR 702.51a, 702.66a, 702.126a), and those the permanents `grantors` give it ("noncreature spells you cast have
-/// improvise"), read with its characteristics as that spell - as `face` (`AsFace`) when it is judged in a zone before it is
-/// cast as one of its faces. Several instances of one are redundant (CR 702.51d, 702.66c, 702.126c).
+/// What besides mana may pay the total cost of `spell`, cast by `player` as `def` (CR 601.2f-h): its own convoke, delve,
+/// improvise and assist (CR 702.51a, 702.66a, 702.126a, 702.132a), and those the permanents `grantors` give it ("noncreature
+/// spells you cast have improvise"), read with its characteristics as that spell - as `face` (`AsFace`) when it is judged in a
+/// zone before it is cast as one of its faces. Several instances of one are redundant (CR 702.51d, 702.66c, 702.126c).
 pub(crate) fn pay_with(cx: &Cx, grantors: &[ObjectId], player: PlayerId, spell: ObjectId, def: &CardDef, face: Option<CardId>) -> PayWith {
     let mut with = def.pay_with;
     if grantors.is_empty() {
@@ -1164,6 +1164,7 @@ pub(crate) fn pay_with(cx: &Cx, grantors: &[ObjectId], player: PlayerId, spell: 
             with.convoke |= given.convoke;
             with.delve |= given.delve;
             with.improvise |= given.improvise;
+            with.assist |= given.assist;
         }
     }
     with
