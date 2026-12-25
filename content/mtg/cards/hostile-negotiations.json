@@ -1,0 +1,6 @@
+{
+  "name": "Hostile Negotiations",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "Exile the top three cards of your library in a face-down pile, then exile the top three cards of your library in another face-down pile. Look at the cards in each pile, then turn a pile of your choice face up. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard. You lose 3 life."
+}
