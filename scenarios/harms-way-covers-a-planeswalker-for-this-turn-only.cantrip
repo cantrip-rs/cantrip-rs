@@ -1,0 +1,107 @@
+# Harm's Way covers any permanent of Bot1's: Bot2's Shock at Bot1's Gideon of the Trials (loyalty 3) is dealt to Bot2's
+# Hill Giant (3/3) instead. Cast a second time on Bot1's turn with Bot2's Prodigal Pyromancer as the source, it has
+# ended on Bot2's turn (CR 611.2a), when the Pyromancer deals Bot1 1.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 11; maximum 30
+
+[Bot1 Deck]
+Mox Pearl x5
+Gideon of the Trials
+Harm's Way x2
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x8
+Prodigal Pyromancer
+Hill Giant
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gideon of the Trials.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Prodigal Pyromancer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Gideon of the Trials)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harm's Way.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stack.Shock)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Gideon of the Trials.Counters.Loyalty = 3
+? Bot2.Battlefield.Hill Giant.Damage = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harm's Way.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Prodigal Pyromancer)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Pyromancer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20

@@ -1,0 +1,67 @@
+# When a source deals more than 2 damage at one time to Bot1 and its permanents, Bot1 says which 2 of it Harm's Way
+# moves (CR 615.7 says this of prevention shields). Bot2's Pyrohemia would deal 1 to each creature and each player. Bot1
+# moves the 1 for Memnite and the 1 for Ornithopter, and is itself dealt 1. Bot2 is dealt those 2 beside its own 1.
+
+[Bot1 Deck]
+Mox Pearl
+Memnite
+Ornithopter
+Harm's Way
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x5
+Pyrohemia
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyrohemia.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Pyrohemia.Activate
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harm's Way.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Pyrohemia)
+Bot2.Pass
+Bot1.Pass
+Bot1.Number(1)
+Bot1.Number(1)
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Ornithopter.Damage = 0

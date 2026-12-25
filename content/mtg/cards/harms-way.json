@@ -1,0 +1,6 @@
+{
+  "name": "Harm's Way",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "The next 2 damage that a source of your choice would deal to you and/or permanents you control this turn is dealt to any target instead."
+}

@@ -1,0 +1,57 @@
+# Harm's Way: "The next 2 damage that a source of your choice would deal to you and/or permanents you control this turn
+# is dealt to any target instead" (CR 609.7a, 614.9). {W} can't be paid with red mana. Bot2 casts Lightning Bolt at
+# Bot1; an artifact is refused as the target. With Bot2 as the target and the Bolt as the source, 2 is dealt to Bot2 and
+# 1 to Bot1. Bot2's Shock is another source: it is dealt to Bot1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Harm's Way
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x2
+Lightning Bolt
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Harm's Way.Cast(Bot2; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+! Bot1.Hand.Harm's Way.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harm's Way.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+? Bot2.Life = 18
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 18
