@@ -1,0 +1,8 @@
+{
+  "name": "Nyx Herald",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment Creature — Centaur Shaman",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "At the beginning of combat on your turn, target enchanted creature or enchantment creature you control gets +1/+1 and gains trample until end of turn."
+}
