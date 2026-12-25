@@ -1,0 +1,70 @@
+# Parallel Thoughts: seven cards are found, not six, exiled face down and seen by nobody (CR 406.3, 701.23d). Bot2's draw on turn 2
+# is an ordinary one. On turn 3 Bot1 takes the pile's top card instead of drawing (CR 614.6): the die says the third of the seven,
+# Shivan Dragon, and the library keeps its five cards. On turn 5 Bot1 declines and draws the top card of its library.
+
+[Bot1 Deck]
+Gleemox x5
+Parallel Thoughts
+Swamp
+Lightning Bolt
+Serra Angel
+Shivan Dragon
+Grizzly Bears
+Memnite
+Forest
+Plains
+Mountain
+Island x4
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Parallel Thoughts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Lightning Bolt; Serra Angel; Shivan Dragon; Grizzly Bears; Memnite; Forest)
+Bot1.Search(Lightning Bolt; Serra Angel; Shivan Dragon; Grizzly Bears; Memnite; Forest; Plains)
+? Exile = (face down); (face down); (face down); (face down); (face down); (face down); (face down)
+? Bot1.Sees.Bot1.FaceDownExile =
+? Bot2.Sees.Bot1.FaceDownExile =
+? Bot1.Shuffles = 1
+? Bot1.Library.Count = 5
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 8
+? Exile.Count = 7
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Swamp; Shivan Dragon
+? Exile.Count = 6
+? Bot1.Library.Count = 5
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 5
+Bot1.Hand = Swamp; Shivan Dragon; Mountain
+Exile.Count = 6
+Bot1.Library.Count = 4

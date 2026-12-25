@@ -1,0 +1,68 @@
+# Parallel Thoughts: "the pile you exiled" is the pile of the player who exiled it (CR 607.2a). Bot2 takes control of the enchantment
+# with Confiscate on turn 2. On turn 4 Bot2 may still replace its draw, but it exiled no pile, so it gets no card and draws none, and
+# Bot1's seven cards stay exiled. On turn 5 Bot1, who no longer controls the enchantment, simply draws.
+
+[Bot1 Deck]
+Gleemox x5
+Parallel Thoughts
+Swamp
+Forest x7
+Plains
+Mountain x5
+
+[Bot2 Deck]
+Gleemox x6
+Confiscate
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Parallel Thoughts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest; Forest; Forest; Forest; Forest; Forest; Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.Parallel Thoughts)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand = Island
+[T3 Bot1.Main1]
+? Bot1.Hand = Swamp; Plains
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+? Bot2.Hand = Island
+? Bot2.Library.Count = 19
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand = Swamp; Plains; Mountain
+Exile.Count = 7
