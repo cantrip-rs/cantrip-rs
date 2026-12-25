@@ -1,0 +1,51 @@
+# Patron of the Moon's "{1}: Put up to two land cards from your hand onto the battlefield tapped": three lands are refused, and
+# so is Memnite, which is no land card. Forest and Plains enter tapped, Bot2's hand is not touched, and Bot1 still plays Swamp
+# as its land for the turn (CR 305.4), which enters untapped.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Patron of the Moon
+Forest
+Plains
+Swamp
+Memnite
+Island x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Patron of the Moon.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Patron of the Moon.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest; Plains; Swamp)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Forest; Plains)
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Hand = Memnite
+Bot2.Battlefield.Count = 0

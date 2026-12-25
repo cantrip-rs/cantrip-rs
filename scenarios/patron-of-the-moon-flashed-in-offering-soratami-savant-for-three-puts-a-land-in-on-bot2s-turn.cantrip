@@ -1,0 +1,59 @@
+# Patron of the Moon on Bot2's turn 8, offered Soratami Savant: {2}{U}{U} off {5}{U}{U} leaves {3} (CR 702.48c), paid without
+# blue. Then its {1} puts a land card from Bot1's hand onto the battlefield tapped, on Bot2's turn: it is put there, not played
+# (CR 305.4). Activated again, "up to two" may be none (CR 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Soratami Savant
+Patron of the Moon
+Swamp
+Forest
+Swamp
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Soratami Savant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T8 Bot2.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Patron of the Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Patron of the Moon.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Patron of the Moon.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Patron of the Moon.Tapped = false
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Hand = Plains
+Bot1.Graveyard = Soratami Savant; Black Lotus
