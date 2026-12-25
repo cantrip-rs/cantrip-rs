@@ -1,0 +1,57 @@
+# Ancestral Knowledge looks at the top ten cards: two are exiled, the other eight go back in the order chosen, and the first of
+# them is drawn on T3. The library isn't shuffled until the unpaid upkeep of T5 sacrifices the enchantment.
+
+[Bot1 Deck]
+Ancestral Knowledge
+Gleemox x2
+Island x4
+Memnite
+Shock
+Murder
+Plains
+Swamp
+Forest
+Mountain
+Ornithopter
+Terror
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Knowledge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Memnite; Shock; Murder; Plains; Swamp; Forest; Mountain; Ornithopter; Terror; Sol Ring
+Bot1.Choose(Shock; Murder)
+Bot1.Arrange(Sol Ring; Memnite; Plains; Swamp; Forest; Mountain; Ornithopter; Terror)
+? Bot1.Battlefield.Ancestral Knowledge.Tapped = false
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.PayCost
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Shuffles = 0
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Exile.Count = 2
+Bot1.Graveyard = Ancestral Knowledge
