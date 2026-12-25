@@ -1,0 +1,62 @@
+# Sleight of Mind changes Royal Decree's red to green (CR 612.2): Bot2's Raging Goblin attacks for nothing and their Elvish
+# Mystic is tapped for 1 damage.
+
+[Bot1 Deck]
+Royal Decree
+Sleight of Mind
+Gleemox x5
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Elvish Mystic
+Raging Goblin
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Royal Decree.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Royal Decree)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.PayCost
+[T4 Bot2.Main1]
+Bot2.Battlefield.Elvish Mystic.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19

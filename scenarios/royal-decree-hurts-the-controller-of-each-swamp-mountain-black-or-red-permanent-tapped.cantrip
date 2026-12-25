@@ -1,0 +1,57 @@
+# Royal Decree on T2: Bot2's Badlands, a Swamp and a Mountain, becomes tapped for 1 damage, not 2; the red Raging Goblin
+# attacking for 1 more; Memnite and Gleemox for none. On T3 Bot1's own Mountain costs Bot1 1.
+
+[Bot1 Deck]
+Royal Decree
+Gleemox x5
+Mountain
+Island x20
+
+[Bot2 Deck]
+Badlands
+Raging Goblin
+Gleemox
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Royal Decree.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Badlands.Play
+Bot2.Battlefield.Badlands.Activate(Ability: {R})
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.PayCost
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
