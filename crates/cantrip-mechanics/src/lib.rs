@@ -159,6 +159,7 @@ pub mod mobilize;
 pub mod next_creature_counter;
 pub mod night;
 pub mod ninjutsu;
+pub mod offering;
 pub mod offspring;
 pub mod outlaw;
 pub mod outside;

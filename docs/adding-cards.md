@@ -555,7 +555,9 @@ shapes have an example:
   source and the player who would cast it as controller, judged as the casting begins); a card's own permission bought with
 an additional cost ("You may cast this spell as though it had flash if you pay {2} more to cast it", Harbinger of the Tides) is
 the optional cost `cantrip_mechanics::flash_cost::OPTIONAL_COST` (`OptionalCost::flash`) with `flash_cost::LABELS`: the {2} is
-asked at sorcery speed (it may be paid anyway) and owed without asking when the spell could not be cast otherwise (CR 601.2b, 601.2f); the extra cost may be a behold as well (Molten Exhale: `OptionalCost { flash: true, ..behold::optional(behold::dragon, "Dragon") }`); a static lifting a loyalty ability's timing is `CardDef.instant_activation`
+asked at sorcery speed (it may be paid anyway) and owed without asking when the spell could not be cast otherwise (CR 601.2b, 601.2f); the extra cost may be a behold as well (Molten Exhale: `OptionalCost { flash: true, ..behold::optional(behold::dragon, "Dragon") }`); "[quality] offering" (CR 702.48a, the Patrons
+of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::optional(filter)` with the labels
+`&["Cast without offering", "Goblin offering: Sacrifice a Goblin"]`: the sacrificed permanent's mana cost comes off the total by type (`PayRule::less_mana`); a static lifting a loyalty ability's timing is `CardDef.instant_activation`
   (The Wandering Emperor), and a resolved spell's "you may activate loyalty abilities of [Jace] planeswalkers you control
   ... any time you could cast an instant" is `EffectKind::InstantLoyalty(Some(Subtype::Jace))` (Jace's Machinations; `None`
   for every planeswalker), which changes only the timing (CR 606.3); "twice this turn rather than only once" is `EffectKind::LoyaltyTwice` (Urza
