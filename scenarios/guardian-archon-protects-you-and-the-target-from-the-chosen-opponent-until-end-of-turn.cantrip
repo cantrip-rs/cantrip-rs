@@ -1,0 +1,101 @@
+# Guardian Archon, "As this creature enters, secretly choose an opponent. Reveal the player you chose: You and target permanent you
+# control each gain protection from the chosen player until end of turn. Activate only once." (CR 702.16k). Bot1 chooses Bot3. On
+# Bot3's turn neither Bot1 nor the Archon can be the target of Bot3's Lightning Bolt, and Dry Spell's 1 damage
+# to each of them is prevented (CR 702.16e), though not that to Ornithopter. Bot2, not the chosen player, still bolts Bot1. The next turn the
+# protection is over, and the ability can't be activated again.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+Guardian Archon
+Ornithopter
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Bot3 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Dry Spell
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Guardian Archon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+? Bot1.Battlefield.Guardian Archon.SecretPlayer = Bot3
+? Bot1.Battlefield.Guardian Archon.SecretPlayerChooser = Bot1
+? Bot1.Battlefield.Guardian Archon.ChosenPlayer = (absent)
+? Bot1.Battlefield.Guardian Archon.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Guardian Archon.Activate(Bot1.Battlefield.Guardian Archon)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Turn = 3
+? Stack.Count = 0
+! Bot3.Hand.Lightning Bolt.Cast(Bot1)
+! Bot3.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Guardian Archon)
+Bot3.Battlefield.Swamp.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Hand.Dry Spell.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Stack.Count = 0
+? Bot1.Life = 17
+? Bot2.Life = 19
+? Bot3.Life = 19
+? Bot1.Battlefield.Guardian Archon.Damage = 0
+? Bot1.Battlefield.Ornithopter.Damage = 1
+[T4 Bot1.Main1]
+! Bot1.Battlefield.Guardian Archon.Activate(Bot1.Battlefield.Guardian Archon)
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 4
+? Bot1.Life = 14
+
+[Expect]
+Bot1.Life = 14
+Bot2.Life = 19
