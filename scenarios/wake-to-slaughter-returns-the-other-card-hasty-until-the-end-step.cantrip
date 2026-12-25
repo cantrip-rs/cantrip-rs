@@ -1,0 +1,70 @@
+# Wake to Slaughter: Bot1 targets Hill Giant and Grizzly Bears - Shock and the Memnite in Bot2's graveyard are refused
+# - and Bot2 chooses Hill Giant for Bot1's hand. Grizzly Bears enters with haste, attacks for 2 and is exiled at the
+# beginning of the end step. Six mana without red can't cast it.
+
+[Bot1 Deck]
+Mox Jet
+Mana Crypt
+Mox Ruby
+Black Lotus
+Stitcher's Supplier
+Wake to Slaughter
+Mox Sapphire
+Hill Giant
+Grizzly Bears
+Shock
+Island
+
+[Bot2 Deck]
+Mox Jet
+Stitcher's Supplier
+Island x6
+Memnite x3
+Island x9
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Stitcher's Supplier.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Wake to Slaughter.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wake to Slaughter.Cast
+! Bot1.Target(Bot1.Graveyard.Shock)
+! Bot1.Target(Bot2.Graveyard.Memnite#1)
+Bot1.Target(Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Hill Giant)
+? Bot1.Hand.Hill Giant.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Grizzly Bears
+Bot1.Hand = Hill Giant; Island

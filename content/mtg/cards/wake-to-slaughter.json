@@ -1,0 +1,6 @@
+{
+  "name": "Wake to Slaughter",
+  "manaCost": "{3}{B}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose up to two target creature cards in your graveyard. An opponent chooses one of them. Return that card to your hand. Return the other to the battlefield under your control. It gains haste. Exile it at the beginning of the next end step.\nFlashback {4}{B}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

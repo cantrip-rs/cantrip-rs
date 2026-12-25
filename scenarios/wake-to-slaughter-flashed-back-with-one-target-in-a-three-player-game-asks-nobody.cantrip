@@ -1,0 +1,56 @@
+# Milled Wake to Slaughter is cast from the graveyard for {4}{B}{R} and exiled as it resolves. Its one target is the
+# card for the hand (the ruling): no opponent is asked, and nothing enters the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mana Crypt
+Mox Ruby
+Black Lotus
+Stitcher's Supplier
+Mana Crypt
+Island
+Swamp
+Wake to Slaughter
+Hill Giant
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Wake to Slaughter.Cast(Ability: Flashback)
+Bot1.Target(Bot1.Graveyard.Hill Giant)
+Bot1.Pass
+? Bot1.Mana = {B}{B}
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Wake to Slaughter
+Bot1.Hand.Hill Giant.Power = 3
+Bot1.Graveyard = Black Lotus; Grizzly Bears
+Bot1.Battlefield.Count = 5
