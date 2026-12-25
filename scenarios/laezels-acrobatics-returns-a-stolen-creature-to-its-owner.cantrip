@@ -1,0 +1,47 @@
+# Bot1 controls Bot2's Grizzly Bears by Act of Treason: they are exiled with Memnite. 1: at the end step each returns under its
+# owner's control, the Bears to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Lae'zel's Acrobatics
+Memnite
+Mox Ruby
+Act of Treason
+Plains
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x12
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lae'zel's Acrobatics.Cast
+[Bot1.Main2]
+? Exile = Grizzly Bears; Memnite
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Memnite; Plains
+Bot2.Battlefield.Grizzly Bears.Power = 2

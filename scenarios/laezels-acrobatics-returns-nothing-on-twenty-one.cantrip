@@ -1,0 +1,39 @@
+# 20 is made 21 for 1 life by Night Shift of the Living Dead, a result on no row: Memnite, exiled before the roll, comes back
+# neither at once nor at the end step.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Plains
+Memnite
+Night Shift of the Living Dead
+Lae'zel's Acrobatics
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Night Shift of the Living Dead.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lae'zel's Acrobatics.Cast
+Bot1.Modes(Pay 1 life to make it 21)
+
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.DiceRolled = d20: 21 (natural 20)
+Bot1.Life = 19
+Exile = Memnite
+Bot1.Battlefield = Mox Jet; Night Shift of the Living Dead; Plains

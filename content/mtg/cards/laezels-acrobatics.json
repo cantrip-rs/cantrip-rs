@@ -1,0 +1,6 @@
+{
+  "name": "Lae'zel's Acrobatics",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Exile all nontoken creatures you control, then roll a d20.\n1—9 | Return those cards to the battlefield under their owner's control at the beginning of the next end step.\n10—20 | Return those cards to the battlefield under their owner's control, then exile them again. Return those cards to the battlefield under their owner's control at the beginning of the next end step."
+}

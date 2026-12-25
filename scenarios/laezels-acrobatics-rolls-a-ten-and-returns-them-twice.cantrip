@@ -1,0 +1,50 @@
+# 10: Elvish Visionary returns at once, its ability triggers and it is exiled again; at the next end step it returns once more.
+# Two cards are drawn, not one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Lae'zel's Acrobatics
+Elvish Visionary
+Plains
+Krenko's Command
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x12
+
+[Dice]
+10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Visionary.Cast(Spend: R)
+? Bot1.Mana = {R}{R}
+Bot1.Hand.Krenko's Command.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Lae'zel's Acrobatics.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lae'zel's Acrobatics.Cast(Spend: R, R, R)
+Bot1.Pass
+? Bot1.Mana = {G}
+[Bot1.Main2]
+? Bot1.DiceRolled = d20: 10
+? Exile = Elvish Visionary
+? Bot1.Hand.Count = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Elvish Visionary.Power = 1
+Bot1.Hand.Count = 4

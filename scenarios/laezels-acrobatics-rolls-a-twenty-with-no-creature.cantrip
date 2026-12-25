@@ -1,0 +1,25 @@
+# With no creature the d20 is still rolled, and 20 does nothing more.
+
+[Bot1 Deck]
+Black Lotus
+Lae'zel's Acrobatics
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lae'zel's Acrobatics.Cast
+[T2 Bot2.Main1]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Plains
