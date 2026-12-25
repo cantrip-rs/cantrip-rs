@@ -1,0 +1,55 @@
+# Shadow of the Grave: "all cards in your graveyard that you cycled or discarded this turn" (the ruling). Faithless Looting has Bot1 discard
+# Basking Rootwalla and Memnite; Bot1 does not cast the Rootwalla for its madness cost, and it still counts as discarded (CR 702.35a). Both return.
+# Bot2's Sol Ring, which Bot2 discarded to Duress, stays, and so do the spells and the Black Lotus, which nobody discarded.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Faithless Looting
+Duress
+Shadow of the Grave
+Basking Rootwalla
+Memnite
+Island
+Island x8
+
+[Bot2 Deck]
+Sol Ring
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sol Ring)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Basking Rootwalla; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Exile.Count = 0
+? Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Shadow of the Grave.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot2.Graveyard = Sol Ring
+Bot1.Graveyard = Shadow of the Grave; Black Lotus; Faithless Looting; Duress

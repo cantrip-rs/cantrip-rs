@@ -1,0 +1,43 @@
+# Shadow of the Grave returns a card cycled this turn. On turn 3 Bot1 cycles Barkhide Mauler (Cycling {2}) with Mox Pearl and Island, then
+# casts Shadow with Mox Jet and Swamp. The Mauler is returned to hand; the card drawn from cycling (Forest) stays in hand.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Swamp
+Barkhide Mauler
+Shadow of the Grave
+Island
+Island
+Island
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Barkhide Mauler.Activate
+? Bot1.Graveyard = Barkhide Mauler
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shadow of the Grave.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Shadow of the Grave
