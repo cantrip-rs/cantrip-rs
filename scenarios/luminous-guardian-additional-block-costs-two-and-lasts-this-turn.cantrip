@@ -1,0 +1,95 @@
+# Luminous Guardian (1/4): "{2}: This creature can block an additional creature this turn." Turn 4 Bot2 attacks with two Grizzly Bears.
+# Mox Ruby and Mox Jet pay {2} (the pool is empty after), and the Guardian blocks both Bears. Mox Pearl pays {W} for the +0/+1 pump so
+# that the Guardian survives 4 damage. Turn 6 the effect is over: the Guardian blocks one Bear and the other deals 2 (20 to 18).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Island
+Luminous Guardian
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Luminous Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears#1; Grizzly Bears#2 > Bot1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Luminous Guardian.Activate(Ability: can block an additional creature)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Luminous Guardian > Grizzly Bears#1; Luminous Guardian > Grizzly Bears#2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Luminous Guardian.Activate(Ability: {W})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Luminous Guardian.Damage = 4
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears#1; Grizzly Bears#2 > Bot1)
+[T6 Bot2.DeclareBlockers]
+Bot1.Block(Luminous Guardian > Grizzly Bears#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Luminous Guardian.Toughness = 4
