@@ -1,0 +1,11 @@
+{
+  "name": "Reed Richards, Smartest Man",
+  "manaCost": "{5}{U}",
+  "type": "Legendary Creature — Human Scientist Hero",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Reach\nYou have no maximum hand size.\nThe first time you would draw a card each turn except the first card you draw during each of your draw steps, you draw four cards instead.",
+  "keywords": [
+    "Reach"
+  ]
+}

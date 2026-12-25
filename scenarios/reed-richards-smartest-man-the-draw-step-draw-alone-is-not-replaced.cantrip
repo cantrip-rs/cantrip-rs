@@ -1,0 +1,31 @@
+# Reed Richards's draw-four replacement (CR 121.6, 614.1a) does not apply to the first card Bot1 draws in its draw step: on turn 3
+# that draw is Ancestral Recall, a single card, and nothing else is drawn, so hand is four and the library keeps its eight Plains.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Reed Richards, Smartest Man
+Island
+Forest
+Swamp
+Mountain
+Ancestral Recall
+Plains x8
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reed Richards, Smartest Man.Cast
+Bot1.Pass
+[T3 Bot1.Draw]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 8

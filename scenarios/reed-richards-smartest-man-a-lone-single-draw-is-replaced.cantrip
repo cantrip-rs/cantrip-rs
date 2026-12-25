@@ -1,0 +1,36 @@
+# Reed Richards's replacement (CR 121.6, 614.1a) replaces the first draw of the turn that counts. On turn 1 Bot1 is on the play, so
+# it draws nothing in a draw step; its only draw is Consider's single card, which is the first draw of the turn and is replaced:
+# four cards instead of one. Bot1 holds Plains, Plains after casting Island, two Lotuses, Reed and Consider; 2 + 4 = 6 cards.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Reed Richards, Smartest Man
+Consider
+Island
+Plains x10
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reed Richards, Smartest Man.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6

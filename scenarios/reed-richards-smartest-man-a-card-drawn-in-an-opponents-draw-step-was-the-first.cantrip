@@ -1,0 +1,55 @@
+# Reed Richards: only the first card you draw in each of YOUR draw steps is left out of "the first time you would draw a card
+# each turn". With Leyline of Anticipation, Bot1 draws a card with Consider in Bot2's turn-4 draw step, casts Reed there and
+# draws with a second Consider: that is its second draw of the turn, so it draws one card and not four.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Black Lotus
+Black Lotus
+Consider
+Consider
+Reed Richards, Smartest Man
+Island
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+? Bot1.Hand.Count = 3
+[T4 Bot2.Draw]
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island)
+? Bot1.Hand.Count = 3
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reed Richards, Smartest Man.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reed Richards, Smartest Man.Power = 2
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island)
+? Turn = 4
+? Step = Draw
+
+[Expect]
+Bot1.Hand.Count = 2
