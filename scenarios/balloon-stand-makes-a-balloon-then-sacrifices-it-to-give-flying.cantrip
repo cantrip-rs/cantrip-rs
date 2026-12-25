@@ -1,0 +1,53 @@
+# "Visit - Choose one. Create a 1/1 red Balloon creature token with flying; or Sacrifice a Balloon. If you do, target
+# creature gains flying until end of turn" (CR 700.2b, 702.159a). Turn 3: the first mode makes the Balloon. Turn 5: the
+# second targets the Attendant - a creature, not an artifact - and the Balloon is sacrificed as it resolves; the Attendant
+# flies until the turn ends.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Balloon Stand
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2; 6
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Modes(Create a 1/1 red Balloon creature token with flying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Balloon Token.Power = 1
+? Bot1.Battlefield.Balloon Token.Toughness = 1
+? Bot1.Battlefield.Balloon Token.Colors = Red
+? Bot1.Battlefield.Balloon Token.Keywords = Flying
+[T5 Bot1.Main1]
+Bot1.Modes(Sacrifice a Balloon)
+! Bot1.Target(Bot1.Battlefield.Balloon Stand)
+Bot1.Target(Bot1.Battlefield.Deadbeat Attendant)
+? Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Balloon Stand; Balloon Token
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Balloon Token)
+? Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Balloon Stand
+? Bot1.Battlefield.Deadbeat Attendant.Keywords = Flying
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Deadbeat Attendant.Keywords = (absent)
+
+[Expect]
+Turn = 6
