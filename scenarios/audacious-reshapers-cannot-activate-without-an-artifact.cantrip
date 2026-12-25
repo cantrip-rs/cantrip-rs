@@ -1,0 +1,41 @@
+# Audacious Reshapers: its cost sacrifices an artifact, so with no artifact on the battlefield the ability cannot be activated.
+# Cast on turn 5 with three Mountains; on turn 7 the activation is refused and the Reshapers stays untapped.
+
+[Bot1 Deck]
+Audacious Reshapers
+Mountain
+Mountain
+Mountain
+Forest
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Audacious Reshapers.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Audacious Reshapers.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Audacious Reshapers.Tapped = false
+Bot1.Life = 20

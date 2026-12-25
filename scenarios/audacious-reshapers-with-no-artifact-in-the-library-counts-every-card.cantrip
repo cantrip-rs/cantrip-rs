@@ -1,0 +1,36 @@
+# Audacious Reshapers with no artifact card left in the library: its last two cards, Forest and Island, are revealed, no card
+# is put onto the battlefield, both go back to the library, and Bot1 is dealt 2 damage for the two cards revealed.
+
+[Bot1 Deck]
+Audacious Reshapers
+Mox Ruby
+Mox Jet
+Mountain
+Island
+Island
+Island
+Island
+Forest
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Audacious Reshapers.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Audacious Reshapers.Activate
+Bot1.Choose(Mox Jet)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Audacious Reshapers; Mountain; Mox Ruby
+Bot1.Graveyard = Mox Jet
+Bot1.Library = Forest; Island
+Bot1.Life = 18
