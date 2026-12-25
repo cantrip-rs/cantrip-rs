@@ -1,0 +1,71 @@
+# Culling Mark {2}{G} sorcery: "Target creature blocks this turn if able." (CR 509.1c). On turn 3 the target is Bot2's Grizzly Bears
+# and Bot1's Llanowar Elves attacks: Bot2 may not decline (`! Bot2.Block(Count: 0)`), so the Bears blocks and kills the Elves and
+# takes 1 damage. On turn 5 the effect is over: Bot1's Grizzly Bears attacks and Bot2 declines to block, so 2 damage goes through.
+# Bot1 casts Llanowar Elves and Grizzly Bears on turn 1 so that both can attack later; the Forest pays for the Elves, the Moxen
+# for Culling Mark on turn 3 (the Forest stays untapped, so a wrong cost shows as untapped mana in the pool). Before the legal cast,
+# the target is refused as a player and as a Mox: "target creature" takes neither.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Llanowar Elves
+Grizzly Bears
+Culling Mark
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Culling Mark.Cast(Bot1.Battlefield.Mox Emerald)
+! Bot1.Hand.Culling Mark.Cast(Bot2)
+Bot1.Hand.Culling Mark.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Llanowar Elves > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Grizzly Bears > Llanowar Elves)
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Count: 0)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Llanowar Elves; Culling Mark
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2

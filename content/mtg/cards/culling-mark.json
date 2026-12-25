@@ -1,0 +1,6 @@
+{
+  "name": "Culling Mark",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature blocks this turn if able."
+}
