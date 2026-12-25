@@ -1,0 +1,39 @@
+# Hidden Spider: "When an opponent casts a creature spell with flying, if this permanent is an enchantment" (CR 603.4). Bot2 casts two
+# Ornithopters on turn 2, one after the other. The first makes it a 3/5 Spider creature. It is no enchantment any more as the second is
+# cast, so nothing triggers.
+
+[Bot1 Deck]
+Forest
+Hidden Spider
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hidden Spider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hidden Spider.Types = Creature
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Hidden Spider.Types = Creature
+Bot1.Battlefield.Hidden Spider.Subtypes = Spider
+Bot1.Battlefield.Hidden Spider.Power = 3
+Bot1.Battlefield.Hidden Spider.Toughness = 5

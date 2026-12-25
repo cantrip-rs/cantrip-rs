@@ -1,0 +1,61 @@
+# Hidden Spider: "When an opponent casts a creature spell with flying, if this permanent is an enchantment, it becomes a 3/5 Spider
+# creature with reach." Pegasus Courser is a flying creature that is not an artifact. Bot2 plays a Plains on turns 2, 4 and 6, and casts
+# Pegasus Courser on turn 6; Hidden Spider becomes a 3/5 Spider with reach for good (CR 603.2, 613.1d, 613.1f).
+
+[Bot1 Deck]
+Forest
+Hidden Spider
+Forest x20
+
+[Bot2 Deck]
+Plains x7
+Pegasus Courser
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Spider.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Hidden Spider.Types = Enchantment
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Pegasus Courser.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Hidden Spider.Types = Creature
+? Bot1.Battlefield.Hidden Spider.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Spider.Types = Creature
+Bot1.Battlefield.Hidden Spider.Power = 3
+Bot1.Battlefield.Hidden Spider.Toughness = 5
+Bot1.Battlefield.Hidden Spider.Subtypes = Spider
+Bot1.Battlefield.Hidden Spider.Keywords = Reach
