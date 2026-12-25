@@ -1,0 +1,97 @@
+# Shining Shoal covers Bot1 and its creatures, not its planeswalkers: with Bot2's Shock as the source and X=2, Shock at
+# Gideon of the Trials (loyalty 3) still takes 2 loyalty. Cast again on Bot1's turn, choosing Bot2's Prodigal
+# Pyromancer, it has ended on Bot2's turn (CR 611.2a), when the Pyromancer deals Bot1 1.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Mox Pearl x7
+Gideon of the Trials
+Shining Shoal x2
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x4
+Prodigal Pyromancer
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gideon of the Trials.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Prodigal Pyromancer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Gideon of the Trials)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shining Shoal.Cast(Bot2; X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stack.Shock)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Gideon of the Trials.Counters.Loyalty = 1
+? Bot2.Life = 20
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shining Shoal.Cast(Bot2; X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Prodigal Pyromancer)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Pyromancer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20

@@ -1,0 +1,68 @@
+# Shining Shoal: "The next X damage that a source of your choice would deal to you and/or creatures you control this
+# turn is dealt to any target instead" (CR 609.7a, 614.9). {X}{W}{W} with X=2 can't be paid with one white mana. Bot2
+# casts Lightning Bolt at Bot1's Sanctuary Cat (1/2); an artifact that is no creature is refused as the target. Bot1
+# chooses Bot2 as the target and the Bolt as the source: Bot2 is dealt 2, the Cat 1.
+
+[Bot1 Deck]
+Mox Ruby x3
+Mox Pearl x2
+Sanctuary Cat
+Shining Shoal
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sanctuary Cat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shining Shoal.Cast(Bot2; X: 2; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sanctuary Cat)
+Bot2.Pass
+! Bot1.Hand.Shining Shoal.Cast(Bot2.Battlefield.Mox Ruby; X: 2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shining Shoal.Cast(Bot2; X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Choose(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Sanctuary Cat.Damage = 1

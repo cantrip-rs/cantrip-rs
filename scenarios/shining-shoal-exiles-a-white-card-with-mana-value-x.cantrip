@@ -1,0 +1,43 @@
+# Shining Shoal: "You may exile a white card with mana value X from your hand rather than pay this spell's mana cost"
+# (CR 118.9). Bot2 casts Shock at Bot1, who has no mana. With X=2 neither Yoked Ox (white, mana value 1) nor Wind Drake
+# (blue, mana value 3) can be exiled: only Glory Seeker (white, mana value 2). Shock's 2 damage is dealt to the target,
+# Bot2's Memnite.
+
+[Bot1 Deck]
+Yoked Ox
+Glory Seeker
+Wind Drake
+Shining Shoal
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Shock
+Island x25
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Hand.Shining Shoal.Cast(Bot2.Battlefield.Memnite; X: 2; Ability: Exile)
+! Bot1.Choose(Yoked Ox)
+! Bot1.Choose(Wind Drake)
+Bot1.Choose(Glory Seeker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stack.Shock)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Memnite; Shock
+Exile = Glory Seeker
