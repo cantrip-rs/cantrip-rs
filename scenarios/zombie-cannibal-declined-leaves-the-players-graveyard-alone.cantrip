@@ -1,0 +1,48 @@
+# Zombie Cannibal: the exile is a "may" (CR 603.2, 608.2d): the trigger names its target as it goes on the stack, and whether to
+# exile is asked as it resolves. Same board as the accept scenario: Bot2's graveyard holds Llanowar Elves and Lightning Bolt. On turn 3
+# the Cannibal hits Bot2, Bot1 targets the Bolt and declines, so both cards stay in Bot2's graveyard and nothing is exiled.
+
+[Bot1 Deck]
+Swamp
+Zombie Cannibal
+Swamp x18
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Zombie Cannibal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zombie Cannibal > Bot2)
+Bot1.Target(Lightning Bolt)
+Bot1.Decline
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Llanowar Elves; Lightning Bolt
+Bot2.Graveyard.Count = 2
+Bot2.Exile.Lightning Bolt = (absent)

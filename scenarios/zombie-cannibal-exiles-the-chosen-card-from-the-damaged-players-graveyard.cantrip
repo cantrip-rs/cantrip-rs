@@ -1,0 +1,50 @@
+# Zombie Cannibal: "Whenever this creature deals combat damage to a player, you may exile target card from that player's graveyard."
+# Bot2 bolts its own Llanowar Elves on turn 2, so its graveyard holds the Elves and the Lightning Bolt: two cards; Bot1's own Black Lotus is refused, and Bot1 names the
+# Bolt as the target. On turn 3 the unblocked Cannibal hits Bot2 for 1; Bot1 accepts the "may" and the Bolt is exiled. The Elves stay.
+
+[Bot1 Deck]
+Black Lotus
+Zombie Cannibal
+Swamp x18
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Cannibal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zombie Cannibal > Bot2)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Lightning Bolt)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Llanowar Elves
+Bot2.Graveyard.Count = 1
+Bot2.Exile.Lightning Bolt.Colors = Red
+Bot1.Battlefield.Zombie Cannibal.Power = 1
