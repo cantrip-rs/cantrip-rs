@@ -1,0 +1,47 @@
+# Death or Glory: Bot1 separates the three creature cards in its graveyard into Grizzly Bears with Memnite, and Elite
+# Vanguard alone. Bot2 chooses the first pile, which is exiled, and the Vanguard returns to the battlefield. The cards
+# that are no creature cards are in neither pile and stay.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Death or Glory
+Plains
+Plains
+Plains
+Grizzly Bears
+Memnite
+Elite Vanguard
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Memnite; Elite Vanguard)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Death or Glory.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+! Bot1.Choose(Buried Alive)
+Bot1.Choose(Grizzly Bears; Memnite)
+Bot2.Modes(First pile)
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Exile = Grizzly Bears; Memnite
+Bot1.Battlefield = Elite Vanguard
+Bot1.Graveyard = Death or Glory; Black Lotus; Black Lotus; Buried Alive; Black Lotus
