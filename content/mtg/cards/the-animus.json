@@ -1,0 +1,6 @@
+{
+  "name": "The Animus",
+  "manaCost": "{2}",
+  "type": "Legendary Artifact",
+  "oracleText": "At the beginning of your end step, exile up to one target legendary creature card from a graveyard with a memory counter on it.\n{T}: Until your next turn, target legendary creature you control becomes a copy of target creature card in exile with a memory counter on it. Activate only as a sorcery."
+}
