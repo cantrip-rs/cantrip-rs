@@ -1,0 +1,35 @@
+# The search is for a card with a stated quality, so Bot1 may find none though Bot2's library is full of lands (CR 701.23b): nothing is
+# put onto the battlefield, and the library is still shuffled. Epic goes on (CR 702.50a): the copy on turn 3 takes a Mountain.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Eternal Dominion
+Island x16
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eternal Dominion.Cast(Bot2)
+Bot1.Search()
+? Bot1.Battlefield = Mox Sapphire
+? Bot2.Shuffles = 1
+? Bot2.Library.Count = 13
+[T3 Bot1.Upkeep]
+Bot1.Search(Mountain)
+? Turn = 3
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Sapphire
+Bot2.Shuffles = 2
+Bot2.Library.Count = 11
