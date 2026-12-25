@@ -1,0 +1,33 @@
+# Slaughterhorn cast for {2}{G} on turn 3 (Mountain, Mox Ruby and Forest): a 3/2 with no keyword.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Slaughterhorn
+Mountain x4
+Forest
+Mountain x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Slaughterhorn.Cast
+? Bot1.Mana =
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Slaughterhorn.Power = 3
+Bot1.Battlefield.Slaughterhorn.Toughness = 2
+Bot1.Battlefield.Slaughterhorn.Keywords = (absent)
