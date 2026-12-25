@@ -1,0 +1,48 @@
+# Patron of the Orochi on Bot2's turn 4, offered Boa Constrictor: {4}{G} off {6}{G}{G} leaves {2}{G} (CR 702.48c). With three
+# blue mana it is refused; on turn 6 with a green among the three it is cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Island
+Boa Constrictor
+Patron of the Orochi
+Black Lotus
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Boa Constrictor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Patron of the Orochi.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Patron of the Orochi.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Patron of the Orochi.ManaValue = 8
+Bot1.Battlefield.Mox Sapphire#2.Tapped = false
+Bot1.Graveyard = Boa Constrictor; Black Lotus

@@ -1,0 +1,80 @@
+# Patron of the Orochi's "{T}: Untap all Forests and all green creatures" on Bot2's turn 4: Bot1's Forest, Bot2's Taiga (a
+# Mountain Forest) and Llanowar Elves untap, and the Patron, green itself, does too. Bot2's Island and Memnite, neither, stay
+# tapped, and so does Bot1's Gleemox. Though the Patron is untapped, its ability may be activated only once each turn (CR
+# 602.5b); on turn 5 it may be again.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Patron of the Orochi
+Forest
+Island x12
+
+[Bot2 Deck]
+Taiga
+Mox Emerald
+Llanowar Elves
+Memnite
+Island
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Patron of the Orochi.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Taiga.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Taiga.Activate(Ability: {G})
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves; Memnite > Bot1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+? Bot2.Battlefield.Taiga.Tapped = true
+Bot1.Battlefield.Patron of the Orochi.Activate
+? Bot1.Battlefield.Patron of the Orochi.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Patron of the Orochi.Tapped = false
+? Bot1.Battlefield.Forest.Tapped = false
+? Bot1.Battlefield.Gleemox#1.Tapped = true
+? Bot2.Battlefield.Llanowar Elves.Tapped = false
+? Bot2.Battlefield.Taiga.Tapped = false
+? Bot2.Battlefield.Island.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = true
+! Bot1.Battlefield.Patron of the Orochi.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Patron of the Orochi.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Patron of the Orochi.Tapped = false
+Bot1.Life = 18
