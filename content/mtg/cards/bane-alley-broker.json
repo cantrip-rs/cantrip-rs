@@ -1,0 +1,8 @@
+{
+  "name": "Bane Alley Broker",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "{T}: Draw a card, then exile a card from your hand face down.\nYou may look at cards exiled with this creature.\n{U}{B}, {T}: Return a card exiled with this creature to its owner's hand."
+}
