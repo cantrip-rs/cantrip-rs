@@ -1,0 +1,46 @@
+# Bot1's graveyard holds only Sol Rings, so the card drawn at random is no creature card and is exiled. Nobody is asked
+# which opponent draws it, in a three-player game either.
+
+[Bot1 Deck]
+Mox Jet
+Mana Crypt
+Mox Ruby
+Stitcher's Supplier
+Search for Survivors
+Island x2
+Swamp
+Sol Ring x3
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Search for Survivors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Sol Ring
+Bot1.Graveyard = Search for Survivors; Sol Ring; Sol Ring
+Bot1.Battlefield.Count = 4
