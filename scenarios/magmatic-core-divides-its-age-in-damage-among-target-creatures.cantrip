@@ -1,0 +1,72 @@
+# Magmatic Core deals as much damage as it has age counters in its controller's end step, divided among any number of target
+# creatures: none on T3 and T5, then 2 on Grizzly Bears and 1 on Memnite.
+
+[Bot1 Deck]
+Magmatic Core
+Gleemox x4
+Island x2
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Memnite
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Magmatic Core.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T3 Bot1.End]
+Bot1.Divide()
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Damage = 0
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T5 Bot1.End]
+Bot1.Divide()
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T7 Bot1.End]
+! Bot1.Divide(Bot2.Battlefield.Grizzly Bears: 3; Bot2.Battlefield.Memnite: 1)
+Bot1.Divide(Bot2.Battlefield.Grizzly Bears: 2; Bot2.Battlefield.Memnite: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20
