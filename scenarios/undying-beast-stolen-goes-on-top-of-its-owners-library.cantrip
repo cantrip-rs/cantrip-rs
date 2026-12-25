@@ -1,0 +1,38 @@
+# Undying Beast: Bot2 takes Bot1's Beast with Control Magic and destroys it. It goes on top of the library of Bot1, its
+# owner, not of Bot2, who controlled it.
+
+[Bot1 Deck]
+Black Lotus x2
+Undying Beast
+Swamp x12
+
+[Bot2 Deck]
+Black Lotus x3
+Control Magic
+Infernal Grasp
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Undying Beast.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Undying Beast)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Black Lotus; Control Magic; Undying Beast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Infernal Grasp.Cast(Undying Beast)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Library = Undying Beast; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp
+Bot1.Graveyard = Black Lotus; Black Lotus
+Bot2.Library.Count = 7
