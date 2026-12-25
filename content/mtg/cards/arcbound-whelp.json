@@ -1,0 +1,11 @@
+{
+  "name": "Arcbound Whelp",
+  "manaCost": "{3}{R}",
+  "type": "Artifact Creature — Dragon",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Flying\n{R}: This creature gets +1/+0 until end of turn.\nModular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "keywords": [
+    "Flying"
+  ]
+}
