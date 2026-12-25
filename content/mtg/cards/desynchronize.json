@@ -1,0 +1,6 @@
+{
+  "name": "Desynchronize",
+  "manaCost": "{4}{U}",
+  "type": "Instant",
+  "oracleText": "Target nonland permanent's owner puts it on their choice of the top or bottom of their library. Scry 2."
+}
