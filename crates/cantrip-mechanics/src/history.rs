@@ -646,6 +646,17 @@ fn put_into_graveyard_from_this_turn(q: &dyn Query, owner: PlayerId, zone: Zone)
         .collect()
 }
 
+/// How `card`, in a graveyard, came to be put there this turn (CR 400.7, 404.1): where it came from (`Event::moved_from`) and why - `None` for a card
+/// that was there before the turn began, or is in no graveyard. A card that left and came back is a new object, so what it was before says
+/// nothing of it. "Cards in your graveyard that were milled this turn" (Raul, Trouble Shooter), "that were put there from anywhere other than
+/// the battlefield this turn" (Banon, the Returners' Leader) and "you've surveilled this turn" (Eye of Duskmantle) ask it.
+pub fn put_into_graveyard_this_turn(q: &dyn Query, card: ObjectId) -> Option<(Zone, ZoneReason)> {
+    q.history().select(EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Graveyard).this_turn()).rev().find_map(|r| match r.event {
+        Event::ZoneChange { new, reason, .. } if new == card => r.event.moved_from().map(|from| (from, reason)),
+        _ => None,
+    })
+}
+
 /// "Creatures that were blocked by [`blocker`] this turn" (CR 509.1, 509.1h): each attacker this turn's blocks made it block,
 /// once however often, that is still the object it was (CR 400.7) and still a creature on the battlefield. Asked of the
 /// history, so a creature that has since been removed from combat, or a blocker that has since left, still counts. Glyph of
