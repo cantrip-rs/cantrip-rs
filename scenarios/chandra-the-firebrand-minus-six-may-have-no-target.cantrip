@@ -1,0 +1,53 @@
+# Chandra, the Firebrand: "up to six targets" may be none (CR 115.6). At loyalty 6 on turn 5, −6 is activated with no target on
+# turn 7: Chandra is gone and no one is dealt damage beyond her three +1s.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Chandra, the Firebrand
+Memnite
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chandra, the Firebrand.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Chandra, the Firebrand.Activate(Ability: deals 1 damage; Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chandra, the Firebrand.Activate(Ability: deals 1 damage; Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Chandra, the Firebrand.Activate(Ability: deals 1 damage; Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Chandra, the Firebrand.Activate(Ability: deals 6 damage)
+Bot1.Target()
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Graveyard = Chandra, the Firebrand; Black Lotus
