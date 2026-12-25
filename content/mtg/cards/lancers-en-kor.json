@@ -1,0 +1,11 @@
+{
+  "name": "Lancers en-Kor",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Kor Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\n{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.",
+  "keywords": [
+    "Trample"
+  ]
+}
