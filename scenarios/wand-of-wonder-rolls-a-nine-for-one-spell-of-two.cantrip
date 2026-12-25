@@ -1,0 +1,84 @@
+# Four blue mana can't cast {3}{R}, nor three activate {4}, {T}. Three players: Bot2 exiles Island, Memnite and Lightning Bolt,
+# Bot3 only Shock. 9: X is one, so Bot1 casts Lightning Bolt at Bot3 without paying, and not Shock too, which stays in exile.
+# The Island and Memnite are shuffled back, and Bot3, with nothing to put back, shuffles too.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mountain
+Wand of Wonder
+Mox Jet
+Mox Pearl
+Island x9
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Memnite
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+
+[Bot3 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Shock
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Dice]
+9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Wand of Wonder.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wand of Wonder.Cast
+? Bot1.Mana = {U}
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Wand of Wonder.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Wand of Wonder.Activate(Spend: U, W, B, R)
+Bot1.Pass
+? Bot1.Battlefield.Wand of Wonder.Tapped = true
+! Bot1.Choose(Memnite)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot3)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 9
+Bot3.Life = 17
+Bot1.Life = 20
+Exile = Shock
+Bot3.Shuffles = 1
+Bot2.Graveyard = Lightning Bolt
+Bot2.Library.Count = 7
+Bot3.Library.Count = 6

@@ -1,0 +1,94 @@
+# Three opponents exile Lightning Bolt, Shock and Divination, a sorcery. 10: X is two, Divination and Shock are cast, and
+# Lightning Bolt stays exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mountain
+Wand of Wonder
+Mox Jet
+Mox Pearl
+Island x9
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+
+[Bot3 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Shock
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot4 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Divination
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Dice]
+10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Wand of Wonder.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wand of Wonder.Cast
+? Bot1.Mana = {U}
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Wand of Wonder.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Wand of Wonder.Activate(Spend: U, W, B, R)
+Bot1.Pass
+? Bot1.Battlefield.Wand of Wonder.Tapped = true
+Bot1.Choose(Divination)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 10
+Bot2.Life = 18
+Bot1.Hand.Count = 3
+Exile = Lightning Bolt
