@@ -1,0 +1,8 @@
+{
+  "name": "Anafenza, Kin-Tree Spirit",
+  "manaCost": "{W}{W}",
+  "type": "Legendary Creature — Spirit Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another nontoken creature you control enters, bolster 1. (Choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)"
+}
