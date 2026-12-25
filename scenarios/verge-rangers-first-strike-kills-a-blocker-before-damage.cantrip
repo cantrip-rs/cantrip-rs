@@ -1,0 +1,56 @@
+# Verge Rangers {2}{W}: Creature — 3/3 first strike. Shows first strike: on turn 3 it attacks, and Bot2's Hill Giant (3/3) blocks. Verge
+# deals its 3 damage first (CR 510.4), so the Giant dies before dealing damage and Verge survives as a 3/3. Without first strike both would die.
+
+[Bot1 Deck]
+Verge Rangers
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Hill Giant
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mountain
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Verge Rangers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Verge Rangers > Bot2)
+Bot2.Block(Hill Giant > Verge Rangers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Hill Giant
+Bot1.Battlefield.Verge Rangers.Power = 3

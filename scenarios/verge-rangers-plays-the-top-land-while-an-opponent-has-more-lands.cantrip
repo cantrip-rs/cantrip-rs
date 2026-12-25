@@ -1,0 +1,43 @@
+# Verge Rangers {2}{W}: Creature — Human Scout Ranger 3/3, first strike. You may look at the top card of your library any time. As long
+# as an opponent controls more lands than you, you may play lands from the top of your library (CR 305.1, 604.2). Turn 1: Bot1 has no
+# land and casts Verge Rangers with three Moxes. Turn 2: Bot2 plays a Mountain, so it controls one land to Bot1's none. Turn 3: Bot1
+# draws a Lightning Bolt and plays the Plains that is now the top card of its library.
+
+[Bot1 Deck]
+Verge Rangers
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Plains
+Island x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Verge Rangers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Library.Plains.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Battlefield.Verge Rangers.Power = 3
+Bot1.Hand.Count = 4
