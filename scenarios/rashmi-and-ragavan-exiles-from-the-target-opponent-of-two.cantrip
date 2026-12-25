@@ -1,0 +1,57 @@
+# Three players. Rashmi and Ragavan's target is an opponent of its controller's choice (CR 115.1): Bot3's Memnite is exiled and
+# cast, not Bot2's Ornithopter, and Bot1 itself is no target.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Rashmi and Ragavan
+Shock
+Ornithopter
+Island
+Island x25
+
+[Bot2 Deck]
+Island x8
+Ornithopter
+Island x25
+
+[Bot3 Deck]
+Island x8
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Rashmi and Ragavan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Memnite; Rashmi and Ragavan; Treasure Token
+Bot2.Library.Top = Ornithopter
+Bot2.Life = 18

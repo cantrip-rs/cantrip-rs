@@ -1,0 +1,47 @@
+# Rashmi and Ragavan let their controller cast the exiled card, never play it: Bot2's Forest is exiled and Bot1, its land for
+# the turn not yet played, is refused it, then plays an Island from hand. The Treasure is made all the same.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Rashmi and Ragavan
+Shock
+Ornithopter
+Island
+Island x25
+
+[Bot2 Deck]
+Island x8
+Forest
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Rashmi and Ragavan.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Exile = Forest
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Forest.Play
+Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Island; Rashmi and Ragavan; Treasure Token
+Exile = Forest

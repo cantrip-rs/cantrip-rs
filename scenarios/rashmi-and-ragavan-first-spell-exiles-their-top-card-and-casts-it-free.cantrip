@@ -1,0 +1,57 @@
+# Rashmi and Ragavan: on turn 3 Bot1's first spell of the turn is Shock. The top card of Bot2's library, Grizzly Bears, is
+# exiled and a Treasure made: with two Gleemoxes and the Treasure Bot1 has three artifacts, the Bears' mana value 2 is less, and
+# they are cast for nothing and enter under Bot1's control. That cast and the Ornithopter after it are not first spells. On turn
+# 1 the ability did not trigger for Rashmi and Ragavan itself.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Rashmi and Ragavan
+Shock
+Ornithopter
+Island
+Island x25
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Rashmi and Ragavan.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Stack.Count = 0
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Grizzly Bears; Ornithopter; Rashmi and Ragavan; Treasure Token
+Bot2.Library.Top = Island
+Exile =
