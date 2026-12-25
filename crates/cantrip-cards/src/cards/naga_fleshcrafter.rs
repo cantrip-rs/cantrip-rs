@@ -17,15 +17,7 @@ fn enter_as_copy(g: &mut dyn Game, entry: &mut Entering) -> Result<(), Suspend> 
 fn renew(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(original) = targets::object(g, item, 0) else { return Ok(()) };
     g.add_counters(original, CounterKind::PlusOne, 1);
-    let values = g.copiable_values(original);
-    let others: Vec<ObjectId> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| id != original && g.controller(id) == item.controller && g.chars(id).is(CardType::Creature))
-        .collect();
-    cantrip_mechanics::copy::become_copies(g, item.object, &others, values, Duration::EndOfTurn);
+    cantrip_mechanics::copy::each_other_becomes_a_copy(g, item, original, CardType::Creature, Some(item.controller), |copied| copied);
     Ok(())
 }
 

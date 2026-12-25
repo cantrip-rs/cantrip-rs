@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{copy, effects, targets, triggers};
+use cantrip_mechanics::{copy, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Except it doesn't copy that creature's color and it has [this ability]": color is left out of the copying, so it is what
@@ -11,12 +11,7 @@ fn exception(copied: Copiable, ability: AbilityRef) -> Copiable {
 /// "At the beginning of your upkeep, you may have this creature become a copy of target creature, except it doesn't copy that creature's color and it has this ability." (CR 608.2).
 fn granted_1(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     const ASK: Question = Question::new("Copy", "become a copy of the targeted creature?", "It keeps its color and this ability", "Become a copy", "Keep current form");
-    let Some(original) = g.state().target(item, 0).object() else { return Ok(()) };
-    if effects::ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
-        let values = exception(g.copiable_values(original), item.ability);
-        instruction(g, |g| g.become_copy(item.object, item.object, values, Duration::Indefinite));
-        g.end_sentence();
-    }
+    copy::this_may_become_a_copy_of_target(g, item, |copied| exception(copied, item.ability), Duration::Indefinite, &ASK)?;
     Ok(())
 }
 

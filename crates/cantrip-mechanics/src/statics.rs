@@ -1600,6 +1600,13 @@ pub fn creature_spells_you_cast_have_convoke(q: &dyn Query, source: ObjectId, ca
     }
 }
 
+/// "Commander creatures you own" (CR 903.3, 108.3, 613.1f) as `StaticDef::affects`: a commander that the earlier layers left a creature,
+/// whoever controls it. Popular Entertainer and Shameless Charlatan print it.
+pub fn commander_creatures_you_own(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    let object = q.state().obj(affected);
+    so_far.is(CardType::Creature) && object.commander && object.owner == q.controller(source)
+}
+
 /// "Has [an ability]" (CR 113.6, 613.1f) for the card's delayed ability number 0: a static ability that gives the objects it
 /// affects the ability the card lists first in `delayed` (the card the ability is printed on as the source has it now: the face
 /// showing, the card it copies, or a merged permanent's component's card, `LayerQuery::text_of`).

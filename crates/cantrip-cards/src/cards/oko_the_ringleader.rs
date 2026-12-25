@@ -1,7 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::history::committed_a_crime_this_turn;
 use cantrip_mechanics::triggers::BEGINNING_OF_YOUR_COMBAT;
-use cantrip_mechanics::{discard_chosen, effects, targets, tokens};
+use cantrip_mechanics::{copy, discard_chosen, effects, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "Oko becomes a copy of up to one target creature you control until end of turn, except he has hexproof." (CR 707.2, 707.9b,
@@ -9,10 +9,7 @@ use cantrip_oracle as oracle;
 /// planeswalker (no loyalty abilities, damage to him is damage to a creature), keeping his loyalty counters, and is neither
 /// entering nor leaving (the rulings). With no target, or one that is no longer legal, nothing happens (CR 608.2b).
 fn become_a_copy_with_hexproof(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    let values = g.copiable_values(creature).with_keyword(Keyword::Hexproof);
-    g.become_copy(item.object, item.object, values, Duration::EndOfTurn);
-    Ok(())
+    copy::this_becomes_a_copy_of_target(g, item, |copied| copied.with_keyword(Keyword::Hexproof), Duration::EndOfTurn)
 }
 
 /// "+1: Draw two cards. If you've committed a crime this turn, discard a card. Otherwise, discard two cards." (CR 701.9, 700.13): the

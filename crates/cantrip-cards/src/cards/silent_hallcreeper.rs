@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, history, targets};
+use cantrip_mechanics::{copy, effects, history, targets};
 use cantrip_mechanics::triggers::DEALS_COMBAT_DAMAGE_TO_PLAYER;
 use cantrip_oracle as oracle;
 
@@ -9,10 +9,7 @@ use cantrip_oracle as oracle;
 /// ability is not among the copied values, so a copy has none of the choices left. Nothing once the target is gone (CR
 /// 608.2b: the core doesn't resolve it).
 fn become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(original) = targets::object(g, item, 0) else { return Ok(()) };
-    let values = g.copiable_values(original);
-    g.become_copy(item.object, item.object, values, Duration::Indefinite);
-    Ok(())
+    copy::this_becomes_a_copy_of_target(g, item, |copied| copied, Duration::Indefinite)
 }
 
 /// "Choose one that hasn't been chosen" (CR 700.2): a mode already chosen for this permanent's ability is not offered again.

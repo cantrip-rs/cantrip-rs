@@ -9,10 +9,7 @@ use cantrip_oracle as oracle;
 /// creature gone nothing happens (CR 608.2b).
 fn each_other_creature_becomes_a_copy_of_the_chosen(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(chosen) = targets::object(g, item, 0) else { return Ok(()) };
-    let values = g.copiable_values(chosen).nonlegendary();
-    let others: Vec<ObjectId> =
-        g.permanents_of(item.controller).into_iter().filter(|&id| id != chosen && g.chars(id).is(CardType::Creature)).collect();
-    copy::become_copies(g, item.object, &others, values, Duration::EndOfTurn);
+    copy::each_other_becomes_a_copy(g, item, chosen, CardType::Creature, Some(item.controller), Copiable::nonlegendary);
     Ok(())
 }
 

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{copy, targets};
 use cantrip_oracle as oracle;
 
 /// "Each other creature becomes a copy of target nonlegendary creature until end of turn." The target's copiable values as
@@ -11,14 +11,7 @@ use cantrip_oracle as oracle;
 /// longer legal (CR 608.2b: the core doesn't resolve it).
 fn each_other_creature_becomes_a_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(original) = targets::object(g, item, 0) else { return Ok(()) };
-    let values = g.copiable_values(original);
-    let others: Vec<ObjectId> =
-        g.state().battlefield().iter().copied().filter(|&id| id != original && g.chars(id).is(CardType::Creature)).collect();
-    instruction(g, |g| {
-        for creature in others {
-            g.become_copy(item.object, creature, values, Duration::EndOfTurn);
-        }
-    });
+    copy::each_other_becomes_a_copy(g, item, original, CardType::Creature, None, |copied| copied);
     Ok(())
 }
 
