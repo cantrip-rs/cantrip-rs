@@ -1,0 +1,49 @@
+# Nevermore's name holds only while it is on the battlefield (the ruling): Bot2's Disenchant destroys it on Bot2's turn, and on Bot1's
+# turn Bot1's Opt, named by Nevermore, now resolves.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Nevermore
+Opt
+Island
+Island
+Plains x10
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Opt
+Disenchant
+Plains
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Nevermore.Cast
+Bot1.Name(Opt)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Nevermore)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | )
+
+[Expect]
+Bot1.Graveyard = Opt; Nevermore
+Bot2.Graveyard = Disenchant

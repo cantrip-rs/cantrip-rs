@@ -1,0 +1,6 @@
+{
+  "name": "Nevermore",
+  "manaCost": "{1}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose a nonland card name.\nSpells with the chosen name can't be cast."
+}

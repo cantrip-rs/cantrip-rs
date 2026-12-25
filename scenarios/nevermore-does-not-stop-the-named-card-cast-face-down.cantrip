@@ -1,0 +1,43 @@
+# Nevermore names Kin-Tree Warden. A spell cast face down has no name (CR 708.2a, 708.4), so Bot2 may cast the Warden face down for {3},
+# and turning it face up is no casting (CR 702.37e): it is Kin-Tree Warden on the battlefield. Bot2's Mox Emerald and Black Lotus have other names.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Plains
+Nevermore
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Kin-Tree Warden
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Nevermore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Kin-Tree Warden)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Kin-Tree Warden.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield..FaceDown = true
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Bot2.Battlefield = Mox Emerald; Kin-Tree Warden
+Bot2.Battlefield.Kin-Tree Warden.FaceDown = (absent)
