@@ -1,0 +1,45 @@
+# Dissipation Field: "Whenever a permanent deals damage to you, return it to its owner's hand." On turn 2 Bot2's two Raging
+# Goblins attack; Bot1's Ornithopter blocks one. Only the other deals damage to Bot1, so one ability triggers and that Goblin
+# goes back to Bot2's hand; the blocked one, which dealt its damage to the Ornithopter, stays.
+
+[Bot1 Deck]
+Mox Sapphire x4
+Dissipation Field
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby x2
+Raging Goblin x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Hand.Dissipation Field.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Attack(Raging Goblin; Raging Goblin#2 > Bot1)
+Bot1.Block(Ornithopter > Raging Goblin#2)
+[T2 Bot2.CombatDamage]
+? Stack.Count = 1
+? Bot1.Life = 19
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield = Mox Ruby; Mox Ruby; Raging Goblin
+Bot2.Hand.Raging Goblin.Power = 1
+LeftBattlefield = Raging Goblin (tapped)

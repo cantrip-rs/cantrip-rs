@@ -1,0 +1,59 @@
+# Dissipation Field asks for damage "to you", in combat or not (CR 120.3). On turn 2 Bot2's Lightning Bolt deals 3 damage to
+# Bot1: a spell is no permanent, and nothing triggers. On turn 4 Bot2's Prodigal Sorcerer deals 1 damage to Bot2 and stays; on
+# turn 6 it deals 1 to Bot1 and goes back to Bot2's hand.
+
+[Bot1 Deck]
+Mox Sapphire x4
+Dissipation Field
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire x3
+Mox Ruby
+Lightning Bolt
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Hand.Dissipation Field.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+? Stack.Count = 0
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Sapphire#3.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 16
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Sapphire; Mox Sapphire; Mox Sapphire; Mox Ruby
+Bot2.Hand.Prodigal Sorcerer.Power = 1

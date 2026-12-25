@@ -1,0 +1,35 @@
+# Dissipation Field says "a permanent", whoever controls it and whatever its type. Bot1 taps its own City of Brass on turn 3:
+# the City deals 1 damage to Bot1 and goes back to Bot1's hand.
+
+[Bot1 Deck]
+City of Brass
+Mox Sapphire x4
+Dissipation Field
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.City of Brass.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Hand.Dissipation Field.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.City of Brass.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Mox Sapphire; Mox Sapphire; Dissipation Field
+Bot1.Hand = Island; Island; City of Brass

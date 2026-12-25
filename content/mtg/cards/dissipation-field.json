@@ -1,0 +1,6 @@
+{
+  "name": "Dissipation Field",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a permanent deals damage to you, return it to its owner's hand."
+}
