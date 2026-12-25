@@ -1,0 +1,50 @@
+# Fraying Sanity (CR 111.7, 701.17a): X counts the cards put into the enchanted player's graveyard this turn. A token is not a card, so the
+# Treasure Bot2 sacrifices for mana does not count. Bot2 casts Strike It Rich (one card) and sacrifices the Treasure it made; at Bot2's end
+# step X = 1, so Bot2 mills one card. Bot2's graveyard holds Strike It Rich and the milled card: 2 cards, 20 life.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Fraying Sanity
+Island x20
+
+[Bot2 Deck]
+Mountain
+Strike It Rich
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fraying Sanity.Cast(Bot2)
+[T4 Bot1.Main2]
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Strike It Rich.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Treasure Token.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot2.End]
+[T6 Bot3.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard.Count = 2

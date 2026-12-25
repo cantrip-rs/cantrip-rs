@@ -1,0 +1,45 @@
+# Fraying Sanity (ruling 2017-07-14; CR 400.7): a card put into the graveyard this turn counts though it has left again. On turn 2 Bot2
+# casts Strike It Rich, which goes to its graveyard, then casts it with flashback, which exiles it. X is 1 in the end step: Bot2's
+# graveyard holds the one milled Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Fraying Sanity
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Strike It Rich
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fraying Sanity.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Strike It Rich.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Treasure Token.Activate(Color: Red)
+Bot2.Graveyard.Strike It Rich.Cast(Ability: Flashback)
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Strike It Rich
+Bot2.Graveyard = Island
