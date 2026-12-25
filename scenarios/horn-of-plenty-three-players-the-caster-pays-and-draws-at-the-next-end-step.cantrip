@@ -1,0 +1,65 @@
+# Horn of Plenty: "Whenever a player casts a spell, they may pay {1}. If the player does, they draw a card at the beginning of the next end
+# step." Bot1 declines for its Ornithopter: no draw on turn 1. On turn 2 Bot2 casts an Ornithopter: Bot2, not Bot1, is asked; with no mana
+# it can't pay, and once its Island is tapped it can (CR 118.12). Bot2 draws as turn 2's end step begins; Bot1 and Bot3 draw nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Horn of Plenty
+Ornithopter
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Horn of Plenty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Decline
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot2.PayCost
+Bot2.Battlefield.Island.Activate
+Bot2.PayCost
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 7
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 7

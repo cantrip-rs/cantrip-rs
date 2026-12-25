@@ -1,0 +1,59 @@
+# Horn of Plenty: "the next end step" is the next one to begin (CR 603.7b). Bot1 casts Twiddle during its own end step and pays {1}: nothing
+# is drawn on turn 1. Bot2 destroys the Horn with Shatter on turn 2, and Bot1 still draws as Bot2's end step begins (CR 603.7d).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Horn of Plenty
+Mox Sapphire
+Mox Pearl
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Horn of Plenty.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Stack.Count = 0
+? Bot1.Hand.Count = 1
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 1
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Horn of Plenty)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Mox Pearl; Mox Sapphire
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
