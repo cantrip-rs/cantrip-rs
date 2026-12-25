@@ -1,0 +1,32 @@
+# Zombie Cannibal's trigger needs combat damage to a player. On turn 3 it attacks Bot2's Narset, Parter of Veils: Narset loses a loyalty
+# counter (5 to 4, CR 120.3c), but no player was dealt damage, so the Black Lotus in Bot2's graveyard isn't offered.
+
+[Bot1 Deck]
+Swamp
+Zombie Cannibal
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Narset, Parter of Veils
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Zombie Cannibal.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zombie Cannibal > Bot2.Battlefield.Narset, Parter of Veils)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Battlefield.Narset, Parter of Veils.Counters.Loyalty = 4
+Bot2.Graveyard = Black Lotus
+Exile.Count = 0
