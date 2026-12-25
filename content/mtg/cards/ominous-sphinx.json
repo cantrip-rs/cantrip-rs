@@ -1,0 +1,11 @@
+{
+  "name": "Ominous Sphinx",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cycle or discard a card, target creature an opponent controls gets -2/-0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
