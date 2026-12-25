@@ -921,6 +921,10 @@ fn resolve_inner(cx: &mut Cx, summarize_terminal_mana: bool) -> R<Flow> {
         crate::merge::cease_mutating(cx, item.object);
         fizzles = false;
     }
+    // CR 101.1: "this ability still resolves if its target becomes illegal" (Gilded Drake).
+    if fizzles && item.kind == StackKind::Triggered && matches!(cx.cards().ability(item.ability), AbilityDef::Triggered(t) if t.resolves_without_legal_targets) {
+        fizzles = false;
+    }
 
     match item.kind {
         StackKind::Spell => {

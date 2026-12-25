@@ -322,7 +322,8 @@ stops there (`?` carries the `Suspend` out). Once the question is answered, the 
   announced, and "with total power 10 or less" is `.together(select::total_power_at_most(10))`. Only a rule of the targets
   together goes there (`select::set_part`; anything else does not compile): a quality of each target is the filter's, so that
   a target that loses it is illegal alone. The core offers, checks and
-  rechecks the set on resolution (CR 608.2b); the card reads its legal targets as for any slot (`targets::legal_objects`).
+  rechecks the set on resolution (CR 608.2b); the card reads its legal targets as for any slot (`targets::legal_objects`). "This
+  ability still resolves if its target becomes illegal" (Gilded Drake) is `.resolves_without_legal_targets()` on the trigger.
 
 **The questions** (`RequestKind`, `crates/cantrip-state/src/decision.rs`), and the script verb that answers each:
 

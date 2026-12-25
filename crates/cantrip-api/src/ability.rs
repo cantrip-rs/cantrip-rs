@@ -1227,6 +1227,11 @@ impl AbilityDef {
         AbilityDef::Triggered(TriggeredDef { subject_chooses_targets: true, ..triggered_def(self, "only a triggered ability's subject chooses") })
     }
 
+    /// "This ability still resolves if its target becomes illegal" (CR 101.1, 608.2b).
+    pub const fn resolves_without_legal_targets(self) -> AbilityDef {
+        AbilityDef::Triggered(TriggeredDef { resolves_without_legal_targets: true, ..triggered_def(self, "only a triggered ability says it still resolves") })
+    }
+
     /// A ward ability (CR 702.21a).
     pub const fn ward(self) -> AbilityDef {
         AbilityDef::Triggered(TriggeredDef { ward: true, ..triggered_def(self, "only a triggered ability is a ward ability") })

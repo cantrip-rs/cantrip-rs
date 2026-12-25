@@ -407,6 +407,8 @@ mod spells_cant_be_countered_tests;
 #[cfg(test)]
 mod ward_words_tests;
 #[cfg(test)]
+mod still_resolves_tests;
+#[cfg(test)]
 mod player_hexproof_from_tests;
 #[cfg(test)]
 mod player_protection_tests;
