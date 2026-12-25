@@ -1,0 +1,77 @@
+# Wren's Run Packmaster ({3}{G}, 5/5) champions Llanowar Elves; the Packmaster is an Elf too and is refused as "another" creature.
+# Its {2}{G} ability makes a Wolf paid with exactly three green mana (a Black Lotus), then a later activation with three blue
+# and no green is refused. The Wolf attacks on T3 and Bot2's Wall of Stone (0/8) blocks it and dies, because Wolves have
+# deathtouch; without it the Wall would survive 2 damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Wren's Run Packmaster
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wren's Run Packmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Wren's Run Packmaster)
+Bot1.Choose(Llanowar Elves)
+? Exile = Llanowar Elves
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Wren's Run Packmaster.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Wren's Run Packmaster.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wolf Token > Bot2)
+Bot2.Block(Wall of Stone > Wolf Token)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Wall of Stone; Black Lotus
+Bot1.Battlefield.Wolf Token.Power = 2

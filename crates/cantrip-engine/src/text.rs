@@ -450,6 +450,7 @@ mod tests {
             "Vislor Turlough | Deal with the Black Guardian | label",
             "Wanderwine Prophets | Champion a Merfolk | rules text",
             "White Widow, Free Agent | When White Widow enters, choose one | rules text",
+            "Wren's Run Packmaster | Champion an Elf | rules text",
             "You Find a Cursed Idol | • Steal Its Eyes | label",
         ];
         let (found, labelled, all, instructions) = dashed_starts();
