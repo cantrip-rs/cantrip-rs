@@ -1,0 +1,52 @@
+# Hidden Ancients: "When an opponent casts an enchantment spell, if this permanent is an enchantment" (CR 603.4). Bot2 casts two Hidden
+# Herds on turn 2, one after the other. The first makes it a 5/5 Treefolk creature. It is no enchantment any more as the second is
+# cast, so nothing triggers.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Hidden Ancients
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Hidden Herd
+Hidden Herd
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hidden Ancients.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hidden Herd.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hidden Ancients.Types = Creature
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hidden Herd.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Hidden Ancients.Types = Creature
+Bot1.Battlefield.Hidden Ancients.Subtypes = Treefolk
+Bot1.Battlefield.Hidden Ancients.Power = 5
+Bot1.Battlefield.Hidden Ancients.Toughness = 5

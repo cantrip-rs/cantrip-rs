@@ -1,0 +1,6 @@
+{
+  "name": "Hidden Ancients",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "When an opponent casts an enchantment spell, if this permanent is an enchantment, it becomes a 5/5 Treefolk creature."
+}
