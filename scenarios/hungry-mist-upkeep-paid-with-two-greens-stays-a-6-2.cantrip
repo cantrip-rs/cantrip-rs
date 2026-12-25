@@ -1,0 +1,49 @@
+# Hungry Mist {2}{G}{G}, 6/2: "At the beginning of your upkeep, sacrifice this creature unless you pay {G}{G}." Turn 1: Forest, Mox Emerald, Mox Pearl and
+# Mox Sapphire make G, G, W, U: exactly the cost, so the Mist is cast. Turn 3 upkeep: the Forest and the Emerald untap and pay {G}{G}; the Mist stays a 6/2.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Hungry Mist
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hungry Mist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hungry Mist.Power = 6
+Bot1.Battlefield.Hungry Mist.Toughness = 2
+Bot1.Graveyard =
