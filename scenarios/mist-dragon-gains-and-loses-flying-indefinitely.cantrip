@@ -1,0 +1,65 @@
+# Mist Dragon's {0} abilities give and take flying for as long as it stays the same object (CR 611.2a, 613.1f): gained on turn 3, still flying on turn 5,
+# lost on turn 5, and still without flying on turn 7. Bot1 casts it on turn 3 for {4}{U}{U} with four Moxes, two Islands, and no other source.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mist Dragon
+Island x10
+
+[Bot2 Deck]
+Plains x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mist Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mist Dragon.Keywords = (absent)
+Bot1.Battlefield.Mist Dragon.Activate(Ability: gains flying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mist Dragon.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mist Dragon.Keywords = Flying
+Bot1.Battlefield.Mist Dragon.Activate(Ability: loses flying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mist Dragon.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Mist Dragon.Keywords = (absent)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Mist Dragon.Keywords = (absent)
