@@ -1,0 +1,8 @@
+{
+  "name": "Mad Dog",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Dog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of your end step, if this creature didn't attack or come under your control this turn, sacrifice it."
+}

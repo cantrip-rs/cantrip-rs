@@ -1,0 +1,38 @@
+# Mad Dog's trigger is "at the beginning of YOUR end step" (CR 603.2). Cast on turn 1 and never attacking, Mad Dog meets the intervening
+# "if" at Bot2's turn 2 end step, but that is not Bot1's end step, so the trigger does not fire and Mad Dog stays.
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Mad Dog
+Island
+Island
+Island
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mad Dog.Cast(Spend: R, G)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Stack.Count = 0
+? Bot1.Battlefield.Mad Dog.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mad Dog.Power = 2
+Bot1.Graveyard =
