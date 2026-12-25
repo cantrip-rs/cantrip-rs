@@ -1,0 +1,52 @@
+# Tidewater Minion ({T}: untap target permanent). Turn 1 Bot1 casts it for {3}{U}{U} with Mox Sapphire, an Island, Mox Pearl, Mox Jet and Mox Ruby. On turn 2 Bot2 taps its
+# Plains for mana, which leaves it tapped until Bot2's next untap step. On turn 3 Tidewater Minion taps (it has been under Bot1's control since turn 1) to untap that
+# opposing Plains, which is a permanent of any controller: it is untapped, and Tidewater Minion is tapped (CR 701.26b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Tidewater Minion
+Island x10
+
+[Bot2 Deck]
+Plains x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tidewater Minion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Tidewater Minion.Activate(Ability: #2; Bot2.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Plains.Tapped = false
+? Bot1.Battlefield.Tidewater Minion.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Tidewater Minion.Tapped = true
+Bot2.Battlefield.Plains.Tapped = false
