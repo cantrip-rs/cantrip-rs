@@ -1,0 +1,47 @@
+# Artificial Evolution (CR 612.2) turns "Wolf" into "Elf" in Howlpack Piper's text: "If it's an Elf or Werewolf, untap
+# this creature." Bot1 puts Elvish Mystic onto the battlefield on turn 3 and the Piper untaps. Bot2's Artificial
+# Evolution on turn 2 was a spell, so it stays day.
+
+[Bot1 Deck]
+Black Lotus
+Howlpack Piper
+Forest
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Island
+Artificial Evolution
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Howlpack Piper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Howlpack Piper)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Wolf)
+Bot2.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Howlpack Piper.Activate
+? Bot1.Battlefield.Howlpack Piper.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Elvish Mystic)
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot1.Battlefield.Howlpack Piper.Tapped = false

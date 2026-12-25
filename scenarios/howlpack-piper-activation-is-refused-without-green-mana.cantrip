@@ -1,0 +1,36 @@
+# Howlpack Piper's ability (CR 602.2, 602.2b): "{1}{G}, {T}: ..." needs a green mana. Bot1 casts Howlpack Piper on turn 1
+# with Black Lotus (three green) and a Plains for the fourth mana. On turn 3 Bot1 has two untapped Plains, {W}{W}, and no green
+# source, so the ability is refused. Bot2 casts a Black Lotus on turn 2, so turn 3 stays day (CR 732.2a) and Piper does not transform.
+
+[Bot1 Deck]
+Black Lotus
+Howlpack Piper
+Plains x20
+
+[Bot2 Deck]
+Black Lotus x2
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Howlpack Piper.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Howlpack Piper.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Howlpack Piper.Activate(Mana: short)
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Howlpack Piper.Tapped = false
+Bot1.Battlefield.Howlpack Piper.Transformed = (absent)

@@ -1,0 +1,50 @@
+# Wildsong Howler (CR 603.2, 701.20a, 701.20b, 701.27a, 732.2a): Bot1 casts Howlpack Piper on turn 1; Bot2 casts no spell on turn 2, so turn 3
+# is night and the Piper transforms (CR 701.27a). The transform is "enters or transforms into Wildsong Howler", so the trigger looks at the
+# top six cards of the library (positions 8 to 13 of Bot1's deck, before the turn 3 draw). Bot1 reveals Grizzly Bears, the one creature
+# card it picks, and it goes to hand; the other five go to the bottom in random order.
+
+[Bot1 Deck]
+Black Lotus
+Howlpack Piper
+Forest
+Plains x4
+Grizzly Bears
+Island
+Fearless Pup
+Island x3
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Howlpack Piper.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? DayNight = Night
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Island; Fearless Pup; Island; Island; Island)
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Wildsong Howler.Transformed = true
+? Bot1.Battlefield.Howlpack Piper = (absent)
+? Bot1.Revealed = Grizzly Bears
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Battlefield.Wildsong Howler.Transformed = true
+Bot1.Battlefield.Wildsong Howler.Power = 4
+Bot1.Battlefield.Wildsong Howler.Toughness = 4
+Bot1.Revealed = Grizzly Bears

@@ -1,0 +1,43 @@
+# Howlpack Piper (CR 101.2, 701.6a): "This spell can't be countered." Bot2 holds Counterspell with two blue mana up on turn 3
+# (an Island and a Black Lotus it cast on turn 2, activated for blue in response). Bot2 counters Piper, but Piper is not countered and
+# resolves onto the battlefield. Counterspell goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Howlpack Piper
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Howlpack Piper.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Howlpack Piper)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Counterspell; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Howlpack Piper.Power = 2
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Howlpack Piper.Power = 2
+Bot1.Battlefield.Howlpack Piper.Toughness = 2
+Bot2.Graveyard = Counterspell; Black Lotus

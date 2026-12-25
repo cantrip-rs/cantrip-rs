@@ -1,0 +1,57 @@
+# Howlpack Piper by day (CR 602.2, 602.5d, 117.1a, 608.2c, 608.2d, 701.26b): "{1}{G}, {T}: You may put a creature card from your hand onto the
+# battlefield. If it's a Wolf or Werewolf, untap this creature. Activate only as a sorcery." Bot1 casts it on turn 1 with Black Lotus
+# and Forest ({3}{G}). Bot2 casts a Black Lotus on turns 2 and 4, and Bot1 casts its drawn Black Lotus on turn 3, so each ending turn has a spell and it stays day (CR 732.2a). On turn 4, on Bot2's turn, the ability is
+# refused although Bot1 has the two mana and an untapped Piper (sorcery speed). On turn 5 Bot1 pays {1}{G} with Forest and Plains, taps
+# Piper, and puts its Fearless Pup (a Wolf) from hand. Piper untaps, so it is untapped at the end of the turn.
+
+[Bot1 Deck]
+Black Lotus
+Howlpack Piper
+Fearless Pup
+Forest
+Plains x3
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Black Lotus x3
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Howlpack Piper.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Howlpack Piper.Transformed = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Howlpack Piper.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Howlpack Piper.Activate
+Bot1.Choose(Fearless Pup)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+DayNight = Day
+Bot1.Battlefield.Fearless Pup.Keywords = FirstStrike
+Bot1.Battlefield.Howlpack Piper.Tapped = false
+Bot1.Battlefield.Howlpack Piper.Transformed = (absent)
