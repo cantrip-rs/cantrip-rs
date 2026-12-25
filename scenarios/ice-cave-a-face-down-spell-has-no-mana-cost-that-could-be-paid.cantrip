@@ -1,0 +1,35 @@
+# Ice Cave: a face-down spell has no mana cost (CR 708.2a), and an unpayable cost can't be paid (CR 118.6). Bot2 casts Ainok Tracker face down on turn 2 and Bot1
+# is not asked to pay anything: once the trigger has resolved the spell alone is on the stack, and it enters the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Ice Cave
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ainok Tracker
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ice Cave.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot1.Decline
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Ainok Tracker.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Count = 1

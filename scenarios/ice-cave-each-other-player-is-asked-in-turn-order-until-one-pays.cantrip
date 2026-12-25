@@ -1,0 +1,56 @@
+# Ice Cave with three players: Bot1 casts Opt and, with another blue mana at hand, is not asked itself. Bot2 is asked first and declines, then
+# Bot3 pays {U} and Opt is countered (CR 101.4, 118.12). When Bot2 casts Opt on its own turn, Bot3 is asked first and declines, and Bot1 pays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Ice Cave
+Opt
+Island x20
+
+[Bot2 Deck]
+Island
+Opt
+Island x20
+
+[Bot3 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ice Cave.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Opt.Cast
+Bot2.Decline
+Bot3.Battlefield.Island.Activate
+Bot3.PayCost
+[T4 Bot1.Main2]
+? Bot1.Graveyard = Opt; Black Lotus
+? Bot3.Battlefield.Island.Tapped = true
+? Bot2.Battlefield.Island.Tapped = false
+[T5 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+Bot3.Decline
+Bot1.Battlefield.Island#2.Activate
+Bot1.PayCost
+[T5 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Opt
+Bot2.Hand.Count = 7

@@ -1,0 +1,45 @@
+# Ice Cave: "Whenever a player casts a spell, any other player may pay that spell's mana cost. If a player does, counter the spell. (Mana cost
+# includes color.)" On turn 2 Bot2 casts Mox Sapphire ({0}): Bot1 pays nothing and it is
+# countered. Then Bot2 casts Monastery Swiftspear ({R}): Bot1 has blue and white mana only and can't pay it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Ice Cave
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Monastery Swiftspear
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ice Cave.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Decline
+Bot2.Hand.Mox Sapphire.Cast
+Bot1.PayCost
+[T2 Bot2.Main2]
+? Bot2.Battlefield = Mox Ruby
+? Bot2.Graveyard = Mox Sapphire
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+! Bot1.PayCost
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Monastery Swiftspear; Mox Ruby
+
+[Expect]
+Bot2.Battlefield = Monastery Swiftspear; Mox Ruby
