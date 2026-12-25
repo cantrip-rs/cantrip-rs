@@ -1,0 +1,40 @@
+# Brain Maggot: Bot2's hand is revealed and has no nonland card in it, so nothing is exiled
+# (CR 101.3); Bot1 goes on to play a land.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Brain Maggot
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Island
+Island
+Island
+Forest
+Forest
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brain Maggot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = Mountain; Island; Island; Island; Forest; Forest; Plains
+? Stack.Count = 0
+Bot1.Hand.Swamp.Play
+
+[Expect]
+Turn = 1
+Step = Main1
+Bot1.Battlefield.Swamp.Tapped = false
+Exile.Count = 0
+Bot2.Hand = Mountain; Island; Island; Island; Forest; Forest; Plains
