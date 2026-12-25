@@ -1,0 +1,71 @@
+# Gargantuan Slabhorn, "Other transformed permanents you control have trample and ward {2}": Peter Parker, a modal double-faced card,
+# gets neither with its front face up, and both once it has transformed into Amazing Spider-Man (CR 701.27h). Bot2 has no mana
+# for the ward {2}, so its Shock at Amazing Spider-Man is countered (the Mountains it discarded to hand size).
+
+[Bot1 Deck]
+Invasion of Pyrulea
+Ball Lightning
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Peter Parker
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Pyrulea.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Plains; Plains; Plains |)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Pyrulea)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Peter Parker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Gargantuan Slabhorn.Keywords = Trample
+? Bot1.Battlefield.Peter Parker.Keywords = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Peter Parker.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Amazing Spider-Man)
+! Bot2.PayCost
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Amazing Spider-Man.Keywords = Reach; Trample; Vigilance
+Bot1.Battlefield.Amazing Spider-Man.Damage = 0
+Bot2.Graveyard = Shock; Mountain; Mountain

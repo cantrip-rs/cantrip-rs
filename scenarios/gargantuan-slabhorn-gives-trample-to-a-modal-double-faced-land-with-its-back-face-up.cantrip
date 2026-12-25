@@ -1,6 +1,6 @@
-# Gargantuan Slabhorn, "other transformed permanents you control": modal double-faced permanents are never transformed permanents, no
-# matter which face is up (its 2023-04-14 ruling). Bot1's Barkchannel Pathway, played as its back face, Tidechannel Pathway, gets no
-# trample; Insectile Aberration, a Delver of Secrets that transformed, does.
+# Gargantuan Slabhorn, "other transformed permanents you control": any double-faced permanent with its back face up is one (CR
+# 701.27h), a modal one included. Bot1's Barkchannel Pathway, played as its back face, Tidechannel Pathway, gets trample, as does
+# Insectile Aberration, a Delver of Secrets that transformed.
 
 [Bot1 Deck]
 Invasion of Pyrulea
@@ -52,4 +52,4 @@ Bot1.Pass
 [Expect]
 Bot1.Battlefield.Gargantuan Slabhorn.Keywords = Trample
 Bot1.Battlefield.Insectile Aberration.Keywords = Flying; Trample
-Bot1.Battlefield.Tidechannel Pathway.Keywords = (absent)
+Bot1.Battlefield.Tidechannel Pathway.Keywords = Trample

@@ -17,12 +17,11 @@ fn scry_reveal_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 /// "Other transformed permanents you control" (CR 701.27h): double-faced permanents with their back face up, however they came to
-/// show it. A merged permanent is none (CR 731.2i), and a modal double-faced one never is, whichever face is up (the card's
-/// 2023-04-14 ruling).
+/// show it, a modal double-faced one included: the card's 2023-04-14 ruling, that those never are, is of the rules before modal
+/// double-faced cards could transform (the 2025-09-19 rulings: "a change from previous rules"). A merged permanent is none.
 fn other_transformed_permanents_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     let permanent = q.state().obj(affected);
     permanent.transformed
-        && !q.cards().get(permanent.card).modal_double_faced()
         && q.state().merge_of(affected).is_none()
         && statics::other_permanents_you_control(q, source, affected, so_far)
 }
