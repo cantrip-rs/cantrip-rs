@@ -1,0 +1,47 @@
+# Bot2 rolls a 6 and later a 5 with its own Pouch: Bot1 is asked nothing and gets no Zombie Employee, and neither does Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp
+Night Shift of the Living Dead
+Component Pouch
+Component Pouch
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Component Pouch
+Island x12
+
+[Dice]
+6; 5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Night Shift of the Living Dead.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Component Pouch.Cast
+Bot2.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+Bot2.Pass
+Bot1.Pass
+? Bot2.DiceRolled = d20: 6
+[T4 Bot2.Main1]
+Bot2.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+Bot2.Pass
+Bot1.Pass
+? Bot2.DiceRolled = d20: 5; d20: 6
+[Bot2.Main2]
+
+[Expect]
+Bot2.DiceRolled = d20: 5; d20: 6
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Night Shift of the Living Dead; Swamp
+Bot2.Battlefield.Count = 1
