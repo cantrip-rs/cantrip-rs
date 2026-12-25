@@ -1,0 +1,69 @@
+# Bred for the Hunt: "a creature you control with a +1/+1 counter on it deals combat damage to a player, you may draw a card". On turn 3
+# Bot1's Memnite, with a +1/+1 counter from Hunger of the Howlpack, hits a planeswalker, which is no player. On turn 4 Bot2's Memnite, with
+# a counter too, hits Bot1, who does not control it. On turn 5 Bot1's Memnite hits Bot2, and Bot1 declines the draw.
+
+[Bot1 Deck]
+Gleemox x4
+Bred for the Hunt
+Memnite
+Hunger of the Howlpack
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Ajani Resolute
+Memnite
+Hunger of the Howlpack
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Bred for the Hunt.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Hunger of the Howlpack.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Hunger of the Howlpack.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Attack(Memnite > Bot2.Battlefield.Ajani Resolute)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Ajani Resolute = (absent)
+? Bot1.Hand.Count = 1
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+? Bot1.Hand.Count = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Hand.Count = 2
