@@ -11,7 +11,8 @@ pub fn creatures_without_flying(q: &dyn Query, _: &Asker, _: Target, id: ObjectI
 
 /// The card's first `lasting_rules` entry, about no one object or player, until the turn ends (CR 514.2, 611.2a): the whole
 /// effect of "creatures without flying can't block this turn", "creatures can't be blocked this turn" and the like, where the
-/// entry's own set says which creatures. Falter, Chaos, Veiling Oddity, Goblin Diplomats and Seismic Elemental print one.
+/// entry's own set says which creatures. Falter, Chaos, Veiling Oddity, Goblin Diplomats, Seismic Elemental, Ruthless Invasion, Awe
+/// for the Guilds and Dread Charge print one.
 pub fn lasting_rule_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_lasting_rule(item, 0, Target::None, Duration::EndOfTurn);
     Ok(())

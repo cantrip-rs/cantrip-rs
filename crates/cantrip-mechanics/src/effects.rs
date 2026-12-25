@@ -357,8 +357,8 @@ pub fn this_gets_plus_x_plus_0_for_artifacts_you_control(g: &mut dyn Game, item:
 }
 
 /// "Target creature gets +X/+X until end of turn, where X is the number of creatures you control" (CR 608.2h, 611.2a): X is counted
-/// once, as the spell or ability resolves; with the target illegal nothing happens (CR 608.2b). Elder of Laurels and Frontline Rush
-/// print it.
+/// once, as the spell or ability resolves; with the target illegal nothing happens (CR 608.2b). Elder of Laurels, Frontline Rush
+/// and King Harald's Revenge print it.
 pub fn target_creature_gets_plus_x_x_for_creatures_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
     let x = crate::creatures_you_control(g, item.controller) as i32;
