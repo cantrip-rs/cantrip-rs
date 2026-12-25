@@ -1,0 +1,44 @@
+# Veil of Birds in a game of three: Bot3 (not the next player) casts Savannah Lions on turn 3. The trigger makes Veil of Birds a
+# 1/1 Bird creature with flying. Bot2, the other opponent, casts nothing and is left alone.
+
+[Bot1 Deck]
+Island
+Veil of Birds
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Veil of Birds.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+? Bot1.Battlefield.Veil of Birds.Types = Enchantment
+Bot3.Hand.Plains.Play
+Bot3.Hand.Savannah Lions.Cast
+Bot3.Battlefield.Plains.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Veil of Birds.Types = Creature
+Bot1.Battlefield.Veil of Birds.Power = 1
+Bot1.Battlefield.Veil of Birds.Subtypes = Bird
+Bot2.Battlefield.Count = 0

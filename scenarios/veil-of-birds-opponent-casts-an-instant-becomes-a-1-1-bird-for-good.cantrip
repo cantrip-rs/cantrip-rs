@@ -1,0 +1,41 @@
+# Veil of Birds: "When an opponent casts a spell, if this permanent is an enchantment, it becomes a 1/1 Bird creature with flying."
+# An instant is a spell too: Bot2 casts Lightning Bolt (not a creature spell) at Bot1 on turn 2. Veil of Birds becomes a 1/1 Bird
+# creature with flying for good (CR 603.2, 601.2, 613.1d, 613.1f). Shows the trigger is not limited to creature spells.
+
+[Bot1 Deck]
+Island
+Veil of Birds
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Veil of Birds.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Veil of Birds.Types = Enchantment
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Veil of Birds.Types = Creature
+? Bot1.Battlefield.Veil of Birds.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Veil of Birds.Types = Creature
+Bot1.Battlefield.Veil of Birds.Power = 1
+Bot1.Battlefield.Veil of Birds.Toughness = 1
+Bot1.Battlefield.Veil of Birds.Subtypes = Bird
+Bot1.Battlefield.Veil of Birds.Keywords = Flying

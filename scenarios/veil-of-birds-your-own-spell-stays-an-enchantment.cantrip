@@ -1,0 +1,34 @@
+# Veil of Birds: the trigger is for an OPPONENT casting a spell. Bot1 casts its own Lightning Bolt on turn 3, so nothing happens and
+# Veil of Birds stays an enchantment (CR 603.2). Bot2 casts nothing.
+
+[Bot1 Deck]
+Island
+Veil of Birds
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Veil of Birds.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Veil of Birds.Types = Enchantment
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Veil of Birds.Types = Enchantment
+Bot1.Battlefield.Veil of Birds.Power = (absent)

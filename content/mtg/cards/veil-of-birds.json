@@ -1,0 +1,6 @@
+{
+  "name": "Veil of Birds",
+  "manaCost": "{U}",
+  "type": "Enchantment",
+  "oracleText": "When an opponent casts a spell, if this permanent is an enchantment, it becomes a 1/1 Bird creature with flying."
+}
