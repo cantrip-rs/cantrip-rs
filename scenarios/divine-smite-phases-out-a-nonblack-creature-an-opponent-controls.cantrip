@@ -1,0 +1,50 @@
+# Divine Smite: "Target creature or planeswalker an opponent controls phases out." Bot1's own Memnite and Bot2's Island
+# are refused (CR 115.1). Bot2's Phyrexian Walker isn't black, so it phases out rather than being exiled, and is back in
+# Bot2's untap step of turn 4.
+
+[Bot1 Deck]
+Gleemox x2
+Memnite
+Divine Smite
+Island x10
+
+[Bot2 Deck]
+Island
+Phyrexian Walker
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Divine Smite.Cast(Memnite)
+! Bot1.Hand.Divine Smite.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Divine Smite.Cast(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Phyrexian Walker
+? Exile.Count = 0
+[T4 Bot2.Upkeep]
+
+[Expect]
+Turn = 4
+Bot2.PhasedOut.Count = 0
+Bot2.Battlefield = Island; Ornithopter; Phyrexian Walker
