@@ -1,0 +1,6 @@
+{
+  "name": "Netherese Puzzle-Ward",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "Focus Beam — At the beginning of your upkeep, roll a d4. Scry X, where X is the result.\nPerfect Illumination — Whenever you roll a die's highest natural result, draw a card."
+}

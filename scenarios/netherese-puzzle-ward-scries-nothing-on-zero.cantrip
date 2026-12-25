@@ -1,0 +1,36 @@
+# At Bot1's upkeep the d4 shows 1 and Xenosquirrels makes it 0: scry 0, so Bot1 is asked to arrange no card (CR 701.22b)
+# and draws the Shock on top that turn.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Xenosquirrels
+Netherese Puzzle-Ward
+Island
+Island
+Shock
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Netherese Puzzle-Ward.Cast
+Bot1.Modes(to make it 0)
+! Bot1.Arrange
+
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.DiceRolled = d4: 0 (natural 1)
+Bot1.Hand = Island; Island; Shock

@@ -1,0 +1,41 @@
+# Four red mana can't cast {3}{U}. At Bot1's upkeep the d4 shows 4, its highest face: four cards are looked at, Memnite kept on
+# top and three put on the bottom, and then the second ability draws Memnite. The turn's draw is Forest, the fifth card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Netherese Puzzle-Ward
+Island
+Plains
+Plains
+Plains
+Swamp
+Mountain
+Memnite
+Shock
+Forest
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Netherese Puzzle-Ward.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Netherese Puzzle-Ward.Cast
+? Bot1.Mana = {R}
+Bot1.Arrange(Memnite | Swamp; Mountain; Shock)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.DiceRolled = d4: 4
+Bot1.Hand = Forest; Memnite; Plains; Plains; Plains
+Bot1.Library = Island; Swamp; Mountain; Shock
