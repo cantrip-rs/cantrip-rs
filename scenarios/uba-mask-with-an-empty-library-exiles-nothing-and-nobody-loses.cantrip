@@ -1,0 +1,25 @@
+# Uba Mask replaces the draw (CR 614.6), so a player with an empty library doesn't try to draw from it and doesn't lose (CR 704.5b): Bot2 has
+# no library on turn 2 and is still in the game on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Uba Mask
+Plains x20
+
+[Bot2 Deck]
+Plains x7
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Uba Mask.Cast
+[T2 Bot2.Main1]
+? Exile.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Result = InProgress
+Bot2.Library.Count = 0
