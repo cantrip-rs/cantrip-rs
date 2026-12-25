@@ -1,0 +1,69 @@
+# With X = 1 Myra can't exile Volcanic Hammer, of mana value 2, but can exile Firebolt, a sorcery card of mana value 1. The
+# midway counter goes on Information Booth. The 3 of turn 5 visits Drop Tower alone, so nothing is copied. The 2 of turn 7
+# visits both: Bot1 casts a copy of Firebolt, and Bot2 goes from 15 to 13.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Myra the Magnificent
+Firebolt
+Volcanic Hammer
+Mountain
+Drop Tower
+Information Booth
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 3; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Myra the Magnificent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Firebolt.Cast(Bot2)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Volcanic Hammer.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Myra the Magnificent.Activate(X: 1)
+! Bot1.Target(Bot1.Graveyard.Volcanic Hammer)
+Bot1.Target(Bot1.Graveyard.Firebolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Information Booth)
+[T5 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1; d6: 3
+? Stack = Drop Tower
+[T7 Bot1.Main1]
+? Bot2.Life = 15
+Bot1.Triggers(Drop Tower; Information Booth; Myra the Magnificent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 13
+Exile = Firebolt
