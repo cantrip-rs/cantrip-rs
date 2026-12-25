@@ -1,0 +1,42 @@
+# Legerdemain asks the second target to share "one of those types", artifact or creature, with the first. The first target here is Bot1's
+# Great Furnace, an artifact land: Bot2's Forest shares only land with it and is refused, and the Mox Jet, an artifact, goes for it.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Great Furnace
+Legerdemain
+Island x14
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Memnite
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Great Furnace.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Legerdemain.Cast
+Bot1.Target(Bot1.Battlefield.Great Furnace)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Mox Jet
+Bot2.Battlefield = Forest; Memnite; Great Furnace
