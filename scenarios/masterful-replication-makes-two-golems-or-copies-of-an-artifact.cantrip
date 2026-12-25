@@ -1,0 +1,64 @@
+# Masterful Replication, its first mode: two 3/3 colorless Golem artifact creatures. A second one, with the other mode, on turn 3:
+# each other artifact Bot1 controls, the Golem tokens too, becomes a copy of Sol Ring until end of turn; the nonartifact Ragavan and
+# Bot2's Memnite do not. On turn 4 all is as before.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Masterful Replication
+Black Lotus
+Sol Ring
+Black Lotus
+Ragavan, Nimble Pilferer
+Black Lotus x2
+Masterful Replication
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Masterful Replication.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Golem Token#1.Power = 3
+? Bot1.Battlefield.Golem Token#1.Toughness = 3
+? Bot1.Battlefield.Golem Token#1.Colors = (absent)
+? Bot1.Battlefield.Golem Token#1.Types = Artifact; Creature
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ragavan, Nimble Pilferer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Masterful Replication.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Ragavan, Nimble Pilferer; Sol Ring; Sol Ring; Sol Ring
+? Bot1.Battlefield.Sol Ring#1.Token = true
+? Bot2.Battlefield = Memnite
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Golem Token; Golem Token; Ragavan, Nimble Pilferer; Sol Ring
