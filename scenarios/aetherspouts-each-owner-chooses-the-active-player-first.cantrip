@@ -1,0 +1,63 @@
+# Aetherspouts with attackers of two owners (CR 108.3, 101.4): Bot1 attacks with its own Memnite and with Bot2's Ornithopter, taken with Act of
+# Treason. Bot1, the active player, chooses first and puts the Memnite on the bottom; nothing moves yet. Then Bot2, who owns the Ornithopter but
+# does not control it, puts it on top of Bot2's library.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Memnite
+Act of Treason
+Aetherspouts
+Mountain x3
+
+[Bot2 Deck]
+Ornithopter
+Island x7
+Plains x2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aetherspouts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Memnite)
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot2.Arrange(Ornithopter | )
+
+[Expect]
+Stack.Count = 0
+Bot1.Library = Mountain; Mountain; Memnite
+Bot2.Library = Ornithopter; Plains; Plains
+Bot1.Battlefield = Mox Sapphire; Mox Ruby
+Bot1.Shuffles = 0
