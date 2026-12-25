@@ -1,0 +1,41 @@
+# Rescuer Chwinga {1}{W} with flash (CR 702.8): cast in Bot2's turn 4 main phase with Black Lotus for white mana. Bot1's Memnite is the only other
+# permanent-creature choice and is returned to hand. Rescuer Chwinga is on the battlefield as a 2/2.
+
+[Bot1 Deck]
+Rescuer Chwinga
+Memnite
+Black Lotus
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rescuer Chwinga.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Bot1.Battlefield.Memnite)
+
+[Expect]
+Bot1.Battlefield.Rescuer Chwinga.Power = 2
+Bot1.Hand.Memnite.Power = 1
+Stack.Count = 0
