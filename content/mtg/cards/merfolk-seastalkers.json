@@ -1,0 +1,11 @@
+{
+  "name": "Merfolk Seastalkers",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Merfolk Scout",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\n{2}{U}: Tap target creature without flying.",
+  "keywords": [
+    "Islandwalk"
+  ]
+}
