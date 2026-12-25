@@ -1,0 +1,45 @@
+# Bell Borca, Spectral Sergeant: a card exiled face down has no mana value but 0 (CR 406.3, 202.3a). On turn 3 the upkeep exiles an
+# Island, and Bane Alley Broker exiles Craw Wurm (mana value 6) face down: 0 is noted and Bell Borca's power stays 0.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Bell Borca, Spectral Sergeant
+Bane Alley Broker
+Craw Wurm
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bell Borca, Spectral Sergeant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bane Alley Broker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Exile = Island
+Bot1.Battlefield.Bane Alley Broker.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Craw Wurm)
+? Bot1.Sees.Bot1.FaceDownExile = Craw Wurm
+? Exile.Count = 2
+? Bot1.Battlefield.Bell Borca, Spectral Sergeant.Power = 0
+
+[Expect]
+Turn = 3
+Exile.Count = 2
+Bot1.Battlefield.Bell Borca, Spectral Sergeant.Power = 0

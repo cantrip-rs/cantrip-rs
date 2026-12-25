@@ -1,0 +1,8 @@
+{
+  "name": "Bell Borca, Spectral Sergeant",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — Spirit Soldier",
+  "power": "*",
+  "toughness": 5,
+  "oracleText": "Note the mana value of each card as it's put into exile.\nBell Borca's power is equal to the greatest number noted for it this turn.\nAt the beginning of your upkeep, exile the top card of your library. You may play that card this turn."
+}

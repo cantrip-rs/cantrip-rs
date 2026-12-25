@@ -1,0 +1,50 @@
+# Bell Borca, Spectral Sergeant: "Bell Borca's power is equal to the greatest number noted for it this turn." With
+# nothing exiled it is 0/5. Bot1's turn 3 upkeep exiles Craw Wurm (mana value 6), so it attacks for 6; Bot2's Memnite
+# (mana value 0), exiled later that turn by Swords to Plowshares (Bot2 gains 1 life), leaves it at 6. On turn 4 it is 0/5
+# again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Bell Borca, Spectral Sergeant
+Island
+Swords to Plowshares
+Island
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bell Borca, Spectral Sergeant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bell Borca, Spectral Sergeant.Power = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Exile = Craw Wurm
+? Bot1.Battlefield.Bell Borca, Spectral Sergeant.Power = 6
+? Bot1.Battlefield.Bell Borca, Spectral Sergeant.Toughness = 5
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Craw Wurm; Memnite
+? Bot1.Battlefield.Bell Borca, Spectral Sergeant.Power = 6
+Bot1.Attack(Bell Borca, Spectral Sergeant > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 15
+Bot1.Battlefield.Bell Borca, Spectral Sergeant.Power = 0
+Bot1.Battlefield.Bell Borca, Spectral Sergeant.Toughness = 5
