@@ -1,0 +1,11 @@
+{
+  "name": "Lazav, Dimir Mastermind",
+  "manaCost": "{U}{U}{B}{B}",
+  "type": "Legendary Creature — Shapeshifter",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Hexproof\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability.",
+  "keywords": [
+    "Hexproof"
+  ]
+}
