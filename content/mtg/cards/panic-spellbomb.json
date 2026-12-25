@@ -1,0 +1,6 @@
+{
+  "name": "Panic Spellbomb",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{T}, Sacrifice this artifact: Target creature can't block this turn.\nWhen this artifact is put into a graveyard from the battlefield, you may pay {R}. If you do, draw a card."
+}
