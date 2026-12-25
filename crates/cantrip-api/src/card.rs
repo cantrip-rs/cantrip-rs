@@ -2505,6 +2505,13 @@ pub struct ModalDef {
     /// put on the stack, each as likely as another (`Game::choose_at_random`), and asks no player. Only a triggered ability's
     /// choice of exactly one (`ModalDef::chosen_at_random`).
     pub at_random: bool,
+    /// "An opponent chooses one -" (CR 700.2e): an opponent of the controller chooses the modes when the controller normally
+    /// would, the one the controller decides on where there are more (`ModalDef::an_opponent_chooses`). The spell or ability keeps
+    /// them (`StackItem::opponent_choosing`): they are "that player" of its modes, and the opponent its modes' target slots
+    /// ask about (`Query::slot_opponent`), whose targets its controller still chooses (CR 601.2c). A spell's or an activated
+    /// ability's: a modal triggered ability does not read it. Whether a mode may be chosen is judged before the opponent is
+    /// decided on (CR 700.2a), so a slot that asks about them is an optional one ("up to two").
+    pub opponent_chooses: bool,
 }
 
 impl ModalDef {

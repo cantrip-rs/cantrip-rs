@@ -363,6 +363,7 @@ fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: 
     let mut targets = earlier.to_vec();
     let start = targets.len();
     let mut of = vec![0; start];
+    let modes_opponent = cx.s().stack.last().and_then(|item| crate::resolve::modes_opponent(cx.cards(), cx.s(), item));
     for (spec, slot_player, at) in &slots {
         // CR 702.33a, 601.2c: "if this spell was kicked, instead choose ...", the kicker announced by now; CR 702.174a,
         // 601.2c: "if the gift was promised, instead choose ...", the gift announced before the targets (CR 702.174m).
@@ -371,7 +372,7 @@ fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: 
         'slot: loop {
             // "Of an opponent's choice" (CR 601.7, 602.3): the opponent who chooses is decided first, and the slot's filter asks
             // about them ("they control", Preacher).
-            let slot_player = if spec.opponent_chooses { Some(opponent_choosing(cx, &asker, spec, &targets, counted, x)?) } else { *slot_player };
+            let slot_player = if spec.opponent_chooses { Some(opponent_choosing(cx, &asker, spec, &targets, counted, x)?) } else { slot_player.or(modes_opponent) };
             let candidates = target_candidates_given(cx, &asker, spec, &targets, Target::None, slot_player, x);
             let (candidates, together) = within_together(cx, &asker, spec, counted, candidates);
             let (least, most) = spec.bounds(counted);
@@ -445,7 +446,7 @@ fn opponent_choosing(cx: &mut Cx, asker: &Asker, spec: &TargetSpec, earlier: &[T
         let (candidates, together) = within_together(cx, asker, spec, counted, candidates);
         enough_together(cx, asker, &together, &candidates, spec.bounds(counted).0)
     };
-    let Deciding::Opponent(chosen) = decide_opponent_choosing(cx, asker, decided, true, &able)? else { return Err(Stop::Cancel) };
+    let Deciding::Opponent(chosen) = decide_opponent_choosing(cx, asker, decided, true, "chooses its targets", &able)? else { return Err(Stop::Cancel) };
     let top = cx.s().stack.len() - 1;
     let mut item = cx.s().stack[top];
     item.opponent_choosing = Some(chosen);
@@ -465,8 +466,9 @@ pub(crate) enum Deciding {
 
 /// The opponent of `asker`'s controller who chooses a slot "of an opponent's choice" (CR 601.7a, 602.3a, 603.3d): `decided`
 /// if they are still in the game, the one opponent left, or the one the controller picks among those `able` to choose for it.
-/// `may_cancel` where the announcement can be taken back: a spell's or an activated ability's, not a triggered ability's.
-pub(crate) fn decide_opponent_choosing(cx: &mut Cx, asker: &Asker, decided: Option<PlayerId>, may_cancel: bool, able: &dyn Fn(&Cx, PlayerId) -> bool) -> R<Deciding> {
+/// `may_cancel` where the announcement can be taken back: a spell's or an activated ability's, not a triggered ability's. `verb` says
+/// what they choose; the one who chooses a modal's modes is decided on the same way (CR 700.2e, `cast::announce::choose_modes`).
+pub(crate) fn decide_opponent_choosing(cx: &mut Cx, asker: &Asker, decided: Option<PlayerId>, may_cancel: bool, verb: &'static str, able: &dyn Fn(&Cx, PlayerId) -> bool) -> R<Deciding> {
     if let Some(chosen) = decided
         && cx.s().in_game(chosen)
     {
@@ -479,7 +481,7 @@ pub(crate) fn decide_opponent_choosing(cx: &mut Cx, asker: &Asker, decided: Opti
         [one] => Ok(Deciding::Opponent(*one)),
         _ if !may_cancel && cx.concessions_here() => Ok(Deciding::Again),
         _ => {
-            let ask = RequestKind::ChoosePlayer { source: asker.source, candidates: candidates.clone(), verb: "chooses its targets", amount: 0, subject: None };
+            let ask = RequestKind::ChoosePlayer { source: asker.source, candidates: candidates.clone(), verb, amount: 0, subject: None };
             match cx.ask_core(asker.controller, ask, may_cancel)? {
                 Answer::Player(p) if candidates.contains(&p) => Ok(Deciding::Opponent(p)),
                 _ => Err(Stop::Cancel),

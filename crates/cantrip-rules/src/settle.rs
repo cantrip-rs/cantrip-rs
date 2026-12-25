@@ -664,7 +664,7 @@ fn choose_trigger_targets_after(
             // "Of an opponent's choice" (CR 603.3d by way of 601.2c): the opponent who chooses is decided first, among those the
             // slot has a legal choice for, and its filter asks about them, as for a spell (`targets::opponent_choosing`).
             let slot_player = if spec.opponent_chooses {
-                let decided = crate::targets::decide_opponent_choosing(cx, &asker, *opponent, false, &|cx, p| {
+                let decided = crate::targets::decide_opponent_choosing(cx, &asker, *opponent, false, "chooses its targets", &|cx, p| {
                     let own = crate::resolve::Given { q: cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None };
                     let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates_for(cx, Some(p)));
                     crate::targets::enough_together(&own, &asker, &together, &candidates, spec.bounds(counted).0)

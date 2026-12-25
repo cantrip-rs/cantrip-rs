@@ -181,7 +181,14 @@ pub(crate) fn slot_spec(cards: &CardTable, state: &GameState, item: &StackItem, 
     if state.spec(item, slot) as usize >= specs.len() {
         with_spliced(cards, state, item, &mut specs);
     }
-    recorded_spec(state, item, &specs, slot)
+    let (spec, opponent) = recorded_spec(state, item, &specs, slot)?;
+    Some((spec, opponent.or_else(|| modes_opponent(cards, state, item))))
+}
+
+/// The opponent who chose the modes of a modal item (CR 700.2e, `ModalDef::opponent_chooses`): "that player" of its modes, whom
+/// every target slot of theirs that is no other opponent's asks about.
+pub(crate) fn modes_opponent(cards: &CardTable, state: &GameState, item: &StackItem) -> Option<PlayerId> {
+    item.opponent_choosing.filter(|_| modal_of(cards, state, item).is_some_and(|modal| modal.opponent_chooses))
 }
 
 /// Every target spec a spell on the stack chose its targets for, numbered as `StackItem::spec_of` records them (CR 601.2c):
