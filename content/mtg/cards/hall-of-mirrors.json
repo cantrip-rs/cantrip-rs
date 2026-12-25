@@ -1,0 +1,9 @@
+{
+  "name": "Hall of Mirrors",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    2,
+    6
+  ],
+  "oracleText": "Visit — Choose target creature you control. Each other creature you control becomes a copy of that creature until end of turn, except it isn't legendary."
+}
