@@ -1,0 +1,49 @@
+# Spectral Adversary cast on Bot2's turn 2 with flash. Bot1 pays {1}{U} once and chooses no target: it gets its counter
+# all the same and Bot2's Memnite stays.
+
+[Bot1 Deck]
+Gleemox x4
+Spectral Adversary
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Spectral Adversary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Pass
+Bot1.PayCost(Times: 1)
+Bot1.Target()
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.PhasedOut.Count = 0
+Bot1.Battlefield.Spectral Adversary.Power = 3
+Bot1.Battlefield.Spectral Adversary.Toughness = 2

@@ -1,0 +1,76 @@
+# Spectral Adversary: Bot1 pays {1}{U} twice, once the spell has resolved. Of up to two other target artifacts,
+# creatures and enchantments, the Adversary itself and Bot2's Plains are refused, and three are too many. Bot2's Crusade
+# and Memnite phase out, Bot1's Sol Ring stays. The Adversary is 4/3.
+
+[Bot1 Deck]
+Gleemox x4
+Sol Ring
+Spectral Adversary
+Island x15
+
+[Bot2 Deck]
+Plains
+Gleemox
+Crusade
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Crusade.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Spectral Adversary.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(Times: 2)
+? Bot1.Mana =
+! Bot1.Target(Spectral Adversary)
+! Bot1.Target(Bot2.Battlefield.Plains)
+! Bot1.Target(Bot2.Battlefield.Memnite; Crusade; Sol Ring)
+Bot1.Target(Bot2.Battlefield.Memnite; Crusade)
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Crusade; Memnite
+? Bot1.Battlefield.Spectral Adversary.Power = 4
+? Bot1.Battlefield.Spectral Adversary.Toughness = 3
+[T4 Bot2.Upkeep]
+
+[Expect]
+Turn = 4
+Bot2.PhasedOut.Count = 0
+Bot1.PhasedOut.Count = 0

@@ -1,0 +1,12 @@
+{
+  "name": "Spectral Adversary",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flash\nFlying\nWhen this creature enters, you may pay {1}{U} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then up to that many other target artifacts, creatures, and/or enchantments phase out.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
