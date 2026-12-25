@@ -1,0 +1,6 @@
+{
+  "name": "Masterful Replication",
+  "manaCost": "{5}{U}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Create two 3/3 colorless Golem artifact creature tokens.\n• Choose target artifact you control. Each other artifact you control becomes a copy of that artifact until end of turn."
+}
