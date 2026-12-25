@@ -323,6 +323,19 @@ pub fn at_next_upkeep_about(g: &mut dyn Game, item: &StackItem, ability: u8, cre
     );
 }
 
+/// `at_next_upkeep_about` for "at the beginning of your next upkeep" (CR 503.1, 603.7): the first upkeep step to begin in a turn of
+/// the ability's controller, whoever else's come before it. Rescue from the Underworld and Vanish into Memory return a card then.
+pub fn at_your_next_upkeep_about(g: &mut dyn Game, item: &StackItem, ability: u8, created: &[ObjectId]) {
+    let card = ability_card(g, item);
+    g.delayed_trigger_about(
+        DelayedWhen::Step { step: Step::Upkeep, on_turn_of: Some(item.controller) },
+        item.object,
+        item.controller,
+        AbilityRef::delayed(card, ability),
+        created,
+    );
+}
+
 /// "Return it [that card] to its owner's hand at the beginning of the next end step" (CR 603.7c, 400.3): the carried cards
 /// (`at_next_end_step_about_what_it_became`) that are still where they were. One that left the graveyard first is a new
 /// object and stays where it went (CR 400.7). The Scarab God and Liesa, Forgotten Archangel print it.
@@ -419,6 +432,22 @@ pub fn return_exiled_with_counters(g: &mut dyn Game, item: &StackItem, counters:
     };
     let entering: Vec<(ObjectId, PlayerId, bool)> = crate::library::still_exiled(g, &cards).into_iter().map(|c| (c, g.obj(c).owner, false)).collect();
     g.put_all_onto_battlefield_with_counters(&entering, counters)?;
+    Ok(())
+}
+
+/// "Return that card to the battlefield under its owner's control with a +1/+1 counter on it": `return_exiled_with_counters` with the
+/// one counter. Parting Gust, Long Road Home and Otherworldly Journey print it.
+pub fn return_exiled_with_a_plus_one_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    return_exiled_with_counters(g, item, &[(CounterKind::PlusOne, 1)])
+}
+
+/// "Return [those cards] to the battlefield under your control": the cards the delayed ability carries, in whatever zone it was set
+/// up about them in, each if it is still the card it was (a new object once it has left that zone, CR 603.7c, 400.7), onto the
+/// battlefield together under this ability's controller, who need not be its owner (CR 101.4, 110.2a). Avacyn, Angel of Horror and
+/// Rescue from the Underworld print it.
+pub fn return_carried_under_your_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let cards: Vec<(ObjectId, PlayerId)> = g.event_objects(item).iter().copied().filter(|&card| is_live(g, card)).map(|card| (card, item.controller)).collect();
+    g.put_all_onto_battlefield(&cards)?;
     Ok(())
 }
 

@@ -4855,6 +4855,14 @@ pub fn return_targets_to_battlefield(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
+/// "Return [target cards] to the battlefield tapped under their owners' control" (CR 110.2a, 110.5): the targets still legal as it
+/// resolves (CR 608.2b) enter together (CR 101.4). The permanents that entered. Sudden Salvation prints it, and Brought Back of cards
+/// in your own graveyard.
+pub fn return_targets_to_battlefield_tapped_under_their_owners(g: &mut dyn Game, item: &StackItem) -> Result<Vec<ObjectId>, Suspend> {
+    let cards: Vec<(ObjectId, PlayerId, bool)> = crate::targets::legal_objects(g, item).into_iter().map(|c| (c, g.obj(c).owner, true)).collect();
+    Ok(g.put_all_onto_battlefield_as(&cards)?.into_iter().filter(|&c| g.is_on_battlefield(c)).collect())
+}
+
 /// "Return [up to N] target [creature cards] from your graveyard to the battlefield. Put a +1/+1 counter on each of them" (CR 110.2a,
 /// 122.1): the targets still legal enter under your control (CR 608.2b, 110.2a), all at once; then, as the next sentence (CR 608.2c),
 /// one +1/+1 counter goes on each that did enter - a new object each (CR 400.7), one instruction (CR 122.6). A card a replacement
