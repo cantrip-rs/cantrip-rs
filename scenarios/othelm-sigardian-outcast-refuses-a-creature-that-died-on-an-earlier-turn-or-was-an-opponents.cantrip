@@ -1,0 +1,51 @@
+# Othelm, Sigardian Outcast: the card was put into "your graveyard" "from the battlefield this turn" (CR 400.7). Memnite dies on
+# turn 1, so on turn 3 it can't be chosen, nor can Bot2's Ornithopter, which dies on turn 3 but lies in Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Memnite
+Plains
+Othelm, Sigardian Outcast
+Lightning Bolt
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Othelm, Sigardian Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Memnite; Lightning Bolt
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Othelm, Sigardian Outcast.Activate(Bot1.Graveyard.Memnite)
+! Bot1.Battlefield.Othelm, Sigardian Outcast.Activate(Bot2.Graveyard.Ornithopter)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Othelm, Sigardian Outcast.Tapped = false

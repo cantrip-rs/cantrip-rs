@@ -1,0 +1,49 @@
+# Othelm, Sigardian Outcast: "{2}, {T}: Choose target creature card in your graveyard that was put there from the battlefield this
+# turn. Return it to the battlefield tapped." Turn 3 Bot1's Lightning Bolt kills its own Raging Goblin, and Othelm returns it, tapped.
+# The Bolt is no creature card and was not on the battlefield: it can't be chosen (CR 115.1).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Raging Goblin
+Plains
+Othelm, Sigardian Outcast
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Othelm, Sigardian Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Othelm, Sigardian Outcast.Activate(Bot1.Graveyard.Lightning Bolt)
+Bot1.Battlefield.Othelm, Sigardian Outcast.Activate(Bot1.Graveyard.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Mana =
+Bot1.Battlefield.Raging Goblin.Tapped = true
+Bot1.Battlefield.Othelm, Sigardian Outcast.Tapped = true
+Bot1.Graveyard = Lightning Bolt
