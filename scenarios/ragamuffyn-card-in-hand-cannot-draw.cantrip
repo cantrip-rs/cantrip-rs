@@ -1,0 +1,39 @@
+# Ragamuffyn without hellbent: the opening Forest stays in Bot1's hand (T1's land drop was Mountain), so on T3 after Mox Sapphire is cast the
+# hand still holds one card and Ragamuffyn's ability is refused: it stays untapped and Bot1 holds the Forest.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Ragamuffyn
+Forest
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ragamuffyn.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+! Bot1.Battlefield.Ragamuffyn.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Ragamuffyn.Tapped = False

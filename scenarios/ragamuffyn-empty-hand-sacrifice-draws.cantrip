@@ -1,0 +1,41 @@
+# Ragamuffyn: "Hellbent — {T}, Sacrifice a creature or land: Draw a card. Activate only if you have no cards in hand." T1 Bot1 casts Ragamuffyn
+# (Moxes Jet, Ruby, Pearl) and every other card; T3 the drawn Forest is played, the hand is empty, and Ragamuffyn taps to sacrifice Mountain
+# and draw a Forest: Ragamuffyn is tapped and Bot1 holds one card.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Ragamuffyn
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ragamuffyn.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Ragamuffyn.Activate
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Ragamuffyn.Tapped = True
