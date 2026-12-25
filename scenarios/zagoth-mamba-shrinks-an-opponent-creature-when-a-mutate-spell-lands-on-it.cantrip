@@ -1,0 +1,48 @@
+# Zagoth Mamba {B}, 1/1: "Whenever this creature mutates, target creature an opponent controls gets -2/-2 until end of turn."
+# Bot1 casts Mamba on turn 1 (Black Lotus for B) and on turn 3 casts Sea-Dasher Octopus for its mutate cost onto it, the Octopus
+# over the Mamba. The merged creature has the Mamba's ability, so the trigger fires; Bot2 has one creature (Phyrexian Walker, 0/3), the only
+# legal target, so the -2/-2 is chosen for it: the Walker is -2/1 that turn and survives, so its power and toughness show the -2/-2.
+
+[Bot1 Deck]
+Zagoth Mamba
+Sea-Dasher Octopus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zagoth Mamba.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Zagoth Mamba.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Zagoth Mamba; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Phyrexian Walker.Power = -2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 1
+? Bot2.Graveyard.Count = 0
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Power = -2
+Bot2.Battlefield.Phyrexian Walker.Toughness = 1
+Bot2.Life = 20

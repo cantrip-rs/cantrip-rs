@@ -1,0 +1,8 @@
+{
+  "name": "Zagoth Mamba",
+  "manaCost": "{B}",
+  "type": "Creature — Nightmare Snake",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature mutates, target creature an opponent controls gets -2/-2 until end of turn."
+}
