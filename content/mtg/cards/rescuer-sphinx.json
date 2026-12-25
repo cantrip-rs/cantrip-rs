@@ -1,0 +1,11 @@
+{
+  "name": "Rescuer Sphinx",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nAs this creature enters, you may return a nonland permanent you control to its owner's hand. If you do, this creature enters with a +1/+1 counter on it.",
+  "keywords": [
+    "Flying"
+  ]
+}
