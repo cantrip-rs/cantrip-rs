@@ -1,0 +1,56 @@
+# Echo Chamber: Bot2, not Bot1, chooses which of its two creatures is the target: Memnite. The token has haste, attacks
+# for 1 and is exiled at the beginning of the end step, while Bot2's Memnite stays. Three mana can't cast it, nor one
+# mana activate it.
+
+[Bot1 Deck]
+Mana Crypt x2
+Echo Chamber
+Black Lotus
+Mox Sapphire
+Island x8
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Echo Chamber.Cast(Mana: short)
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Echo Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Echo Chamber.Activate(Cost: short)
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Echo Chamber.Activate
+Bot2.Target(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echo Chamber.Tapped = true
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Echo Chamber; Mana Crypt; Mana Crypt; Mox Sapphire
+Bot2.Battlefield = Memnite; Ornithopter
+Exile.Count = 0

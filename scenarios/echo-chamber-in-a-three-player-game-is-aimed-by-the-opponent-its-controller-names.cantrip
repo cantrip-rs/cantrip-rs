@@ -1,0 +1,56 @@
+# Echo Chamber in a three-player game: Bot1 names Bot3, who can choose only a creature it controls itself, so Bot2's
+# Memnite is refused. The copy of Ornithopter enters under Bot1's control.
+
+[Bot1 Deck]
+Mana Crypt x2
+Echo Chamber
+Black Lotus
+Mox Sapphire
+Island x2
+Swamp
+Island x6
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Hand.Echo Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Echo Chamber.Activate
+Bot1.ChoosePlayer(Bot3)
+! Bot3.Target(Bot2.Battlefield.Memnite)
+Bot3.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot3.Battlefield = Memnite; Ornithopter
