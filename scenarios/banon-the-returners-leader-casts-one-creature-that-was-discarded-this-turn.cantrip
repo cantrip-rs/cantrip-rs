@@ -1,0 +1,52 @@
+# Banon, the Returners' Leader {R}{W} 1/3: "Pray - Once during each of your turns, you may cast a creature spell from among cards in your
+# graveyard that were put there from anywhere other than the battlefield this turn." Shows: Faithless Looting discards Grizzly Bears and
+# Memnite. The Bears are cast from the graveyard for their own {1}{G} (four red mana are not enough), and Memnite, free, is then refused.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Banon, the Returners' Leader
+Faithless Looting
+Forest
+Grizzly Bears
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Banon, the Returners' Leader.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Memnite)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Graveyard.Grizzly Bears.Cast(Ability: Pray; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Graveyard.Grizzly Bears.Cast(Ability: Pray)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}
+! Bot1.Graveyard.Memnite.Cast
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Faithless Looting; Memnite

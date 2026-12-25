@@ -1,0 +1,39 @@
+# Banon, the Returners' Leader: "Whenever you attack, you may pay {1} and discard a card. If you do, draw a card." Shows: on turn 3 Bot1
+# declines with the mana for it floating, and neither discards nor draws. On turn 4 Bot2 attacks, and Bot1's Banon does not trigger.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Banon, the Returners' Leader
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Banon, the Returners' Leader.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Banon, the Returners' Leader > Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand.Count = 5
+? Bot1.Library.Count = 12
+? Bot1.Graveyard.Count = 0
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 0

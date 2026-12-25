@@ -1,0 +1,46 @@
+# Banon, the Returners' Leader: "Whenever you attack, you may pay {1} and discard a card. If you do, draw a card." Shows: Bot1 attacks with
+# Memnite alone, pays {1} and discards Ornithopter (one cost, CR 118.12), and draws a card. In the second main phase Pray casts the
+# Ornithopter, which came from the hand this turn.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Banon, the Returners' Leader
+Memnite
+Ornithopter
+Island
+Island
+Island
+Shock
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Banon, the Returners' Leader.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+Bot1.Choose(Ornithopter)
+? Bot1.Hand = Island; Island; Island; Shock
+? Bot1.Graveyard = Ornithopter
+? Bot1.Mana =
+[T3 Bot1.Main2]
+Bot1.Graveyard.Ornithopter.Cast(Ability: Pray)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield = Gleemox; Gleemox; Banon, the Returners' Leader; Memnite; Ornithopter

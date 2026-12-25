@@ -1,0 +1,42 @@
+# Banon, the Returners' Leader: "Pray - Once during each of your turns, you may cast a creature spell from among cards in your graveyard ..."
+# Shows: this is a permission and no cost of its own (CR 601.3), so Mulldrifter, discarded to Faithless Looting, can be cast for its evoke
+# cost {2}{U} (CR 118.9, 702.74a), all the mana there is: it draws two cards and is sacrificed.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Banon, the Returners' Leader
+Faithless Looting
+Mulldrifter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Banon, the Returners' Leader.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mulldrifter; Island)
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Graveyard.Mulldrifter.Cast(Ability: Evoke)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Banon, the Returners' Leader
