@@ -1,0 +1,8 @@
+{
+  "name": "Wojek Apothecary",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Radiance — {T}: Prevent the next 1 damage that would be dealt to target creature and each other creature that shares a color with it this turn."
+}

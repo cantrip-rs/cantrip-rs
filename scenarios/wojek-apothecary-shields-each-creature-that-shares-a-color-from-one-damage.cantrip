@@ -1,0 +1,80 @@
+# Wojek Apothecary has to wait a turn to tap. On turn 6 it answers Bot2's Pyroclasm, targeting Bot2's Glory Seeker: each white creature has a
+# shield of its own that prevents 1 of the 2 damage, so the Seeker has 1 damage and lives, as does Bot1's True Believer, while the
+# Apothecary (1/1) dies of the other 1. The green Grizzly Bears, with no shield, die.
+# {2}{W}{W} isn't paid with one white.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Wojek Apothecary
+Plains
+Black Lotus
+True Believer
+Island x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Glory Seeker
+Grizzly Bears
+Pyroclasm
+Mox Ruby
+Mountain
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Wojek Apothecary.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glory Seeker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wojek Apothecary.Cast
+? Bot1.Mana =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.True Believer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Wojek Apothecary.Activate(Glory Seeker; Cost: short)
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Battlefield.Wojek Apothecary.Activate(Glory Seeker)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Glory Seeker.Damage = 1
+Bot1.Battlefield.True Believer.Damage = 1
+Bot1.Battlefield.Wojek Apothecary = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
