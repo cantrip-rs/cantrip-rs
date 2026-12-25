@@ -1,0 +1,52 @@
+# Bot2's Solemnity: counters can't be put on creatures. Bot1 accepts Arcbound Fiend's upkeep move, but a counter that can't be put on
+# Fiend is not removed from Arcbound Mouser either (CR 122.5).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Arcbound Fiend
+Arcbound Mouser
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Solemnity
+Forest x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arcbound Mouser.Cast
+Bot1.Pass
+Bot1.Hand.Arcbound Fiend.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Solemnity.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Target(Arcbound Mouser)
+Bot1.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Arcbound Mouser.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Arcbound Fiend.Counters.PlusOnePlusOne = 3

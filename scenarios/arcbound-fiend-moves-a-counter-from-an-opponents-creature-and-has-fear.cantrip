@@ -1,0 +1,88 @@
+# Arcbound Fiend's trigger is for its controller's upkeep, not Bot2's on turn 4, and it may target any creature: on turn 3 it takes the
+# only counter of Bot2's Arcbound Worker, which dies as a 0/0; on turn 5 it takes one of Scrapyard Recombiner's two. Fear: Balduvian
+# Bears can't block Fiend, the artifact creature Memnite can.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Arcbound Fiend
+Arcbound Mouser
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Arcbound Worker
+Balduvian Bears
+Memnite
+Scrapyard Recombiner
+Forest x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arcbound Mouser.Cast
+Bot1.Pass
+Bot1.Hand.Arcbound Fiend.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Target(Arcbound Worker)
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Arcbound Fiend.Counters.PlusOnePlusOne = 4
+? Bot2.Graveyard = Arcbound Worker; Black Lotus
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arcbound Fiend > Bot2)
+! Bot2.Block(Balduvian Bears > Arcbound Fiend)
+Bot2.Block(Memnite > Arcbound Fiend)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Memnite; Arcbound Worker; Black Lotus
+[T4 Bot2.Upkeep]
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Scrapyard Recombiner.Cast
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Target(Scrapyard Recombiner)
+Bot1.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Arcbound Fiend.Counters.PlusOnePlusOne = 5
+Bot2.Battlefield.Scrapyard Recombiner.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Arcbound Mouser.Counters.PlusOnePlusOne = 1
