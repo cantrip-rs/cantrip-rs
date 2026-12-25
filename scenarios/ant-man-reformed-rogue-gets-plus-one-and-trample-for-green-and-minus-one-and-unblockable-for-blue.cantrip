@@ -1,0 +1,77 @@
+# Ant-Man, Reformed Rogue {2}{G/U}, 2/3: green spells give +1/+0 and trample; blue spells give -1/-0 and can't be blocked (this turn).
+# Bot1 casts Ant-Man on turn 1 with Black Lotus (blue). On turn 5 Bot1, with two Islands, casts Merfolk Looter ({1}{U}, blue): Ant-Man
+# is 1/3 with no trample and attacks an empty board for 1 (Bot2 19). On turn 7 Fog (green) makes Ant-Man 3/3 with trample; on turn 9 it is 2/3.
+
+[Bot1 Deck]
+Black Lotus
+Ant-Man, Reformed Rogue
+Merfolk Looter
+Fog
+Forest
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Blue)
+Bot1.Hand.Ant-Man, Reformed Rogue.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Power = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk Looter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Power = 1
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Toughness = 3
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Keywords = (absent)
+? Bot1.Hand.Count = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ant-Man, Reformed Rogue > Bot2)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Hand.Count = 5
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fog.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Power = 3
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Toughness = 3
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Keywords = Trample
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Power = 2
+? Bot1.Battlefield.Ant-Man, Reformed Rogue.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Ant-Man, Reformed Rogue.Power = 2
+Bot1.Battlefield.Ant-Man, Reformed Rogue.Toughness = 3
+Bot2.Life = 19
