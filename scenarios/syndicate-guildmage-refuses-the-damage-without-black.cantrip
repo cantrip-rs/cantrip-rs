@@ -1,0 +1,35 @@
+# Syndicate Guildmage {4}{B}, {T}: on turn 5 Mox Jet, the only black source, is tapped in the upkeep. Pearl, Sapphire, Ruby and two Islands
+# are five mana with no black, so the ability is refused and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Syndicate Guildmage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Syndicate Guildmage.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Syndicate Guildmage.Activate(Ability: {4}{B}; Bot2; Mana: short)
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Battlefield.Syndicate Guildmage.Tapped = false
