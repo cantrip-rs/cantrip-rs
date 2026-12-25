@@ -1,0 +1,56 @@
+# Pride of the Clouds, {W}{U}, 1/1 with flying: alone it is 1/1, not counting itself; Bot1's Memnite has no flying and
+# adds nothing; Bot1's Ornithopter makes it 2/2 and Bot2's 3/3 ("on the battlefield"). On turn 3 the
+# Memnite gains flying from Jump and counts too, until end of turn (CR 613.4c).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Pride of the Clouds
+Memnite
+Ornithopter
+Jump
+Plains
+Plains x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pride of the Clouds.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pride of the Clouds.Power = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pride of the Clouds.Power = 1
+? Bot1.Battlefield.Pride of the Clouds.Toughness = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pride of the Clouds.Power = 2
+? Bot1.Battlefield.Pride of the Clouds.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Pride of the Clouds.Power = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jump.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pride of the Clouds.Power = 4
+? Bot1.Battlefield.Pride of the Clouds.Toughness = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Pride of the Clouds.Power = 3
+Bot1.Battlefield.Pride of the Clouds.Toughness = 3
+Bot1.Battlefield.Pride of the Clouds.Keywords = Flying
