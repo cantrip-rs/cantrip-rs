@@ -1,0 +1,58 @@
+# Gavi, Nest Warden: "You may pay {0} rather than pay the cycling cost of the first card you cycle each turn" (CR 118.9,
+# 702.29a): the card is still discarded and drawn for. The second card cycled this turn costs its {R}, and its draw, the
+# second of the turn, makes a 2/2 red and white Dinosaur Cat. On Bot2's turn the first card cycled is free again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Gavi, Nest Warden
+Miscalculation
+Desert Cerodon
+Mountain
+Miscalculation
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gavi, Nest Warden.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Miscalculation.Activate(Ability: rather than its cost (Gavi, Nest Warden))
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Miscalculation; Black Lotus
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield = Gavi, Nest Warden; Mox Ruby; Mox Sapphire
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Desert Cerodon.Activate(Ability: rather than its cost (Gavi, Nest Warden))
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Desert Cerodon.Activate(Ability: Cycling)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Hand.Miscalculation.Activate(Ability: rather than its cost (Gavi, Nest Warden))
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Miscalculation; Desert Cerodon; Miscalculation; Black Lotus
+Bot1.Battlefield.Dinosaur Cat Token.Power = 2
+Bot1.Battlefield.Dinosaur Cat Token.Toughness = 2
+Bot1.Battlefield.Dinosaur Cat Token.Colors = Red; White
+Bot1.Battlefield.Dinosaur Cat Token.Subtypes = Cat; Dinosaur

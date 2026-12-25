@@ -1,0 +1,51 @@
+# Gavi, Nest Warden considers the entire turn (its ruling): after Desert Cerodon was cycled for {R}, Gavi comes and
+# Miscalculation can't be cycled for {0} that turn, nor for its {2} with no mana. On turn 2 Bot2, tapped out, can't
+# cycle its first card for {0}: "you" is Gavi's controller. On turn 3 the card drawn for the turn is the first and the
+# card drawn for the free cycling the second, so Gavi makes a token.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Gavi, Nest Warden
+Miscalculation
+Desert Cerodon
+Mountain
+Island x12
+
+[Bot2 Deck]
+Miscalculation
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Desert Cerodon.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gavi, Nest Warden.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Hand.Miscalculation.Activate(Ability: rather than its cost (Gavi, Nest Warden))
+! Bot1.Hand.Miscalculation.Activate(Ability: Cycling; Mana: short)
+[T2 Bot2.Main1]
+! Bot2.Hand.Miscalculation.Activate(Ability: rather than its cost (Gavi, Nest Warden))
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dinosaur Cat Token = (absent)
+Bot1.Hand.Miscalculation.Activate(Ability: rather than its cost (Gavi, Nest Warden))
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Dinosaur Cat Token.Power = 2
