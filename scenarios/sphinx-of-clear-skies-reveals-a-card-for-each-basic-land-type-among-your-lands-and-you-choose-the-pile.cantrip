@@ -1,0 +1,78 @@
+# Sphinx of Clear Skies deals combat damage to Bot2 while Bot1 controls Tropical Island and Badlands: four basic land
+# types among two lands (domain), so four cards are revealed. Bot2 separates them, Bot1 keeps the second pile and the
+# first goes to the graveyard. The spell can't be cast with five mana of which only one is blue. Memnite can't
+# block the flying Sphinx. Bot2's Shock hits it once Bot2 has paid exactly {2} for ward.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sol Ring
+Sphinx of Clear Skies
+Tropical Island
+Badlands
+Island
+Shock
+Lightning Bolt
+Counterspell
+Dark Ritual
+Memnite
+Hill Giant
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Sol Ring
+Shock
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Sphinx of Clear Skies.Cast(Mana: short)
+Bot1.Hand.Tropical Island.Play
+Bot1.Battlefield.Tropical Island.Activate(Ability: {U})
+Bot1.Hand.Sphinx of Clear Skies.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Shock.Cast(Sphinx of Clear Skies)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sphinx of Clear Skies.Damage = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Badlands.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sphinx of Clear Skies > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Sphinx of Clear Skies)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose(Bot1.Library.Lightning Bolt; Bot1.Library.Counterspell)
+Bot1.Modes(Second pile)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 15
+Bot1.Hand = Dark Ritual; Island; Memnite; Shock
+Bot1.Graveyard = Counterspell; Lightning Bolt; Black Lotus
+Bot1.Library = Hill Giant
