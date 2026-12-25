@@ -1,0 +1,15 @@
+{
+  "name": "Student of Elements",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature has flying, flip it.",
+  "flip": {
+    "name": "Tobita, Master of Winds",
+    "type": "Legendary Creature — Human Wizard",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "Creatures you control have flying."
+  }
+}
