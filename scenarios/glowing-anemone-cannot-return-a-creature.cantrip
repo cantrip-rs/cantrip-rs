@@ -1,0 +1,39 @@
+# Glowing Anemone (CR 115.1): "may return target land". Bot2's Memnite is not a land, so it is not offered; only Bot2's Island is a target
+# Bot1 may choose, and Bot1 accepts. Bot2 keeps its Memnite.
+[Bot1 Deck]
+Glowing Anemone
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glowing Anemone.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Count = 1
+Stack.Count = 0
