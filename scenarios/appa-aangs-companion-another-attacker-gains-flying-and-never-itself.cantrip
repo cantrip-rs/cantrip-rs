@@ -1,0 +1,74 @@
+# Appa, Aang's Companion (Flying, 2/4): "Whenever Appa attacks, another target attacking creature without flying gains flying
+# until end of turn." Bot1's Radjan Spirit takes away Appa's flying on turn seven, so Appa is an attacking creature without flying,
+# and "another" must still refuse it as its own target. Bot2's Grizzly Bears is refused (not attacking). Bot1's Grizzly Bears
+# and Llanowar Elves are legal, and Bot1 chooses the Bears, which flies that turn; the Elves keep no flying. On turn nine it has
+# no flying.
+# Bot2's Bears could block the Elves, but not the flying Bears.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Appa, Aang's Companion
+Radjan Spirit
+Forest
+Llanowar Elves
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Appa, Aang's Companion.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Radjan Spirit.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Appa, Aang's Companion.Keywords = Flying
+Bot1.Battlefield.Radjan Spirit.Activate(Bot1.Battlefield.Appa, Aang's Companion)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Appa, Aang's Companion.Keywords = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Appa, Aang's Companion > Bot2; Llanowar Elves > Bot2; Bot1.Battlefield.Grizzly Bears > Bot2)
+! Bot1.Target(Appa, Aang's Companion)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Grizzly Bears)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 15
