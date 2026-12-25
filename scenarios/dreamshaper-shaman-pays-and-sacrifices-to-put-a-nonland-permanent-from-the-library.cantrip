@@ -1,0 +1,59 @@
+# Dreamshaper Shaman (CR 118.12, 701.20): at the beginning of Bot1's end step on turn 5 Bot1 pays {2}{R} and sacrifices Mox
+# Emerald. Mountain, a land, can't be sacrificed for it. Forest, Lightning Bolt and Llanowar Elves are then revealed: the land
+# and the instant are passed over and put on the bottom, and the Elves enter.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mountain
+Dreamshaper Shaman
+Island
+Island
+Forest
+Lightning Bolt
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dreamshaper Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.End]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+! Bot1.Choose(Mountain)
+Bot1.Choose(Mox Emerald)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Mox Emerald = (absent)
+Bot1.Battlefield.Forest = (absent)
+Bot1.Graveyard = Mox Emerald
+Bot1.Library.Count = 14
+Bot1.Library.Top = Island
+Bot1.Battlefield.Dreamshaper Shaman.Power = 5
