@@ -1,0 +1,35 @@
+# Skyshroud Ranger, "Activate only as a sorcery": on turn 4 (Bot2's turn) the untapped Ranger, which Bot1 has controlled since
+# turn 1, cannot be activated, so the Plains stays in hand. On turn 5, Bot1's own main phase, the same activation puts the
+# Plains onto the battlefield, untapped.
+
+[Bot1 Deck]
+Forest
+Skyshroud Ranger
+Plains
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Skyshroud Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Skyshroud Ranger.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Skyshroud Ranger.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Bot1.Battlefield.Plains.Tapped = false
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Skyshroud Ranger.Tapped = true
+Bot1.Battlefield.Plains.Tapped = false

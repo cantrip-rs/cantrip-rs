@@ -1,0 +1,8 @@
+{
+  "name": "Skyshroud Ranger",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Ranger",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: You may put a land card from your hand onto the battlefield. Activate only as a sorcery."
+}
