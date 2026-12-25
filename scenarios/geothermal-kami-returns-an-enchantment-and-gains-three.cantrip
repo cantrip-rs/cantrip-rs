@@ -1,0 +1,41 @@
+# Geothermal Kami {3}{G}: "you may return an enchantment you control to its owner's hand. If you do, you gain 3 life". Two enchantments, a
+# Mox and Bot2's Burgeoning are refused; one of Bot1's two Burgeonings returns and Bot1 gains 3, not 6 (CR 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Burgeoning
+Burgeoning
+Geothermal Kami
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Burgeoning
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Burgeoning.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Burgeoning.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Burgeoning.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Geothermal Kami.Cast
+! Bot1.Choose(Bot1.Battlefield.Burgeoning#1; Bot1.Battlefield.Burgeoning#2)
+! Bot1.Choose(Bot1.Battlefield.Mox Emerald)
+! Bot1.Choose(Bot2.Battlefield.Burgeoning)
+Bot1.Choose(Bot1.Battlefield.Burgeoning#1)
+? Bot1.Life = 23
+
+[Expect]
+Bot1.Battlefield = Burgeoning; Geothermal Kami; Mox Emerald
+Bot2.Battlefield = Burgeoning; Mox Emerald

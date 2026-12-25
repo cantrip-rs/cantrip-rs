@@ -1,0 +1,27 @@
+# "You may return an enchantment ... If you do, you gain 3 life": Bot1 returns none, keeps its Burgeoning and gains no life (CR 603.5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Burgeoning
+Geothermal Kami
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Burgeoning.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Geothermal Kami.Cast
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Burgeoning; Geothermal Kami; Mox Emerald

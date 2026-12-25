@@ -1,0 +1,8 @@
+{
+  "name": "Geothermal Kami",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Spirit",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may return an enchantment you control to its owner's hand. If you do, you gain 3 life."
+}
