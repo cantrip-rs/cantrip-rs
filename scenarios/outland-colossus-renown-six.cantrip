@@ -1,0 +1,42 @@
+# Outland Colossus (6/6, renown 6): cast on turn 1 with Black Lotus (three green), Mox Emerald and Forest (5 mana: {3}{G}{G}).
+# On turn 3 it hits Bot2 for 6: it becomes renowned with six +1/+1 counters (12/12). On turn 5 it hits for 12 and no counters are added.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Outland Colossus
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Outland Colossus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Outland Colossus > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 14
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Outland Colossus.Renowned = true
+? Bot1.Battlefield.Outland Colossus.Counters.PlusOnePlusOne = 6
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Outland Colossus > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 2
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 2
+Bot1.Battlefield.Outland Colossus.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Outland Colossus.Power = 12
+Bot1.Battlefield.Outland Colossus.Toughness = 12
