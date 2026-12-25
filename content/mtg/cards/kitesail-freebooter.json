@@ -1,0 +1,11 @@
+{
+  "name": "Kitesail Freebooter",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Pirate",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, target opponent reveals their hand. You choose a noncreature, nonland card from it. Exile that card until this creature leaves the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}
