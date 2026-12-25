@@ -48,6 +48,14 @@ pub fn each_creature_blocking_this_gets<const P: i32, const T: i32>(g: &mut dyn 
     Ok(())
 }
 
+/// "[A creature] deals `n` damage to each creature blocking it" (CR 120.2, 120.3): one damage event from `creature` to every creature
+/// blocking it as the effect is carried out, or that was blocking it as it last existed if it has left the battlefield
+/// (CR 608.2h). Battle-Scarred Goblin (1), Fire Juggler (4) and Trailblazer's Torch (2, the equipped creature) print it.
+pub fn damage_each_creature_blocking(g: &mut dyn Game, creature: ObjectId, n: u32) {
+    let hits: Vec<_> = g.creatures_blocking(creature).into_iter().map(|b| (creature, Target::Object(b), n)).collect();
+    g.damage_together(&hits);
+}
+
 /// Count the creatures still blocking the source when the ability resolves (CR 702.23b), not as it triggers.
 fn grow<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let blockers = g.state().blocks.iter().filter(|b| b.attacker == item.object).count();

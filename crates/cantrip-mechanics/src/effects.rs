@@ -1464,7 +1464,7 @@ pub fn destroy_all_artifacts_creatures_and_enchantments(g: &mut dyn Game, _: &St
 }
 
 /// "Destroy all other creatures" (CR 701.8a): every creature on the battlefield except the source of the ability, whoever controls
-/// it, destroyed at once. Amalia Benavides Aguirre and Myojin of Cleansing Fire print it.
+/// it, destroyed at once. Amalia Benavides Aguirre, Myojin of Cleansing Fire and Novablast Wurm print it.
 pub fn destroy_all_other_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let doomed: Vec<ObjectId> = creatures_on_the_battlefield(g).into_iter().filter(|&id| id != item.object).collect();
     g.destroy_all(&doomed);
@@ -5234,11 +5234,18 @@ pub fn damage_each_creature_opponents_control(g: &mut dyn Game, item: &StackItem
 
 /// "[This] deals `n` damage to each creature defending player controls" (CR 508.5, 120.2): one damage event for every creature
 /// controlled by the player `item`'s attacking source attacks as the effect is carried out, all dealt together. Lord of
-/// Shatterskull Pass (6) and Ronin Cliffrider (1) print it.
+/// Shatterskull Pass (6), Ronin Cliffrider (1) and Swathcutter Giant (1) print it.
 pub fn damage_each_creature_defending_player_controls(g: &mut dyn Game, item: &StackItem, n: u32) {
     let Some(defender) = g.defending_player(item.object) else { return };
+    damage_each_creature_that_player_controls(g, item, defender, n);
+}
+
+/// "[This] deals `n` damage to each creature that player controls" (CR 120.2, 608.2h): one damage event for every creature `player`
+/// controls as the effect is carried out, all dealt together by `item`'s source, as it last existed if it has left (CR 113.7a).
+/// Balefire Dragon (that much) and Shockmaw Dragon (1) print it.
+pub fn damage_each_creature_that_player_controls(g: &mut dyn Game, item: &StackItem, player: PlayerId, n: u32) {
     let hits: Vec<(ObjectId, Target, u32)> = g
-        .permanents_of(defender)
+        .permanents_of(player)
         .into_iter()
         .filter(|&id| g.chars(id).is(CardType::Creature))
         .map(|id| (item.object, Target::Object(id), n))

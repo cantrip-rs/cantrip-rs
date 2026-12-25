@@ -624,8 +624,19 @@ fn put_into_graveyard_from_this_turn(q: &dyn Query, owner: PlayerId, zone: Zone)
 /// history, so a creature that has since been removed from combat, or a blocker that has since left, still counts. Glyph of
 /// Doom and Glyph of Reincarnation print it.
 pub fn creatures_blocked_by_this_turn(q: &dyn Query, blocker: ObjectId) -> Vec<ObjectId> {
+    creatures_blocked_in(q, blocker, q.history().select(EventQuery::kind(EventMask::BLOCKS).object(blocker).this_turn()))
+}
+
+/// "Each creature it blocked this combat" (CR 506.1, 509.1g): `creatures_blocked_by_this_turn`, but of this combat phase's blocks
+/// alone (`this_combat`), so what `blocker` blocked in an earlier combat phase of the turn is left out. Cathedral Membrane prints it.
+pub fn creatures_blocked_by_this_combat(q: &dyn Query, blocker: ObjectId) -> Vec<ObjectId> {
+    creatures_blocked_in(q, blocker, this_combat(q).iter())
+}
+
+/// The creatures `records` say `blocker` blocked, for the two functions above.
+fn creatures_blocked_in<'a>(q: &dyn Query, blocker: ObjectId, records: impl Iterator<Item = &'a Record>) -> Vec<ObjectId> {
     let mut blocked: Vec<ObjectId> = Vec::new();
-    for record in q.history().select(EventQuery::kind(EventMask::BLOCKS).object(blocker).this_turn()) {
+    for record in records {
         if let Event::Blocks { blocker: b, attacker, .. } = record.event {
             if b == blocker && !blocked.contains(&attacker) {
                 blocked.push(attacker);

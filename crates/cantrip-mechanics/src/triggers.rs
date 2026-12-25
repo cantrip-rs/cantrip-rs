@@ -3011,6 +3011,15 @@ pub fn creature_dealt_damage_by_this_dies(q: &dyn Query, me: &Asker, event: &Eve
     None
 }
 
+/// "When this creature dies during combat" (CR 506.1, 700.4): `this_dies`, in any step of a combat phase, whatever put it into the
+/// graveyard. Cathedral Membrane and Mongrel Pack print it.
+pub fn this_dies_during_combat(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    if !crate::combat::during_combat(q) {
+        return None;
+    }
+    this_dies(q, source, event)
+}
+
 /// The creature `source` was attached to when it died: "When enchanted creature dies" / "Whenever equipped creature dies"
 /// (CR 700.4, 603.6c, 603.10a), judged on the board as it was before the event (CR 704.5n has unattached it from the
 /// corpse by the time anything downstream asks), a creature as it last was there. Returns the old object and the card it
