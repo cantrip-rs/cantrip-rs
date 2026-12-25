@@ -1,0 +1,42 @@
+# Horn of Valhalla has an Adventure but is an artifact spell, no creature spell: Garenbrig Squire does not trigger as Bot1 casts it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Garenbrig Squire
+Horn of Valhalla
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Garenbrig Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Horn of Valhalla.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Garenbrig Squire.Power = 2
+? Bot1.Battlefield.Garenbrig Squire.Toughness = 2
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Garenbrig Squire.Power = 2
+Bot1.Battlefield.Garenbrig Squire.Toughness = 2
+Bot1.Battlefield.Horn of Valhalla.Tapped = false
