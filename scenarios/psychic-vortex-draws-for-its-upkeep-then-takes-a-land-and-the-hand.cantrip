@@ -1,0 +1,57 @@
+# Psychic Vortex: in Bot1's end step they sacrifice a land and discard their hand; Bot2's end step triggers nothing. Its
+# upkeep is drawing a card for each age counter; on T3, with no land, the hand is discarded still.
+
+[Bot1 Deck]
+Psychic Vortex
+Gleemox x4
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Psychic Vortex.Cast
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island = (absent)
+? Bot1.Hand.Count = 0
+? Bot1.Graveyard.Count = 2
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 1
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 2
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+? Bot1.Graveyard.Count = 4
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 2
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard.Psychic Vortex.Colors.Count = 1
+Bot1.Hand.Count = 0

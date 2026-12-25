@@ -1,0 +1,31 @@
+# With no card in their library Bot1 may still choose to draw one for Psychic Vortex's upkeep (CR 121.3): the cost is paid, and
+# Bot1 loses the game for it (CR 704.5b).
+
+[Bot1 Deck]
+Psychic Vortex
+Gleemox x4
+Island
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Psychic Vortex.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 0
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Psychic Vortex.Counters.Age = 1
+Result = Bot2 won
