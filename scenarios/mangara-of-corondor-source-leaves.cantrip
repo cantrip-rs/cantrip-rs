@@ -1,0 +1,44 @@
+# If Mangara dies in response, its ability still exiles the target: the exile is of the ability's target and this permanent is already gone (CR 113.7a, 400.7, 608.2b).
+[Bot1 Deck]
+Mangara of Corondor
+Mox Ruby
+Mox Pearl
+Plains
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mangara of Corondor.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mangara of Corondor.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mangara of Corondor)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile.Count = 1
+[Expect]
+Exile = Grizzly Bears
+Bot1.Graveyard = Mangara of Corondor
