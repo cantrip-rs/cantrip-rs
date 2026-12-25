@@ -1,0 +1,15 @@
+{
+  "name": "Orochi Eggwatcher",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Snake Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{G}, {T}: Create a 1/1 green Snake creature token. If you control ten or more creatures, flip this creature.",
+  "flip": {
+    "name": "Shidako, Broodmistress",
+    "type": "Legendary Creature — Snake Shaman",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "{G}, Sacrifice a creature: Target creature gets +3/+3 until end of turn."
+  }
+}

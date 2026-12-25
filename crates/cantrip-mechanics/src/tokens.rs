@@ -476,7 +476,7 @@ pub static SNAKE_DEATHTOUCH: CardDef = CardDef {
     ..token!(Snake)
 };
 
-/// The 1/1 green Snake creature token (CR 111.1). Cobra Trap and Snake Basket make it; the card files list it in their `EXTRA`.
+/// The 1/1 green Snake creature token (CR 111.1). Cobra Trap, Snake Basket and Orochi Eggwatcher make it; the card files list it in their `EXTRA`.
 pub static SNAKE_1_1: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),
     types: TypeSet::of(&[CardType::Creature]),
