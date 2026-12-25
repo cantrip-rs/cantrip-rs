@@ -1,0 +1,8 @@
+{
+  "name": "Valor Singer",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Tiefling Bard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Combat Inspiration — At the beginning of combat on your turn, target creature you control gets +1/+0 until end of turn."
+}
