@@ -1,0 +1,41 @@
+# Venser, Shaper Savant {2}{U}{U} (CR 400.3): the target is any permanent, including one its controller controls. Bot1 targets its own
+# Memnite, which returns to Bot1's hand and leaves Bot2's Memnite where it was.
+
+[Bot1 Deck]
+Venser, Shaper Savant
+Memnite
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Venser, Shaper Savant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Power = 1
+Stack.Count = 0
