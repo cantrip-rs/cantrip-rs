@@ -37,19 +37,13 @@ fn you_cast_a_legendary_spell(q: &dyn Query, me: &Asker, event: &Event) -> Optio
     }
 }
 
-/// "Exile the top two cards of your library. You may play them this turn." (CR 608.2c): the library helper exiles and grants the play.
-fn exile_two_you_may_play_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    library::exile_top_play_this_turn(g, item.controller, 2);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         class::level_two("{R}{G}", "{R}{G}: Level 2"),
         class::level_three("{3}{R}{G}", "{3}{R}{G}: Level 3"),
         triggered(
             when_asked(EventMask::SPELL_CAST, you_cast_a_legendary_spell),
-            exile_two_you_may_play_this_turn,
+            library::exile_top_two_play_this_turn,
             "Whenever you cast a legendary spell, exile the top two cards of your library. You may play them this turn.",
         )
         .only_if(class::level_at_least::<3>),

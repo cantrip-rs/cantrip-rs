@@ -13,10 +13,7 @@ pub static CARD: CardDef = CardDef {
     // 514.2): both cards leave together, and each that reached exile may be played until the cleanup step of this turn.
     abilities: &[triggered(
         YOUR_UPKEEP,
-        |g: &mut dyn Game, item: &StackItem| {
-            library::exile_top_play_this_turn(g, item.controller, 2);
-            Ok(())
-        },
+        library::exile_top_two_play_this_turn,
         "At the beginning of your upkeep, exile the top two cards of your library. You may play those cards this turn.",
     )],
     skip_steps: &[SkipStep { applies: skip_draw, step: Step::Draw }],
