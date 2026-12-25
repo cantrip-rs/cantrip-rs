@@ -1,0 +1,64 @@
+# Anurid Swarmsnapper has Reach, so it can block Armored Pegasus (1/2, Flying) with no ability. Bot2 casts the Pegasus on turn 4 and
+# attacks with it on turn 6. The Swarmsnapper blocks and takes 1 damage; the player takes none (life stays at 20).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Anurid Swarmsnapper
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Plains
+Plains
+Armored Pegasus
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Anurid Swarmsnapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Armored Pegasus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Armored Pegasus > Bot1)
+Bot1.Block(Anurid Swarmsnapper > Armored Pegasus)
+[T6 Bot2.Main2]
+? Bot1.Battlefield.Anurid Swarmsnapper.Damage = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20

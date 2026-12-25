@@ -1,0 +1,42 @@
+# Anurid Swarmsnapper: "{1}{G}: This creature can block an additional creature this turn." On Bot1's turn 3 the first Forest is tapped
+# in upkeep. The second Forest (played this turn) is tapped for {G}, so the pool holds one mana. The {1}{G} ability is refused (one
+# mana short) and {G} stays in the pool. The Swarmsnapper keeps its 4 toughness.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Anurid Swarmsnapper
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Anurid Swarmsnapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Anurid Swarmsnapper.Activate(Mana: short)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Anurid Swarmsnapper.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Anurid Swarmsnapper.Toughness = 4
+Bot1.Mana =
