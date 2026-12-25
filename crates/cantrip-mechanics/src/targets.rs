@@ -1464,6 +1464,11 @@ pub fn artifact_or_creature_filter(q: &dyn Query, _: &Asker, t: Target) -> bool 
         c.is(CardType::Artifact) || c.is(CardType::Creature)
     })
 }
+/// "Other target artifact or creature" as a filter (CR 115.1, 109.5): an artifact or creature on the battlefield, whoever controls it,
+/// but the ability's own source. Metalhead and Pizza Face, Gastromancer print "up to one", Repulsor Bots "up to two".
+pub fn other_artifact_or_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    t != Target::Object(asker.source) && artifact_or_creature_filter(q, asker, t)
+}
 /// "Target nontoken artifact or creature" as a filter (CR 115.1, 111.1): a permanent that is an artifact or a creature and is a
 /// card, not a token, for a slot that is "up to one" of them. The Mighty Thor, Jane Foster and The Measure of a Man print it.
 pub fn nontoken_artifact_or_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
