@@ -2,7 +2,8 @@
 //! that: a channel ability's "Discard this card" (Boseiju, Who Endures) is a discard from the hand, not a cycle. The core
 //! announces a cycle as `Event::Cycled` in the discard's batch, right after its `Discarded`, naming the card where the
 //! discard put it (CR 400.7), so "when you cycle this card" triggers from that zone (CR 702.29c). Test-only cards: one with
-//! a cycling ability (`ActivatedDef::cycling`), one with a channel-style ability of the same cost.
+//! a cycling ability (`ActivatedDef::cycling`), one with a channel-style ability of the same cost, one with a cycling cost that
+//! can't be paid, and a permanent that lets {0} be paid rather than any activation cost.
 
 use crate::{Game, Setup};
 use cantrip_api::*;
@@ -25,6 +26,21 @@ static CHANNELER: CardDef = CardDef {
     abilities: &[ability(DISCARD_THIS, nothing, "Channel \u{2014} Discard this card: Nothing happens.").from(ZoneKind::Hand)],
     ..CardDef::BLANK
 };
+static DEAR_CYCLER: CardDef = CardDef {
+    name: "Cycled Test Dear Cycler",
+    types: TypeSet::of(&[CardType::Sorcery]),
+    abilities: &[ability(cantrip_mechanics::cycling::cost(cost("{9}{U}").mana).and(life(3)), nothing, "Cycling\u{2014}{9}{U}, Pay 3 life.").from(ZoneKind::Hand).cycling()],
+    ..CardDef::BLANK
+};
+fn for_nothing(_: &dyn Query, asker: &Asker, activator: PlayerId, _: ObjectId, _: &ActivatedDef) -> Option<ManaCost> {
+    (activator == asker.controller).then_some(ManaCost::ZERO)
+}
+static FREE: CardDef = CardDef {
+    name: "Cycled Test Free",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    ability_alternatives: &[for_nothing],
+    ..CardDef::BLANK
+};
 static LAND: CardDef = CardDef {
     name: "Cycled Test Land",
     has_cost: false,
@@ -34,7 +50,7 @@ static LAND: CardDef = CardDef {
 
 /// A game at your first main phase with `def` in your hand, and that card.
 fn game(def: &'static CardDef) -> (Game, ObjectId) {
-    let table = Box::leak(Box::new(CardTable::new([&CYCLER, &CHANNELER, &LAND])));
+    let table = Box::leak(Box::new(CardTable::new([&CYCLER, &CHANNELER, &DEAR_CYCLER, &FREE, &LAND])));
     let filler = table.id_of(&LAND);
     let mut game = Game::new(table, &Setup { decks: vec![vec![filler; 30], vec![filler; 30]], ..Default::default() });
     let card = game.state.push_obj(Obj::new(table.id_of(def), YOU, Zone::hand(YOU)));
@@ -89,4 +105,23 @@ fn a_discard_this_card_cost_of_no_cycling_ability_is_no_cycle() {
     let events = activate(&mut g, card);
     assert!(events.iter().any(|e| matches!(e, Event::Discarded { .. })), "the card is discarded: {events:?}");
     assert!(!events.iter().any(|e| matches!(e, Event::Cycled { .. })), "a channel cost is not cycling (CR 702.29c): {events:?}");
+}
+
+/// "You may pay {0} rather than pay the cycling cost": the cost paid instead of mana and life leaves "Discard this card", which is
+/// no part of the cycling cost (CR 702.29a, 118.9), so the card is cycled still (CR 702.29c).
+#[test]
+fn an_alternative_to_a_cycling_cost_still_cycles_the_card() {
+    let (mut g, card) = game(&DEAR_CYCLER);
+    let free = g.state.push_obj(Obj::new(g.cards.id_of(&FREE), YOU, Zone::BATTLEFIELD));
+    g.state.zone_push(Zone::BATTLEFIELD, free);
+    g.state.see_statics();
+    // The options were offered before the permanent was there: another round of priority offers them anew.
+    let grant = Grant::new(free, AbilityRef::ability_alternative(g.cards.id_of(&FREE), 0));
+    let ability = g.chars(card).abilities().next().expect("the cycling ability");
+    let AbilityDef::Activated(def) = g.cards.ability(ability) else { panic!("an activated ability") };
+    let (mana, rest) = crate::activate::activation_cost(&g, YOU, card, def, Some(grant)).expect("the alternative applies");
+    assert!(mana.is_zero(), "{mana}");
+    assert!(rest.discards_self() && rest.life() == 0, "the discard is left, the life is not");
+    let (whole, _) = crate::activate::activation_cost(&g, YOU, card, def, None).expect("its own cost");
+    assert_eq!(whole, cost("{9}{U}").mana);
 }

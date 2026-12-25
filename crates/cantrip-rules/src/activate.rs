@@ -157,12 +157,13 @@ pub(crate) fn activation_total_waits(def: &ActivatedDef, base: ManaCost, paid_by
 
 /// The cost an activation of `def` on `source` starts from (CR 602.2b), as `activate` pays it: the ability's own activation
 /// cost - its mana, and the whole of it - or, for the alternative cost another permanent lets be paid rather than it
-/// (`paid_by`, CR 118.9), that alternative's mana and nothing else. None where that permanent no longer offers one.
+/// (`paid_by`, CR 118.9), that alternative's mana and nothing else but a cycled card's discard (CR 702.29a,
+/// `Cost::beside_an_alternative`). None where that permanent no longer offers one.
 #[inline]
 pub(crate) fn activation_cost(q: &dyn Query, player: PlayerId, source: ObjectId, def: &ActivatedDef, paid_by: Option<Grant>) -> Option<(ManaCost, Cost)> {
     match paid_by {
         None => Some((def.cost.mana, def.cost)),
-        Some(g) => static_rules::named_activation_alternative(q, g, player, source, def).map(|alternative| (alternative, Cost::NONE)),
+        Some(g) => static_rules::named_activation_alternative(q, g, player, source, def).map(|alternative| (alternative, Cost::beside_an_alternative(def))),
     }
 }
 
@@ -586,7 +587,8 @@ fn activate_worded(
     // The activation cost: the ability's own, its mana and the whole of it. CR 118.9, 602.2b: a static ability may let the
     // player pay another cost rather than the ability's activation cost - an activated ability's analog of a mana cost (CR
     // 602.2b) - so rather than all of it, its parts other than mana and any choice among ways of paying it with them: Forge
-    // Anew's {0} rather than Dissection Tools' "Sacrifice a creature". The option it was offered as names which
+    // Anew's {0} rather than Dissection Tools' "Sacrifice a creature". A cycled card is still discarded: that is no part of
+    // its cycling cost (CR 702.29a). The option it was offered as names which
     // (`ActionOption::paid_by`), and it is paid if it still applies (`activation_cost`, as the menu row reckons it).
     let Some((mut mana, base)) = activation_cost(&*cx, player, source, def, paid_by) else { return Err(Stop::Cancel) };
     // An alternative cost with no {X} leaves an X that can't be 0 nothing to be (CR 107.3a, 118.9).

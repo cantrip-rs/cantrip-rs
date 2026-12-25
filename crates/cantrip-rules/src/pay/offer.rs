@@ -805,7 +805,8 @@ pub(crate) fn imposed_any(cx: &Cx) -> bool {
 
 /// Whether paying an ability's own cost may take a permanent off the battlefield (`takes_a_permanent`): its cost, or one of
 /// the ways of paying it chosen as it is activated. An ability granted by another object is read as its own `ActivatedDef`;
-/// an alternative to its activation cost (`CardDef::ability_alternatives`) is mana alone and takes nothing.
+/// an alternative to its activation cost (`CardDef::ability_alternatives`) is mana, and for a cycled card its
+/// discard, and takes nothing off the battlefield.
 pub(crate) fn activation_takes_a_permanent(def: &ActivatedDef) -> bool {
     takes_a_permanent(&def.cost) || def.cost_choice.iter().any(|way| takes_a_permanent(&way.cost))
 }

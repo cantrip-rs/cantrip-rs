@@ -817,7 +817,9 @@ pub type PayWithGrant = fn(&dyn Query, ObjectId, PlayerId, ObjectId) -> PayWith;
 /// cost they may pay instead for `activator` activating the ability `def` of `permanent`, or none. It is paid rather than
 /// the whole activation cost, its parts other than mana and any choice among ways of paying it (`ActivatedDef::cost_choice`)
 /// included: "You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your
-/// turns" (Forge Anew) leaves Dissection Tools' "Equip—Sacrifice a creature" unpaid. Each one that applies is an
+/// turns" (Forge Anew) leaves Dissection Tools' "Equip—Sacrifice a creature" unpaid. A cycling cost is the [cost] of "Cycling
+/// [cost]" alone, which means "[Cost], Discard this card: Draw a card" (CR 702.29a): "You may pay {0} rather than pay the
+/// cycling cost" (Gavi, Nest Warden) still discards the card (`Cost::beside_an_alternative`). Each one that applies is an
 /// activation of its own (`ActionOption::paid_by`).
 pub type AbilityAlternative = fn(&dyn Query, &Asker, PlayerId, ObjectId, &ActivatedDef) -> Option<ManaCost>;
 
@@ -1112,6 +1114,17 @@ impl Cost {
     /// Whether a part discards the cost's source: "Discard this card" (CR 701.9a), cycling's included.
     pub const fn discards_self(&self) -> bool {
         self.parts.any_from(crate::pay::What::Source, crate::pay::Act::Remove, crate::pay::Zones::HAND, crate::pay::Zones::GRAVEYARD)
+    }
+
+    /// What is still paid of this activation cost, `def`'s, beside a cost of mana paid rather than it (CR 118.9,
+    /// `CardDef::ability_alternatives`): nothing, but of a cycling ability its "Discard this card", which is no part of the
+    /// cycling cost (CR 702.29a: "Cycling [cost]" means "[Cost], Discard this card: Draw a card").
+    pub fn beside_an_alternative(def: &ActivatedDef) -> Cost {
+        if !def.cycling {
+            return Cost::NONE;
+        }
+        let discards_this = |p: &crate::pay::PayPart| p.rule.does.is_from(crate::pay::What::Source, crate::pay::Act::Remove, crate::pay::Zones::HAND, crate::pay::Zones::GRAVEYARD);
+        Cost { parts: def.cost.parts.retain(discards_this), ..Cost::NONE }
     }
 
     /// Whether a part exiles the cost's source: "Exile this card" (`pay::source::EXILE`).
@@ -4971,7 +4984,7 @@ pub struct CardDef {
     /// on the battlefield.
     pub grants_pay_with: &'static [PayWithGrant],
     /// Its static abilities that let a player pay a cost of mana rather than an activated ability's activation cost (CR
-    /// 118.9, 602.2b), while it is on the battlefield.
+    /// 118.9, 602.2b), or its cycling cost (CR 702.29a), while it is on the battlefield.
     pub ability_alternatives: &'static [AbilityAlternative],
     /// Ways it gives cards in graveyards to be cast, while it is on the battlefield (CR 604, 118.9).
     pub granted_ways: &'static [GrantedWay],
