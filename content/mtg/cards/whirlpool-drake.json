@@ -1,0 +1,11 @@
+{
+  "name": "Whirlpool Drake",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Drake",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, shuffle the cards from your hand into your library, then draw that many cards.\nWhen this creature dies, shuffle the cards from your hand into your library, then draw that many cards.",
+  "keywords": [
+    "Flying"
+  ]
+}
