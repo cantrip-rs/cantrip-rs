@@ -1,0 +1,42 @@
+# Surging Might gives the creature it enchants +2/+2. Cast at Bot1's Ornithopter, its ripple 4 (CR 702.60a) finds another, cast for free as an
+# Aura spell with its own target (CR 303.4a), Bot2's Memnite; a Mox is no creature and can't be chosen. A third, fifth from
+# the top, is not among the four revealed, so it is the card drawn on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Ornithopter
+Surging Might
+Forest x7
+Surging Might x2
+Forest x8
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Surging Might.Cast(Bot1.Battlefield.Mox Emerald)
+Bot1.Hand.Surging Might.Cast(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Accept
+Bot1.Choose(Surging Might)
+! Bot1.Target(Bot1.Battlefield.Mox Emerald)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Count = 4
+Bot1.Hand = Forest; Forest; Forest; Forest; Surging Might
