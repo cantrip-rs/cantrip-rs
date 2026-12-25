@@ -1,0 +1,6 @@
+{
+  "name": "Uncaged Fury",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +1/+1 and gains double strike until end of turn."
+}
