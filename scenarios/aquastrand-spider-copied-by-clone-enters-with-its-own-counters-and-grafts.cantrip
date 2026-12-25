@@ -1,0 +1,56 @@
+# Clone copies Aquastrand Spider's graft 2 (CR 707.2, 707.5): it enters with two +1/+1 counters, and the original's
+# graft triggers for it. Then Ornithopter triggers both, and Bot1 moves one counter from each: Ornithopter is 2/4, the
+# Spiders 1/1.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Aquastrand Spider
+Black Lotus
+Mox Sapphire
+Clone
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Aquastrand Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+? Bot1.Battlefield.Aquastrand Spider#2.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Aquastrand Spider; Aquastrand Spider)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Aquastrand Spider#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Aquastrand Spider#2.Counters.PlusOnePlusOne = 1

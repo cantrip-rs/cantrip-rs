@@ -1,0 +1,61 @@
+# A -1/-1 counter and a +1/+1 counter on the same permanent are removed together (CR 704.5q). Bot2's Contagion Clasp
+# puts a -1/-1 counter on Aquastrand Spider, which keeps one of its two +1/+1 counters. The last still moves to
+# Ornithopter on turn 3, and the Spider dies. The Clasp, no creature, does not trigger graft.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Aquastrand Spider
+Memnite
+Ornithopter
+Island x15
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Contagion Clasp
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Aquastrand Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Contagion Clasp.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Aquastrand Spider)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Aquastrand Spider.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Aquastrand Spider.Counters.MinusOneMinusOne = (absent)
+? Bot1.Battlefield.Aquastrand Spider.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Aquastrand Spider
