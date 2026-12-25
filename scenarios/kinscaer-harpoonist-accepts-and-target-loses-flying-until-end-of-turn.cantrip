@@ -1,0 +1,44 @@
+# Kinscaer Harpoonist (2/2 flying): "Whenever this creature attacks, you may have target creature lose flying until end of turn" (CR 603.1,
+# 608.2d, 611.2a). Turn 1: the Harpoonist ({3}{U}) is cast with four Moxen. Turn 3: it attacks alone. Bot2 has no creature, so the only
+# legal target is the Harpoonist itself and it is chosen without a prompt (CR 115.1). Bot1 accepts the "may", so it loses flying until
+# end of turn and still deals 2 (Bot2 18). On turn 5 flying is back, since the effect ended with turn 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Kinscaer Harpoonist
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kinscaer Harpoonist.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Kinscaer Harpoonist > Bot2)
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Kinscaer Harpoonist.Keywords = (absent)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Kinscaer Harpoonist.Keywords = Flying
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Kinscaer Harpoonist.Keywords = Flying

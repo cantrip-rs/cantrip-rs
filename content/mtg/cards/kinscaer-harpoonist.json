@@ -1,0 +1,11 @@
+{
+  "name": "Kinscaer Harpoonist",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Kithkin Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature attacks, you may have target creature lose flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
