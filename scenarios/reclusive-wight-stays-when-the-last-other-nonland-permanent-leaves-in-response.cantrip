@@ -1,0 +1,32 @@
+# Reclusive Wight's "if" is asked again as the trigger resolves (CR 603.4). At Bot1's upkeep it still controls a second Black Lotus,
+# so the Wight triggers; in response Bot1 sacrifices the Lotus for mana, the "if" is false on resolution, and the Wight stays.
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Reclusive Wight
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Reclusive Wight.Cast
+? Bot1.Mana =
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Swamp; Reclusive Wight
+Bot1.Graveyard = Black Lotus; Black Lotus

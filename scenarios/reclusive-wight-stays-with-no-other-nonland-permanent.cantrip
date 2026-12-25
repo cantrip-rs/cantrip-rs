@@ -1,0 +1,28 @@
+# Reclusive Wight cast with Swamp and Black Lotus (exactly {3}{B}; Black Lotus is sacrificed for mana). Bot1 then controls no
+# nonland permanent but the Wight, and its Swamp is a land, which does not count. At Bot1's upkeep the intervening "if" is false,
+# so the Wight stays (CR 603.4, 109.5).
+[Bot1 Deck]
+Swamp
+Black Lotus
+Reclusive Wight
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Reclusive Wight.Cast
+? Bot1.Mana =
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Reclusive Wight.Power = 4
+Bot1.Battlefield.Swamp.Types = Land
