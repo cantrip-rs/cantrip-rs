@@ -1,0 +1,52 @@
+# Deliver Unto Evil with three players: "an opponent chooses two of them" (CR 608.2d). Bot1 names Bot3, who makes the choice: Bot3 keeps Memnite
+# and Sol Ring in the graveyard and the Black Lotus goes to hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Lotus Petal
+Thought Scour
+Deliver Unto Evil
+Island x3
+Memnite
+Sol Ring
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deliver Unto Evil.Cast
+Bot1.Target(Bot1.Graveyard.Black Lotus; Bot1.Graveyard.Memnite; Bot1.Graveyard.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Memnite; Sol Ring)
+
+[Expect]
+Stack.Count = 0
+Exile = Deliver Unto Evil
+Bot1.Hand = Island; Island; Island; Island; Black Lotus
+Bot1.Graveyard = Thought Scour; Sol Ring; Memnite

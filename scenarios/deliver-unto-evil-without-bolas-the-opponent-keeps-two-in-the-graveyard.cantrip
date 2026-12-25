@@ -1,0 +1,45 @@
+# Deliver Unto Evil with three targets and no Bolas planeswalker: "an opponent chooses two of them. Leave the chosen cards in your
+# graveyard and put the rest into your hand" (CR 608.2c, 608.2d). Bot1 gets Black Lotus (RRR for Shock and Lightning Bolt, which go to
+# the graveyard), then targets Lotus, Shock and Bolt. Bot2 keeps Shock and Lightning Bolt in the graveyard; Lotus returns to hand. Deliver
+# is exiled. Bot2 takes 5 (20 to 15).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Shock
+Lightning Bolt
+Deliver Unto Evil
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deliver Unto Evil.Cast
+Bot1.Target(Bot1.Graveyard.Black Lotus; Bot1.Graveyard.Shock; Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock; Lightning Bolt)
+
+[Expect]
+Stack.Count = 0
+Exile = Deliver Unto Evil
+Bot1.Hand = Black Lotus
+Bot1.Graveyard = Lightning Bolt; Shock
+Bot2.Life = 15

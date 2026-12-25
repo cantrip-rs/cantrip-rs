@@ -1,0 +1,50 @@
+# Deliver Unto Evil with all its targets illegal does not resolve (CR 608.2b, the ruling): Tormod's Crypt exiles Bot1's graveyard in response, and
+# the spell goes to the graveyard instead of exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Lotus Petal
+Thought Scour
+Deliver Unto Evil
+Tormod's Crypt
+Island
+Memnite
+Sol Ring
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deliver Unto Evil.Cast
+Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Sol Ring)
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 5
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 5
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Deliver Unto Evil

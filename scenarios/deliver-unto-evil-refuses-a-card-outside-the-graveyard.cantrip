@@ -1,0 +1,29 @@
+# Deliver Unto Evil targets "cards in your graveyard": an Island in hand is refused as a target. Black Lotus, sacrificed for {2}{B}, is the
+# only legal target. With one card the opponent "chooses two" of a single card, so it stays in the graveyard and nothing returns to hand.
+
+[Bot1 Deck]
+Black Lotus
+Deliver Unto Evil
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deliver Unto Evil.Cast
+! Bot1.Target(Bot1.Hand.Island)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Deliver Unto Evil
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Count = 5
