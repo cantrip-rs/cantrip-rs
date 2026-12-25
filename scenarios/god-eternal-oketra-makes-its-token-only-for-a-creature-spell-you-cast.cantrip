@@ -1,0 +1,36 @@
+# God-Eternal Oketra: Sol Ring, no creature spell, makes no token; Ornithopter makes one 4/4 Zombie Warrior with vigilance;
+# Bot2's Memnite makes none.
+
+[Bot1 Deck]
+Black Lotus x2
+God-Eternal Oketra
+Sol Ring
+Ornithopter
+Swamp x10
+
+[Bot2 Deck]
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.God-Eternal Oketra.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = God-Eternal Oketra; Sol Ring
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = God-Eternal Oketra; Ornithopter; Sol Ring; Zombie Warrior Token
+Bot1.Battlefield.Zombie Warrior Token.Power = 4
+Bot1.Battlefield.Zombie Warrior Token.Toughness = 4
+Bot1.Battlefield.Zombie Warrior Token.Colors = Black
+Bot1.Battlefield.Zombie Warrior Token.Keywords = Vigilance
+Bot2.Battlefield = Memnite

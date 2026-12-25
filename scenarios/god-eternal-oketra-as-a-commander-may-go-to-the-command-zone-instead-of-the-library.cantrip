@@ -1,0 +1,40 @@
+# God-Eternal Oketra as Bot1's commander: it dies on turn 2, Bot1 leaves it in the graveyard (CR 903.9a) and accepts the
+# ability, and may still put it into the command zone instead of its library (CR 903.9b), which Bot1 does.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+God-Eternal Oketra
+
+[Bot1 Deck]
+Black Lotus x2
+Swamp x13
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Command.God-Eternal Oketra.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.God-Eternal Oketra)
+Bot1.Decline
+Bot1.Accept
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Command = God-Eternal Oketra
+Bot1.Library.Count = 8
+Bot1.Graveyard = Black Lotus; Black Lotus

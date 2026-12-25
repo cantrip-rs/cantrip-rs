@@ -1,0 +1,54 @@
+# God-Eternal Oketra ({3}{W}{W}, 3/6 double strike): "Whenever you cast a creature spell, create a 4/4 black Zombie Warrior creature
+# token with vigilance." Bot1 casts Oketra on turn 5 with Black Lotus (three white) and two Plains, then casts Savannah Lions ({W}, 2/1)
+# with the third Plains. Oketra's trigger makes a 4/4 Zombie Warrior; the Oketra cast itself makes none, because Oketra was not
+# on the battlefield when it was cast.
+
+[Bot1 Deck]
+Black Lotus
+God-Eternal Oketra
+Savannah Lions
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.God-Eternal Oketra.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.God-Eternal Oketra.Power = 3
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.God-Eternal Oketra.Power = 3
+Bot1.Battlefield.God-Eternal Oketra.Toughness = 6
+Bot1.Battlefield.Zombie Warrior Token.Power = 4
+Bot1.Battlefield.Zombie Warrior Token.Toughness = 4
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.God-Eternal Oketra.Keywords = DoubleStrike
+Bot1.Battlefield.Zombie Warrior Token.Colors = Black
