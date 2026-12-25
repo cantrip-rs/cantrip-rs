@@ -1,0 +1,71 @@
+# Sentinel Sarah Lyons (3RW, 4/4 haste): an artifact entering this turn gives her +2/+2. Turn 9 she is cast; turn 11 Thraben Inspector
+# enters (and makes a Clue), so Sarah attacks alone as 6/6 (4 + 2) and Bot2 20 -> 14. Turn 13 no artifact entered, so she is 4/4; she attacks with Memnite, one other
+# creature and too few for her ability, and Bot2 14 -> 9.
+
+[Bot1 Deck]
+Plains
+Sentinel Sarah Lyons
+Plains
+Mountain
+Plains
+Plains
+Thraben Inspector
+Memnite
+Plains x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T8 Bot2.End]
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sentinel Sarah Lyons.Cast
+Bot1.Pass
+[T10 Bot2.End]
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Sentinel Sarah Lyons > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Sentinel Sarah Lyons.Power = 6
+? Bot1.Battlefield.Sentinel Sarah Lyons.Toughness = 6
+[T12 Bot2.End]
+[T13 Bot1.DeclareAttackers]
+Bot1.Attack(Sentinel Sarah Lyons > Bot2; Memnite > Bot2)
+? Stack.Count = 0
+? Bot1.Battlefield.Sentinel Sarah Lyons.Power = 4
+[T14 Bot2.End]
+
+[Expect]
+Bot2.Life = 9
+Bot1.Life = 20
+Bot1.Battlefield.Sentinel Sarah Lyons.Power = 4
