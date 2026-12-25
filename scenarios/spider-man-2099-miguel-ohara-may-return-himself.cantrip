@@ -1,0 +1,33 @@
+# "Return up to one target creature" isn't "another": Spider-Man 2099 is a legal target of his own trigger, a Mox and two targets aren't,
+# and he returns (CR 115.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Ornithopter
+Spider-Man 2099, Miguel O'Hara
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spider-Man 2099, Miguel O'Hara.Cast
+! Bot1.Target(Mox Jet)
+! Bot1.Target(Ornithopter; Spider-Man 2099, Miguel O'Hara)
+Bot1.Target(Spider-Man 2099, Miguel O'Hara)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Spider-Man 2099, Miguel O'Hara.Power = 4
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Ornithopter
