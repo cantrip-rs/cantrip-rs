@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Thirst",
+  "manaCost": "{4}{B}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nAt the beginning of enchanted player's upkeep, this Aura deals damage to that player equal to the number of Curses attached to them."
+}
