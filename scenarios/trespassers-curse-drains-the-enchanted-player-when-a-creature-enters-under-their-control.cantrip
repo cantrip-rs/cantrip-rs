@@ -1,0 +1,49 @@
+# Trespasser's Curse, an Aura that enchants a player (CR 303.4): "Whenever a creature enchanted player controls enters, that player
+# loses 1 life and you gain 1 life." Bot1 enchants Bot2 on turn 1. On turn 2 Bot2, the enchanted player, casts Elvish Mystic: Bot2
+# goes 20 to 19 and Bot1, the Curse's controller, goes 20 to 21. On turn 3 Bot3, not the enchanted player, casts its own Elvish
+# Mystic: nothing happens to anyone's life.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Trespasser's Curse
+Swamp x14
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x13
+
+[Bot3 Deck]
+Forest
+Elvish Mystic
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trespasser's Curse.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot3.Life = 20
+Bot2.Battlefield = Forest; Elvish Mystic
+Bot3.Battlefield = Forest; Elvish Mystic

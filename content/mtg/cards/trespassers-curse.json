@@ -1,0 +1,6 @@
+{
+  "name": "Trespasser's Curse",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nWhenever a creature enchanted player controls enters, that player loses 1 life and you gain 1 life."
+}
