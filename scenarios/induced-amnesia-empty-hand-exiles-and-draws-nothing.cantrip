@@ -1,0 +1,52 @@
+# Induced Amnesia aimed at its own controller when that player's hand is empty: nothing is exiled and no card is drawn, and
+# the enchantment still enters. Bot1's seven cards are six Moxen and the enchantment; the Moxen cost nothing, and three of
+# them pay for the enchantment, so Bot1's hand is empty when its trigger resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet x2
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Induced Amnesia
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Induced Amnesia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+? Bot1.Hand.Count = 0
+? Bot1.Battlefield.Count = 7
+
+[Expect]
+Exile.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Count = 7

@@ -1,0 +1,6 @@
+{
+  "name": "Induced Amnesia",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, target player exiles all cards from their hand face down, then draws that many cards.\nWhen this enchantment is put into a graveyard from the battlefield, return the exiled cards to their owner's hand."
+}
