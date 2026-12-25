@@ -1,0 +1,75 @@
+# Rouse the Mob at three targets, two of them Bot1's and one Bot2's, costs {4}{R}{R}{R} (strive, CR 601.2f): Black Lotus and
+# four Moxen pay it exactly. A Mox is refused as a target. Bot2's Lightning Bolt kills Memnite in response, and the two targets
+# still legal each get +2/+0 and trample (CR 608.2b); Bot2's Memnite, no target, gets nothing. On turn 4 all of it is gone (CR
+# 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Crimson Kobolds
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Rouse the Mob
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rouse the Mob.Cast
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Crimson Kobolds; Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Crimson Kobolds.Power = 2
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 1
+? Bot1.Battlefield.Crimson Kobolds.Keywords = Trample
+? Bot2.Battlefield.Phyrexian Walker.Power = 2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+? Bot2.Battlefield.Phyrexian Walker.Keywords = Trample
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Crimson Kobolds.Power = 0
+Bot1.Battlefield.Crimson Kobolds.Toughness = 1
+Bot1.Battlefield.Crimson Kobolds.Keywords = (absent)
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot2.Battlefield.Phyrexian Walker.Keywords = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Rouse the Mob; Memnite; Black Lotus

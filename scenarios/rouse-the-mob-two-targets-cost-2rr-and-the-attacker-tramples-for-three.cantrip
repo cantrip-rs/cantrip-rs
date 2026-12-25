@@ -1,0 +1,42 @@
+# Rouse the Mob at two targets costs {R} plus {2}{R} (strive, CR 601.2f): four mana with RR. Black Lotus (three red) and one Mountain pay it, nothing left
+# over. Memnite gets +2/+0 and trample until end of turn, so it attacks as a 3/1 and deals all three to Bot2; Ornithopter is 2/2 with trample.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Memnite
+Ornithopter
+Rouse the Mob
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Rouse the Mob.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard = Rouse the Mob; Black Lotus

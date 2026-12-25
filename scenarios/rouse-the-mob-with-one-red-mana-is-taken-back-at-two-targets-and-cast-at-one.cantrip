@@ -1,0 +1,45 @@
+# Rouse the Mob at two targets costs {2}{R}{R} (strive, CR 601.2f). The pool of {B}{B}{B}{R} has enough mana in all but only
+# one red, so the cast is taken back (CR 601.2h, 734.1) with the mana still there; at Memnite alone it costs {R}. Memnite alone
+# gets +2/+0 and trample, and the Ornithopter nothing.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Mox Ruby
+Rouse the Mob
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rouse the Mob.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Cancel
+? Stack.Count = 0
+? Bot1.Mana = {B}{B}{B}{R}
+Bot1.Hand.Rouse the Mob.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Bot1.Mana = {B}{B}{B}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = Trample
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Graveyard = Rouse the Mob; Black Lotus
