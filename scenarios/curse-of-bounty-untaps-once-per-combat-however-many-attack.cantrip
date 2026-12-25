@@ -1,0 +1,66 @@
+# Curse of Bounty enchanting Bot2 (CR 303.4, 506.2): Bot3 attacks Bot2 on turn 6 with Elvish Mystic and Llanowar Elves, after tapping
+# its Mox Emerald and Forest. Both attackers and the Mox are untapped by the one attack trigger on the stack. Bot3's Forest is a land
+# and stays tapped. Bot1's Mox Emerald (nonland) is untapped and its Forest (land) stays tapped, as in the other Bounty scenario. Bot2
+# is not untapped.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Curse of Bounty
+Forest x14
+
+[Bot2 Deck]
+Mox Jet
+Island x19
+
+[Bot3 Deck]
+Mox Emerald
+Forest
+Elvish Mystic
+Llanowar Elves
+Forest x12
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Curse of Bounty.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Battlefield.Forest.Activate
+Bot3.Attack(Elvish Mystic > Bot2; Llanowar Elves > Bot2)
+Bot3.Pass
+? Stack.Count = 1
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Forest.Tapped = true
+Bot2.Battlefield.Mox Jet.Tapped = true
+Bot3.Battlefield.Mox Emerald.Tapped = false
+Bot3.Battlefield.Forest.Tapped = true
+Bot3.Battlefield.Elvish Mystic.Tapped = false
+Bot3.Battlefield.Llanowar Elves.Tapped = false

@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Bounty",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nWhenever enchanted player is attacked, untap all nonland permanents you control. Each opponent attacking that player untaps all nonland permanents they control."
+}
