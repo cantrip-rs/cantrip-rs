@@ -593,7 +593,8 @@ pub fn each_opponent_keeps_one_of_each_type(
 }
 
 /// "Each player chooses [one permanent of each of `kinds`] from among the [`among`] permanents they control, then sacrifices
-/// the rest" (CR 701.21a, 101.4): `each_opponent_keeps_one_of_each_type` for every player. Cataclysmic Gearhulk prints it.
+/// the rest" (CR 701.21a, 101.4): `each_opponent_keeps_one_of_each_type` for every player. Cataclysmic Gearhulk and
+/// Cataclysm print it.
 pub fn each_player_keeps_one_of_each_type(
     g: &mut dyn Game,
     source: ObjectId,
@@ -612,28 +613,65 @@ fn keep_one_of_each_type(
     kinds: &[CardType],
     among: fn(&Chars) -> bool,
 ) -> Result<(), Suspend> {
+    each_keeps(g, players, among, |g, who, theirs| one_of_each_type(g, who, source, kinds, theirs))
+}
+
+/// `chooser`'s choice of one permanent of each of `kinds` from among `permanents`, asked kind by kind in view of all of them,
+/// unless there is no more than one of that kind. A permanent with several of the types may be chosen for several (the
+/// rulings). The chooser is most often the player who controls them; Mythos of Snapdax may have the caster choose for everyone.
+pub fn one_of_each_type(
+    g: &mut dyn Game,
+    chooser: PlayerId,
+    source: ObjectId,
+    kinds: &[CardType],
+    permanents: &[ObjectId],
+) -> Result<Vec<ObjectId>, Suspend> {
+    let mut kept: Vec<ObjectId> = Vec::new();
+    for &kind in kinds {
+        let eligible: Vec<ObjectId> = permanents.iter().copied().filter(|&id| g.chars(id).is(kind)).collect();
+        if eligible.len() <= 1 {
+            kept.extend(eligible);
+            continue;
+        }
+        // Each question names the type it is for: one permanent may be offered under several types.
+        let word = match kind {
+            CardType::Artifact => "artifact",
+            CardType::Battle => "battle",
+            CardType::Creature => "creature",
+            CardType::Enchantment => "enchantment",
+            CardType::Land => "land",
+            CardType::Planeswalker => "planeswalker",
+            _ => "permanent",
+        };
+        kept.extend(choose::cards_from_kind(g, chooser, source, Purpose::Keep, word, permanents.to_vec(), eligible, 1, false)?);
+    }
+    Ok(kept)
+}
+
+/// "Each player chooses [some] from among the [`among`] permanents they control, then sacrifices the rest" (CR 701.21a, 101.4):
+/// for each player in turn order from the active player, `keep` is given their `among` permanents and returns the ones kept;
+/// what no one kept is sacrificed, all of it together, after every player has chosen. Razia's Purification (three permanents),
+/// Global Ruin (a land of each basic land type), Stick Together (a party) and Mythos of Snapdax print it.
+pub fn each_player_keeps(
+    g: &mut dyn Game,
+    among: fn(&Chars) -> bool,
+    keep: impl FnMut(&mut dyn Game, PlayerId, &[ObjectId]) -> Result<Vec<ObjectId>, Suspend>,
+) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    each_keeps(g, &players, among, keep)
+}
+
+/// `each_player_keeps` for `players` in the order given.
+fn each_keeps(
+    g: &mut dyn Game,
+    players: &[PlayerId],
+    among: fn(&Chars) -> bool,
+    mut keep: impl FnMut(&mut dyn Game, PlayerId, &[ObjectId]) -> Result<Vec<ObjectId>, Suspend>,
+) -> Result<(), Suspend> {
     let mut doomed = Vec::new();
     players::each_in_turn(g, players, |g, who| {
         let theirs: Vec<ObjectId> = g.permanents_of(who).into_iter().filter(|&id| among(&g.chars(id))).collect();
-        let mut kept: Vec<ObjectId> = Vec::new();
-        for &kind in kinds {
-            let eligible: Vec<ObjectId> = theirs.iter().copied().filter(|&id| g.chars(id).is(kind)).collect();
-            if eligible.len() <= 1 {
-                kept.extend(eligible);
-                continue;
-            }
-            // Each question names the type it is for: one permanent may be offered under several types.
-            let word = match kind {
-                CardType::Artifact => "artifact",
-                CardType::Battle => "battle",
-                CardType::Creature => "creature",
-                CardType::Enchantment => "enchantment",
-                CardType::Land => "land",
-                CardType::Planeswalker => "planeswalker",
-                _ => "permanent",
-            };
-            kept.extend(choose::cards_from_kind(g, who, source, Purpose::Keep, word, theirs.clone(), eligible, 1, false)?);
-        }
+        let kept = keep(g, who, &theirs)?;
         doomed.extend(theirs.into_iter().filter(|id| !kept.contains(id)).map(|id| (who, id)));
         Ok(())
     })?;
