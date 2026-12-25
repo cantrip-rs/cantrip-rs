@@ -1,0 +1,42 @@
+# Compulsion ({1}{U}): "{1}{U}, Discard a card: Draw a card." and "{1}{U}, Sacrifice this enchantment: Draw a card." On turn 5 Bot1
+# discards a Plains to draw (hand unchanged at five); on turn 7 it sacrifices Compulsion to draw (CR 701.9, 701.21, 121.1).
+[Bot1 Deck]
+Island x4
+Compulsion
+Plains x10
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Compulsion.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Compulsion.Activate(Ability: Discard a card)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 5
+? Bot1.Graveyard = Plains
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Compulsion.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 6

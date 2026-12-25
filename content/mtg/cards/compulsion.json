@@ -1,0 +1,6 @@
+{
+  "name": "Compulsion",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "{1}{U}, Discard a card: Draw a card.\n{1}{U}, Sacrifice this enchantment: Draw a card."
+}

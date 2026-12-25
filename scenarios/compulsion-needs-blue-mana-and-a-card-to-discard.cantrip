@@ -1,0 +1,50 @@
+# Compulsion: "{1}{U}, Discard a card: Draw a card. {1}{U}, Sacrifice this enchantment: Draw a card." On turn 1 Bot1 has {U}{U} but no card
+# to discard, so the first ability cannot be activated (CR 118.3). On turn 3 it has a card and six red mana, but no blue, so it can
+# activate neither. On turn 5 {U}{U} pays for the second ability.
+
+[Bot1 Deck]
+Gleemox x6
+Compulsion
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Compulsion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Compulsion.Activate(Ability: Discard a card; Cost: short)
+[T3 Bot1.Main1]
+? Bot1.Hand = Forest
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Compulsion.Activate(Ability: Discard a card; Mana: short)
+! Bot1.Battlefield.Compulsion.Activate(Ability: Sacrifice; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Compulsion.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand = Forest; Island; Island
+Bot1.Graveyard = Compulsion
