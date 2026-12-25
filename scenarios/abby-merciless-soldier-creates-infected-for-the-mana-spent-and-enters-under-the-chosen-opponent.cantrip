@@ -1,0 +1,45 @@
+# Abby, Merciless Soldier: "When you cast this spell, create a number of 1/1 black Fungus Zombie creature tokens named
+# Cordyceps Infected equal to the amount of mana spent to cast it", resolved while Abby is on the stack (CR 603.3), and
+# "Abby enters under the control of an opponent of your choice" (CR 616.1b). Three players: Bot1 spends {1}{R}{G} and
+# gets three tokens, can't choose Bot1, and chooses Bot3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Abby, Merciless Soldier
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abby, Merciless Soldier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack = Abby, Merciless Soldier
+? Bot1.Battlefield.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+
+[Expect]
+Bot3.Battlefield = Abby, Merciless Soldier
+Bot3.Battlefield.Abby, Merciless Soldier.Power = 4
+Bot2.Battlefield =
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Cordyceps Infected#1.Colors = Black
+Bot1.Battlefield.Cordyceps Infected#1.Subtypes = Fungus; Zombie
+Bot1.Battlefield.Cordyceps Infected#3.Power = 1
