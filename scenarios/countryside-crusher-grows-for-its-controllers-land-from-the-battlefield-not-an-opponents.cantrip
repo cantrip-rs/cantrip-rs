@@ -1,0 +1,39 @@
+# Countryside Crusher: "a land card is put into your graveyard from anywhere". Bot1's sacrificed Polluted Delta puts a counter
+# on it; Bot2's Polluted Delta, put into Bot2's graveyard on turn 2, does not.
+
+[Bot1 Deck]
+Black Lotus
+Countryside Crusher
+Polluted Delta
+Island x25
+
+[Bot2 Deck]
+Polluted Delta
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Countryside Crusher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Polluted Delta.Play
+Bot1.Battlefield.Polluted Delta.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Countryside Crusher.Power = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[T2 Bot2.Main1]
+Bot2.Hand.Polluted Delta.Play
+Bot2.Battlefield.Polluted Delta.Activate
+? Bot2.Graveyard = Polluted Delta
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Countryside Crusher.Power = 4
