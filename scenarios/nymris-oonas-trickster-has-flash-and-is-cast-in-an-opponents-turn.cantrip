@@ -1,0 +1,43 @@
+# Nymris has flash (CR 702.8): Bot1 keeps Black Lotus and three Moxes untapped through Bot1's turn 1, then casts Nymris in Bot2's turn 2, in its
+# main phase. Without flash the cast is refused, Nymris never reaches the battlefield, and Bot1 is left with the three Moxes alone.
+
+[Bot1 Deck]
+Nymris, Oona's Trickster
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Shock
+Island
+Lightning Bolt
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nymris, Oona's Trickster.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Nymris, Oona's Trickster

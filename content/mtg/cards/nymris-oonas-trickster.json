@@ -1,0 +1,12 @@
+{
+  "name": "Nymris, Oona's Trickster",
+  "manaCost": "{3}{U}{B}",
+  "type": "Legendary Creature — Faerie Knight",
+  "power": 1,
+  "toughness": 6,
+  "oracleText": "Flash\nFlying\nWhenever you cast your first spell during each opponent's turn, look at the top two cards of your library. Put one of those cards into your hand and the other into your graveyard.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
