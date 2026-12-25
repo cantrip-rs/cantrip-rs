@@ -4970,6 +4970,11 @@ pub fn return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     Ok(())
 }
 
+/// "Sacrifice this enchantment: Return target creature to its owner's hand." (CR 602.1, 701.21a, 115.1): the sacrifice is the whole
+/// cost, so the enchantment has left before any player can respond. Seal of Removal and Angelic Shield print it.
+pub const SACRIFICE_THIS_ENCHANTMENT_TO_RETURN_A_CREATURE: AbilityDef =
+    ability(SACRIFICE_THIS, return_first_target_to_hand, "Sacrifice this enchantment: Return target creature to its owner's hand.").targets(&[crate::targets::CREATURE]);
+
 const MAY_RETURN_SUBJECT_TO_HAND: Question = Question::new("ReturnToHand", "return it to its owner's hand?", "", "Return it", "Leave it");
 
 /// "You may return it to its owner's hand" (CR 400.3, 608.2d) where "it" is the permanent the trigger is about (`StackItem::subject`):
