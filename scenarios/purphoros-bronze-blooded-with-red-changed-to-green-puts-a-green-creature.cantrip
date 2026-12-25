@@ -1,0 +1,49 @@
+# Sleight of Mind changes "red" to "green" in Purphoros, Bronze-Blooded's text (CR 612.2). On turn 5 its ability refuses
+# Firebrand Ranger, a red creature card, and puts Drover Grizzly, a green one, which has haste.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Purphoros, Bronze-Blooded
+Sleight of Mind
+Mountain
+Firebrand Ranger
+Drover Grizzly
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Purphoros, Bronze-Blooded.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Purphoros, Bronze-Blooded)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Purphoros, Bronze-Blooded.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Firebrand Ranger)
+Bot1.Choose(Drover Grizzly)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Drover Grizzly.Keywords = Haste
+Bot1.Hand = Firebrand Ranger

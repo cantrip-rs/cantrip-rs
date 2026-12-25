@@ -1,0 +1,53 @@
+# Purphoros, Bronze-Blooded: only a red creature card or an artifact creature card may be put. With only a green creature in hand
+# (Drover Grizzly), it is refused and none is put; the {2}{R} is still paid and Drover Grizzly stays in hand.
+
+[Bot1 Deck]
+Purphoros, Bronze-Blooded
+Mox Ruby
+Mox Jet
+Mountain
+Mountain
+Mountain
+Drover Grizzly
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Purphoros, Bronze-Blooded.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Purphoros, Bronze-Blooded.Activate
+! Bot1.Choose(Drover Grizzly)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Purphoros, Bronze-Blooded.Tapped = false
+Bot1.Battlefield.Drover Grizzly = (absent)
+Bot1.Hand = Drover Grizzly; Island; Island

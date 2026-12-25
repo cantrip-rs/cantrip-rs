@@ -1,0 +1,54 @@
+# Purphoros, Bronze-Blooded: "{2}{R}: You may put a red creature card or an artifact creature card from your hand onto the
+# battlefield." Bot1 holds Mox Pearl, a noncreature artifact (opening hand). On turn 7 Purphoros's ability is activated; Mox
+# Pearl is not offered, so choosing it is refused and it stays in hand. Purphoros was cast on turn 5 for {4}{R} as in the red-
+# creature scenario.
+
+[Bot1 Deck]
+Purphoros, Bronze-Blooded
+Mox Ruby
+Mox Jet
+Mountain
+Mountain
+Mountain
+Mox Pearl
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Purphoros, Bronze-Blooded.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Purphoros, Bronze-Blooded.Activate
+! Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Purphoros, Bronze-Blooded.Tapped = false
+Bot1.Battlefield.Mox Pearl = (absent)
+Bot1.Hand = Island; Island; Mox Pearl
