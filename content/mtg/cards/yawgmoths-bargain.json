@@ -1,0 +1,6 @@
+{
+  "name": "Yawgmoth's Bargain",
+  "manaCost": "{4}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Skip your draw step.\nPay 1 life: Draw a card."
+}
