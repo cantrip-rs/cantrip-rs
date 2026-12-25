@@ -1,0 +1,45 @@
+# A spell with several targets targets each of them once: Launch the Fleet at Gnarlback Rhino ("Whenever you cast a spell that targets this
+# creature, draw a card") and Memnite triggers the Rhino once, for itself (CR 603.2). With the Memnite's {1} it costs {1}{W}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Gnarlback Rhino
+Memnite
+Mox Pearl
+Mox Jet
+Launch the Fleet
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gnarlback Rhino.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Launch the Fleet.Cast
+Bot1.Target(Bot1.Battlefield.Gnarlback Rhino; Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+? Stack.Count = 2
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack = Launch the Fleet
+? Bot1.Hand = Island
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand = Island
+Bot1.Graveyard = Launch the Fleet; Black Lotus

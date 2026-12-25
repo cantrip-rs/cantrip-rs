@@ -1,0 +1,41 @@
+# The strive increase is part of the total cost before reductions are taken off it (CR 601.2f): at two targets Launch the Fleet costs
+# {W} and {1} more, and Goblin Electromancer takes that {1} off again. With {W}{R} in the pool the {R} is left. Both targets attack, and
+# each brings a Soldier of its own: 1 + 2 + 1 + 1 damage.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Goblin Electromancer
+Memnite
+Mox Pearl
+Launch the Fleet
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Electromancer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Launch the Fleet.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Goblin Electromancer)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2; Goblin Electromancer > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot1.Battlefield = Memnite; Goblin Electromancer; Soldier Token; Soldier Token; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Soldier Token#1.Tapped = true
+Bot1.Battlefield.Soldier Token#2.Tapped = true
