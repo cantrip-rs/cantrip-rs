@@ -1,0 +1,8 @@
+{
+  "name": "Cho-Manno, Revolutionary",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Creature — Human Rebel",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Prevent all damage that would be dealt to Cho-Manno."
+}
