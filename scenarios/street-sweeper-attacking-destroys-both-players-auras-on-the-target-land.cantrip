@@ -1,0 +1,58 @@
+# Street Sweeper: "Whenever this creature attacks, destroy all Auras attached to target land." Bot1 targets Bot2's Forest, which
+# wears a Wild Growth of each player's: both are destroyed. The Forest, and the Wild Growth on Bot1's Island, stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Street Sweeper
+Island
+Wild Growth
+Mox Emerald
+Island x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Wild Growth
+Wild Growth
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Street Sweeper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wild Growth.Cast(Bot1.Battlefield.Island)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Forest)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wild Growth.Cast(Bot2.Battlefield.Forest)
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield = Island; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Street Sweeper; Wild Growth
+Bot1.Attack(Street Sweeper > Bot2)
+! Bot1.Target(Bot2.Battlefield.Mox Emerald)
+Bot1.Target(Bot2.Battlefield.Forest)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Street Sweeper
+Bot1.Graveyard = Wild Growth; Black Lotus
+Bot2.Battlefield = Forest; Mox Emerald; Wild Growth
+Bot2.Graveyard = Wild Growth
+Bot2.Life = 16
