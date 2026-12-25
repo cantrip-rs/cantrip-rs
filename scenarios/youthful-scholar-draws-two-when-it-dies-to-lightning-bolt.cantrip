@@ -1,0 +1,45 @@
+# Youthful Scholar: "When this creature dies, draw two cards." Lightning Bolt destroys it (damage, a death), so Bot1 draws the
+# eighth and ninth cards of its library: Grizzly Bears and an Island. Its hand was 4 Islands after Scholar left it, so 6.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Youthful Scholar
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x15
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Youthful Scholar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Youthful Scholar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Youthful Scholar = (absent)
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Hand.Count = 6

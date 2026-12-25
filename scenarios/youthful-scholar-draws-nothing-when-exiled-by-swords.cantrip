@@ -1,0 +1,44 @@
+# Youthful Scholar leaves by exile, not dying: Swords to Plowshares puts it in exile, so its dies trigger never happens and
+# Bot1 draws nothing. The hand stays at the 4 Islands it held after Scholar was cast.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Youthful Scholar
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x15
+
+[Bot2 Deck]
+Swords to Plowshares
+Plains
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Youthful Scholar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Youthful Scholar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Youthful Scholar = (absent)
+Bot1.Hand.Count = 4
