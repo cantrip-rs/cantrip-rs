@@ -1,0 +1,52 @@
+# Bot2 answers Call the Coppercoats with Blossoming Calm ("You gain hexproof until your next turn"): Bot2 is no legal target as it resolves, and only Bot3's one creature is counted (CR 608.2b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Black Lotus
+Call the Coppercoats
+Island x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Pearl
+Blossoming Calm
+Island x16
+
+[Bot3 Deck]
+Phyrexian Walker
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Call the Coppercoats.Cast
+Bot1.Target(Bot2; Bot3)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Blossoming Calm.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Life = 22
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield = Human Soldier Token; Mox Pearl; Mox Pearl
