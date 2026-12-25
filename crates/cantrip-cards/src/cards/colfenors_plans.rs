@@ -15,11 +15,6 @@ fn allows(q: &dyn Query, asker: &Asker, card: ObjectId, player: PlayerId) -> boo
     player == asker.controller && q.exiled_with(q.linked_to(asker)).contains(&card)
 }
 
-/// "Skip your draw step." (CR 614.10): this enchantment's controller only.
-fn skip_draw(_: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
-    player == asker.controller
-}
-
 /// "You can't cast more than one spell each turn." (CR 101.2): every spell its controller cast this turn counts, this
 /// enchantment itself included (the ruling), but not the spell being asked about.
 fn one_spell_each_turn(q: &dyn Query, asker: &Asker, player: PlayerId, spell: ObjectId) -> bool {
@@ -44,7 +39,7 @@ pub static CARD: CardDef = CardDef {
         instead: None,
         spell_replacement: None,
     }],
-    skip_steps: &[SkipStep { applies: skip_draw, step: Step::Draw }],
+    skip_steps: &[SkipStep { applies: cantrip_mechanics::statics::skip_your_draw_step, step: Step::Draw }],
     spell_rules: &[one_spell_each_turn],
     ..oracle::COLFENORS_PLANS
 };

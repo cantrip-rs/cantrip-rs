@@ -2604,6 +2604,10 @@ pub mod filters {
     pub fn nontoken_artifact(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
         super::is_nontoken_artifact(q, id)
     }
+    /// "A nontoken permanent" (CR 110.5, 111.1): Infernal Tribute sacrifices one.
+    pub fn nontoken_permanent(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
+        !q.obj(id).token
+    }
     /// "A nonland, nontoken permanent" (CR 110.5, 205.2a, 111.1): one that is not a land as the layers have it and is not a token.
     /// Rakdos, Patron of Chaos sacrifices two and Braids's Frightful Return one.
     pub fn nonland_nontoken_permanent(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
