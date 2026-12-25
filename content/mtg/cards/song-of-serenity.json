@@ -1,0 +1,6 @@
+{
+  "name": "Song of Serenity",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "Creatures that are enchanted can't attack or block."
+}

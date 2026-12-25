@@ -1,0 +1,53 @@
+# Song of Serenity: "Creatures that are enchanted can't attack or block" (CR 509.1b, 303.4b). Bot1 casts Grizzly Bears on turn 1. On turn 3
+# Bot1 casts Rancor on Bot2's Ornithopter (an Aura enchants any creature, whoever controls it) and then Song of Serenity. On turn 5 the
+# enchanted Ornithopter may not block the Bears, and Bot2's Memnite, which is not enchanted, may: it does, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Plains
+Song of Serenity
+Grizzly Bears
+Rancor
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Song of Serenity.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Ornithopter > Grizzly Bears)
+Bot2.Block(Memnite > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Song of Serenity.Types = Enchantment
