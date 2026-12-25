@@ -1,0 +1,11 @@
+{
+  "name": "Headless Specter",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Specter",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nHellbent — Whenever this creature deals combat damage to a player, if you have no cards in hand, that player discards a card at random.",
+  "keywords": [
+    "Flying"
+  ]
+}
