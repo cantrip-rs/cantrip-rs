@@ -1,0 +1,58 @@
+# Bot2 destroys Tombstone Stairwell in their main phase: as it leaves the battlefield the three Tombspawn it created are
+# destroyed, and Bot2's own Memnite stays.
+
+[Bot1 Deck]
+Tombstone Stairwell
+Buried Alive
+Black Lotus
+Gleemox x4
+Island x8
+Memnite
+Ornithopter
+Squire
+
+[Bot2 Deck]
+Gleemox x2
+Disenchant
+Memnite
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite; Ornithopter; Squire)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Tombstone Stairwell.Cast
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Tombstone Stairwell)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Tombspawn#3.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Tombspawn = (absent)
+Bot2.Battlefield.Memnite.Tapped = false
+Turn = 2

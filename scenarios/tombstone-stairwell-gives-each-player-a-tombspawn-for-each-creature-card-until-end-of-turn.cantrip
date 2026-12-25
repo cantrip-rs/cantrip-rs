@@ -1,0 +1,78 @@
+# Tombstone Stairwell: with three creature cards in Bot1's graveyard and none in Bot2's, Bot2's upkeep brings three Tombspawn,
+# destroyed in that end step. On T3, Bot2 having one creature card, each gets their own number, and Bot1's attack at once.
+
+[Bot1 Deck]
+Tombstone Stairwell
+Buried Alive
+Black Lotus
+Gleemox x4
+Island x8
+Savannah Lions
+Ornithopter
+Squire
+
+[Bot2 Deck]
+Gleemox
+Shock
+Memnite
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Savannah Lions; Ornithopter; Squire)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Tombstone Stairwell.Cast
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Tombspawn#3.Tapped = false
+? Bot1.Battlefield.Tombspawn#1.Colors = Black
+? Bot1.Battlefield.Tombspawn#1.Toughness = 2
+? Bot1.Battlefield.Tombspawn#1.Subtypes = Zombie
+? Bot2.Battlefield.Tombspawn = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Tombspawn = (absent)
+[T3 Bot1.Upkeep]
+Bot1.Triggers(Cumulative upkeep; creature card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.PayCost
+? Bot1.Battlefield.Tombspawn#3.Tapped = false
+? Bot2.Battlefield.Tombspawn.Tapped = false
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tombspawn#1 > Bot2; Tombspawn#2 > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tombspawn = (absent)
+Bot2.Battlefield.Tombspawn = (absent)
+Bot1.Battlefield.Tombstone Stairwell.Tapped = false

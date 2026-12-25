@@ -1,0 +1,55 @@
+# Bot2 destroys Tombstone Stairwell in response to its T3 upkeep trigger: the enchantment isn't on the battlefield as the
+# trigger resolves, so nobody creates a Tombspawn (CR 603.4).
+
+[Bot1 Deck]
+Tombstone Stairwell
+Buried Alive
+Black Lotus
+Gleemox x4
+Island x8
+Memnite
+Ornithopter
+Squire
+
+[Bot2 Deck]
+Gleemox x2
+Disenchant
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite; Ornithopter; Squire)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Tombstone Stairwell.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Upkeep]
+Bot1.Triggers(Cumulative upkeep; creature card)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Tombstone Stairwell)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Tombspawn = (absent)
+Turn = 3
