@@ -1,0 +1,43 @@
+# Two Primitive Etchings reveal the same first card drawn, and the ability of each triggers (its ruling). On turn 3 the first card is a
+# Swamp and only one Etchings is out: nothing. On turn 5 it is Llanowar Elves: two abilities trigger and Bot1 draws two more cards,
+# Forest and Plains.
+
+[Bot1 Deck]
+Gleemox x4
+Primitive Etchings x2
+Mountain
+Swamp
+Llanowar Elves
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Primitive Etchings.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand = Primitive Etchings; Mountain; Swamp
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Primitive Etchings.Cast
+[T5 Bot1.Draw]
+Bot1.Triggers(Primitive Etchings; Primitive Etchings)
+? Stack.Count = 2
+? Bot1.Hand = Mountain; Swamp; Llanowar Elves
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand = Mountain; Swamp; Llanowar Elves; Forest; Plains
