@@ -1,0 +1,24 @@
+# Garruk's Harbinger has hexproof from black alone (CR 702.11d): an opponent's Lightning Bolt, a red spell, targets and kills it.
+
+[Bot1 Deck]
+Black Lotus
+Garruk's Harbinger
+Island x18
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Garruk's Harbinger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Garruk's Harbinger)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Garruk's Harbinger = (absent)

@@ -23,6 +23,9 @@ fn look_at_that_many_take_a_creature_or_garruk(g: &mut dyn Game, item: &StackIte
 }
 
 pub static CARD: CardDef = CardDef {
+    // The content JSON's "Hexproof" is replaced: "hexproof from black" (CR 702.11d) is only the black part.
+    keywords: Keywords::of(&[]),
+    hexproof_from: HexproofFrom::color(Color::Black),
     abilities: &[triggered(
         DEALS_COMBAT_DAMAGE_TO_PLAYER_OR_PLANESWALKER,
         look_at_that_many_take_a_creature_or_garruk,
