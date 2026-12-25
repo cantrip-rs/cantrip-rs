@@ -1,0 +1,73 @@
+# Bot1 casts Teysa on turn 7 with seven mana (four lands and three moxes). Bot2's Llanowar Elves attacks Bot1 on turn 8 and is not blocked:
+# the trigger destroys the Elves (Bot2's graveyard) and makes one 1/1 Spirit for Bot1. Bot1 goes 20 -> 19.
+
+[Bot1 Deck]
+Plains
+Swamp
+Plains
+Swamp
+Mox Pearl
+Mox Jet
+Teysa, Envoy of Ghosts
+Mox Ruby
+Swamp x17
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Teysa, Envoy of Ghosts.Cast
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot1)
+[T8 Bot2.EndCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot1.Battlefield.Spirit Token.Tapped = False
+Bot1.Battlefield.Teysa, Envoy of Ghosts.Power = 4
