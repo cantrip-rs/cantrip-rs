@@ -1,0 +1,49 @@
+# Mad Dog's "if" is asked again as the trigger resolves (CR 603.4). At Bot1's turn 5 end step it has not attacked, so it triggers.
+# In response Bot2's Old Man of the Sea takes the Dog, and Bot1's Lightning Bolt kills the Old Man, so the Dog comes back under
+# Bot1's control this turn: the "if" is now false and the Dog stays.
+[Bot1 Deck]
+Mox Ruby
+Forest
+Mad Dog
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Old Man of the Sea
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Old Man of the Sea.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mad Dog.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot2.Battlefield.Old Man of the Sea.Activate(Bot1.Battlefield.Mad Dog)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mad Dog.Power = 2
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Old Man of the Sea)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mad Dog.Power = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Mad Dog.Power = 2
+Bot1.Graveyard = Lightning Bolt
+Bot2.Graveyard = Old Man of the Sea; Black Lotus

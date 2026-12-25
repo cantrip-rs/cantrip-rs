@@ -1,0 +1,40 @@
+# Mad Dog came under Bot2's control through Control Magic on turn 2, so at that turn's end step the "if" is false and nothing
+# triggers, though it entered the battlefield a turn earlier. Bot1's end step on turn 3 is not Bot2's. On turn 4 it neither attacked
+# nor changed control, so Bot2 sacrifices it (CR 603.4, 109.5).
+[Bot1 Deck]
+Mox Ruby
+Forest
+Mad Dog
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mad Dog.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Mad Dog)
+[T2 Bot2.End]
+? Bot2.Battlefield.Mad Dog.Power = 2
+? Stack.Count = 0
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Mad Dog
+Bot2.Graveyard = Control Magic; Black Lotus
