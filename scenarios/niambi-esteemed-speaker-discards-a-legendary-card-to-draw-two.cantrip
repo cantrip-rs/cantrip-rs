@@ -1,0 +1,37 @@
+# "{1}{W}{U}, {T}, Discard a legendary card: Draw two cards." The Island isn't legendary and is refused; the legendary Isamaru and the
+# legendary land Karakas both could pay, Isamaru does (CR 205.4a). Hand: Karakas, two Islands and the two cards drawn.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Niambi, Esteemed Speaker
+Isamaru, Hound of Konda
+Karakas
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Niambi, Esteemed Speaker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Niambi, Esteemed Speaker.Activate
+! Bot1.Choose(Island)
+Bot1.Choose(Isamaru, Hound of Konda)
+? Bot1.Battlefield.Niambi, Esteemed Speaker.Tapped = true
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Isamaru, Hound of Konda

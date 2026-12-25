@@ -1,0 +1,40 @@
+# Niambi {W}{U} has flash: Bot1 casts her in Bot2's turn 2 (CR 702.8a). "You may return another target creature you control": Niambi herself,
+# Bot2's Phyrexian Walker and two targets are refused. Grizzly Bears returns and Bot1 gains its mana value, 2 (CR 202.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Grizzly Bears
+Ornithopter
+Niambi, Esteemed Speaker
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Niambi, Esteemed Speaker.Cast
+! Bot1.Target(Bot1.Battlefield.Niambi, Esteemed Speaker)
+! Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+! Bot1.Target(Grizzly Bears; Ornithopter)
+Bot1.Target(Grizzly Bears)
+Bot1.Accept
+? Turn = 2
+? Bot1.Life = 22
+? Bot1.Hand.Grizzly Bears.Power = 2
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Niambi, Esteemed Speaker; Ornithopter
