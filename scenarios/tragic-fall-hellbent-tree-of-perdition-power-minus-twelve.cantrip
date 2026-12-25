@@ -1,0 +1,58 @@
+# Tragic Fall: "That creature gets -13/-13 until end of turn instead if you have no cards in hand." Tree of Perdition (0/13) takes one
+# +1/+1 counter from Hunger of the Howlpack on turn 3, so it is a 1/14. The drawn Island is played, Hunger is cast, and Tragic Fall
+# (cast with Jet and Ruby) leaves the hand empty. The Tree gets -13/-13: power -12, toughness 1. A -12/-13 mutant leaves power -11.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Tree of Perdition
+Tragic Fall
+Hunger of the Howlpack
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tree of Perdition.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Tree of Perdition)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tragic Fall.Cast(Bot1.Battlefield.Tree of Perdition)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Tree of Perdition.Power = -12
+Bot1.Battlefield.Tree of Perdition.Toughness = 1
