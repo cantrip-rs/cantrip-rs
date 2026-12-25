@@ -1,0 +1,50 @@
+# Tok-Tok, Volcano Born (a red source) is blocked by Phyrexian Walker (0/3) on T9. The +1 replacement applies only to damage dealt to
+# a player (CR 614.1), so Tok-Tok deals 2 to the Walker, which survives with 2 damage and Bot2 stays at 19.
+
+[Bot1 Deck]
+Akki Lavarunner
+Mountain x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Akki Lavarunner.Cast
+Bot1.Attack(Akki Lavarunner > Bot2)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Tok-Tok, Volcano Born > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Tok-Tok, Volcano Born)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Life = 19

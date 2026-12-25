@@ -1,0 +1,64 @@
+# On turn 3 Phyrexian Walker blocks Akki Lavarunner: damage to a creature is not damage to an opponent, so it stays face up. On turn 5 it is
+# not blocked and flips. Tok-Tok's effect names no controller: Bot2's own Lightning Bolt deals Bot1 4. The source must be red: the
+# colorless Memnite's 1 combat damage on turn 7 stays 1 (CR 614.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Akki Lavarunner
+Memnite
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Akki Lavarunner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Akki Lavarunner > Bot2)
+Bot2.Block(Phyrexian Walker > Akki Lavarunner)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+? Bot1.Battlefield.Akki Lavarunner.Flipped = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Akki Lavarunner > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Tok-Tok, Volcano Born.Flipped = true
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 16
+[T7 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot1.Life = 16
+Bot2.Life = 18
