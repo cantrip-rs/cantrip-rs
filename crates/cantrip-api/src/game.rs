@@ -2277,6 +2277,9 @@ pub trait Game: Query {
     /// Puts cards already in a player's library on its bottom in a random order (CR 401.4), drawn from the game's own
     /// random source: "put the rest on the bottom of your library in a random order". Nothing changes zones.
     fn bottom_in_random_order(&mut self, player: PlayerId, cards: &[ObjectId]);
+    /// "Reorder your graveyard at random" (CR 404.2): the cards of `player`'s graveyard in an order drawn from the game's own
+    /// random source. Nothing changes zones and no card becomes a new object. Search for Survivors prints it.
+    fn reorder_graveyard_at_random(&mut self, player: PlayerId);
     /// Whether the spell or ability resolving may cause `searcher` to search the library of `library` (CR 701.23)
     /// now: false when a rule forbids it (CR 101.2: "can't" wins, `CardDef.cause_rules` with `CauseKind::Search`, as Ashiok,
     /// Dream Render's "can't cause their controller to search their library"). A search that can't be made finds nothing

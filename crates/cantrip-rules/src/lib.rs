@@ -4608,6 +4608,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::bottom_in_random_order(self, player, cards);
     }
 
+    fn reorder_graveyard_at_random(&mut self, player: PlayerId) {
+        ops::reorder_graveyard_at_random(self, player);
+    }
+
     fn add_phases(&mut self, after: PhaseAnchor, phases: &[PhaseSpec]) -> Vec<u32> {
         turn::add_phases(self, after, phases)
     }

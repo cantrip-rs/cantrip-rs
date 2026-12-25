@@ -1,5 +1,5 @@
 //! "An opponent chooses one -" (CR 700.2e, `ModalDef::opponent_chooses`): the controller decides which opponent, that opponent chooses
-//! the mode, and its target slots ask about them.
+//! the mode, and its target slots ask about them. And "reorder your graveyard at random" (`ops::reorder_graveyard_at_random`).
 use crate::{Cx, Game, Setup};
 use cantrip_api::*;
 use cantrip_state::{Frame, FrameKind};
@@ -9,6 +9,7 @@ const SECOND: PlayerId = PlayerId(1);
 const THIRD: PlayerId = PlayerId(2);
 
 static STONE: CardDef = CardDef { name: "Opponent Modes Test Stone", types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
+static ORDERED: CardDef = CardDef { name: "Opponent Modes Test Ordered", reads_graveyard_order: true, ..STONE };
 
 fn that_players_permanent(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if q.obj(id).zone.is(ZoneKind::Battlefield) && Some(q.obj(id).controller) == q.slot_opponent())
@@ -38,7 +39,7 @@ static ENGINE: CardDef = CardDef { name: "Opponent Modes Test Engine", abilities
 
 /// Your main phase of a game of `players` where each has a permanent, the spell in your hand and `graveyard` in your graveyard.
 fn game(players: usize, graveyard: &[&'static CardDef], seed: u64) -> (Game, ObjectId, Vec<ObjectId>) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&STONE, &SPELL, &ENGINE])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&STONE, &ORDERED, &SPELL, &ENGINE])));
     let mut g = Game::new(table, &Setup { decks: vec![vec![table.id_of(&STONE); 20]; players], seed, ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -123,4 +124,31 @@ fn the_only_opponent_chooses_the_mode_with_no_question_who_does() {
     let r = cast(&mut g, card);
     assert!(matches!(r.kind, RequestKind::ChooseModes { .. }), "{:?}", r.kind);
     assert_eq!(r.player, SECOND);
+}
+
+/// Your graveyard before and after it is reordered at random.
+fn reordered(graveyard: &[&'static CardDef], seed: u64) -> (Vec<ObjectId>, Vec<ObjectId>) {
+    let (mut g, ..) = game(2, graveyard, seed);
+    let before = g.state.zone(Zone::graveyard(YOU)).to_vec();
+    let cx = &mut Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    crate::ops::reorder_graveyard_at_random(cx, YOU);
+    (before, g.state.zone(Zone::graveyard(YOU)).to_vec())
+}
+
+#[test]
+fn a_graveyard_reordered_at_random_keeps_its_objects_in_an_order_that_varies() {
+    let mut orders = Vec::new();
+    for seed in 0..20 {
+        let (before, after) = reordered(&[&ORDERED, &STONE, &STONE, &STONE], seed);
+        let mut sorted = after.clone();
+        sorted.sort();
+        assert_eq!(sorted, before, "the same objects");
+        orders.push(after);
+    }
+    orders.sort();
+    orders.dedup();
+    assert!(orders.len() > 5, "{orders:?}");
+    // Nothing reads the order: it is left alone.
+    let (before, after) = reordered(&[&STONE; 4], 1);
+    assert_eq!(before, after);
 }

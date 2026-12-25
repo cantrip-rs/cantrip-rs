@@ -1166,6 +1166,27 @@ fn arrange_redirected_into_libraries(cx: &mut Cx, redirected: &[(PlayerId, bool,
     }
 }
 
+/// "Reorder your graveyard at random" (CR 404.2): the order of `player`'s graveyard is drawn from the game's own generator, the
+/// cards staying the objects they are. Only while something of the game reads a graveyard's order, as `arrange_graveyards`
+/// asks only then: otherwise no order can be told from another, and no draw is made.
+pub fn reorder_graveyard_at_random(cx: &mut Cx, player: PlayerId) {
+    if !cx.s().in_game(player) || !graveyard_order_read(cx) || crate::speculate::graveyard_order_unread(cx) {
+        return;
+    }
+    let zone = Zone::graveyard(player);
+    let mut cards = cx.s().zone(zone).to_vec();
+    for i in (1..cards.len()).rev() {
+        let j = random_below(cx, i as u32 + 1) as usize;
+        cards.swap(i, j);
+    }
+    for &card in &cards {
+        cx.st().zone_remove(zone, card);
+    }
+    for &card in &cards {
+        cx.st().zone_push(zone, card);
+    }
+}
+
 /// "If an effect or rule puts two or more cards into the same graveyard at the same time, the owner of those cards may
 /// arrange them in any order" (CR 404.3): every simultaneous move into graveyards comes through here (`move_together`), the
 /// cards already in place in the order the move listed them, `binned` by the graveyard's player. Each owner with two or more
