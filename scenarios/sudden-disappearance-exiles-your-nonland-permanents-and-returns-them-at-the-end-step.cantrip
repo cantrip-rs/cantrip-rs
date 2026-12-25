@@ -1,0 +1,57 @@
+# Sudden Disappearance: "Exile all nonland permanents target player controls. Return the exiled cards to the battlefield under their owner's
+# control at the beginning of the next end step." Bot1 casts Thraben Inspector on turn 1 (one Clue) and plays a land on each turn to six
+# lands by turn 11. On turn 11 it targets itself: the Inspector and its Clue are exiled, the six lands stay. The Clue is a token, so it
+# ceases to exist and does not come back; the Inspector returns at the turn's end step and investigates again: one Clue in all.
+
+[Bot1 Deck]
+Plains
+Thraben Inspector
+Sudden Disappearance
+Plains
+Plains
+Plains
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sudden Disappearance.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T11 Bot1.Main2]
+? Bot1.Battlefield = Plains; Plains; Plains; Plains; Plains; Plains
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+
+[Expect]
+Turn = 12
+Stack.Count = 0
+Bot1.Graveyard = Sudden Disappearance
+Bot1.Battlefield = Plains; Plains; Plains; Plains; Plains; Plains; Thraben Inspector; Clue Token
