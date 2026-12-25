@@ -1,0 +1,52 @@
+# Ob Nixilis counts opponents, and exactly 1 life. Bot1 pays 1 life for its own Polluted Delta: only the Delta's ability is on
+# the stack. Shock makes Bot2 lose 2: nothing. Lava Dart makes Bot2 lose 1: the ability triggers (the control).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Ob Nixilis, Captive Kingpin
+Polluted Delta
+Gleemox
+Gleemox
+Shock
+Island
+Lava Dart
+Lava Dart
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Ob Nixilis, Captive Kingpin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Polluted Delta.Play
+Bot1.Battlefield.Polluted Delta.Activate
+? Bot1.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+? Stack.Count = 0
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ob Nixilis, Captive Kingpin.Power = 4
+Bot2.Life = 18
+Exile =

@@ -1,0 +1,12 @@
+{
+  "name": "Ob Nixilis, Captive Kingpin",
+  "manaCost": "{2}{B}{R}",
+  "type": "Legendary Creature — Demon",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying, trample\nWhenever one or more opponents each lose exactly 1 life, put a +1/+1 counter on Ob Nixilis. Exile the top card of your library. Until your next end step, you may play that card.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

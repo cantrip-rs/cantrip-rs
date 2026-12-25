@@ -1,0 +1,59 @@
+# Ob Nixilis's trigger is on the stack when Bot2's Lightning Bolt kills him: no counter can be put on him, but the top card is
+# exiled all the same and may be played (CR 113.7a, 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Ob Nixilis, Captive Kingpin
+Lava Dart
+Gleemox
+Gleemox
+Island
+Island
+Memnite
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Ob Nixilis, Captive Kingpin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ob Nixilis, Captive Kingpin)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ob Nixilis, Captive Kingpin; Lava Dart; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Memnite
+Exile =

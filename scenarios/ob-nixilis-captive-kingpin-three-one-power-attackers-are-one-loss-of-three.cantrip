@@ -1,0 +1,65 @@
+# Ob Nixilis, Captive Kingpin: "each lose exactly 1 life" (CR 119.3, 603.2c). On turn 3 one Memnite deals 1 combat damage to
+# Bot2: one trigger, a +1/+1 counter (4/3 to 5/4), and the top card, a Lightning Bolt, is exiled and cast from exile the same
+# turn. On turn 5 three Memnites deal 1 damage each at the same time: Bot2 loses 3 life in one loss, not 1 three times, so
+# nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Ob Nixilis, Captive Kingpin
+Memnite
+Memnite
+Memnite
+Island
+Island
+Lightning Bolt
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Ob Nixilis, Captive Kingpin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+? Bot1.Battlefield.Ob Nixilis, Captive Kingpin.Power = 5
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2; Memnite#3 > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 13
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Ob Nixilis, Captive Kingpin.Power = 5
+Bot1.Battlefield.Ob Nixilis, Captive Kingpin.Toughness = 4
+Bot1.Battlefield.Ob Nixilis, Captive Kingpin.Keywords = Flying; Trample
+Exile =
