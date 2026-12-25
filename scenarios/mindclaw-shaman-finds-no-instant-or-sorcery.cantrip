@@ -1,0 +1,41 @@
+# Bot2's revealed hand has no instant or sorcery card, so Mindclaw Shaman's ability offers no spell and Bot1 goes on to play a land.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mindclaw Shaman
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Pacifism
+Mox Ruby
+Memnite
+Island
+Island
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mindclaw Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+Bot1.Hand.Swamp.Play
+
+[Expect]
+Turn = 1
+Step = Main1
+Bot1.Battlefield.Swamp.Tapped = false
+Bot2.Revealed = Grizzly Bears; Pacifism; Mox Ruby; Memnite; Island; Island; Forest
