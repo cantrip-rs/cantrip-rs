@@ -1,0 +1,38 @@
+# Outland Colossus: "This creature can't be blocked by more than one creature" (CR 509.1b). Bot2's two Ornithopters may not
+# both block it, and one of them may. The blocked Colossus deals no combat damage to Bot2, so it is not renowned; the blocker dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Outland Colossus
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Outland Colossus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Outland Colossus > Bot2)
+! Bot2.Block(Ornithopter#1 > Outland Colossus; Ornithopter#2 > Outland Colossus)
+Bot2.Block(Ornithopter#1 > Outland Colossus)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Outland Colossus.Renowned = (absent)
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Outland Colossus.Damage = 0
