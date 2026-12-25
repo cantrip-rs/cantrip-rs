@@ -212,6 +212,10 @@ impl Query for Announcing<'_> {
         self.q.can_target(asker, target)
     }
 
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        self.q.things_it_could_target(of)
+    }
+
     fn obj(&self, id: ObjectId) -> &Obj {
         if id == self.spell { &self.obj } else { self.q.obj(id) }
     }
@@ -410,6 +414,10 @@ impl Query for Watch<'_> {
             self.note(id);
         }
         self.q.can_target(asker, target)
+    }
+
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        self.q.things_it_could_target(of)
     }
 
     fn obj(&self, id: ObjectId) -> &Obj {

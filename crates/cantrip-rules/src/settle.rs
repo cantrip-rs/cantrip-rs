@@ -1796,6 +1796,10 @@ impl Query for BoardThen<'_> {
         self.q.can_target(asker, target)
     }
 
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        self.q.things_it_could_target(of)
+    }
+
     fn can_attach_to(&self, attachment: ObjectId, host: ObjectId) -> bool {
         self.q.can_attach_to(attachment, host)
     }
