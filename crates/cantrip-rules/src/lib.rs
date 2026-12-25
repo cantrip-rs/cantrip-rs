@@ -3870,6 +3870,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::attachable(self, attachment, host)
     }
 
+    fn can_attach_to_player(&self, aura: ObjectId, player: PlayerId) -> bool {
+        self.chars(aura).has_subtype(Subtype::Aura) && crate::attach::player_allows(self, aura, player)
+    }
+
     fn stage(&self) -> u16 {
         self.g.state.agenda[self.frame].stage
     }

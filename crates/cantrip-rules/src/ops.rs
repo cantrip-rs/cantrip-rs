@@ -1289,12 +1289,20 @@ fn entered_attached(cx: &Cx, id: ObjectId) -> Option<Event> {
     Some(Event::Attached { attachment: id, to })
 }
 
-/// Unattaches an Aura or Equipment (CR 701.3d); it stays where it is. A bestowed Aura ceases to be bestowed (CR 702.103f).
+/// Unattaches an Aura or Equipment (CR 701.3d); it stays where it is. A bestowed Aura ceases to be bestowed (CR 702.103f). One
+/// attached to a player leaves them without an event, which names a permanent it became unattached from.
 pub fn unattach(cx: &mut Cx, attachment: ObjectId) {
-    let Some(host) = cx.s().obj(attachment).attached_to else { return };
     if !live(cx.s(), attachment) {
         return;
     }
+    let Some(host) = cx.s().obj(attachment).attached_to else {
+        if cx.s().obj(attachment).attached_player.is_some() {
+            cx.st().update_obj(attachment, |o| o.attached_player = None);
+            settle_at_once(cx);
+            cx.state_changed();
+        }
+        return;
+    };
     // A host that has already left was unattached from as it left, and announced then. Announced before it happens: what
     // triggers on it looks back on the game as it was just before (CR 603.10c), still attached.
     if live(cx.s(), host) && cx.s().obj(host).zone.is(ZoneKind::Battlefield) {
@@ -4388,8 +4396,12 @@ fn token_entries(
         // A copy of an Aura spell whose target is still legal becomes a token only if, as it would exist, it could legally
         // enchant what the spell targeted; otherwise it isn't created (CR 303.4i, 608.3c, 707.10f) - "can't be enchanted by
         // other Auras" or an Aura that would be a creature (CR 303.4d), which no target check asks.
-        if aura.is_some() && attached_entry(cx, &entering, &[id]) == AttachedEntry::Stays {
-            continue;
+        if aura.is_some() {
+            match attached_entry(cx, &entering, &[id]) {
+                AttachedEntry::Stays => continue,
+                AttachedEntry::Unattached => (entering.attach, entering.attach_player) = (None, None),
+                AttachedEntry::Attached => {}
+            }
         }
         // "Create a token attached to [a permanent]" (CR 303.4h-i, 301.5e): an Aura that could not enchant it is not
         // created; an Equipment that could not equip it is created unattached; anything else enters unattached.

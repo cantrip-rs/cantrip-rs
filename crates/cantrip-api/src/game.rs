@@ -1655,6 +1655,10 @@ pub trait Game: Query {
     /// it (CR 301.5c, 702.16c-d), an Aura what its enchant ability allows (CR 702.5a). Judged without targeting. A choice of
     /// what to attach to offers only these: "it can't try to attach to a creature it can't legally be attached to".
     fn can_attach(&self, attachment: ObjectId, host: ObjectId) -> bool;
+    /// Whether the Aura `aura`, on the battlefield, could enchant `player` as it is now (CR 303.4, 701.3b, 702.5a, 702.16c): judged
+    /// without targeting, so hexproof does not matter. A choice of the player to attach it to offers only these. Curse of Leeches
+    /// asks it as it transforms.
+    fn can_attach_to_player(&self, aura: ObjectId, player: PlayerId) -> bool;
     /// Returns objects to their owners' hands at once (CR 400.3, 101.4): from the battlefield, a graveyard, exile or
     /// anywhere else, whoever controls them. A token that leaves the battlefield ceases to exist (CR 111.7, 704.5d). Something
     /// that is no longer the object it was is not returned (CR 400.7). The new objects, in order, of those that arrived in a
