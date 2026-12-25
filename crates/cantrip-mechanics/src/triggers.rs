@@ -3538,6 +3538,17 @@ pub fn of_subtype_you_control_turned_face_up<const SUBTYPE: u16>(q: &dyn Query, 
     }
 }
 
+/// "Whenever a permanent you control is turned face up" (CR 708.8, 603.2): a permanent its source's controller controls as it is
+/// turned up, whoever turns it and whatever turns it up - its mana cost or morph cost (CR 116.2b) or an effect; one that enters
+/// face up, or is exiled and returns, is not turned face up. The trigger is about that permanent (`StackItem::subject`). Mastery
+/// of the Unseen and Temur War Shaman print it.
+pub fn permanent_you_control_turned_face_up(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::TurnedFaceUp { permanent, .. } if q.controller(*permanent) == me.controller => Fired::about(Target::Object(*permanent)),
+        _ => None,
+    }
+}
+
 /// "Whenever [this permanent] or another [subtype] you control enters" (CR 603.6a, 201.5): this permanent, whatever it is as it
 /// enters (the name is the object, not its types), or another permanent under your control as it entered that has that subtype,
 /// a token too, the type read through the words of the source's text (CR 612). `SUBTYPE` is a `Subtype` as `u16`
@@ -4086,6 +4097,19 @@ pub fn a_nontoken_creature_dies(q: &dyn Query, me: &Asker, event: &Event) -> Opt
 /// while it is a creature. Grave Venerations and Warhost's Frenzy print it.
 pub fn creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     of_types_you_control_dies::<{ types::CREATURE }>(q, me, event)
+}
+
+/// "Whenever a face-down creature you control dies" (CR 700.4, 603.10a): the creature as it last was on the battlefield, face
+/// down there. The trigger is about it, so its card in the graveyard is found as it resolves. Yarus, Roar of the Old Gods and
+/// Cryptic Pursuit print it.
+pub fn face_down_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, .. } if q.obj(*old).face_down => {
+            creature_you_control_dies(q, me, event)?;
+            Fired::about(Target::Object(*old))
+        }
+        _ => None,
+    }
 }
 
 /// "Whenever this creature or another creature you control dies" (CR 700.4, 603.10a, 700.7): `this_or_another_of_types_you_control_dies`

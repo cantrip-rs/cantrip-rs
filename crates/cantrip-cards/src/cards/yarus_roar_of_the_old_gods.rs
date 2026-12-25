@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::{creature_you_control_deals_combat_damage_to_player, creature_you_control_dies};
+use cantrip_mechanics::triggers::{creature_you_control_deals_combat_damage_to_player, face_down_creature_you_control_dies};
 use cantrip_mechanics::{effects, statics, targets};
 use cantrip_oracle as oracle;
 
@@ -8,18 +8,6 @@ use cantrip_oracle as oracle;
 fn face_down_creatures_deal_combat_damage_to_a_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::Damage { source, .. } if q.obj(*source).face_down => creature_you_control_deals_combat_damage_to_player(q, me, event),
-        _ => None,
-    }
-}
-
-/// "Whenever a face-down creature you control dies" (CR 700.4, 603.10a): the creature as it last was on the battlefield, face
-/// down there. The trigger is about it, so its card in the graveyard is found as it resolves.
-fn face_down_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, .. } if q.obj(*old).face_down => {
-            creature_you_control_dies(q, me, event)?;
-            Fired::about(Target::Object(*old))
-        }
         _ => None,
     }
 }
