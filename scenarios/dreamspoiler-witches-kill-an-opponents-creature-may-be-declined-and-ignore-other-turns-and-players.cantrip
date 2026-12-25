@@ -1,0 +1,73 @@
+# Dreamspoiler Witches (2/2 flying): "Whenever you cast a spell during an opponent's turn, you may have target creature get -1/-1
+# until end of turn." Bot2's Memnite on turn 2 and Bot1's Dark Ritual on Bot1's own turn 3 trigger nothing. On turn 4 Bot1's Dark
+# Ritual does: an artifact that is no creature is refused as the target, and Bot2's Memnite dies as a 0/0 (CR 704.5f). The next
+# trigger targets the Witches and Bot1 declines: they stay 2/2.
+
+[Bot1 Deck]
+Gleemox x4
+Dreamspoiler Witches
+Dark Ritual x3
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Dreamspoiler Witches.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast
+! Bot1.Target(Bot1.Battlefield.Gleemox#1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Graveyard = Memnite
+? Stack.Count = 1
+[T4 Bot2.Main2]
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+? Bot1.Battlefield.Dreamspoiler Witches.Power = 2
+? Bot1.Battlefield.Dreamspoiler Witches.Toughness = 2
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Dreamspoiler Witches.Toughness = 2
