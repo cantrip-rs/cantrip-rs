@@ -1,0 +1,31 @@
+# Extravagant Spirit {3}{U}: Bot1 holds four mana (Mox Emerald, Mox Pearl, Mox Jet, Forest) and no blue source, so the cast is refused.
+# The Spirit and the two Plains stay in hand.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Extravagant Spirit
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Extravagant Spirit.Cast(Cost: short)
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard =
