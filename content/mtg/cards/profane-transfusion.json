@@ -1,0 +1,6 @@
+{
+  "name": "Profane Transfusion",
+  "manaCost": "{6}{B}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Two target players exchange life totals. You create an X/X colorless Horror artifact creature token, where X is the difference between those players' life totals."
+}

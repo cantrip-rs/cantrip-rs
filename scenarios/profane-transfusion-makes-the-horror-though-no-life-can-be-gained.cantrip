@@ -1,0 +1,31 @@
+# Profane Transfusion under Leyline of Punishment ("Players can't gain life"): Bot1 can't gain up to 20, so no part of the exchange occurs
+# (CR 701.12a, 119.7) and Bot2 loses nothing. The Horror is a sentence of its own, 15/15 by the totals as they are.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Leyline of Punishment
+Black Lotus x3
+Profane Transfusion
+Island x14
+
+[Bot2 Deck]
+Forest x18
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Profane Transfusion.Cast
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 5
+Bot2.Life = 20
+Bot1.Battlefield.Horror Token.Power = 15
+Bot1.Battlefield.Horror Token.Toughness = 15

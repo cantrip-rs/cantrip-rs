@@ -1,0 +1,34 @@
+# Profane Transfusion's X is the difference after the exchange (the ruling): Angel of Vitality makes Bot1 gain 16 for 15 (CR 701.12c, 614.1), so the
+# totals are 21 and 5 and the Horror is 16/16, not 15/15.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Black Lotus x4
+Angel of Vitality
+Profane Transfusion
+Island x14
+
+[Bot2 Deck]
+Forest x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Vitality.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Profane Transfusion.Cast
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 5
+Bot1.Battlefield.Horror Token.Power = 16
+Bot1.Battlefield.Horror Token.Toughness = 16

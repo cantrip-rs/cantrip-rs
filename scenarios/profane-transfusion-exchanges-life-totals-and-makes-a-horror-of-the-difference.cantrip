@@ -1,0 +1,33 @@
+# Profane Transfusion: "Two target players exchange life totals. You create an X/X colorless Horror artifact creature token, where X is the
+# difference between those players' life totals." 5 and 20 change places (CR 701.12c), and the Horror is 15/15.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Black Lotus x3
+Profane Transfusion
+Island x14
+
+[Bot2 Deck]
+Forest x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Profane Transfusion.Cast
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 5
+Bot1.Battlefield.Horror Token.Power = 15
+Bot1.Battlefield.Horror Token.Toughness = 15
+Bot1.Battlefield.Horror Token.Types = Artifact; Creature
+Bot1.Battlefield.Horror Token.Subtypes = Horror
+Bot1.Battlefield.Horror Token.Colors = (absent)
+Bot1.Battlefield.Count = 1
