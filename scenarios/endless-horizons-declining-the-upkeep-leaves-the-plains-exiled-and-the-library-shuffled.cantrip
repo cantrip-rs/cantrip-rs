@@ -1,0 +1,51 @@
+# Endless Horizons: the search finds one Plains (the other two stay in the library), exiles it, and shuffles (CR 701.24). On turn 3
+# Bot1's upkeep trigger is a "may" (CR 603.5): Bot1 declines, so the Plains stays exiled with the enchantment and Bot1's hand gets only the
+# turn-3 draw.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains
+Endless Horizons
+Island x2
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Endless Horizons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+[T3 Bot1.Upkeep]
+Bot1.Choose()
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Plains
+Exile.Count = 1
+Bot1.Shuffles = 1
+Bot1.Hand.Count = 3
+Bot1.Battlefield = Plains; Mox Jet; Mox Ruby; Mox Sapphire; Endless Horizons
+Bot1.Life = 20

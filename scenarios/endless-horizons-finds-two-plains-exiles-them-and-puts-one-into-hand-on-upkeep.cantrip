@@ -1,0 +1,53 @@
+# Endless Horizons ({3}{W}): "When this enchantment enters, search your library for any number of Plains cards, exile them, then shuffle"
+# (CR 701.23, 701.24). Bot1 pays four mana (Plains and three Moxen) on turn 1 and finds two of its three Plains: both are exiled with the
+# enchantment, and the library is shuffled once. On turn 3 Bot1's upkeep "you may put a card you own exiled with this enchantment into your
+# hand" (CR 607.2a): Bot1 takes one Plains, and one stays exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains
+Endless Horizons
+Island x2
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Endless Horizons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains; Plains)
+[T3 Bot1.Upkeep]
+Bot1.Choose(Plains)
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Plains
+Exile.Count = 1
+Bot1.Shuffles = 1
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Plains; Mox Jet; Mox Ruby; Mox Sapphire; Endless Horizons
+Bot1.Life = 20
+Bot2.Life = 20
