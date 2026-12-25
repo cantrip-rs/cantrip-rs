@@ -1,0 +1,46 @@
+# Teardrop Kami's "You may tap or untap target creature" is chosen as it resolves (CR 608.2d). On turn 3 Bot1 has three Kamis: the
+# first taps Bot2's Memnite, the second's Do nothing leaves it tapped, and the third's Untap frees it. Each Kami is sacrificed.
+[Bot1 Deck]
+Teardrop Kami x3
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Teardrop Kami.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Teardrop Kami.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Teardrop Kami.Cast
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Teardrop Kami#1.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Teardrop Kami#2.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Teardrop Kami.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot2.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Teardrop Kami = (absent)

@@ -1,0 +1,8 @@
+{
+  "name": "Teardrop Kami",
+  "manaCost": "{U}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: You may tap or untap target creature."
+}
