@@ -1,0 +1,53 @@
+# Hazoret's Monument: "you cast", so Bot2's Ashmouth Hound ({1}{R}) is not reduced while Bot1 controls the Monument. Monument on turn 3;
+# on turn 4 Bot2 has one Mountain untapped and cannot cast Ashmouth Hound: the cast is refused for lack of mana.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mountain
+Mountain
+Hazoret's Monument
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Ashmouth Hound
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hazoret's Monument.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Ashmouth Hound.Cast(Mana: short)
+
+[Expect]
+Turn = 4
+Bot2.Hand.Count = 8

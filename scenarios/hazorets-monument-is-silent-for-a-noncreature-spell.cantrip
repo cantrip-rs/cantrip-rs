@@ -1,0 +1,57 @@
+# Hazoret's Monument: its cast trigger is for creature spells only. Monument on turn 3; on turn 5 Bot1 casts Lightning Bolt (red, but not
+# a creature spell) at Bot2. No discard prompt is offered, the Bolt resolves, and Bot2 goes to 17. Hand: 7, minus 2 on turn 1 (Plains,
+# Mox Pearl), plus 1 on turn 3 (Island), minus 2 (Mountain, Monument), plus 1 on turn 5 (Island), minus 1 (Lightning Bolt) = 4.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mountain
+Mountain
+Hazoret's Monument
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hazoret's Monument.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Hand.Count = 4

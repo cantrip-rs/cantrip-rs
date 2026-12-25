@@ -1,0 +1,56 @@
+# Hazoret's Monument: "Whenever you cast a creature spell, you may discard a card. If you do, draw a card." Same setup as the cost
+# scenario: Monument on turn 3, Ashmouth Hound cast on turn 5 with one Mountain. The trigger resolves and Bot1 discards an Island
+# and draws one. Hand: 4 after the cast, minus 1 (Island discarded), plus 1 (drawn) = 4. Graveyard: the discarded Island.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mountain
+Mountain
+Hazoret's Monument
+Ashmouth Hound
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hazoret's Monument.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ashmouth Hound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ashmouth Hound.Power = 2
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Island
