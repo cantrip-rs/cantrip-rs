@@ -1,0 +1,50 @@
+# Giant Growth made Memnite 4/4, so its last-known toughness, 4, is added to the 11 (CR 608.2h): 15, and both creature cards
+# return. Bot2's Goblin tokens are not among the creatures it may sacrifice.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Danse Macabre
+Memnite
+Swamp
+Giant Growth
+Island x9
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Forest
+Grizzly Bears
+Island x12
+
+[Dice]
+11
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Danse Macabre.Cast(Spend: G, R, R)
+Bot1.Choose(Grizzly Bears; Memnite)
+
+[Expect]
+Bot1.DiceRolled = d20: 15 (natural 11)
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

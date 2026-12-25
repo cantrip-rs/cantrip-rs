@@ -1,0 +1,51 @@
+# Bot1's only creatures are Goblin tokens, which it may not sacrifice, so nothing is added to the 14: Bot2's Grizzly Bears, the
+# only card put into a graveyard this way, returns under Bot1's control. Memnite, in Bot1's graveyard since before, is not among
+# those cards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Danse Macabre
+Memnite
+Shock
+Krenko's Command
+Swamp
+Island x9
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x12
+
+[Dice]
+14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Krenko's Command.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Danse Macabre.Cast
+? Bot1.Mana =
+
+[Expect]
+Bot1.DiceRolled = d20: 14
+Bot1.Battlefield = Goblin Token; Goblin Token; Grizzly Bears; Mox Jet; Swamp
+Bot2.Graveyard =
+Bot1.Graveyard = Danse Macabre; Black Lotus; Krenko's Command; Memnite; Shock; Black Lotus
