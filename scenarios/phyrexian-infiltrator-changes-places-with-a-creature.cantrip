@@ -1,0 +1,42 @@
+# Phyrexian Infiltrator: "{2}{U}{U}: Exchange control of this creature and target creature. (This effect lasts indefinitely.)" A Gleemox is no
+# creature (refused). Bot1 trades it for the Memnite, and each keeps what it got after the turn (CR 611.2a).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Phyrexian Infiltrator
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Phyrexian Infiltrator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Phyrexian Infiltrator.Activate(Bot2.Battlefield.Gleemox)
+Bot1.Battlefield.Phyrexian Infiltrator.Activate(Bot2.Battlefield.Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Memnite
+Bot2.Battlefield = Gleemox; Phyrexian Infiltrator
