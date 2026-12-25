@@ -1,0 +1,50 @@
+# Love on the Battlefield counts the creatures you attack with, whatever they attack (CR 508.1b): one Memnite attacks Bot2 and the other
+# Bot2's Ajani Resolute, so both gain first strike and Bot1 draws. The counter is only for combat damage dealt to a player: the
+# Memnite that hits Ajani (two loyalty, now one) gets none.
+
+[Bot1 Deck]
+Gleemox x3
+Love on the Battlefield
+Memnite x2
+Swamp
+Forest
+Island
+Plains x20
+
+[Bot2 Deck]
+Gleemox x2
+Ajani Resolute
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Love on the Battlefield.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Ajani Resolute.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 2
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2.Battlefield.Ajani Resolute)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite#2.Keywords = FirstStrike
+? Bot1.Hand = Swamp; Forest; Island
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 1
+Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite#2.Counters.PlusOnePlusOne = (absent)

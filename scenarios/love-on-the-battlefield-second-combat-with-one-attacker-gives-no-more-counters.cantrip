@@ -1,0 +1,57 @@
+# Love on the Battlefield: "this combat" (CR 603.7b) and "until end of turn" differ. On turn 5 both Memnites attack and each gets a
+# counter. Waves of Aggression untaps them and adds a combat, in which one Memnite attacks alone: nothing triggers and the
+# first combat's ability has ended, so it deals 2 damage, still with first strike, and gets no second counter. On turn 6 the first strike is gone.
+
+[Bot1 Deck]
+Gleemox x4
+Love on the Battlefield
+Memnite x2
+Waves of Aggression
+Gleemox
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Love on the Battlefield.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+? Bot1.Hand = Waves of Aggression
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Hand = Waves of Aggression; Island
+? Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Waves of Aggression.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Memnite#1 > Bot2)
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite#1.Keywords = FirstStrike
+[T5 Bot1.End]
+? Bot2.Life = 16
+? Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+? Bot1.Hand = Island
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Keywords = (absent)
+Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite#2.Counters.PlusOnePlusOne = 1

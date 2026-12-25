@@ -1,0 +1,46 @@
+# Love on the Battlefield, two attackers, one blocked. The Memnite that Bot2 blocks is Bot1's first striker (granted by the trigger,
+# CR 702.7a): it deals its 1 damage first and kills the 1/1 blocker before the blocker deals damage (CR 510.4), so it survives with
+# no counter, since it dealt no combat damage to a player. The unblocked Memnite deals combat damage to Bot2 and gets a +1/+1
+# counter.
+
+[Bot1 Deck]
+Black Lotus x2
+Love on the Battlefield
+Memnite x2
+Island x2
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Love on the Battlefield.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite#1.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite#2.Keywords = FirstStrike
+Bot2.Block(Memnite > Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#2.Power = 2
+Bot1.Battlefield.Memnite#2.Counters.PlusOnePlusOne = 1
