@@ -1,0 +1,33 @@
+# A manifested double-faced card (CR 701.40a, 712.8): Delver of Secrets, turned up for its front face's mana cost {U}, is the
+# front face, a 1/1 without flying.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Soul Summons
+Island x3
+Delver of Secrets
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul Summons.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield.#1.Activate
+Bot1.Battlefield.Island.Activate
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Delver of Secrets.FaceDown = (absent)
+Bot1.Battlefield.Delver of Secrets.Power = 1
+Bot1.Battlefield.Delver of Secrets.Keywords = (absent)
