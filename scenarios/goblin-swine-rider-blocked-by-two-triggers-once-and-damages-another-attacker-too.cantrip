@@ -1,0 +1,39 @@
+# Goblin Swine-Rider: "Whenever this creature becomes blocked, it deals 2 damage to each attacking creature and each blocking
+# creature." It attacks beside a Phyrexian Walker (0/3), and two of Bot2's Walkers block the Swine-Rider. It triggers once (CR
+# 509.3d): the other attacker and both blockers take 2 each, and Bot1's Walker that stayed home takes none.
+
+[Bot1 Deck]
+Mountain
+Goblin Swine-Rider
+Phyrexian Walker
+Phyrexian Walker
+Island x16
+
+[Bot2 Deck]
+Phyrexian Walker
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Swine-Rider.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Swine-Rider > Bot2; Phyrexian Walker#1 > Bot2)
+Bot2.Block(Phyrexian Walker#1 > Goblin Swine-Rider; Phyrexian Walker#2 > Goblin Swine-Rider)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker#1.Damage = 2
+? Bot1.Battlefield.Phyrexian Walker#2.Damage = 0
+? Bot2.Battlefield.Phyrexian Walker#1.Damage = 2
+? Bot2.Battlefield.Phyrexian Walker#2.Damage = 2
+
+[Expect]
+Bot1.Graveyard = Goblin Swine-Rider
+Bot2.Life = 20

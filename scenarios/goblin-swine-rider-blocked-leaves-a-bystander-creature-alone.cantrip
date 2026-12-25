@@ -1,0 +1,55 @@
+# Goblin Swine-Rider (1/1): "Whenever this creature becomes blocked, it deals 2 damage to each attacking creature and each blocking creature."
+# Bot2's Wall of Water (0/5, defender) blocks on turn 3. The trigger deals 2 to the attacking Swine-Rider (it dies) and 2 to the blocking
+# Wall (it survives). Bot2's Memnite is neither attacking nor blocking, so the trigger does not touch it and it stays alive.
+
+[Bot1 Deck]
+Mountain
+Goblin Swine-Rider
+Island x18
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Wall of Water
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Swine-Rider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wall of Water.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Swine-Rider > Bot2)
+Bot2.Block(Wall of Water > Goblin Swine-Rider)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Memnite.Damage = 0
+? Bot2.Battlefield.Wall of Water.Damage = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Goblin Swine-Rider
+Bot1.Life = 20
+Bot2.Battlefield = Island; Memnite; Mox Jet; Mox Ruby; Mox Sapphire; Wall of Water
+Bot2.Life = 20

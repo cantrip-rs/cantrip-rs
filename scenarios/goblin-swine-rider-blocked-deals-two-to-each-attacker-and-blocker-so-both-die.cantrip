@@ -1,0 +1,36 @@
+# Goblin Swine-Rider (1/1): "Whenever this creature becomes blocked, it deals 2 damage to each attacking creature and each blocking
+# creature." Bot1 attacks on turn 3 and Bot2's Ornithopter (0/2) blocks; the trigger's 2 damage kills both creatures.
+
+[Bot1 Deck]
+Mountain
+Goblin Swine-Rider
+Island x18
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Swine-Rider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Swine-Rider > Bot2)
+Bot2.Block(Ornithopter > Goblin Swine-Rider)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Goblin Swine-Rider
+Bot2.Graveyard = Ornithopter
+Bot1.Life = 20
+Bot2.Life = 20

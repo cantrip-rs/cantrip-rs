@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Swine-Rider",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature becomes blocked, it deals 2 damage to each attacking creature and each blocking creature."
+}
