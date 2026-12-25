@@ -284,7 +284,10 @@ def _face(face, names, index, core):
     out["type"] = face["type_line"]
     # A station card's [P/T] box is printed in its striation (CR 722.2b) and is no characteristic until it has the counters
     # (CR 722.2c): kept as the box it is, for the client to draw there, never as power and toughness.
-    station = re.search(r"^\d+\+ \|", face.get("oracle_text", ""), re.M) and face.get("power") and face.get("toughness")
+    # A die table's "20+ | " row (CR 706.3a) looks like a striation: only a card with station itself has those.
+    text = face.get("oracle_text", "")
+    band = re.search(r"^\d+\+ \|", text, re.M) if re.search(r"^Station\b", text, re.M) else None
+    station = band and face.get("power") and face.get("toughness")
     if station:
         out["stationPt"] = f"{face['power']}/{face['toughness']}"
     for key in ("power", "toughness", "loyalty", "defense"):
@@ -294,7 +297,6 @@ def _face(face, names, index, core):
     # A station card's keywords printed in a striation, and every line after it, are its bands' (CR 722.2a-b): the
     # permanent has them only with the counters, granted by the card's file, never as core keywords. Hearthhull was
     # drafted with the vigilance and haste of its 8+ band.
-    band = re.search(r"^\d+\+ \|", face.get("oracle_text", ""), re.M)
     always = face["oracle_text"][:band.start()] if band else face["oracle_text"]
     words = [ab.keyword for ab in index.split_abilities(always, names) if ab.keyword]
     keywords = [core[w] for w in dict.fromkeys(words) if w in core]
