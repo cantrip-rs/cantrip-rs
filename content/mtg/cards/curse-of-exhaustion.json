@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Exhaustion",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nEnchanted player can't cast more than one spell each turn."
+}
