@@ -1,0 +1,83 @@
+# Universal Automaton, a changeling, is a Dragon (CR 702.73a). On turn 3 it attacks alone: Dromoka, at home, bolsters 2
+# and the Automaton (1/1) gets both counters. On turn 4 Bot2's own Automaton attacks and nothing triggers. On turn 5
+# Dromoka and the Automaton both attack: two triggers. The first finds Ornithopter (0/2), then 2/4; the second finds the
+# Automaton (3/3), then 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Dromoka, the Eternal
+Universal Automaton
+Mox Jet
+Ornithopter
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Universal Automaton
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dromoka, the Eternal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Universal Automaton > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Universal Automaton.Counters.PlusOnePlusOne = 2
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Universal Automaton > Bot1)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Dromoka, the Eternal > Bot2; Universal Automaton > Bot2)
+Bot1.Triggers(Dromoka, the Eternal; Dromoka, the Eternal)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Universal Automaton.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Dromoka, the Eternal.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Universal Automaton.Counters.PlusOnePlusOne = (absent)
+Turn = 5
