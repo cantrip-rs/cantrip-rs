@@ -1,0 +1,47 @@
+# Splinter, Aging Champion: "When Splinter enters, destroy up to one target tapped creature." Bot1's Savannah Lions attacks on turn 3 and is
+# still tapped in its controller's main phase 2, so Splinter's trigger can target it. Bot2's untapped Llanowar Elves is refused, and the
+# Lions is destroyed; Bot2's Forest and Elves stay.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Savannah Lions
+Splinter, Aging Champion
+Plains x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Splinter, Aging Champion.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Llanowar Elves)
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Plains; Mox Pearl; Splinter, Aging Champion
+Bot1.Graveyard = Savannah Lions
+Bot2.Battlefield = Forest; Llanowar Elves

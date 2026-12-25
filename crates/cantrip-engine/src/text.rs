@@ -590,6 +590,8 @@ mod tests {
             "Scorpion, Seething Striker | Scorpion | not in its text | -",
             "Shapeshifter | Shapeshifter | e a number between 0 and 7. / [Shapeshifter]'s power is equal to the | name",
             "Sorcerer | Sorcerer | not in its text | -",
+            "Splinter, Aging Champion | Splinter | When [Splinter] enters, destroy up to o | name",
+            "Splinter, Aging Champion | Splinter | arget tapped creature. / When [Splinter] leaves the battlefield, | name",
             "Splinter, Hamato Yoshi | Splinter | not in its text | -",
             "Splinter, Radical Rat | Splinter | not in its text | -",
             "Swamp | Swamp | not in its text | -",
