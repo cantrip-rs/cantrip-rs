@@ -1,0 +1,45 @@
+# Arlinn, the Moon's Fury: Bot2's Erode destroys her with her "0: Until end of turn, Arlinn becomes a 5/5 Werewolf
+# creature" on the stack. The ability still resolves (CR 113.7a) and changes nothing: the card in the graveyard is a
+# new object (CR 400.7), with her front face up and no power (CR 712.6a). Bot1 may search for a basic land as Erode
+# says and finds none. Bot2 casts nothing on turn 2, so turn 3 is night.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Arlinn, the Pack's Hope
+Plains x20
+
+[Bot2 Deck]
+Plains
+Erode
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arlinn, the Pack's Hope.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+? DayNight = Night
+Bot1.Battlefield.Arlinn, the Moon's Fury.Activate(Ability: 0)
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Erode.Cast(Bot1.Battlefield.Arlinn, the Moon's Fury)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 1
+Bot1.Graveyard = Arlinn, the Pack's Hope; Black Lotus
+Bot1.Graveyard.Arlinn, the Pack's Hope.Power = (absent)

@@ -1,0 +1,65 @@
+# Cast at night, Arlinn enters as Arlinn, the Moon's Fury with loyalty 4 (CR 702.145b). "0: Until end of turn, Arlinn
+# becomes a 5/5 Werewolf creature with trample, indestructible, and haste.": she attacks the turn she comes in (CR
+# 702.10b), Memnite blocks, and 4 damage tramples over (CR 702.19b). Bot2's Erode does not destroy her (CR 702.12b);
+# Bot1 may search for a basic land as it says and finds none. Into the Night brings day and night into the game on turn
+# 1, and turn 5 is night. Bot1 casts three spells on turn 5, so turn 6 is day.
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Into the Night
+Mox Ruby
+Arlinn, the Pack's Hope
+Plains x20
+
+[Bot2 Deck]
+Plains
+Memnite
+Erode
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Into the Night.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arlinn, the Pack's Hope.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arlinn, the Moon's Fury.Counters.Loyalty = 4
+Bot1.Battlefield.Arlinn, the Moon's Fury.Activate(Ability: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Erode.Cast(Bot1.Battlefield.Arlinn, the Moon's Fury)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Arlinn, the Moon's Fury > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Arlinn, the Moon's Fury)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+DayNight = Day
+Bot1.Battlefield.Arlinn, the Pack's Hope.Types = Planeswalker
+Bot1.Battlefield.Arlinn, the Pack's Hope.Counters.Loyalty = 4

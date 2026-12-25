@@ -1,0 +1,72 @@
+# Arlinn, the Moon's Fury: "+2: Add {R}{G}." Bot2 casts nothing on turn 2, so on turn 3 Arlinn turns over with the 5
+# loyalty she has. The ability is a loyalty ability and no mana ability, so it uses the stack (CR 605.1a). Its two mana
+# pay for Grizzly Bears. On turn 5 she becomes a creature: Bot2's Lightning Bolt marks 3 damage on her and takes no
+# loyalty (CR 120.3c, 120.3e). On turn 6 she is a planeswalker with 7 loyalty again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Arlinn, the Pack's Hope
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arlinn, the Pack's Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Arlinn, the Pack's Hope.Activate(Ability: +1)
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Arlinn, the Moon's Fury.Transformed = true
+? Bot1.Battlefield.Arlinn, the Moon's Fury.Counters.Loyalty = 5
+Bot1.Battlefield.Arlinn, the Moon's Fury.Activate(Ability: +2)
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arlinn, the Moon's Fury.Counters.Loyalty = 7
+? Bot1.Mana = {R}{G}
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Battlefield.Arlinn, the Moon's Fury.Activate(Ability: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arlinn, the Moon's Fury.Types = Creature
+? Bot1.Battlefield.Arlinn, the Moon's Fury.Subtypes = Werewolf
+? Bot1.Battlefield.Arlinn, the Moon's Fury.Power = 5
+? Bot1.Battlefield.Arlinn, the Moon's Fury.Toughness = 5
+? Bot1.Battlefield.Arlinn, the Moon's Fury.Keywords = Haste; Indestructible; Nightbound; Trample
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Arlinn, the Moon's Fury)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Arlinn, the Moon's Fury.Damage = 3
+? Bot1.Battlefield.Arlinn, the Moon's Fury.Counters.Loyalty = 7
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Arlinn, the Moon's Fury > Bot2)
+[T6 Bot2.Main1]
+? Bot2.Life = 15
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Arlinn, the Moon's Fury.Types = Planeswalker
+Bot1.Battlefield.Arlinn, the Moon's Fury.Keywords = Nightbound
+Bot1.Battlefield.Arlinn, the Moon's Fury.Power = (absent)
+Bot1.Battlefield.Arlinn, the Moon's Fury.Counters.Loyalty = 7

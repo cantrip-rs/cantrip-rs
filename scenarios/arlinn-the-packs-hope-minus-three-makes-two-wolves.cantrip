@@ -1,0 +1,45 @@
+# "−3: Create two 2/2 green Wolf creature tokens." (CR 606.4). Arlinn comes in with loyalty 4 and has 1 left. On turn 3
+# the ability can't be activated with 1 loyalty (CR 606.6), and "+1" can. Bot2 casts a Mox on turn 2, so it stays day.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Arlinn, the Pack's Hope
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arlinn, the Pack's Hope.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Arlinn, the Pack's Hope.Counters.Loyalty = 4
+Bot1.Battlefield.Arlinn, the Pack's Hope.Activate(Ability: −3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arlinn, the Pack's Hope.Counters.Loyalty = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Arlinn, the Pack's Hope.Activate(Ability: −3; Cost: short)
+Bot1.Battlefield.Arlinn, the Pack's Hope.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Arlinn, the Pack's Hope.Counters.Loyalty = 2
+Bot1.Battlefield.Wolf Token#2.Power = 2
+Bot1.Battlefield.Wolf Token#3 = (absent)
+Bot1.Battlefield.Wolf Token#1.Power = 2
+Bot1.Battlefield.Wolf Token#1.Toughness = 2
+Bot1.Battlefield.Wolf Token#1.Colors = Green
+Bot1.Battlefield.Wolf Token#1.Subtypes = Wolf

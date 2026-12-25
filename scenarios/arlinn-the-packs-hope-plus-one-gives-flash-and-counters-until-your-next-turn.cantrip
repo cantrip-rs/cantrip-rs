@@ -1,0 +1,74 @@
+# "+1: Until your next turn, you may cast creature spells as though they had flash, and each creature you control enters
+# with an additional +1/+1 counter on it." (CR 702.8a, 614.1c). Bot1's Mox Jet, no creature, enters without a counter.
+# On turn 2 Bot2's Memnite gets none and Bot2 destroys Arlinn, but the effect goes on (CR 611.2a): Bot1 may cast
+# Memnite, which is 2/2, and not Mox Pearl; Bot2 can't cast its Ornithopter on Bot1's turn. In the upkeep of turn 3 the
+# effect is over: Ornithopter can't be cast until the main phase, and enters as a 0/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Arlinn, the Pack's Hope
+Mox Jet
+Memnite
+Mox Pearl
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Hero's Downfall
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arlinn, the Pack's Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Arlinn, the Pack's Hope.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arlinn, the Pack's Hope.Counters.Loyalty = 5
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Counters.PlusOnePlusOne = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Hero's Downfall.Cast(Bot1.Battlefield.Arlinn, the Pack's Hope)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Arlinn, the Pack's Hope = (absent)
+Bot2.Pass
+! Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Upkeep]
+! Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+! Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 2
