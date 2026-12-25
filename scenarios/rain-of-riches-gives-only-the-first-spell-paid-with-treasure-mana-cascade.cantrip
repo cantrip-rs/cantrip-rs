@@ -1,0 +1,62 @@
+# Rain of Riches makes two Treasures, and "the first spell you cast each turn that mana from a Treasure was spent to cast has
+# cascade". On turn 3 Bot1 has {R} from a Treasure and {R} from Mox Ruby, pays for Shock with the Mox's and has no cascade.
+# Lightning Bolt, the second spell but the first paid with a Treasure, cascades past the Island into Memnite. Fanatical Firebrand,
+# paid with the other Treasure, is the second such spell and has none.
+
+[Bot1 Deck]
+Rain of Riches
+Black Lotus
+Mox Ruby
+Mox Jet
+Shock
+Lightning Bolt
+Fanatical Firebrand
+Island
+Island
+Memnite
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rain of Riches.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2; Spend: R NonTreasure)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot2.Life = 18
+? Bot1.Library.Count = 13
+? Bot1.Mana = {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Fanatical Firebrand.Power = 1
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Library.Count = 12
+Exile.Count = 0
