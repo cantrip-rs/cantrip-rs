@@ -1,0 +1,73 @@
+# An effect that has replaced damage doesn't replace it again (CR 614.5), so two redirections that point at each other
+# come to an end. Bot1 activates Shaman en-Kor (1/2) on Lancers en-Kor and the Lancers on the Shaman. Bot2's Shock would
+# deal 2 to the Lancers: 1 is moved to the Shaman, and from there back to the Lancers, where it stays. The Lancers have
+# 2 damage and the Shaman none.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Pearl x7
+Shaman en-Kor
+Lancers en-Kor
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shaman en-Kor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lancers en-Kor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Lancers en-Kor)
+Bot2.Pass
+Bot1.Battlefield.Shaman en-Kor.Activate(Bot1.Battlefield.Lancers en-Kor; Ability: {0})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lancers en-Kor.Activate(Bot1.Battlefield.Shaman en-Kor)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Lancers en-Kor.Damage = 2
+Bot1.Battlefield.Shaman en-Kor.Damage = 0
