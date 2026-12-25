@@ -1,0 +1,67 @@
+# Three players. Florian's X is the total life the opponents lost: Shock takes 2 from Bot2 and Lava Dart 1 from Bot3, and the 3
+# that Bot1's own Lightning Bolt takes from Bot1 do not count, so X is 3: the third card, Memnite, may be chosen and the fourth,
+# Ornithopter, may not. The Ornithopter is on top afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Florian, Voldaren Scion
+Shock
+Lava Dart
+Lightning Bolt
+Gleemox
+Swamp
+Plains
+Forest
+Memnite
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Island x25
+
+[Bot3 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+[T1 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Florian, Voldaren Scion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lava Dart.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 17
+? Bot2.Life = 18
+? Bot3.Life = 19
+[T1 Bot1.Main2]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Memnite)
+
+[Expect]
+Exile = Memnite
+Bot1.Library.Top = Ornithopter
+Bot1.Life = 17

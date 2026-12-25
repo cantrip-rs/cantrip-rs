@@ -1,0 +1,73 @@
+# Florian: "You may play the exiled card this turn" covers a land (CR 305.1): X is 2 after Shock, and the Forest is exiled and
+# played as the land for turn 1. On turn 3 Shock again, and a Memnite is exiled but not cast; on turn 5 no life was lost, X is
+# 0, nothing is looked at and the library keeps its order, and the Memnite can no longer be cast.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Florian, Voldaren Scion
+Gleemox
+Shock
+Shock
+Ornithopter
+Forest
+Swamp
+Island
+Memnite
+Swamp
+Plains
+Mountain
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Florian, Voldaren Scion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Exile.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Exile = Memnite
+? Bot1.Library.Top = Plains
+[T5 Bot1.Main1]
+? Bot1.Library.Top = Mountain
+[T5 Bot1.Main2]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+? Bot1.Library.Top = Mountain
+! Bot1.Exile.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Florian, Voldaren Scion; Forest; Gleemox; Gleemox; Ornithopter
+Bot1.Library.Top = Mountain
+Exile = Memnite
