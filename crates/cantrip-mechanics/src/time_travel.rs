@@ -19,27 +19,9 @@ fn travellers(g: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
 
 /// Any number of `candidates`, chosen as time travel resolves (CR 608.2d).
 fn choose_any(g: &mut dyn Game, item: &StackItem, candidates: &[ObjectId], label: &'static str) -> Result<Vec<ObjectId>, Suspend> {
-    if candidates.is_empty() {
-        return Ok(Vec::new());
-    }
-    let ask = RequestKind::ChooseTarget {
-        source: item.object,
-        purpose: Purpose::Choose,
-        candidates: candidates.iter().map(|&id| Target::Object(id)).collect(),
-        optional: true,
-        least: 0,
-        count: count_u32(candidates.len()),
-        any_number: true,
-        label,
-        slot_player: None,
-        together: None,
-        replacing: None,
-        ability: None,
-    };
-    Ok(match g.ask(item.controller, ask)? {
-        Answer::Targets(chosen) => chosen.into_iter().filter_map(Target::object).collect(),
-        _ => Vec::new(),
-    })
+    let candidates = candidates.iter().map(|&id| Target::Object(id)).collect();
+    let chosen = crate::choose::any_number_of_targets(g, item.controller, item.object, candidates, label)?;
+    Ok(chosen.into_iter().filter_map(|t| t.object()).collect())
 }
 
 /// "Time travel" (CR 701.56a), as an effect on its own.

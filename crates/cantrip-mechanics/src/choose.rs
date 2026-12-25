@@ -20,6 +20,20 @@ pub fn one_target(g: &mut dyn Game, player: PlayerId, source: ObjectId, candidat
     Ok(match g.ask(player, ask)? { Answer::Targets(chosen) => chosen.first().copied(), _ => None })
 }
 
+/// "Choose any number of" `candidates` that are not targets (CR 608.2d: none, some or all), in the order chosen, with a label describing
+/// the choice; nothing is asked when there are none. Time travel and Feather, Radiant Arbiter use it.
+pub fn any_number_of_targets(g: &mut dyn Game, player: PlayerId, source: ObjectId, candidates: Vec<Target>, label: &'static str) -> Result<Vec<Target>, Suspend> {
+    if candidates.is_empty() {
+        return Ok(Vec::new());
+    }
+    let count = count_u32(candidates.len());
+    let ask = RequestKind::ChooseTarget {
+        source, purpose: Purpose::Choose, candidates, optional: true, least: 0, count, any_number: true, label,
+        slot_player: None, together: None, replacing: None, ability: None,
+    };
+    Ok(match g.ask(player, ask)? { Answer::Targets(chosen) => chosen.to_vec(), _ => Vec::new() })
+}
+
 /// "Choose [cards]": the cards `rule` allows (`crate::select`: how many, of what quality, together how), chosen from among
 /// `cards`, every one of which the player sees - a revealed hand, the cards looked at, a graveyard. Asked whenever there are
 /// cards to show, even when none of them may be chosen (seeing them is part of the effect: Duress); a caller with nothing
