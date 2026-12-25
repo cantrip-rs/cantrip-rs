@@ -1,0 +1,45 @@
+# Political Trickery: "Exchange control of target land you control and target land an opponent controls." Neither a second land of Bot1's own
+# nor Bot2's Gleemox can be the opponent's land (CR 601.2c). The Island goes over tapped, as it is, and the Forest can be tapped for mana at
+# once: a land has no summoning sickness (CR 302.6). It lasts (CR 701.12b): on turn 4 Bot2 has the Island untapped.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Political Trickery
+Island x16
+
+[Bot2 Deck]
+Gleemox
+Forest x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Political Trickery.Cast
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot1.Battlefield.Island#1)
+! Bot1.Target(Bot1.Battlefield.Island#2)
+! Bot1.Target(Bot2.Battlefield.Gleemox)
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Island.Tapped = false
+? Bot2.Battlefield = Gleemox; Island
+
+[Expect]
+Bot1.Graveyard = Political Trickery

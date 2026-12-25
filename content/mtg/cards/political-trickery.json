@@ -1,0 +1,6 @@
+{
+  "name": "Political Trickery",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Exchange control of target land you control and target land an opponent controls. (This effect lasts indefinitely.)"
+}
