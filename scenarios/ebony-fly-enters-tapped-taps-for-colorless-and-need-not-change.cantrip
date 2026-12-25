@@ -1,0 +1,42 @@
+# The Fly enters tapped and gives no mana on turn 1. On turn 3 it adds {C}, one of the four mana for its own {4}. The d6 shows 1
+# and Bot1 leaves it an artifact.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Ebony Fly
+Mox Pearl
+Mountain
+Island
+Island
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ebony Fly.Cast
+[Bot1.Main2]
+? Bot1.Battlefield.Ebony Fly.Tapped = true
+! Bot1.Battlefield.Ebony Fly.Activate(Ability: Add {C})
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ebony Fly.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ebony Fly.Activate(Ability: Roll a d6)
+Bot1.Decline
+
+[Expect]
+Bot1.DiceRolled = d6: 1
+Bot1.Battlefield.Ebony Fly.Types = Artifact
+Bot1.Battlefield.Ebony Fly.Tapped = true

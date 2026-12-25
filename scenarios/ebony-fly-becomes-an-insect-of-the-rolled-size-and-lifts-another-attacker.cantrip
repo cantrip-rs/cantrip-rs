@@ -1,0 +1,59 @@
+# One mana can't cast {2}, nor three, the Fly's own {C} among them, pay {4}. The d6 shows 5 and Bot1, asked after it, makes it a
+# 5/5 Insect artifact creature with flying. Attacking together with it, Memnite gets flying. On Bot2's turn the Fly is no
+# creature and Memnite has no flying.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Ebony Fly
+Memnite
+Mountain
+Mox Pearl
+Mox Sapphire
+Island x9
+
+[Bot2 Deck]
+Ornithopter
+Island x12
+
+[Dice]
+5
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Ebony Fly.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ebony Fly.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Ebony Fly.Activate(Ability: Roll a d6; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Ebony Fly.Activate(Ability: Roll a d6)
+? Bot1.Mana =
+Bot1.Accept
+? Bot1.Battlefield.Ebony Fly.Power = 5
+? Bot1.Battlefield.Ebony Fly.Toughness = 5
+? Bot1.Battlefield.Ebony Fly.Types = Artifact; Creature
+? Bot1.Battlefield.Ebony Fly.Subtypes = Insect
+? Bot1.Battlefield.Ebony Fly.Keywords = Flying
+Bot1.Attack(Ebony Fly; Memnite > Bot2)
+[Bot1.CombatDamage]
+? Bot1.Battlefield.Memnite.Keywords = Flying
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.DiceRolled = d6: 5
+Bot2.Life = 14
+Bot1.Battlefield.Ebony Fly.Types = Artifact
+Bot1.Battlefield.Ebony Fly.Power = (absent)
+Bot1.Battlefield.Memnite.Keywords = (absent)

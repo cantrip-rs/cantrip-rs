@@ -1,0 +1,55 @@
+# The d6 shows 1; Xenosquirrels makes it 0 and Night Shift of the Living Dead -1. The Fly's power and toughness are set to -1, not
+# to 0 (CR 107.1b), so with Glorious Anthem's +1/+1 it is a 0/0 and is put into the graveyard; from 0 it would be a 1/1.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp
+Xenosquirrels
+Night Shift of the Living Dead
+Glorious Anthem
+Ebony Fly
+Black Lotus
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Night Shift of the Living Dead.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ebony Fly.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Ebony Fly.Activate(Ability: Roll a d6)
+Bot1.Modes(Remove a +1/+1 counter to make it 0)
+Bot1.Modes(Pay 1 life to make it -1)
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d6: -1 (natural 1)
+Bot1.Battlefield.Xenosquirrels.Power = 2
+Bot1.Graveyard = Ebony Fly; Black Lotus; Black Lotus; Black Lotus; Black Lotus
