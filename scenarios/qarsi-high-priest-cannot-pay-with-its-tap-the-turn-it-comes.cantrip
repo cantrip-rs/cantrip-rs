@@ -1,0 +1,38 @@
+# Qarsi High Priest's {T} can't be paid on the turn it comes under Bot1's control (CR 302.6), with {1}{B} and Memnite at hand; on turn
+# 3 the same ability can be activated.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Qarsi High Priest
+Memnite
+Island x15
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Qarsi High Priest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Turn = 1
+! Bot1.Battlefield.Qarsi High Priest.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Qarsi High Priest.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield..FaceDownName = Island
+Bot1.Graveyard = Memnite
