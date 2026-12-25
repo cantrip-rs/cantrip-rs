@@ -157,8 +157,8 @@ struct Plan {
 /// still on the stack revealed it (behold, splice); or its revealing triggered an ability that has not yet left the stack
 /// (miracle, CR 702.94a). The card an ability is activated from in a hidden zone is revealed by the activation alone, one
 /// event (CR 602.2a, `Event::Revealed`), and is not kept revealed while the ability is on the stack (RX-7,
-/// `docs/rules-exceptions.md`). A continuous library-top reveal is derived through
-/// `library_visibility`, including the announcement barrier of CR 401.5.
+/// `docs/rules-exceptions.md`), but by a forecast ability for the rest of the upkeep (CR 702.57b, `hand_visibility`).
+/// A continuous library-top reveal is derived through `library_visibility`, including the announcement barrier of CR 401.5.
 pub(crate) fn seen_by_all(cx: &Cx, id: ObjectId, revealed_by_move: bool) -> bool {
     seen_by_all_in(cx.g, id, revealed_by_move)
 }
@@ -219,7 +219,7 @@ pub(crate) fn seen_by_all_in(g: &crate::Game, id: ObjectId, revealed_by_move: bo
                 || (o.zone.is(ZoneKind::Library)
                     && crate::library_visibility::top(g, o.owner) == Some(id)
                     && crate::library_visibility::reveals(g, o.owner))
-                || (o.zone.is(ZoneKind::Hand) && crate::hand_visibility::revealed(g, g.cards, id))
+                || (o.zone.is(ZoneKind::Hand) && crate::hand_visibility::revealed(g, g.cards, &g.log, id))
                 || s.stack.iter().any(|i| match i.kind {
                     // The cards its cost or announcement revealed are among the objects its cost chose (`StackItem::members`):
                     // a spell's spliced cards and those it beheld (CR 702.47a, 701.4a), revealed from its announcement
@@ -463,7 +463,7 @@ fn move_together_entering_moves(
     // they all move. The last-known information of each permanent leaving is taken before any of them leaves (CR 603.10a).
     takeback::settled(cx, Rule::Hands, crate::hand_visibility::sync);
     let hands_before = crate::hand_visibility::mask(cx, cx.cards());
-    let cards_before = crate::hand_visibility::cards(cx, cx.cards());
+    let cards_before = crate::hand_visibility::cards(cx, cx.cards(), &cx.g.log);
     let mut plans: Vec<Plan> = Vec::with_capacity(moves.len());
     let mut regenerating: Vec<(ObjectId, bool)> = Vec::new();
     let mut shielded: Vec<ObjectId> = Vec::new();
@@ -1028,7 +1028,7 @@ fn move_together_entering_moves(
     // A card a rule keeps public alone is judged by the rule as it now stands. One the rule finds through this very move's
     // record (Firestorm Phoenix's "that card", the object the Phoenix became) is not yet in the history here: its arrival is
     // public by where it came from, and `hand_visibility::sync` shows it to each seat once the batch is recorded.
-    let cards_after = crate::hand_visibility::cards(cx, cx.cards());
+    let cards_after = crate::hand_visibility::cards(cx, cx.cards(), &cx.g.log);
     // The first arranged record begins this move's (`arranged_first`), so a reader can tell them from the next move's.
     let mut first = true;
     for event in &mut events {

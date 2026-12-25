@@ -1,5 +1,6 @@
 //! Continuous public hands: Enduring Renewal, Revelation and Zur's Weirding; and
-//! single cards of a hand a resolved rule keeps revealed (Firestorm Phoenix).
+//! single cards of a hand a resolved rule keeps revealed (Firestorm Phoenix) or
+//! the activation of their forecast ability does (CR 702.57b).
 //! A visibility rule is not a reveal action. History records what seats were
 //! shown, and moves record visibility on each side of their simultaneous batch.
 use crate::{Cx, permissions, layers};
@@ -45,31 +46,59 @@ pub(crate) fn mask(q: &dyn Query, cards: &CardTable) -> u8 {
 }
 
 /// The cards of hands that a resolved rule keeps public one by one (`LastingRuleKind::RevealedInHand`, CR 701.20a: Firestorm
-/// Phoenix's "that player plays with that card revealed in their hand"), beside the whole hands `mask` makes public. The hands
-/// are walked only while some resolved rule about an open set lasts, which is none in nearly every game.
-pub(crate) fn cards(q: &dyn Query, table: &'static CardTable) -> Vec<ObjectId> {
+/// Phoenix's "that player plays with that card revealed in their hand") or their forecast does (`forecast`), beside the whole
+/// hands `mask` makes public. The hands are walked only while some resolved rule about an open set lasts, which is none in
+/// nearly every game, or during an upkeep.
+pub(crate) fn cards(q: &dyn Query, table: &'static CardTable, log: &[Record]) -> Vec<ObjectId> {
     let s = q.state();
-    if !s.effects.iter().any(|e| matches!(e.kind, EffectKind::LastingRule { .. })) {
+    let ruled = s.effects.iter().any(|e| matches!(e.kind, EffectKind::LastingRule { .. }));
+    if !ruled && s.turn.step() != Step::Upkeep {
         return Vec::new();
     }
     s.seats()
         .flat_map(|p| s.zone(Zone::hand(p)).iter().copied())
-        .filter(|&id| crate::static_rules::lasting_rules_on(q, table, id, LastingRuleKind::RevealedInHand).next().is_some())
+        .filter(|&id| {
+            forecast(q, table, log, id)
+                || ruled && crate::static_rules::lasting_rules_on(q, table, id, LastingRuleKind::RevealedInHand).next().is_some()
+        })
         .collect()
 }
 
-/// Whether `id`, a card in a hand, is public now: its whole hand is (`mask`), or a rule keeps it so alone (`cards`).
-pub(crate) fn revealed(q: &dyn Query, table: &'static CardTable, id: ObjectId) -> bool {
+/// Whether `id`, a card in a hand, is kept revealed there by its forecast ability (CR 702.57b): "That player plays with that
+/// card revealed in their hand until it leaves the player's hand or until a step or phase that isn't an upkeep step begins,
+/// whichever comes first." So the ability has been activated since the last step that isn't an upkeep began: an upkeep added
+/// right after this one goes on showing the card, one that comes after another step does not. A card that left the hand is
+/// another object (CR 400.7), which no activation names.
+///
+/// `log` is the game's whole history. Reading it here is not a question about the past that could tell the rounds of a loop
+/// apart (`loops`, `history::note_read`): within a step only an activation changes the answer, and that is a choice, which
+/// ends the run of passes.
+fn forecast(q: &dyn Query, table: &'static CardTable, log: &[Record], id: ObjectId) -> bool {
+    let is_forecast = |ability: &AbilityDef| matches!(ability, AbilityDef::Activated(a) if a.forecast);
+    q.state().turn.step() == Step::Upkeep
+        && table.get(q.obj(id).card).abilities.iter().any(is_forecast)
+        && log
+            .iter()
+            .rev()
+            .take_while(|r| !matches!(r.event, Event::StepBegan { step, .. } if step != Step::Upkeep))
+            .any(|r| matches!(r.event, Event::AbilityActivated { source, ability, .. } if source == id && is_forecast(table.ability(ability))))
+}
+
+/// Whether `id`, a card in a hand, is public now: its whole hand is (`mask`), or a rule or its forecast keeps it so alone
+/// (`cards`).
+pub(crate) fn revealed(q: &dyn Query, table: &'static CardTable, log: &[Record], id: ObjectId) -> bool {
     let zone = q.obj(id).zone;
     zone.is(ZoneKind::Hand)
         && (mask(q, table) & (1 << zone.player.0) != 0
-            || crate::static_rules::lasting_rules_on(q, table, id, LastingRuleKind::RevealedInHand).next().is_some())
+            || crate::static_rules::lasting_rules_on(q, table, id, LastingRuleKind::RevealedInHand).next().is_some()
+            || forecast(q, table, log, id))
 }
 
 /// Whether `player` has been shown `card` since it arrived where it is (an object in a hand is that card only from its
-/// arrival, CR 400.7): read back through the history to that arrival.
-fn shown_since_it_arrived(q: &dyn Query, player: PlayerId, card: ObjectId) -> bool {
-    for r in q.history().all().iter().rev() {
+/// arrival, CR 400.7): read back through the history to that arrival. No later event unsays it, and it is asked only to record
+/// that very thing, so it is no question about the past that tells the rounds of a loop apart (`loops`).
+fn shown_since_it_arrived(log: &[Record], player: PlayerId, card: ObjectId) -> bool {
+    for r in log.iter().rev() {
         match r.event {
             Event::Shown { player: p, card: c } if p == player && c == card => return true,
             Event::ZoneChange { new, .. } if new == card => return false,
@@ -83,15 +112,16 @@ pub(crate) fn sync(cx: &mut Cx) {
     let mask = mask(cx, cx.cards());
     let gained = mask & !cx.s().shown_hands;
     cx.st().set_shown_hands(mask);
-    // A card a rule keeps public alone, in a hand not public as a whole, is shown to each other seat once, as it becomes public.
-    for card in cards(cx, cx.cards()) {
+    // A card a rule or its forecast keeps public alone, in a hand not public as a whole, is shown to each
+    // other seat once, as it becomes public.
+    for card in cards(cx, cx.cards(), &cx.g.log) {
         let owner = cx.s().obj(card).zone.player;
         if mask & (1 << owner.0) != 0 {
             continue;
         }
         let seats: Vec<_> = cx.s().apnap().filter(|&p| p != owner).collect();
         for player in seats {
-            if !shown_since_it_arrived(cx, player, card) {
+            if !shown_since_it_arrived(&cx.g.log, player, card) {
                 cx.record(Event::Shown { player, card });
             }
         }

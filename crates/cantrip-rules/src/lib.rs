@@ -113,6 +113,8 @@ mod covered_window_tests;
 mod hand_visibility;
 #[cfg(test)]
 mod hand_visibility_tests;
+#[cfg(test)]
+mod forecast_tests;
 mod world;
 mod given;
 mod loops;
@@ -1815,10 +1817,10 @@ impl Game {
         hand_visibility::mask(self, self.cards)
     }
 
-    /// The cards of hands a resolved rule keeps public one by one (`LastingRuleKind::RevealedInHand`: Firestorm Phoenix),
-    /// beside the whole hands of `revealed_hands`.
+    /// The cards of hands a resolved rule keeps public one by one (`LastingRuleKind::RevealedInHand`: Firestorm Phoenix) or
+    /// their activated forecast ability does (CR 702.57b), beside the whole hands of `revealed_hands`.
     pub fn revealed_hand_cards(&self) -> Vec<ObjectId> {
-        hand_visibility::cards(self, self.cards)
+        hand_visibility::cards(self, self.cards, &self.log)
     }
 
     /// Whether `player` may look at the top card of their library any time (CR 401.2), as a permanent they control says.

@@ -1582,6 +1582,13 @@ pub struct ActivatedDef {
     /// other ability of a card in hand. Set by the keyword's shared mechanics (`ninjutsu::ninjutsu`), never by a card, and
     /// held to the words by `cantrip-cards/tests/ninjutsu_matches_oracle.rs`.
     pub ninjutsu: bool,
+    /// A forecast ability (CR 702.57a): activated from a hand, only during the upkeep of the card's owner and only once each
+    /// turn. The player "plays with that card revealed in their hand until it leaves the player's hand or until a step or
+    /// phase that isn't an upkeep step begins, whichever comes first" (CR 702.57b), which the core's public hands read from
+    /// the activation the history records (`cantrip_rules::hand_visibility`). Revealing the card is no part of `cost`: every
+    /// activation from a hand reveals its card (CR 602.2a). Set by the keyword's shared mechanics (`forecast::ability`),
+    /// never by a card, and held to the words by `cantrip-cards/tests/forecast_matches_oracle.rs`. Implies `once_each_turn`.
+    pub forecast: bool,
     /// "Sacrifice an artifact or discard a nonland card", "Pay {3} or discard a card" (CR 601.2b, 602.2b, 118.3): the part of
     /// the cost that names a choice between ways of paying, one of which the player chooses as the ability is announced,
     /// before X and its targets; it is paid with `cost`, the two together. A way may be or include mana: that mana is part
@@ -1690,6 +1697,7 @@ impl ActivatedDef {
         plot: false,
         cycling: false,
         ninjutsu: false,
+        forecast: false,
         x_cant_be_zero: false,
         x_defined: None,
         x_mana: XMana::ANY,

@@ -1074,6 +1074,18 @@ impl AbilityDef {
         AbilityDef::Activated(ActivatedDef { ninjutsu: true, ..activated(self, "only an activated ability is a ninjutsu ability") })
     }
 
+    /// A forecast ability (CR 702.57a-b): activated from a hand, "only once each turn", its card kept revealed there
+    /// (`ActivatedDef::forecast`). Its "only during the upkeep step of the card's owner" is the forecast mechanics' condition
+    /// (`forecast::ability`). For the keyword's shared mechanics alone.
+    pub const fn forecast(self) -> AbilityDef {
+        AbilityDef::Activated(ActivatedDef {
+            from: ZoneKind::Hand,
+            once_each_turn: true,
+            forecast: true,
+            ..activated(self, "only an activated ability is a forecast ability")
+        })
+    }
+
     /// "X can't be 0" (CR 107.3a, 602.2b): the X of its activation cost is announced as 1 or more.
     pub const fn x_cant_be_zero(self) -> AbilityDef {
         AbilityDef::Activated(ActivatedDef { x_cant_be_zero: true, ..activated(self, "only an activated ability announces an X") })
