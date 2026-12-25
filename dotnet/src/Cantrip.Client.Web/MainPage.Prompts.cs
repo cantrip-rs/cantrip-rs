@@ -1600,7 +1600,7 @@ public sealed partial class MainPage
             "Draw" => prompt.Amount == 1 ? "draws a card" : $"draws {prompt.Amount} cards",
             "Gift" => "is promised the gift",
             "LookAtHand" => "shows you their hand, then you choose a card name",
-            "ChooseRevealedCard" => "chooses which revealed card goes into your hand; the other is exiled with a silver counter",
+            "ChooseRevealedCard" => $"makes the choice {source} leaves to an opponent",
             "GainControl" => "gains control of this artifact",
             "GainControlOf" => $"gains control of {subject}",
             "SeparatePiles" => $"separates the {(prompt.Amount == 1 ? "revealed card" : $"{prompt.Amount} revealed cards")} into two piles",
