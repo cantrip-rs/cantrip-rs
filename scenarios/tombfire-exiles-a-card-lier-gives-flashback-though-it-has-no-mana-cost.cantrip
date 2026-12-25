@@ -1,0 +1,37 @@
+# Lier gives each instant and sorcery card in Bot1's graveyard flashback. Ancestral Vision has no mana cost: it can't be cast that
+# way (the 2025-06-06 ruling), but it is a card with flashback, so Tombfire exiles it with Careful Study. The Island and the Lotuses
+# stay.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Lier, Disciple of the Drowned
+Careful Study
+Tombfire
+Ancestral Vision
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ancestral Vision; Island)
+Bot1.Hand.Lier, Disciple of the Drowned.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Ancestral Vision.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tombfire.Cast(Bot1)
+[Bot1.Main2]
+
+[Expect]
+Exile = Ancestral Vision; Careful Study
+Bot1.Graveyard = Tombfire; Island; Black Lotus; Black Lotus

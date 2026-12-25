@@ -3399,6 +3399,10 @@ impl Query for Game {
         permissions::has_granted_way(self, self.cards, card)
     }
 
+    fn has_given_flashback(&self, card: ObjectId) -> bool {
+        permissions::has_given_flashback(self, self.cards, card)
+    }
+
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
         crate::mana::search::mana_could_pay(mana, at_most, cost)
     }
@@ -3518,6 +3522,10 @@ impl Query for Cx<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         permissions::has_granted_way_as_cast(self, card, None).unwrap_or_else(|| permissions::has_granted_way(self, self.cards(), card))
+    }
+
+    fn has_given_flashback(&self, card: ObjectId) -> bool {
+        permissions::has_given_flashback(self, self.cards(), card)
     }
 
     fn mana_ability_x(&self) -> Option<u32> {

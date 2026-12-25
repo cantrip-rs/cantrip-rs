@@ -2284,7 +2284,7 @@ pub enum WayKind {
     /// Mutate (CR 702.140a): cast for it, the card is a mutating creature spell (`mutating_face`) that targets a non-Human
     /// creature with the same owner (`intrinsic::MUTATE_TARGET`), and merges with it as it resolves (CR 702.140c, 731).
     Mutate,
-    /// Flashback (CR 702.34a): "a card with flashback" asks it of the card's own ways.
+    /// Flashback (CR 702.34a), the card's own or one a permanent gives it (`GrantedWay::kind`): "a card with flashback" asks it.
     Flashback,
     /// Dash (CR 702.109a): "as long as this permanent's dash cost was paid" asks it.
     Dash,

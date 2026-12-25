@@ -555,6 +555,23 @@ pub(crate) fn has_granted_way(q: &dyn Query, cards: &CardTable, card: ObjectId) 
         .any(|w| !w.what.permission && w.what.from == zone && (w.what.cost)(q, &w.asker(), card, obj.owner).is_some())
 }
 
+/// `Query::has_given_flashback`: flashback a permission to cast `card` is (`PlayGrant::flashback`), or a way a permanent or an
+/// emblem gives it, asked as `has_granted_way` is.
+pub(crate) fn has_given_flashback(q: &dyn Query, cards: &CardTable, card: ObjectId) -> bool {
+    let s = q.state();
+    let obj = s.obj(card);
+    if !obj.zone.is(ZoneKind::Graveyard) {
+        return false;
+    }
+    if s.permissions.iter().any(|p| p.grant.flashback && s.permission_covers(p, card) && s.permission_lasts(p)) {
+        return true;
+    }
+    let _others = q.others_text();
+    granted_ways_of(cards, s, q.events()).iter().any(|w| {
+        w.what.kind == WayKind::Flashback && w.what.from == ZoneKind::Graveyard && (w.what.cost)(q, &w.asker(), card, obj.owner).is_some()
+    })
+}
+
 /// `Query::has_granted_way` of `card` while a cast of it is judged (`judging_cast`), before it is made: as the spell it would
 /// be, which has the ability given to its card that it is cast by and none other the card has where it is (CR 400.7g), so a
 /// card Underworld Breach gives escape is judged without it where Yawgmoth's Will has it cast. `face`: the face it would be

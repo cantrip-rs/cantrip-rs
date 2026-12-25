@@ -274,6 +274,10 @@ impl Query for AsSpell<'_> {
         self.q.has_granted_way(card)
     }
 
+    fn has_given_flashback(&self, card: ObjectId) -> bool {
+        self.q.has_given_flashback(card)
+    }
+
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
         crate::mana::search::mana_could_pay(mana, at_most, cost)
     }
@@ -437,6 +441,10 @@ impl Query for WithWords<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.q.has_granted_way(card)
+    }
+
+    fn has_given_flashback(&self, card: ObjectId) -> bool {
+        self.q.has_given_flashback(card)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
@@ -820,6 +828,10 @@ impl Query for AsFace<'_> {
         as_cast.unwrap_or_else(|| self.cx.has_granted_way(card))
     }
 
+    fn has_given_flashback(&self, card: ObjectId) -> bool {
+        self.cx.has_given_flashback(card)
+    }
+
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
         crate::mana::search::mana_could_pay(mana, at_most, cost)
     }
@@ -1032,6 +1044,10 @@ impl Query for QueryAsFace<'_> {
         self.q.has_granted_way(card)
     }
 
+    fn has_given_flashback(&self, card: ObjectId) -> bool {
+        self.q.has_given_flashback(card)
+    }
+
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
         crate::mana::search::mana_could_pay(mana, at_most, cost)
     }
@@ -1169,6 +1185,10 @@ impl Query for WithX<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.q.has_granted_way(card)
+    }
+
+    fn has_given_flashback(&self, card: ObjectId) -> bool {
+        self.q.has_given_flashback(card)
     }
 
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {

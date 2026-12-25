@@ -14,11 +14,27 @@ pub const fn way(cost: Cost, text: &'static str) -> WayDef {
         .kind(WayKind::Flashback)
 }
 
+/// "Each [card] in your graveyard has flashback. The flashback cost is equal to its mana cost" (CR 702.34a, 113.6): a way a
+/// permanent gives, whose `cost` says which cards have it and is that mana cost. A card with no mana cost has flashback and no
+/// flashback cost, so it can't be cast by it (the 2025-06-06 rulings; CR 118.6). Lier, Disciple of the Drowned and Iroh, Grand
+/// Lotus print it.
+pub const fn granted_for_its_mana_cost(text: &'static str, cost: GrantedCost) -> GrantedWay {
+    GrantedWay { condition: Some(has_a_mana_cost), ..granted(text, cost) }
+}
+
+/// Flashback a permanent gives cards in its controller's graveyard (CR 702.34a, 113.6), for a `cost` that can be paid.
+pub const fn granted(text: &'static str, cost: GrantedCost) -> GrantedWay {
+    GrantedWay { text, cost, flashback: true, kind: WayKind::Flashback, ..GrantedWay::CAST }
+}
+
+fn has_a_mana_cost(q: &dyn Query, _: &Asker, card: ObjectId, _: PlayerId) -> bool {
+    q.card(q.chars(card).card).has_cost
+}
+
 /// "A card with flashback" (CR 702.34a): the card has the keyword itself, read from what it is now, so a card exiled face down,
-/// which has no characteristics (CR 406.3a), has none. Flashback another effect gives (Snapcaster Mage, Lier, Disciple of the
-/// Drowned) is given only to a card in a graveyard and ends as the card leaves it (CR 400.7); the engine keeps it as a
-/// permission to cast from there, not among the card's ways, so this reads only the card's own. Sorceress's Schemes, Runic
-/// Repetition and Rootcoil Creeper ask it of an exiled card.
+/// which has no characteristics (CR 406.3a), has none; or, in a graveyard, an effect gives it (Snapcaster Mage, Lier, Disciple of
+/// the Drowned: `Query::has_given_flashback`), until the card leaves it (CR 400.7). Tombfire asks it of a card in a graveyard;
+/// Sorceress's Schemes, Runic Repetition and Rootcoil Creeper of an exiled card.
 pub fn has_flashback(q: &dyn Query, card: ObjectId) -> bool {
-    q.card(q.chars(card).card).ways.iter().any(|way| way.kind == WayKind::Flashback)
+    q.card(q.chars(card).card).ways.iter().any(|way| way.kind == WayKind::Flashback) || q.has_given_flashback(card)
 }

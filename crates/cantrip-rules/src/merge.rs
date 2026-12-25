@@ -339,6 +339,10 @@ impl Query for AsText<'_> {
         self.q.has_granted_way(card)
     }
 
+    fn has_given_flashback(&self, card: ObjectId) -> bool {
+        self.q.has_given_flashback(card)
+    }
+
     fn mana_could_pay(&self, mana: &[(Mana, u32, bool)], at_most: u32, cost: &ManaCost) -> bool {
         crate::mana::search::mana_could_pay(mana, at_most, cost)
     }

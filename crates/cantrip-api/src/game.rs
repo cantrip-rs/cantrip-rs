@@ -1439,6 +1439,14 @@ pub trait Query {
     ///
     /// What "with no abilities" asks besides the card's own text (`targets::has_no_abilities`).
     fn has_granted_way(&self, card: ObjectId) -> bool;
+
+    /// Whether `card`, in a graveyard, has flashback an effect gives it there (CR 702.34a): a resolved spell's or ability's
+    /// ("target instant or sorcery card in your graveyard gains flashback until end of turn", Snapcaster Mage;
+    /// `PlayGrant::flashback`), or a permanent's ("each instant and sorcery card in your graveyard has flashback", Lier,
+    /// Disciple of the Drowned; a `GrantedWay` of `WayKind::Flashback`) - whether or not it may be cast by it now, so a card
+    /// with no mana cost has it (the 2025-06-06 rulings). What "a card with flashback" asks besides the card's own
+    /// (`flashback::has_flashback`).
+    fn has_given_flashback(&self, card: ObjectId) -> bool;
 }
 
 /// Changing the game.
