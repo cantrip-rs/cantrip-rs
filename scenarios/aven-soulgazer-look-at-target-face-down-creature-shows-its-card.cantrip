@@ -1,0 +1,58 @@
+# Aven Soulgazer: "{2}{W}: Look at target face-down creature." Bot2 casts Ainok Tracker face down for its morph on turn 2. On turn 5
+# Bot1 looks at it once (CR 708.5), with no leave to go on looking, and the creature stays face down. Aven Soulgazer
+# itself is face up, so it is refused as the target.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Aven Soulgazer
+Plains
+Plains
+Plains
+Plains
+Plains x15
+
+[Bot2 Deck]
+Black Lotus
+Ainok Tracker
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Ainok Tracker.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aven Soulgazer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Sees.Bot2.FaceDown =
+! Bot1.Battlefield.Aven Soulgazer.Activate(Bot1.Battlefield.Aven Soulgazer)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Aven Soulgazer.Activate(Bot2.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Looked.Count = 1
+Bot1.Sees.Bot2.FaceDown =
+Bot2.Battlefield..FaceDown = true
+Bot1.Battlefield.Aven Soulgazer.Keywords = Flying
