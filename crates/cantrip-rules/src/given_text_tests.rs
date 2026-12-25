@@ -1267,6 +1267,7 @@ static RULES: CardDef = CardDef {
     wither_damage: &[|q, me| hear(q, me.source, "wither damage", false)],
     unredirectable_damage: &[|q, me, _, _, _| hear(q, me.source, "unredirectable", false)],
     uncounterable_abilities: &[|q, me, _| hear(q, me.source, "uncounterable", false)],
+    uncounterable_if: &[|q, me| hear(q, me.source, "uncounterable itself", false)],
     mana_kept: &[|q, me, _, _| hear(q, me.source, "mana kept", false)],
     mana_lost_becomes: &[|q, me, _| hear(q, me.source, "mana becomes", None)],
     cant_gain_life: &[|q, me, _| hear(q, me.source, "gain life", false)],
@@ -1402,6 +1403,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         rules::damage_stays(cx, &[creature]);
         rules::zero_loyalty_stays(cx, creature);
         rules::legend_rule_exempt(cx, creature);
+        rules::spell_says_it_cant_be_countered(cx, source);
         rules::skips_step(cx, YOU, Step::Draw);
         while let Some(card) = cx.s().library_top(YOU) {
             cx.st().zone_remove(Zone::library(YOU), card);
@@ -1416,7 +1418,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 70, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 71, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.

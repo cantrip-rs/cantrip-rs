@@ -578,6 +578,14 @@ pub fn ability_cant_be_countered(cx: &Cx, item: &StackItem) -> bool {
     })
 }
 
+/// Whether the spell `spell` says of itself that it can't be countered and its condition is true now (CR 101.2, 701.6a,
+/// `CardDef::uncounterable_if`), while it has its abilities (CR 113.6). Asked only as an effect would counter it.
+pub fn spell_says_it_cant_be_countered(cx: &Cx, spell: ObjectId) -> bool {
+    source_texts(cx, spell, |c| !cx.card(c).uncounterable_if.is_empty()).any(|t| {
+        t.def.uncounterable_if.iter().enumerate().any(|(k, holds)| holds(cx, &t.asker(cx, RuleList::UncounterableIf, k)))
+    })
+}
+
 /// Which of the `damaged` permanents keep their damage through this cleanup step (CR 514.2): those a static ability of a
 /// permanent on the battlefield says so of (`CardDef::damage_stays`), while that permanent has its abilities (CR 613.1f).
 /// Asked only in a cleanup step with damage marked, so the battlefield is searched then.
