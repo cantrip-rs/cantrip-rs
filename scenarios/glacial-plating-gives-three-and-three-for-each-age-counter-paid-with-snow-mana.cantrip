@@ -1,0 +1,65 @@
+# Glacial Plating: "Cumulative upkeep {S}" (CR 107.4h) is paid with one mana from a snow source for each age counter. Mana from
+# Gleemox does not pay it, mana from Snow-Covered Plains does. The enchanted Memnite gets +3/+3 for each age counter on the Aura
+# (CR 613.4c): 1/1, 4/4, then 7/7. When Bot1 has two snow lands for three counters it can't pay, and the Memnite is 1/1 again.
+
+[Bot1 Deck]
+Glacial Plating
+Gleemox x4
+Memnite
+Snow-Covered Plains
+Snow-Covered Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Glacial Plating.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.PayCost
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.PayCost
+? Bot1.Mana = {W}
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Hand.Snow-Covered Plains.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Plains.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.PayCost
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 7
+? Bot1.Battlefield.Memnite.Toughness = 7
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.Battlefield.Snow-Covered Plains.Activate
+! Bot1.PayCost
+Bot1.Decline
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Glacial Plating
