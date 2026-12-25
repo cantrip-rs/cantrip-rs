@@ -1,0 +1,61 @@
+# Efreet Flamepainter (power 1, double strike): "Whenever this creature deals combat damage to a player, you may cast target
+# instant or sorcery card from your graveyard without paying its mana cost. If that spell would be put into your graveyard,
+# exile it instead." Bot1 casts Lightning Bolt at Bot2 on turn 1, so it is in Bot1's graveyard. On turn 9 Efreet attacks
+# unblocked. Its first-strike damage (1) fires the trigger; Bot1 takes the Bolt, which is cast for no mana at Bot2 (3 damage)
+# and exiled on resolution. The regular damage step (1) then finds no instant or sorcery left to target, so nothing is asked.
+# Bot2 goes 20 -> 17 (Bolt) -> 16 (first strike) -> 13 (Bolt) -> 12 (regular damage).
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Efreet Flamepainter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Efreet Flamepainter.Cast
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Efreet Flamepainter)
+Bot1.Accept
+Bot1.Target(Bot2)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Exile = Lightning Bolt
+Bot1.Battlefield.Efreet Flamepainter.Keywords = DoubleStrike
