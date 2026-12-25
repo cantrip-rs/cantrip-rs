@@ -4555,6 +4555,14 @@ pub fn return_a_creature_of_either_color_you_control<const A: u8, const B: u8>(g
     return_a_permanent_you_control_to_hand(g, item, rule)
 }
 
+/// "Return a creature you control to its owner's hand" (CR 608.2d): nothing is targeted. As the ability resolves its controller
+/// chooses one creature they control, the ability's own source among them (it may return itself), and nothing returns with none.
+/// Shrieking Drake, Whitemane Lion, Storm Sculptor, Keymaster Rogue and Stonecloaker print it as they enter, Roaring Primadox and
+/// Species Gorger on upkeep.
+pub fn return_a_creature_you_control_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    return_a_permanent_you_control_to_hand(g, item, crate::select::creature_permanents(crate::select::exactly(1)))
+}
+
 /// "Put this card from your graveyard into your library [second, third] from the top" (CR 401.7): the ability's own source, with
 /// `ABOVE` cards left on top of it, or on the bottom of a library with fewer. Nothing if it is no longer the object it was by
 /// the time the ability resolves (CR 400.7). Screaming Swarm (second from the top, one above), Bookwurm (third, two) and
