@@ -1,0 +1,55 @@
+# Sinister Waltz with two of its three targets gone (CR 608.2b, the ruling): Bot1 exiles both Memnites from its graveyard with Surgical Extraction
+# in response. The one creature card left returns to the battlefield and nothing goes to the bottom of the library.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Buried Alive
+Sinister Waltz
+Surgical Extraction
+Memnite
+Memnite
+Ornithopter
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite#1; Memnite#2; Ornithopter)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sinister Waltz.Cast
+Bot1.Target(Bot1.Graveyard.Memnite#1; Bot1.Graveyard.Memnite#2; Bot1.Graveyard.Ornithopter)
+Bot1.Hand.Surgical Extraction.Cast(Bot1.Graveyard.Memnite#1)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bot1.Graveyard.Memnite#1; Bot1.Graveyard.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Ruby; Mox Jet; Ornithopter
+Bot1.Library = Plains
+Exile = Memnite; Memnite
