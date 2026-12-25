@@ -1,0 +1,62 @@
+# Kimahri, Valiant Guardian: turn 3, a +1/+1 counter, Bot2's Memnite tapped, and Kimahri a copy of it with its own name, vigilance
+# and this ability (CR 707.9a-b). Its own side's creature is no target. Turn 5 it becomes the Ornithopter. Turn 7 Bot1 declines:
+# counter and tap happen all the same, and the copy stays (CR 611.2a).
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Kimahri, Valiant Guardian
+Phyrexian Walker
+Island x30
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kimahri, Valiant Guardian.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Kimahri, Valiant Guardian.Keywords = Vigilance
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.BeginCombat]
+! Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Accept
+? Bot1.Battlefield.Kimahri, Valiant Guardian.Types = Artifact; Creature
+? Bot1.Battlefield.Kimahri, Valiant Guardian.Power = 2
+? Bot1.Battlefield.Kimahri, Valiant Guardian.Keywords = Vigilance
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kimahri, Valiant Guardian > Bot2)
+? Bot1.Battlefield.Kimahri, Valiant Guardian.Tapped = false
+[T5 Bot1.BeginCombat]
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Kimahri, Valiant Guardian.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Kimahri, Valiant Guardian.Power = 2
+? Bot1.Battlefield.Kimahri, Valiant Guardian.Toughness = 4
+[T7 Bot1.BeginCombat]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot2.Battlefield.Memnite.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Kimahri, Valiant Guardian.Power = 3
+Bot1.Battlefield.Kimahri, Valiant Guardian.Toughness = 5
+Bot1.Battlefield.Kimahri, Valiant Guardian.Counters.PlusOnePlusOne = 3

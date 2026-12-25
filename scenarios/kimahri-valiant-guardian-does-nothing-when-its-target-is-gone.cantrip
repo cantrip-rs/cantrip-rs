@@ -1,0 +1,39 @@
+# Kimahri, Valiant Guardian: Bot2's Memnite, the only target, is bolted in response: no counter and no question (CR 608.2b).
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Kimahri, Valiant Guardian
+Black Lotus
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kimahri, Valiant Guardian.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Kimahri, Valiant Guardian.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Kimahri, Valiant Guardian.Power = 3
