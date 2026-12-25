@@ -1,0 +1,44 @@
+# Dwell on the Past {G} (CR 701.24a): "Target player shuffles up to four target cards from their graveyard into their library." Bot1 targets
+# itself and two of its two sacrificed Black Lotuses; Bot1 shuffles once, its graveyard keeps only Dwell on the Past, and its library grows from
+# 15 to 17 cards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dwell on the Past
+Mox Emerald
+Island x19
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dwell on the Past.Cast
+Bot1.Target(Bot1)
+Bot1.Target(Bot1.Graveyard.Black Lotus#1; Bot1.Graveyard.Black Lotus#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Shuffles = 1
+? Bot1.Library.Count = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Dwell on the Past
+Bot1.Shuffles = 1
