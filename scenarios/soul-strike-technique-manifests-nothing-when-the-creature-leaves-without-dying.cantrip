@@ -1,0 +1,38 @@
+# Enchanted Memnite is returned to its owner's hand: the Aura is put into the graveyard (CR 704.5m) and nothing is manifested.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Soul-Strike Technique
+Memnite
+Unsummon
+Island
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul-Strike Technique.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard = Soul-Strike Technique; Unsummon
