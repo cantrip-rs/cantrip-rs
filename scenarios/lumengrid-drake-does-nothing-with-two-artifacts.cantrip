@@ -1,0 +1,44 @@
+# Lumengrid Drake without metalcraft: on turn 3 Bot1 controls two artifacts (Mox Sapphire, Sol Ring), so the enters trigger's intervening
+# "if" is false, no target is asked for, and Bot2's Memnite stays on the battlefield.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Sol Ring
+Lumengrid Drake
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lumengrid Drake.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Lumengrid Drake.Keywords = Flying
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Power = 1
