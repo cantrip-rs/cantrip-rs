@@ -1,0 +1,47 @@
+# Arcbound Lancer enters with four +1/+1 counters. On turn 3 Bot2's Memnite blocks it and dies before it can deal damage: Lancer strikes first.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Arcbound Lancer
+Memnite
+Island x12
+
+[Bot2 Deck]
+Memnite
+Swamp x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arcbound Lancer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arcbound Lancer > Bot2)
+Bot2.Block(Memnite > Arcbound Lancer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Arcbound Lancer.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Arcbound Lancer.Power = 4
+Bot1.Battlefield.Arcbound Lancer.Damage = 0
