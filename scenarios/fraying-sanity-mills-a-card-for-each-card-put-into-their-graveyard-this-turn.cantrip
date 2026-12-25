@@ -1,0 +1,48 @@
+# Fraying Sanity (CR 603.2, 400.7, 701.17a): at the beginning of each end step, the enchanted player mills X cards, X being the cards
+# put into their graveyard this turn. Bot1 casts the Aura on Bot2 on turn 4. On turn 5 Bot2 casts Dark Ritual: at that turn's end step
+# X is 1, so Bot2 mills one card. In turn 6's end step no card has gone there that turn, so Bot2's graveyard still holds two cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Fraying Sanity
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Dark Ritual
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fraying Sanity.Cast(Bot2)
+[T4 Bot1.Main2]
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Pass
+[T5 Bot2.End]
+[T6 Bot3.Main1]
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard.Count = 2

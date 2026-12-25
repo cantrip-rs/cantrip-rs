@@ -1,0 +1,43 @@
+# Fraying Sanity (CR 603.2, 400.7): with no card put into the enchanted player's graveyard this turn, X is 0 at each end step, so nothing is
+# milled. Bot1 casts the Aura on Bot2 on turn 4; Bot2 plays an Island on turns 2 and 5 and casts nothing, so its hand stays at seven and it
+# discards nothing at cleanup. Bot2's graveyard stays empty through every end step.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Fraying Sanity
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fraying Sanity.Cast(Bot2)
+[T4 Bot1.Main2]
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot2.End]
+[T6 Bot3.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard.Count = 0

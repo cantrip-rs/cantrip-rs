@@ -1,0 +1,56 @@
+# Fraying Sanity (CR 113.7a, 608.2h): "At the beginning of each end step" is Bot3's too, and X is counted as the ability resolves. On
+# turn 3 Bot2, the enchanted player, casts Dark Ritual in Bot3's upkeep. In the end step Bot3 destroys the Aura with the ability on the
+# stack, and Bot2 casts a second Dark Ritual in response: X is 2, and Bot2, the player the Aura enchanted, mills two.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Fraying Sanity
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Dark Ritual
+Dark Ritual
+Island x20
+
+[Bot3 Deck]
+Plains
+Mox Pearl
+Disenchant
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fraying Sanity.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot3.Upkeep]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Ritual.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Hand.Mox Pearl.Cast
+[T3 Bot3.End]
+Bot3.Battlefield.Plains.Activate
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Disenchant.Cast(Fraying Sanity)
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Dark Ritual.Cast
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Fraying Sanity
+Bot2.Graveyard = Island; Island; Dark Ritual; Dark Ritual
