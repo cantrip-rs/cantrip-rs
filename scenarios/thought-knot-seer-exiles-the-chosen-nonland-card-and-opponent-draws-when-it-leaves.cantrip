@@ -1,0 +1,47 @@
+# Thought-Knot Seer {3}{C} 4/4: "When this creature enters, target opponent reveals their hand. You choose a nonland card from it and
+# exile that card." "When this creature leaves the battlefield, target opponent draws a card." Bot1 pays {3}{C} with Black Lotus
+# and Wastes; Bot2's only nonland card is Lightning Bolt, which Bot1 exiles. Swords to Plowshares exiles the Seer on turn 3, so
+# Bot2 draws one card for the leave-the-battlefield trigger.
+
+[Bot1 Deck]
+Wastes
+Black Lotus
+Thought-Knot Seer
+Swords to Plowshares
+Plains
+Island x25
+
+[Bot2 Deck]
+Lightning Bolt
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Thought-Knot Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Thought-Knot Seer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 8
+Exile.Count = 2
+Bot1.Life = 24
