@@ -1,0 +1,34 @@
+# "At the beginning of your upkeep, sacrifice this enchantment unless you sacrifice a land." (CR 118.12a): on turn 3 Bot1 has a Mountain
+# and declines, so Territorial Dispute is sacrificed, the Mountain stays, and Bot1 may play a land again.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Mox Ruby
+Territorial Dispute
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Territorial Dispute.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+
+[Expect]
+Bot1.Graveyard = Territorial Dispute; Black Lotus
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Ruby; Plains

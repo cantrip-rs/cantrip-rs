@@ -1,0 +1,53 @@
+# Territorial Dispute's upkeep trigger on turn 3: Bot1 accepts and sacrifices its Mountain (CR 118.12), so the Dispute stays. While
+# it is on the battlefield no player may play a land (CR 305.1): Bot2's Plains on turn 2 and Bot1's Plains on turn 3 are refused.
+# The battlefield is 6: Territorial Dispute and five Moxen (the Mountain went to the graveyard).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Territorial Dispute
+Plains x14
+
+[Bot2 Deck]
+Plains
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Territorial Dispute.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Mountain)
+[T3 Bot1.Main1]
+! Bot1.Hand.Plains.Play
+
+[Expect]
+Bot1.Graveyard = Mountain
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Count = 0
