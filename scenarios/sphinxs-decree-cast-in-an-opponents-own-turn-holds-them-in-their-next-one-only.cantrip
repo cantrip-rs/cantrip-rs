@@ -1,0 +1,61 @@
+# Sphinx's Decree says "next turn" (CR 611.2a). Borne Upon a Wind lets Bot1 cast it in Bot2's own upkeep on turn 2:
+# that turn is not Bot2's next one, so Bot2 still casts Shock (20 to 18). On turn 4, the next one, its second Shock is
+# refused; on turn 6 the effect is over and that Shock is cast (18 to 16).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Borne Upon a Wind
+Sphinx's Decree
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Borne Upon a Wind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sphinx's Decree.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot1.Life = 18
+[T4 Bot2.Main1]
+! Bot2.Hand.Shock.Cast(Bot1)
+? Turn = 4
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Turn = 6
+
+[Expect]
+Turn = 6
+Bot1.Life = 16
+Bot2.Graveyard = Shock; Shock

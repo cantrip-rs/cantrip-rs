@@ -1,0 +1,49 @@
+# Sphinx's Decree restricts only its opponent's next turn (CR 611.2a). Bot1 casts it on turn 4, and Bot2 can still cast Shock at Bot1
+# during turn 4, since that is Bot1's turn, not Bot2's next turn. Shock deals two, so Bot1 goes to 18.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Sphinx's Decree
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sphinx's Decree.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 18
