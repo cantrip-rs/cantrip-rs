@@ -21,20 +21,6 @@ fn one_attacker(q: &dyn Query, asker: &Asker, target: Target) -> Option<u32> {
 /// (`one_attacker`, asked of Tomik), so it changes no characteristic of the planeswalker that has it.
 fn caps_attackers(_: &dyn LayerQuery, _: ObjectId, _: &mut Chars) {}
 
-/// "Target creature with a +1/+1 counter on it" (CR 115.1, 122.1): a creature on the battlefield with a +1/+1 counter,
-/// whichever player controls it.
-fn creature_with_a_plus_one_counter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    (targets::CREATURE.filter)(q, asker, t) && matches!(t, Target::Object(id) if q.obj(id).counters(CounterKind::PlusOne) > 0)
-}
-
-/// "... gains flying until end of turn." A target that has lost its counter is no longer legal and gains nothing
-/// (CR 608.2b).
-fn gains_flying(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    effects::gain_until_end_of_turn(g, item.object, creature, Keyword::Flying);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     attack_limits: &[one_attacker],
     delayed: &[granted_static(Layer::Ability, caps_attackers, "No more than one creature can attack this planeswalker each combat.")],
@@ -44,7 +30,7 @@ pub static CARD: CardDef = CardDef {
         grant_delayed_ability,
         "Planeswalkers you control have \"No more than one creature can attack this planeswalker each combat.\"",
     )],
-    abilities: &[ability(TAP, gains_flying, "{T}: Target creature with a +1/+1 counter on it gains flying until end of turn.")
-        .targets(&[target(creature_with_a_plus_one_counter)])],
+    abilities: &[ability(TAP, effects::first_target_gains_flying, "{T}: Target creature with a +1/+1 counter on it gains flying until end of turn.")
+        .targets(&[targets::CREATURE_WITH_A_PLUS_ONE_COUNTER])],
     ..oracle::TOMIK_ORZHOV_LAWMAGE
 };
