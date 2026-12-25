@@ -1,0 +1,70 @@
+# Vigean Hydropon (graft 5) enters 5/5 and can't attack or block (CR 508.1c, 509.1b). It gives a counter to Memnite,
+# which can. On turn 3 attacking with the Hydropon is refused and Memnite attacks for 2; on turn 4 blocking Bot2's
+# Memnite with the Hydropon is refused and Bot1's Ornithopter blocks it. Bot1 loses no life, and Bot2 only the 2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Vigean Hydropon
+Memnite
+Ornithopter
+Forest
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Vigean Hydropon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vigean Hydropon.Counters.PlusOnePlusOne = 5
+? Bot1.Battlefield.Vigean Hydropon.Power = 5
+? Bot1.Battlefield.Vigean Hydropon.Toughness = 5
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Vigean Hydropon > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Vigean Hydropon > Memnite)
+Bot1.Block(Ornithopter > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Vigean Hydropon.Counters.PlusOnePlusOne = 4
