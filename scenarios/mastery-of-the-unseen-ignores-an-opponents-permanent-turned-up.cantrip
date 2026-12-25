@@ -1,0 +1,44 @@
+# Bot2 turns up its own manifested Llanowar Elves: not a permanent Bot1 controls.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mastery of the Unseen
+Memnite
+Island x4
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Soul Summons
+Swamp x4
+Llanowar Elves
+Swamp x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mastery of the Unseen.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Soul Summons.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.#1.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+? Bot2.Battlefield.Llanowar Elves.FaceDown = (absent)
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot2.Life = 20
