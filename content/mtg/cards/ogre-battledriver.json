@@ -1,0 +1,8 @@
+{
+  "name": "Ogre Battledriver",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Ogre Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever another creature you control enters, that creature gets +2/+0 and gains haste until end of turn. (It can attack and {T} this turn.)"
+}
