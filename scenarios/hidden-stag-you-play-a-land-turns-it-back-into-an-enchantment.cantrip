@@ -1,0 +1,43 @@
+# Hidden Stag: "Whenever you play a land, if this permanent is a creature, it becomes an enchantment." Continues the turn-4 state: Bot2's
+# Plains has made Hidden Stag a 3/2 Elk Beast creature. On turn 5 Bot1 plays a Forest, so the second trigger fires (the Stag is a
+# creature) and Hidden Stag is an enchantment again (CR 603.2, 613.1d).
+
+[Bot1 Deck]
+Forest
+Hidden Stag
+Forest x20
+
+[Bot2 Deck]
+Plains x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Stag.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Hidden Stag.Types = Creature
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hidden Stag.Types = Enchantment
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Stag.Types = Enchantment
+Bot1.Battlefield.Hidden Stag.Power = (absent)

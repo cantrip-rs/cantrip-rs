@@ -1,0 +1,50 @@
+# Hidden Stag in a game of three: Bot3 (not the next player) plays a land on turn 6, the first trigger: Hidden Stag becomes a 3/2 Elk
+# Beast. Bot2, the other opponent, plays no land and is left alone.
+
+[Bot1 Deck]
+Forest
+Hidden Stag
+Forest x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Plains x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Stag.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Hidden Stag.Types = Enchantment
+[T6 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Hidden Stag.Types = Creature
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Stag.Types = Creature
+Bot1.Battlefield.Hidden Stag.Power = 3
+Bot1.Battlefield.Hidden Stag.Subtypes = Beast; Elk
+Bot2.Battlefield.Count = 0
