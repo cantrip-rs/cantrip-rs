@@ -1,0 +1,42 @@
+# Omarthis ({X}{X}) cast with X = 2 enters with two +1/+1 counters. Shock kills it: Bot1 manifests the top two cards.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Jet
+Omarthis, Ghostfire Initiate
+Shock
+Island x2
+Llanowar Elves
+Lightning Bolt
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Omarthis, Ghostfire Initiate.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Omarthis, Ghostfire Initiate.Power = 2
+? Bot1.Battlefield.Omarthis, Ghostfire Initiate.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Omarthis, Ghostfire Initiate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.#1.FaceDownName = Llanowar Elves
+Bot1.Battlefield.#2.FaceDownName = Lightning Bolt
+Bot1.Library.Top = Forest
