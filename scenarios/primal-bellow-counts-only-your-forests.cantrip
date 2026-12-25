@@ -1,0 +1,48 @@
+# Primal Bellow ({G}): +1/+1 for each Forest you control. On turn 3 Bot1 has one mana source, a Mountain, and no green mana, so it
+# cannot be cast (CR 601.2h). On turn 5 Bot1 controls the Mountain, Bayou (a Swamp Forest) and a basic Forest: two Forests by land
+# type (CR 205.3i), Bot2's own Forest not counted. A land is refused as the target (CR 601.2c); Bot2's Phyrexian Walker (0/3) is
+# 2/5 until the turn ends.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Primal Bellow
+Mountain
+Mountain
+Mountain
+Mountain
+Bayou
+Forest
+Mountain x12
+
+[Bot2 Deck]
+Forest
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Primal Bellow.Cast(Bot2.Battlefield.Phyrexian Walker; Mana: short)
+Bot1.Hand.Bayou.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Primal Bellow.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Primal Bellow.Cast(Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = 2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 5
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
