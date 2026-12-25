@@ -1,0 +1,55 @@
+# Divine Smite's "black" is a color word (CR 612.2). Bot1 changes it to "blue" with Sleight of Mind while Divine Smite
+# is on the stack: Bot2's black Hypnotic Specter only phases out.
+
+[Bot1 Deck]
+Gleemox x3
+Divine Smite
+Sleight of Mind
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Hypnotic Specter
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Hypnotic Specter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Divine Smite.Cast(Hypnotic Specter)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Stack.Divine Smite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+? Bot2.PhasedOut = Hypnotic Specter
+[T4 Bot2.Upkeep]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield = Ornithopter; Hypnotic Specter
