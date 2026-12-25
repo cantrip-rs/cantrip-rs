@@ -1,0 +1,82 @@
+# Boneyard Parley: Bot1 targets four creature cards in its own graveyard and one in Bot2's (Shock, no creature card, is
+# refused, and so are six cards). Bot2 separates the five exiled cards, Bot1 takes the pile with Bot2's Serra Angel,
+# which enters under Bot1's control with Grizzly Bears, and Hill Giant, Memnite and Ornithopter go back to Bot1's
+# graveyard. Seven mana without black can't cast it.
+
+[Bot1 Deck]
+Black Lotus x2
+Mana Crypt x2
+Boneyard Parley
+Mox Jet
+Stitcher's Supplier
+Grizzly Bears
+Hill Giant
+Memnite
+Stitcher's Supplier
+Ornithopter
+Llanowar Elves
+Craw Wurm
+Island x6
+
+[Bot2 Deck]
+Swamp
+Stitcher's Supplier
+Island x6
+Serra Angel
+Shock
+Island x4
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Stitcher's Supplier.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+! Bot1.Hand.Boneyard Parley.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Boneyard Parley.Cast
+! Bot1.Target(Bot2.Graveyard.Shock)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Memnite; Bot1.Graveyard.Ornithopter; Bot1.Graveyard.Llanowar Elves; Bot2.Graveyard.Serra Angel)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Memnite; Bot1.Graveyard.Ornithopter; Bot2.Graveyard.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+? Exile.Count = 5
+Bot2.Choose(Grizzly Bears; Serra Angel)
+Bot1.Modes(First pile)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Battlefield.Serra Angel.Power = 4
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Count = 2
+Bot2.Graveyard = Island; Shock
+Bot1.Graveyard.Hill Giant.Power = 3
+Bot1.Graveyard.Memnite.Power = 1
+Bot1.Graveyard.Count = 8

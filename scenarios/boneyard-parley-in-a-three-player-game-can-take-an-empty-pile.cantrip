@@ -1,0 +1,57 @@
+# Boneyard Parley in a three-player game: Bot1 chooses Bot3, who isn't targeted, to separate the two creature cards.
+# Bot3 puts both in one pile and Bot1 takes the other, empty one, so both cards go back to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt x2
+Boneyard Parley
+Mox Jet
+Stitcher's Supplier
+Island
+Swamp
+Grizzly Bears
+Hill Giant
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Hand.Boneyard Parley.Cast
+Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+? Exile.Count = 2
+Bot3.Choose(Grizzly Bears; Hill Giant)
+Bot1.Modes(Second pile: nothing)
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Battlefield = Mana Crypt; Mana Crypt; Mox Jet; Stitcher's Supplier
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot1.Graveyard.Hill Giant.Power = 3
+Bot1.Graveyard.Count = 5
