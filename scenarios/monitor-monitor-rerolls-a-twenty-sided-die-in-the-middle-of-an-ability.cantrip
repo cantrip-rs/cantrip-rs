@@ -1,0 +1,41 @@
+# Any die may be rerolled: "Name Sticker" Goblin rolls a 1 on a twenty-sided die, which would add four {R}. Bot1 pays {1}
+# and rolls a 20, which adds six.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Monitor Monitor
+Black Lotus
+"Name Sticker" Goblin
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Monitor Monitor.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand."Name Sticker" Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.DiceRolled = d20: 20
+Bot1.Mana = {R}{R}{R}{R}{R}{R}
