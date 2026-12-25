@@ -1,0 +1,49 @@
+# Nihil Spellbomb: "{T}, Sacrifice this artifact: Exile target player's graveyard." Bot1 casts it on turn 1 with Swamp and Mox Pearl.
+# On turn 3 Bot1 Bolts Bot2's Ornithopter, then sacrifices the Spellbomb targeting Bot2. When it dies Bot1 declines to pay {B}, so no
+# card is drawn; the Ornithopter in Bot2's graveyard is exiled. Hand: 7 cards, minus 3 on turn 1, plus 1 draw on turn 3, minus Mountain
+# and Bolt on turn 3 = 3.
+
+[Bot1 Deck]
+Mox Pearl
+Nihil Spellbomb
+Swamp
+Mountain
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nihil Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nihil Spellbomb.Activate(Bot2)
+Bot1.Decline
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard =
+Exile = Ornithopter
+Bot1.Hand.Count = 3
