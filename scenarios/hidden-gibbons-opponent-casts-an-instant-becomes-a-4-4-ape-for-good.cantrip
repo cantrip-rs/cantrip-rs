@@ -1,0 +1,40 @@
+# Hidden Gibbons: "When an opponent casts an instant spell, if this permanent is an enchantment, it becomes a 4/4 Ape creature."
+# Bot1 casts Hidden Gibbons for {G} on turn 1. Bot2 casts Lightning Bolt (an instant spell) on turn 2: the trigger, with the
+# enchantment condition true, makes Hidden Gibbons a 4/4 Ape creature for good (CR 603.2, 613.1d, 613.4b). Nothing else changes it.
+
+[Bot1 Deck]
+Forest
+Hidden Gibbons
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Gibbons.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Hidden Gibbons.Types = Enchantment
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Hidden Gibbons.Types = Creature
+? Bot1.Battlefield.Hidden Gibbons.Power = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Gibbons.Types = Creature
+Bot1.Battlefield.Hidden Gibbons.Power = 4
+Bot1.Battlefield.Hidden Gibbons.Toughness = 4
+Bot1.Battlefield.Hidden Gibbons.Subtypes = Ape

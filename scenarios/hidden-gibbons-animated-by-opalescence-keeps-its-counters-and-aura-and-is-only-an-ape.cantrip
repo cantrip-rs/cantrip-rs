@@ -1,0 +1,74 @@
+# "It becomes a 4/4 Ape creature" sets its card types, so it is no enchantment any more (CR 205.1a), and changes nothing else about it.
+# Opalescence makes Hidden Gibbons a 1/1 enchantment creature; Earthen Arms gives it two +1/+1 counters and Rancor +2/+0 and trample.
+# Once Bot2's Shock has made it an Ape, Opalescence, which came first but asks for an enchantment (CR 613.8a), no longer sets its size:
+# 4/4 with the counters and Rancor is 8/6. Rancor (enchant creature) stays on it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Jet
+Opalescence
+Hidden Gibbons
+Rancor
+Forest
+Earthen Arms
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hidden Gibbons.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Hidden Gibbons)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Earthen Arms.Cast(Bot1.Battlefield.Hidden Gibbons)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hidden Gibbons.Types = Enchantment; Creature
+? Bot1.Battlefield.Hidden Gibbons.Power = 5
+? Bot1.Battlefield.Hidden Gibbons.Toughness = 3
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Hidden Gibbons.Types = Creature
+Bot1.Battlefield.Hidden Gibbons.Subtypes = Ape
+Bot1.Battlefield.Hidden Gibbons.Power = 8
+Bot1.Battlefield.Hidden Gibbons.Toughness = 6
+Bot1.Battlefield.Hidden Gibbons.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Rancor.AttachedTo = Hidden Gibbons

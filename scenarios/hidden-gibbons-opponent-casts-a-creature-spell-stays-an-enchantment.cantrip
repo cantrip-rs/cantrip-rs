@@ -1,0 +1,36 @@
+# Hidden Gibbons: the trigger is for an opponent casting an INSTANT spell. Bot2 casts Savannah Lions (a creature spell, not an
+# instant) on turn 2, so the trigger does not fire: Hidden Gibbons is still an enchantment with no power (CR 603.2, 205.2a).
+
+[Bot1 Deck]
+Forest
+Hidden Gibbons
+Forest x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Gibbons.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Hidden Gibbons.Types = Enchantment
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Gibbons.Types = Enchantment
+Bot1.Battlefield.Hidden Gibbons.Power = (absent)
+Bot2.Battlefield.Savannah Lions.Types = Creature

@@ -1,0 +1,47 @@
+# Hidden Gibbons: "When an opponent casts an instant spell, if this permanent is an enchantment" (CR 603.4). Bot2 casts two Shocks on
+# turn 2, one after the other. The first makes it a 4/4 Ape creature. It is no enchantment any more as the second is cast, so nothing
+# triggers.
+
+[Bot1 Deck]
+Forest
+Hidden Gibbons
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hidden Gibbons.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hidden Gibbons.Types = Creature
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Hidden Gibbons.Types = Creature
+Bot1.Battlefield.Hidden Gibbons.Subtypes = Ape
+Bot1.Battlefield.Hidden Gibbons.Power = 4
+Bot1.Battlefield.Hidden Gibbons.Toughness = 4
