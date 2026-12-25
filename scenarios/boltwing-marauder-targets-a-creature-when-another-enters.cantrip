@@ -1,0 +1,57 @@
+# Boltwing Marauder (5/4 flying, {3}{B}{R}) on turn 1 from five Moxen: "Whenever another creature you control enters, target creature
+# gets +2/+0 until end of turn." Memnite enters after it; Bot1 targets Memnite, which is 3/1 until end of turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Boltwing Marauder
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Boltwing Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boltwing Marauder.Power = 5
+? Bot1.Battlefield.Boltwing Marauder.Keywords = Flying
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Boltwing Marauder.Power = 5
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Boltwing Marauder.Power = 5
+Bot1.Battlefield.Boltwing Marauder.Toughness = 4
