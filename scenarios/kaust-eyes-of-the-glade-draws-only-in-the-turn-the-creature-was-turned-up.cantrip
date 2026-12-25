@@ -1,0 +1,38 @@
+# "That was turned face up this turn": on turn 5 Kaust turns the attacking Ainok Tracker face up and its 3 damage draws a card. On turn 7 the
+# same Tracker, face up since an earlier turn, deals 3 again and no card is drawn.
+
+[Bot1 Deck]
+Forest
+Mountain
+Black Lotus
+Kaust, Eyes of the Glade
+Ainok Tracker
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ainok Tracker.Cast(Ability: Morph)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kaust, Eyes of the Glade.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(#1 > Bot2)
+Bot1.Battlefield.Kaust, Eyes of the Glade.Activate(Bot1.Battlefield.#1)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Hand.Count = 5
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Attack(Ainok Tracker > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Hand.Count = 6
