@@ -1,0 +1,6 @@
+{
+  "name": "Hidden Herd",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "When an opponent plays a nonbasic land, if this permanent is an enchantment, it becomes a 3/3 Beast creature."
+}

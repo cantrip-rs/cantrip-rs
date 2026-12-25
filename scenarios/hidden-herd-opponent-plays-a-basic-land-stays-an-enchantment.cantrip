@@ -1,0 +1,31 @@
+# Hidden Herd: the trigger is for a NONBASIC land. Bot2 plays a basic Plains on turn 2, so the trigger does not fire and Hidden Herd
+# stays an enchantment (CR 603.2, 205.4c).
+
+[Bot1 Deck]
+Forest
+Hidden Herd
+Forest x20
+
+[Bot2 Deck]
+Plains x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Herd.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Hidden Herd.Types = Enchantment
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Herd.Types = Enchantment
+Bot1.Battlefield.Hidden Herd.Power = (absent)
