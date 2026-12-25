@@ -1,0 +1,11 @@
+{
+  "name": "Pride of the Clouds",
+  "manaCost": "{W}{U}",
+  "type": "Creature — Elemental Cat",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature gets +1/+1 for each other creature on the battlefield with flying.\nForecast — {2}{W}{U}, Reveal this creature from your hand: Create a 1/1 white and blue Bird creature token with flying. (Activate only during your upkeep and only once each turn.)",
+  "keywords": [
+    "Flying"
+  ]
+}

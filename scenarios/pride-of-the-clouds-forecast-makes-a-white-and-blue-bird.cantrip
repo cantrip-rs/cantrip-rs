@@ -1,0 +1,45 @@
+# Forecast, {2}{W}{U}, from the second copy in hand: a 1/1 white and blue Bird creature token with flying, and the Pride
+# of the Clouds on the battlefield is 2/2 for it. The copy stays in hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Pride of the Clouds x2
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pride of the Clouds.Cast
+[T3 Bot1.Upkeep]
+? Bot1.Battlefield.Pride of the Clouds.Power = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pride of the Clouds.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Mox Ruby; Pride of the Clouds; Bird Token
+Bot1.Battlefield.Bird Token.Power = 1
+Bot1.Battlefield.Bird Token.Toughness = 1
+Bot1.Battlefield.Bird Token.Colors = Blue; White
+Bot1.Battlefield.Bird Token.Subtypes = Bird
+Bot1.Battlefield.Bird Token.Keywords = Flying
+Bot1.Battlefield.Pride of the Clouds.Power = 2
+Bot1.Battlefield.Pride of the Clouds.Toughness = 2
+Bot2.Sees.Bot1.Hand = Pride of the Clouds
