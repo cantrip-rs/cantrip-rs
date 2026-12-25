@@ -6497,14 +6497,14 @@ impl DamageBatch {
         };
         for id in objects {
             let chars = layers::chars(cx.cards(), cx.s(), &cx.g.log, id);
-            batch.snapshot(cx.s(), id, &chars);
+            batch.snapshot(cx, id, &chars);
         }
         batch
     }
 
-    fn snapshot(&mut self, state: &GameState, id: ObjectId, chars: &Chars) -> usize {
-        let obj = state.obj(id);
-        let creature_toughness = chars.is(CardType::Creature).then(|| chars.toughness.unwrap_or(0).max(0) as u32);
+    fn snapshot(&mut self, cx: &Cx, id: ObjectId, chars: &Chars) -> usize {
+        let obj = cx.s().obj(id);
+        let creature_toughness = chars.is(CardType::Creature).then(|| crate::static_rules::lethal_damage_to(cx, id, chars).max(0) as u32);
         let other_lethal = [
             chars.is(CardType::Planeswalker).then(|| obj.counters(CounterKind::Loyalty).max(0) as u32),
             chars.is(CardType::Battle).then(|| obj.counters(CounterKind::Defense).max(0) as u32),
@@ -6721,7 +6721,7 @@ fn apply_damage_with(cx: &mut Cx, event: DamageEvent, view: Option<DamageView>, 
             // the same event must not see loyalty already removed or toughness reduced by that event's infect damage.
             let at = match batch.dealt.iter().position(|r| r.object == id) {
                 Some(at) => at,
-                None => batch.snapshot(cx.s(), id, &target_chars),
+                None => batch.snapshot(cx, id, &target_chars),
             };
             if heal_marked {
                 batch.dealt[at].prior_marked = 0;

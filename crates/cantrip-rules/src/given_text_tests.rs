@@ -1279,6 +1279,7 @@ static RULES: CardDef = CardDef {
     sacrifice_bans: &[|q, me, _| hear(q, me.source, "sacrifice", false)],
     regeneration_bans: &[|q, me, _| hear(q, me.source, "regeneration", false)],
     damage_by_toughness: &[|q, me, _| hear(q, me.source, "damage by toughness", false)],
+    lethal_by_power: &[|q, me, _| hear(q, me.source, "lethal by power", false)],
     tap_power: &[|q, me, power, _| hear(q, me.source, "tap power", power)],
     stations_by_toughness: &[|q, me, _| hear(q, me.source, "station", false)],
     cascade_lands: &[|q, me, _| hear(q, me.source, "cascade land", false)],
@@ -1402,6 +1403,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         rules::cant_be_sacrificed(cx, cards, creature);
         rules::cant_be_regenerated(cx, cards, creature);
         rules::combat_damage_of(cx, creature);
+        rules::lethal_damage_to(cx, creature, &cx.chars(creature));
         rules::tapped_power(cx, source, 1, creature);
         rules::stations_by_toughness(cx, creature);
         rules::cascade_land_sources(cx, YOU);

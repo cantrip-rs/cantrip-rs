@@ -4344,6 +4344,10 @@ pub type CantBecomeUntapped = fn(&dyn Query, &Asker, ObjectId) -> bool;
 /// (CR 510.1a): given the rule's own asker.
 pub type DamageByToughnessRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// Whether a static ability has lethal damage dealt to this creature determined by its power rather than its toughness
+/// (CR 120.4a, 120.6, 704.5g): given the rule's own asker.
+pub type LethalByPowerRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
+
 /// "This creature stations Spacecraft and crews Vehicles as though its power were tripled" (CR 702.122b, 702.184a): the
 /// power the creature whose ability it is counts with when tapped for a crew, saddle or station cost, from the power it
 /// has and the permanent being crewed, saddled or stationed. The asker's source is that creature; the core asks it of no
@@ -5348,6 +5352,10 @@ pub struct CardDef {
     /// Assault Formation, Doran, the Siege Tower. A creature's own "this creature assigns ...", printed or granted, is
     /// `Keyword::AssignsDamageByToughness`.
     pub damage_by_toughness: &'static [DamageByToughnessRule],
+    /// "Lethal damage dealt to creatures you control is determined by their power rather than their toughness" (CR 120.4a,
+    /// 704.5g), while it is on the battlefield with its abilities: Zilortha, Strength Incarnate. A creature with 0 or less
+    /// toughness is still put into its owner's graveyard (CR 704.5f).
+    pub lethal_by_power: &'static [LethalByPowerRule],
     /// "If [this creature]'s power is negative, it assigns combat damage as though its power were positive"
     /// (CR 510.1a, 609.4), while the source has its abilities: Loot, the Anomaly. The rule selects the creatures;
     /// the core computes the positive magnitude only where combat assignment uses their power.
@@ -5653,6 +5661,7 @@ impl CardDef {
         phase_in_bans: &[],
         cant_become_untapped: &[],
         damage_by_toughness: &[],
+        lethal_by_power: &[],
         damage_by_absolute_power: &[],
         damage_as_though_unblocked: &[],
         tap_power: &[],
@@ -6124,6 +6133,7 @@ rule_lists! {
         EnterAsCopyRules => |d| d.enter_as_copy_rules.len(),
         CantGainLife => |d| d.cant_gain_life.len(),
         AttacksDespiteDefender => |d| d.attacks_despite_defender.len(),
+        LethalByPower => |d| d.lethal_by_power.len(),
         AttackRules => |d| d.attack_rules.len(),
         Goads => |d| d.goads.len(),
         TapPower => |d| d.tap_power.len(),
