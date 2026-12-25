@@ -54,8 +54,33 @@ static VIPER: CardDef = CardDef {
 };
 /// The same on {8}{W}, where the orders still lock in different totals once a permanent is sacrificed.
 static BIG_VIPER: CardDef = CardDef { name: "{8}{W}, {1} less for each sacrificed", cost: mana("{8}{W}"), ..VIPER };
+fn anything(_: &dyn Query, _: &Asker, _: ObjectId) -> bool {
+    true
+}
+/// Counters removed from among permanents, as many as announced, what the number is said in words.
+static COUNTERS_REMOVED: cantrip_api::pay::PayRule =
+    cantrip_api::pay::PayRule { most: Some(|_, _, _| Some(9)), governs: "the number of counters you remove", ..cantrip_api::pay::chosen::REMOVE_COUNTERS_AMONG };
+/// "As an additional cost to cast this spell, you may remove any number of +1/+1 counters from among ... This spell costs {2} less
+/// to cast for each counter removed this way." (Hierophant Bio-Titan's), on {5}{W}.
+static TITAN: CardDef = CardDef {
+    name: "{5}{W}, {2} less for each counter",
+    cost: mana("{5}{W}"),
+    additional_cost: Some(
+        Cost {
+            parts: cantrip_api::pay::PayParts::of(cantrip_api::pay::PayPart {
+                x: true,
+                kind: Some(CounterKind::PlusOne),
+                filter: Some(anything),
+                ..cantrip_api::pay::PayPart::new(&COUNTERS_REMOVED, 0)
+            }),
+            ..Cost::NONE
+        }
+        .less_for_each(2),
+    ),
+    ..SORCERY
+};
 static TRINKET: CardDef = CardDef { name: "Trinket", types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
-static SPELLS: [&CardDef; 15] = [&WHITE, &FIVE, &HYBRID, &TWOBRID, &PHYREXIAN, &X_RED, &ADDITIONAL, &ALTERNATIVE, &BIG, &TRIPLE, &PROCESSION, &VIPER, &BIG_VIPER, &TRINKET, &SORCERY];
+static SPELLS: [&CardDef; 16] = [&WHITE, &FIVE, &HYBRID, &TWOBRID, &PHYREXIAN, &X_RED, &ADDITIONAL, &ALTERNATIVE, &BIG, &TRIPLE, &PROCESSION, &VIPER, &BIG_VIPER, &TITAN, &TRINKET, &SORCERY];
 
 fn runtime() -> Game {
     let mut defs: Vec<&'static CardDef> = vec![&LAND, &COLORED, &SPILLING, &GENERIC, &TAX];
@@ -372,4 +397,32 @@ fn the_order_names_the_totals_it_locks_in() {
     pool(&mut g, Mana::C, 3);
     assert_eq!(cast_with(&mut g, spell, 0, 1, Vec::new(), Some(1)), Some(vec![mana("{2}"), mana("{3}")]));
     assert_eq!(left(&g), 0);
+}
+
+/// What the announcement of `def`'s number says it is, and the reduction for each sacrifice its prompt is told of.
+fn announcement(def: &'static CardDef) -> (&'static str, Option<u8>) {
+    let mut g = runtime();
+    let trinket = put(&mut g, &TRINKET, Zone::BATTLEFIELD);
+    let mut cx = crate::Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    cantrip_api::Game::add_counters_by(&mut cx, YOU, trinket, CounterKind::PlusOne, 2);
+    let spell = put(&mut g, def, Zone::hand(YOU));
+    pool(&mut g, Mana::W, 6);
+    let opts = all_options(&mut g);
+    let action = Action::of(opts.iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(spell)).expect("offered"));
+    let r = g.pending().unwrap().clone();
+    g.answer(r.id, r.player, Answer::Act(action)).unwrap();
+    g.run();
+    let r = g.pending().expect("the number is announced").clone();
+    let RequestKind::PayCosts { source, announcing: true, governs, .. } = r.kind else { panic!("expected the announcement, got {:?}", r.kind) };
+    let sacrifices = advice::Advice::new(&g);
+    let each = advice::sacrifices_for_reduction(&sacrifices, source, YOU).map(|(each, _)| each);
+    (governs, each)
+}
+
+/// CR 601.2b: a reduction "for each" of something other than permanents sacrificed is announced in the words of the cost's own
+/// part, and the prompt speaks of no sacrifice; one for each permanent sacrificed keeps the sacrifice's caption.
+#[test]
+fn a_reduction_for_each_counter_removed_is_not_announced_as_a_sacrifice() {
+    assert_eq!(announcement(&TITAN), ("the number of counters you remove", None));
+    assert_eq!(announcement(&VIPER), ("", Some(1)));
 }
