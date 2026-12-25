@@ -1,0 +1,42 @@
+# Thundermane Dragon: "You may cast creature spells with power 4 or greater from the top of your library. If you cast a creature spell this
+# way, it gains haste until end of turn." Shows: Trained Armodon (3/3) on top is refused; Leatherback Baloth cast from the hand has no haste;
+# and on turn 3, with Lightning Bolt on top, the noncreature spell is refused (CR 601.3), and a draw makes the Armodon castable as usual.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Thundermane Dragon
+Leatherback Baloth
+Forest
+Forest
+Trained Armodon
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thundermane Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Library.Trained Armodon.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Leatherback Baloth.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leatherback Baloth.Keywords = (absent)
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Lightning Bolt
+! Bot1.Library.Lightning Bolt.Cast
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield = Gleemox; Thundermane Dragon; Leatherback Baloth
