@@ -1,0 +1,41 @@
+# Search for Survivors: Bot1's graveyard holds three Grizzly Bears, so whichever card is drawn at random is a creature card:
+# it enters under Bot1's control and the other two stay. Three mana without red can't cast it.
+
+[Bot1 Deck]
+Mox Jet
+Mana Crypt
+Mox Sapphire
+Mox Ruby
+Stitcher's Supplier
+Search for Survivors
+Island
+Grizzly Bears x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Search for Survivors.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Search for Survivors.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Stack.Count = 0
+Bot1.Battlefield = Grizzly Bears; Mana Crypt; Mox Jet; Mox Ruby; Mox Sapphire; Stitcher's Supplier
+Bot1.Graveyard = Search for Survivors; Grizzly Bears; Grizzly Bears
+Exile.Count = 0

@@ -1,0 +1,26 @@
+# With an empty graveyard Search for Survivors does nothing: the spell itself is still on the stack as it resolves, so
+# it isn't drawn.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Ruby
+Search for Survivors
+Island x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Search for Survivors.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard = Search for Survivors
+Bot1.Battlefield = Mana Crypt; Mox Ruby
