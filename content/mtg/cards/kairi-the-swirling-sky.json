@@ -1,0 +1,11 @@
+{
+  "name": "Kairi, the Swirling Sky",
+  "manaCost": "{4}{U}{U}",
+  "type": "Legendary Creature — Dragon Spirit",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying, ward {3}\nWhen Kairi dies, choose one —\n• Return any number of target nonland permanents with total mana value 6 or less to their owners' hands.\n• Mill six cards, then return up to two instant and/or sorcery cards from your graveyard to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

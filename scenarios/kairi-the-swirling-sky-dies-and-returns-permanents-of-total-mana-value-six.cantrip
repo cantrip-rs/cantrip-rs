@@ -1,0 +1,50 @@
+# Kairi, the Swirling Sky (dies, first mode: "Return any number of target nonland permanents with total mana value 6 or less
+# to their owners' hands."): Bot2 has Grizzly Bears (2), Hill Giant (4), Savannah Lions (1) and an Island. When Bot1
+# destroys its own Kairi on turn 3, all three creatures together (7) are refused and so is the Island; the Bears and the
+# Giant (6) return.
+
+[Bot1 Deck]
+Black Lotus x3
+Kairi, the Swirling Sky
+Infernal Grasp
+Island x10
+
+[Bot2 Deck]
+Black Lotus x3
+Grizzly Bears
+Hill Giant
+Savannah Lions
+Island x9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kairi, the Swirling Sky.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infernal Grasp.Cast(Kairi, the Swirling Sky)
+Bot1.Modes(1)
+! Bot1.Target(Grizzly Bears; Hill Giant; Savannah Lions)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Grizzly Bears; Hill Giant)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Island; Savannah Lions
+Bot2.Hand = Grizzly Bears; Hill Giant; Island
+Bot1.Graveyard = Infernal Grasp; Kairi, the Swirling Sky; Black Lotus; Black Lotus; Black Lotus

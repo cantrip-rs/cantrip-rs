@@ -1,0 +1,45 @@
+# Kairi, the Swirling Sky ("ward {3}"): Bot2 casts Infernal Grasp on it with exactly {3} left and pays it all, so the
+# spell resolves and Kairi dies. Bot1 takes the second mode and mills six Islands.
+
+[Bot1 Deck]
+Black Lotus x2
+Kairi, the Swirling Sky
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Infernal Grasp
+Island x9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kairi, the Swirling Sky.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Kairi, the Swirling Sky)
+Bot2.PayCost
+Bot1.Modes(2)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield =
+Bot1.Graveyard.Count = 9
+Bot1.Library.Count = 2
+Bot2.Graveyard = Infernal Grasp
+Bot2.Life = 18
