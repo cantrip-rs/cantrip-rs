@@ -1,0 +1,6 @@
+{
+  "name": "Incite Hysteria",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Radiance — Until end of turn, target creature and each other creature that shares a color with it gain \"This creature can't block.\""
+}
