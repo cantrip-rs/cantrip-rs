@@ -1,0 +1,11 @@
+{
+  "name": "Guildsworn Prowler",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Tiefling Rogue Assassin",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Deathtouch\nWhen this creature dies, if it wasn't blocking, draw a card.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
