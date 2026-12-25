@@ -1,0 +1,41 @@
+# Rescue, Pepper Potts: a target that is not an artifact returns with no counter on Rescue (CR 608.2b); Cloud Sprite is returned and Rescue stays a 2/1.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Cloud Sprite
+Rescue, Pepper Potts
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cloud Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rescue, Pepper Potts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Cloud Sprite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Cloud Sprite.Power = 1
+Bot1.Battlefield.Rescue, Pepper Potts.Power = 2

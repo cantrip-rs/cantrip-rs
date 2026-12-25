@@ -1,0 +1,12 @@
+{
+  "name": "Rescue, Pepper Potts",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Artifact Creature — Human Hero",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flash\nFlying\nWhen Rescue enters, return up to one other target artifact or creature you control to its owner's hand. If it was an artifact, put a +1/+1 counter on Rescue.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

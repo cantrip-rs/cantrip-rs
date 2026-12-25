@@ -1,0 +1,46 @@
+# Rescue, Pepper Potts {1}{U} has flash: Bot1 casts it in Bot2's turn 2 (CR 702.8a). "Return up to one other target artifact or creature you
+# control": Rescue itself, Bot2's Phyrexian Walker and two targets are refused. The Ornithopter was an artifact, so Rescue is 3/2 (CR
+# 608.2h). On turn 3 it flies over the Walker (CR 702.9b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Ornithopter
+Memnite
+Rescue, Pepper Potts
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rescue, Pepper Potts.Cast
+! Bot1.Target(Bot1.Battlefield.Rescue, Pepper Potts)
+! Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+! Bot1.Target(Ornithopter; Memnite)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Bot1.Battlefield.Rescue, Pepper Potts.Power = 3
+? Bot1.Battlefield.Rescue, Pepper Potts.Toughness = 2
+? Bot1.Hand.Ornithopter.Power = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rescue, Pepper Potts > Bot2; Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Rescue, Pepper Potts)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Ruby; Mox Sapphire; Rescue, Pepper Potts
