@@ -17,6 +17,38 @@ pub fn opponents_cant_cast_spells_this_turn(g: &mut dyn Game, item: &StackItem) 
     Ok(())
 }
 
+/// "Other creatures they control can't block this turn" (CR 509.1b, 611.2c): every creature the player the rule names (its `about`)
+/// controls as it is read, but the one that player chose, which the spell keeps (`Game::remember_chosen_object`). It is a rule of
+/// the game, so a creature that comes later is under it, and so are the rest once the chosen one has left or changed controller.
+/// Goblin War Cry and Eunuchs' Intrigues print it with `target_opponent_chooses_a_creature_others_cant_block`.
+pub const OTHER_CREATURES_THEY_CONTROL_CANT_BLOCK: LastingRule = LastingRule {
+    text: "Other creatures they control can't block this turn.",
+    rule: LastingRuleKind::CantBlock,
+    applies: that_players_creatures_but_the_chosen_one,
+};
+
+fn that_players_creatures_but_the_chosen_one(q: &dyn Query, asker: &Asker, about: Target, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Creature) && about == Target::Player(q.controller(id)) && q.state().chosen_object(q.linked_to(asker)) != Some(id)
+}
+
+/// "Target opponent chooses a creature they control. Other creatures they control can't block this turn." (CR 608.2d, 509.1b,
+/// 611.2c): the opponent the spell targets chooses one of their creatures (asked only when they have more than one; a sole
+/// creature is it without a question). With none there is no choice, and every creature that player controls later this turn is
+/// an "other" one. Goblin War Cry and Eunuchs' Intrigues print it.
+pub fn target_opponent_chooses_a_creature_others_cant_block(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(opponent) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let creatures: Vec<ObjectId> = g.permanents_of(opponent).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
+    let chosen = match creatures.len() {
+        0 | 1 => creatures.first().copied(),
+        _ => crate::choose::select(g, opponent, item.object, Purpose::Choose, creatures, crate::select::creature_cards(crate::select::exactly(1)))?.first().copied(),
+    };
+    if let Some(chosen) = chosen {
+        g.remember_chosen_object(g.linked(item), chosen);
+    }
+    g.add_lasting_rule(item, 0, Target::Player(opponent), Duration::EndOfTurn);
+    Ok(())
+}
+
 /// Counter the spell carried as the trigger's subject (CR 701.6, 400.7).
 /// Chalice of the Void and Presence of the Master use this.
 pub fn counter_subject_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
