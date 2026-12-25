@@ -1,0 +1,45 @@
+# Vedalken Infiltrator (1/3, can't be blocked, metalcraft: +1/+0 while its controller controls three or more artifacts). Bot1 has Mox Sapphire,
+# Mox Pearl and Mox Emerald when the Infiltrator is cast on turn 3, so it is 2/3; on turn 5 it attacks Bot2 for 2 (20 -> 18).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Vedalken Infiltrator
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vedalken Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vedalken Infiltrator.Power = 2
+? Bot1.Battlefield.Vedalken Infiltrator.Toughness = 3
+? Bot1.Battlefield.Vedalken Infiltrator.Keywords = CantBeBlocked
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Vedalken Infiltrator > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
