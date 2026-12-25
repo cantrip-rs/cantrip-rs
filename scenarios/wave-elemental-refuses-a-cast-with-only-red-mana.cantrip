@@ -1,0 +1,34 @@
+# Wave Elemental ({2}{U}{U}): on turn 1 Bot1 has four red mana and no blue (Black Lotus (Color: Red) gives RRR and one Mountain gives R),
+# so the cast is refused (Mana: short). Wave Elemental stays in hand and Bot1 keeps its life total.
+
+[Bot1 Deck]
+Black Lotus
+Wave Elemental
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Wave Elemental.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot1.Graveyard.Count = 1
