@@ -1,0 +1,8 @@
+{
+  "name": "Iron Mastiff",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Dog",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, roll a d20 for each player being attacked and ignore all but the highest roll.\n1—9 | This creature deals damage equal to its power to you.\n10—19 | This creature deals damage equal to its power to defending player.\n20 | This creature deals damage equal to its power to each opponent."
+}

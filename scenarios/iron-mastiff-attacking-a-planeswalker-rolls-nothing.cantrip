@@ -1,0 +1,42 @@
+# The Mastiff attacks Liliana of the Veil and no player is being attacked: no die is rolled and no damage dealt by the ability.
+
+[Bot1 Deck]
+Black Lotus
+Iron Mastiff
+Memnite
+Mountain
+Island
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x12
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Iron Mastiff.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Iron Mastiff.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Iron Mastiff > Bot2.Battlefield.Liliana of the Veil)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = (absent)
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Liliana of the Veil = (absent)

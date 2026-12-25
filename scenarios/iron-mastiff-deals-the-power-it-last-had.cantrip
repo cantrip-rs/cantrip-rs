@@ -1,0 +1,42 @@
+# Bot2's Swords to Plowshares exiles the Mastiff in response, Bot1 gaining 4. Memnite still attacks Bot2, so a die is rolled: on
+# 19 the power the Mastiff last had, 4, is dealt to the player it was attacking (CR 508.5, 608.2h). Memnite deals 1 more.
+
+[Bot1 Deck]
+Black Lotus
+Iron Mastiff
+Memnite
+Mountain
+Island
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x12
+
+[Dice]
+19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Iron Mastiff.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Iron Mastiff.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Iron Mastiff; Memnite > Bot2)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Iron Mastiff)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 19
+Bot1.Life = 24
+Bot2.Life = 15

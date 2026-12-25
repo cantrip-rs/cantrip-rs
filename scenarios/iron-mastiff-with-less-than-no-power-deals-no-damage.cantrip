@@ -1,0 +1,40 @@
+# Disorient makes the Mastiff's power -3. 9: it deals no damage to Bot1 (CR 107.1b), nor to Bot2 in combat.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mountain
+Iron Mastiff
+Disorient
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Iron Mastiff.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Disorient.Cast(Iron Mastiff)
+Bot1.Attack(Iron Mastiff > Bot2)
+
+[Bot1.DeclareBlockers]
+? Bot1.Battlefield.Iron Mastiff.Power = -3
+
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 9
+Bot1.Life = 20
+Bot2.Life = 20
