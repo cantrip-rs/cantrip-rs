@@ -93,6 +93,15 @@ pub fn spells_you_cast(q: &dyn Query, source: ObjectId, player: PlayerId, costed
     if player == q.controller(source) && q.chars(spell).is(card_type) { CostDelta::less(amount) } else { CostDelta::NONE }
 }
 
+/// The face-down spell a cost change is asked about (CR 708.4, 702.37c, 702.168b): a spell cast face down is face down as its
+/// total cost is determined (CR 601.2f). None for a face-up spell or an ability. Goblin Maskmaker and Obscuring Aether ask it.
+pub fn face_down_spell(q: &dyn Query, costed: Costed) -> Option<ObjectId> {
+    match costed {
+        Costed::Spell(spell) if q.card(q.chars(spell).card).face_down => Some(spell),
+        _ => None,
+    }
+}
+
 /// "Noncreature spells you cast cost {`amount`} less to cast" (CR 601.2f, 118.7a): only its controller's spells, judged on the
 /// spell's own characteristics as it is cast; a generic reduction takes only the generic part (CR 118.7a). Lands are never cast
 /// and abilities are not spells, so neither is asked. Geist of Saint Thalia, Artist's Talent, Gran-Gran and

@@ -872,9 +872,20 @@ pub fn you_gained_or_lost_life_this_turn(q: &dyn Query, asker: &Asker) -> bool {
 /// [during each of your turns / each turn]" asks of an equip ability being announced, which is not yet in the history.
 /// Forge Anew and Kíli the Resourceful print it.
 pub fn activated_an_equip_ability_this_turn(q: &dyn Query, player: PlayerId) -> bool {
+    activated_an_ability_this_turn(q, player, |d| d.equip)
+}
+
+/// Whether `player` has activated a power-up ability this turn: what "the first power-up ability you activate during each of
+/// your turns" asks of one being announced, which is not yet in the history. Advancing the Spirit prints it.
+pub fn activated_a_power_up_ability_this_turn(q: &dyn Query, player: PlayerId) -> bool {
+    activated_an_ability_this_turn(q, player, |d| d.power_up)
+}
+
+/// Whether `player` has activated an ability `kind` accepts this turn (CR 602.2), whatever became of it or its source.
+fn activated_an_ability_this_turn(q: &dyn Query, player: PlayerId, kind: fn(&ActivatedDef) -> bool) -> bool {
     q.history().this_turn().iter().any(|r| {
         matches!(r.event, Event::AbilityActivated { ability, player: p, .. }
-            if p == player && q.activated_ability(ability).is_some_and(|d| d.equip))
+            if p == player && q.activated_ability(ability).is_some_and(kind))
     })
 }
 

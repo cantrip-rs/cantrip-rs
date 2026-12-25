@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers;
+use cantrip_mechanics::{cost_reduction, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever this creature attacks, face-down spells you cast this turn cost {1} less to cast" (CR 611.2c, 601.2f): the effect is
@@ -9,13 +9,10 @@ fn face_down_spells_cost_one_less_this_turn(g: &mut dyn Game, item: &StackItem) 
     Ok(())
 }
 
-/// A spell cast face down (CR 708.4, 702.37c, 702.168b) is face down as its total cost is determined (CR 601.2f); a face-up
-/// one, or an ability, is not changed. The generic part only: a reduction never takes off a colored symbol (CR 118.7a).
+/// Only a spell cast face down (`cost_reduction::face_down_spell`): a face-up one, or an ability, is not changed. The generic
+/// part only: a reduction never takes off a colored symbol (CR 118.7a).
 fn face_down_spells_less(q: &dyn Query, _: ObjectId, _: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
-    match costed {
-        Costed::Spell(spell) if q.card(q.chars(spell).card).face_down => CostDelta::less(1),
-        _ => CostDelta::NONE,
-    }
+    if cost_reduction::face_down_spell(q, costed).is_some() { CostDelta::less(1) } else { CostDelta::NONE }
 }
 
 pub static CARD: CardDef = CardDef {
