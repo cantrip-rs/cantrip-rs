@@ -1,0 +1,47 @@
+# Opal Gargoyle: "When an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 2/2 Gargoyle creature
+# with flying." Bot1 casts Opal Gargoyle on turn 1 for {1}{W} (Mox Pearl and a Plains). Bot2 casts Savannah Lions on turn 2: Opal
+# Gargoyle becomes a 2/2 Gargoyle with flying for good (CR 603.2, 613.1d, 613.1f).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Opal Gargoyle
+Plains x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Opal Gargoyle.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Opal Gargoyle.Types = Enchantment
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Opal Gargoyle.Types = Creature
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Opal Gargoyle.Types = Creature
+Bot1.Battlefield.Opal Gargoyle.Power = 2
+Bot1.Battlefield.Opal Gargoyle.Toughness = 2
+Bot1.Battlefield.Opal Gargoyle.Subtypes = Gargoyle
+Bot1.Battlefield.Opal Gargoyle.Keywords = Flying
