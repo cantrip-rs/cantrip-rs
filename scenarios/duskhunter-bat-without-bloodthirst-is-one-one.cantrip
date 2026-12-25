@@ -1,0 +1,25 @@
+# No damage to an opponent: Duskhunter Bat is a plain 1/1 flier with no counters.
+
+[Bot1 Deck]
+Gleemox x2
+Duskhunter Bat
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Duskhunter Bat.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Duskhunter Bat.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Duskhunter Bat.Power = 1
+Bot1.Battlefield.Duskhunter Bat.Toughness = 1
+Bot1.Battlefield.Duskhunter Bat.Keywords = Flying

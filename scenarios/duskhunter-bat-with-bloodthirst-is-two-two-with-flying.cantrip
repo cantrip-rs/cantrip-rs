@@ -1,0 +1,32 @@
+# Bloodthirst 1 (CR 702.54a): after Scorching Spear, Duskhunter Bat enters with one counter, a 2/2 flier (flying checked by name).
+
+[Bot1 Deck]
+Gleemox x3
+Scorching Spear
+Duskhunter Bat
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Duskhunter Bat.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Duskhunter Bat.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Duskhunter Bat.Power = 2
+Bot1.Battlefield.Duskhunter Bat.Toughness = 2
+Bot1.Battlefield.Duskhunter Bat.Keywords = Flying
