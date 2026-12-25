@@ -278,9 +278,9 @@ pub struct StaticSources {
     /// the kinds they list as a bit set (`CardTable::rule_lists` over every text it has), in battlefield order, whatever
     /// abilities they have lost - which a question still asks of each as it is asked (CR 613.1f): every object a walk of
     /// the battlefield for those rules would find them on, and no other.
-    pub rules: Vec<(ObjectId, u64)>,
+    pub rules: Vec<(ObjectId, u128)>,
     /// `rules` for the emblems in the command zone (CR 113.6p, 114.4), in that zone's order.
-    pub emblem_rules: Vec<(ObjectId, u64)>,
+    pub emblem_rules: Vec<(ObjectId, u128)>,
     /// Whether a source of `list` has a static ability that continues an effect begun in an earlier layer
     /// (`StaticDef::continues`, CR 613.6): only then do the layers note which effects began to apply to an object.
     pub continuing: bool,
