@@ -1,0 +1,12 @@
+{
+  "name": "Thoughtweft Trio",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Kithkin Soldier",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "First strike, vigilance\nChampion a Kithkin (When this enters, sacrifice it unless you exile another Kithkin you control. When this leaves the battlefield, that card returns to the battlefield.)\nThis creature can block any number of creatures.",
+  "keywords": [
+    "FirstStrike",
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,69 @@
+# Thoughtweft Trio ({2}{W}{W}, 5/5) champions a Kithkin (CR 702.72a): Kinsbaile Skirmisher and Ballyrush Banneret are both Kithkin
+# and Bot1 exiles the Skirmisher; Memnite is no Kithkin and is refused, and the Trio is not "another" creature. Bot2's Swords to
+# Plowshares exiles the Trio and the Skirmisher returns.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Kinsbaile Skirmisher
+Ballyrush Banneret
+Thoughtweft Trio
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kinsbaile Skirmisher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ballyrush Banneret.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Thoughtweft Trio.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Thoughtweft Trio)
+Bot1.Choose(Kinsbaile Skirmisher)
+? Exile = Kinsbaile Skirmisher
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Thoughtweft Trio)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Thoughtweft Trio
+Bot1.Battlefield.Kinsbaile Skirmisher.Power = 2
