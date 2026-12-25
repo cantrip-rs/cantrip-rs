@@ -3,6 +3,20 @@
 
 use cantrip_api::*;
 
+/// "Your opponents can't cast spells this turn." A rule about each player who is an opponent as it resolves (CR 102.3),
+/// from every zone, until the turn ends (CR 611.2a). Activated abilities, lands and copies of spells are not casting
+/// (CR 101.2, 305.1, 707.10); a spell cast before this resolves stays (it does not touch the stack). Silence and Mandate of Peace
+/// print it.
+pub fn opponents_cant_cast_spells_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
+    instruction(g, |g| {
+        for opponent in opponents {
+            g.add_player_effect(item.controller, item.object, EffectKind::CantCastSpellsFrom(opponent, CastZones::ALL), Duration::EndOfTurn);
+        }
+    });
+    Ok(())
+}
+
 /// Counter the spell carried as the trigger's subject (CR 701.6, 400.7).
 /// Chalice of the Void and Presence of the Master use this.
 pub fn counter_subject_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
