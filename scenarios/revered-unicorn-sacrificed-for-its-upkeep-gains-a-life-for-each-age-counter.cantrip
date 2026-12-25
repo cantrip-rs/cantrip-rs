@@ -1,0 +1,40 @@
+# Revered Unicorn: Bot1 pays {1}, then {2}, which {1} alone does not pay (CR 702.24a), then nothing. It leaves the battlefield
+# with three age counters, and Bot1 gains 3 life (CR 608.2h).
+
+[Bot1 Deck]
+Revered Unicorn
+Gleemox x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Revered Unicorn.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.PayCost
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 23
+Bot1.Graveyard = Revered Unicorn

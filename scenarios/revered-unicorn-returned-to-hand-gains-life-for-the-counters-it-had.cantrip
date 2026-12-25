@@ -1,0 +1,47 @@
+# Revered Unicorn returned to its owner's hand has left the battlefield as surely as one that died (CR 603.6c): with two age
+# counters on it as it last existed there, Bot1 gains 2 life (CR 608.2h).
+
+[Bot1 Deck]
+Revered Unicorn
+Gleemox x3
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Revered Unicorn.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T5 Bot1.Main1]
+? Bot1.Life = 20
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Revered Unicorn)
+Bot1.Pass
+Bot2.Pass
+? Stack = Revered Unicorn
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 22
+? Turn = 6
+
+[Expect]
+Bot1.Life = 22
+Turn = 6

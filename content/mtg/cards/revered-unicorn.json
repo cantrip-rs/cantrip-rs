@@ -1,0 +1,8 @@
+{
+  "name": "Revered Unicorn",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Unicorn",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nWhen this creature leaves the battlefield, you gain life equal to the number of age counters on it."
+}
