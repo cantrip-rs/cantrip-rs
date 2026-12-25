@@ -1,0 +1,34 @@
+# Infernal Tutor with cards still in hand finds one card with the revealed card's name, not two: the library holds two more Mox Pearls,
+# and Bot1 is refused both, then takes one. The hand holds Wall of Stone, Mox Sapphire, Mox Ruby, the revealed Mox Pearl and the one
+# found: five.
+
+[Bot1 Deck]
+Infernal Tutor
+Mountain
+Mox Jet
+Mox Pearl
+Wall of Stone
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Infernal Tutor.Cast
+Bot1.Choose(Mox Pearl)
+! Bot1.Search(Mox Pearl; Mox Pearl)
+Bot1.Search(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 5

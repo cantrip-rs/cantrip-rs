@@ -1,0 +1,32 @@
+# Infernal Tutor with a card in hand: the search for a card with the revealed card's name may find nothing (CR 701.23b), even
+# though the library holds another Mox Pearl. Bot1 reveals Mox Pearl and takes no card: the hand keeps the four cards it had.
+
+[Bot1 Deck]
+Infernal Tutor
+Mountain
+Mox Jet
+Mox Pearl
+Wall of Stone
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Infernal Tutor.Cast
+Bot1.Choose(Mox Pearl)
+Bot1.Search()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand = Mox Pearl; Wall of Stone; Mox Sapphire; Mox Ruby
+Bot1.Revealed = Mox Pearl

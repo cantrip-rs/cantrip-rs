@@ -1,0 +1,36 @@
+# Infernal Tutor: "Reveal a card from your hand. ... Hellbent — If you have no cards in hand, instead
+# search your library for a card, put it into your hand, then shuffle." T1 Bot1 casts all seven cards of its hand (Mountain, five
+# Moxes, and Tutor paid with Mox Jet and Mountain), so the hand is empty as Tutor resolves. The hellbent search finds Wall of Stone.
+
+[Bot1 Deck]
+Infernal Tutor
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Wall of Stone
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Infernal Tutor.Cast
+Bot1.Search(Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 1
+Bot1.Hand = Wall of Stone
