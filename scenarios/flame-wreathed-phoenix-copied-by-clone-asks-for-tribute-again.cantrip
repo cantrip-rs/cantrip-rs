@@ -1,0 +1,48 @@
+# Flame-Wreathed Phoenix and a Clone of it: the copy has tribute and asks for itself as it enters (CR 707.2, 614.12a). Tribute
+# wasn't paid for the first, a 3/3 with haste; Bot2 pays for the copy, which enters as a 5/5, does not trigger, and has not
+# copied the haste the first one gained.
+
+[Bot1 Deck]
+Flame-Wreathed Phoenix
+Black Lotus
+Mox Ruby
+Clone
+Black Lotus
+Island
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flame-Wreathed Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Decline
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+? Stack.Count = 0
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Flame-Wreathed Phoenix#1.Power = 3
+Bot1.Battlefield.Flame-Wreathed Phoenix#1.Keywords = Flying; Haste
+Bot1.Battlefield.Flame-Wreathed Phoenix#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Flame-Wreathed Phoenix#2.Power = 5
+Bot1.Battlefield.Flame-Wreathed Phoenix#2.Keywords = Flying
