@@ -1,0 +1,49 @@
+# In response to Vengeful Pharaoh's trigger Bot2 returns the attacking Memnite to its hand. The only target is illegal, so the ability
+# doesn't resolve (CR 608.2b) and the Pharaoh stays in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Vengeful Pharaoh
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Vengeful Pharaoh)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.CombatDamage]
+? Stack.Count = 1
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot1.Graveyard = Entomb; Vengeful Pharaoh
+Bot2.Hand.Memnite.Power = 1

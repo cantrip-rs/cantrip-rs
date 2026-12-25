@@ -1,0 +1,47 @@
+# In response to the trigger Bot2 exiles Bot1's graveyard with Tormod's Crypt. Vengeful Pharaoh is no longer in the graveyard as the ability
+# would resolve, so it does nothing (CR 603.4) and Memnite lives.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Vengeful Pharaoh
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Vengeful Pharaoh)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Tormod's Crypt.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.CombatDamage]
+? Stack.Count = 1
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot1.Exile.Vengeful Pharaoh.Power = 5
+Bot2.Battlefield.Memnite.Power = 1
