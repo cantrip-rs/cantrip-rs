@@ -1,0 +1,11 @@
+{
+  "name": "Master of Arms",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "First strike\n{1}{W}: Tap target creature blocking this creature.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
