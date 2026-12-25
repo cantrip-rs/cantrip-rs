@@ -1,0 +1,46 @@
+# Cytoshape: the target is Bot1's Memnite. The creature to copy is chosen as the spell resolves, without a target (CR 608.2d): the
+# legendary Ragavan is refused, Bot2's Llanowar Elves is chosen. On turn 2 Memnite is back.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Ragavan, Nimble Pilferer
+Black Lotus x2
+Cytoshape
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Llanowar Elves
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ragavan, Nimble Pilferer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cytoshape.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ragavan, Nimble Pilferer)
+Bot1.Choose(Llanowar Elves)
+? Bot1.Battlefield = Llanowar Elves; Ragavan, Nimble Pilferer
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Memnite; Ragavan, Nimble Pilferer
+Bot2.Battlefield = Llanowar Elves

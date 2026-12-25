@@ -1,0 +1,6 @@
+{
+  "name": "Cytoshape",
+  "manaCost": "{1}{G}{U}",
+  "type": "Instant",
+  "oracleText": "Choose a nonlegendary creature on the battlefield. Target creature becomes a copy of that creature until end of turn."
+}
