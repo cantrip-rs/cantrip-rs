@@ -1,0 +1,52 @@
+# Feldon, Ronom Excavator: "Until the end of your next turn". Bot1's own Lightning Bolt deals three to Feldon on turn 1, so three cards leave
+# the library; Bot1 chooses the Forest and plays it from exile on turn 3 (its next turn). On turn 5 the Lightning Bolt left in exile is
+# refused although Bot1 has red mana: the grant ended with turn 3 (CR 514.2, 305.1).
+[Bot1 Deck]
+Black Lotus
+Feldon, Ronom Excavator
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Forest
+Dark Ritual
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Feldon, Ronom Excavator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Feldon, Ronom Excavator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Exile.Forest.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 20
+Exile = Dark Ritual; Lightning Bolt
+Bot1.Library.Count = 19
+Bot1.Battlefield = Mountain; Forest

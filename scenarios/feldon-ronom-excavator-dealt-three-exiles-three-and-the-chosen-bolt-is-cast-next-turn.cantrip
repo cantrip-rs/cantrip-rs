@@ -1,0 +1,48 @@
+# Feldon, Ronom Excavator: Bot1 bolts Feldon for three (Black Lotus pays for Feldon and the Bolt), so exactly three cards leave the top
+# of the library: Forest, Dark Ritual and Lightning Bolt. Bot1 chooses the Bolt; it is cast from exile on turn 3 (CR 603.2c, 120.3, 701.20).
+# The Forest is not chosen: its land drop is open on turn 3 and it is still refused (CR 305.1). Feldon dies to the damage.
+[Bot1 Deck]
+Black Lotus
+Feldon, Ronom Excavator
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Forest
+Dark Ritual
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Feldon, Ronom Excavator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Feldon, Ronom Excavator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+! Bot1.Exile.Forest.Play
+
+[Expect]
+Bot2.Life = 17
+Exile = Forest; Dark Ritual
+Bot1.Library.Count = 20
+Bot1.Battlefield = Mountain
