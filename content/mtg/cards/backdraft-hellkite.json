@@ -1,0 +1,11 @@
+{
+  "name": "Backdraft Hellkite",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature attacks, each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.",
+  "keywords": [
+    "Flying"
+  ]
+}
