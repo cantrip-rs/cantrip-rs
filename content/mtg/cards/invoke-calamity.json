@@ -1,0 +1,6 @@
+{
+  "name": "Invoke Calamity",
+  "manaCost": "{1}{R}{R}{R}{R}",
+  "type": "Instant",
+  "oracleText": "You may cast up to two instant and/or sorcery spells with total mana value 6 or less from your graveyard and/or hand without paying their mana costs. If those spells would be put into your graveyard, exile them instead. Exile Invoke Calamity."
+}

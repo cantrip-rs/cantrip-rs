@@ -1,0 +1,50 @@
+# Invoke Calamity {1}{R}{R}{R}{R}: "You may cast up to two instant and/or sorcery spells." Grizzly Bears, a creature card, is not offered.
+# The first time Bot1 casts Lightning Bolt and declines a second, and Shock stays in hand. The second Invoke Calamity, on turn 3, casts nothing
+# and is exiled all the same.
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain x2
+Mox Ruby
+Invoke Calamity x2
+Lightning Bolt
+Shock
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Invoke Calamity.Cast
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose()
+[T4 Bot1.Main2]
+? Bot2.Life = 17
+? Exile = Invoke Calamity; Lightning Bolt
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Invoke Calamity.Cast
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose()
+[T7 Bot1.Main2]
+
+[Expect]
+Exile = Invoke Calamity; Invoke Calamity; Lightning Bolt
+Bot1.Hand = Shock; Grizzly Bears
+Bot2.Life = 17
