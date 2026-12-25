@@ -1,0 +1,44 @@
+# The {B} has to be spent to cast Shrieking Grotesque itself (CR 603.4). Entomb puts it into the graveyard and Exhume, paid with {B}{B}, puts
+# it onto the battlefield: it was not cast, so nothing triggers, and Bot1 goes on to play a land.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Entomb
+Exhume
+Swamp
+Swamp
+Swamp
+Shrieking Grotesque
+Swamp x20
+
+[Bot2 Deck]
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Shrieking Grotesque)
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Exhume.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shrieking Grotesque)
+? Bot1.Battlefield.Shrieking Grotesque.Power = 2
+? Stack.Count = 0
+Bot1.Hand.Swamp.Play
+
+[Expect]
+Turn = 1
+Step = Main1
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Hand = Swamp
+Bot2.Hand.Count = 7
