@@ -1,0 +1,43 @@
+# Ixalan's Binding: "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves
+# the battlefield. Your opponents can't cast spells with the same name as the exiled card." On turn three Bot1's trigger exiles
+# Bot2's Mox Sapphire. On turn four Bot2 holds a second Mox Sapphire, which costs nothing, so its refusal pins the name rule.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Ixalan's Binding
+Plains x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Plains
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ixalan's Binding.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot2.Hand.Mox Sapphire.Cast
+
+[Expect]
+Exile = Mox Sapphire
+Bot1.Battlefield = Mox Pearl; Mox Pearl; Plains; Plains; Ixalan's Binding
+Bot2.Battlefield = Plains; Island

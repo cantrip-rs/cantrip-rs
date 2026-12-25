@@ -1,0 +1,48 @@
+# Ixalan's Binding leaving the battlefield returns the exiled card (CR 610.3), and the name rule is gone with it. Bot2 Disenchants the
+# Binding on turn four, so Bot2's Mox Sapphire returns to the battlefield, and the second Mox Sapphire in Bot2's hand can be cast.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Ixalan's Binding
+Plains x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Disenchant
+Plains
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ixalan's Binding.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Disenchant.Cast(Ixalan's Binding)
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Ixalan's Binding
+Bot2.Graveyard = Disenchant
+Bot2.Battlefield.Count = 4
