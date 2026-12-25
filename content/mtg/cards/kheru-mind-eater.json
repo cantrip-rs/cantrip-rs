@@ -1,0 +1,11 @@
+{
+  "name": "Kheru Mind-Eater",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Menace\nWhenever this creature deals combat damage to a player, that player exiles a card from their hand face down.\nYou may look at cards exiled with this creature, and you may play lands and cast spells from among those cards.",
+  "keywords": [
+    "Menace"
+  ]
+}

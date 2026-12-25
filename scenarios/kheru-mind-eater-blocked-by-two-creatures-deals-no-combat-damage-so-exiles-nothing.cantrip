@@ -1,0 +1,42 @@
+# Kheru Mind-Eater's trigger needs combat damage to a player. Bot2 double-blocks it with two Memnites (menace is met), so Kheru
+# deals its damage to the blockers, not to Bot2: no card is exiled, and Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Black Lotus
+Kheru Mind-Eater
+Island x18
+
+[Bot2 Deck]
+Memnite x2
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kheru Mind-Eater.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kheru Mind-Eater > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Memnite#1 > Kheru Mind-Eater; Memnite#2 > Kheru Mind-Eater)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Exile.Count = 0

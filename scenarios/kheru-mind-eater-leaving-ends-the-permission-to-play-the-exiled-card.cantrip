@@ -1,0 +1,41 @@
+# Bot1 may play a card exiled with Kheru Mind-Eater only while it controls the Mind-Eater. On turn 3 the hit exiles Bot2's Memnite and
+# Bot1 could cast it. Bot1 sacrifices the Mind-Eater to Fling instead, and from then on the exiled Memnite can't be cast (refused).
+
+[Bot1 Deck]
+Black Lotus
+Kheru Mind-Eater
+Mox Ruby
+Mox Ruby
+Fling
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kheru Mind-Eater.Cast
+
+[T3 Bot1.Main1]
+Bot1.Attack(Kheru Mind-Eater > Bot2)
+Bot2.Choose(Memnite)
+
+[T3 Bot1.Main2]
+? Exile.Count = 1
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Fling.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Exile.Memnite.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Kheru Mind-Eater = (absent)
+Exile.Count = 1
+Bot2.Life = 18
