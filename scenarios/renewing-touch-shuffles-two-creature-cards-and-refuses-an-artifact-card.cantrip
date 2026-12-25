@@ -1,0 +1,53 @@
+# Renewing Touch: "any number of target creature cards from your graveyard" (CR 601.2c, 701.24a). Thought Scour mills Bot1's Memnite, an artifact
+# creature, and Sol Ring; another mills Ornithopter and Juggernaut. The Sol Ring is refused, not being a creature card; two of the three creature
+# cards are chosen and go into the library in one shuffle, and the Juggernaut stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Thought Scour
+Thought Scour
+Renewing Touch
+Island
+Memnite
+Sol Ring
+Island
+Ornithopter
+Juggernaut
+Island x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Library.Count = 3
+Bot1.Hand.Renewing Touch.Cast
+! Bot1.Target(Bot1.Graveyard.Sol Ring)
+Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 5
+Bot1.Shuffles = 1
+Bot1.Graveyard = Renewing Touch; Thought Scour; Juggernaut; Black Lotus; Thought Scour; Sol Ring
