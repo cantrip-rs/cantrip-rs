@@ -1,0 +1,11 @@
+{
+  "name": "Riddlemaster Sphinx",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature enters, you may return target creature an opponent controls to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
