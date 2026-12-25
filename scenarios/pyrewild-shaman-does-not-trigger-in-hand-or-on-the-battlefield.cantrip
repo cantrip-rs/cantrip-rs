@@ -1,0 +1,49 @@
+# Pyrewild Shaman's trigger works only from the graveyard (CR 113.6b). Turn 3: Memnite hits Bot2 while the Shaman is in hand: no trigger.
+# Bot1 then casts it for exactly {2}{R}. Turn 5: the Shaman, a 3/1, and Memnite both hit Bot2 while it is on the battlefield: no trigger.
+
+[Bot1 Deck]
+Pyrewild Shaman
+Memnite
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Damage]
+? Bot2.Life = 19
+? Stack.Count = 0
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pyrewild Shaman.Cast
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Pyrewild Shaman > Bot2)
+[T5 Bot1.Damage]
+? Bot2.Life = 15
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Pyrewild Shaman.Power = 3
+Bot1.Battlefield.Pyrewild Shaman.Toughness = 1

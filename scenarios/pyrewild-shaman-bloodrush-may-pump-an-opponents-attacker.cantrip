@@ -1,0 +1,41 @@
+# Pyrewild Shaman's bloodrush targets any attacking creature (CR 115.1): Bot2's attacking Raging Goblin gets +3/+1 and hits Bot1 for 4.
+# Bot1 does not control the Goblin, so the Shaman in its graveyard does not trigger. On turn 3 the Goblin is a 1/1.
+
+[Bot1 Deck]
+Pyrewild Shaman
+Mountain
+Mox Jet
+Mountain x17
+
+[Bot2 Deck]
+Raging Goblin
+Mox Ruby
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Attack(Raging Goblin > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyrewild Shaman.Activate(Bot2.Battlefield.Raging Goblin)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Raging Goblin.Power = 4
+? Bot2.Battlefield.Raging Goblin.Toughness = 2
+[T2 Bot2.Damage]
+? Bot1.Life = 16
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Pyrewild Shaman
+Bot2.Battlefield.Raging Goblin.Power = 1
+Bot2.Battlefield.Raging Goblin.Toughness = 1
