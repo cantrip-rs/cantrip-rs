@@ -1,0 +1,48 @@
+# Torment of Scarabs (CR 503.1a, 608.2d): "At the beginning of enchanted player's upkeep, that player loses 3 life unless they sacrifice a
+# nonland permanent of their choice or discard a card." Bot1 casts it on Bot2 on turn 4 (Swamp, Swamp, Mox Jet and Mox Emerald pay
+# {3}{B}). At Bot2's upkeep on turn 5 Bot2 chooses to lose the 3 life rather than sacrifice or discard, so 20 goes to 17. Bot1 and Bot3
+# take nothing.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Torment of Scarabs
+Swamp x14
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Torment of Scarabs.Cast(Bot2)
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Modes(Lose 3 life)
+Bot2.Hand.Island.Play
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 20

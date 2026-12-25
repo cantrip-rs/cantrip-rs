@@ -1,0 +1,41 @@
+# Torment of Scarabs (CR 701.9a, 608.2d): "or discard a card". In its upkeep on turn 2 Bot2 has nothing to sacrifice, chooses to
+# discard, and discards Mox Pearl: it loses no life and has six cards and its draw for the turn. Bot1 and Bot3 are asked nothing.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Torment of Scarabs
+Swamp x14
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Torment of Scarabs.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Upkeep]
+Bot2.Modes(Discard a card)
+Bot2.Choose(Mox Pearl)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot2.Graveyard = Mox Pearl
+Bot2.Hand.Count = 7

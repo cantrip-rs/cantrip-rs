@@ -1,0 +1,50 @@
+# Torment of Scarabs (CR 701.21a, 608.2d): "unless they sacrifice a nonland permanent of their choice". Bot2 loses 3 in its upkeep on
+# turn 2, by its own choice, then plays Island and casts two Moxen. In its upkeep on turn 5 it chooses to sacrifice: the Island is a
+# land and is refused, and Mox Jet goes. No more life is lost.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Torment of Scarabs
+Swamp x14
+
+[Bot2 Deck]
+Island
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Torment of Scarabs.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Upkeep]
+Bot2.Modes(Lose 3 life)
+[T2 Bot2.Main1]
+? Bot2.Life = 17
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T5 Bot2.Upkeep]
+Bot2.Modes(Sacrifice a nonland permanent)
+! Bot2.Choose(Island)
+Bot2.Choose(Mox Jet)
+[T5 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Mox Jet
+Bot2.Battlefield = Island; Mox Pearl
