@@ -1,0 +1,46 @@
+# Bygone Marvels: with seven permanent cards in the graveyard (Wheel of Fortune, a sorcery, is the eighth card) descend 8 does
+# not trigger. Black Lotus goes to Bot1's hand, and Bygone Marvels is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Memnite
+Ornithopter
+Island x4
+Mox Emerald
+Mox Emerald
+Bygone Marvels
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Bygone Marvels.Cast(Graveyard.Black Lotus)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Bygone Marvels
+Bot1.Graveyard.Count = 7
+Bot1.Hand.Count = 5
