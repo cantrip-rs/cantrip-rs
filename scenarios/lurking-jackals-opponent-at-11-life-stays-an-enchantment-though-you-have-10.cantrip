@@ -1,0 +1,42 @@
+# Lurking Jackals: "When an opponent has 10 or less life" (CR 603.8). Bot2 has 11 life and Bot1 has 10: Bot1 is no opponent of its own,
+# and 11 is not 10 or less, so nothing triggers. Bot1's Shock takes Bot2 to 9, and Lurking Jackals becomes a 3/2 Jackal.
+
+[Life]
+Bot1: 10
+Bot2: 11
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Lurking Jackals
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Lurking Jackals.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Lurking Jackals.Types = Enchantment
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 9
+Bot1.Battlefield.Lurking Jackals.Types = Creature
+Bot1.Battlefield.Lurking Jackals.Power = 3
+Bot1.Battlefield.Lurking Jackals.Toughness = 2
