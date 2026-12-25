@@ -1,0 +1,45 @@
+# Garruk's Horde {5}{G}{G}: Creature — Beast 7/7 trample. Play with the top card of your library revealed. You may cast creature
+# spells from the top of your library. Shows: Mox Jet on top costs nothing and is an artifact, not a creature spell, so it is
+# refused from the top (CR 601.2a, 601.3); the top card stays revealed to the opponent (CR 401.5).
+
+[Bot1 Deck]
+Garruk's Horde
+Black Lotus
+Black Lotus
+Mox Emerald
+Sol Ring
+Forest
+Forest
+Forest
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Garruk's Horde.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Sees.Bot1.LibraryTop = Mox Jet
+? Bot2.Sees.Bot1.LibraryTop = Mox Jet
+! Bot1.Library.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Garruk's Horde.Power = 7
+Bot1.Library.Top = Mox Jet

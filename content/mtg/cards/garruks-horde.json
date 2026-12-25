@@ -1,0 +1,11 @@
+{
+  "name": "Garruk's Horde",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample\nPlay with the top card of your library revealed.\nYou may cast creature spells from the top of your library. (Do this only any time you could cast that creature spell. You still pay the spell's costs.)",
+  "keywords": [
+    "Trample"
+  ]
+}
