@@ -1,0 +1,43 @@
+# Steam Augury: "Reveal the top five cards of your library and separate them into two piles. An opponent chooses one of
+# those piles. Put that pile into your hand and the other into your graveyard." Without red mana it can't be cast. Bot1,
+# the caster, puts Lightning Bolt and Counterspell in the first pile; Bot2 gives it the second one, so the first goes to
+# the graveyard. The sixth card stays in the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Steam Augury
+Island x3
+Lightning Bolt
+Counterspell
+Dark Ritual
+Memnite
+Shock
+Hill Giant
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Steam Augury.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Steam Augury.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Choose(Lightning Bolt; Counterspell)
+Bot2.Modes(Second pile)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand = Dark Ritual; Island; Island; Island; Memnite; Shock
+Bot1.Graveyard = Steam Augury; Counterspell; Lightning Bolt; Black Lotus
+Bot1.Library = Hill Giant
