@@ -1,0 +1,46 @@
+# Clockwork Fox (3/2) leaves the battlefield when Lightning Bolt kills it: Bot1 draws two (Grizzly Bears and an Island) and
+# the opponent Bot2 draws one. Bot1's hand is 4 Islands after the turn-1 land and the Fox; Bot2's is 7 after its turn-2 draw,
+# Mountain, and Bolt, then 7 again with the Fox's draw.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Clockwork Fox
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x15
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clockwork Fox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Clockwork Fox)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Clockwork Fox = (absent)
+Bot1.Hand.Count = 6
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot2.Hand.Count = 7

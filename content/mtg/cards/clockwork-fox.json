@@ -1,0 +1,8 @@
+{
+  "name": "Clockwork Fox",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Fox",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature leaves the battlefield, you draw two cards and each opponent draws a card."
+}
