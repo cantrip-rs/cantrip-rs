@@ -1,0 +1,62 @@
+# Ominous Roost triggers for a spell cast "from your graveyard". On turn 1 Bot1 mills Divination from Bot2 with a revealed Chancellor of
+# the Spires. With the Roost and its one Bird out, Bot1 casts the Chancellor and with it the Divination from Bot2's graveyard: the
+# caster is the Roost's controller, but the graveyard is Bot2's, so only Divination is on the stack and no second Bird is made.
+
+[Bot1 Deck]
+Chancellor of the Spires
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Ominous Roost
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x7
+Divination
+Island x26
+
+[Actions]
+Bot1.Accept
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ominous Roost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bird Token.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chancellor of the Spires.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack = Divination
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot2.Graveyard = Divination; Island; Island; Island; Island; Island; Island
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Bird Token.Power = 1
+Bot1.Battlefield.Bird Token#2 = (absent)
