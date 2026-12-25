@@ -1,0 +1,8 @@
+{
+  "name": "Cytoplast Root-Kin",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Elemental Mutant",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Graft 4 (This creature enters with four +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)\nWhen this creature enters, put a +1/+1 counter on each other creature you control with a +1/+1 counter on it.\n{2}: Move a +1/+1 counter from target creature you control onto this creature."
+}

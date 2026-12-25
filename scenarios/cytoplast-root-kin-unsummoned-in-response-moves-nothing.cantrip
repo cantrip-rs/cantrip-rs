@@ -1,0 +1,56 @@
+# If Cytoplast Root-Kin is gone as its move ability resolves, the counter can't be moved onto it and stays on the
+# target (CR 122.5). Bot1 targets Memnite, which has a grafted counter, and Bot2's Unsummon returns the Root-Kin to
+# hand in response.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Cytoplast Root-Kin
+Memnite
+Mox Ruby
+Island x15
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cytoplast Root-Kin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Cytoplast Root-Kin.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Cytoplast Root-Kin)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Cytoplast Root-Kin = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2

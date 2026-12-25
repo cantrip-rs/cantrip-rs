@@ -1,0 +1,88 @@
+# "{2}: Move a +1/+1 counter from target creature you control onto this creature" (CR 122.5). Bot1 grafts a counter
+# from Cytoplast Root-Kin onto Memnite and one onto Bot2's Memnite. One mana does not pay; Bot2's creature is refused.
+# The ability takes Memnite's counter back; Ornithopter, with none, can be targeted and gives nothing; and the
+# Root-Kin targeting itself changes nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Cytoplast Root-Kin
+Memnite
+Ornithopter
+Mox Ruby
+Mox Pearl
+Forest
+Mox Emerald
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cytoplast Root-Kin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Mox Ruby.Cast
+! Bot1.Battlefield.Cytoplast Root-Kin.Activate(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Cytoplast Root-Kin.Counters.PlusOnePlusOne = 2
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cytoplast Root-Kin.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Cytoplast Root-Kin.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cytoplast Root-Kin.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Cytoplast Root-Kin.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cytoplast Root-Kin.Counters.PlusOnePlusOne = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Cytoplast Root-Kin.Activate(Bot1.Battlefield.Cytoplast Root-Kin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Cytoplast Root-Kin.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Cytoplast Root-Kin.Power = 3
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,74 @@
+# Cytoplast Root-Kin (graft 4) enters 4/4 and puts a +1/+1 counter on each other creature Bot1 controls that has one:
+# both Simic Initiates, now with two each. Memnite, with no counter, the Root-Kin itself, and Bot2's Simic Initiate
+# get none. The Initiates' own graft triggers are declined. The Root-Kin's {2} then moves one of an Initiate's two
+# counters, not both (CR 122.5).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Simic Initiate
+Simic Initiate
+Memnite
+Black Lotus
+Cytoplast Root-Kin
+Mox Jet
+Island x12
+
+[Bot2 Deck]
+Forest
+Simic Initiate
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Simic Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Simic Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Memnite.Cast
+Bot1.Decline
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Simic Initiate.Cast
+Bot1.Decline
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cytoplast Root-Kin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Cytoplast Root-Kin; Simic Initiate; Simic Initiate)
+? Stack.Count = 4
+? Bot1.Battlefield.Cytoplast Root-Kin.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Cytoplast Root-Kin.Power = 4
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Cytoplast Root-Kin.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Simic Initiate#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Cytoplast Root-Kin.Activate(Bot1.Battlefield.Simic Initiate#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Cytoplast Root-Kin.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Simic Initiate#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Simic Initiate#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Simic Initiate.Counters.PlusOnePlusOne = 1
