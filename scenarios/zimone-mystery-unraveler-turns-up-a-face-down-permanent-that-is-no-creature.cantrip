@@ -1,0 +1,51 @@
+# "A permanent you control": the manifested Grizzly Bears are a land under Imprisoned in the Moon, and the second landfall of turn 3 turns
+# them up all the same.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Zimone, Mystery Unraveler
+Evolving Wilds x2
+Imprisoned in the Moon
+Grizzly Bears
+Lightning Bolt
+Island x12
+Forest
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Zimone, Mystery Unraveler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Lightning Bolt)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Imprisoned in the Moon.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Island)
+Bot1.Battlefield.Evolving Wilds#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(#1)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Grizzly Bears.FaceDown = (absent)
+Bot1.Battlefield.Imprisoned in the Moon.AttachedTo = Grizzly Bears
