@@ -29,5 +29,6 @@ pub static CARD: CardDef = CardDef {
         .targets(&[targets::NONBASIC_LAND]),
     ],
     suspend: Some(SuspendDef { count: 0, cost: mana("{X}{3}{R}") }),
+    x_cant_be_zero: true,
     ..oracle::DETRITIVORE
 };

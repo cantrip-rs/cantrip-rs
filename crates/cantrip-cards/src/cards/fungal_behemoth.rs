@@ -43,5 +43,6 @@ pub static CARD: CardDef = CardDef {
         .targets(&[targets::CREATURE]),
     ],
     suspend: Some(SuspendDef { count: 0, cost: mana("{X}{G}{G}") }),
+    x_cant_be_zero: true,
     ..oracle::FUNGAL_BEHEMOTH
 };

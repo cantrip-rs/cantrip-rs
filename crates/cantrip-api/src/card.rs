@@ -4565,6 +4565,8 @@ pub struct CardDef {
     /// Welcome the Darkness), so it is offered only where it could be paid with X as 1, and it can't be cast where X would
     /// have to be 0, without paying its mana cost or for an alternative cost with no {X} (CR 107.3b; Mind Grind's ruling).
     /// For a kicker with {X} (Thieving Skydiver's), the kicker is paid with X as 1 or more: announcing 0 is not kicking it.
+    /// For a card with "Suspend X" (Aeon Chronicler), the X of its suspend cost where an effect has it cast for that cost (The
+    /// Face of Boe); the X of the suspend action itself is its ability's (`ActivatedDef::x_cant_be_zero`).
     pub x_cant_be_zero: bool,
     /// "Spend only [type] mana on X" (CR 107.3, 601.2h): what mana may pay the X of its mana cost or of its kicker (Drain
     /// Life, Consume Spirit: `XMana::only(Mana::B)`; Emblazoned Golem: `XMana::COLORED_ONE_EACH`), `XMana::ANY` for most.

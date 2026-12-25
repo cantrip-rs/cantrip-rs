@@ -42,5 +42,6 @@ pub static CARD: CardDef = CardDef {
         .targets(&[targets::PLAYER]),
     ],
     suspend: Some(SuspendDef { count: 0, cost: mana("{X}{B}{B}{B}") }),
+    x_cant_be_zero: true,
     ..oracle::ROILING_HORROR
 };

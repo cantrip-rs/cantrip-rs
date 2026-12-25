@@ -8,7 +8,8 @@
 //! - "Kicker {X}. X can't be 0." governs the kicker's X: the card's own flag, and its kicker has an {X};
 //! - an activated ability's line ("{X}{G}: ... X can't be 0.") governs that ability's X: the ability whose text says it
 //!   has the flag, and its activation cost has an {X} in mana; a suspend cost's X ("Suspend X-{X}{W}{W}. X can't be 0.") is
-//!   read the same way, suspend being a special action the card lists among its abilities;
+//!   read the same way, suspend being a special action the card lists among its abilities - and the card has its own flag
+//!   too, for the X of that cost where the card is cast for it (The Face of Boe, CR 118.9);
 //! - a modal activated ability ("{X}, Remove X +1/+1 counters from Marath: Choose one -" and its modes) announces one X for the
 //!   ability as it is activated (CR 602.2b, 601.2b), so its header and its modes are read as one line where every mode says
 //!   the sentence: the ability has the flag, once. Where a mode doesn't say it, that X may be 0 and no flag covers the rest;
@@ -113,8 +114,10 @@ fn x_cant_be_zero_is_declared_exactly_where_the_oracle_text_says_it() {
         }
         let spell = says.iter().any(|(_, g)| *g == Governs::ManaCost);
         let kicker = says.iter().any(|(_, g)| *g == Governs::Kicker);
-        if card.x_cant_be_zero != (spell || kicker) {
-            wrong.push(format!("{}: CardDef::x_cant_be_zero is {}, the Oracle text {}", card.name, card.x_cant_be_zero, if spell || kicker { "says it" } else { "doesn't" }));
+        let suspend = says.iter().any(|(line, g)| *g == Governs::Ability && line.starts_with("suspend"));
+        let says_it = spell || kicker || suspend;
+        if card.x_cant_be_zero != says_it {
+            wrong.push(format!("{}: CardDef::x_cant_be_zero is {}, the Oracle text {}", card.name, card.x_cant_be_zero, if says_it { "says it" } else { "doesn't" }));
         }
         if kicker && !card.kicker.is_some_and(|k| k.cost.x > 0) {
             wrong.push(format!("{}: \"Kicker {{X}}. X can't be 0.\" with no kicker {{X}}", card.name));

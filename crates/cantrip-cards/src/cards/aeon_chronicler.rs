@@ -18,5 +18,6 @@ pub static CARD: CardDef = CardDef {
         ),
     ],
     suspend: Some(SuspendDef { count: 0, cost: mana("{X}{3}{U}") }),
+    x_cant_be_zero: true,
     ..oracle::AEON_CHRONICLER
 };

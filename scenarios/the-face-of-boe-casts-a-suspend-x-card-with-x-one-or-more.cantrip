@@ -1,0 +1,56 @@
+# The Face of Boe and Aeon Chronicler, "Suspend X-{X}{3}{U}. X can't be 0." (CR 107.3a, 118.9): cast for its suspend cost, the
+# Chronicler has X as 1 or more. On turn 3 Bot1 has four mana, which would pay for X as 0 but not as 1, so the cast can't be paid for. On
+# turn 5 it has five, and with X as 1 the Chronicler resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+The Face of Boe
+Aeon Chronicler
+Island
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Face of Boe.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.The Face of Boe.Activate
+Bot1.Choose(Aeon Chronicler)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T5 Bot1.Main1]
+? Bot1.Hand = Aeon Chronicler; Island; Plains; Plains
+Bot1.Hand.Island.Play
+Bot1.Battlefield.The Face of Boe.Activate
+Bot1.Choose(Aeon Chronicler)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand = Plains; Plains
+Bot1.Battlefield.Aeon Chronicler.Power = 2
+Exile.Count = 0
