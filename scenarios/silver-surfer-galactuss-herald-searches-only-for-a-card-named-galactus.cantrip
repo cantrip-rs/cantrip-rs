@@ -1,0 +1,44 @@
+# Silver Surfer, Galactus's Herald enters on turn 1 and Bot1 searches for a card named Galactus, Devourer of Worlds. There is none, and neither an
+# Island nor a Memnite is one (both refused), so nothing is found. The Surfer flies: Bot2's Memnite can't block it on turn 3, but its Ornithopter can.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Island
+Silver Surfer, Galactus's Herald
+Memnite
+Island x10
+Memnite x5
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silver Surfer, Galactus's Herald.Cast
+Bot1.Accept
+! Bot1.Search(Island)
+! Bot1.Search(Memnite)
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+
+[T3 Bot1.Main1]
+Bot1.Attack(Silver Surfer, Galactus's Herald > Bot2)
+! Bot2.Block(Memnite > Silver Surfer, Galactus's Herald)
+Bot2.Block(Ornithopter > Silver Surfer, Galactus's Herald)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter

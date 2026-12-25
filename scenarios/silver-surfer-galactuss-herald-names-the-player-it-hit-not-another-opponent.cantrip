@@ -1,0 +1,46 @@
+# In a game of three, Silver Surfer hits Bot2 on turn 4 and Bot1 names Bot3's Memnite. On Bot3's next turn "that player" is Bot2: the Memnite must
+# attack Bot2, so staying home and attacking Bot1 are both refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Island
+Silver Surfer, Galactus's Herald
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silver Surfer, Galactus's Herald.Cast
+Bot1.Decline
+
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+
+[T4 Bot1.Main1]
+Bot1.Attack(Silver Surfer, Galactus's Herald > Bot2)
+Bot1.Target(Bot3.Battlefield.Memnite)
+
+[T6 Bot3.Main1]
+! Bot3.Attack()
+! Bot3.Attack(Memnite > Bot1)
+Bot3.Attack(Memnite > Bot2)
+
+[T6 Bot3.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
