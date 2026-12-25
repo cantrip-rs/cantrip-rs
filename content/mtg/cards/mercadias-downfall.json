@@ -1,0 +1,6 @@
+{
+  "name": "Mercadia's Downfall",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Each attacking creature gets +1/+0 until end of turn for each nonbasic land defending player controls."
+}

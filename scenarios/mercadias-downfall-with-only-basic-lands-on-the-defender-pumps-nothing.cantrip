@@ -1,0 +1,49 @@
+# Mercadia's Downfall {2}{R} when the defending player controls only basic lands: the count is zero, so each attacking Memnite stays 1/1
+# and Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Memnite
+Memnite
+Mercadia's Downfall
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mercadia's Downfall.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Memnite#1.Toughness = 1
