@@ -1,0 +1,62 @@
+# Rude Awakening entwined, Bot2 Bolts Bot1 in response (substitute for the first-mode target gone: Rude Awakening's modes have no
+# targets). Both modes still resolve in full: the Forests are untapped and become 2/2 creatures. Bot1 is at 17.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Mox Jet
+Mox Pearl
+Black Lotus
+Rude Awakening
+Forest
+Forest x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rude Awakening.Cast
+Bot1.Modes(Entwine {2}{G})
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot1.Battlefield.Forest#1.Tapped = false
+Bot1.Battlefield.Forest#1.Power = 2
+Bot1.Battlefield.Forest#2.Power = 2
+Bot2.Graveyard = Lightning Bolt
