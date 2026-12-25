@@ -1,0 +1,63 @@
+# Sphinx's Decree (CR 611.2a, 101.2): Bot1 casts it on turn 4, so Bot2 cannot cast Sizzle, a sorcery, during turn 5. Sizzle would deal
+# three to each opponent, so Bot1 and Bot3 would lose life if it were cast. Bot2 pays with its three moxes; nothing is refused for mana.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Sphinx's Decree
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Sizzle
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sphinx's Decree.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Sizzle.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot3.Life = 20

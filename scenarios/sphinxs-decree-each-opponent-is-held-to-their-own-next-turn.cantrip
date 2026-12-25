@@ -1,0 +1,60 @@
+# Sphinx's Decree (CR 611.2a): "each opponent" is every opponent still in the game, each held on that opponent's own next turn.
+# Bot1 casts it on turn 4. On turn 5 Bot2 cannot cast Shock, and on turn 6 Bot3 cannot cast its Shock either. Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Sphinx's Decree
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Bot3 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sphinx's Decree.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+! Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+! Bot3.Hand.Shock.Cast(Bot1)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
