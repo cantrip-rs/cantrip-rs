@@ -1,0 +1,30 @@
+# Treasure Hunt with an empty library: nothing is revealed and nothing goes to hand. It is not a draw, so Bot1 does not lose for it (CR 704.5b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Treasure Hunt
+Swamp x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Treasure Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Treasure Hunt

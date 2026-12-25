@@ -1,0 +1,38 @@
+# Treasure Hunt {1}{U} (CR 701.20): "Reveal cards from the top of your library until you reveal a nonland card, then put all cards revealed this way
+# into your hand." The Forest and Island are revealed before the Sol Ring; all three go to hand. The library keeps the twelve Mountains, top first.
+
+[Bot1 Deck]
+Mox Sapphire
+Treasure Hunt
+Island x6
+Forest
+Island
+Sol Ring
+Mountain x12
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Treasure Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+? Bot1.Library.Count = 12
+? Bot1.Library.Top = Mountain
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Treasure Hunt
+Bot1.Library.Count = 12
