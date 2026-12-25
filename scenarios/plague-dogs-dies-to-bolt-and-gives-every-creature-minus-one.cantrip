@@ -1,0 +1,44 @@
+# Plague Dogs (3/3): "When this creature dies, all creatures get -1/-1 until end of turn." Bot1 casts the Dogs on turn 1 for
+# Black Lotus, Mox Pearl and Mox Sapphire. Bot2 Bolts it on turn 2, and Bot1's Memnite (1/1) dies to the -1/-1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Plague Dogs
+Memnite
+Swamp x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plague Dogs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Plague Dogs)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Swamp
+Bot2.Life = 20
+Bot2.Battlefield = Mountain
