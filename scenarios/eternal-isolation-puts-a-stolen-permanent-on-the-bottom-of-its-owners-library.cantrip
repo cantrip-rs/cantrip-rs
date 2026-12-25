@@ -1,0 +1,58 @@
+# Eternal Isolation: "Put target creature with power 4 or greater on the bottom of its owner's library" (CR 108.3). Bot1 controls Bot2's Juggernaut
+# with Control Magic. The Juggernaut goes under the two Mountains left in the library of Bot2, its owner; Bot1's library is untouched and nobody
+# shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Control Magic
+Eternal Isolation
+Mox Pearl
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Juggernaut
+Island x5
+Mountain x2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Juggernaut)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eternal Isolation.Cast(Bot1.Battlefield.Juggernaut)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Juggernaut = (absent)
+Bot2.Library = Mountain; Mountain; Juggernaut
+Bot2.Shuffles = 0
+Bot1.Library.Count = 11

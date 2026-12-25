@@ -1,0 +1,48 @@
+# Eternal Isolation at the edge of "power 4 or greater" (CR 601.2c): Bot1's Hill Giant (3/3) is refused and Rumbling Baloth (4/4) is legal, and
+# goes under the two Plains left in Bot1's library.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Hill Giant
+Rumbling Baloth
+Eternal Isolation
+Plains x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Hill Giant.Cast(Mana: RRRG)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rumbling Baloth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Eternal Isolation.Cast(Bot1.Battlefield.Hill Giant)
+Bot1.Hand.Eternal Isolation.Cast(Bot1.Battlefield.Rumbling Baloth)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Hill Giant
+Bot1.Library = Plains; Plains; Rumbling Baloth
