@@ -1,0 +1,40 @@
+# Spawnbroker compares the powers again as its ability resolves (the ruling, CR 608.2b): Bot2 grows the targeted Memnite to 4/4 with Giant
+# Growth in response, it is an illegal target, and Bot1 isn't asked for an exchange that can't be made.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Spawnbroker
+Island x14
+
+[Bot2 Deck]
+Forest
+Memnite
+Giant Growth
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Spawnbroker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Spawnbroker)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Spawnbroker
+Bot2.Battlefield = Forest; Memnite
