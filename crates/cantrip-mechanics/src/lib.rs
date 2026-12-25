@@ -370,6 +370,15 @@ pub fn discard_chosen(g: &mut dyn Game, player: PlayerId, source: ObjectId, coun
     Ok(chosen)
 }
 
+/// "Whenever this creature deals combat damage to a player, that player discards that many cards" (CR 510.2, 701.9a): the player
+/// the damage was dealt to (the trigger's subject) discards as many cards as it was dealt. Needle Specter, Dreamstealer and Jagged
+/// Poppet print it.
+pub fn that_player_discards_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = item.subject.player() else { return Ok(()) };
+    discard_chosen(g, player, item.object, item.matched_damage_amount())?;
+    Ok(())
+}
+
 /// "A player exiles `count` cards from their hand" (CR 406.2, 608.2c): they choose them (all of the hand if it has fewer),
 /// asked even when the choice is forced except of an empty hand, and they are exiled together. The cards chosen. Ruthless
 /// Negotiation (one) and Perfect Intimidation (two) print it.

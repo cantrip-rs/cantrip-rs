@@ -340,6 +340,15 @@ pub fn itself_with_life_at_least<const N: i32>(q: &dyn LayerQuery, source: Objec
     source == affected && state.player(state.obj(source).controller).life >= N
 }
 
+/// "Hellbent — As long as you have no cards in hand, this creature gets/has ..." (CR 402.1, 109.5, 613.1) as a static ability's
+/// `StaticDef::affects`: only the source itself, and only while its controller's hand is empty. Demon's Jester, Gathan Raiders,
+/// Cutthroat il-Dal, Rakdos Pit Dragon, Necromancer's Familiar and Gobhobbler Rats print it. The layers ask again whenever
+/// characteristics are computed, so it turns on and off with the hand.
+pub fn itself_while_no_cards_in_hand(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    let state = q.state();
+    source == affected && state.zone(Zone::hand(state.obj(source).controller)).is_empty()
+}
+
 /// "As long as you have at least 7 life more than your starting life total, creatures you control get +N/+N" as a static ability's
 /// `StaticDef::affects` (CR 604.2, 611.3a, 103.4): creatures under the source's controller's control, while their life total is 7 or
 /// more above the one they started with. Leyline of Hope and Righteous Valkyrie print it.
