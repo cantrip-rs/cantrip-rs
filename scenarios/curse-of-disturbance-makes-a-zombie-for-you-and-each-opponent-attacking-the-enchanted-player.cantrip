@@ -1,0 +1,51 @@
+# Curse of Disturbance, an Aura that enchants a player (CR 303.4): "Whenever enchanted player is attacked, create a 2/2 black
+# Zombie creature token. Each opponent attacking that player does the same." Bot1 enchants Bot2 on turn 1 (Swamp, Mox Jet and
+# Mox Pearl pay {2}{B}). On turn 6 Bot3, an opponent of Bot1 and not the enchanted player, attacks Bot2 with Elvish Mystic: Bot1
+# and Bot3 each get a Zombie token. Bot2, the enchanted player, gets none; it plays an Island on each of its turns.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Curse of Disturbance
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest
+Elvish Mystic
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Disturbance.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Attack(Elvish Mystic > Bot2)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Battlefield = Curse of Disturbance; Mox Jet; Mox Pearl; Swamp; Zombie Token
+Bot2.Battlefield.Count = 2
+Bot3.Battlefield = Elvish Mystic; Forest; Zombie Token
