@@ -1,0 +1,60 @@
+# Crashing Boars (4/4) is cast on turn 3 with Black Lotus's green (the Lotus, kept from turn 1, sacrificed) and two Forests. It attacks on
+# turn 5 into Bot2's Llanowar Elves and Grizzly Bears: the defending player chooses the Bears, which must block it this combat, so declining
+# is refused. The Bears die to 4 damage, the Boars take 2, and Bot2 takes nothing.
+
+[Bot1 Deck]
+Black Lotus
+Crashing Boars
+Forest x18
+
+[Bot2 Deck]
+Llanowar Elves
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Crashing Boars.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Crashing Boars > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Target(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 0
+! Bot2.Block(Count: 0)
+Bot2.Block(Grizzly Bears > Crashing Boars)
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Crashing Boars.Damage = 2

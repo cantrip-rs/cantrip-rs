@@ -1,0 +1,60 @@
+# Crashing Boars attacks on turn 5. Bot2's untapped Mountain is a permanent but not a creature, so the defending player cannot choose it
+# to block (refused). Bot2 chooses its Grizzly Bears (cast on T4 with Forest and Llanowar Elves), which must block: Bot2 goes to 20 and
+# the Bears die to 4 damage.
+
+[Bot1 Deck]
+Black Lotus
+Crashing Boars
+Forest x18
+
+[Bot2 Deck]
+Llanowar Elves
+Grizzly Bears
+Forest
+Mountain
+Forest x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Crashing Boars.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Crashing Boars > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Target(Bot2.Battlefield.Mountain)
+Bot2.Target(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 0
+! Bot2.Block(Count: 0)
+Bot2.Block(Grizzly Bears > Crashing Boars)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears
