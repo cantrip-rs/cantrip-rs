@@ -1,0 +1,8 @@
+{
+  "name": "Wojek Embermage",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Radiance — {T}: This creature deals 1 damage to target creature and each other creature that shares a color with it."
+}
