@@ -1,0 +1,25 @@
+{
+  "name": "Tovolar, Dire Overlord",
+  "manaCost": "{1}{R}{G}",
+  "type": "Legendary Creature — Human Werewolf",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever a Wolf or Werewolf you control deals combat damage to a player, draw a card.\nAt the beginning of your upkeep, if you control three or more Wolves and/or Werewolves, it becomes night. Then transform any number of Human Werewolves you control.\nDaybound",
+  "keywords": [
+    "Daybound"
+  ],
+  "backFace": {
+    "name": "Tovolar, the Midnight Scourge",
+    "colorIndicator": [
+      "Green",
+      "Red"
+    ],
+    "type": "Legendary Creature — Werewolf",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "Whenever a Wolf or Werewolf you control deals combat damage to a player, draw a card.\n{X}{R}{G}: Target Wolf or Werewolf you control gets +X/+0 and gains trample until end of turn.\nNightbound",
+    "keywords": [
+      "Nightbound"
+    ]
+  }
+}

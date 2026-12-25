@@ -1,0 +1,56 @@
+# Artificial Evolution (CR 612.2) turns "Human" into "Goblin" in Tovolar's text: "transform any number of Goblin
+# Werewolves you control". On turn 3 Bot1 still controls three Werewolves, so it becomes night, but neither Kessig
+# Forgemaster is a Goblin and Bot1 is asked nothing.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Mountain
+Tovolar, Dire Overlord
+Kessig Forgemaster x2
+Plains x20
+
+[Bot2 Deck]
+Island
+Artificial Evolution
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tovolar, Dire Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kessig Forgemaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kessig Forgemaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Tovolar, Dire Overlord)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Human)
+Bot2.Modes(Goblin)
+? Bot1.Battlefield.Tovolar, Dire Overlord.Subtypes = Goblin; Werewolf
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Battlefield.Kessig Forgemaster#2.Power = 2
+Bot1.Battlefield.Kessig Forgemaster#3 = (absent)
