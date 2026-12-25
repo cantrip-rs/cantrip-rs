@@ -1,0 +1,54 @@
+# Ecological Appreciation with X = 2 searches Bot1's library and graveyard for creature cards of mana value 2 or less
+# with different names: Hill Giant costs too much, and the Memnite in the graveyard and the one in the library share a
+# name; nor can five cards be found. Bot2 chooses Memnite, from the graveyard, and Llanowar Elves: both are shuffled
+# into the library, Grizzly Bears and Ornithopter enter the battlefield, and the spell is exiled.
+
+[Bot1 Deck]
+Black Lotus x2
+Mana Crypt
+Mox Ruby
+Memnite
+Shock
+Ecological Appreciation
+Memnite
+Llanowar Elves
+Ornithopter
+Grizzly Bears
+Raging Goblin
+Hill Giant
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Ecological Appreciation.Cast(X: 1; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ecological Appreciation.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Bot1.Library.Memnite; Bot1.Graveyard.Memnite)
+! Bot1.Search(Hill Giant)
+! Bot1.Search(Bot1.Graveyard.Memnite; Llanowar Elves; Ornithopter; Grizzly Bears; Raging Goblin)
+Bot1.Search(Bot1.Graveyard.Memnite; Llanowar Elves; Ornithopter; Grizzly Bears)
+? Bot1.Revealed = Memnite; Llanowar Elves; Ornithopter; Grizzly Bears
+! Bot2.Choose(Bot1.Graveyard.Memnite; Bot1.Library.Llanowar Elves; Bot1.Library.Ornithopter)
+Bot2.Choose(Bot1.Graveyard.Memnite; Bot1.Library.Llanowar Elves)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Ruby; Mana Crypt; Ornithopter; Grizzly Bears
+Bot1.Graveyard = Black Lotus; Black Lotus; Shock
+Bot1.Library.Count = 5
+Exile = Ecological Appreciation
+Bot1.Shuffles = 1
