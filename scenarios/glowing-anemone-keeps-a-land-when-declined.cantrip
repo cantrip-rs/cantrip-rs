@@ -1,0 +1,35 @@
+# Glowing Anemone {3}{U} (CR 603.1, 608.2d): Bot1 declines the "may", so Bot2's Island stays on the battlefield.
+
+[Bot1 Deck]
+Glowing Anemone
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glowing Anemone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot2.Battlefield.Count = 1
+Stack.Count = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Glowing Anemone",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Jellyfish Beast",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may return target land to its owner's hand."
+}
