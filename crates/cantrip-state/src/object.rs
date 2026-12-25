@@ -2990,6 +2990,10 @@ pub enum PlayCondition {
     /// history, so the creature dying or changing controllers later that turn does not undo it, and an attack another player
     /// declared with it is not the permitted player's.
     AttackedWithThis(ObjectId),
+    /// At least this many different creatures were declared as attackers by the permitted player this turn (CR 508.1): Boros
+    /// Strike-Captain's "during any turn you attacked with three or more creatures". A creature that attacked in two combats
+    /// is one, whoever each attacked, and none need still be on the battlefield.
+    AttackedWithAtLeastThisTurn(u8),
     /// It is the permitted player's own turn (CR 500.1): Hama, the Bloodbender's "you may cast the exiled card during your turn".
     DuringYourTurn,
     /// The permitted player has cast a spell this turn (CR 601.2i): the "as long as you've cast another spell this turn" of the

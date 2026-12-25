@@ -763,6 +763,18 @@ impl<'a> History<'a> {
         })
     }
 
+    /// How many different creatures `player` declared as attackers this turn (CR 508.1): one that attacked in two combats is
+    /// counted once, and none need still be on the battlefield.
+    pub fn creatures_attacked_with(&self, player: PlayerId) -> usize {
+        let mut seen: Vec<ObjectId> = Vec::new();
+        for a in self.attacked_with(player) {
+            if !seen.contains(&a.attacker) {
+                seen.push(a.attacker);
+            }
+        }
+        seen.len()
+    }
+
     /// The damage dealt this turn, in order, each source's to each recipient (CR 120.3).
     pub fn damage_dealt(&self) -> impl Iterator<Item = DamageDealt> + 'a {
         self.this_turn().iter().filter_map(|r| DamageDealt::of(&r.event))
