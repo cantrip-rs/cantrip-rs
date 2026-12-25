@@ -2854,11 +2854,11 @@ pub fn put_onto_battlefield_along(
     put_onto_battlefield_into(cx, moves, objects, reason, with, becomes, None, &[], &[])
 }
 
-/// `put_onto_battlefield` of one object, which enters with the counters the effect putting it there gives it for what it
-/// is as it would exist on the battlefield ("if it's a creature", CR 614.1c, 614.12): a replacement effect applied among the
+/// `put_onto_battlefield` of these objects, each of which enters with the counters the effect putting it there gives it for
+/// what it is as it would exist on the battlefield ("if it's a creature", CR 614.1c, 614.12): a replacement effect applied among the
 /// others that modify how it enters (`Entering::counters_if`, `replace::entry`).
-pub fn put_onto_battlefield_with_counters_if(cx: &mut Cx, id: ObjectId, controller: PlayerId, tapped: bool, counters: CountersIf) -> R<Vec<ObjectId>> {
-    put_onto_battlefield_into(cx, Vec::new(), &[(id, controller, tapped)], ZoneReason::Other, &[], None, Some(counters), &[], &[])
+pub fn put_onto_battlefield_with_counters_if(cx: &mut Cx, objects: &[(ObjectId, PlayerId, bool)], counters: CountersIf) -> R<Vec<ObjectId>> {
+    put_onto_battlefield_into(cx, Vec::new(), objects, ZoneReason::Other, &[], None, Some(counters), &[], &[])
 }
 
 /// A named player, separately from its entering controller, performs each put (CR 110.2a, 608.2c).

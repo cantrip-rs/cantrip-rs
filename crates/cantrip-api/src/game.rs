@@ -1743,6 +1743,9 @@ pub trait Game: Query {
     /// a Phyrexian Metamorph entering as a copy of an artifact is no creature, and an artifact March of the Machines makes a
     /// creature is one. Returns the new object.
     fn put_onto_battlefield_with_counters_if(&mut self, object: ObjectId, controller: PlayerId, tapped: bool, counters: CountersIf) -> Result<ObjectId, Suspend>;
+    /// `put_onto_battlefield_with_counters_if` for several objects at once (CR 603.6a), each judged on its own: the cards of a
+    /// merged permanent returned together (CR 731.3c). Teferi's Time Twist. The new objects.
+    fn put_all_onto_battlefield_with_counters_if(&mut self, objects: &[(ObjectId, PlayerId, bool)], counters: CountersIf) -> Result<Vec<ObjectId>, Suspend>;
     /// Whether a counter of `kind` can't be put on `object`, controlled by `controller`, right now (CR 122.6, 101.2): a static
     /// ability on the battlefield says so (Solemnity's "counters can't be put on creatures", Melira's -1/-1 counters). Asked
     /// of a permanent entering as its own replacement is applied, it is judged as it would exist on the battlefield

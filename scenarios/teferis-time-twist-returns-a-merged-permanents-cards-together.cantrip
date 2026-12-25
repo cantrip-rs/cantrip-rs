@@ -1,0 +1,40 @@
+# Cubwarden is mutated onto Essence Warden and Teferi's Time Twist exiles both. Its delayed ability returns the two cards at one time
+# (CR 731.3c), so Essence Warden sees Cubwarden enter (CR 603.6a) and Bot1 gains 1 life.
+
+[Bot1 Deck]
+Forest
+Plains
+Black Lotus
+Black Lotus
+Essence Warden
+Cubwarden
+Teferi's Time Twist
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Essence Warden.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Cubwarden.Cast(Essence Warden; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Life = 22
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Teferi's Time Twist.Cast(Bot1.Battlefield.Cubwarden)
+[T5 Bot1.Main2]
+? Exile = Cubwarden; Essence Warden
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 23

@@ -7,16 +7,15 @@ const IF_CREATURE: &[(CounterKind, EnteringIs)] = &[(CounterKind::PlusOne, Enter
 /// "Return that card to the battlefield under its owner's control at the beginning of the next end step. If it enters as a creature,
 /// it enters with an additional +1/+1 counter on it." (CR 603.7, 400.7): the card is the delayed ability's subject, if still exiled as
 /// the card it was (a token has ceased to exist, CR 111.7). Whether it is a creature is judged as it enters (CR 614.1c, 614.12), so the
-/// counter comes from `CountersIf` on that entering check, and is put on it as it enters the battlefield.
+/// counter comes from `CountersIf` on that entering check, and is put on it as it enters the battlefield. The cards of a merged
+/// permanent return together, each judged on its own (CR 731.3c).
 fn return_with_a_counter_if_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let cards = match item.subject {
         Target::Object(card) => vec![card],
         _ => g.event_objects(item).to_vec(),
     };
-    for card in library::still_exiled(g, &cards) {
-        let owner = g.obj(card).owner;
-        g.put_onto_battlefield_with_counters_if(card, owner, false, CountersIf { amount: 1, parts: IF_CREATURE })?;
-    }
+    let entering: Vec<(ObjectId, PlayerId, bool)> = library::still_exiled(g, &cards).into_iter().map(|card| (card, g.obj(card).owner, false)).collect();
+    g.put_all_onto_battlefield_with_counters_if(&entering, CountersIf { amount: 1, parts: IF_CREATURE })?;
     Ok(())
 }
 
