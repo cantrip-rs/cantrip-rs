@@ -1,0 +1,8 @@
+{
+  "name": "Arcane Artisan",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "{2}{U}, {T}: Target player draws a card, then exiles a card from their hand. If a creature card is exiled this way, that player creates a token that's a copy of that card.\nWhen this creature leaves the battlefield, exile all tokens created with it at the beginning of the next end step."
+}
