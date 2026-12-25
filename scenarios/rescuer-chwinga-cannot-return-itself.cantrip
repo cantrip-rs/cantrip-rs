@@ -1,0 +1,34 @@
+# Rescuer Chwinga {1}{W} (CR 608.2d): "another permanent you control". Bot1 is refused the Chwinga itself and Bot2's Memnite, then returns its
+# Mox Pearl, a noncreature.
+
+[Bot1 Deck]
+Rescuer Chwinga
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rescuer Chwinga.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Rescuer Chwinga)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Mox Pearl)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Rescuer Chwinga
+Bot2.Battlefield = Memnite

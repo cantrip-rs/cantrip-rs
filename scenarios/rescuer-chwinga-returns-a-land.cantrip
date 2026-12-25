@@ -1,0 +1,45 @@
+# Rescuer Chwinga {1}{W} (CR 608.2d): "you may return another permanent you control". Bot1 has no creature other than Rescuer, so the only
+# legal return is a Plains. The Plains is offered and returned; a creatures-only version would offer nothing.
+
+[Bot1 Deck]
+Rescuer Chwinga
+Black Lotus
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Rescuer Chwinga.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rescuer Chwinga.Power = 2
+Bot1.Battlefield.Count = 4
+Stack.Count = 0
