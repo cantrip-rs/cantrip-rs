@@ -1,0 +1,87 @@
+# Kaito Shizuki's -7, refused at 6 loyalty on turn 7 and used on turn 9: the emblem triggers for each of two Memnites
+# that deal combat damage to Bot2. The first search refuses a green creature card and a black card that is no
+# creature, and two at once, and takes the black Hypnotic Specter; the second takes the blue Prodigal Sorcerer.
+
+[Bot1 Deck]
+Gleemox x3
+Kaito Shizuki
+Memnite x2
+Island x16
+Grizzly Bears
+Dark Ritual
+Hypnotic Specter
+Prodigal Sorcerer
+Island x4
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Kaito Shizuki.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kaito Shizuki.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Kaito Shizuki.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Kaito Shizuki.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Kaito Shizuki.Activate(Ability: emblem; Cost: short)
+Bot1.Battlefield.Kaito Shizuki.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Kaito Shizuki.Activate(Ability: emblem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+[T9 Bot1.CombatDamage]
+Bot1.Triggers(Kaito Shizuki emblem; Kaito Shizuki emblem)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Dark Ritual)
+! Bot1.Search(Hypnotic Specter; Prodigal Sorcerer)
+Bot1.Search(Hypnotic Specter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Prodigal Sorcerer)
+
+[Expect]
+Turn = 9
+Bot2.Life = 18
+Bot1.Battlefield.Hypnotic Specter.Tapped = false
+Bot1.Battlefield.Prodigal Sorcerer.Tapped = false
