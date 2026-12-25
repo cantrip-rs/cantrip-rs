@@ -1,0 +1,11 @@
+{
+  "name": "Doomsday Specter",
+  "manaCost": "{2}{U}{B}",
+  "type": "Creature — Specter",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, return a blue or black creature you control to its owner's hand.\nWhenever this creature deals combat damage to a player, look at that player's hand and choose a card from it. The player discards that card.",
+  "keywords": [
+    "Flying"
+  ]
+}

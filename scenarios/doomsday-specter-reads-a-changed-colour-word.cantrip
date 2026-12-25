@@ -1,0 +1,40 @@
+# Sleight of Mind changes "blue" to "red" in the Specter's text while it is a spell, and the permanent keeps the change (CR 612.1, 400.7a):
+# "return a red or black creature you control". The blue Cloud Sprite is now refused and the red Mountain Goat returns.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Cloud Sprite
+Mountain Goat
+Doomsday Specter
+Island
+Sleight of Mind
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain Goat.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Doomsday Specter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Doomsday Specter)
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+! Bot1.Choose(Cloud Sprite)
+Bot1.Choose(Mountain Goat)
+? Bot1.Hand.Mountain Goat.Power = 1
+
+[Expect]
+Bot1.Battlefield = Cloud Sprite; Doomsday Specter; Island; Mox Ruby; Mox Sapphire

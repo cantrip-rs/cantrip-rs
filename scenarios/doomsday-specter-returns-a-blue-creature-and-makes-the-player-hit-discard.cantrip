@@ -1,0 +1,58 @@
+# Doomsday Specter {2}{U}{B}: "return a blue or black creature you control to its owner's hand". The red Mountain Goat and Bot2's black Blood
+# Pet are refused; the blue Cloud Sprite returns (CR 105.2, 608.2d). On turn 5 the Specter flies over Phyrexian Walker (CR 702.9b) and deals
+# 2: Bot1 looks at Bot2's hand, which isn't revealed (CR 701.20e), must choose a card, and Bot2 discards the Lightning Bolt chosen.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Cloud Sprite
+Mountain Goat
+Memnite
+Doomsday Specter
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Blood Pet
+Phyrexian Walker
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain Goat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Blood Pet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Doomsday Specter.Cast
+! Bot1.Choose()
+! Bot1.Choose(Mountain Goat)
+! Bot1.Choose(Bot2.Battlefield.Blood Pet)
+Bot1.Choose(Cloud Sprite)
+? Bot1.Hand.Cloud Sprite.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Doomsday Specter > Bot2; Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Doomsday Specter)
+Bot2.Block(Phyrexian Walker > Memnite)
+! Bot1.Choose()
+? Bot1.Looked = Lightning Bolt; Island; Island; Island; Island; Island
+? Bot2.Revealed = (absent)
+Bot1.Choose(Lightning Bolt)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Lightning Bolt
+Bot2.Hand = Island; Island; Island; Island; Island
