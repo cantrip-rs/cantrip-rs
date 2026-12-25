@@ -1,0 +1,87 @@
+# Shaman en-Kor: "{1}{W}: The next time a source of your choice would deal damage to target creature this turn, that
+# damage is dealt to this creature instead" (CR 609.7a, 614.9). Bot2's Fencing Ace (1/1 double strike) attacks and
+# Bot1's Yoked Ox blocks. Bot1 activates the ability: Mox Pearl is refused as a target, the Ox is taken. With red mana
+# alone the {W} can't be paid; with one white it can, exactly. Bot1 chooses the Ace as the ability resolves. Bot2's
+# Shock at the Ox is not from the chosen source and is dealt to it. The Ace's first-strike damage is dealt to the Shaman
+# (1/2); its regular damage is no longer "the next time", and is dealt to the Ox.
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Ruby x2
+Shaman en-Kor
+Yoked Ox
+Island x25
+
+[Bot2 Deck]
+Mox Pearl x2
+Mox Ruby
+Fencing Ace
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shaman en-Kor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Shaman en-Kor.Activate(Bot1.Battlefield.Shaman en-Kor; Ability: {1}{W}; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Fencing Ace.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Fencing Ace > Bot1)
+Bot1.Block(Yoked Ox > Fencing Ace)
+[T4 Bot2.DeclareBlockers]
+! Bot1.Battlefield.Shaman en-Kor.Activate(Bot1.Battlefield.Mox Pearl; Ability: {1}{W})
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shaman en-Kor.Activate(Bot1.Battlefield.Yoked Ox; Ability: {1}{W})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fencing Ace)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Yoked Ox.Damage = 2
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Shaman en-Kor.Damage = 1
+Bot1.Battlefield.Yoked Ox.Damage = 3
+Bot1.Life = 20

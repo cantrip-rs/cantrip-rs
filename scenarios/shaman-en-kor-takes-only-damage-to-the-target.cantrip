@@ -1,0 +1,83 @@
+# Shaman en-Kor's {1}{W} ability waits for the chosen source to deal damage to the target creature (CR 609.7a). With
+# Yoked Ox as the target and Bot2's Triskelion as the source, Triskelion's 1 damage to Bot1 is dealt to Bot1, and its
+# next 1, to the Ox, to the Shaman.
+
+[Bot1 Deck]
+Mox Pearl x3
+Shaman en-Kor
+Yoked Ox
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x6
+Triskelion
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shaman en-Kor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Triskelion.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shaman en-Kor.Activate(Bot1.Battlefield.Yoked Ox; Ability: {1}{W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Triskelion)
+Bot2.Battlefield.Triskelion.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+? Bot1.Battlefield.Shaman en-Kor.Damage = 0
+Bot2.Battlefield.Triskelion.Activate(Bot1.Battlefield.Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Shaman en-Kor.Damage = 1
+Bot1.Battlefield.Yoked Ox.Damage = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Shaman en-Kor",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Cleric Shaman",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.\n{1}{W}: The next time a source of your choice would deal damage to target creature this turn, that damage is dealt to this creature instead."
+}
