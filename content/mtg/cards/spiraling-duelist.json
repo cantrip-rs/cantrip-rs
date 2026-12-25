@@ -1,0 +1,8 @@
+{
+  "name": "Spiraling Duelist",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Human Berserker",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Metalcraft — This creature has double strike as long as you control three or more artifacts."
+}

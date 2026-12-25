@@ -1,0 +1,39 @@
+# Spiraling Duelist (3/1, metalcraft: double strike while its controller controls three or more artifacts). Bot1 has only Mox Ruby and Mox Emerald,
+# two artifacts, so the Duelist is cast on turn 3 without double strike.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Spiraling Duelist
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spiraling Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spiraling Duelist.Power = 3
+? Bot1.Battlefield.Spiraling Duelist.Toughness = 1
+? Bot1.Battlefield.Spiraling Duelist.Keywords = (absent)
+
+[Expect]
+Turn = 3

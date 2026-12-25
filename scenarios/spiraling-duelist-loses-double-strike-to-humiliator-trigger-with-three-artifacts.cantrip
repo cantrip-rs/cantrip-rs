@@ -1,0 +1,73 @@
+# Spiraling Duelist (2RR, 3/1; metalcraft: double strike while its controller controls three or more artifacts). Bot2 has Mox Ruby, Mox Emerald and Mox Pearl
+# on turn 2 and casts the Duelist on turn 4 with two Mountains and two moxen, so it has double strike before Bot1's Vedalken Humiliator (three artifacts)
+# attacks on turn 5. The Humiliator's trigger removes all abilities from Bot2's creatures in layer 6 with a later timestamp, so the double strike granted
+# by the Duelist's own static goes too (CR 613.1f, 613.7): the Duelist is a 1/1 with no double strike.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Sol Ring
+Memnite
+Ornithopter
+Vedalken Humiliator
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Spiraling Duelist
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Vedalken Humiliator.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Spiraling Duelist.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Spiraling Duelist.Keywords = DoubleStrike
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Vedalken Humiliator > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Spiraling Duelist.Power = 1
+? Bot2.Battlefield.Spiraling Duelist.Keywords = (absent)
+
+[Expect]
+Turn = 5
