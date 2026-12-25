@@ -1,0 +1,55 @@
+# Firemind's Research ({U}{R}): "Whenever you cast an instant or sorcery spell, put a charge counter on this enchantment." Bot1 casts
+# two Shocks on turn 5 (two counters, CR 603.2), then on turn 7 pays {1}{U} and removes two counters to draw a card (CR 121.1).
+[Bot1 Deck]
+Island x2
+Mountain x3
+Firemind's Research
+Shock x3
+Plains x10
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Firemind's Research.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Firemind's Research.Counters.Charge = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Firemind's Research.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 16
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Firemind's Research.Counters.Charge = (absent)
+? Stack.Count = 0
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Battlefield.Firemind's Research.Counters.Charge = (absent)
+Bot1.Hand.Count = 4

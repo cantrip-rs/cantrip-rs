@@ -1,0 +1,6 @@
+{
+  "name": "Firemind's Research",
+  "manaCost": "{U}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast an instant or sorcery spell, put a charge counter on this enchantment.\n{1}{U}, Remove two charge counters from this enchantment: Draw a card.\n{1}{R}, Remove five charge counters from this enchantment: It deals 5 damage to any target."
+}

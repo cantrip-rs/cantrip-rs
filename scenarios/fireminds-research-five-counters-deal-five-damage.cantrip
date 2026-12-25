@@ -1,0 +1,79 @@
+# Firemind's Research ({1}{R}, remove five charge counters: 5 damage to any target). Bot1 casts two Shocks on turn 5, then one each on turns 7, 9, 11
+# (one counter each, CR 603.2), so turn 11 has five counters; the {1}{R} ability removes all five and deals 5 to Bot2 (CR 120.3).
+# Bot2 takes 10 from the Shocks and 5 from the ability: 20 -> 5.
+[Bot1 Deck]
+Island x1
+Mountain x5
+Firemind's Research
+Shock x5
+Plains x10
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Firemind's Research.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Firemind's Research.Counters.Charge = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Firemind's Research.Counters.Charge = 3
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Firemind's Research.Counters.Charge = 4
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Firemind's Research.Counters.Charge = 5
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Firemind's Research.Activate(Ability: It deals 5 damage; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 11
+Stack.Count = 0
+Bot2.Life = 5
+Bot1.Battlefield.Firemind's Research.Counters.Charge = (absent)
