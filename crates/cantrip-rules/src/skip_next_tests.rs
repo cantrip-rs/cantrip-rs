@@ -147,3 +147,18 @@ fn additional_upkeep_steps_come_after_the_step_and_the_turn_goes_on_from_it() {
     assert_eq!(steps[from..from + 3], [Step::Draw, Step::Upkeep, Step::PrecombatMain]);
     assert_eq!(turns_with(&g, Step::Upkeep), vec![1, 2, 2, 2, 3, 3, 4]);
 }
+
+/// The skipped draw step draws nothing and is never begun (CR 504, 614.10); the one after it is.
+#[test]
+fn a_skip_of_the_next_draw_step_skips_one_of_that_player() {
+    let (mut g, _) = game(&BEAR);
+    skip_next(&mut g, P1, SkippedPart::DrawStep);
+    until_step(&mut g, 2, Step::Upkeep);
+    let library = g.state.zone(Zone::library(P1)).len();
+    until_step(&mut g, 2, Step::PrecombatMain);
+    assert_eq!(g.state.zone(Zone::library(P1)).len(), library, "nothing was drawn");
+    assert!(g.state.effects.is_empty(), "the skip is used up");
+    until_step(&mut g, 4, Step::PrecombatMain);
+    assert_eq!(turns_with(&g, Step::Draw), vec![3, 4], "P0's first is skipped by CR 103.8a, P1's turn 2 by the effect");
+    assert_eq!(g.state.zone(Zone::library(P1)).len(), library - 1);
+}
