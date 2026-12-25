@@ -1,0 +1,33 @@
+# Braids, Conjurer Adept, "artifact, creature, or land": in Bot2's upkeep on turn 2 Bot2 holds Mox Pearl, an artifact that is
+# not a creature. Bot2 may put it onto the battlefield untapped under Bot2's control.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Braids, Conjurer Adept
+Forest x12
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Braids, Conjurer Adept.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Choose(Mox Pearl)
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Mox Pearl

@@ -1,0 +1,8 @@
+{
+  "name": "Braids, Conjurer Adept",
+  "manaCost": "{2}{U}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of each player's upkeep, that player may put an artifact, creature, or land card from their hand onto the battlefield."
+}
