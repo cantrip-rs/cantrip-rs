@@ -1,0 +1,84 @@
+# Warrior en-Kor: "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you
+# control instead" (CR 614.9). Warrior en-Kor is refused from a pool short of white, then paid exactly. Bot2 casts
+# Lightning Bolt at it; Bot1 activates it two times. Bot2's Memnite is refused as a target ("you control"); Bot1's Yoked
+# Ox (0/4) and Ornithopter (0/2) are taken. Each activation is an effect of its own: they move 1 damage each, and the
+# third point is dealt to Warrior en-Kor. They are then used up: Bot2's Shock deals it all of its 2, and it dies.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Warrior en-Kor
+Plains
+Yoked Ox
+Ornithopter
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x2
+Memnite
+Lightning Bolt
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Warrior en-Kor.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Warrior en-Kor.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Warrior en-Kor)
+Bot2.Pass
+! Bot1.Battlefield.Warrior en-Kor.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Warrior en-Kor.Activate(Bot1.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Warrior en-Kor.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Warrior en-Kor)
+? Bot1.Battlefield.Warrior en-Kor.Damage = 1
+? Bot1.Battlefield.Yoked Ox.Damage = 1
+? Bot1.Battlefield.Ornithopter.Damage = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Warrior en-Kor)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Warrior en-Kor
+Bot1.Battlefield.Yoked Ox.Damage = 1
+Bot1.Battlefield.Ornithopter.Damage = 1
