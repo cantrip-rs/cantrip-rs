@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Death's Hold",
+  "manaCost": "{3}{B}{B}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nCreatures enchanted player controls get -1/-1."
+}
