@@ -1,0 +1,49 @@
+# Darkblade Agent is "as long as you've surveilled this turn": Bot1 casts Consider (surveil 1, then draw a card; CR 701.25a) before
+# combat, and the surveil gives Darkblade deathtouch and the combat-damage draw (CR 613.1f). Darkblade attacks unblocked for two
+# (Bot2 at 18) and the trigger draws a card, so Bot1 ends with four cards: Swamp, Plains, the card drawn for Consider, the card
+# drawn from the trigger. The turn-3 draw step draws Plains.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Darkblade Agent
+Consider
+Island
+Swamp
+Plains x10
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Darkblade Agent.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Darkblade Agent > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 4

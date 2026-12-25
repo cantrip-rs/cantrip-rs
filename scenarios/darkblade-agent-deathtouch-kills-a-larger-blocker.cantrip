@@ -1,0 +1,77 @@
+# Darkblade Agent's deathtouch (CR 702.2b, granted by CR 613.1f) while it is "as long as you've surveilled this turn": Bot1 casts Consider
+# (surveil 1) before combat, so Darkblade (2/3) has deathtouch when it attacks. Bot2 blocks with Hill Giant (3/3, cast on its turn 2 with
+# Mountain and three Moxes). Without deathtouch the Giant would survive 2 damage; with it the Giant dies. The Giant's 3 damage kills
+# Darkblade, so both creatures die, no combat damage reaches Bot2 (Bot2 stays at 20), and the combat-damage draw does not happen.
+# Bot1 ends with three cards: Swamp, the turn-3 draw (Plains), and the card drawn for Consider.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Darkblade Agent
+Consider
+Island
+Swamp
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Hill Giant
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Darkblade Agent.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Draw]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Darkblade Agent > Bot2)
+Bot2.Block(Hill Giant > Darkblade Agent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Hill Giant = (absent)
+Bot1.Battlefield.Darkblade Agent = (absent)
+Bot1.Hand.Count = 3
