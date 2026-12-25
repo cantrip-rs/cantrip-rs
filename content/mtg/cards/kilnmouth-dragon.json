@@ -1,0 +1,11 @@
+{
+  "name": "Kilnmouth Dragon",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Amplify 3 (As this creature enters, put three +1/+1 counters on it for each Dragon card you reveal in your hand.)\nFlying\n{T}: This creature deals damage equal to the number of +1/+1 counters on it to any target.",
+  "keywords": [
+    "Flying"
+  ]
+}

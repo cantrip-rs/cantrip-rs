@@ -1,0 +1,35 @@
+# Seven mana with a single {R} among them does not cast Kilnmouth Dragon ({5}{R}{R}). With a second Mox Ruby's {R} it is cast.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Kilnmouth Dragon
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Kilnmouth Dragon.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Kilnmouth Dragon.Cast
+Bot1.Choose()
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Kilnmouth Dragon.Power = 5
+Bot1.Battlefield.Kilnmouth Dragon.Toughness = 5

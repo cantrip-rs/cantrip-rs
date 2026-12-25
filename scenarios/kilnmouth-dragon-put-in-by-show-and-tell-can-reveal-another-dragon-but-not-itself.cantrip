@@ -1,0 +1,32 @@
+# Show and Tell puts Kilnmouth Dragon onto the battlefield from the hand, uncast, and it amplifies all the same. "You can't reveal this card or any
+# other cards that are entering the battlefield at the same time" (CR 702.38a): Kilnmouth Dragon, a Dragon coming from that very hand, is refused,
+# and Slumbering Dragon, which stays there, is revealed for three +1/+1 counters.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Kilnmouth Dragon
+Slumbering Dragon
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Lightning Bolt x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Kilnmouth Dragon)
+Bot2.Choose()
+! Bot1.Choose(Kilnmouth Dragon)
+Bot1.Choose(Slumbering Dragon)
+
+[Expect]
+Turn = 1
+Bot1.Revealed = Slumbering Dragon
+Bot1.Hand = Island; Island; Island; Slumbering Dragon
+Bot1.Battlefield.Kilnmouth Dragon.Counters.PlusOnePlusOne = 3
