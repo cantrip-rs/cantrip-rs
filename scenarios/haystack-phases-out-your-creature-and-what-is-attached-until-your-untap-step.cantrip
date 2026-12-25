@@ -1,0 +1,75 @@
+# Haystack: "{2}, {T}: Target creature you control phases out." On turn 3 Bot1 controls Memnite (wearing Holy Strength)
+# and Ornithopter; Bot2's Phyrexian Walker is refused as a target (CR 115.1, "you control"). Memnite phases out and Holy
+# Strength with it (CR 702.26b, 702.26g); Ornithopter stays. {T} is part of the cost: tapped, Haystack is refused a
+# second time that turn (CR 118.3). Both are back in Bot1's next untap step, turn 5, not Bot2's (CR 502.1), and neither
+# entered the battlefield again: the Aura is still attached (CR 702.26d).
+
+[Bot1 Deck]
+Gleemox x3
+Haystack
+Memnite
+Ornithopter
+Holy Strength
+Gleemox
+Plains x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Haystack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Haystack.Activate(Phyrexian Walker)
+Bot1.Battlefield.Haystack.Activate(Memnite)
+? Bot1.Mana =
+? Bot1.Battlefield.Haystack.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Holy Strength; Memnite
+? Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Haystack.Activate(Ornithopter; Cost: short)
+[T4 Bot2.Main1]
+? Bot1.PhasedOut.Count = 2
+[T5 Bot1.Upkeep]
+? Bot1.PhasedOut.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Holy Strength.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 3
