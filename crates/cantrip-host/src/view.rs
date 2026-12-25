@@ -2215,8 +2215,10 @@ impl<'a> Projector<'a> {
                         } else {
                             crate::text::changed_text(rule.text, def, game.cards, e.words)
                         };
+                        // "The next N damage": how much of it is left to redirect.
+                        let left = if rule.counted { format!("; {} left", e.kind.replacement_value()) } else { String::new() };
                         view.granted_abilities.push(AbilityTextView {
-                            text: format!("{} ({}).", text.trim_end_matches('.'), def.name), spent: false,
+                            text: format!("{} ({}{left}).", text.trim_end_matches('.'), def.name), spent: false,
                         });
                         continue;
                     }

@@ -56,7 +56,7 @@ fn shields_hold_more_than_one_shields_width_between_them() {
     }
     let mut cx = cx(&mut game);
     let hit = DamageEvent { source: sources[0], target: Target::Player(OPPONENT), amount: 40_000, combat: false, heal_marked: false, shielded: None };
-    assert_eq!(replace::shields(&cx, &hit).map(|(_, left)| u32::from(left)), Some(80_000));
+    assert_eq!(replace::shields(&cx, &hit).map(|shields| shields.left), Some(80_000));
     let hits = [(sources[0], Target::Player(OPPONENT), 40_000), (sources[1], Target::Player(OPPONENT), 30_000)];
     assert_eq!(order_for_shields(&mut cx, &hits, false), vec![0, 1]);
     assert!(cx.g.pending().is_none(), "no player is asked whose damage is prevented first");
