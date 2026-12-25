@@ -1,0 +1,11 @@
+{
+  "name": "Altar Golem",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Golem",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Trample\nAltar Golem's power and toughness are each equal to the number of creatures on the battlefield.\nThis creature doesn't untap during your untap step.\nTap five untapped creatures you control: Untap this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}

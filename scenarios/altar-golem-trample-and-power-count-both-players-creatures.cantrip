@@ -1,0 +1,82 @@
+# Altar Golem: its power is the number of creatures on the battlefield under either player's control (CR 604.3), so Bot2's Ornithopter counts:
+# the Golem is 4/4 on turn 7 (Golem, two Memnites, Bot2's Ornithopter). Bot2's Ornithopter (0/2) blocks it, and trample (CR 702.19) sends the other 2
+# damage to Bot2, which goes to 18.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Altar Golem
+Memnite
+Plains
+Plains
+Memnite
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Altar Golem.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Altar Golem.Power = 4
+? Bot1.Battlefield.Altar Golem.Toughness = 4
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Altar Golem > Bot2)
+[T7 Bot1.Blockers]
+Bot2.Block(Ornithopter > Altar Golem)
+[T7 Bot1.CombatDamage]
+Bot1.AssignDamage(Altar Golem > Ornithopter: 2; Altar Golem > Bot2: 2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 18

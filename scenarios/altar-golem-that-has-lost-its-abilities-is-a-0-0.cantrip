@@ -1,0 +1,68 @@
+# Altar Golem's power and toughness come from an ability of its own (CR 604.3). On turn 4 Merfolk Trickster taps it and takes all its
+# abilities until end of turn, so it is a 0/0 (CR 208.2), which Glorious Anthem makes a 1/1, while two creatures are on the battlefield. On
+# turn 5 it counts them again and is a 3/3, and it is still tapped, since it doesn't untap during Bot1's untap step (CR 502.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Altar Golem
+Plains
+Glorious Anthem
+Plains x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Merfolk Trickster
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Altar Golem.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Altar Golem.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Altar Golem.Power = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk Trickster.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+? Bot1.Battlefield.Altar Golem.Tapped = true
+? Bot1.Battlefield.Altar Golem.Power = 1
+? Bot1.Battlefield.Altar Golem.Toughness = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Altar Golem.Power = 3
+Bot1.Battlefield.Altar Golem.Toughness = 3
+Bot1.Battlefield.Altar Golem.Tapped = true
