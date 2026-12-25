@@ -1,0 +1,34 @@
+# Bog Serpent cannot attack Bot2, who controls no Swamp, though its controller Bot1 does; it attacks Bot3, who does (CR 508.1c).
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Black Lotus
+Bog Serpent
+Island x20
+[Bot2 Deck]
+Island x20
+[Bot3 Deck]
+Swamp
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bog Serpent.Cast
+? Bot1.Mana =
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+[T4 Bot1.Attackers]
+! Bot1.Attack(Bog Serpent > Bot2)
+Bot1.Attack(Bog Serpent > Bot3)
+[T4 Bot1.Main2]
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 15
+Bot1.Battlefield.Bog Serpent.Power = 5

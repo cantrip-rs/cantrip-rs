@@ -1,0 +1,51 @@
+# Magical Hack changes both Swamps in Bog Serpent's text to Island (CR 612.2). Bot2 controls an Island and no Swamp, so the Serpent
+# may attack Bot2; and Bot1's last Swamp may go, since Bot1 controls an Island (CR 508.1c, 603.8).
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Black Lotus
+Bog Serpent
+Island
+Magical Hack
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Island
+Black Lotus
+Stone Rain
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bog Serpent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Bog Serpent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+Bot1.Attack(Bog Serpent > Bot2)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Swamp)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Bog Serpent.Power = 5
+Bot1.Graveyard = Swamp; Magical Hack; Black Lotus
