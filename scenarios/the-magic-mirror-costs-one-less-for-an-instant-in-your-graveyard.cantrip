@@ -1,0 +1,85 @@
+# The Magic Mirror: {6}{U}{U}{U} costs {1} less for each instant or sorcery in its controller's graveyard. Lightning Bolt goes to Bot1's
+# graveyard on turn 1, so on turn 3 the Mirror costs exactly 8: Lotus (UUU) plus Mountain, Island and three Moxes. It leaves no mana over.
+# Its upkeep trigger puts a knowledge counter on it and draws one card per counter (CR 603.2, 122.1, 121.2); with no maximum hand size, nine
+# cards in hand at the end of turn 9 are kept (CR 402.2). Bot2's upkeep draws nothing.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+The Magic Mirror
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The Magic Mirror.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+? Bot1.Hand.Count = 0
+? Bot1.Battlefield.The Magic Mirror.Counters.Knowledge = (absent)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.The Magic Mirror.Counters.Knowledge = 1
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.The Magic Mirror.Counters.Knowledge = 2
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Hand.Count = 9
+? Bot1.Battlefield.The Magic Mirror.Counters.Knowledge = 3
+[T10 Bot2.Main1]
+
+[Expect]
+Turn = 10
+Bot1.Hand.Count = 9
+Bot1.Battlefield.The Magic Mirror.Counters.Knowledge = 3
+Bot1.Life = 20
+Bot2.Life = 17
