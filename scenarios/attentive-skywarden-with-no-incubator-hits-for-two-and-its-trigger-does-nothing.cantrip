@@ -1,0 +1,34 @@
+# Black Lotus (white) casts Attentive Skywarden on T1; on T3 it flies over for 2 with no Incubator token in play. Its "up to one"
+# target is none, so the trigger does nothing: Bot2 goes 20 to 18 and Bot1 keeps no token.
+
+[Bot1 Deck]
+Black Lotus
+Attentive Skywarden
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Attentive Skywarden.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Attentive Skywarden > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Attentive Skywarden
