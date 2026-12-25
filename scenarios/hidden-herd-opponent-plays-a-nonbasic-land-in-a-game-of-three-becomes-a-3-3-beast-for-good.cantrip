@@ -1,0 +1,42 @@
+# Hidden Herd in a game of three: Bot3 (not the next player) plays Scrubland on turn 3. Hidden Herd becomes a 3/3 Beast. Bot2, the
+# other opponent, plays only a basic land and is left alone.
+
+[Bot1 Deck]
+Forest
+Hidden Herd
+Forest x20
+
+[Bot2 Deck]
+Plains x23
+
+[Bot3 Deck]
+Scrubland
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Herd.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+? Bot1.Battlefield.Hidden Herd.Types = Enchantment
+Bot3.Hand.Scrubland.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Hidden Herd.Types = Creature
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Herd.Types = Creature
+Bot1.Battlefield.Hidden Herd.Power = 3
+Bot1.Battlefield.Hidden Herd.Subtypes = Beast
+Bot2.Battlefield.Count = 0

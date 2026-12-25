@@ -1,0 +1,36 @@
+# Hidden Herd: "When an opponent plays a nonbasic land, if this permanent is an enchantment, it becomes a 3/3 Beast creature." Bot1
+# casts Hidden Herd for {G} on turn 1. Bot2 plays Scrubland (a nonbasic land: no basic supertype) on turn 2: Hidden Herd becomes a
+# 3/3 Beast for good (CR 603.2, 613.1d, 613.4b).
+
+[Bot1 Deck]
+Forest
+Hidden Herd
+Forest x20
+
+[Bot2 Deck]
+Scrubland
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Herd.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Hidden Herd.Types = Enchantment
+Bot2.Hand.Scrubland.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Hidden Herd.Types = Creature
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Herd.Types = Creature
+Bot1.Battlefield.Hidden Herd.Power = 3
+Bot1.Battlefield.Hidden Herd.Toughness = 3
+Bot1.Battlefield.Hidden Herd.Subtypes = Beast

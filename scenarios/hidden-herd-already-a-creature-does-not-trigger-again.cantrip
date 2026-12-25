@@ -1,0 +1,37 @@
+# Hidden Herd: "When an opponent plays a nonbasic land, if this permanent is an enchantment" (CR 603.4). Bot2 plays Scrubland on turn 2
+# and another on turn 4. The first makes it a 3/3 Beast creature. It is no enchantment any more as the second is played, so nothing
+# triggers.
+
+[Bot1 Deck]
+Forest
+Hidden Herd
+Forest x20
+
+[Bot2 Deck]
+Scrubland
+Scrubland
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hidden Herd.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Scrubland.Play
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hidden Herd.Types = Creature
+[T4 Bot2.Main1]
+Bot2.Hand.Scrubland.Play
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Hidden Herd.Types = Creature
+Bot1.Battlefield.Hidden Herd.Subtypes = Beast
+Bot1.Battlefield.Hidden Herd.Power = 3
+Bot1.Battlefield.Hidden Herd.Toughness = 3
