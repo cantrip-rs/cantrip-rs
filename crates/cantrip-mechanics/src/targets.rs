@@ -56,8 +56,21 @@ pub const fn cant_be_target_of_color_from_sources_of_it<const COLOR: u8>() -> Ta
 }
 
 pub fn creature_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    is_a_creature(q, t)
+}
+
+/// "A creature" (CR 109.2) as what the new target of a spell or ability must be (`Game::change_target_where`): a permanent, as a creature
+/// that is no spell or card is. Silver Wyvern and Meddle print it.
+pub fn is_a_creature(q: &dyn Query, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && q.chars(id).is(CardType::Creature))
 }
+
+fn face_down_creature_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if permanent(q, id) && q.obj(id).face_down && q.chars(id).is(CardType::Creature))
+}
+/// "Target face-down creature" (CR 115.1, 708.2a): a face-down permanent is a 2/2 creature unless an effect says otherwise, whoever
+/// controls it. Aven Soulgazer, Smoke Teller and Expose the Culprit print it.
+pub const FACE_DOWN_CREATURE: TargetSpec = target(face_down_creature_filter);
 
 fn tapped_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.obj(id).tapped)
@@ -852,6 +865,14 @@ pub fn spell_targeting_only_one_object<'a>(q: &'a dyn Query, spell: ObjectId) ->
         return None;
     }
     Some((item, first))
+}
+
+/// "A spell or ability that targets only [this]" (CR 115.9c): the one object or player every target of the stack item is, however many
+/// times it was chosen. An item with no target, or with any other, does not qualify; an optional target not chosen is none.
+/// Silver Wyvern and Bill Potts print it.
+pub fn targets_only(q: &dyn Query, item: &StackItem, this: Target) -> bool {
+    let mut chosen = q.state().targets(item).iter().filter(|&&target| target != Target::None).peekable();
+    chosen.peek().is_some() && chosen.all(|&target| target == this)
 }
 
 /// The object a resolving item targeted in `slot`, if the target is still legal (CR 608.2b) and is an object (not a

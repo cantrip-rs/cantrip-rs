@@ -13,6 +13,9 @@ pub static THOPTER: CardDef = CardDef {
     ..token!(Thopter)
 };
 
+/// The 1/1 blue Thopter artifact creature token with flying (CR 111). Thopter Foundry and Breya, Etherium Shaper make it.
+pub static THOPTER_BLUE: CardDef = CardDef { colors: Some(ColorSet::of(Color::Blue)), ..THOPTER };
+
 /// "Create a 1/1 colorless Thopter artifact creature token with flying." (CR 111.1): one `THOPTER` under `item`'s
 /// controller, the card file listing it in its `EXTRA`. Broadcast Rambler, Pia, Determined Rebuilder, Retrofitter Foundry,
 /// Saheeli, Consul of Oversight and Saheeli, Jewel of Avishkar print it.

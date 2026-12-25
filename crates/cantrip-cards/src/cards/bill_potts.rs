@@ -13,10 +13,8 @@ fn aimed_at_only_this(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired>
     }
     let (_, player, _) = triggers::activation(q, event)?;
     let Target::Ability(serial) = triggers::activated_ability_on_stack(q, event)? else { return None };
-    let state = q.state();
-    let ability = state.stack.iter().find(|i| i.serial == serial)?;
-    let mut chosen = state.targets(ability).iter().filter(|&&t| t != Target::None).peekable();
-    let only_this = chosen.peek().is_some() && chosen.all(|&t| t == Target::Object(me.source));
+    let ability = q.state().stack.iter().find(|i| i.serial == serial)?;
+    let only_this = targets::targets_only(q, ability, Target::Object(me.source));
     (player == me.controller && only_this).then_some(Target::Ability(serial)).and_then(Fired::about)
 }
 

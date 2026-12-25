@@ -1,13 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{top_of_library, triggers};
+use cantrip_mechanics::{library, triggers};
 use cantrip_oracle as oracle;
 
 /// "When this enchantment enters, exile the top seven cards of your library face down." They are exiled with this enchantment
 /// (CR 607.2a), whose controller may look at them. A shorter library gives what it has (CR 609.3).
 fn exile_seven_face_down(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let cards = top_of_library(g, item.controller, 7);
-    let exiled = g.exile_face_down(&cards, Some(g.linked(item)));
-    g.controller_may_look(&exiled);
+    library::exile_top_face_down_with_this(g, item, item.controller, 7);
     Ok(())
 }
 
