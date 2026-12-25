@@ -1,0 +1,11 @@
+{
+  "name": "Kor Skyfisher",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, return a permanent you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

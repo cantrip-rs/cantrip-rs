@@ -1,0 +1,38 @@
+# Kor Skyfisher {1}{W}: "return a permanent you control to its owner's hand". Choosing none and Bot2's Phyrexian Walker are refused; the
+# Mox Sapphire returns (CR 608.2d). On turn 5 the Skyfisher flies: the Walker can block the Memnite, not the Skyfisher (CR 702.9b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Memnite
+Kor Skyfisher
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kor Skyfisher.Cast
+! Bot1.Choose()
+! Bot1.Choose(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Choose(Mox Sapphire)
+? Bot1.Battlefield = Kor Skyfisher; Memnite; Mox Pearl
+? Bot1.Hand = Island; Island; Island; Island; Mox Sapphire
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Kor Skyfisher > Bot2; Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Kor Skyfisher)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield = Kor Skyfisher; Memnite; Mox Pearl

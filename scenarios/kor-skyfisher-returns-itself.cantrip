@@ -1,0 +1,40 @@
+# Kor Skyfisher: the permanent returned may be the Skyfisher itself (CR 608.2d); choosing it puts it back in hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Kor Skyfisher
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kor Skyfisher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Kor Skyfisher)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Kor Skyfisher.Power = 2
+Bot1.Battlefield.Count = 3
