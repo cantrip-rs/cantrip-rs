@@ -1,0 +1,48 @@
+# Swift Justice {W}: refused while only a Mountain (red) is untapped, then paid by a Plains after the block. Its first strike kills Bot2's
+# 1/1 Memnite before it deals damage, and lifelink gains Bot1 the 2 damage dealt (20 -> 22). Bot1's Memnite survives.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Swift Justice
+Plains
+Plains
+Mountain
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Swift Justice.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Memnite)
+Bot1.Hand.Swift Justice.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
