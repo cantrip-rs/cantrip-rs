@@ -1,0 +1,31 @@
+# Circling Vultures: "You may discard this card any time you could cast an instant" (CR 116.2). On Bot2's turn, with
+# Bot2's Lightning Bolt on the stack, Bot1 discards one: it goes to the graveyard at once and nothing is put on the
+# stack above the Bolt. The second stays in hand.
+
+[Bot1 Deck]
+Circling Vultures
+Circling Vultures
+Island x18
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Hand.Circling Vultures#1.Activate
+? Stack.Count = 1
+? Bot1.Graveyard = Circling Vultures
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 17
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Circling Vultures
