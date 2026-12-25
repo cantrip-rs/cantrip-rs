@@ -1,0 +1,41 @@
+# Dream Halls: "Rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell" (CR 118.9). Bot1
+# controls it and Bot2, with no mana at all, uses it, but not to cast a sorcery on Bot1's turn. Mind Spring ({X}{U}{U}) is cast by discarding Opt, the only other blue card, with X = 0 (CR 107.3b), so it draws
+# nothing. Lightning Bolt has no other red card beside it and can't pay for itself (CR 601.2a), and the colorless Juggernaut shares no
+# color with anything.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Dream Halls
+Island x20
+
+[Bot2 Deck]
+Mind Spring
+Opt
+Lightning Bolt
+Juggernaut
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dream Halls.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Mind Spring.Cast(Ability: Discard a card)
+[T2 Bot2.Main1]
+! Bot2.Hand.Lightning Bolt.Cast(Bot1; Mana: short)
+! Bot2.Hand.Juggernaut.Cast(Mana: short)
+Bot2.Hand.Mind Spring.Cast(Ability: Discard a card)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Mind Spring; Opt
+Bot2.Hand.Count = 6

@@ -1,0 +1,41 @@
+# Dream Halls takes the place of the mana cost alone (CR 118.9d): Bot1 casts Altar's Reap ({1}{B}, "as an additional cost, sacrifice a creature") by discarding
+# the black Dark Ritual, sacrifices Memnite too, and draws two cards. Bot1 may discard only a black card for it: Opt and the Plains aren't offered.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Dream Halls
+Memnite
+Altar's Reap
+Dark Ritual
+Opt
+Dark Ritual
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dream Halls.Cast
+[T5 Bot1.Main1]
+? Bot1.Hand = Altar's Reap; Dark Ritual; Dark Ritual; Opt
+Bot1.Hand.Altar's Reap.Cast(Ability: Discard a card)
+! Bot1.Choose(Opt)
+Bot1.Choose(Dark Ritual)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield = Dream Halls; Mox Pearl; Mox Sapphire
+Bot1.Hand = Dark Ritual; Opt; Plains; Plains
