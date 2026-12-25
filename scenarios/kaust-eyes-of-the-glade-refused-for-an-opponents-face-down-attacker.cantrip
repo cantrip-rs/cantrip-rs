@@ -1,0 +1,33 @@
+# Kaust's ability targets a creature its controller controls: Bot2's face-down Ainok Tracker attacks Bot1 on turn 4, and the ability is
+# refused (CR 601.2c, 602.2b).
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Kaust, Eyes of the Glade
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Ainok Tracker
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kaust, Eyes of the Glade.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Ainok Tracker.Cast(Ability: Morph)
+[T4 Bot2.Main1]
+Bot2.Attack(#1 > Bot1)
+Bot2.Pass
+! Bot1.Battlefield.Kaust, Eyes of the Glade.Activate(Bot2.Battlefield.#1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Kaust, Eyes of the Glade.Tapped = false

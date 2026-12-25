@@ -1,0 +1,8 @@
+{
+  "name": "Kaust, Eyes of the Glade",
+  "manaCost": "{R/W}{G}",
+  "type": "Legendary Creature — Dryad Detective",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a creature you control that was turned face up this turn deals combat damage to a player, draw a card.\n{T}: Turn target face-down attacking creature you control face up."
+}
