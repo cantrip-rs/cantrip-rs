@@ -1,0 +1,64 @@
+# Parallel Thoughts with a library of two cards exiles both (CR 701.23d). On turn 3 Bot1 takes Ancestral Recall from the pile and casts
+# it: the first draw takes Island, the last card of the pile, and the other two are still replaced though no card is left to take (its
+# ruling), so Bot1 draws from no empty library and does not lose (CR 704.5b). On turn 5 it declines, draws from
+# the empty library, and loses.
+
+[Bot1 Deck]
+Gleemox x6
+Parallel Thoughts
+Ancestral Recall
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Parallel Thoughts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Ancestral Recall; Island)
+? Exile = (face down); (face down)
+? Bot1.Library.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Ancestral Recall
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+? Bot1.Hand = Island
+? Exile.Count = 0
+? Bot1.LostTo = (absent)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.LostTo = EmptyLibrary
+Bot1.Hand = Island
