@@ -1,0 +1,44 @@
+# Citadel Castellan (2/3, vigilance, renown 2): cast on turn 1 with Plains, Mox Emerald and Mox Jet ({1}{G}{W}). On turn 3 it deals 2
+# and becomes renowned with two counters (4/5); vigilance keeps it untapped. On turn 5 it deals 4; no more counters.
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Mox Jet
+Citadel Castellan
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Citadel Castellan.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Citadel Castellan > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 18
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Citadel Castellan.Renowned = true
+? Bot1.Battlefield.Citadel Castellan.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Citadel Castellan.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Attack(Citadel Castellan > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 14
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Citadel Castellan.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Citadel Castellan.Power = 4
+Bot1.Battlefield.Citadel Castellan.Toughness = 5
+Bot1.Battlefield.Citadel Castellan.Tapped = false

@@ -1,0 +1,34 @@
+# Bot2's Memnite blocks Citadel Castellan on turn 3: no combat damage reaches Bot2, so the Castellan is not renowned and gets no
+# counters. Castellan (2 power) kills the Memnite; Memnite's 1 damage does not kill the 2/3.
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Mox Jet
+Citadel Castellan
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Citadel Castellan.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Citadel Castellan > Bot2)
+Bot2.Block(Memnite > Citadel Castellan)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Citadel Castellan.Renowned = (absent)
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Citadel Castellan.Counters.PlusOnePlusOne = (absent)
