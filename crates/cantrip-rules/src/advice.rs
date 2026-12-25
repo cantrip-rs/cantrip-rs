@@ -6,7 +6,7 @@ use cantrip_state::{XCost, XCosted};
 
 use crate::{Cx, static_rules};
 use crate::actions::priority_options;
-use crate::activate::{activation_available, granted_by, ability_text, ability_words, activated, activation_cost, activation_total_waits, cost_asker, instance_nth};
+use crate::activate::{activation_available, granted_by, ability_text, ability_words, activated, activation_cost, activation_total_waits, cost_asker, instance_nth, restriction_of_activation};
 use crate::cast::announce::{at_least_x, x_only_zero};
 use crate::cast::announce::{with_defined_x, x_mana};
 use crate::cast::as_cast::cast_face;
@@ -558,7 +558,7 @@ fn replaced_mana_yields_in(cx: &Cx, player: PlayerId, source: ObjectId, ability:
     // Asked as the ability it is (CR 607.5): one an effect gave the source reads only its own links.
     let by = cx.link_of_nth(source, index as usize);
     if let Some(ManaCapability::FiniteBundles(bundles, _)) = def.mana_capability {
-        let restriction = def.restricted.map(|r| restriction_from(cx, source, r, by));
+        let restriction = restriction_of_activation(cx, source, player, def).map(|r| restriction_from(cx, source, r, by));
         let mut changed = false;
         let mut pools = Vec::new();
         for bundle in bundles {
@@ -571,7 +571,7 @@ fn replaced_mana_yields_in(cx: &Cx, player: PlayerId, source: ObjectId, ability:
         return changed.then_some(vec![(None, pools)]);
     }
     let types = if def.adds_any > 0 { any_types(cx, source, player, def, by, ability, index as usize) } else { 0 };
-    let restriction = def.restricted.map(|r| restriction_from(cx, source, r, by));
+    let restriction = restriction_of_activation(cx, source, player, def).map(|r| restriction_from(cx, source, r, by));
     let choices: Vec<Option<Mana>> =
         if def.adds_any > 0 && types != 0 { Mana::ALL.into_iter().filter(|&m| types & (1 << m as u8) != 0).map(Some).collect() } else { vec![None] };
     let mut changed = false;

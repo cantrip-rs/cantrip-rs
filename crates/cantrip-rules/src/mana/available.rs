@@ -8,7 +8,7 @@ use crate::{Cx, static_rules};
 use crate::mana::unsure;
 use crate::activate::{
     ability_text, ability_words, activated, activation_permitted, activation_source, activations_left, cost_asker, instance_nth,
-    limit_reached,
+    limit_reached, restriction_of_activation,
 };
 use crate::cast::cost::{at_least, change_any, cost_change_sources, mana_activation_cost, phyrexian_with_life};
 use crate::cast::payable::{pay_with_grantors, spell_x_cost};
@@ -1182,6 +1182,7 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
             {
                 continue;
             }
+            let spent_on = restriction_of_activation(cx, id, player, def);
             let _text = ability_text(cx, id, index);
             let costed = Costed::Ability(id, ability, by);
             let cost = mana_activation_cost(cx, &changers, player, costed, def);
@@ -1311,7 +1312,7 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
                 k: one_color,
                 types: if one_color > 0 { any_types(cx, id, player, def, by, ability, index) } else { 0 },
                 combination: one_color > 1 && !def.any_color && def.mana_capability.is_none(),
-                restriction: def.restricted.filter(|r| r.limits()).map(|r| restriction_from(cx, id, r, by)),
+                restriction: spent_on.filter(|r| r.limits()).map(|r| restriction_from(cx, id, r, by)),
                 cost: owed,
                 source,
                 extra: [0; 6],
@@ -1345,7 +1346,7 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
             if worked_out {
                 // What the replacement effects on its mana would leave of each pool (CR 106.12b), as of a yield stated below.
                 if replaceable && def.cost.taps() {
-                    let restriction = def.restricted.map(|r| restriction_from(cx, id, r, by));
+                    let restriction = spent_on.map(|r| restriction_from(cx, id, r, by));
                     let replaced = |made: &[u32; 6]| replaced_yields(cx, id, player, *made, 0, 0, restriction);
                     worked = worked.iter().flat_map(|made| replaced(made).map_or_else(|| vec![*made], |out| out.iter().map(|o| o.mana.0).collect())).collect();
                 }
@@ -1368,10 +1369,10 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
                 for bundle in bundles {
                     let outcomes = if replaceable && def.cost.taps() {
                         replaced_yields(cx, id, player, bundle.0, 0, 0,
-                            def.restricted.map(|r| restriction_from(cx, id, r, by)))
+                            spent_on.map(|r| restriction_from(cx, id, r, by)))
                     } else { None };
                     let outcomes = outcomes.unwrap_or_else(|| vec![ManaProduction { permanent: id, player, to: player,
-                        mana: *bundle, restriction: def.restricted.map(|r| restriction_from(cx, id, r, by)), lasts: ManaLasts::Step }]);
+                        mana: *bundle, restriction: spent_on.map(|r| restriction_from(cx, id, r, by)), lasts: ManaLasts::Step }]);
                     for outcome in outcomes {
                         let mut each = Alternative { fixed: outcome.mana.0, k: 0, types: 0,
                             restriction: outcome.restriction.filter(|&r| r != ManaRestriction::GainsHaste),
@@ -1408,7 +1409,7 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
                     alternative.fixed,
                     alternative.k,
                     alternative.types,
-                    def.restricted.map(|r| restriction_from(cx, id, r, by)),
+                    spent_on.map(|r| restriction_from(cx, id, r, by)),
                 )
             {
                 for o in outcomes {

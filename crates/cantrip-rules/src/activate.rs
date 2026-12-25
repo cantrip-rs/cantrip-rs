@@ -171,6 +171,7 @@ pub(crate) fn activation_cost(q: &dyn Query, player: PlayerId, source: ObjectId,
 pub(crate) fn activation_source(cx: &Cx, id: ObjectId, player: PlayerId, given: bool) -> bool {
     let obj = cx.s().obj(id);
     obj.controller == player || given || cx.cards().texts(cx.s(), obj).any(|c| cx.cards().other_activators[c.0 as usize])
+        || static_rules::may_tap_for_mana(cx, player, id)
 }
 
 /// CR 602.2: an ability may name different activators. Permission is asked of the source's controller, while the
@@ -179,7 +180,7 @@ pub(crate) fn activation_permitted(cx: &Cx, id: ObjectId, player: PlayerId, abil
     // A card in the command zone has no controller (CR 109.4): its owner is asked instead (CR 602.2).
     let obj = cx.s().obj(id);
     let controller = if obj.zone.is(ZoneKind::Command) { obj.owner } else { obj.controller };
-    def.activators.map_or(controller == player, |allows| {
+    def.activators.map_or_else(|| controller == player || taps_anothers_land(cx, id, player, def), |allows| {
         let _text = ability_text(cx, id, index);
         allows(cx, &Asker {
             asks: Asking::Ability(AbilityInstance { ability, acquisition: instance_nth(cx, id, &cx.chars(id), index) }),
@@ -188,6 +189,21 @@ pub(crate) fn activation_permitted(cx: &Cx, id: ObjectId, player: PlayerId, abil
             by,
         }, player)
     })
+}
+
+/// Whether `player` may activate `def`, an ability of a permanent they don't control, because a resolved rule lets them tap that
+/// land for mana (CR 605.1a, 106.12; `static_rules::may_tap_for_mana`): a mana ability with {T} in its cost.
+fn taps_anothers_land(cx: &Cx, id: ObjectId, player: PlayerId, def: &ActivatedDef) -> bool {
+    let obj = cx.s().obj(id);
+    def.is_mana_ability() && def.cost.taps() && obj.zone.is(ZoneKind::Battlefield) && obj.controller != player
+        && static_rules::may_tap_for_mana(cx, player, id)
+}
+
+/// What restricts the mana `player` makes by activating `def` of the permanent `id` (CR 106.6), before the source's words and
+/// choices are read (`restriction_from`): what the ability says; else, of a land they may tap only because of a rule that says so,
+/// that the mana is spent on casting spells.
+pub(crate) fn restriction_of_activation(cx: &Cx, id: ObjectId, player: PlayerId, def: &ActivatedDef) -> Option<ManaRestriction> {
+    def.restricted.or_else(|| (def.activators.is_none() && taps_anothers_land(cx, id, player, def)).then_some(ManaRestriction::SPELLS))
 }
 
 /// The activated abilities `player` may begin to activate now (CR 602.2), whatever they cost.

@@ -8,7 +8,7 @@ use crate::{Cx, R, static_rules, Stop};
 use crate::actions::stack_item;
 use crate::activate::{
     ability_text, ability_words, acquired_nth, activated, activation_permitted, activation_source, cost_asker, granted_by,
-    instance_nth, limit_reached, note_activation, reveal_if_hidden,
+    instance_nth, limit_reached, note_activation, restriction_of_activation, reveal_if_hidden,
 };
 use crate::cast::announce::{
     announce, announce_hybrids, announce_life, announce_reduction, announce_symbol_life, announce_x, choose_cost_way,
@@ -108,7 +108,7 @@ pub(crate) fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWin
             let mut option = ActionOption::on(ActionKind::ActivateAbility, id, index as u8);
             option.snow = chars.supertypes.snow;
             option.granted_by = granted_by(cx, id, Some(&chars), index, ability, &givers);
-            option.restriction = def.restricted.map(|r| restriction_from(cx, id, r, by));
+            option.restriction = restriction_of_activation(cx, id, player, def).map(|r| restriction_from(cx, id, r, by));
             // The permanents a cost takes come with the activation, as its option's candidates - but tapped ones are chosen
             // as the activation is made, once its mana is paid (`activate_mana`, CR 605.3a, 601.2g-h).
             if let Some(p) = def.cost.parts.chosen_permanents().filter(|p| !p.rule.does.tapped) {
@@ -359,7 +359,7 @@ fn activate_mana_worded(
         crate::given::used(cx, source, cx.g.cards.linked_card(ability.card), instance.acquisition.acquired);
     }
     // What restricts its mana, read from the source as it is activated, before a cost may take it away (CR 106.6).
-    let restricted = def.restricted.map(|r| restriction_from(cx, source, r, by));
+    let restricted = restriction_of_activation(cx, source, player, def).map(|r| restriction_from(cx, source, r, by));
     // "When that mana is spent" (CR 603.7a): the delayed ability its mana will carry has the words of the ability as it
     // is activated, read before a cost may take the source away (CR 603.7, 113.7a).
     let rider_words = def.mana_rider.map(|_| Query::words(&*cx, source));
