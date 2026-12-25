@@ -1,0 +1,55 @@
+# Phyrexian Devourer: "When this creature's power is 7 or greater, sacrifice it." Its exile ability adds one +1/+1 counter per mana
+# value of the exiled card; six exiled Lightning Bolts (mana value 1) raise its 1/1 to 7/7 and the state trigger sacrifices it. The
+# five-activation check first shows a 6/6 still on the battlefield. Moxen and Black Lotus pay its {6} on turn 1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Phyrexian Devourer
+Island
+Island
+Lightning Bolt x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Phyrexian Devourer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Phyrexian Devourer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Phyrexian Devourer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Phyrexian Devourer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Phyrexian Devourer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Devourer.Power = 6
+? Stack.Count = 0
+Bot1.Battlefield.Phyrexian Devourer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Pearl
+Bot1.Graveyard = Phyrexian Devourer; Black Lotus
+Exile = Lightning Bolt; Lightning Bolt; Lightning Bolt; Lightning Bolt; Lightning Bolt; Lightning Bolt
