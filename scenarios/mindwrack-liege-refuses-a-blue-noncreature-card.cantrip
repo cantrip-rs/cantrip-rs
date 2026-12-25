@@ -1,0 +1,58 @@
+# Mindwrack Liege: "{U/R}{U/R}{U/R}{U/R}: You may put a blue or red creature card from your hand onto the battlefield." Bot1
+# holds Opt, a blue noncreature instant (drawn on turn 3). On turn 9 the ability is activated with no blue or red creature in
+# hand, so no card is offered: Choosing Opt is refused and Opt stays in hand. Same turns and mana as the blue scenario.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Mountain
+Island
+Mountain
+Mindwrack Liege
+Opt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mindwrack Liege.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mindwrack Liege.Activate
+! Bot1.Choose(Opt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Mindwrack Liege.Power = 4
+Bot1.Battlefield.Opt = (absent)
+Bot1.Hand = Island; Island; Island; Opt

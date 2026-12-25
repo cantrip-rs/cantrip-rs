@@ -1,0 +1,58 @@
+# Mindwrack Liege: its ability puts only a blue or red creature card. On turn 9 Drover Grizzly (green), drawn on turn 3, is the
+# only creature card in hand, so it is refused, none is put, and Drover Grizzly stays in hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Mountain
+Island
+Mountain
+Mindwrack Liege
+Drover Grizzly
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mindwrack Liege.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mindwrack Liege.Activate
+! Bot1.Choose(Drover Grizzly)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Mindwrack Liege.Power = 4
+Bot1.Battlefield.Drover Grizzly = (absent)
+Bot1.Hand = Drover Grizzly; Island; Island; Island
