@@ -1,0 +1,44 @@
+# Justiciar's Portal: "Exile target creature you control." Bot2's Thraben Inspector is not a creature Bot1 controls, so the cast is refused
+# on turn 5: the Inspector stays on Bot2's battlefield, nothing is exiled, and the Portal stays in hand.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Island
+Island
+Justiciar's Portal
+Ephemerate
+Plains x13
+
+[Bot2 Deck]
+Plains
+Thraben Inspector
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Justiciar's Portal.Cast(Thraben Inspector)
+? Stack.Count = 0
+? Exile.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard.Count = 0
+Bot2.Battlefield = Plains; Thraben Inspector; Clue Token

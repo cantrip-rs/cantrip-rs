@@ -1,0 +1,53 @@
+# Justiciar's Portal: "Exile target creature you control, then return that card to the battlefield under its owner's control. It gains
+# first strike until end of turn." Bot1 casts Thraben Inspector on turn 1 (a Clue), then on turn 5 casts Justiciar's Portal on it: the
+# Inspector returns at once as a new object with first strike, still a 1/2 with no counter, and investigates again (a second Clue).
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Thraben Inspector
+Justiciar's Portal
+Island
+Island
+Ephemerate
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Justiciar's Portal.Cast(Thraben Inspector)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 0
+? Bot1.Battlefield.Thraben Inspector.Keywords = FirstStrike
+? Bot1.Battlefield.Thraben Inspector.Power = 1
+? Bot1.Battlefield.Thraben Inspector.Toughness = 2
+[T5 Bot1.Main2]
+? Bot1.Battlefield = Plains; Plains; Island; Thraben Inspector; Clue Token; Clue Token
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard = Justiciar's Portal
+Bot1.Battlefield = Plains; Plains; Island; Thraben Inspector; Clue Token; Clue Token
+Bot1.Battlefield.Thraben Inspector.Keywords = FirstStrike
+Bot1.Battlefield.Thraben Inspector.Power = 1
+Bot1.Battlefield.Thraben Inspector.Toughness = 2
