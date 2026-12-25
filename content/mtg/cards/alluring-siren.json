@@ -1,0 +1,8 @@
+{
+  "name": "Alluring Siren",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Siren",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Target creature an opponent controls attacks you this turn if able."
+}
