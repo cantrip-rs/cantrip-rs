@@ -1,0 +1,58 @@
+# Cloud Cover is about "a spell or ability an opponent controls". On turn 3 Bot1's own Twiddle targets Bot1's Ornithopter:
+# Twiddle is alone on the stack. On turn 4 the ability of Bot2's Prodigal Sorcerer targets Bot2's own Memnite, which Bot1 does
+# not control, and nothing triggers; on turn 6 it targets the Ornithopter: Cloud Cover's ability goes on the stack above it, and
+# Bot1 returns the Ornithopter to its hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire x3
+Cloud Cover
+Ornithopter
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire x3
+Prodigal Sorcerer
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Cloud Cover.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Sapphire#3.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+[T6 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Ornithopter.Power = 0
+Bot1.Graveyard = Twiddle
+Bot2.Graveyard = Memnite
