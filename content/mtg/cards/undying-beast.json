@@ -1,0 +1,8 @@
+{
+  "name": "Undying Beast",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature dies, put it on top of its owner's library."
+}

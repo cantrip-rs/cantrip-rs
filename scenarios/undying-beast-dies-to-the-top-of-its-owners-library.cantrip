@@ -1,0 +1,41 @@
+# Undying Beast (3/2, "When this creature dies, put it on top of its owner's library."): Bot1 pays {3}{B} with Black Lotus
+# (black) and a Swamp on turn 1. On turn 2 Bot2 destroys it with Infernal Grasp; it goes on top of Bot1's library, not into
+# the graveyard. The library is then the Beast and the ten Swamps left in it.
+
+[Bot1 Deck]
+Black Lotus
+Undying Beast
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Undying Beast.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Undying Beast)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Library = Undying Beast; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Swamp
