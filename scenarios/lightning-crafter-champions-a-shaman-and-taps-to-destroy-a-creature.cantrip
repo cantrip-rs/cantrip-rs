@@ -1,0 +1,64 @@
+# Lightning Crafter exiles Burning-Tree Shaman, a Shaman and no Goblin (CR 702.72a). On T3 its {T} ability aims at a creature: 3
+# damage is just enough to destroy Bot2's Centaur Courser (3/3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Memnite
+Burning-Tree Shaman
+Lightning Crafter
+Mountain x14
+
+[Bot2 Deck]
+Black Lotus
+Centaur Courser
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Burning-Tree Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Crafter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Memnite)
+Bot1.Choose(Burning-Tree Shaman)
+? Exile = Burning-Tree Shaman
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lightning Crafter.Activate(Centaur Courser)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Burning-Tree Shaman
+Bot2.Graveyard = Centaur Courser; Black Lotus
+Bot2.Life = 20

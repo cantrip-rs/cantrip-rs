@@ -1,0 +1,54 @@
+# Lightning Crafter ({3}{R}, 3/3) champions Raging Goblin (CR 702.72a). Its {T} ability is refused on the turn it enters (summoning
+# sickness), then on T3 it taps to deal 3 damage to Bot2 (20 to 17). Bot2 has no creatures; the Crafter is tapped afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Raging Goblin
+Lightning Crafter
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Crafter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Lightning Crafter)
+Bot1.Choose(Raging Goblin)
+? Exile = Raging Goblin
+! Bot1.Battlefield.Lightning Crafter.Activate(Bot2; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lightning Crafter.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Raging Goblin
+Bot2.Life = 17
+Bot1.Battlefield.Lightning Crafter.Tapped = true
