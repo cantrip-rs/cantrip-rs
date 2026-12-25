@@ -1,0 +1,46 @@
+# The d8 shows 8 and no creature card has that mana value: the whole library is revealed and goes back, nothing enters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bag of Tricks
+Mox Emerald
+Forest
+Plains
+Plains
+Mind Stone
+Hill Giant
+Grizzly Bears
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Bag of Tricks.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bag of Tricks.Cast
+? Bot1.Mana = {R}{R}
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Bag of Tricks.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Bag of Tricks.Activate
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Bag of Tricks.Tapped = true
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d8: 8
+Bot1.Battlefield = Bag of Tricks; Forest; Mox Emerald
+Bot1.Library.Count = 6
+Bot1.Hand = Plains; Plains

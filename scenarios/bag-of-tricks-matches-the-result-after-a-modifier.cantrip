@@ -1,0 +1,47 @@
+# The d8 shows 1 and Bot1's Xenosquirrels makes it 0 (CR 706.2): Memnite, mana value 0, is found, not Savannah Lions, mana value
+# 1, above it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Forest
+Xenosquirrels
+Bag of Tricks
+Savannah Lions
+Memnite
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+? Bot1.Mana = {R}{R}
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bag of Tricks.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Bag of Tricks.Activate
+Bot1.Modes(to make it 0)
+
+[Expect]
+Bot1.DiceRolled = d8: 0 (natural 1)
+Bot1.Battlefield.Xenosquirrels.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Savannah Lions = (absent)
