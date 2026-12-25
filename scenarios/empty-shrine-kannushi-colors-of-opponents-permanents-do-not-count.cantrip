@@ -1,0 +1,41 @@
+# Empty-Shrine Kannushi: "permanents you control" (CR 109.5), itself among them, so it has protection from white alone. Bot2's Swords
+# to Plowshares can't target it, while Bot2's Goblin Piker, a red permanent Bot1 doesn't control, gives it nothing: Bot2's Lightning
+# Bolt kills it.
+[Bot1 Deck]
+Plains
+Empty-Shrine Kannushi
+Plains x20
+[Bot2 Deck]
+Black Lotus
+Plains
+Mox Ruby
+Goblin Piker
+Swords to Plowshares
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Empty-Shrine Kannushi.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Empty-Shrine Kannushi.ProtectionFrom = White
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Empty-Shrine Kannushi)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Empty-Shrine Kannushi)
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+[Expect]
+Bot1.Graveyard = Empty-Shrine Kannushi

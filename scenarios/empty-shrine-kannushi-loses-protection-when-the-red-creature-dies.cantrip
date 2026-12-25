@@ -1,0 +1,45 @@
+# Empty-Shrine Kannushi: its protection from each color among permanents you control changes as they change (CR 613.1f). While Bot1's red Goblin
+# Piker is alive the red Bolt is refused on the Kannushi; once a Bolt kills the Piker, the Kannushi keeps only white (its own color) and the next Bolt lands.
+[Bot1 Deck]
+Black Lotus
+Goblin Piker
+Empty-Shrine Kannushi
+Mountain
+Plains
+Mountain x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Empty-Shrine Kannushi.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Empty-Shrine Kannushi)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Piker)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Empty-Shrine Kannushi)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Graveyard = Empty-Shrine Kannushi; Goblin Piker; Black Lotus
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
