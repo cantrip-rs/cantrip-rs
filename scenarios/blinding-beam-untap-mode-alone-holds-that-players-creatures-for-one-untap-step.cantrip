@@ -1,0 +1,60 @@
+# Blinding Beam without entwine, second mode alone, targeting Bot2. Bot2's Llanowar Elves attacks on turn 4 (Bot1 to 19) and Bot1's Memnite
+# on turn 5 (Bot2 to 19); then Bot1 pays {2}{W}. Creatures don't untap during Bot2's next untap step: on turn 6 the Elves is still tapped.
+# The rule is about that one untap step of that player: Memnite untaps on turn 7, and the Elves on turn 8.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Mox Pearl
+Mox Jet
+Blinding Beam
+Memnite
+Plains x20
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blinding Beam.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Tapped = false
+[T8 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19
+Bot2.Life = 19
+Bot2.Battlefield.Llanowar Elves.Tapped = false

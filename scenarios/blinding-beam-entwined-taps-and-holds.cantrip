@@ -1,0 +1,72 @@
+# Blinding Beam entwined ({2}{W} plus {1}, the whole pool of four): both modes are chosen, one alone is refused. "Tap two target creatures"
+# is exactly two: one is refused, and so are three. The first two of Bot2's three Llanowar Elves are tapped, and creatures don't untap
+# during Bot2's next untap step, so on turn 4 both are still tapped, the third is untapped as it was, and the Forest, which is no creature
+# and was tapped on turn 2, has untapped.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Mox Pearl
+Mox Jet
+Blinding Beam
+Plains x20
+[Bot2 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Llanowar Elves
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blinding Beam.Cast
+Bot1.Modes(Entwine {1})
+! Bot1.Modes(1)
+Bot1.Modes(1; 2)
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves#1)
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves#1; Bot2.Battlefield.Llanowar Elves#2; Bot2.Battlefield.Llanowar Elves#3)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves#1; Bot2.Battlefield.Llanowar Elves#2)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Forest.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Llanowar Elves#1.Tapped = true
+Bot2.Battlefield.Llanowar Elves#2.Tapped = true
+Bot2.Battlefield.Llanowar Elves#3.Tapped = false
+Bot2.Battlefield.Forest.Tapped = false
+Bot1.Graveyard.Count = 1
