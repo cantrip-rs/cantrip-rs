@@ -1,0 +1,26 @@
+# Quickling (CR 118.12a, 118.3): "another creature you control". Bot2's Memnite is not one, and Bot1 controls no other creature, so nothing
+# can be returned and Quickling is sacrificed.
+
+[Bot1 Deck]
+Quickling
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Quickling.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Quickling
+Bot2.Battlefield = Memnite
