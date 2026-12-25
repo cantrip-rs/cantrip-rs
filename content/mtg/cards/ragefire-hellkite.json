@@ -1,0 +1,11 @@
+{
+  "name": "Ragefire Hellkite",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature attacks, you may sacrifice another creature. If you do, this creature gains double strike until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
