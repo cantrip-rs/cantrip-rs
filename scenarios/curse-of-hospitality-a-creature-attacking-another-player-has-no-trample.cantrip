@@ -1,0 +1,47 @@
+# Curse of Hospitality (CR 702.19b, 613.1f): only "creatures attacking enchanted player" have trample. Bot1 enchants Bot2 on turn 4
+# and attacks Bot3 with Grizzly Bears (2/2). Bot3 blocks with Elvish Mystic (1/1), which dies, and Bot3 takes nothing.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Curse of Hospitality
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Hospitality.Cast(Bot2)
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot3)
+Bot3.Block(Elvish Mystic > Grizzly Bears)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 20
+Bot3.Graveyard = Elvish Mystic

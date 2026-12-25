@@ -1,0 +1,45 @@
+# Curse of Hospitality ({2}{R}, CR 303.4, 406.3, 305.1): "Whenever a creature deals combat damage to enchanted player, that player exiles
+# the top card of their library. Until end of turn, that creature's controller may play that card ..." Bot1 casts the Curse on Bot2 on
+# turn 3 with its three Moxes ({2}{R}); its Elvish Mystic (cast turn 1) attacks Bot2 and deals 1 combat damage. Bot2's library is all
+# Islands, so the exiled card is an Island, and Bot1 (the creature's controller) plays it as its land for turn 3, its land drop unused.
+# (The trample the Curse also grants is not observable in this scenario.)
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Elvish Mystic
+Curse of Hospitality
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Hospitality.Cast(Bot2)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Mystic > Bot2)
+[T3 Bot1.Main2]
+Bot1.Exile.Island.Play
+Bot1.Battlefield.Island.Activate
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Battlefield.Elvish Mystic.Tapped = true
