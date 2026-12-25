@@ -1,0 +1,11 @@
+{
+  "name": "Demon's Jester",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Imp",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nHellbent — This creature gets +2/+1 as long as you have no cards in hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
