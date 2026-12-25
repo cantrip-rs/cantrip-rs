@@ -1,0 +1,73 @@
+# New Prahv Guildmage {W}{U} (2/2): "{3}{W}{U}: Detain target nonland permanent an opponent controls." On turn 3, with the
+# Mox Sapphire tapped in the upkeep, five other sources can't pay for the ability, having no blue; an Island in place of
+# the Plains can. Bot1's own Mox Pearl and Bot2's Forest are refused as targets. The Llanowar Elves are detained: they can't
+# attack or tap for mana on Bot2's turn 4. On turn 5 the Mox Pearl and the Plains are tapped in the upkeep instead, and the
+# other five sources, without white, can't pay either. The Elves attack on turn 6: the detain ended as turn 5 began (CR 701.35a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+New Prahv Guildmage
+Plains
+Mox Ruby
+Island x24
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Mox Ruby
+Plains x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.New Prahv Guildmage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.New Prahv Guildmage.Activate(Bot2.Battlefield.Llanowar Elves; Ability: Detain; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.New Prahv Guildmage.Activate(Bot1.Battlefield.Mox Pearl; Ability: Detain)
+! Bot1.Battlefield.New Prahv Guildmage.Activate(Bot2.Battlefield.Forest; Ability: Detain)
+Bot1.Battlefield.New Prahv Guildmage.Activate(Bot2.Battlefield.Llanowar Elves; Ability: Detain)
+? Bot1.Mana =
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Llanowar Elves.Activate
+! Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+? Turn = 4
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+[T5 Bot1.Main1]
+! Bot1.Battlefield.New Prahv Guildmage.Activate(Bot2.Battlefield.Llanowar Elves; Ability: Detain; Mana: short)
+? Turn = 5
+[T6 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot1)
+? Turn = 6
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
+Bot2.Life = 20

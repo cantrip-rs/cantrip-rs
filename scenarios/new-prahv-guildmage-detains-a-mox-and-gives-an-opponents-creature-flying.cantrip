@@ -1,0 +1,63 @@
+# New Prahv Guildmage: "target creature" may be an opponent's, and a "nonland permanent" need be no creature. On turn 3 Bot1
+# gives Bot2's Llanowar Elves flying, which is over on turn 4. On turn 5 it detains Bot2's Mox Ruby, which can't be tapped for
+# mana on turn 6 (a mana ability is an activated ability, CR 605.1a); in Bot1's upkeep on turn 7 the detain is over (CR
+# 701.35a) and the Mox makes {R}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+New Prahv Guildmage
+Plains
+Island x24
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Mox Ruby
+Plains x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.New Prahv Guildmage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.New Prahv Guildmage.Activate(Bot2.Battlefield.Llanowar Elves; Ability: flying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.New Prahv Guildmage.Activate(Bot2.Battlefield.Mox Ruby; Ability: Detain)
+[T6 Bot2.Main1]
+! Bot2.Battlefield.Mox Ruby.Activate
+? Turn = 6
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+? Bot2.Mana = {R}
+? Step = Upkeep
+
+[Expect]
+Turn = 7
