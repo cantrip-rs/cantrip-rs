@@ -1,0 +1,9 @@
+{
+  "name": "Balloon Stand",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    2,
+    6
+  ],
+  "oracleText": "Visit — Choose one.\n• Create a 1/1 red Balloon creature token with flying.\n• Sacrifice a Balloon. If you do, target creature gains flying until end of turn."
+}
