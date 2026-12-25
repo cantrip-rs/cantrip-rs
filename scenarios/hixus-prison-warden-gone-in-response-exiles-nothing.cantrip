@@ -1,0 +1,48 @@
+# In response to Hixus's trigger Bot2 returns him to Bot1's hand. The duration "until Hixus leaves the battlefield" is already over (CR
+# 610.3a), so Memnite is never exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hixus, Prison Warden
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island
+Unsummon
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hixus, Prison Warden.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.CombatDamage]
+? Stack.Count = 1
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Hixus, Prison Warden)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Exile.Count = 0
+Bot2.Battlefield = Island; Memnite
+Bot1.Hand.Hixus, Prison Warden.Power = 4
