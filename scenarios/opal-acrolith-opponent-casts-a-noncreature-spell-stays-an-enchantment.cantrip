@@ -1,0 +1,70 @@
+# Opal Acrolith: "Whenever an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 2/4 Soldier creature."
+# Only a creature spell triggers it. Bot1 casts Opal Acrolith on turn 5 (an enchantment). Bot2 casts Grizzly Bears on turn 4, before
+# Opal is on the battlefield, so no trigger. On turn 6 Bot2 casts Giant Growth, an instant and not a creature spell: Opal stays an
+# enchantment with no power or toughness (CR 603.2, 205.2a).
+
+[Bot1 Deck]
+Plains
+Plains
+Opal Acrolith
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Giant Growth
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Opal Acrolith.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Opal Acrolith.Types = Enchantment
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Opal Acrolith.Types = Enchantment
+? Bot1.Battlefield.Opal Acrolith.Power = (absent)
+? Bot2.Battlefield.Grizzly Bears.Power = 5
+
+[Expect]
+Bot1.Battlefield.Opal Acrolith.Types = Enchantment
+Bot1.Battlefield.Opal Acrolith.Power = (absent)

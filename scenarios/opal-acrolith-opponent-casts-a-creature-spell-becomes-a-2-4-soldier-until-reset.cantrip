@@ -1,0 +1,86 @@
+# Opal Acrolith: "Whenever an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 2/4 Soldier creature."
+# and "{0}: This permanent becomes an enchantment." Bot1 casts it on turn 5. Bot2's Grizzly Bears on turn 6 makes it a 2/4 Soldier
+# creature. On turn 7 Bot1 activates the {0} ability and it is an enchantment with no power again, and Bot2's second Grizzly Bears, on
+# turn 8, makes it a 2/4 Soldier once more: the trigger says "Whenever" (CR 603.2).
+
+[Bot1 Deck]
+Plains
+Plains
+Opal Acrolith
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Opal Acrolith.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Opal Acrolith.Types = Enchantment
+? Bot1.Battlefield.Opal Acrolith.Power = (absent)
+[T6 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Opal Acrolith.Power = 2
+? Bot1.Battlefield.Opal Acrolith.Toughness = 4
+? Bot1.Battlefield.Opal Acrolith.Subtypes = Soldier
+? Bot1.Battlefield.Opal Acrolith.Types = Creature
+[T7 Bot1.Main1]
+Bot1.Battlefield.Opal Acrolith.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Opal Acrolith.Power = (absent)
+? Bot1.Battlefield.Opal Acrolith.Types = Enchantment
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Opal Acrolith.Power = 2
+? Bot1.Battlefield.Opal Acrolith.Types = Creature
+
+[Expect]
+Bot1.Battlefield.Opal Acrolith.Types = Creature
+Bot1.Battlefield.Opal Acrolith.Power = 2
+Bot1.Battlefield.Opal Acrolith.Toughness = 4
