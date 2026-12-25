@@ -1,0 +1,46 @@
+# Bot2 answers Neverending Torment with Dawn's Truce and has hexproof: the only target is illegal, so the spell doesn't resolve (CR
+# 608.2b). No card is exiled, and its epic, a spell ability like the rest (CR 702.50a), doesn't happen: Bot1 still casts Mox Jet, and
+# nothing is copied at the upkeep of turn 5.
+
+[Bot1 Deck]
+Black Lotus x2
+Neverending Torment
+Mox Jet
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Dawn's Truce
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Neverending Torment.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dawn's Truce.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Delayed.Count = 0
+Bot1.Hand.Mox Jet.Cast
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Exile.Count = 0
+Bot2.Shuffles = 0
+Bot1.Battlefield = Mox Jet
