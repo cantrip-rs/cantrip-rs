@@ -1,0 +1,59 @@
+# Irencrag Feat ({1}{R}{R}{R}): seven {R}, then one more spell this turn and no second. The two artifacts Bot1 cast before it do not
+# count against the one. After Hill Giant the three {R} left would pay for Lightning Bolt, which is refused, while a land may still
+# be played and the other player still casts. On turn 3 the limit is gone: Bot1 casts two spells.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Irencrag Feat
+Hill Giant
+Lightning Bolt
+Shock
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Mox Jet
+Mountain x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Irencrag Feat.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R}
+? Bot2.Mana =
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+? Bot1.Mana = {R}{R}{R}
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 18
+Bot2.Life = 15

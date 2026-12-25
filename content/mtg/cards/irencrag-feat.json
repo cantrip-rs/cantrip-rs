@@ -1,0 +1,6 @@
+{
+  "name": "Irencrag Feat",
+  "manaCost": "{1}{R}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Add seven {R}. You can cast only one more spell this turn."
+}

@@ -1,0 +1,65 @@
+# Irencrag Feat counts from its resolution: the Shock Bot1 casts in response to it is not the "one more spell". Afterwards Bot1
+# casts Lightning Bolt, the one, and Shock's second copy is refused with {R} to spare, while Bot2 casts two spells in the same
+# turn, the limit being Bot1's alone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Irencrag Feat
+Shock
+Shock
+Lightning Bolt
+Mountain x10
+
+[Bot2 Deck]
+Tormod's Crypt
+Mox Ruby
+Mox Ruby
+Shock
+Shock
+Mountain x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Irencrag Feat.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}
+! Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 16
+Bot2.Life = 15
+Bot1.Hand.Shock.Colors = Red
