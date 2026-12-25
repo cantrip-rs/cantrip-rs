@@ -1,0 +1,45 @@
+# Rescuer Sphinx {2}{U}{U}: "as this creature enters, you may return a nonland permanent you control to its owner's hand. If you do, this
+# creature enters with a +1/+1 counter on it" (CR 614.1c). A land, Bot2's Phyrexian Walker and two permanents are refused; the Ornithopter
+# returns, nothing goes on the stack and the Sphinx is 4/3. On turn 5 it flies over the Walker (CR 702.9b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Ornithopter
+Rescuer Sphinx
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rescuer Sphinx.Cast
+! Bot1.Choose(Island)
+! Bot1.Choose(Bot2.Battlefield.Phyrexian Walker)
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Ornithopter)
+? Stack.Count = 0
+? Bot1.Hand.Ornithopter.Power = 0
+? Bot1.Battlefield.Rescuer Sphinx.Power = 4
+? Bot1.Battlefield.Rescuer Sphinx.Toughness = 3
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Rescuer Sphinx > Bot2; Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Rescuer Sphinx)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot1.Battlefield = Island; Memnite; Mox Sapphire; Rescuer Sphinx
