@@ -1,0 +1,69 @@
+# Dralnu, Lich Lord, "{T}: Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is
+# equal to its mana cost" (CR 702.34a). Memnite's card in the graveyard is no legal target, nor is Bot2's Shock. On turn 5 Lightning Bolt gains
+# flashback; with its one red source spent, Bot1's blue mana can't pay for it. On turn 6 the effect is over and it can't be cast (CR 514.2). On turn 7 Dralnu grants it again and
+# the Bolt is cast for {R} and exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Dralnu, Lich Lord
+Lightning Bolt
+Memnite
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Memnite; Lightning Bolt
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dralnu, Lich Lord.Cast
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Dralnu, Lich Lord.Activate(Bot1.Graveyard.Memnite)
+! Bot1.Battlefield.Dralnu, Lich Lord.Activate(Bot2.Graveyard.Shock)
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Dralnu, Lich Lord.Activate(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+[T5 Bot1.Main2]
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Mana: short)
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Dralnu, Lich Lord.Activate(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Exile = Lightning Bolt
