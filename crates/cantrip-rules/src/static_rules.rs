@@ -1799,6 +1799,13 @@ fn lasting_rules_binding<'a>(
     })
 }
 
+/// Whether a resolved rule lets `player` tap `id`, which another player controls, for mana (CR 602.2, 605.1a;
+/// `LastingRuleKind::MayTapForManaToCastSpells`): what the rule's set takes in. One look at the effects, which is all it costs where none is such a rule.
+pub fn may_tap_for_mana(cx: &Cx, player: PlayerId, id: ObjectId) -> bool {
+    lasting_rules_binding(cx, cx.cards(), player, LastingRuleKind::MayTapForManaToCastSpells)
+        .any(|e| lasting_rule_takes_in(cx, cx.cards(), e, id))
+}
+
 /// Whether the set of the resolved rule `effect` takes in `id`, read through `q` - the card seen as the face it would be cast
 /// or played as - in the words the effect was made with, as its source and controller.
 fn lasting_rule_takes_in(q: &dyn Query, cards: &CardTable, effect: &ContinuousEffect, id: ObjectId) -> bool {
