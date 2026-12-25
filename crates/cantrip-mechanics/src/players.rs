@@ -175,6 +175,12 @@ pub fn each_opponent_may_sacrifice_or_discard(g: &mut dyn Game, item: &StackItem
 /// nonland permanent", "Discard a card" and "Lose N life", in that order. Thornplate Intimidator and Starseer Mentor print it.
 pub fn target_player_loses_life_unless_sacrifices_or_discards<const LIFE: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = item.target(0).player() else { return Ok(()) };
+    player_loses_life_unless_sacrifices_or_discards::<LIFE>(g, item, player)
+}
+
+/// `target_player_loses_life_unless_sacrifices_or_discards` for a `player` the ability knows some other way, with the same labels.
+/// Torment of Scarabs prints it of the player whose upkeep it is.
+pub fn player_loses_life_unless_sacrifices_or_discards<const LIFE: i32>(g: &mut dyn Game, item: &StackItem, player: PlayerId) -> Result<(), Suspend> {
     let mut chosen = Vec::new();
     if !sacrifices_or_discards(g, item, item.ability.card, player, nonland, &mut chosen)? {
         chosen.push(Together::Life { player, amount: -LIFE });

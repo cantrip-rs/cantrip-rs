@@ -19,6 +19,13 @@ pub fn enchanted_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, aff
         && q.state().battlefield().iter().any(|&id| q.state().obj(id).attached_to == Some(affected) && q.chars(id).has_subtype(Subtype::Aura))
 }
 
+/// "Creatures enchanted player controls ..." (CR 303.4, 613.1) as `StaticDef::affects`: every creature controlled by the player this
+/// Aura is attached to, as the layers before make it a creature and give its control. Curse of Death's Hold (-1/-1) and
+/// Overwhelming Splendor (no abilities, base 1/1) print it.
+pub fn creatures_enchanted_player_controls(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Creature) && q.state().obj(source).attached_player == Some(q.controller(affected))
+}
+
 /// "During your turn, creatures you control ..." (CR 604.1, 613.1f): `your_creatures`, only while it is their controller's turn. Vibrating
 /// Sphere (+2/+0) and Bedrock Tortoise (hexproof) print it, as `StaticDef::affects`.
 pub fn your_creatures_during_your_turn(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
