@@ -1,0 +1,8 @@
+{
+  "name": "Melek, Izzet Paragon",
+  "manaCost": "{4}{U}{R}",
+  "type": "Legendary Creature — Weird Wizard",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Play with the top card of your library revealed.\nYou may cast instant and sorcery spells from the top of your library.\nWhenever you cast an instant or sorcery spell from your library, copy it. You may choose new targets for the copy."
+}

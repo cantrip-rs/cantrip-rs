@@ -1,0 +1,62 @@
+# Melek, Izzet Paragon {4}{U}{R} 2/4: "Play with the top card of your library revealed. You may cast instant and sorcery spells from the top
+# of your library. Whenever you cast an instant or sorcery spell from your library, copy it. You may choose new targets for the copy."
+# Shows: Bot2 sees the top card (CR 401.6). Lightning Bolt from the top at Bot2 is copied, and the copy is turned on Bot1 (CR 707.10c). The
+# copy is not cast (CR 707.10), so it makes no more copies. A Bolt from the hand then makes no trigger.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Melek, Izzet Paragon
+Lightning Bolt
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Melek, Izzet Paragon.Cast
+[T3 Bot1.Main1]
+? Bot2.Sees.Bot1.LibraryTop = Lightning Bolt
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Library.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot2.Life = 14
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
