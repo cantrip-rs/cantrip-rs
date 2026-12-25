@@ -1,0 +1,48 @@
+# Grothama: the fight is a "may" of the attacking creature's controller, and only OTHER creatures have the ability. Bot2's
+# Memnite attacks, Bot2 declines and nothing is dealt; Grothama attacking on turn 3 triggers nothing.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Grothama, All-Devouring
+Forest x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grothama, All-Devouring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grothama, All-Devouring > Bot2)
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+? Bot2.Life = 10
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T4 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Grothama, All-Devouring.Damage = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Life = 19
