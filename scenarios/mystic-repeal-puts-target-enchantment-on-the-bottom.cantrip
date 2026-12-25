@@ -1,0 +1,36 @@
+# Mystic Repeal {G} (CR 400.3): "Put target enchantment on the bottom of its owner's library." Bot2 casts Phyrexian Arena on turn 2 with
+# Black Lotus; Bot1's Mystic Repeal puts the Arena on the bottom of Bot2's library. Bot2 drew one card on turn 2, so the library goes from 15
+# to 16 cards (the Arena is not on top, so it is not drawn on turn 4).
+
+[Bot1 Deck]
+Mox Emerald
+Mystic Repeal
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Phyrexian Arena
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Phyrexian Arena.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mystic Repeal.Cast(Bot2.Battlefield.Phyrexian Arena)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Arena = (absent)
+? Bot2.Library.Count = 16
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Mystic Repeal
+Bot2.Shuffles = 0
