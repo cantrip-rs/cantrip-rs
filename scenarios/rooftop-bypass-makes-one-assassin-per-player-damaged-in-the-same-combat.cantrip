@@ -1,0 +1,46 @@
+# Rooftop Bypass ({1}{U}{B}): "one or more nontoken creatures ... deal combat damage to a player" (CR 603.2c): a trigger for each
+# player the batch damaged. In a three-player game Bot1 casts Rooftop Bypass on turn 1 with the three Moxen and two Memnites, then on
+# turn 4 attacks Bot2 with one Memnite and Bot3 with the other: each player is damaged once, so two Assassins (one per player), not one.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Memnite
+Memnite
+Rooftop Bypass
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rooftop Bypass.Cast
+Bot1.Pass
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot3)
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 19
+Bot3.Life = 19
+Bot1.Battlefield.Assassin Token#2.Power = 1
+Bot1.Battlefield.Assassin Token#3 = (absent)

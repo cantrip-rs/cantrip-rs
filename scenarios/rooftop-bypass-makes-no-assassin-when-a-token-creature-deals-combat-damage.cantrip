@@ -1,0 +1,50 @@
+# Rooftop Bypass ({1}{U}{B}): "nontoken creatures" (CR 111.7). Ominous Roost makes a 1/1 blue Bird token on turn 3, and on turn 5 the
+# Bird attacks Bot2 alone after Rooftop Bypass comes down. The Bird is a token, so its combat damage to Bot2 makes no Assassin;
+# Bot2 takes 1 (Bot2 at 19) and the Bird stays the only creature Bot1 controls besides the Roost.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ominous Roost
+Rooftop Bypass
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ominous Roost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rooftop Bypass.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bird Token > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Battlefield.Assassin Token = (absent)
+Bot1.Battlefield.Bird Token.Power = 1
