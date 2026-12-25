@@ -2677,6 +2677,17 @@ pub static SOLDIER_RED_WHITE_HASTE: CardDef = CardDef {
     ..token!(Soldier)
 };
 
+/// The 1/1 red Soldier creature token with haste (CR 111.1, 111.4). Frontline Heroism makes it.
+pub static SOLDIER_RED_HASTE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Haste]),
+    text: "Haste",
+    ..token!(Soldier)
+};
+
 /// "Create a Treasure token" as an effect (CR 111.10a): one Treasure under the controller of the resolving spell or ability. Bejeweled
 /// Warg, Fable of the Mirror-Breaker's Reflection, Fountainport, Magda, Brazen Outlaw, Monument to Endurance, Sanar, Unfinished
 /// Genius and Smaug the Magnificent print it.

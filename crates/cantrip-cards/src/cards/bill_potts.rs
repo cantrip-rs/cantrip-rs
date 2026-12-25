@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{targets, triggers};
+use cantrip_mechanics::{copy, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "You cast an instant or sorcery spell that targets only Bill Potts or activate an ability that targets only Bill Potts" (CR
@@ -18,19 +18,10 @@ fn aimed_at_only_this(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired>
     (player == me.controller && only_this).then_some(Target::Ability(serial)).and_then(Fired::about)
 }
 
-/// "Copy that spell or ability. You may choose new targets for the copy" (CR 707.10, 707.10c).
-fn copy_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    match item.subject {
-        Target::Object(spell) => drop(g.copy_spell(spell, item.controller, true)?),
-        ability => drop(g.copy_ability(ability, item.controller, true)?),
-    }
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when_asked(EventMask(EventMask::SPELL_CAST.0 | EventMask::ABILITY_ACTIVATED.0), aimed_at_only_this),
-        copy_it,
+        copy::copy_that_spell_or_ability,
         "Whenever you cast an instant or sorcery spell that targets only Bill Potts or activate an ability that targets only Bill Potts, copy that spell or ability. You may choose new targets for the copy. This ability triggers only once each turn.",
     )
     .triggers_each_turn(1)],

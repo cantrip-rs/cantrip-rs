@@ -2041,6 +2041,14 @@ pub fn targets_only_a_single_permanent_or_player(q: &dyn Query, _: &Asker, t: Ta
         })
 }
 
+fn permanent_spell_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    (SPELL.filter)(q, asker, t) && matches!(t, Target::Object(id) if is_permanent_card(&q.chars(id)) && q.controller(id) == asker.controller)
+}
+
+/// "Target permanent spell you control" (CR 115.1, 110.4b, 608.2b): a spell on the stack that is an artifact, battle, creature,
+/// enchantment or planeswalker spell, controlled by the asker. Myojin of Cryptic Dreams and Lithoform Engine print it.
+pub const PERMANENT_SPELL_YOU_CONTROL: TargetSpec = target(permanent_spell_you_control);
+
 /// "Target noncreature spell". Spell Pierce, Stubborn Denial, Negate and Dovin's Veto print it.
 pub const NONCREATURE_SPELL: TargetSpec = target(noncreature_spell_filter);
 

@@ -1,16 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{delayed, effects, targets};
+use cantrip_mechanics::{copy, delayed, effects, targets};
 use cantrip_oracle as oracle;
-
-/// "Copy target instant or sorcery spell an opponent controls twice. You may choose new targets for the copies." (CR
-/// 707.10, 707.10c): two copies, neither cast, each with its own choice of new targets; nothing if the spell has left the
-/// stack by then (CR 608.2b).
-fn copy_twice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(spell) = targets::object(g, item, 0) else { return Ok(()) };
-    g.copy_spell_times(spell, item.controller, true, 2)?;
-    Ok(())
-}
 
 /// "Create two tokens that are copies of target permanent an opponent controls. They gain haste. At the beginning of the
 /// next end step, sacrifice them." (CR 707.2, 111.1, 603.7c): the two tokens are made together, copy what the permanent is
@@ -29,7 +20,7 @@ fn two_hasty_copies(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 static MODAL: ModalDef = modes(&[
-    mode(copy_twice, "Copy target instant or sorcery spell an opponent controls twice. You may choose new targets for the copies.")
+    mode(copy::copy_target_spell_twice, "Copy target instant or sorcery spell an opponent controls twice. You may choose new targets for the copies.")
         .targets(&[targets::INSTANT_OR_SORCERY_SPELL_AN_OPPONENT_CONTROLS]),
     mode(
         two_hasty_copies,
