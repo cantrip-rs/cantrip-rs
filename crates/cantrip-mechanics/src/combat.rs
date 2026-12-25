@@ -135,6 +135,12 @@ pub fn all_creatures_able_to_block_this_do_so(_: &dyn Query, source: ObjectId, _
     attacker == source
 }
 
+/// "All creatures block each combat if able" (CR 509.1c) as a `CardDef::blocks_each_combat` entry: one requirement on every creature
+/// that may block an attacker, obeyed by blocking any one of them. Grand Melee and Invasion Plans print it.
+pub fn all_creatures_block_if_able(_: &dyn Query, _: ObjectId, _: ObjectId) -> bool {
+    true
+}
+
 /// "All creatures able to block target creature this turn do so" (CR 509.1c, 611.2c): a rule of the game about every creature there
 /// is as blockers are declared, not a characteristic of the ones there as the spell resolves, so one that enters, untaps or becomes
 /// a creature later in the turn is taken in; one not able to block the target (tapped, or without reach when it flies) is
