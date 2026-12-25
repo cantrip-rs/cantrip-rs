@@ -1,0 +1,52 @@
+# Cutthroat il-Dal: "Hellbent — This creature has shadow as long as you have no cards in hand." Bot1 empties its hand on turn 1
+# (Swamp, five Mox Jets, Cutthroat). On turn 3 Cutthroat attacks Bot2, whose Memnite cannot block it: shadow creatures can be
+# blocked only by shadow creatures. The attack connects, 20 -> 16.
+
+[Bot1 Deck]
+Cutthroat il-Dal
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Hand.Cutthroat il-Dal.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+? Bot1.Battlefield.Cutthroat il-Dal.Keywords = Shadow
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cutthroat il-Dal > Bot2)
+! Bot2.Block(Memnite > Cutthroat il-Dal)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Cutthroat il-Dal.Keywords = Shadow
+Bot2.Life = 16
