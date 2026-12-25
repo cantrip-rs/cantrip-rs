@@ -1,0 +1,71 @@
+# Tovolar, the Midnight Scourge: "{X}{R}{G}: Target Wolf or Werewolf you control gets +X/+0 and gains trample until end
+# of turn." (CR 107.3a, 702.19b). Bot2 casts nothing on turn 2, so turn 3 is night, and one spell on turn 4. On turn 5
+# Memnite (no Wolf) and Bot2's Fearless Pup (not Bot1's) are refused as targets, and {R}{R}{R}{R} without a green can't
+# pay for X = 2. With {G} it pays for X = 3, five mana. Bot1's Pup is 4/1 and attacks; Bot2's Pup blocks, takes 1, and 3
+# trample over: Bot1 draws a card for them. On turn 6 the Pup is 1/1 without trample again.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Mountain
+Tovolar, Dire Overlord
+Memnite
+Forest
+Fearless Pup
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Fearless Pup
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tovolar, Dire Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+? DayNight = Night
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fearless Pup.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Fearless Pup.Cast
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Tovolar, the Midnight Scourge.Activate(Bot1.Battlefield.Fearless Pup; X: 2; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Tovolar, the Midnight Scourge.Activate(Bot1.Battlefield.Memnite; X: 3)
+! Bot1.Battlefield.Tovolar, the Midnight Scourge.Activate(Bot2.Battlefield.Fearless Pup; X: 3)
+Bot1.Battlefield.Tovolar, the Midnight Scourge.Activate(Bot1.Battlefield.Fearless Pup; X: 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Fearless Pup.Power = 4
+? Bot1.Battlefield.Fearless Pup.Toughness = 1
+? Bot1.Battlefield.Fearless Pup.Keywords = FirstStrike; Trample
+? Bot1.Hand.Count = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Fearless Pup > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Fearless Pup > Fearless Pup)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Hand.Count = 2
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Tovolar, the Midnight Scourge.Power = 4

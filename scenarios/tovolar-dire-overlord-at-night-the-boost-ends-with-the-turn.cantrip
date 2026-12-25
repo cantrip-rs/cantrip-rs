@@ -1,0 +1,42 @@
+# "Until end of turn" (CR 611.2a): on turn 3, night since Bot2 cast nothing on turn 2, Bot1 pays {1}{R}{G} for X = 1.
+# Tovolar, the Midnight Scourge is itself a Werewolf Bot1 controls and may be the target: it is 5/4 with trample, and
+# 4/4 without it on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mountain
+Tovolar, Dire Overlord
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tovolar, Dire Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Tovolar, the Midnight Scourge.Activate(Bot1.Battlefield.Tovolar, the Midnight Scourge; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Tovolar, the Midnight Scourge.Power = 5
+? Bot1.Battlefield.Tovolar, the Midnight Scourge.Toughness = 4
+? Bot1.Battlefield.Tovolar, the Midnight Scourge.Keywords = Nightbound; Trample
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Tovolar, the Midnight Scourge.Power = 4
+Bot1.Battlefield.Tovolar, the Midnight Scourge.Keywords = Nightbound

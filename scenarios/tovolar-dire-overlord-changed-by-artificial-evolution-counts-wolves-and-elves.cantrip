@@ -1,0 +1,56 @@
+# Artificial Evolution (CR 612.2) turns "Werewolf" into "Elf" in Tovolar's text: "three or more Wolves and/or Elves",
+# "Human Elves". Tovolar (now a Human Elf), Elvish Mystic and Fearless Pup are three of them, so it becomes night on
+# turn 3; Kessig Forgemaster is no Human Elf, and Bot1 is asked nothing.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Tovolar, Dire Overlord
+Elvish Mystic
+Kessig Forgemaster
+Fearless Pup
+Plains x20
+
+[Bot2 Deck]
+Island
+Artificial Evolution
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tovolar, Dire Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kessig Forgemaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fearless Pup.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Tovolar, Dire Overlord)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Werewolf)
+Bot2.Modes(Elf)
+? Bot1.Battlefield.Tovolar, Dire Overlord.Subtypes = Elf; Human
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Battlefield.Kessig Forgemaster.Power = 2
+Bot1.Battlefield.Kessig Forgemaster#2 = (absent)

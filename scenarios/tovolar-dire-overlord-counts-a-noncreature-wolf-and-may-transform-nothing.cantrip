@@ -1,0 +1,49 @@
+# "Three or more Wolves and/or Werewolves" and "Human Werewolves" are permanents of those types, creatures or not (CR
+# 205.3m). Firdoch Core, an artifact of every creature type (CR 702.73a), is Bot1's third. It is a Human Werewolf too
+# and can be chosen, but it has one face and does not transform (CR 701.27c). The Kessig Forgemaster not chosen stays as
+# it is.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Mountain
+Tovolar, Dire Overlord
+Kessig Forgemaster
+Firdoch Core
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tovolar, Dire Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kessig Forgemaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firdoch Core.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Firdoch Core)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Battlefield.Kessig Forgemaster.Transformed = (absent)
+Bot1.Battlefield.Firdoch Core.Transformed = (absent)
+Bot1.Battlefield.Tovolar, the Midnight Scourge.Transformed = true
