@@ -1,0 +1,11 @@
+{
+  "name": "Ingenious Thief",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, look at target player's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
