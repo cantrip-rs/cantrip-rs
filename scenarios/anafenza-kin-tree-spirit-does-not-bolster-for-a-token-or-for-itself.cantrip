@@ -1,0 +1,41 @@
+# Anafenza, Kin-Tree Spirit does not trigger for a creature token (CR 603.6a: "another nontoken creature") and does not
+# trigger for herself. Defend the Rider's Pilot token (1/1) would be the least-toughness creature if it triggered.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Anafenza, Kin-Tree Spirit
+Defend the Rider
+Island x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Anafenza, Kin-Tree Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Defend the Rider.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Pilot Token.Power = 1
+Bot1.Battlefield.Pilot Token.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Anafenza, Kin-Tree Spirit.Power = 2
+Bot1.Battlefield.Anafenza, Kin-Tree Spirit.Counters.PlusOnePlusOne = (absent)
