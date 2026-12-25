@@ -1,0 +1,43 @@
+# Hidden Stag: "Whenever an opponent plays a land, if this permanent is an enchantment, it becomes a 3/2 Elk Beast creature." Bot1 casts
+# Hidden Stag for {1}{G} on turn 3 (two Forests). Bot2 plays a Plains on turn 4: Hidden Stag becomes a 3/2 Elk Beast, with no
+# duration (CR 603.2, 613.1d, 613.4b). Bot1 plays no land after that, so its other ability never triggers.
+
+[Bot1 Deck]
+Forest
+Hidden Stag
+Forest x20
+
+[Bot2 Deck]
+Plains x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Stag.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hidden Stag.Types = Enchantment
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Hidden Stag.Types = Creature
+? Bot1.Battlefield.Hidden Stag.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Stag.Types = Creature
+Bot1.Battlefield.Hidden Stag.Power = 3
+Bot1.Battlefield.Hidden Stag.Toughness = 2
+Bot1.Battlefield.Hidden Stag.Subtypes = Beast; Elk

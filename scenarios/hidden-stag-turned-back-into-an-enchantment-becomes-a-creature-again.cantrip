@@ -1,0 +1,51 @@
+# Hidden Stag says "Whenever", so it can go to and fro. Bot2's land makes it a 3/2 Elk Beast creature on turn 2, Bot1's land makes it an
+# enchantment on turn 3 with no creature type left (CR 205.1a), and Bot2's next land makes it a 3/2 Elk Beast again on turn 4.
+# Bot1's land on turn 1, played with the Stag still an enchantment, triggers nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Hidden Stag
+Forest x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hidden Stag.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Hidden Stag.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hidden Stag.Types = Creature
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hidden Stag.Types = Enchantment
+? Bot1.Battlefield.Hidden Stag.Subtypes = (absent)
+? Bot1.Battlefield.Hidden Stag.Power = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Hidden Stag.Types = Creature
+Bot1.Battlefield.Hidden Stag.Subtypes = Beast; Elk
+Bot1.Battlefield.Hidden Stag.Power = 3
+Bot1.Battlefield.Hidden Stag.Toughness = 2
