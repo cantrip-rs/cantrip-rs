@@ -1,0 +1,41 @@
+# Bot2 controls no creature, so only Bot1 chooses one. On turn 3 it is not exiled, and with nothing to fight it is unharmed.
+# On turn 5 it is exiled, and returns at the beginning of the end step.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Tunnel of Love
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2; 6
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Target(Bot1.Battlefield.Deadbeat Attendant)
+Bot1.Decline
+? Bot1.Battlefield.Deadbeat Attendant.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Target(Bot1.Battlefield.Deadbeat Attendant)
+Bot1.Accept
+? Exile = Deadbeat Attendant
+[T6 Bot2.Main1]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Ruby; Tunnel of Love; Deadbeat Attendant

@@ -1,0 +1,41 @@
+# "Otherwise, the chosen creatures fight each other" (CR 701.14): Bot1 exiles nothing, and the two 1/1s chosen deal damage
+# to each other and die. The Ornithopter was not chosen.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Tunnel of Love
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Dice]
+6
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Deadbeat Attendant)
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Graveyard = Deadbeat Attendant
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Ornithopter

@@ -1,0 +1,65 @@
+# With two opponents Bot1 chooses Bot3, who chooses the Ornithopter; Bot2 is not asked. Bot1 chooses the Memnite it stole
+# from Bot2 with Steal Artifact. Both are exiled and return "under their owners' control": the Memnite is Bot2's again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Black Lotus
+Mox Sapphire
+Steal Artifact
+Tunnel of Love
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Steal Artifact.Cast(Bot2.Battlefield.Memnite)
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 1
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Accept
+? Exile = Ornithopter; Memnite
+[T8 Bot2.Main1]
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Memnite
+Bot3.Battlefield = Ornithopter
+Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Mox Sapphire; Tunnel of Love
