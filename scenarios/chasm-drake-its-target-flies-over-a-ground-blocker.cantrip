@@ -1,0 +1,39 @@
+# Chasm Drake (3/3 flying), Memnite and Crimson Kobolds attack on turn three. Bot1 targets Memnite, and Bot2's Phyrexian Walker may block the
+# Kobolds but not Memnite.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Island
+Black Lotus
+Chasm Drake
+Memnite
+Crimson Kobolds
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Chasm Drake.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Crimson Kobolds.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Chasm Drake > Bot2; Memnite > Bot2; Crimson Kobolds > Bot2)
+Bot1.Target(Memnite)
+! Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16

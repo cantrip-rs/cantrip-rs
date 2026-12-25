@@ -1,0 +1,58 @@
+# Chasm Drake (Flying, 3/3): "Whenever this creature attacks, target creature you control gains flying until end of turn." The
+# target is any creature Bot1 controls, attacking or not: Bot1's Grizzly Bears stays home and is chosen. Bot2's Grizzly Bears is
+# refused (not controlled by Bot1). The Elves attack and keep no flying. On turn nine the Bears have no flying.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Emerald
+Chasm Drake
+Grizzly Bears
+Llanowar Elves
+Island
+Island x12
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Chasm Drake.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Chasm Drake > Bot2; Llanowar Elves > Bot2)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Chasm Drake.Keywords = Flying
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 16
