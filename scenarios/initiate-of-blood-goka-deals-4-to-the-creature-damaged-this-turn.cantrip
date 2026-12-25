@@ -1,0 +1,79 @@
+# Initiate of Blood flips into Goka the Unjust when Grizzly Bears dies on T9. Goka untaps on T11, and Akki Lavarunner (second copy)
+# attacks into Phyrexian Walker, which takes 1 combat damage. Goka's {T} ability deals 4 damage to the damaged Walker, killing it.
+# The generated Goka face has no ability, so only the card's own flipped face can do this.
+
+[Bot1 Deck]
+Initiate of Blood
+Akki Lavarunner
+Akki Lavarunner
+Mountain x12
+
+[Bot2 Deck]
+Grizzly Bears
+Phyrexian Walker
+Forest x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Initiate of Blood.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Akki Lavarunner.Cast
+Bot1.Attack(Akki Lavarunner > Bot2)
+Bot2.Block(Grizzly Bears > Akki Lavarunner)
+[T9 Bot1.Main2]
+Bot1.Battlefield.Initiate of Blood.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Akki Lavarunner.Cast
+Bot1.Attack(Akki Lavarunner > Bot2)
+Bot2.Block(Phyrexian Walker > Akki Lavarunner)
+[T11 Bot1.Main2]
+Bot1.Battlefield.Goka the Unjust.Activate(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Phyrexian Walker = (absent)
+Bot1.Battlefield.Goka the Unjust.Tapped = true

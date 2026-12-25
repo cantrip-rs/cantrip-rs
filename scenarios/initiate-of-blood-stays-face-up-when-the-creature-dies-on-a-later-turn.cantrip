@@ -1,0 +1,59 @@
+# Initiate of Blood deals 1 damage to Hover Barrier (0/6) on turn 3 and it lives. Terror destroys it on turn 5: "when that creature dies this
+# turn" ended with turn 3 (CR 603.7b), so nothing triggers.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Initiate of Blood
+Geistflame
+Terror
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Hover Barrier
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Initiate of Blood.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Hover Barrier.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Geistflame.Cast(Bot2.Battlefield.Hover Barrier)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Initiate of Blood.Activate(Bot2.Battlefield.Hover Barrier)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hover Barrier.Damage = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Terror.Cast(Bot2.Battlefield.Hover Barrier)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Hover Barrier; Black Lotus
+Bot1.Battlefield.Initiate of Blood.Flipped = (absent)
