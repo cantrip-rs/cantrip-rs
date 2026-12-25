@@ -1,0 +1,52 @@
+# Kiku, Night's Flower: "{2}{B}{B}, {T}: Target creature deals damage to itself equal to its power." Bot2's Ornithopter has power 0 and
+# toughness 2, so it deals no damage to itself and survives (CR 120.3, 120.8). Damage equal to toughness would kill it.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Kiku, Night's Flower
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Kiku, Night's Flower.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Kiku, Night's Flower.Activate(Target: Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kiku, Night's Flower.Tapped = true
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Kiku, Night's Flower.Tapped = true
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Damage = 0
