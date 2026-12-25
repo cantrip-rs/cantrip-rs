@@ -1,0 +1,36 @@
+# Stream of Consciousness {1}{U} (CR 701.24a, 601.2c): with the second slot empty, the targeted player still shuffles. Bot1 targets itself with
+# an empty card slot: Bot1 shuffles once and its graveyard holds only the Stream.
+
+[Bot1 Deck]
+Black Lotus
+Stream of Consciousness
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stream of Consciousness.Cast
+Bot1.Target(Bot1)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Stream of Consciousness; Black Lotus
+Bot1.Shuffles = 1

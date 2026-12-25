@@ -1,0 +1,6 @@
+{
+  "name": "Stream of Consciousness",
+  "manaCost": "{1}{U}",
+  "type": "Instant — Arcane",
+  "oracleText": "Target player shuffles up to four target cards from their graveyard into their library."
+}
