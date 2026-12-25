@@ -1,0 +1,64 @@
+# Daughter of Autumn's effect lasts "this turn" (CR 611.2a, 514.2): activated for Yoked Ox on Bot1's turn, it does
+# nothing on Bot2's, when Shock's 2 damage is dealt to the Ox.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Emerald x4
+Mox Pearl x2
+Daughter of Autumn
+Yoked Ox
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Daughter of Autumn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Daughter of Autumn.Activate(Bot1.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Daughter of Autumn.Damage = 0
+Bot1.Battlefield.Yoked Ox.Damage = 2

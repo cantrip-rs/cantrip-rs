@@ -1,0 +1,95 @@
+# Sleight of Mind changes the word "white" in Daughter of Autumn's text to "black" (CR 612.1): its ability then refuses
+# Yoked Ox (white) and takes Bot2's Vampire Nighthawk (black), and still costs {W}. Bot1's Shock at the Nighthawk deals
+# 1 to the Daughter and 1 to it.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Mox Emerald x4
+Mox Sapphire
+Mox Pearl x2
+Mox Ruby
+Daughter of Autumn
+Yoked Ox
+Sleight of Mind
+Shock
+Island x25
+
+[Bot2 Deck]
+Mox Jet x3
+Vampire Nighthawk
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Daughter of Autumn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vampire Nighthawk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Daughter of Autumn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Vampire Nighthawk)
+! Bot1.Battlefield.Daughter of Autumn.Activate(Bot1.Battlefield.Yoked Ox)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Daughter of Autumn.Activate(Bot2.Battlefield.Vampire Nighthawk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Daughter of Autumn.Damage = 1
+Bot2.Battlefield.Vampire Nighthawk.Damage = 1

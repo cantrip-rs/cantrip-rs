@@ -1,0 +1,8 @@
+{
+  "name": "Daughter of Autumn",
+  "manaCost": "{2}{G}{G}",
+  "type": "Legendary Creature — Avatar",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "{W}: The next 1 damage that would be dealt to target white creature this turn is dealt to Daughter of Autumn instead."
+}
