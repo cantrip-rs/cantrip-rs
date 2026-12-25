@@ -1,0 +1,45 @@
+# Tariel, Reckoner of Souls: with Llanowar Elves, Lightning Bolt and Faithless Looting in Bot2's graveyard, the one creature
+# card is the one put onto the battlefield under Bot1's control. Tariel's ability can't target Bot1, "target opponent".
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Tariel, Reckoner of Souls
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Faithless Looting
+Llanowar Elves
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tariel, Reckoner of Souls.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Llanowar Elves; Lightning Bolt)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tariel, Reckoner of Souls.Activate(Bot1)
+Bot1.Battlefield.Tariel, Reckoner of Souls.Activate(Bot2)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Tariel, Reckoner of Souls.Keywords = Flying; Vigilance
+Bot2.Graveyard = Faithless Looting; Lightning Bolt
