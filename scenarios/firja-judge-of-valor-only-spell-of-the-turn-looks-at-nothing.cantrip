@@ -1,0 +1,56 @@
+# Mox Ruby is cast on turn 1, so on turn 3 Shock is Bot1's only spell of the turn: it is the first, not the second, so Firja's trigger does
+# not happen and the library keeps its top three cards (CR 603.2, 603.4).
+[Bot1 Deck]
+Firja, Judge of Valor
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Shock
+Island
+Lightning Bolt
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firja, Judge of Valor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot2.Pass
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 2
+Bot1.Library.Count = 22

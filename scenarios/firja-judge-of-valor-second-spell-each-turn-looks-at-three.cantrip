@@ -1,0 +1,61 @@
+# Firja is cast on turn 1 with Black Lotus, Mox Pearl and Mox Jet, and the turn-1 spells are counted by turn. On turn 3 Bot1's second spell of the
+# turn, Shock, triggers it (Mox Ruby is the first): the top three cards are Forest, Plains and Island. Bot1 puts the Forest into hand and the
+# Plains and Island into the graveyard, alongside the sacrificed Black Lotus and Shock (CR 603.2, 701.20e, 400.3).
+[Bot1 Deck]
+Firja, Judge of Valor
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Shock
+Island
+Lightning Bolt
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firja, Judge of Valor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot2.Pass
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Plains; Island)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 19
