@@ -1,0 +1,53 @@
+# Scion of the Ur-Dragon with Rest in Peace on the battlefield: Shivan Dragon is exiled instead of put into the graveyard (CR
+# 614.1a). "If you do" asks whether Bot1 started to do it, not what happened (CR 118.12), so the Scion becomes a copy of it.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x5
+Scion of the Ur-Dragon
+Black Lotus
+Rest in Peace
+Black Lotus
+Island x3
+Memnite
+Shivan Dragon
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scion of the Ur-Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Scion of the Ur-Dragon.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Shivan Dragon)
+
+[Expect]
+Bot1.Battlefield = Rest in Peace; Shivan Dragon
+Bot1.Graveyard.Count = 0
+Bot1.Exile.Shivan Dragon.Power = 5
