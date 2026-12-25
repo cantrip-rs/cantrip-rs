@@ -1,0 +1,65 @@
+# Zhalfirin Crusader has flanking (CR 702.25a): Bot2's Yoked Ox (0/4) blocks it and gets -1/-1 until end of turn, and is
+# dealt 2 damage. Bot1 also activates {1}{W} choosing Bot2 on that turn; on Bot2's turn the effect has ended (CR
+# 611.2a), and Shock's 2 damage kills the Crusader.
+
+[Bot1 Deck]
+Mox Pearl x3
+Zhalfirin Crusader
+Island x25
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Yoked Ox
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zhalfirin Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Zhalfirin Crusader.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zhalfirin Crusader > Bot2)
+Bot2.Block(Yoked Ox > Zhalfirin Crusader)
+[T3 Bot1.EndCombat]
+? Bot2.Battlefield.Yoked Ox.Toughness = 3
+? Bot2.Battlefield.Yoked Ox.Damage = 2
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Yoked Ox.Toughness = 4
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Zhalfirin Crusader)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Zhalfirin Crusader
