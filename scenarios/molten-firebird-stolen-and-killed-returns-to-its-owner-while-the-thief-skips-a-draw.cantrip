@@ -1,0 +1,69 @@
+# Molten Firebird: "return it to the battlefield under its owner's control ... and you skip your next draw step." On turn 2 Bot2
+# takes Bot1's Firebird with Act of Treason and Bolts it. Its last controller controls the trigger (CR 603.3a, 603.10a), so
+# "you" is Bot2: Bot2 skips its draw on turn 4 (its hand is the same as at the end of turn 2) and Bot1 draws as usual on
+# turn 3. The Firebird returns at turn 2's end step to its owner, Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Molten Firebird
+Plains
+Plains
+Plains
+Island
+Plains x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Act of Treason
+Lightning Bolt
+Island
+Island
+Island
+Swamp
+Forest
+Plains x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Molten Firebird.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Molten Firebird)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Molten Firebird.Power = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Molten Firebird)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot2.DrawStepsToSkip = 1
+? Bot1.DrawStepsToSkip = (absent)
+? Bot2.Hand = Island; Island; Island; Swamp
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Molten Firebird.Power = 2
+? Bot2.Battlefield.Molten Firebird = (absent)
+? Bot1.Hand = Plains; Plains; Plains; Island
+[T4 Bot2.Main1]
+? Bot2.Hand = Island; Island; Island; Swamp
+? Bot2.Library.Top = Forest
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Molten Firebird.Power = 2

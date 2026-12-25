@@ -1,0 +1,71 @@
+# Molten Firebird: "When this creature dies, return it to the battlefield under its owner's control at the beginning of the
+# next end step and you skip your next draw step." Bot1 Bolts its own Firebird on turn 1. It stays in the graveyard until the
+# end step (CR 603.7a), then comes back. The draw step of turn 3 is skipped (CR 614.10): the hand is still the lone Mountain
+# and the Island is on top of the library. Only that one is skipped: on turn 5 Bot1 draws the Island. The Firebird flies
+# (CR 702.9b): on turn 3 Bot2's Memnite can't block it, though its Ornithopter could, and it deals 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Molten Firebird
+Lightning Bolt
+Mountain
+Mountain
+Island
+Swamp
+Plains x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Molten Firebird.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Molten Firebird)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Stack.Count = 0
+? Bot1.Graveyard = Molten Firebird; Lightning Bolt; Black Lotus
+? Bot1.DrawStepsToSkip = 1
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Molten Firebird.Power = 2
+? Bot1.Battlefield.Molten Firebird.Toughness = 2
+? Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand = Mountain
+? Bot1.Library.Top = Island
+? Bot1.DrawStepsToSkip = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Molten Firebird > Bot2)
+! Bot2.Block(Memnite > Molten Firebird)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+? Bot1.Hand = Mountain; Island
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Molten Firebird.Keywords = Flying

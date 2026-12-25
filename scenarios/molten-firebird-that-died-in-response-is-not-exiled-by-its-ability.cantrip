@@ -1,0 +1,56 @@
+# Molten Firebird: "{4}{R}: Exile this creature." Bot1 activates it on turn 3 and Bolts the Firebird in response. The card in the
+# graveyard is a new object (CR 400.7), not "this creature", so the ability exiles nothing, and the Firebird returns at the
+# beginning of the end step.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Molten Firebird
+Black Lotus
+Lightning Bolt
+Mountain
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Molten Firebird.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Molten Firebird.Activate
+? Bot1.Mana =
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Molten Firebird)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DrawStepsToSkip = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 0
+? Bot1.Graveyard = Molten Firebird; Lightning Bolt; Black Lotus; Black Lotus
+[T4 Bot2.Main1]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Molten Firebird.Power = 2
