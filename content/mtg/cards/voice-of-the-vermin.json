@@ -1,0 +1,8 @@
+{
+  "name": "Voice of the Vermin",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Citizen",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "This creature enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)\nWhenever this creature attacks, target creature you control has base power and toughness 4/4 until end of turn."
+}
