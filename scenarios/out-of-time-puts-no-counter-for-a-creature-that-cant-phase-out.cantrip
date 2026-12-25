@@ -1,0 +1,52 @@
+# Out of Time as Ertai's Familiar can't phase out until Bot1's next upkeep: only Memnite phases out, and only one time
+# counter is put on it, for the creature that phased out and not for the one it only tried to phase out (CR 101.2).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Ertai's Familiar
+Memnite
+Out of Time
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ertai's Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ertai's Familiar.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Out of Time.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.PhasedOut = Memnite
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Ertai's Familiar; Out of Time
+Bot1.Battlefield.Out of Time.Counters.Time = 1
