@@ -1,0 +1,52 @@
+# Illusionist's Stratagem with no target chosen (up to two, so zero is allowed, CR 601.2c): it still resolves and draws a card, but
+# exiles nothing. The two Thraben Inspectors stay, with their two Clues and no new ones.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Thraben Inspector
+Thraben Inspector
+Illusionist's Stratagem
+Island
+Ephemerate
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Illusionist's Stratagem.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+? Bot1.Battlefield = Plains; Plains; Plains; Island; Thraben Inspector; Thraben Inspector; Clue Token; Clue Token
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Stack.Count = 0
+Bot1.Graveyard = Illusionist's Stratagem
+Bot1.Hand = Ephemerate; Plains; Plains; Plains
+Bot1.Battlefield = Plains; Plains; Plains; Island; Thraben Inspector; Thraben Inspector; Clue Token; Clue Token

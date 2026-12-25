@@ -1,0 +1,36 @@
+# Illusionist's Stratagem exiles a Goblin token and the card Memnite. The token ceases to exist in exile (CR 111.7)
+# and does not return; the Memnite does. The card is drawn all the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dragon Fodder
+Illusionist's Stratagem
+Memnite
+Gleemox
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Illusionist's Stratagem.Cast
+Bot1.Target(Bot1.Battlefield.Goblin Token#1; Bot1.Battlefield.Memnite)
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot1.Hand.Count = 2
+Bot1.Battlefield = Goblin Token; Memnite; Gleemox
