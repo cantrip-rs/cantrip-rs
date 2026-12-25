@@ -1,0 +1,49 @@
+# "Up to that many" allows none (CR 115.6): Bot1 chooses no card, so nothing is exiled, Froghemoth gets no counter and Bot1 gains no life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Froghemoth
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Careful Study
+Thought Scour
+Memnite
+Crimson Kobolds
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite; Crimson Kobolds)
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Froghemoth.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Froghemoth > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Target()
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Battlefield.Froghemoth.Power = 4
+Exile.Count = 0
+Bot2.Graveyard.Count = 7
