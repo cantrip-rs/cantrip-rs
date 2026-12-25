@@ -1,0 +1,43 @@
+# Gathan Raiders: "Hellbent — This creature gets +2/+2 as long as you have no cards in hand." Bot1 opens with Gathan Raiders,
+# five Mox Rubies and a Mountain. It plays the Mountain, taps all five Moxes for {R} and casts Gathan Raiders: the hand is empty,
+# so the 3/3 is 5/5.
+
+[Bot1 Deck]
+Gathan Raiders
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Battlefield.Mox Ruby#5.Activate
+Bot1.Hand.Gathan Raiders.Cast
+? Bot1.Hand.Count = 0
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Gathan Raiders.Power = 5
+Bot1.Battlefield.Gathan Raiders.Toughness = 5
