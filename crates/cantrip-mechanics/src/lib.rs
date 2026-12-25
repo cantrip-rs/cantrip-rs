@@ -1029,6 +1029,21 @@ pub fn exile_and_return_target_0(g: &mut dyn Game, item: &StackItem) -> Result<(
     exile_and_return(g, &[creature])
 }
 
+/// "Exile target creature you control, then return it to the battlefield under its owner's control. Draw a card":
+/// `exile_and_return_target_0`, then the card (CR 608.2c), which is drawn whether or not anything returned: a token does not (CR
+/// 111.7). Blur and Acrobatic Maneuver print it.
+pub fn exile_and_return_target_0_then_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    exile_and_return_target_0(g, item)?;
+    effects::draw(g, item, 1)
+}
+
+/// "Exile up to two target creatures you control, then return those cards to the battlefield under their owner's control":
+/// `exile_and_return` of every target still legal as the spell resolves (CR 608.2b). Displace and Illusionist's Stratagem print it.
+pub fn exile_and_return_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let permanents = targets::legal_objects(g, item);
+    exile_and_return(g, &permanents)
+}
+
 /// "Exile [this permanent], then return it to the battlefield under your control" (CR 701.13, 400.7, 110.2a): `exile_and_return`,
 /// the new object entering under `player`, whoever owns it. Nothing if the permanent has left the battlefield already (CR 400.7),
 /// and a token does not return (CR 111.7). Deadeye Navigator and Ruin Ghost print it.

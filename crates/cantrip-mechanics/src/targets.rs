@@ -2389,6 +2389,12 @@ pub fn permanent_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target)
 /// "Target permanent card in your graveyard". Shifting Woodland prints it.
 pub const PERMANENT_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(permanent_card_in_your_graveyard);
 
+/// "Permanent card in your graveyard that was put there from the battlefield this turn" (CR 115.1, 110.4a, 400.7). Brought Back and
+/// Samwise the Stouthearted print it.
+pub fn permanent_card_in_your_graveyard_from_battlefield_this_turn(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    permanent_card_in_your_graveyard(q, asker, t) && crate::history::was_put_there_from_battlefield_this_turn(q, t)
+}
+
 /// "A permanent card in your graveyard with mana value `max` or less" (CR 115.1, 202.3): a quality of the target alone, so
 /// it is judged again as the spell or ability resolves (CR 608.2b), and a card in a graveyard with {X} in its cost has X of
 /// 0 (CR 202.3e), which `Query::mana_value` reads. The mana-value-bounded selection Sun Titan prints; one bound of several

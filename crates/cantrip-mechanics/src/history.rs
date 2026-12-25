@@ -607,6 +607,13 @@ pub fn put_into_graveyard_from_library_this_turn(q: &dyn Query, owner: PlayerId)
     put_into_graveyard_from_this_turn(q, owner, Zone::library(owner))
 }
 
+/// "[A card in a graveyard] that was put there from the battlefield this turn" (CR 115.1, 400.7), whoever's graveyard: the object that
+/// move made, so a card milled, discarded or put there on an earlier turn is not one, nor one that has left the graveyard since.
+/// Brought Back, Continue?, Samwise the Stouthearted and Sudden Salvation print it of a target.
+pub fn was_put_there_from_battlefield_this_turn(q: &dyn Query, t: Target) -> bool {
+    matches!(t, Target::Object(card) if put_into_graveyard_from_battlefield_this_turn(q, q.obj(card).owner).contains(&card))
+}
+
 /// The cards put into `owner`'s graveyard from the battlefield this turn that are still there (Faith's Reward, Second
 /// Sunrise, No Rest for the Wicked): the graveyard objects those moves made, in the order they arrived.
 pub fn put_into_graveyard_from_battlefield_this_turn(q: &dyn Query, owner: PlayerId) -> Vec<ObjectId> {
