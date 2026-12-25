@@ -1,0 +1,49 @@
+# Gandalf, White Rider ({3}{W}, 3/3 vigilance, "Whenever you cast a spell, creatures you control get +1/+0 until end of
+# turn. Scry 1."): his own cast doesn't trigger it. Memnite's cast makes Gandalf 4/3, before Memnite is there to grow, and
+# Ornithopter's makes Gandalf 5/3 and Memnite 2/1; each scry 1 puts a card on the bottom. On turn 2 the bonuses are over,
+# and Bot2's Mox Jet does nothing.
+
+[Bot1 Deck]
+Black Lotus x2
+Gandalf, White Rider
+Memnite
+Ornithopter
+Island x2
+Opt
+Shock
+Ponder
+Island x5
+
+[Bot2 Deck]
+Mox Jet
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gandalf, White Rider.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gandalf, White Rider.Power = 3
+Bot1.Hand.Memnite.Cast
+Bot1.Arrange(| Opt)
+? Bot1.Battlefield.Gandalf, White Rider.Power = 4
+? Bot1.Battlefield.Gandalf, White Rider.Toughness = 3
+Bot1.Hand.Ornithopter.Cast
+Bot1.Arrange(| Shock)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Gandalf, White Rider.Power = 5
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Gandalf, White Rider.Power = 3
+Bot1.Battlefield.Gandalf, White Rider.Keywords = Vigilance
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Library = Ponder; Island; Island; Island; Island; Island; Opt; Shock
