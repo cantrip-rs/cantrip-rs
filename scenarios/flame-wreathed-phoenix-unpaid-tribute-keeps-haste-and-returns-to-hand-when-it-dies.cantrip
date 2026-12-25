@@ -1,0 +1,48 @@
+# Flame-Wreathed Phoenix: Bot2 does not pay, so the Phoenix gains haste and the dies ability with no duration. It attacks on
+# turn 1 (Bot2 at 17), still has haste on turn 3, and when Lightning Bolt kills it the ability triggers and returns it to Bot1's
+# hand.
+
+[Bot1 Deck]
+Flame-Wreathed Phoenix
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flame-Wreathed Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Flame-Wreathed Phoenix > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Flame-Wreathed Phoenix.Keywords = Flying; Haste
+? Bot1.Battlefield.Flame-Wreathed Phoenix.Power = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Flame-Wreathed Phoenix)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Flame-Wreathed Phoenix; Lightning Bolt; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot1.Battlefield = Mox Ruby
+Bot1.Hand.Flame-Wreathed Phoenix.Power = 3

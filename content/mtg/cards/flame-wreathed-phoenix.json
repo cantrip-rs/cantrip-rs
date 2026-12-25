@@ -1,0 +1,11 @@
+{
+  "name": "Flame-Wreathed Phoenix",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Phoenix",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nTribute 2 (As this creature enters, an opponent of your choice may put two +1/+1 counters on it.)\nWhen this creature enters, if tribute wasn't paid, it gains haste and \"When this creature dies, return it to its owner's hand.\"",
+  "keywords": [
+    "Flying"
+  ]
+}

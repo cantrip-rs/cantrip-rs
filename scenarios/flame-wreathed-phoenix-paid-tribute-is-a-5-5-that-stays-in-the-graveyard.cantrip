@@ -1,0 +1,42 @@
+# Flame-Wreathed Phoenix: Bot2 pays tribute 2, so it is a 5/5 with flying alone. Nothing triggers as it enters, nor when Bot2's
+# Go for the Throat destroys it on turn 2: it stays in the graveyard.
+
+[Bot1 Deck]
+Flame-Wreathed Phoenix
+Black Lotus
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Go for the Throat
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flame-Wreathed Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+? Stack.Count = 0
+? Bot1.Battlefield.Flame-Wreathed Phoenix.Power = 5
+? Bot1.Battlefield.Flame-Wreathed Phoenix.Toughness = 5
+? Bot1.Battlefield.Flame-Wreathed Phoenix.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Go for the Throat.Cast(Flame-Wreathed Phoenix)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Graveyard = Flame-Wreathed Phoenix; Black Lotus
+Bot1.Battlefield = Mox Ruby
