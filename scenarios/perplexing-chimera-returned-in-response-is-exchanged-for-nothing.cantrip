@@ -1,0 +1,49 @@
+# Perplexing Chimera returned to its owner's hand by Bot1's own Unsummon with its trigger on the stack: there is no Chimera to give, so no exchange
+# can be made (CR 701.12a) and none is asked for (CR 608.2d). Bot2's Bolt stays Bot2's and hits Bot1.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Perplexing Chimera
+Unsummon
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Perplexing Chimera.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Perplexing Chimera)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield = Mountain
+Bot1.Battlefield.Count = 5
+Bot1.Hand = Island; Perplexing Chimera

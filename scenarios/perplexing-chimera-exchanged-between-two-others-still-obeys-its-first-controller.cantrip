@@ -1,0 +1,56 @@
+# Perplexing Chimera among three players. Bot3 bolts Bot1, and Bot2 answers with a Bolt of its own. Bot1 takes Bot2's Bolt for the Chimera and aims it at
+# Bot3. Then the trigger for Bot3's Bolt resolves with Bot2 controlling the Chimera: Bot1 controls neither, and may still have the two
+# exchanged and choose the targets (the ruling). Bot3 gets the Chimera, and its Bolt, now Bot2's, hits Bot2.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Perplexing Chimera
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x16
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Mountain x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Perplexing Chimera.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Accept
+Bot1.Target(Bot3)
+Bot1.Accept
+Bot1.Target(Bot2)
+[T3 Bot3.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
+Bot3.Battlefield = Mountain; Perplexing Chimera

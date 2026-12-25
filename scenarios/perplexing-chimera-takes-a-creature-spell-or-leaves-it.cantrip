@@ -1,0 +1,42 @@
+# Perplexing Chimera, declined and accepted: Bot1 lets Bot2's Ornithopter be, then takes the Memnite for the Chimera, and the
+# spell becomes a permanent under Bot1's control (CR 608.3a).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Perplexing Chimera
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Mountain x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Perplexing Chimera.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Decline
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Ornithopter
+Bot2.Hand.Memnite.Cast
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Memnite
+Bot2.Battlefield = Ornithopter; Perplexing Chimera
