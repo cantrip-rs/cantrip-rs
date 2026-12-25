@@ -1,0 +1,6 @@
+{
+  "name": "Hidden Gibbons",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "When an opponent casts an instant spell, if this permanent is an enchantment, it becomes a 4/4 Ape creature."
+}

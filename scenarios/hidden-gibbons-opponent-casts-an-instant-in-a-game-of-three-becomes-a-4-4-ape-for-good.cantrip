@@ -1,0 +1,44 @@
+# Hidden Gibbons in a game of three: "an opponent" is either opponent. Bot3 (not the next player) casts Lightning Bolt on turn 3;
+# the trigger makes Hidden Gibbons a 4/4 Ape creature. Bot2, the other opponent, casts nothing and is left alone.
+
+[Bot1 Deck]
+Forest
+Hidden Gibbons
+Forest x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Gibbons.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+? Bot1.Battlefield.Hidden Gibbons.Types = Enchantment
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+Bot3.Battlefield.Mountain.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Gibbons.Types = Creature
+Bot1.Battlefield.Hidden Gibbons.Power = 4
+Bot1.Battlefield.Hidden Gibbons.Subtypes = Ape
+Bot2.Battlefield.Count = 0
