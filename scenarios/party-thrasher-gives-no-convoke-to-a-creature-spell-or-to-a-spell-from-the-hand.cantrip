@@ -1,0 +1,41 @@
+# Party Thrasher: "Noncreature spells you cast from exile have convoke." Two Gleemoxes give {G}{G}, and Memnite, Ornithopter and the red
+# Thrasher are untapped. Shows: with convoke that would pay for Hill Giant {3}{R}, chosen from exile, and for Lightning Strike {1}{R} in the hand;
+# the one is a creature spell and the other not cast from exile, so neither can be paid for.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Party Thrasher
+Memnite
+Ornithopter
+Lightning Strike
+Island
+Island
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Party Thrasher.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Choose(Hill Giant)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Exile.Hill Giant.Cast(Mana: short)
+! Bot1.Hand.Lightning Strike.Cast(Bot2; Mana: short)
+
+[Expect]
+Turn = 3
+Exile = Hill Giant; Island
+Bot2.Life = 20

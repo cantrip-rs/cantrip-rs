@@ -1,0 +1,46 @@
+# Party Thrasher {1}{R} 1/4: "Noncreature spells you cast from exile have convoke. At the beginning of your first main phase, you may discard
+# a card. If you do, exile the top two cards of your library, then choose one of them. You may play that card this turn." Shows: on turn 3 Bot1
+# discards Forest, exiles Grizzly Bears and Lightning Strike and chooses the Strike. It is cast from exile with no mana: Memnite pays {1} and
+# the red Thrasher {R} (CR 702.51a). The Bears, not chosen, stay in exile and can't be cast.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Party Thrasher
+Memnite
+Forest
+Island
+Island
+Island
+Grizzly Bears
+Lightning Strike
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Party Thrasher.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Choose(Lightning Strike)
+? Exile = Grizzly Bears; Lightning Strike
+! Bot1.Exile.Grizzly Bears.Cast
+Bot1.Exile.Lightning Strike.Cast(Bot2; Convoke: Memnite, Party Thrasher)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Party Thrasher.Tapped = true
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Strike; Forest
+Exile = Grizzly Bears
