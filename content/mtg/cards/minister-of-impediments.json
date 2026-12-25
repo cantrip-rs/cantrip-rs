@@ -1,0 +1,8 @@
+{
+  "name": "Minister of Impediments",
+  "manaCost": "{2}{W/U}",
+  "type": "Creature — Human Advisor",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "({W/U} can be paid with either {W} or {U}.)\n{T}: Tap target creature."
+}
