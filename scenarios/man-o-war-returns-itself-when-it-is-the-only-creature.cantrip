@@ -1,0 +1,35 @@
+# Man-o'-War {2}{U} (CR 603.1, 115.1): with no other creature on the battlefield the Man-o'-War is the only legal target of its
+# mandatory trigger, so it is taken without a question and returns to Bot1's hand. Bot2 has only lands.
+
+[Bot1 Deck]
+Man-o'-War
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Man-o'-War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Man-o'-War.Power = 2
+Bot1.Battlefield.Count = 1
+Bot2.Battlefield.Count = 1
+Stack.Count = 0
