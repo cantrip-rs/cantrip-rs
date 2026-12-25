@@ -305,6 +305,8 @@ pub enum Kept {
     Names([CardId; 3]),
     /// Two ordered subtype choices made by one text as it entered (CR 607.2d).
     SubtypePair([Subtype; 2]),
+    /// Two players chosen by one text as it entered (CR 607.2d).
+    PlayerPair([PlayerId; 2]),
     Color(Color),
     /// One of the words an ability offered as it resolved (CR 607.2f), not as the permanent entered (`Choices::option`).
     Option(ChosenOption),
@@ -397,6 +399,8 @@ pub struct Entered {
     pub color: Option<Color>,
     pub subtype: Option<Subtype>,
     pub subtype_pair: Option<[Subtype; 2]>,
+    /// The two players chosen as it entered (`Kept::PlayerPair`).
+    pub player_pair: Option<[PlayerId; 2]>,
     pub player: Option<PlayerId>,
     /// The player chosen in secret, and the player who chose them (`Kept::SecretPlayer`).
     pub secret_player: Option<(PlayerId, PlayerId)>,
@@ -441,6 +445,7 @@ impl ChoiceRecord for Choices {
         let values = [
             made.card.map(Kept::Name),
             made.subtype_pair.map(Kept::SubtypePair),
+            made.player_pair.map(Kept::PlayerPair),
             made.secret_player.map(|(player, chooser)| Kept::SecretPlayer(player, chooser)),
         ];
         debug_assert!(values.iter().flatten().count() <= CHOSEN_KEPT, "one text chose more as it entered than is kept");
@@ -503,7 +508,11 @@ impl ChoiceRecord for Choices {
             Kept::SecretPlayer(player, chooser) if Some(c.text) == self.by && c.acquired == Acquired::OWN => Some((player, chooser)),
             _ => None,
         });
-        (self.by, Entered { color: self.color, subtype: self.subtype, subtype_pair, player: self.player, secret_player, card, option: self.option, number: self.number, object: self.object })
+        let player_pair = self.kept.iter().flatten().find_map(|c| match c.value {
+            Kept::PlayerPair(pair) if Some(c.text) == self.by && c.acquired == Acquired::OWN => Some(pair),
+            _ => None,
+        });
+        (self.by, Entered { color: self.color, subtype: self.subtype, subtype_pair, player_pair, player: self.player, secret_player, card, option: self.option, number: self.number, object: self.object })
     }
 
     fn objects_raw(&self) -> [Option<ObjectId>; 1 + CHOSEN_KEPT] {
@@ -557,6 +566,11 @@ impl Choices {
     /// Two ordered subtypes chosen by the linked text (CR 607.2d).
     pub fn subtype_pair(&self, by: Linked) -> Option<[Subtype; 2]> {
         self.kept_to(by, |k| match k { Kept::SubtypePair(pair) => Some(pair), _ => None })
+    }
+
+    /// Two players chosen by the linked text (CR 607.2d).
+    pub fn player_pair(&self, by: Linked) -> Option<[PlayerId; 2]> {
+        self.kept_to(by, |k| match k { Kept::PlayerPair(pair) => Some(pair), _ => None })
     }
 
     /// The player chosen, to `by`: as the permanent entered, or by `by` as it resolved or as the permanent transformed.
@@ -5013,6 +5027,20 @@ mod tests {
         assert_eq!(choices.subtype_pair(Linked { text: CardId(5), ..own }), None);
         let copy = Acquired { by: AcquiredBy::Copy, stamp: 7, part: 0, ..Acquired::OWN };
         assert_eq!(choices.subtype_pair(Linked { acquired: copy, ..own }), None);
+    }
+
+    #[test]
+    fn two_players_chosen_as_it_entered_are_linked_to_their_text() {
+        let text = CardId(4);
+        let own = Linked { object: ObjectId(2), text, acquired: Acquired::OWN };
+        let pair = [PlayerId(2), PlayerId(0)];
+        let choices = Choices::entered(text, Entered { player_pair: Some(pair), card: Some(CardId(9)), ..Default::default() });
+        assert_eq!((choices.player_pair(own), choices.card(own)), (Some(pair), Some(CardId(9))));
+        assert_eq!((choices.player(own), choices.subtype_pair(own)), (None, None));
+        assert_eq!(choices.entered_raw().1.player_pair, Some(pair));
+        assert_eq!(choices.player_pair(Linked { text: CardId(5), ..own }), None);
+        let copy = Acquired { by: AcquiredBy::Copy, stamp: 7, part: 0, ..Acquired::OWN };
+        assert_eq!(choices.player_pair(Linked { acquired: copy, ..own }), None);
     }
 
     #[test]

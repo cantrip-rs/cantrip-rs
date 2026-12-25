@@ -1130,6 +1130,10 @@ impl StateDump {
                         d.set(format!("{key}.FirstChosenSubtype"), first.name());
                         d.set(format!("{key}.SecondChosenSubtype"), second.name());
                     }
+                    if let Some([first, second]) = s.chosen_player_pair(own) {
+                        d.set(format!("{key}.FirstChosenPlayer"), bot(first));
+                        d.set(format!("{key}.SecondChosenPlayer"), bot(second));
+                    }
                     for (kind, n) in obj.counter_kinds() {
                         d.set(format!("{key}.Counters.{}", counter_token(kind)), n);
                     }

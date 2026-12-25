@@ -113,6 +113,8 @@ pub struct Entering {
     pub chosen_subtype: Option<Subtype>,
     /// Two ordered subtypes chosen as it enters (CR 614.12a, 607.2d).
     pub chosen_subtype_pair: Option<[Subtype; 2]>,
+    /// Two players chosen as it enters (CR 614.12a, 607.2d): Bitter Feud.
+    pub chosen_player_pair: Option<[PlayerId; 2]>,
     /// The player chosen as it enters (CR 614.12a): True-Name Nemesis.
     pub chosen_player: Option<PlayerId>,
     /// The player chosen in secret as it enters (CR 614.12a), by the player it enters under: Guardian Archon
@@ -198,6 +200,7 @@ impl Entering {
             chosen_color: None,
             chosen_subtype: None,
             chosen_subtype_pair: None,
+            chosen_player_pair: None,
             chosen_player: None,
             secret_player: None,
             chosen_card: None,
