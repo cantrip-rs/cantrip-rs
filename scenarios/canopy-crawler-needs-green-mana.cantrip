@@ -1,0 +1,33 @@
+# Four mana, none of it green, does not cast Canopy Crawler ({3}{G}). With Mox Emerald's {G} as well it is cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Canopy Crawler
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Canopy Crawler.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Canopy Crawler.Cast
+Bot1.Choose()
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Canopy Crawler.Power = 2
+Bot1.Battlefield.Canopy Crawler.Toughness = 2

@@ -1,0 +1,43 @@
+# The ruling: the number of +1/+1 counters is checked when the ability resolves. Canopy Crawler has one as Bot1 taps it for Bot2's Memnite, and
+# gets a second from Fleeting Flight in response: Memnite gets +2/+2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Canopy Crawler
+Brushstrider
+Fleeting Flight
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Canopy Crawler.Cast
+Bot1.Choose(Brushstrider)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Canopy Crawler.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fleeting Flight.Cast(Canopy Crawler)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Canopy Crawler.Counters.PlusOnePlusOne = 2
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Toughness = 3
