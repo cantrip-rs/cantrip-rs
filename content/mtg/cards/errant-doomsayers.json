@@ -1,0 +1,8 @@
+{
+  "name": "Errant Doomsayers",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Rebel",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Tap target creature with toughness 2 or less."
+}
