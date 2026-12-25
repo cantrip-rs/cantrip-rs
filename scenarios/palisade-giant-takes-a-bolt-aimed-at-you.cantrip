@@ -1,0 +1,54 @@
+# Palisade Giant: "All damage that would be dealt to you and other permanents you control is dealt to this creature instead." (CR 614.1a).
+# Cast on turn 5 with six mana, the Giant takes the Bolt Bot2 aims at Bot1, and Bot1 stays at 20.
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Palisade Giant
+Plains x3
+Plains x20
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Palisade Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Palisade Giant.Damage = 3
+Bot2.Graveyard = Lightning Bolt
