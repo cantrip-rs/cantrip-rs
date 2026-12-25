@@ -1,0 +1,39 @@
+# Gilded Drake: "When this creature enters, exchange control of this creature and up to one target creature an opponent controls." Bot1's own
+# Memnite and Bot2's Gleemox are no target. Bot1 takes the Ornithopter for the Drake, which flies for Bot2 (CR 701.12b).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Memnite
+Gilded Drake
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Ornithopter
+Memnite
+Forest x16
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Gilded Drake.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Gleemox)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Memnite; Ornithopter
+Bot2.Battlefield = Gilded Drake; Gleemox; Memnite
+Bot2.Battlefield.Gilded Drake.Keywords = Flying
