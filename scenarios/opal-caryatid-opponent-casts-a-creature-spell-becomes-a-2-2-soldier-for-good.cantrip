@@ -1,0 +1,39 @@
+# Opal Caryatid: "When an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 2/2 Soldier creature."
+# Bot1 casts Opal Caryatid for {W} on turn 1. Bot2 casts Savannah Lions on turn 2: Opal Caryatid becomes a 2/2 Soldier for good
+# (CR 603.2, 613.1d, 613.4b).
+
+[Bot1 Deck]
+Plains
+Opal Caryatid
+Plains x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Opal Caryatid.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Opal Caryatid.Types = Enchantment
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Opal Caryatid.Types = Creature
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Opal Caryatid.Types = Creature
+Bot1.Battlefield.Opal Caryatid.Power = 2
+Bot1.Battlefield.Opal Caryatid.Toughness = 2
+Bot1.Battlefield.Opal Caryatid.Subtypes = Soldier
