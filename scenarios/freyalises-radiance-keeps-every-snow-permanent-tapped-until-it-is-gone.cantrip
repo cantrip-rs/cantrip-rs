@@ -1,0 +1,47 @@
+# Under Freyalise's Radiance snow permanents don't untap in their controllers' untap steps, Bot1's nor Bot2's; the Gleemoxes and
+# the Plains do. With the upkeep unpaid on T5, both untap on their next untap steps.
+
+[Bot1 Deck]
+Freyalise's Radiance
+Snow-Covered Forest
+Gleemox x4
+Island
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Island
+Plains x6
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Freyalise's Radiance.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+Bot2.Battlefield.Snow-Covered Island.Activate
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snow-Covered Forest.Tapped = true
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Snow-Covered Island.Tapped = true
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snow-Covered Forest.Tapped = true
+Bot1.Decline
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Snow-Covered Island.Tapped = false
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Snow-Covered Forest.Tapped = false
