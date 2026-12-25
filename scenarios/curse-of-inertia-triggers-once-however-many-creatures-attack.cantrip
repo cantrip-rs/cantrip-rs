@@ -1,0 +1,46 @@
+# Curse of Inertia (CR 603.2c, 508.1m): "attacks enchanted player with one or more creatures" is one trigger for all of them. Bot1's
+# Elvish Mystic and Llanowar Elves attack Bot2 together on turn 3: one ability goes on the stack, and with it Bot1 taps Bot2's Island.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Elvish Mystic
+Llanowar Elves
+Curse of Inertia
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Inertia.Cast(Bot2)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Mystic > Bot2; Llanowar Elves > Bot2)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Modes(Tap)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Island.Tapped = true
