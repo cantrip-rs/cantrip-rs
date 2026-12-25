@@ -1,0 +1,65 @@
+# Molder Beast (5/3 trample, {4}{G}): "Whenever an artifact is put into a graveyard from the battlefield, this creature gets +2/+0 until end of
+# turn." Turn 3: Molder is cast, then Krenko sacrifices Mox Pearl. Molder is 7/3 in the same turn. Krenko's own optional trigger is declined.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Krenko, Baron of Tin Street
+Molder Beast
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Krenko, Baron of Tin Street.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Molder Beast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Molder Beast.Power = 5
+Bot1.Battlefield.Krenko, Baron of Tin Street.Activate
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Molder Beast.Power = 7
+? Bot1.Battlefield.Molder Beast.Toughness = 3
+? Bot1.Battlefield.Molder Beast.Keywords = Trample
+
+[Expect]
+Bot1.Battlefield.Molder Beast.Power = 7
+Bot1.Battlefield.Molder Beast.Toughness = 3
+Bot1.Battlefield.Molder Beast.Keywords = Trample
+Bot1.Graveyard = Mox Pearl
