@@ -1,0 +1,52 @@
+# Curse of Oblivion (CR 503.1a, 406.2): "that player exiles two cards from their graveyard", two they choose when there are more. On
+# turn 2 Bot2 casts Black Lotus, Dark Ritual and Lightning Bolt, all of which reach its graveyard. In its upkeep on turn 4 it
+# exiles Black Lotus and Dark Ritual, and Lightning Bolt stays.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Curse of Oblivion
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Dark Ritual
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Curse of Oblivion.Cast(Bot2)
+[T3 Bot1.Main2]
+[T4 Bot2.Upkeep]
+Bot2.Choose(Black Lotus; Dark Ritual)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Exile = Black Lotus; Dark Ritual
+Bot2.Graveyard = Lightning Bolt
