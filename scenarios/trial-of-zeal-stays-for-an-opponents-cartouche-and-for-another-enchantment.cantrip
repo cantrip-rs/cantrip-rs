@@ -1,0 +1,57 @@
+# Trial of Zeal's second ability is about "a Cartouche you control" (CR 603.6a). On turn 2 Bot2's Cartouche of Solidarity enters
+# under Bot2's control, and on turn 3 Bot1's own Squirrel Sanctuary, an enchantment that is no Cartouche, enters: the Trial
+# stays both times. Then Bot1's Cartouche of Zeal enters and the Trial goes back to Bot1's hand.
+
+[Bot1 Deck]
+Mox Ruby x2
+Mox Emerald
+Trial of Zeal
+Squirrel Sanctuary
+Cartouche of Zeal
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Pearl
+Cartouche of Solidarity
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Trial of Zeal.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Cartouche of Solidarity.Cast(Bot2.Battlefield.Ornithopter)
+[T2 Bot2.Main2]
+? Bot2.Battlefield.Cartouche of Solidarity.AttachedTo = Ornithopter
+? Bot1.Battlefield.Trial of Zeal.Types = Enchantment
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Squirrel Sanctuary.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Trial of Zeal.Types = Enchantment
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cartouche of Zeal.Cast(Bot1.Battlefield.Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Trial of Zeal = (absent)
+Bot1.Hand = Island; Trial of Zeal

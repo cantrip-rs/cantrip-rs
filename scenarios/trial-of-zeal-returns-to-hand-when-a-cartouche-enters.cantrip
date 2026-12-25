@@ -1,0 +1,36 @@
+# Trial of Zeal's second ability: "When a Cartouche you control enters, return this enchantment to its owner's hand." Bot1 casts the
+# Trial (one red from Mox Ruby#1) and deals 3 to Bot2, then casts Cartouche of Zeal ({R}, from Mox Ruby#2) on Ornithopter; the
+# Cartouche entering returns the Trial to Bot1's hand.
+[Bot1 Deck]
+Mox Ruby x2
+Mox Pearl
+Mox Jet
+Trial of Zeal
+Cartouche of Zeal
+Ornithopter
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Trial of Zeal.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Cartouche of Zeal.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Trial of Zeal
+Bot1.Battlefield.Cartouche of Zeal.AttachedTo = Ornithopter
