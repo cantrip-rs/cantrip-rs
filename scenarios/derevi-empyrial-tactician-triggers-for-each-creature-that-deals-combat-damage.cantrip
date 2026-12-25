@@ -1,0 +1,60 @@
+# "Whenever a creature you control deals combat damage to a player" triggers once for each creature (CR 603.2, 603.2c, 510.2). On turn 3
+# Derevi and Memnite hit Bot2: of the two triggers one untaps Memnite and the other taps Bot2's Mox Jet. On turn 4 Bot2's own Memnite
+# hits Bot1, and Derevi doesn't trigger.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Derevi, Empyrial Tactician
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Derevi, Empyrial Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+? Bot1.Battlefield.Mox Emerald.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Derevi, Empyrial Tactician; Memnite > Bot2)
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Bot2.Life = 17
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Mox Jet.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.CombatDamage]
+? Bot1.Life = 19
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 17

@@ -1,0 +1,52 @@
+# Derevi, Empyrial Tactician is Bot1's commander: Bot1 casts it from the command zone on turn 3 off three Moxen (no commander tax
+# yet), after Bot2's Mox Jet is on the battlefield. Its enters trigger targets that Mox Jet as it goes on the stack (CR 603.3d), and
+# as it resolves Bot1 chooses to tap it (CR 701.26a). Derevi is a 2/3 flier.
+[Format]
+Commander
+[Bot1 Commander]
+Derevi, Empyrial Tactician
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Swamp x30
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Swamp x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Command.Derevi, Empyrial Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+
+[Expect]
+Bot1.Battlefield.Derevi, Empyrial Tactician.Keywords = Flying
+Bot1.Battlefield.Derevi, Empyrial Tactician.Power = 2
+Bot1.Battlefield.Derevi, Empyrial Tactician.Toughness = 3
+Bot2.Battlefield.Mox Jet.Tapped = true
+Stack.Count = 0

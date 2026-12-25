@@ -1,0 +1,45 @@
+# Derevi's last ability works in the command zone (CR 113.6b) before Derevi has ever been cast, and costs {1}{G}{W}{U}: with three
+# Moxen alone it is refused for mana, and with a Swamp as well it is paid in full. Derevi enters untapped, its enters trigger untaps
+# the Swamp, and the ability isn't offered for the Derevi on the battlefield.
+
+[Format]
+Commander
+[Bot1 Commander]
+Derevi, Empyrial Tactician
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Swamp x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Command.Derevi, Empyrial Tactician.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Command.Derevi, Empyrial Tactician.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+! Bot1.Battlefield.Derevi, Empyrial Tactician.Activate
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Derevi, Empyrial Tactician.Tapped = false
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = true
