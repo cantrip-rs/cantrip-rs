@@ -59,6 +59,7 @@ pub mod history;
 pub mod library;
 pub mod impending;
 pub mod firebending;
+pub mod first_draw_reveal;
 pub mod flash_cost;
 pub mod flashback;
 pub mod harmonize;
