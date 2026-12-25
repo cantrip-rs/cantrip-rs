@@ -1,0 +1,34 @@
+# X = 0 is a legal announcement: no creature is sacrificed, no target is chosen, and "destroy 0 target creatures" does
+# nothing: the spell just goes to the graveyard (no Choose, no Target question) and Bot2's Memnite stays.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Eliminate the Competition
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Eliminate the Competition.Cast(X: 0)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Eliminate the Competition
+Bot2.Battlefield = Memnite
