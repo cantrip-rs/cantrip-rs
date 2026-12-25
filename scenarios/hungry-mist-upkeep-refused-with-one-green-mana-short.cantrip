@@ -1,0 +1,55 @@
+# Hungry Mist {2}{G}{G} 6/2. Turn 1: Forest is played; Black Lotus (GGG) and Forest pay the cast, so the only green source left on turn 3 is the
+# Forest. Mox Pearl, Mox Jet and Mox Sapphire add three non-green mana. Upkeep {G}{G} is refused (one green short) and the Mist is sacrificed.
+# A reading of {G} would be payable from the Forest and keep the Mist.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Hungry Mist
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hungry Mist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Hungry Mist; Black Lotus
+Bot1.Battlefield.Count = 4
