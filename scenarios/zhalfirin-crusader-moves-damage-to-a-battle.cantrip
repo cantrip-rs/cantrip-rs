@@ -1,0 +1,66 @@
+# "Any target" may be a battle (CR 115.4), and damage can be redirected to one (CR 614.9): of Bot2's Shock at Zhalfirin
+# Crusader (2/2), 1 damage is dealt to Bot1's Invasion of Dominaria, which loses one of its five defense counters (CR
+# 120.3h), and 1 to the Crusader.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Zhalfirin Crusader
+Invasion of Dominaria
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zhalfirin Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invasion of Dominaria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Invasion of Dominaria.Counters.Defense = 5
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Zhalfirin Crusader)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Zhalfirin Crusader.Activate(Bot1.Battlefield.Invasion of Dominaria)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Invasion of Dominaria.Counters.Defense = 4
+Bot1.Battlefield.Zhalfirin Crusader.Damage = 1
