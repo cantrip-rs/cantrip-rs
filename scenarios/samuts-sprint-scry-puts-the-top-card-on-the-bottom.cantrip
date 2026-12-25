@@ -1,0 +1,34 @@
+# Samut's Sprint: "Scry 1." On turn 3 Bot1's library is Lightning Bolt, Island and more Mountains. The scry looks at the Bolt and
+# puts it on the bottom, so the Island is on top (CR 701.22a).
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Samut's Sprint
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Island
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Lightning Bolt
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Samut's Sprint.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Lightning Bolt)
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 2
+
+[Expect]
+Bot1.Library.Top = Island
