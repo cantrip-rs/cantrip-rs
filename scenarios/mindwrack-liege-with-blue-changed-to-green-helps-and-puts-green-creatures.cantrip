@@ -1,0 +1,56 @@
+# Sleight of Mind changes every "blue" to "green" in Mindwrack Liege's text (CR 612.2): on turn 7 its ability refuses Merfolk
+# Looter, a blue creature card, and puts Drover Grizzly (green, 4/2), which its first ability makes a 5/3. The {U/R} symbols of
+# the cost are not color words and are paid as printed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mindwrack Liege
+Sleight of Mind
+Island
+Merfolk Looter
+Mountain
+Drover Grizzly
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mindwrack Liege.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Mindwrack Liege)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Green)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mindwrack Liege.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Merfolk Looter)
+Bot1.Choose(Drover Grizzly)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Drover Grizzly.Power = 5
+Bot1.Battlefield.Drover Grizzly.Toughness = 3
+Bot1.Hand = Merfolk Looter

@@ -1,0 +1,59 @@
+# Mindwrack Liege: "Other red creatures you control get +1/+1." and "{U/R}{U/R}{U/R}{U/R}: You may put a blue or red creature card
+# from your hand onto the battlefield." Same turns as the blue scenario; on turn 9 the ability puts Firebrand Ranger (red, 2/1,
+# drawn on turn 3) onto the battlefield untapped; the anthem makes the 2/1 a 3/2 (Power 3).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Mountain
+Island
+Mountain
+Mindwrack Liege
+Firebrand Ranger
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mindwrack Liege.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mindwrack Liege.Activate
+Bot1.Choose(Firebrand Ranger)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Mindwrack Liege.Power = 4
+Bot1.Battlefield.Firebrand Ranger.Power = 3
+Bot1.Battlefield.Firebrand Ranger.Tapped = false
+Bot1.Battlefield.Firebrand Ranger.Toughness = 2

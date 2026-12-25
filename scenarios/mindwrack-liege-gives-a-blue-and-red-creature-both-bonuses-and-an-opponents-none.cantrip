@@ -1,0 +1,55 @@
+# Mindwrack Liege's two bonuses are separate abilities: Goblin Electromancer (2/2), blue and red, put onto the battlefield with
+# {U/R}{U/R}{U/R}{U/R} on turn 3, gets both and is a 4/4. Bot2's blue Merfolk Looter stays 1/1, and the Liege, blue and red
+# itself, stays 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mindwrack Liege
+Goblin Electromancer
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Merfolk Looter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mindwrack Liege.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk Looter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mindwrack Liege.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Electromancer)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Goblin Electromancer.Power = 4
+Bot1.Battlefield.Goblin Electromancer.Toughness = 4
+Bot1.Battlefield.Mindwrack Liege.Power = 4
+Bot2.Battlefield.Merfolk Looter.Power = 1
