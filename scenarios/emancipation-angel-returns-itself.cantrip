@@ -1,0 +1,37 @@
+# Emancipation Angel: the permanent returned may be the Angel itself (CR 608.2d); choosing it puts it back in hand.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Emancipation Angel
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Emancipation Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Emancipation Angel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Emancipation Angel.Power = 3
+Bot1.Battlefield.Count = 4
