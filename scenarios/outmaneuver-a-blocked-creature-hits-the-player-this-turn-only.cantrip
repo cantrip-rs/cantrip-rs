@@ -1,0 +1,61 @@
+# Outmaneuver ({X}{R}) with X = 1 on Hill Giant, blocked by Phyrexian Walker (0/3): its 3 damage goes to Bot2 and none to the Walker,
+# with no question asked. Memnite, blocked and not a target, deals its 1 to Ornithopter, and Goblin Piker, not blocked, is no legal
+# target. The rule ends with the turn: on turn 5 the blocked Giant kills the Walker and Bot2 loses nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Hill Giant
+Goblin Piker
+Memnite
+Outmaneuver
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Goblin Piker.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Hill Giant > Bot2; Memnite > Bot2; Goblin Piker > Bot2)
+Bot2.Block(Phyrexian Walker > Hill Giant; Ornithopter > Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Outmaneuver.Cast(X: 1)
+! Bot1.Target(Goblin Piker)
+Bot1.Target(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+? Bot2.Battlefield.Phyrexian Walker.Damage = 0
+? Bot2.Battlefield.Ornithopter.Damage = 1
+[T7 Bot1.Main1]
+Bot1.Attack(Hill Giant > Bot2)
+Bot2.Block(Phyrexian Walker > Hill Giant)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 15
+Bot2.Battlefield = Ornithopter
