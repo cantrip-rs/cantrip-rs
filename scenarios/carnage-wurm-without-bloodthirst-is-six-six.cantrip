@@ -1,0 +1,35 @@
+# No damage to an opponent this turn, so no bloodthirst (CR 702.54a): Carnage Wurm, paid for with four Gleemox and Black Lotus,
+# enters as a plain 6/6 with trample (a keyword from its characteristics, checked by name).
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Carnage Wurm
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Carnage Wurm.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Battlefield.Carnage Wurm.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Carnage Wurm.Power = 6
+Bot1.Battlefield.Carnage Wurm.Toughness = 6
+Bot1.Battlefield.Carnage Wurm.Keywords = Trample
+Bot2.Life = 20

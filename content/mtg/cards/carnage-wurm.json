@@ -1,0 +1,11 @@
+{
+  "name": "Carnage Wurm",
+  "manaCost": "{6}{G}",
+  "type": "Creature — Wurm",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Bloodthirst 3 (If an opponent was dealt damage this turn, this creature enters with three +1/+1 counters on it.)\nTrample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+  "keywords": [
+    "Trample"
+  ]
+}

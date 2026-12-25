@@ -1,0 +1,43 @@
+# Bloodthirst 3 (CR 702.54a): Scorching Spear deals 1 to Bot2 on turn 3 (Mountain paid for it), then Carnage Wurm (seven mana from
+# four Gleemox and Black Lotus) enters with three +1/+1 counters: 9/9.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Scorching Spear
+Carnage Wurm
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Carnage Wurm.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Carnage Wurm.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Carnage Wurm.Power = 9
+Bot1.Battlefield.Carnage Wurm.Toughness = 9
