@@ -1,0 +1,11 @@
+{
+  "name": "Faerie Impostor",
+  "manaCost": "{U}",
+  "type": "Creature — Faerie Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, sacrifice it unless you return another creature you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

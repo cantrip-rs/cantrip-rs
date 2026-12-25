@@ -1,0 +1,23 @@
+# Faerie Impostor (CR 118.12a, 118.3): "another creature you control". Bot2's Memnite is not one, and Bot1 controls no other creature, so
+# nothing can be returned and the Impostor is sacrificed.
+
+[Bot1 Deck]
+Faerie Impostor
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Faerie Impostor.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Faerie Impostor
+Bot2.Battlefield = Memnite

@@ -1,0 +1,34 @@
+# Faerie Impostor {U} (CR 118.12a): "another creature you control". Bot1 agrees to return one and is asked which: the Impostor itself is
+# refused, and so are its Mox Jet and both others at once. Bot1 returns the Ornithopter; the Impostor and Memnite stay.
+
+[Bot1 Deck]
+Faerie Impostor
+Memnite
+Ornithopter
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Faerie Impostor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Faerie Impostor)
+! Bot1.Choose(Mox Jet)
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Ornithopter)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Faerie Impostor; Island; Memnite; Mox Jet
+Bot1.Hand.Ornithopter.Power = 0

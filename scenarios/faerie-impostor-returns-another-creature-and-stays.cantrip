@@ -1,0 +1,46 @@
+# Faerie Impostor {U} (CR 603.1, 118.12a): Bot1 casts Memnite on turn 3 with its Black Lotus. On turn 5 the Impostor's
+# sacrifice-unless trigger is paid by returning Memnite to Bot1's hand (the only other creature, so no question), and the Impostor stays.
+
+
+[Bot1 Deck]
+Faerie Impostor
+Memnite
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Faerie Impostor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Faerie Impostor.Power = 2
+Bot1.Hand.Memnite.Power = 1
+Stack.Count = 0
