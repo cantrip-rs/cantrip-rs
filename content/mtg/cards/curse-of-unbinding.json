@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Unbinding",
+  "manaCost": "{6}{U}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nAt the beginning of enchanted player's upkeep, that player reveals cards from the top of their library until they reveal a creature card. Put that card onto the battlefield under your control. That player puts the rest of the revealed cards into their graveyard."
+}

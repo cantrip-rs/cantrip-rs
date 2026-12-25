@@ -1,0 +1,45 @@
+# Curse of Unbinding (CR 701.20a): "reveals cards from the top of their library until they reveal a creature card" reveals the whole
+# library if it has none. Bot2's library is three Islands in its upkeep on turn 2: all go to its graveyard and nothing enters.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Black Lotus
+Curse of Unbinding
+Island x20
+
+[Bot2 Deck]
+Island x10
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Curse of Unbinding.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Library.Count = 0
+
+[Expect]
+Bot2.Graveyard = Island; Island; Island
+Bot2.Library.Count = 0
+Bot1.Battlefield = Curse of Unbinding; Mox Sapphire; Mox Jet; Mox Ruby; Mox Emerald; Mox Pearl
