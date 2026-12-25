@@ -2142,7 +2142,7 @@ fn guarded(kind: &EffectKind) -> bool {
 /// Where a change comes among the parts of one effect in its layer (CR 613.6). One effect's parts are simultaneous: "becomes
 /// a green Elk creature" makes the object a creature and an Elk at once, not in the order the card's code wrote them. So
 /// they apply by what each does, not by the order made: first what sets the card types (dropping the subtypes of the types
-/// lost, CR 205.1a); then what takes away (supertypes, subtypes, abilities, keywords) or sets the colors; then what adds card
+/// lost, CR 205.1a); then what takes away (card types, supertypes, subtypes, abilities, keywords) or sets the colors; then what adds card
 /// types or supertypes; then what sets a family of subtypes, judged on the types the effect made (CR 205.3d: an Elk only if
 /// it is now a creature); last what adds. The parts of one rank are in the order made, and commute in everything a printed
 /// effect does (two adds; two removals; a creature type and a land type set): only two settings of one characteristic in
@@ -2150,7 +2150,8 @@ fn guarded(kind: &EffectKind) -> bool {
 fn part_rank(kind: &EffectKind) -> u8 {
     match kind {
         EffectKind::SetTypes(_) => 0,
-        EffectKind::LoseSupertypes(_)
+        EffectKind::LoseTypes(_)
+        | EffectKind::LoseSupertypes(_)
         | EffectKind::LoseAllCreatureTypes
         | EffectKind::LoseSubtypesOf(_)
         | EffectKind::LoseAllAbilities
@@ -4012,6 +4013,7 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::AddAllCreatureTypes
         | EffectKind::SetCreatureType(_)
         | EffectKind::LoseSubtypesOf(_)
+        | EffectKind::LoseTypes(_)
         | EffectKind::SetTypes(_) => Layer::Type,
         EffectKind::SetColors(_) | EffectKind::AddColors(_) => Layer::Color,
         EffectKind::LoseAllAbilities
@@ -4143,6 +4145,8 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
                 let spell = TypeSet(chars.types.0 & TypeSet::of(&[CardType::Instant, CardType::Sorcery]).0);
                 chars.types = TypeSet(types.0 | spell.0);
             }
+            // CR 205.1a: these card types go, each with the subtypes no other card type it has shares (`subtypes_follow_types`).
+            (Layer::Type, EffectKind::LoseTypes(types)) => chars.types = TypeSet(chars.types.0 & !types.0),
             // CR 205.1a: the subtypes of one card type's set go, to be replaced.
             (Layer::Type, EffectKind::LoseSubtypesOf(t)) => {
                 chars.subtypes = chars.subtypes.iter().filter(|s| !s.card_types().has(t)).fold(SubtypeSet::NONE, SubtypeSet::with);
@@ -5465,6 +5469,33 @@ mod tests {
         let again = after_effects(&cards, &["Elf", "Unmaker"], 0, &[EffectKind::AddTypes(types(&[CardType::Creature]))]);
         assert_eq!((again.types, again.subtypes), (types(&[CardType::Creature]), SubtypeSet::NONE));
     }
+
+    /// CR 205.1a, 208.3: "isn't a creature until end of turn" takes the creature type alone, its creature types and its power and
+    /// toughness with it. The artifact it still is stays one; a Kindred keeps the types it shares; a later effect that makes it a
+    /// creature again gives back no creature type.
+    #[test]
+    fn an_effect_takes_one_card_type_and_what_goes_with_it() {
+        let cards = CardTable::new([&ELF, &KINDRED_ELF, &STATUE]);
+        let creature = types(&[CardType::Creature]);
+        let statue = after_effects(&cards, &["Statue"], 0, &[EffectKind::LoseTypes(creature)]);
+        assert_eq!((statue.types, statue.subtypes), (types(&[CardType::Artifact]), SubtypeSet::NONE));
+        assert_eq!((statue.power, statue.toughness), (None, None));
+        let kindred = after_effects(&cards, &["Kindred Elf"], 0, &[EffectKind::LoseTypes(creature)]);
+        assert_eq!((kindred.types, kindred.subtypes), (types(&[CardType::Kindred]), SubtypeSet::of(&[Subtype::Elf])));
+        let again = after_effects(&cards, &["Statue"], 0, &[EffectKind::LoseTypes(creature), EffectKind::AddTypes(creature)]);
+        assert_eq!((again.types, again.subtypes), (types(&[CardType::Artifact, CardType::Creature]), SubtypeSet::NONE));
+        assert_eq!((again.power, again.toughness), (Some(2), Some(3)));
+    }
+
+    /// An artifact creature with a creature type, for what is left of it once it isn't a creature.
+    static STATUE: CardDef = CardDef {
+        name: "Statue",
+        types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+        subtypes: SubtypeSet::of(&[Subtype::Angel]),
+        power: Some(2),
+        toughness: Some(3),
+        ..CardDef::BLANK
+    };
 
     /// "This artifact is a Wizard": a characteristic-defining ability that gives a subtype of no card type it has.
     static WIZARD_RELIC: CardDef = CardDef {

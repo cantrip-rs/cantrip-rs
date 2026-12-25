@@ -1997,6 +1997,11 @@ pub enum EffectKind {
     /// only where they belong to a card type it still has (`Subtype::card_types`). An effect that also names its subtypes
     /// ("becomes an Equipment artifact") sets them with `LoseSubtypesOf` and `AddSubtype` after it.
     SetTypes(TypeSet),
+    /// It loses these card types (CR 205.1a, 613.1d), layer 4, at its timestamp, and with each the subtypes no card type it still
+    /// has shares (`Subtype::card_types`): "this creature isn't a creature until end of turn" (Weeping Angel), an artifact still,
+    /// neither Alien nor Angel, and with no power or toughness (CR 208.3). Its other card types stay, where `SetTypes` would have
+    /// to name them, and a card type an effect gives it later is had. A static ability's is `impending::not_a_creature`.
+    LoseTypes(TypeSet),
     /// It loses every subtype of this card type's set (CR 205.1a, 613.1d), layer 4, at its timestamp: what an effect that
     /// sets its subtypes of that kind does before adding them - "becomes an Equipment artifact" (The Irencrag), "It's an
     /// Aura enchantment" (`EntersAs::aura`). Its card types stay. Creature types are `LoseAllCreatureTypes`.
