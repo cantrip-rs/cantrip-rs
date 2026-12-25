@@ -3067,8 +3067,8 @@ pub fn you_win_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
-/// "You lose the game" (CR 104.3e) as an ability's whole effect. Demonic Pact, Kobayashi Maru Scenario, Glorious End, Lich and Phage the
-/// Untouchable print it.
+/// "You lose the game" (CR 104.3e) as an ability's whole effect. Demonic Pact, Kobayashi Maru Scenario, Glorious End, Lich, Lich's
+/// Mastery and Phage the Untouchable print it.
 pub fn you_lose_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.lose_game(item.controller);
     Ok(())
@@ -3759,7 +3759,8 @@ pub fn sacrifice_self(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
 }
 
 /// "Sacrifice a creature" as an instruction (CR 701.21a, 608.2d): the ability's controller chooses one they control, the source
-/// itself included, and is not asked when there is only one. Spined Fluke, Kjeldoran Dead and Daemogoth Woe-Eater print it.
+/// itself included, and is not asked when there is only one. Spined Fluke, Kjeldoran Dead, Daemogoth
+/// Woe-Eater, Daemogoth Titan and Servant of Volrath print it.
 pub fn sacrifice_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::sacrifice_chosen(g, item.controller, item.object, 1, |chars| chars.is(CardType::Creature)).map(drop)
 }

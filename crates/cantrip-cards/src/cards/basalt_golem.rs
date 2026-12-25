@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{delayed, tokens};
+use cantrip_mechanics::{delayed, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "This creature can't be blocked by artifact creatures" (CR 604.1, 509.1b): a blocker that is both an artifact and a
@@ -7,17 +7,6 @@ use cantrip_oracle as oracle;
 fn cant_be_blocked_by_artifact_creatures(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
     let chars = q.chars(blocker);
     !(attacker == source && chars.is(CardType::Artifact) && chars.is(CardType::Creature))
-}
-
-/// "Whenever this creature becomes blocked by a creature" (CR 509.1h, 603.2): one `Blocks` event for each creature that blocks
-/// this creature as the attacker, the blocking creature being the subject.
-fn becomes_blocked_by_a_creature(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Blocks { blocker, attacker, .. } if *attacker == asker.source && q.chars(*blocker).is(CardType::Creature) => {
-            Fired::about(Target::Object(*blocker))
-        }
-        _ => None,
-    }
 }
 
 /// "That creature's controller sacrifices it at end of combat" (CR 603.7): sets up delayed ability 0 about the blocking creature.
@@ -47,7 +36,7 @@ pub static EXTRA: &[&CardDef] = &[&tokens::WALL_0_2_ARTIFACT_DEFENDER];
 pub static CARD: CardDef = CardDef {
     block_rules: &[cant_be_blocked_by_artifact_creatures],
     abilities: &[triggered(
-        when_asked(EventMask::BLOCKS, becomes_blocked_by_a_creature),
+        when_asked(EventMask::BLOCKS, triggers::becomes_blocked_by_a_creature),
         sacrifice_blocker_at_end_of_combat,
         "Whenever this creature becomes blocked by a creature, that creature's controller sacrifices it at end of combat. If the player does, they create a 0/2 colorless Wall artifact creature token with defender.",
     )],

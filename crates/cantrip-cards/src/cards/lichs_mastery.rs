@@ -27,12 +27,6 @@ fn exile_one_for_each_life_lost(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
-/// "When Lich's Mastery leaves the battlefield, you lose the game." (CR 104.3e)
-fn lose_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.lose_game(item.controller);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(triggers::YOU_GAIN_LIFE, draw_that_much, "Whenever you gain life, draw that many cards."),
@@ -41,7 +35,7 @@ pub static CARD: CardDef = CardDef {
             exile_one_for_each_life_lost,
             "Whenever you lose life, for each 1 life you lost, exile a permanent you control or a card from your hand or graveyard.",
         ),
-        triggered(triggers::THIS_LEAVES, lose_the_game, "When Lich's Mastery leaves the battlefield, you lose the game."),
+        triggered(triggers::THIS_LEAVES, effects::you_lose_the_game, "When Lich's Mastery leaves the battlefield, you lose the game."),
     ],
     loss_rules: &[statics::you_cant_lose_the_game],
     ..oracle::LICHS_MASTERY
