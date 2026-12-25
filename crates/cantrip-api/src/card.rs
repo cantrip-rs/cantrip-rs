@@ -3067,6 +3067,10 @@ pub enum LastingRuleKind {
     /// rule's "you"), not a planeswalker they control or a battle they protect. A creature that can't attack that player may
     /// attack anything else, or nothing, as with `EffectKind::MustAttackAt`, which says it of one creature. Taunt.
     MustAttackYou,
+    /// "Blocks [this turn] if able" (CR 509.1c): one requirement for each such effect on each creature the rule takes in that may
+    /// block something as blockers are declared, obeyed by any block it makes. `EffectKind::MustBlock` says it of one creature. A
+    /// rule of the game about an open set, so it reaches creatures that arrive later (CR 611.2c). Brutal Hordechief.
+    MustBlock,
     /// "Must be blocked [this turn] if able" (CR 509.1c): one requirement on each attacker the rule takes in, obeyed by any creature
     /// blocking it, however many do (as `CardDef::must_be_blocked` of a printed ability), and so none of an attacker no creature may
     /// block. A rule of the game about an open set, so it reaches creatures that arrive later (CR 611.2c). Joraga Invocation.

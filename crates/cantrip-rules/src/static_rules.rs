@@ -1480,6 +1480,17 @@ pub fn block_requirements(cx: &Cx, allowed: &[(ObjectId, ObjectId)]) -> Vec<Requ
             }
         }
     }
+    // "Creatures your opponents control block this turn if able" from a resolved rule (`LastingRuleKind::MustBlock`): one requirement
+    // for each such effect on each creature it takes in now that some block is allowed for (CR 509.1c, 611.2c).
+    let mut could_block: Vec<ObjectId> = Vec::new();
+    for &(blocker, _) in allowed {
+        if !could_block.contains(&blocker) {
+            could_block.push(blocker);
+            for _ in lasting_rules_on(cx, cx.cards(), blocker, LastingRuleKind::MustBlock) {
+                required.push(RequiredBlock { blocker: Some(blocker), attacker: None, exactly_one: false });
+            }
+        }
+    }
     // "All creatures able to block target creature this turn do so" from a resolved rule (`LastingRuleKind::MustBlockTheOneNamed`):
     // one requirement for each such effect and each allowed block of the creature it names by one its set takes in now (CR 509.1c, 611.2c).
     for e in &cx.s().effects {
