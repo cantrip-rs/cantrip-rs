@@ -1,0 +1,11 @@
+{
+  "name": "Coastline Chimera",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Chimera",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "Flying\n{1}{W}: This creature can block an additional creature this turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
