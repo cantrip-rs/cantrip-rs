@@ -1,0 +1,86 @@
+# Bitter Feud: "As this enchantment enters, choose two players" and damage between them is doubled (CR 614.1a). With three players Bot1 chooses Bot1 and Bot2. Bot1's
+# Lightning Bolt deals 6 to Bot2 and its Shock deals 4 to Bot2's Palace Guard (1/4), a permanent Bot2 controls. Shock at Bot3 deals 2. Bot2's Bolt deals 6 to Bot1, and
+# its Shock deals 2 to Bot3 and 2 to itself; its Memnite (1/1) deals 2 to Bot1 in combat.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Bitter Feud
+Lightning Bolt
+Shock
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Palace Guard
+Lightning Bolt
+Shock
+Shock
+Memnite
+Mountain x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bitter Feud.Cast
+Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot2)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Bitter Feud.FirstChosenPlayer = Bot1
+? Bot1.Battlefield.Bitter Feud.SecondChosenPlayer = Bot2
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Palace Guard.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 14
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Palace Guard)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard = Palace Guard
+[T5 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 14
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot3)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot3)
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2)
+Bot2.Attack(Memnite > Bot1)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 12
+Bot2.Life = 12
+Bot3.Life = 16
