@@ -1,0 +1,62 @@
+# God-Eternal Rhonas ({3}{G}{G}, 5/5 deathtouch; "When God-Eternal Rhonas enters, double the power of each other creature you
+# control until end of turn. Those creatures gain vigilance until end of turn."): Bot1 casts Grizzly Bears on turn 3 and Rhonas on
+# turn 5 with Black Lotus (three green) and two Forests. Rhonas doubles the Bears to 4 power and gives them vigilance, so the Bears
+# attack, stay untapped, and deal 4 (Bot2 20 to 16). Rhonas itself is not doubled and stays 5 power.
+
+[Bot1 Deck]
+Black Lotus
+God-Eternal Rhonas
+Grizzly Bears
+Forest
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.God-Eternal Rhonas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.God-Eternal Rhonas.Power = 5
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.God-Eternal Rhonas.Keywords = Deathtouch
+Bot1.Battlefield.God-Eternal Rhonas.Power = 5
