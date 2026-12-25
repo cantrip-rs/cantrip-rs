@@ -1,0 +1,37 @@
+# Unravel the Aether on a token (CR 111.7, 701.24d): Bot1's Clue token leaves the battlefield and ceases to exist, so the library gains no card,
+# and Bot1, its owner, shuffles all the same.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Thraben Inspector
+Unravel the Aether
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token.Token = True
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Unravel the Aether.Cast(Bot1.Battlefield.Clue Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Thraben Inspector
+Bot1.Library.Count = 11
+Bot1.Shuffles = 1
