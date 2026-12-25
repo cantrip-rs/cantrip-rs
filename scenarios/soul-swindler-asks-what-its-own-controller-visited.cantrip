@@ -1,0 +1,58 @@
+# "You" is Soul Swindler's controller (CR 109.5): the Attraction Bot2 visits on turn 4 gives Bot1's Swindler nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Soul Swindler
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Concession Stand
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul Swindler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Deadbeat Attendant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot2.DiceRolled = d6: 2
+? Stack = Concession Stand
+? Bot1.Battlefield.Soul Swindler.Keywords = (absent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Concession Stand; Food Token
+Bot1.Battlefield.Soul Swindler.Keywords = (absent)
