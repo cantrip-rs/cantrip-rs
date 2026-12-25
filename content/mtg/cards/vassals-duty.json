@@ -1,0 +1,6 @@
+{
+  "name": "Vassal's Duty",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "{1}: The next 1 damage that would be dealt to target legendary creature you control this turn is dealt to you instead."
+}
