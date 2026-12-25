@@ -1,0 +1,54 @@
+# Thassa, Deep-Dwelling: "At the beginning of your end step, exile up to one other target creature you control, then return that card to
+# the battlefield under your control" (CR 513.1, 701.13, 400.7). Turn 1 Bot1 chooses no target ("up to one"). Turn 3 Bot2's Memnite is
+# refused as a target (one you do not control), then Bot1's Ornithopter is exiled and returns at the end step as a new object.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Thassa, Deep-Dwelling
+Ornithopter
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thassa, Deep-Dwelling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Exile.Count = 0
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Ornithopter.SummoningSick = true
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,83 @@
+# Thassa, Deep-Dwelling at devotion five (Thassa 1 + Coralhelm Commander 2 + Coralhelm Commander 2) is a creature on turn 5. On turn 7
+# Bot1 pays {3}{U} with Island, Island#2, Mox Sapphire and Mox Ruby (exactly four mana): the ability is refused for Thassa herself
+# ("another target creature"), then taps Bot1's own Ornithopter ("another" is any other creature, your own included). Turn 5 Thassa's
+# end-step trigger chooses no target.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Thassa, Deep-Dwelling
+Coralhelm Commander
+Mox Ruby
+Ornithopter
+Island
+Coralhelm Commander
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thassa, Deep-Dwelling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Coralhelm Commander.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Coralhelm Commander.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Thassa, Deep-Dwelling.Activate(Bot1.Battlefield.Thassa, Deep-Dwelling)
+Bot1.Battlefield.Thassa, Deep-Dwelling.Activate(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = true
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Thassa, Deep-Dwelling.Types = Enchantment; Creature

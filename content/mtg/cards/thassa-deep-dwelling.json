@@ -1,0 +1,11 @@
+{
+  "name": "Thassa, Deep-Dwelling",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Enchantment Creature — God",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "Indestructible\nAs long as your devotion to blue is less than five, Thassa isn't a creature.\nAt the beginning of your end step, exile up to one other target creature you control, then return that card to the battlefield under your control.\n{3}{U}: Tap another target creature.",
+  "keywords": [
+    "Indestructible"
+  ]
+}
