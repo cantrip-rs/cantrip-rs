@@ -1,0 +1,38 @@
+# Animal Magnetism in a three-player game: Bot1 picks Bot3 as it resolves, and Bot3 chooses Hill Giant over Craw Wurm.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Animal Magnetism
+Island x4
+Swamp
+Craw Wurm
+Hill Giant
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Animal Magnetism.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Bot1.Library.Hill Giant)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mana Crypt; Hill Giant
+Bot1.Graveyard = Animal Magnetism; Shock; Craw Wurm; Black Lotus
+Bot1.Library.Count = 0

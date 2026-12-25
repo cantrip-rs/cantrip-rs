@@ -1,0 +1,32 @@
+# Animal Magnetism reveals five cards with no creature card among them: nobody chooses, nothing enters the battlefield,
+# and all five go to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Animal Magnetism
+Island x4
+Lightning Bolt
+Counterspell
+Shock
+Island
+Dark Ritual
+Hill Giant
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Animal Magnetism.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mana Crypt
+Bot1.Graveyard = Animal Magnetism; Dark Ritual; Island; Shock; Counterspell; Lightning Bolt; Black Lotus
+Bot1.Library = Hill Giant
