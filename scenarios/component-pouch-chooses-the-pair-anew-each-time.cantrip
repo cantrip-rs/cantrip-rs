@@ -1,0 +1,74 @@
+# The pair is chosen anew each time, whatever was chosen before: the eight pairs besides {U}{G} and {W}{B}, two after each of
+# four rolls of 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Component Pouch
+Mountain
+Ornithopter
+Grizzly Bears
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Dice]
+20; 20; 20; 20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Component Pouch.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Component Pouch.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Battlefield.Component Pouch.Activate(Ability: Remove a component counter)
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Component Pouch.Activate(Ability: Remove a component counter)
+Bot1.Modes(Add {W}{U})
+? Bot1.Mana = {W}{U}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Component Pouch.Activate(Ability: Remove a component counter)
+Bot1.Modes(Add {U}{B})
+? Bot1.Mana = {U}{B}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Component Pouch.Activate(Ability: Remove a component counter)
+Bot1.Modes(Add {W}{R})
+? Bot1.Mana = {W}{R}
+[T11 Bot1.Main1]
+Bot1.Battlefield.Component Pouch.Activate(Ability: Remove a component counter)
+Bot1.Modes(Add {W}{G})
+? Bot1.Mana = {W}{G}
+[T13 Bot1.Main1]
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+[T15 Bot1.Main1]
+Bot1.Battlefield.Component Pouch.Activate(Ability: Remove a component counter)
+Bot1.Modes(Add {U}{R})
+? Bot1.Mana = {U}{R}
+[T17 Bot1.Main1]
+Bot1.Battlefield.Component Pouch.Activate(Ability: Remove a component counter)
+Bot1.Modes(Add {B}{R})
+? Bot1.Mana = {B}{R}
+[T19 Bot1.Main1]
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+[T21 Bot1.Main1]
+Bot1.Battlefield.Component Pouch.Activate(Ability: Remove a component counter)
+Bot1.Modes(Add {B}{G})
+? Bot1.Mana = {B}{G}
+[T23 Bot1.Main1]
+Bot1.Battlefield.Component Pouch.Activate(Ability: Remove a component counter)
+Bot1.Modes(Add {R}{G})
+? Bot1.Mana = {R}{G}
+
+[Expect]
+Bot1.Battlefield.Component Pouch.Counters.Component = (absent)
+Bot1.Mana = {R}{G}

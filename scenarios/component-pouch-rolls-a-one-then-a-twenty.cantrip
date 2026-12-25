@@ -1,0 +1,38 @@
+# The table's ends: 1 puts one component counter on it, and 20 on Bot1's next turn two more.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Component Pouch
+Mountain
+Ornithopter
+Grizzly Bears
+Plains
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Component Pouch.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Component Pouch.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Battlefield.Component Pouch.Activate(Ability: Remove a component counter)
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Component Pouch.Counters.Component = 1
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+
+[Expect]
+Bot1.DiceRolled = d20: 1; d20: 20
+Bot1.Battlefield.Component Pouch.Counters.Component = 3
