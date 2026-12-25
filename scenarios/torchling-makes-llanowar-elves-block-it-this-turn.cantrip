@@ -1,0 +1,55 @@
+# Torchling ({3}{R}{R}, 3/3, cast on turn 3 with Black Lotus's red and two Mountains) has its ability "{R}: Target creature blocks this
+# creature this turn if able" used on turn 5 against Bot2's Llanowar Elves. Bot2 may not decline the block (refused with
+# `! Bot2.Block(Count: 0)`), so the Elves block Torchling and die; Torchling survives, tapped by the attack, and Bot2 takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Torchling
+Mountain x17
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Torchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Torchling.Activate(Ability: blocks this creature this turn; Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Torchling > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Llanowar Elves > Torchling)
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Torchling.Tapped = true

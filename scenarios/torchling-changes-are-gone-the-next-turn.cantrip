@@ -1,0 +1,41 @@
+# On turn 3 Torchling (3/3) gets +1/-1 and then -1/+1 twice, which makes it 2/4 until end of turn. On turn 4 it is a 3/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Torchling
+Mountain
+Mountain
+Mox Ruby
+Mox Ruby
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Torchling.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Torchling.Activate(Ability: +1/-1)
+Bot1.Battlefield.Torchling.Activate(Ability: -1/+1)
+Bot1.Battlefield.Torchling.Activate(Ability: -1/+1)
+
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Torchling.Power = 2
+? Bot1.Battlefield.Torchling.Toughness = 4
+
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Torchling.Power = 3
+Bot1.Battlefield.Torchling.Toughness = 3
