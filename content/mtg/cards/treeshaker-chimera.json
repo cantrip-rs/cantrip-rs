@@ -1,0 +1,8 @@
+{
+  "name": "Treeshaker Chimera",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Chimera",
+  "power": 8,
+  "toughness": 5,
+  "oracleText": "All creatures able to block this creature do so.\nWhen this creature dies, draw three cards."
+}
