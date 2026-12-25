@@ -1,0 +1,54 @@
+# Spirit en-Kor flies (CR 702.9b): Bot2's Yoked Ox may block Memnite, but not the Spirit, whose 2 damage is dealt to
+# Bot2.
+
+[Bot1 Deck]
+Mox Pearl x4
+Spirit en-Kor
+Memnite
+Island x25
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spirit en-Kor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spirit en-Kor > Bot2; Memnite > Bot2)
+! Bot2.Block(Yoked Ox > Spirit en-Kor)
+Bot2.Block(Yoked Ox > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Yoked Ox.Damage = 1
