@@ -1,0 +1,54 @@
+# Cait Sith, Fortune Teller: at the beginning of combat on turn 5, scry 1 keeps the Lightning Bolt on top (CR 701.22), so the Bolt is
+# exiled and may be played this turn. Its mana value is 1, so the reflexive ability gives Cait Sith (the only creature Bot1
+# controls, so the target) +1/+0: 4 power in the second main phase, where Bot1 casts the Bolt from exile at Bot2 (3 damage).
+# The Library is 20 cards: 30 minus the hand, the two draws and the exiled card.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Cait Sith, Fortune Teller
+Mountain
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Cait Sith, Fortune Teller.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | )
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Cait Sith, Fortune Teller.Power = 4
+Bot1.Library.Count = 20

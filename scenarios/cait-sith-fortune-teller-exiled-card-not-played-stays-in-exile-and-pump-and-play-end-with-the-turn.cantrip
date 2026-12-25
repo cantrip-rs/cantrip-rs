@@ -1,0 +1,53 @@
+# Cait Sith, Fortune Teller: on turn 5 the scry keeps the Lightning Bolt on top, the Bolt is exiled and Cait Sith gets +1/+0 (mana value 1),
+# but Bot1 does not play the Bolt that turn. On turn 7 the Bolt is still in exile, the +1/+0 has worn off (CR 611.2a, 514.2: the
+# "until end of turn" effect ends at the cleanup step), and the Bolt can no longer be cast from exile: "this turn" has ended.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Cait Sith, Fortune Teller
+Mountain
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Cait Sith, Fortune Teller.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | )
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Exile = Lightning Bolt
+Bot1.Battlefield.Cait Sith, Fortune Teller.Power = 3
