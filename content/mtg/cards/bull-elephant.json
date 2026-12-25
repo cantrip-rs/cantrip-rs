@@ -1,0 +1,8 @@
+{
+  "name": "Bull Elephant",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elephant",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, sacrifice it unless you return two Forests you control to their owner's hand."
+}

@@ -1,0 +1,29 @@
+# "Unless you return two Forests": Bot1 declines with two Forests in play, keeps them and sacrifices the Elephant (CR 118.12a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Bull Elephant
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bull Elephant.Cast
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Graveyard = Bull Elephant; Black Lotus
+? Bot1.Battlefield = Forest; Forest; Mox Emerald
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Mox Emerald

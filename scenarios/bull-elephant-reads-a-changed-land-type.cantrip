@@ -1,0 +1,36 @@
+# Magical Hack changes "Forests" to "Mountains" in the Elephant's text while it is a spell, and the permanent keeps the change (CR 612.1,
+# 400.7a): Bot1's two Mountains pay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Bull Elephant
+Magical Hack
+Mountain
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bull Elephant.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bull Elephant)
+Bot1.Modes(Forest)
+Bot1.Modes(Mountain)
+Bot1.PayCost
+Bot1.Choose(Bot1.Battlefield.Mountain#1; Bot1.Battlefield.Mountain#2)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Bull Elephant; Mox Emerald; Mox Sapphire
