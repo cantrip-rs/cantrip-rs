@@ -1,0 +1,6 @@
+{
+  "name": "Krovikan Whispers",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nCumulative upkeep {U} or {B} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nYou control enchanted creature.\nWhen this Aura is put into a graveyard from the battlefield, you lose 2 life for each age counter on it."
+}

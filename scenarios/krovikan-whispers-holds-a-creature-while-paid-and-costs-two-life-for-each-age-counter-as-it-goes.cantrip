@@ -1,0 +1,51 @@
+# Krovikan Whispers: "You control enchanted creature" (CR 613.1b) while Bot1 pays {U} or {B} for each age counter (CR 702.24a):
+# {B}, then not {B}{R}. Sacrificed with two age counters, it is put into a graveyard, so Bot1 loses 4 life (CR 608.2h) and Bot2
+# has its creature back.
+
+[Bot1 Deck]
+Krovikan Whispers
+Gleemox x4
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Krovikan Whispers.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Krovikan Whispers; Gleemox; Gleemox; Gleemox; Gleemox
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.PayCost
+? Bot1.Battlefield.Krovikan Whispers.Counters.Age = 1
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.PayCost
+Bot1.Decline
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Graveyard = Krovikan Whispers
+Bot2.Battlefield = Memnite
