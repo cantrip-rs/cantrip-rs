@@ -1,0 +1,38 @@
+# Curse of the Nightly Hunt is an Aura that enchants a player (CR 303.4): Bot1 holds it while Bot2's Elvish Mystic is on the battlefield.
+# Casting it onto that creature is refused, so the Aura goes on Bot2 on turn 3 instead, with all three mana sources paying.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Curse of the Nightly Hunt
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Curse of the Nightly Hunt.Cast(Elvish Mystic)
+Bot1.Hand.Curse of the Nightly Hunt.Cast(Bot2)
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 4
+Bot2.Life = 20

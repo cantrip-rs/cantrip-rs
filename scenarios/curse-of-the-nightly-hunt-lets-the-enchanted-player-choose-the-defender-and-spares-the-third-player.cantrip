@@ -1,0 +1,57 @@
+# Curse of the Nightly Hunt on Bot2 (CR 303.4, 508.1d): Bot2's Elvish Mystic must attack, but Bot2 still chooses what it attacks,
+# so Bot2 sends it at Bot3 (Bot3 goes to 19, Bot1 stays at 20). Three players take turns in the order 1, 2, 3, 1, 2, 3, so Bot2's
+# turn is turn 5. Bot3's own Elvish Mystic is controlled by a player who is not enchanted, so it has no attack requirement: on turn 6
+# Bot3 may declare no attackers, and nobody loses more life.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Curse of the Nightly Hunt
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x19
+
+[Bot3 Deck]
+Forest
+Elvish Mystic
+Forest x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of the Nightly Hunt.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Battlefield.Forest.Activate
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+[T5 Bot2.Main1]
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Elvish Mystic > Bot3)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot3.DeclareAttackers]
+Bot3.Attack()
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot3.Life = 19
