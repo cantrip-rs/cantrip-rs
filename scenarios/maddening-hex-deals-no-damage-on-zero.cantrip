@@ -1,0 +1,37 @@
+# Bot2 casts Mox Jet and Bot1's d6 shows 1. Xenosquirrels makes it 0: no damage is dealt.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Xenosquirrels
+Maddening Hex
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Island x14
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Maddening Hex.Cast(Bot2)
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot1.Modes(to make it 0)
+
+[Bot2.Main2]
+
+[Expect]
+Bot1.DiceRolled = d6: 0 (natural 1)
+Bot2.Life = 20

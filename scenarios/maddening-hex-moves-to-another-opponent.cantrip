@@ -1,0 +1,50 @@
+# Three players. Bot2's Mox Jet costs it 4, and the Aura moves to Bot3, the only other opponent of Bot1. Bot2's next spell is no
+# longer an enchanted player's; Bot3's is, for 2, and the Aura goes back.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Maddening Hex
+Memnite
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Island x12
+
+[Bot3 Deck]
+Mox Pearl
+Island x12
+
+[Dice]
+4; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Maddening Hex.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Maddening Hex.Cast(Bot2)
+? Bot1.Mana = {U}{U}
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[Bot2.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Maddening Hex.AttachedTo = Bot3
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+[Bot3.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot3.Life = 18
+Bot1.Battlefield.Maddening Hex.AttachedTo = Bot2
