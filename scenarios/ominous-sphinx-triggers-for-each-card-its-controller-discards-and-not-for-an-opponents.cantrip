@@ -1,0 +1,89 @@
+# Ominous Sphinx (4/4 flying): "Whenever you cycle or discard a card, target creature an opponent controls gets -2/-0 until end of
+# turn." Bot2's Careful Study discards two of Bot2's cards: no trigger. Bot1's discards two of Bot1's: two triggers (CR 603.2c), one
+# aimed at each of Bot2's Memnites, which are -1/1 until turn 4. The Sphinx then attacks and no Memnite can block it (CR 702.9b).
+
+[Bot1 Deck]
+Gleemox x5
+Ominous Sphinx
+Careful Study
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Careful Study
+Memnite x2
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Ominous Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island#1; Island#2)
+? Bot2.Graveyard.Count = 3
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite#1.Power = 1
+? Bot2.Battlefield.Memnite#1.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Careful Study.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1; Island#2)
+! Bot1.Target(Bot1.Battlefield.Ominous Sphinx)
+Bot1.Target(Bot2.Battlefield.Memnite#1)
+Bot1.Target(Bot2.Battlefield.Memnite#2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite#1.Power = -1
+? Bot2.Battlefield.Memnite#1.Toughness = 1
+? Bot2.Battlefield.Memnite#2.Power = -1
+? Bot2.Battlefield.Memnite#2.Toughness = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ominous Sphinx > Bot2)
+! Bot2.Block(Memnite#1 > Ominous Sphinx)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite#1.Power = 1
+? Bot2.Battlefield.Memnite#1.Toughness = 1
+
+[Expect]
+Turn = 4
+Bot2.Life = 16
+Bot2.Battlefield.Memnite#2.Power = 1
