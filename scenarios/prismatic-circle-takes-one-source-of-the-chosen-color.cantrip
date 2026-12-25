@@ -1,0 +1,53 @@
+# Two blue creatures attack Bot1, who may choose one source of the chosen color, blue, not both (CR 609.7a): the damage from
+# Flying Men is prevented, and that from Merfolk of the Pearl Trident is dealt.
+
+[Bot1 Deck]
+Prismatic Circle
+Gleemox x3
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Flying Men
+Merfolk of the Pearl Trident
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Prismatic Circle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Flying Men.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Flying Men; Merfolk of the Pearl Trident)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Prismatic Circle.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Flying Men; Merfolk of the Pearl Trident)
+Bot1.Choose(Flying Men)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Prevented = 1 Flying Men > Bot1 by Prismatic Circle

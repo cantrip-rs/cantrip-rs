@@ -1,0 +1,6 @@
+{
+  "name": "Prismatic Circle",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nAs this enchantment enters, choose a color.\n{1}: The next time a source of your choice of the chosen color would deal damage to you this turn, prevent that damage."
+}

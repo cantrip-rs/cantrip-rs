@@ -1,0 +1,63 @@
+# Prismatic Circle with blue chosen: Bot1 picks the blue Psionic Blast on the stack, not the red Raging Goblin, and its 4 damage
+# to Bot1 is prevented; the 2 it deals to Bot2 is not. One mana pays its cumulative upkeep on T3.
+
+[Bot1 Deck]
+Prismatic Circle
+Gleemox x3
+Island x3
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Raging Goblin
+Psionic Blast
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Prismatic Circle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Psionic Blast.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Prismatic Circle.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Raging Goblin)
+Bot1.Choose(Stack.Psionic Blast)
+Bot2.Pass
+Bot1.Pass
+? Prevented = 4 Psionic Blast > Bot1 by Prismatic Circle
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+? Bot1.Battlefield.Prismatic Circle.Counters.Age = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Prismatic Circle.Tapped = false
