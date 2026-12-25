@@ -1,0 +1,35 @@
+# Aether Adept alone on the battlefield: its only creature is itself, so its trigger has one legal target and it is chosen for
+# Bot1 (CR 603.3d, 115.1). The Adept goes back to Bot1's hand; no Target line is asked (a sole target is not a choice).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Island
+Aether Adept
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aether Adept.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Aether Adept.Power = 2
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Count = 0

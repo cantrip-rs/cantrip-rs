@@ -1,0 +1,58 @@
+# Aether Adept {1}{U}{U} (Mox Sapphire, Mox Pearl and Islands): "When this creature enters, return target creature to its owner's
+# hand" (CR 603.2, 115.1). Bot1 casts its own Ornithopter on turn 1 (two moxen pay {2}); Bot2 casts one on turn 4. On turn 5 the
+# Adept's trigger returns Bot2's Ornithopter to Bot2's hand. Bot1's Island is not a creature and is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Island
+Ornithopter
+Aether Adept
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aether Adept.Cast
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Island#2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+
+[Expect]
+Bot2.Hand.Ornithopter.Power = 0
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Aether Adept.Power = 2
