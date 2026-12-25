@@ -1,0 +1,56 @@
+# Song of Serenity: "Creatures that are enchanted can't attack or block." (CR 508.1c, 509.1b, 303.4b). Bot1 casts Grizzly Bears on turn 1,
+# and on turn 3 Rancor on the Bears and Savannah Lions. On turn 5 Bot1 casts Song of Serenity: the enchanted Bears may not attack
+# (the refusal), while the Lions, which is not enchanted, attacks for 2 and Bot2 goes to 18.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Plains
+Song of Serenity
+Grizzly Bears
+Rancor
+Savannah Lions
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Song of Serenity.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Attack(Savannah Lions > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Types = Creature
+Bot1.Battlefield.Rancor.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Song of Serenity.Types = Enchantment
