@@ -1,0 +1,47 @@
+# Ob Nixilis counts life paid as life lost (CR 119.4). Bot2 pays 1 life for Polluted Delta on turn 2: the Mountain on top of
+# Bot1's library is exiled, and "until your next end step" reaches Bot1's turn 3, where it is played as the land for the turn.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Ob Nixilis, Captive Kingpin
+Forest
+Forest
+Forest
+Forest
+Mountain
+Island x25
+
+[Bot2 Deck]
+Polluted Delta
+Plains x26
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Ob Nixilis, Captive Kingpin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Polluted Delta.Play
+Bot2.Battlefield.Polluted Delta.Activate
+? Bot2.Life = 19
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Exile = Mountain
+? Bot1.Battlefield.Ob Nixilis, Captive Kingpin.Power = 5
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Exile.Mountain.Play
+
+[Expect]
+Bot1.Battlefield = Gleemox; Mountain; Ob Nixilis, Captive Kingpin
+Bot1.Hand = Forest; Forest; Forest; Forest; Island
+Bot2.Life = 19
+Exile =

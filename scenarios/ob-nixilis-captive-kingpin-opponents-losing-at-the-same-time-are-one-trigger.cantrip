@@ -1,0 +1,70 @@
+# Three players. "One or more opponents each lose exactly 1 life" (CR 603.2c): on turn 4 Memnites deal 1 combat damage to Bot2
+# and 1 to Bot3 at the same time, one trigger. On turn 7 Bot2 loses 1 and Bot3 loses 2 at the same time: one trigger still, for
+# Bot2's loss. On turn 10 each loses 2: none. Ob Nixilis has two counters at the end and two Islands were exiled.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Ob Nixilis, Captive Kingpin
+Memnite
+Memnite
+Memnite
+Memnite
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Bot3 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Ob Nixilis, Captive Kingpin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot3)
+[T4 Bot1.CombatDamage]
+? Bot2.Life = 19
+? Bot3.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot3; Memnite#3 > Bot3)
+[T7 Bot1.CombatDamage]
+? Bot2.Life = 18
+? Bot3.Life = 17
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2; Memnite#3 > Bot3; Memnite#4 > Bot3)
+[T10 Bot1.CombatDamage]
+? Stack.Count = 0
+[T10 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 15
+Bot1.Battlefield.Ob Nixilis, Captive Kingpin.Counters.PlusOnePlusOne = 2
+Exile = Island; Island
