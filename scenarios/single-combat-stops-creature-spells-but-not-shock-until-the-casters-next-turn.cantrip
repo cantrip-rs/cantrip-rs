@@ -1,0 +1,93 @@
+# Single Combat (CR 611.2a): Bot1 casts it on turn 4, so no player can cast a creature or planeswalker spell until the
+# end of Bot1's next turn (turn 7). On turn 5 Bot2 cannot cast Ornithopter, but Shock is no creature, so it still hits
+# Bot1 for two. On turn 6 Bot3 cannot cast Memnite, and on turn 7 Bot1 itself cannot cast Phyrexian Walker. On turn 8
+# the effect is over: Bot2 casts Ornithopter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Plains
+Single Combat
+Memnite
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Shock
+Mountain
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Single Combat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+! Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+? Turn = 5
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+! Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Hand.Phyrexian Walker.Cast
+? Turn = 7
+[T8 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Turn = 8
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 8
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Life = 18
+Bot2.Life = 20

@@ -1,0 +1,67 @@
+# Single Combat (CR 701.21a, 101.4): Bot1 has one creature, so it keeps it without a question. Bot2 and Bot3 each have two creatures,
+# choose one in turn order, and sacrifice the other. Bot2 keeps Ornithopter, Bot3 keeps Memnite. Nobody loses life.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Plains
+Single Combat
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Single Combat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Ornithopter)
+Bot3.Choose(Memnite)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Memnite
+Bot3.Battlefield = Memnite
+Bot3.Graveyard = Ornithopter
+Bot2.Life = 20
+Bot3.Life = 20
