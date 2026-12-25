@@ -1,0 +1,53 @@
+# March of Swirling Mist exiling no card ("you may"): X = 1 costs {1}{U} in full, and Counterspell stays in hand. "Up to
+# X" may be none (CR 601.2c): the first March takes no target and phases out nothing. The second, on turn 5, takes one
+# creature.
+
+[Bot1 Deck]
+Gleemox x2
+Memnite
+Ornithopter
+March of Swirling Mist x2
+Counterspell
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.March of Swirling Mist.Cast(X: 1)
+Bot1.Choose()
+Bot1.Target()
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.PhasedOut.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.March of Swirling Mist.Cast(X: 1)
+Bot1.Choose()
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile.Count = 0
+Bot1.PhasedOut = Ornithopter
+Bot1.Hand = Island; Island; Counterspell
