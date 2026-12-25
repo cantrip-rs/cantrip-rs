@@ -1,0 +1,38 @@
+# "When this creature dies, open an Attraction" (CR 700.4, 701.51b): Bot2's Shock kills the Pass Holder, and Bot1 opens the
+# top card of its Attraction deck (Kiddie Coaster) onto the battlefield. The Pass Holder is in Bot1's graveyard.
+
+[Bot1 Deck]
+"Lifetime" Pass Holder
+Swamp x20
+Kiddie Coaster
+Swinging Ship
+Concession Stand
+
+[Bot2 Deck]
+Shock
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand."Lifetime" Pass Holder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield."Lifetime" Pass Holder)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T2 Bot2.End]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Swamp; Kiddie Coaster
+Bot1.Graveyard = "Lifetime" Pass Holder

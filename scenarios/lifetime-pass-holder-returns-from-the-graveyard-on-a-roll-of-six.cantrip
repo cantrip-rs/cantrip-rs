@@ -1,0 +1,44 @@
+# "Whenever you roll to visit your Attractions, if you roll a 6, you may return this card from your graveyard to the
+# battlefield." (CR 701.52a, 113.6k): Bot1 opens Kiddie Coaster (by Shock killing the Pass Holder, see the sibling scenario),
+# then rolls a 6 at its main phase. Bot1 accepts the may, and the Pass Holder returns to the battlefield tapped.
+
+[Bot1 Deck]
+"Lifetime" Pass Holder
+Swamp x20
+Kiddie Coaster
+Swinging Ship
+Concession Stand
+
+[Bot2 Deck]
+Shock
+Mountain x20
+
+[Dice]
+6
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand."Lifetime" Pass Holder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield."Lifetime" Pass Holder)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Accept
+? Bot1.DiceRolled = d6: 6
+? Bot1.Battlefield."Lifetime" Pass Holder.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Swamp; Kiddie Coaster; "Lifetime" Pass Holder
