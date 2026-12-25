@@ -2,6 +2,8 @@
 
 use cantrip_api::*;
 
+use crate::{effects, players};
+
 /// What a permanent that may enter as a copy asks (CR 707.2): yes, and what it copies is chosen next. Spark Double asks it
 /// through `enter_as_copy_of_one_of` too.
 pub const COPY_AS_ENTERS: Question =
@@ -564,6 +566,27 @@ pub fn copy_that_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     let Some(spell) = item.subject.object() else { return Ok(()) };
     g.copy_spell(spell, item.controller, false)?;
     Ok(())
+}
+
+/// What `each_may_copy_the_spell` asks each player.
+const COPY_THAT_SPELL: Question =
+    Question::new("CopySpell", "copy that spell?", "You may choose new targets for the copy you control", "Copy it", "Don't copy");
+
+/// "Each [of `who`] may copy that spell and may choose new targets for the copy they control" (CR 707.10, 707.10c, 101.4): in turn order
+/// from the active player, each decides, and the copy is put onto the stack with its targets before the next player decides
+/// (rulings on both cards), so the last copy resolves first. How many copied it. A spell that has left the stack, countered say, is
+/// copied as it last was (CR 608.2h). Curse of Echoes (each other player) and Tempt with Mayhem (each opponent) print it.
+pub fn each_may_copy_the_spell(g: &mut dyn Game, source: ObjectId, spell: ObjectId, who: impl Fn(&dyn Game, PlayerId) -> bool) -> Result<u32, Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().filter(|&p| who(g, p)).collect();
+    let mut copied = 0;
+    players::each_in_turn(g, &players, |g, player| {
+        if effects::ask_may(g, player, source, Purpose::Ask(&COPY_THAT_SPELL))? {
+            g.copy_spell(spell, player, true)?;
+            copied += 1;
+        }
+        Ok(())
+    })?;
+    Ok(copied)
 }
 
 /// The delayed ability of "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets

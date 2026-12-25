@@ -1,9 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, players, targets};
+use cantrip_mechanics::{copy, targets};
 use cantrip_oracle as oracle;
-
-/// "Each opponent may copy that spell and may choose new targets for the copy they control."
-const OFFER: Question = Question::new("CopySpell", "copy that spell?", "You may choose new targets for the copy you control", "Copy it", "Don't copy");
 
 /// "Choose target instant or sorcery spell. Each opponent may copy that spell and may choose new targets for the copy they
 /// control. You copy that spell once plus an additional time for each opponent who copied the spell this way. You may choose new
@@ -14,16 +11,8 @@ const OFFER: Question = Question::new("CopySpell", "copy that spell?", "You may 
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = targets::object(g, item, 0) else { return Ok(()) };
     let you = item.controller;
-    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| g.state().opponents(you).any(|o| o == p)).collect();
-    let mut accepted = 0;
-    players::each_in_turn(g, &opponents, |g, opponent| {
-        if effects::ask_may(g, opponent, item.object, Purpose::Ask(&OFFER))? {
-            g.copy_spell(spell, opponent, true)?;
-            accepted += 1;
-        }
-        Ok(())
-    })?;
-    for _ in 0..=accepted {
+    let copied = copy::each_may_copy_the_spell(g, item.object, spell, |g, p| g.state().opponents(you).any(|o| o == p))?;
+    for _ in 0..=copied {
         g.copy_spell(spell, you, true)?;
     }
     Ok(())
