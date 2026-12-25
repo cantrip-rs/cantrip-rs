@@ -1,0 +1,42 @@
+# Primal Forcemage triggers for "another creature you control": it enters 2/2. Memnite is 4/4 and the Forcemage stays 2/2; on turn 2
+# Memnite is 1/1 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Primal Forcemage
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primal Forcemage.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Primal Forcemage.Power = 2
+? Bot1.Battlefield.Primal Forcemage.Toughness = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Primal Forcemage.Power = 2
+? Bot1.Battlefield.Primal Forcemage.Toughness = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
