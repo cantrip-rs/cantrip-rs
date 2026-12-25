@@ -1,0 +1,10 @@
+{
+  "name": "Storybook Ride",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    2,
+    5,
+    6
+  ],
+  "oracleText": "Visit — Exile the top X cards of your library, where X is the number of Attractions you've visited this turn (including this one). You may play those cards this turn. At the beginning of the next end step, if any of those cards remain exiled, put them on the bottom of your library in any order."
+}

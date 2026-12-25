@@ -1,0 +1,55 @@
+# X is the number of Attractions Bot1 has visited this turn, this one included (CR 701.52a). Bot1 opens Kiddie Coaster on turn 1 and
+# Storybook Ride on turn 3, after that turn's roll. On turn 5 a roll of 2 visits both, so X is 2: the Forest and the Swamp are
+# exiled, and the Island below them stays. Neither is played, and at the next end step Bot1 puts them on the bottom of its library
+# in the order it chooses, the Swamp above the Forest (CR 401.4).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Deadbeat Attendant
+Mountain x3
+Plains
+Plains
+Forest
+Swamp
+Island
+Kiddie Coaster
+Storybook Ride
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T5 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1; d6: 2
+Bot1.Triggers(Storybook Ride; Kiddie Coaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Forest; Swamp
+? Bot1.Library = Island
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp; Forest)
+
+[Expect]
+Exile.Count = 0
+Bot1.Library = Island; Swamp; Forest
+Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Deadbeat Attendant; Kiddie Coaster; Storybook Ride
