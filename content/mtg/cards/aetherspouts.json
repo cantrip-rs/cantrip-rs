@@ -1,0 +1,6 @@
+{
+  "name": "Aetherspouts",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant",
+  "oracleText": "For each attacking creature, its owner puts it on their choice of the top or bottom of their library."
+}
