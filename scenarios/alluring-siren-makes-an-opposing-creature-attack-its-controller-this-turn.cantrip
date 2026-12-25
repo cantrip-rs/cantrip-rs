@@ -1,0 +1,47 @@
+# Alluring Siren's {T} ability (CR 508.1d): on turn 4, in Bot2's upkeep, Bot1 taps the Siren (cast on turn 1 off Island and Mox
+# Sapphire, so it has no summoning sickness by then) and targets Bot2's Grizzly Bears. The Bears must attack Bot1 this turn if able:
+# declaring no attackers is refused, and the Bears attack Bot1 for 2 (Bot1 has no untapped creature to block with).
+[Bot1 Deck]
+Mox Sapphire
+Island
+Alluring Siren
+Island x30
+
+[Bot2 Deck]
+Mox Jet
+Grizzly Bears
+Forest x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Alluring Siren.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Alluring Siren.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.MustAttack = Bot1
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Grizzly Bears > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Alluring Siren.Tapped = true
