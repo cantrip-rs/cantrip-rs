@@ -1,0 +1,6 @@
+{
+  "name": "Font of Mythos",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of each player's draw step, that player draws two additional cards."
+}
