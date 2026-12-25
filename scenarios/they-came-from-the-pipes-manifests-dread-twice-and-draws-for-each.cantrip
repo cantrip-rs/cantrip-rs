@@ -1,0 +1,63 @@
+# They Came from the Pipes ({4}{U}): two manifest dreads, one after the other, and a card for each face-down creature that enters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+They Came from the Pipes
+Island x3
+Shock
+Lightning Bolt
+Grizzly Bears
+Llanowar Elves
+Swamp
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Soul Summons
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.They Came from the Pipes.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Shock | Lightning Bolt)
+Bot1.Arrange(Llanowar Elves | Grizzly Bears)
+Bot1.Triggers(They Came from the Pipes; They Came from the Pipes)
+? Bot1.Battlefield.#1.FaceDownName = Shock
+? Bot1.Battlefield.#2.FaceDownName = Llanowar Elves
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Plains
+? Bot1.Hand.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Soul Summons.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield..FaceDown = true
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Grizzly Bears; Lightning Bolt; Black Lotus
