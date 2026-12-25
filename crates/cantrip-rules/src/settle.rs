@@ -626,10 +626,12 @@ fn choose_trigger_targets(
     choose_trigger_targets_after(cx, trigger, specs, all_of_few, targets, of, first_spec, false, opponent)
 }
 
+/// `choose_trigger_targets`, whose slots come after others of the ability when `after_others` (its divided slot, the modes before
+/// this one): the filters read what those chose too (`Query::chosen_targets`), as a spell's do (CR 601.2c, 603.3d).
 #[allow(clippy::too_many_arguments)]
 fn choose_trigger_targets_after(
     cx: &mut Cx, trigger: &PendingTrigger, specs: &[TargetSpec], all_of_few: bool,
-    targets: &mut Vec<Target>, of: &mut Vec<u8>, first_spec: u8, after_divided: bool,
+    targets: &mut Vec<Target>, of: &mut Vec<u8>, first_spec: u8, after_others: bool,
     opponent: &mut Option<PlayerId>,
 ) -> R<bool> {
     // Asked as the ability it is (CR 607.5): one an effect gave its source reads only its own links.
@@ -655,7 +657,7 @@ fn choose_trigger_targets_after(
         let before = targets.len();
         'slot: loop {
             let counted = u32::from(trigger_counted(cx, trigger));
-            let earlier = if after_divided { &targets[..] } else if slots.len() > 1 { &targets[start..] } else { &[] };
+            let earlier = if after_others { &targets[..] } else if slots.len() > 1 { &targets[start..] } else { &[] };
             let candidates_for = |cx: &Cx, player: Option<PlayerId>| {
                 crate::targets::target_candidates_with_text(cx, &asker, spec, earlier, trigger.subject, trigger.data, player, text)
             };
@@ -887,7 +889,7 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         let mut first_spec = 0u8;
         for (n, mode) in modal.modes.iter().enumerate() {
             for _ in 0..modal.times(mask, n) {
-                if !choose_trigger_targets(cx, &trigger, mode.targets, true, &mut targets, &mut of, first_spec, &mut opponent)? {
+                if !choose_trigger_targets_after(cx, &trigger, mode.targets, true, &mut targets, &mut of, first_spec, true, &mut opponent)? {
                     return Ok(None);
                 }
                 first_spec += mode.targets.len() as u8;
