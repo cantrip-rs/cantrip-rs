@@ -1,0 +1,43 @@
+# Phyresis Outbreak {2}{B}: each opponent gets a poison counter, then each creature that opponent controls gets -1/-1 for each poison
+# counter it has. Bot2's Memnite, 1/1, dies; Bot1's own Memnite is not affected and stays 1/1.
+
+[Bot1 Deck]
+Swamp
+Memnite
+Mox Jet
+Phyresis Outbreak
+Swamp
+Swamp
+Swamp x24
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyresis Outbreak.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Poison = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Poison = 1
+Bot1.Battlefield.Memnite.Power = 1
