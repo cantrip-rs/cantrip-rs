@@ -1,0 +1,46 @@
+# Twinflame at Memnite and Ornithopter, and Bot2's Lightning Bolt kills the Memnite in response: the Memnite is no legal target and
+# isn't copied, the Ornithopter is (CR 608.2b). Bolt can't make the spell cheaper after the fact: {3}{R}{R} was paid.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Mox Ruby
+Mox Ruby
+Black Lotus
+Twinflame
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Twinflame.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Ornithopter; Ornithopter; Mox Ruby; Mox Ruby
+Bot1.Graveyard = Twinflame; Memnite; Black Lotus
