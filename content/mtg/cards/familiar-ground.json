@@ -1,0 +1,6 @@
+{
+  "name": "Familiar Ground",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Each creature you control can't be blocked by more than one creature."
+}

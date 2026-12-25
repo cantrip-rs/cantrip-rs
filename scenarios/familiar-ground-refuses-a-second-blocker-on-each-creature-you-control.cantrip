@@ -1,0 +1,51 @@
+# Familiar Ground: "Creatures you control can't be blocked by more than one creature" (CR 509.1b). Bot1 casts Grizzly Bears on turn 1
+# (Mox Emerald and Forest) and Familiar Ground on turn 3 (two Forests and Mox Emerald). On turn 3 Bot2's two Ornithopters may not both
+# block the Bears (the refusal); one may. That Ornithopter dies to the Bears' two damage and the Bears take none.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Forest
+Grizzly Bears
+Familiar Ground
+Lightning Bolt
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Familiar Ground.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Ornithopter#1 > Grizzly Bears; Ornithopter#2 > Grizzly Bears)
+Bot2.Block(Ornithopter#1 > Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Familiar Ground.Types = Enchantment

@@ -1,0 +1,52 @@
+# "Creatures you control can't be blocked by more than one creature." is Familiar Ground's rule about blocks, not an ability it gives its
+# controller's creatures (CR 509.1b, 611.3a): Bot1's Grizzly Bears, which Turn to Frog has stripped of abilities, still can't be blocked
+# by both of Bot2's creatures.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Forest
+Familiar Ground
+Black Lotus
+Grizzly Bears
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Mox Sapphire
+Turn to Frog
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Familiar Ground.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Ornithopter#1 > Grizzly Bears; Ornithopter#2 > Grizzly Bears)
+Bot2.Block(Ornithopter#1 > Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
