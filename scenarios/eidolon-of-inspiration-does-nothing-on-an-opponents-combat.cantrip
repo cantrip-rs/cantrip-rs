@@ -1,0 +1,43 @@
+# Eidolon of Inspiration's trigger is "on your turn": on Bot2's turn 2 combat it does not trigger, so Memnite stays 1/1 and Eidolon stays 2/2.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Mox Jet
+Eidolon of Inspiration
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eidolon of Inspiration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Step = BeginCombat
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Eidolon of Inspiration.Power = 2
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Eidolon of Inspiration.Power = 2

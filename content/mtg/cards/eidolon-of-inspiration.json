@@ -1,0 +1,8 @@
+{
+  "name": "Eidolon of Inspiration",
+  "manaCost": "{1}{W}{W}",
+  "type": "Enchantment Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of combat on your turn, target creature you control gets +2/+0 until end of turn."
+}

@@ -1,0 +1,46 @@
+# Eidolon of Inspiration (2/2 enchantment creature, {1}{W}{W}): "At the beginning of combat on your turn, target creature you control gets
+# +2/+0 until end of turn." Two creatures are legal, so Bot1 targets Memnite: Memnite (1/1) is 3/1 in combat.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Mox Jet
+Eidolon of Inspiration
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eidolon of Inspiration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Eidolon of Inspiration.Power = 2
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Eidolon of Inspiration.Power = 2
