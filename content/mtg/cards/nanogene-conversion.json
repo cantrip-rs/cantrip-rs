@@ -1,0 +1,6 @@
+{
+  "name": "Nanogene Conversion",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Choose target creature you control. Each other creature becomes a copy of that creature until end of turn, except it isn't legendary."
+}

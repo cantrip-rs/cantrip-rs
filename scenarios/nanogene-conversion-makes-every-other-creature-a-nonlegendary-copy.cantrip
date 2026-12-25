@@ -1,0 +1,49 @@
+# Nanogene Conversion: Ragavan is chosen, and each other creature, Bot2's too, becomes a copy of it that isn't legendary until end
+# of turn (CR 707.9b). Bot2's creature is no target. On turn 4 all is as before.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Ragavan, Nimble Pilferer
+Black Lotus x2
+Nanogene Conversion
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Llanowar Elves
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ragavan, Nimble Pilferer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Nanogene Conversion.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Nanogene Conversion.Cast(Bot1.Battlefield.Ragavan, Nimble Pilferer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Ragavan, Nimble Pilferer; Ragavan, Nimble Pilferer
+? Bot2.Battlefield = Ragavan, Nimble Pilferer; Ragavan, Nimble Pilferer
+? Bot2.Battlefield.Ragavan, Nimble Pilferer#1.Supertypes = (absent)
+? Bot1.Battlefield.Ragavan, Nimble Pilferer#2.Supertypes = Legendary
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Memnite; Ragavan, Nimble Pilferer
+Bot2.Battlefield = Ornithopter; Llanowar Elves
