@@ -1,0 +1,73 @@
+# Haktos the Unscarred (6/1): the die picks 3 as it enters (CR 614.12a), and it has protection from each mana value other than 3 (CR
+# 702.16a, 202.3). On turn 2 Lightning Bolt (mana value 1) can't target it. On turn 3 it attacks with no Attack line, as it attacks
+# each combat if able (CR 508.1d); Memnite (0) may not block it and Gray Ogre (3) may, but does not: Bot2 loses 6. On turn 4
+# Hill Giant (4) is cast, and on turn 5, attacking again, it may not block Haktos either; the Ogre does, and its damage kills Haktos.
+
+[Dice]
+2
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Haktos the Unscarred
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Gray Ogre
+Memnite
+Lightning Bolt
+Hill Giant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Haktos the Unscarred.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Haktos the Unscarred.ChosenNumber = 3
+? Bot1.Battlefield.Haktos the Unscarred.ProtectionFromManaValue = each mana value other than 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Haktos the Unscarred)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Gray Ogre.Cast
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Haktos the Unscarred)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Hill Giant > Haktos the Unscarred)
+Bot2.Block(Gray Ogre > Haktos the Unscarred)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Bot1.Graveyard = Haktos the Unscarred; Black Lotus
+Bot2.Graveyard = Gray Ogre
