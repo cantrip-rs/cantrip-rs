@@ -1,0 +1,63 @@
+# Guildsworn Prowler: "if it wasn't blocking" (CR 509.1g, 603.10a). Bot1 blocks Grizzly Bears with the Prowler and returns the
+# Bears to hand: the Prowler blocks nothing any more, yet stays a blocking creature. Bot1 kills it in the same step, and it
+# draws nothing: of the four cards in hand Unsummon and Lightning Bolt are cast and two Swamps are left.
+
+[Bot1 Deck]
+Mox Jet
+Guildsworn Prowler
+Mox Sapphire
+Mox Ruby
+Unsummon
+Lightning Bolt
+Swamp x17
+
+[Bot2 Deck]
+Mox Pearl
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Guildsworn Prowler.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Guildsworn Prowler > Grizzly Bears)
+? Bot1.Hand.Count = 3
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Guildsworn Prowler)
+Bot1.Pass
+Bot2.Pass
+? Turn = 4
+[T4 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Guildsworn Prowler = (absent)
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 15
