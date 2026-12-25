@@ -1,0 +1,48 @@
+# Curse of Stalked Prey (CR 303.4, 510.2): "Whenever a creature deals combat damage to enchanted player, put a +1/+1 counter on that
+# creature." Bot1 casts it on Bot2 on turn 1 (Mountain and Mox Emerald pay {1}{R}). On turn 6 Bot3 attacks Bot2 with Elvish Mystic,
+# which deals 1 combat damage to Bot2 and so gets a +1/+1 counter: it becomes a 2/2 and Bot2 ends at 19.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Curse of Stalked Prey
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest
+Elvish Mystic
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Curse of Stalked Prey.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Attack(Elvish Mystic > Bot2)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot3.Battlefield.Elvish Mystic.Power = 2
+Bot3.Battlefield.Elvish Mystic.Toughness = 2
+Bot1.Life = 20

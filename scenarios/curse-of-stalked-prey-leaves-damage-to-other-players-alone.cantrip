@@ -1,0 +1,47 @@
+# Curse of Stalked Prey (CR 303.4, 510.2): it triggers only on combat damage dealt to the enchanted player. Bot1 casts it on Bot2 on
+# turn 1. On turn 6 Bot3 attacks Bot1, which is the Curse's controller and not the enchanted player, with Elvish Mystic: Bot1 takes
+# 1 and ends at 19, but Elvish Mystic gets no counter and stays a 1/1. Bot2, the enchanted player, is untouched at 20.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Curse of Stalked Prey
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest
+Elvish Mystic
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Curse of Stalked Prey.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Attack(Elvish Mystic > Bot1)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot3.Battlefield.Elvish Mystic.Power = 1
