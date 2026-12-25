@@ -1,0 +1,37 @@
+# Amplify asks for "cards ... that share a creature type" (CR 702.38a), not for creature cards. Changeling Outcast and Nameless Inversion, a
+# Kindred Instant with changeling, are every creature type in the hand too (CR 702.73a), so both can be revealed. Tarfire, a Kindred Instant
+# that is a Goblin (CR 308.2), shares no type with a Zombie and is refused.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Zombie Brute
+Changeling Outcast
+Nameless Inversion
+Tarfire
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zombie Brute.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Tarfire)
+Bot1.Choose(Changeling Outcast; Nameless Inversion)
+
+[Expect]
+Turn = 1
+Bot1.Revealed = Changeling Outcast; Nameless Inversion
+Bot1.Hand = Changeling Outcast; Nameless Inversion; Tarfire
+Bot1.Battlefield.Zombie Brute.Power = 7
+Bot1.Battlefield.Zombie Brute.Toughness = 6
