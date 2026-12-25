@@ -1,0 +1,42 @@
+# Containment Construct: "you may play that card this turn." Faithless Looting discards a Lightning Bolt and a Plains on turn 1; the
+# Bolt's exile is accepted but not cast that turn. On turn 3, with red mana in the pool, the Bolt can no longer be cast from exile:
+# the permission ended with turn 1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Containment Construct
+Faithless Looting
+Lightning Bolt
+Mountain
+Plains
+Swamp x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Containment Construct.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Lightning Bolt; Plains)
+Bot1.Decline
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Exile = Lightning Bolt
+Bot2.Life = 20

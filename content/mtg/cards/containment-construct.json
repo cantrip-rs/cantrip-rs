@@ -1,0 +1,8 @@
+{
+  "name": "Containment Construct",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Construct",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you discard a card, you may exile that card from your graveyard. If you do, you may play that card this turn."
+}
