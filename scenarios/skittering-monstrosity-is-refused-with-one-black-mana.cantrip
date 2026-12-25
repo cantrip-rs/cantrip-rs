@@ -1,0 +1,39 @@
+# Skittering Monstrosity {3}{B}{B}: five mana on turn 3 (Mox Jet's black, Mox Pearl's white, Mox Sapphire's blue, Plains' white,
+# Forest's green) is enough in number but holds one black, not two, so the cast is refused and the Monstrosity stays in hand
+# (CR 601.2f).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Plains
+Skittering Monstrosity
+Forest
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Skittering Monstrosity.Cast(Cost: short)
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Hand.Skittering Monstrosity.Power = 5

@@ -1,0 +1,56 @@
+# Skittering Monstrosity {3}{B}{B} 5/5: "When you cast a creature spell, sacrifice this creature." Turn 3 Bot1 has five mana
+# from three Moxen and two Swamps, exactly {3}{B}{B}, and the pool empties. On turn 5 its own Llanowar Elves is a creature
+# spell cast: the Monstrosity is sacrificed before the Elves resolve (CR 603.2, 601.2i).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Swamp
+Skittering Monstrosity
+Forest
+Llanowar Elves
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skittering Monstrosity.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skittering Monstrosity.Power = 5
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast(Spend: G)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Skittering Monstrosity = (absent)
+
+[Expect]
+Bot1.Graveyard = Skittering Monstrosity
+Bot1.Battlefield.Llanowar Elves.Power = 1
