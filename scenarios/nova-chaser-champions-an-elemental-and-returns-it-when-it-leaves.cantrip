@@ -1,0 +1,69 @@
+# Nova Chaser ({3}{R}, 10/2) champions an Elemental (CR 702.72a): Memnite is no Elemental and is refused, the Chaser is not
+# "another" creature and is refused, and Bot1 exiles Flamekin Brawler. Bot2's Swords to Plowshares exiles the Chaser, and the
+# Brawler returns to the battlefield as a new object.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Memnite
+Flamekin Brawler
+Spark Elemental
+Nova Chaser
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flamekin Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Spark Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Nova Chaser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Nova Chaser)
+Bot1.Choose(Flamekin Brawler)
+? Exile = Flamekin Brawler
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Nova Chaser)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Nova Chaser
+Bot1.Battlefield.Flamekin Brawler.Power = 0

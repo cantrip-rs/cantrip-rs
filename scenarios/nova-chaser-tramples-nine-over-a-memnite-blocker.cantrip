@@ -1,0 +1,60 @@
+# Nova Chaser ({3}{R}, 10/2, trample) champions Flamekin Brawler, an Elemental (CR 702.72a). On T3 it attacks Bot2 and Bot2's
+# Memnite blocks: trample assigns 1 damage (lethal) to the Memnite and 9 to Bot2, so Bot2 goes from 20 to 11. The Chaser survives
+# with 1 damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Memnite
+Flamekin Brawler
+Nova Chaser
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flamekin Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Nova Chaser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Nova Chaser)
+Bot1.Choose(Flamekin Brawler)
+? Exile = Flamekin Brawler
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nova Chaser > Bot2)
+Bot2.Block(Memnite > Nova Chaser)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 11
+Bot1.Battlefield.Nova Chaser.Damage = 1
