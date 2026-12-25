@@ -2602,12 +2602,23 @@ fn may_assign_as_though_unblocked(cx: &Cx, attacker: &Attacker) -> bool {
         && combat_defender_present(cx, attacker.target)
 }
 
+/// Whether a resolved rule says the creature assigns its combat damage as though it weren't blocked (CR 510.1b, 609.4;
+/// `LastingRuleKind::AssignsDamageAsThoughUnblocked`: Outmaneuver).
+fn assigns_as_though_unblocked(cx: &Cx, id: ObjectId) -> bool {
+    crate::static_rules::lasting_rules_on(cx, cx.cards(), id, LastingRuleKind::AssignsDamageAsThoughUnblocked).next().is_some()
+}
+
 /// `attackers` as they assign their combat damage: each one whose controller chooses to have it assign as though it weren't
 /// blocked is an unblocked one here, and only here (CR 609.4), so that no division is asked of it and what it attacks is
 /// assigned all of it (CR 510.1b). A choice for each creature, made before any damage is assigned.
 fn attackers_as_they_assign(cx: &mut Cx, attackers: &[Attacker]) -> R<Vec<Attacker>> {
     let mut assigning = attackers.to_vec();
     for attacker in &mut assigning {
+        // One a resolved rule says assigns as though it weren't blocked does, with no choice of anyone's.
+        if live(cx.s(), attacker.id) && attacker.blocked && assigns_as_though_unblocked(cx, attacker.id) {
+            attacker.blocked = false;
+            continue;
+        }
         if live(cx.s(), attacker.id) && may_assign_as_though_unblocked(cx, attacker) {
             let ask = RequestKind::May { source: attacker.id, purpose: Purpose::Ask(&ASSIGN_AS_THOUGH_UNBLOCKED) };
             if cx.ask_rule(cx.s().obj(attacker.id).controller, ask)? == Some(Answer::Yes) {
@@ -2693,7 +2704,7 @@ fn attacker_would_assign(cx: &Cx, attacker: &Attacker) -> bool {
     if crate::static_rules::combat_damage_of(cx, attacker.id) == 0 {
         return false;
     }
-    if !attacker.blocked {
+    if !attacker.blocked || assigns_as_though_unblocked(cx, attacker.id) {
         return combat_defender_present(cx, attacker.target);
     }
     !blockers_of(cx, attacker.id).is_empty()

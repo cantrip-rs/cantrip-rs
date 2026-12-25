@@ -3132,6 +3132,12 @@ pub enum LastingRuleKind {
     /// about the objects the rule takes in, unlike `EffectKind::CreaturesAssignDamageByToughness`, which is about a player's. Plagon,
     /// Lord of the Beach's "target creature you control assigns ... this turn".
     AssignsDamageByToughness,
+    /// "Assigns its combat damage as though it weren't blocked" (CR 510.1b-c, 609.4, 611.2a): read as combat damage is assigned. A
+    /// blocked attacker the rule takes in assigns all of it to the player, planeswalker or battle it attacks, none to its blockers,
+    /// and no question is asked - `CardDef::damage_as_though_unblocked`'s "you may have it assign" is a choice, this is not. It
+    /// stays a blocked creature, so what asks that is not changed. It is no ability (CR 113.10), so the creature keeps it when it
+    /// loses all abilities. Outmaneuver.
+    AssignsDamageAsThoughUnblocked,
     /// "Doesn't untap during [its controller's] untap step" (CR 502.3), as `EffectKind::DoesntUntap` reads it: in the untap
     /// step of the player who controls the permanent, and with `Duration::DuringNextUntapStepOf`, only in that player's.
     /// Exhaustion, Mana Vapors.
