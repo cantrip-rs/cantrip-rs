@@ -1,0 +1,43 @@
+# Wiccan, Young Avenger: a Lightning Bolt cast on turn 3 exiles the top card of the library (a Forest, CR 603.2c, 701.20); the Forest is
+# playable at once and the land drop is still open, so Bot1 plays it from exile (CR 305.1, 406). Wiccan itself is cast on turn 1 with
+# Black Lotus and a Mountain, so the Lotus cast before Wiccan is on the battlefield draws no trigger.
+[Bot1 Deck]
+Mountain
+Black Lotus
+Wiccan, Young Avenger
+Lightning Bolt
+Mountain
+Forest
+Island
+Dark Ritual
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wiccan, Young Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Forest.Play
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield = Mountain; Wiccan, Young Avenger; Forest
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 20

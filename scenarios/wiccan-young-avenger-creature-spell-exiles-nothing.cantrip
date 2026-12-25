@@ -1,0 +1,37 @@
+# Wiccan, Young Avenger: a creature spell is not a noncreature spell (CR 603.2, 205.2), so casting Llanowar Elves on turn 3 exiles
+# nothing and the library keeps its full count after the turn 3 draw.
+[Bot1 Deck]
+Mountain
+Black Lotus
+Wiccan, Young Avenger
+Llanowar Elves
+Mountain
+Forest
+Island
+Dark Ritual
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wiccan, Young Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield = Mountain; Wiccan, Young Avenger; Forest; Llanowar Elves
+Bot1.Library.Count = 21
