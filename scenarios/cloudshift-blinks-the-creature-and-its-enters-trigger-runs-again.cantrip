@@ -1,0 +1,33 @@
+# Cloudshift: "Exile target creature you control, then return that card to the battlefield under your control." Bot1 casts
+# Thraben Inspector on turn 1 (a Clue), and on turn 3 casts Cloudshift on it: the Inspector returns as a new object (CR
+# 400.7), so its enters trigger runs again and makes a second Clue. Cloudshift goes to the graveyard.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Thraben Inspector
+Cloudshift
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Cloudshift.Cast(Thraben Inspector)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard = Cloudshift
+Bot1.Battlefield = Plains; Plains; Thraben Inspector; Clue Token; Clue Token
