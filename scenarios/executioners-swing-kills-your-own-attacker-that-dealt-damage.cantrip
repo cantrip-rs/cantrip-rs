@@ -1,0 +1,39 @@
+# Executioner's Swing {W}{B}: Bot1's Savannah Lions, a creature of its own caster, dealt 2 damage to Bot2 this turn, so it is a legal
+# target (CR 120.2a). The -5/-5 kills it, and Bot2 stays at 18 after the unblocked attack.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Executioner's Swing
+Swamp
+Plains x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Executioner's Swing.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Savannah Lions; Executioner's Swing
+Bot2.Life = 18

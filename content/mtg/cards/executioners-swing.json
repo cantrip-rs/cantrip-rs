@@ -1,0 +1,6 @@
+{
+  "name": "Executioner's Swing",
+  "manaCost": "{W}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature that dealt damage this turn gets -5/-5 until end of turn."
+}

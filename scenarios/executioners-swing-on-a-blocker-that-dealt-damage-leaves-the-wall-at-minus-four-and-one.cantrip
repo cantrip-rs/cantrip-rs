@@ -1,0 +1,65 @@
+# Executioner's Swing {W}{B}: Bot2's Quicksilver Wall (1/6, no upkeep) blocks Bot1's Aegis Turtle (0/5) on turn 5 and deals 1 damage,
+# so the Wall is a legal target this turn. The -5/-5 leaves it at -4/1; on Bot2's turn 6 it is back to 1/6 (CR 611.2a, 120.2).
+
+[Bot1 Deck]
+Island
+Aegis Turtle
+Executioner's Swing
+Plains
+Swamp
+Plains
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Quicksilver Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Quicksilver Wall.Cast
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aegis Turtle > Bot2)
+Bot2.Block(Quicksilver Wall > Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Executioner's Swing.Cast(Bot2.Battlefield.Quicksilver Wall)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Quicksilver Wall.Power = -4
+? Bot2.Battlefield.Quicksilver Wall.Toughness = 1
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Quicksilver Wall.Power = 1
+? Bot2.Battlefield.Quicksilver Wall.Toughness = 6
+
+[Expect]
+Bot1.Graveyard = Executioner's Swing
+Bot2.Battlefield.Quicksilver Wall.Toughness = 6
