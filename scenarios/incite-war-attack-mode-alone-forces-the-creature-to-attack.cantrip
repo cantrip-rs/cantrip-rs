@@ -1,0 +1,57 @@
+# Incite War without entwine, first mode alone, cast on Bot2's turn 4 (the requirement is for that combat). Bot2's Savannah Lions must attack
+# Bot1 even though Bot2 passes in its main phase, so Bot1 takes 2 and the Lions is tapped. Bot1 has no creature to block with.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Sol Ring
+Mox Jet
+Incite War
+Mountain
+Mountain
+Mountain x20
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Incite War.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.EndCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot1.Graveyard.Count = 1
