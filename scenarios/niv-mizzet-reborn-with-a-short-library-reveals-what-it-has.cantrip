@@ -1,0 +1,49 @@
+# Niv-Mizzet is cast on turn 1 as in the first scenario, but the library holds only three cards: Boros Charm, Drown in the Loch and an
+# Island. Those three are all that is revealed (CR 609.3), and Boros Charm and Drown in the Loch each go to hand as the only card of
+# their pair. The Island goes to the bottom, alone, leaving the library with one card (CR 401.4).
+[Bot1 Deck]
+Niv-Mizzet Reborn
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Forest
+Island
+Boros Charm
+Drown in the Loch
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Niv-Mizzet Reborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Boros Charm)
+Bot1.Choose(Drown in the Loch)
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 1
+Bot1.Graveyard.Count = 1

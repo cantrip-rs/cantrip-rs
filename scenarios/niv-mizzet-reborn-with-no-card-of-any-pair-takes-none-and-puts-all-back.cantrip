@@ -1,0 +1,48 @@
+# Niv-Mizzet is cast on turn 1 as in the first scenario. Its enters trigger reveals the top ten: Lightning Bolt, Ornithopter and eight
+# Islands, none exactly two colors, so no pair asks for a card (CR 105.2b). All ten go to the bottom of the library in a random order,
+# and the hand keeps only the Island it started with: the library is back to its 30 cards (CR 401.4, 608.2d).
+[Bot1 Deck]
+Niv-Mizzet Reborn
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Forest
+Island
+Lightning Bolt
+Ornithopter
+Island x8
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Niv-Mizzet Reborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 30
+Bot1.Graveyard.Count = 1
