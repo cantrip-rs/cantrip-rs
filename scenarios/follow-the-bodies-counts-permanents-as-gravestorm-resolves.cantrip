@@ -1,0 +1,34 @@
+# Gravestorm copies the spell for each permanent put into a graveyard this turn, counted as the ability resolves (CR 702.69a, 608.2h):
+# the Black Lotus sacrificed for its mana, and the second one sacrificed in response. Lightning Bolt went to the graveyard from the
+# stack and was no permanent. Two copies and the spell: three Clues.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Lightning Bolt
+Follow the Bodies
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Follow the Bodies.Cast
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+? Stack = Follow the Bodies; Follow the Bodies; Follow the Bodies
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Clue Token; Clue Token; Clue Token; Mox Ruby
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Follow the Bodies; Black Lotus; Black Lotus; Lightning Bolt
