@@ -1,0 +1,8 @@
+{
+  "name": "Arni Metalbrow",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Human Berserker",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever a creature you control attacks or enters attacking, you may pay {1}{R}. If you do, you may put a creature card with mana value less than that creature's mana value from your hand onto the battlefield tapped and attacking."
+}

@@ -1,0 +1,42 @@
+# Arni Metalbrow, "a creature card with mana value less than that creature's": as Arni (mana value 3) attacks and Bot1 has paid
+# {1}{R}, Drover Grizzly (3, not less) and Mox Pearl (0, no creature) are refused. Putting a card is a "may" of its own: Bot1
+# puts none, though Grizzly Bears (2) would do, and the mana stays spent.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Arni Metalbrow
+Drover Grizzly
+Mox Pearl
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Arni Metalbrow.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arni Metalbrow)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+! Bot1.Choose(Drover Grizzly)
+! Bot1.Choose(Mox Pearl)
+Bot1.Choose()
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Hand = Drover Grizzly; Grizzly Bears; Island; Mox Pearl

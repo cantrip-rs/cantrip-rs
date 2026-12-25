@@ -1,0 +1,37 @@
+# Arni Metalbrow, "a creature you control attacks": Bot2 attacks Bot1 with Ornithopter on turn 4 while Bot1 controls Arni, and
+# nothing triggers. (Arni attacking on turn 3 did trigger: one ability was on the stack then.)
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Arni Metalbrow
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Arni Metalbrow.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arni Metalbrow)
+? Stack.Count = 1
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter)
+? Combat.Attackers = Ornithopter > Bot1
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot1.Life = 20

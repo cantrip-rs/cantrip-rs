@@ -1,0 +1,61 @@
+# Grizzly Bears (mana value 2), whose entering on turn 3 was no attack and set nothing off, attacks on turn 5, and Bot2's
+# Lightning Bolt kills it with Arni Metalbrow's trigger on the stack. The Bears' mana value as it last was on the battlefield
+# still counts (CR 608.2h): Merfolk Looter (2) is refused, and Mons's Goblin Raiders (1) enters attacking and deals 1 damage to
+# Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Arni Metalbrow
+Grizzly Bears
+Mons's Goblin Raiders
+Mox Emerald
+Merfolk Looter
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Arni Metalbrow.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+! Bot1.Choose(Merfolk Looter)
+Bot1.Choose(Mons's Goblin Raiders)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Mons's Goblin Raiders.Tapped = true
