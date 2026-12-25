@@ -1,0 +1,52 @@
+# Teferi's Time Twist: "Exile target permanent you control." It is not limited to creatures: on turn 5 Bot1 exiles its own Island, and the
+# Island returns to the battlefield at the beginning of the end step. A land is not a creature, so it enters without a counter, and the
+# Thraben Inspector stays as it was, 1/2 with no counter.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Thraben Inspector
+Teferi's Time Twist
+Island
+Island
+Ephemerate
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Teferi's Time Twist.Cast(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Exile = Island
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Exile.Count = 0
+? Bot1.Battlefield = Plains; Plains; Island; Thraben Inspector; Clue Token
+? Bot1.Battlefield.Thraben Inspector.Power = 1
+? Bot1.Battlefield.Thraben Inspector.Toughness = 2
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard = Teferi's Time Twist
+Bot1.Battlefield = Plains; Plains; Island; Thraben Inspector; Clue Token
+Bot1.Battlefield.Thraben Inspector.Power = 1
+Bot1.Battlefield.Thraben Inspector.Toughness = 2
