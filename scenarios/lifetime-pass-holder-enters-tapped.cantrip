@@ -1,0 +1,25 @@
+# "This creature enters tapped." (CR 614.1d): the 2/1 Pass Holder comes onto the battlefield tapped, and stays so until its
+# controller's next untap step.
+
+[Bot1 Deck]
+"Lifetime" Pass Holder
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand."Lifetime" Pass Holder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield."Lifetime" Pass Holder.Tapped = true
+[T1 Bot1.End]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Swamp; "Lifetime" Pass Holder
