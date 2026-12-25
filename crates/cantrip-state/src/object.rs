@@ -1995,6 +1995,10 @@ pub enum EffectKind {
     /// kept: Shelkin Brownie's "target creature loses all 'bands with other' abilities until end of turn". What is granted
     /// after it is kept.
     LoseBandsWithOthers,
+    /// Loses every flanking ability (CR 702.25a, 613.1f), layer 6, at the effect's timestamp: "it loses flanking until end of
+    /// turn" (Barbed Foliage). Flanking is a triggered ability, each instance its own (CR 702.25b), so no keyword of
+    /// `LoseKeywords`. What is granted after it is kept.
+    LoseFlanking,
     /// Gains this ability (activated, triggered or a supported static rule), layer 6.
     AddAbility(AbilityRef),
     /// Protection from a player (CR 702.16a): their spells and abilities can't target it, their creatures can't block
