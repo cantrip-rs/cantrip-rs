@@ -1,0 +1,79 @@
+# "Destroy target Attraction" (CR 700.2, 115.1, 701.51a): with an Attraction on each side, the second mode targets either one.
+# Mox Jet, and Bot2's Deadbeat Attendant (permanents that are not Attractions) are refused; Bot2's Kiddie Coaster is
+# destroyed, and Bot1's own Kiddie Coaster stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Draconian Gate-Bot
+Deadbeat Attendant
+Mountain x20
+Kiddie Coaster
+Swinging Ship
+Concession Stand
+
+[Bot2 Deck]
+Black Lotus
+Deadbeat Attendant
+Island x20
+Kiddie Coaster
+Swinging Ship
+Concession Stand
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Deadbeat Attendant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Draconian Gate-Bot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Destroy target Attraction)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+! Bot1.Target(Bot2.Battlefield.Deadbeat Attendant)
+Bot1.Target(Bot2.Battlefield.Kiddie Coaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.End]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Draconian Gate-Bot; Kiddie Coaster
+Bot2.Battlefield = Deadbeat Attendant
