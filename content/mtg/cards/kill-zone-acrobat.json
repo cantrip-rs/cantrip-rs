@@ -1,0 +1,8 @@
+{
+  "name": "Kill-Zone Acrobat",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, you may sacrifice another creature or artifact. If you do, this creature gains flying until end of turn."
+}
