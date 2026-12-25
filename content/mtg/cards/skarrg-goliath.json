@@ -1,0 +1,11 @@
+{
+  "name": "Skarrg Goliath",
+  "manaCost": "{6}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 9,
+  "toughness": 9,
+  "oracleText": "Trample\nBloodrush — {5}{G}{G}, Discard this card: Target attacking creature gets +9/+9 and gains trample until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

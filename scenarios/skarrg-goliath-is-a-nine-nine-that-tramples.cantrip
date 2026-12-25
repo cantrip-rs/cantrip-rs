@@ -1,0 +1,50 @@
+# Skarrg Goliath cast for exactly {6}{G}{G}: a 9/9 whose own trample (CR 702.19b) assigns 2 to a blocking Ornithopter and 7 to Bot2.
+
+[Bot1 Deck]
+Skarrg Goliath
+Black Lotus
+Sol Ring
+Sol Ring
+Mox Ruby
+Mox Jet
+Mox Pearl
+Forest x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skarrg Goliath.Cast
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Skarrg Goliath.Power = 9
+? Bot1.Battlefield.Skarrg Goliath.Toughness = 9
+? Bot1.Battlefield.Skarrg Goliath.Keywords = Trample
+Bot1.Attack(Skarrg Goliath > Bot2)
+Bot2.Block(Ornithopter > Skarrg Goliath)
+Bot1.AssignDamage(Skarrg Goliath > Ornithopter: 2; Skarrg Goliath > Bot2: 7)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 13
+Bot2.Graveyard = Ornithopter

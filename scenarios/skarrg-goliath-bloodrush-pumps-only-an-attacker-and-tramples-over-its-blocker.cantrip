@@ -1,0 +1,58 @@
+# Skarrg Goliath's bloodrush for exactly {5}{G}{G} (CR 207.2c, 702.19b): Memnite attacks and Ornithopter blocks. The blocker and the
+# Memnite at home are no attacking creatures, so neither may be the target. The attacking Memnite is a 10/10 with trample: 2 to
+# Ornithopter and 8 to Bot2. The effect outlasts the combat and ends with the turn (CR 611.2a).
+
+[Bot1 Deck]
+Skarrg Goliath
+Memnite
+Memnite
+Black Lotus
+Sol Ring
+Mox Ruby
+Mox Jet
+Forest x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2)
+Bot2.Block(Ornithopter > Memnite#1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Skarrg Goliath.Activate(Bot1.Battlefield.Memnite#2)
+! Bot1.Hand.Skarrg Goliath.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Skarrg Goliath.Activate(Bot1.Battlefield.Memnite#1)
+? Bot1.Mana =
+? Bot1.Graveyard = Skarrg Goliath; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.AssignDamage(Memnite#1 > Ornithopter: 2; Memnite#1 > Bot2: 8)
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Battlefield.Memnite#1.Power = 10
+? Bot1.Battlefield.Memnite#1.Toughness = 10
+? Bot1.Battlefield.Memnite#1.Keywords = Trample
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#1.Toughness = 1
+Bot1.Battlefield.Memnite#1.Keywords = (absent)
+Bot1.Battlefield.Memnite#2.Power = 1
