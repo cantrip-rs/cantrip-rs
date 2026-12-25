@@ -1,0 +1,60 @@
+# Riding the Dilu Horse ({2}{G}) on Bot1's Memnite (1/1): 3/3 with horsemanship and no duration, so it stays (CR 611.2a). On turn
+# 3 Bot2's Grizzly Bears cannot block the attacking Memnite and Shu General (2/2, horsemanship) can (CR 702.31b); the General
+# dies. On turn 5 the Memnite is still 3/3, the Bears still cannot block it, and Bot2 loses 3 life.
+
+[Bot1 Deck]
+Memnite
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Riding the Dilu Horse
+Mountain x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Shu General
+Island x16
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Shu General.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Riding the Dilu Horse.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Memnite)
+Bot2.Block(Shu General > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Shu General = (absent)
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Keywords = Horsemanship

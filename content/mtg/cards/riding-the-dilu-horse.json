@@ -1,0 +1,6 @@
+{
+  "name": "Riding the Dilu Horse",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets +2/+2 and gains horsemanship. (It can't be blocked except by creatures with horsemanship. This effect lasts indefinitely.)"
+}
