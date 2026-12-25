@@ -1,0 +1,26 @@
+# The two sentences are independent: Bot1 finds nothing (CR 701.23b), still shuffles, and still opens an Attraction.
+
+[Bot1 Deck]
+Black Lotus
+Coming Attraction
+Mountain x18
+Concession Stand
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Coming Attraction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Concession Stand
+Bot1.Shuffles = 1
+Bot1.Library.Count = 13
