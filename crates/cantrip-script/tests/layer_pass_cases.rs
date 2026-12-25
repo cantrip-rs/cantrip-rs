@@ -460,6 +460,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect gives the abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show flying, first strike, double strike, haste, trample, fear, landwalk and protection of exiled cards",
     ),
     (
+        "Escaped Shapeshifter",
+        "its effect copies flying, first strike, trample and protection from colors from the creatures of its controller's opponents, and the synthetic boards hold none that has them; its scenarios show each of the four shared, none from a creature of its controller, and none from another Escaped Shapeshifter",
+    ),
+    (
         "Wretched Bonemass",
         "its effect gives the keywords of the cards used to craft it, read through the view (`LayerQuery::chars`), a link no synthetic state makes",
     ),
@@ -478,6 +482,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Samut, the Driving Force",
         "its effect adds its controller's speed to the power, and the synthetic players have none (speed starts when a player's engine starts); its scenarios show the +X/+0 at speed 1 and 2 for its controller and for the opponent when Samut is theirs",
+    ),
+    (
+        "Haktos the Unscarred",
+        "its effect reads the number chosen at random as it entered, a choice no synthetic state holds; its scenarios show protection from every mana value but the chosen one, and a copy with a number of its own",
     ),
     (
         "Myr Welder",
@@ -510,6 +518,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Serra's Emissary",
         "its effect gives protection from the card type chosen as it entered (`choose::chosen_card_type_in_layers`), a choice no synthetic state holds; its scenarios show the Emissary and another creature of its controller refused as the target of a spell of the type chosen, and a creature of the opponent and a noncreature permanent of its controller not",
+    ),
+    (
+        "Lavabrink Venturer",
+        "its effect reads odd or even, chosen as it entered, a choice no synthetic state holds; its scenarios show protection from mana values of the chosen quality, zero among the even ones, and a copy with a choice of its own",
     ),
     (
         "Koh, the Face Stealer",
