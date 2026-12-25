@@ -1,0 +1,30 @@
+# Endless Wurm costs {3}{G}{G} (5 mana). On turn 1 Black Lotus and Mox Pearl make only 4 mana (no land is played), one short, so the cast is refused
+# (Mana: short) and the Wurm stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Endless Wurm
+Forest
+Plains
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Endless Wurm.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Count = 1
+Bot1.Hand.Count = 5

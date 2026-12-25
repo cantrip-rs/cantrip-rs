@@ -1,0 +1,35 @@
+# Endless Wurm's controller controls no enchantment at the turn 3 upkeep, and Bot2's Exploration is not Bot1's to sacrifice, so the
+# Wurm is sacrificed (CR 118.3, 701.21a).
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Pearl
+Endless Wurm
+Island x20
+
+[Bot2 Deck]
+Forest
+Exploration
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Endless Wurm.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Exploration.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Endless Wurm; Black Lotus
+Bot2.Battlefield = Forest; Exploration
