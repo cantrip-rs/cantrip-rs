@@ -1,0 +1,47 @@
+# Auriok Siege Sled ({6}, 3/5): on turn 3 its first ability cannot target Bot2's Raging Goblin, no artifact (refused), and names the
+# Memnite, which must then block the Sled: neither no block nor a block by the Goblin alone will do.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Auriok Siege Sled
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Mountain
+Memnite
+Raging Goblin
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Auriok Siege Sled.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Auriok Siege Sled.Activate(Ability: blocks this creature; Bot2.Battlefield.Raging Goblin)
+Bot1.Battlefield.Auriok Siege Sled.Activate(Ability: blocks this creature; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Auriok Siege Sled > Bot2)
+! Bot2.Block(Count: 0)
+! Bot2.Block(Raging Goblin > Auriok Siege Sled)
+Bot2.Block(Memnite > Auriok Siege Sled)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
