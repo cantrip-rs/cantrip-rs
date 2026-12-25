@@ -1,0 +1,57 @@
+# Farsight Mask: "Whenever a source an opponent controls deals damage to you, if this artifact is untapped, you may draw a card." Bot2's
+# Shock on turn 2 is one such source: Bot1 draws. On turn 4 two Memnites deal combat damage: two sources, two triggers (CR 603.2c); Bot1
+# draws for one and declines the other.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Farsight Mask
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Farsight Mask.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 4
+[T4 Bot2.DeclareAttackers]
+? Bot1.Hand.Count = 5
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+[T4 Bot2.CombatDamage]
+Bot1.Triggers(Farsight Mask; Farsight Mask)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot1.Life = 16
+Bot1.Hand.Count = 6

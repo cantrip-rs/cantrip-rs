@@ -1,0 +1,6 @@
+{
+  "name": "Farsight Mask",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "Whenever a source an opponent controls deals damage to you, if this artifact is untapped, you may draw a card."
+}
