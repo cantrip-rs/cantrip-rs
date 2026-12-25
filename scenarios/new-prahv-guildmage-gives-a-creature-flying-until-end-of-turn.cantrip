@@ -1,0 +1,59 @@
+# New Prahv Guildmage {W}{U} (2/2): "{W}{U}: Target creature gains flying until end of turn." On turn 3, with the Mox Pearl
+# tapped in the upkeep, a Mox Sapphire and a Mox Jet can't pay for it, having no white; a Plains makes it payable. A Mox is
+# refused as its target. The Guildmage gains flying, so Bot2's Llanowar Elves, with neither flying nor reach, can't block it
+# (CR 702.9b): 2 damage. On turn 5 the flying is over; a Plains and a Mox Pearl can't pay for the ability, having no blue, and
+# the Elves block the Guildmage and die.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+New Prahv Guildmage
+Mox Jet
+Plains
+Island x24
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Plains x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.New Prahv Guildmage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.New Prahv Guildmage.Activate(Bot1.Battlefield.New Prahv Guildmage; Ability: flying; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.New Prahv Guildmage.Activate(Bot1.Battlefield.Mox Jet; Ability: flying)
+Bot1.Battlefield.New Prahv Guildmage.Activate(Bot1.Battlefield.New Prahv Guildmage; Ability: flying)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(New Prahv Guildmage > Bot2)
+! Bot2.Block(Llanowar Elves > New Prahv Guildmage)
+? Turn = 3
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main1]
+! Bot1.Battlefield.New Prahv Guildmage.Activate(Bot1.Battlefield.New Prahv Guildmage; Ability: flying; Mana: short)
+Bot1.Attack(New Prahv Guildmage > Bot2)
+Bot2.Block(Llanowar Elves > New Prahv Guildmage)
+? Turn = 5
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Graveyard = Llanowar Elves
