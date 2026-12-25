@@ -1,0 +1,8 @@
+{
+  "name": "Gorehorn Minotaurs",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Minotaur Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Bloodthirst 2 (If an opponent was dealt damage this turn, this creature enters with two +1/+1 counters on it.)"
+}
