@@ -23,10 +23,8 @@ fn exchange_control_target_artifact_creature_target_1(
     matches!(
         t, Target::Object(id) if cantrip_mechanics::targets::permanent(q, id) && ((q
         .state().opponents(asker.controller).collect:: < Vec < PlayerId > > ().contains(&
-        q.controller(id)) && q.chosen_targets().get(0).copied().and_then(| t : Target | t
-        .object()).is_some_and(| other : ObjectId | [CardType::Artifact,
-        CardType::Creature, CardType::Land].into_iter().any(| t : CardType | q
-        .chars(other).is(t) && q.chars(id).is(t)))))
+        q.controller(id)))
+        && cantrip_mechanics::targets::shares_a_type_with_the_first_target(q, id, &[CardType::Artifact, CardType::Creature, CardType::Land]))
     )
 }
 
