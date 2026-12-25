@@ -1419,10 +1419,12 @@ fn owner_it_cant_attack(q: &dyn Query, creature: ObjectId) -> Option<Target> {
 /// as attackers are declared; Promise of Loyalty names individual objects. Neither grants an ability,
 /// and both outlive their source. The named player is fixed on resolution; their planeswalkers and
 /// battles, if the wording includes them, are read under their current controller and types. A battle is a permanent its
-/// controller controls, whoever protects it (CR 310.9).
+/// controller controls, whoever protects it (CR 310.9). One about an added combat phase says nothing before it (`waits`):
+/// Illusionist's Gambit's "they can't attack you or planeswalkers you control that combat".
 pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures: &[ObjectId], targets: &[Target]) -> Vec<(ObjectId, Target)> {
     let mut barred = Vec::new();
     for e in &q.state().effects {
+        if waits(q, e) { continue; }
         let (player, planeswalkers, battles) = match e.kind {
             EffectKind::CantAttackPlayer { player, planeswalkers, battles } => (player, planeswalkers, battles),
             EffectKind::LastingRule { card, index, about: Target::Player(player), .. } => match cards.get(card).lasting_rules.get(index as usize).map(|r| r.rule) {
@@ -1805,11 +1807,41 @@ pub fn phase_in_banned(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -
         || any_static(q, cards, RuleList::PhaseInBans, |d| d.phase_in_bans, |rule, asker| rule(q, asker, id))
 }
 
+/// Whether the effect `e` is about a turn or phase that has not begun (CR 611.2a), and so applies to nothing yet: "during
+/// [a player's] next turn" (`Duration::DuringNextTurnOf`), "during that combat phase", an added one (`Duration::DuringCombatPhase`).
+pub fn waits(q: &dyn Query, e: &ContinuousEffect) -> bool {
+    match e.duration {
+        Duration::DuringNextTurnOf(_) => true,
+        Duration::DuringCombatPhase(phase) => phase != q.state().turn.phase_id,
+        _ => false,
+    }
+}
+
+/// Whether a resolved rule names the only creatures that can attack (`LastingRuleKind::OnlyTheNamedCanAttack`, CR 508.1c), and
+/// `creature` is none of them. The words of one spell or ability are one restriction, however many creatures they name: it is one
+/// effect for each creature, all of the same source and duration, and a creature any of them names may attack.
+pub fn only_others_can_attack(q: &dyn Query, cards: &CardTable, creature: ObjectId) -> bool {
+    let named = |e: &ContinuousEffect| match e.kind {
+        EffectKind::LastingRule { card, index, about, .. } => {
+            let rule = cards.get(card).lasting_rules.get(index as usize)?;
+            (rule.rule == LastingRuleKind::OnlyTheNamedCanAttack && !waits(q, e)).then(|| {
+                let reads = WithWords::effect(q, e);
+                (rule.applies)(&reads, &lasting_asker(q, e, RuleList::LastingRules, card, usize::from(index)), about, creature)
+            })
+        }
+        _ => None,
+    };
+    let effects = &q.state().effects;
+    effects.iter().any(|e| {
+        named(e) == Some(false) && !effects.iter().any(|o| o.source == e.source && o.duration == e.duration && named(o) == Some(true))
+    })
+}
+
 /// The rules about an open set of objects that resolved spells and abilities made (CR 611.2c, `EffectKind::LastingRule`) that
 /// say `rule` of the object `id` now (a permanent, or a card for a rule about cards): one for each such effect whose set takes in `id` as it is now, asked as the effect's
 /// source and controller with what its words named (`OpenSet`). A rule of the game, not an ability of `id` or of the source,
-/// so it holds whatever abilities either has lost (CR 613.1f), and it outlives the source (CR 611.2a). One about a player's next
-/// turn says nothing until that turn begins (`Duration::DuringNextTurnOf`).
+/// so it holds whatever abilities either has lost (CR 613.1f), and it outlives the source (CR 611.2a). One that waits for the
+/// turn or phase it is about says nothing yet (`waits`).
 pub fn lasting_rules_on<'a>(
     q: &'a dyn Query,
     cards: &'static CardTable,
@@ -1824,7 +1856,7 @@ pub fn lasting_rules_on<'a>(
             .is_some_and(|r| {
                 let reads = WithWords::effect(q, &e);
                 r.rule == rule
-                    && !matches!(e.duration, Duration::DuringNextTurnOf(_))
+                    && !waits(q, e)
                     && (r.applies)(&reads, &lasting_asker(q, e, RuleList::LastingRules, card, usize::from(index)), about, id)
             }),
         _ => false,

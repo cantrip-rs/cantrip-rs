@@ -3121,6 +3121,11 @@ pub enum LastingRuleKind {
     /// "Can't attack" (CR 508.1c): a resolved rule about an open set that takes the creature in, as Peace in Our Time's
     /// "that player can't attack this turn" does for the creatures that player controls. Read as attackers are declared.
     CantAttack,
+    /// "Only [the chosen creatures] can attack" (CR 508.1c): of the creatures one resolving spell or ability named, each by a rule
+    /// of its own that takes it in, any may attack and no other creature may, one that arrives later included (CR 611.2c). A named
+    /// creature that leaves still leaves the others barred. Read as attackers are declared (`static_rules::only_others_can_attack`).
+    /// Last Night Together.
+    OnlyTheNamedCanAttack,
     /// "Can attack as though it didn't have defender" (CR 702.3b, 609.4, 611.2c): a permission, not a restriction, for the creatures
     /// the set takes in as attackers are declared, whatever they attack; they keep defender. `EffectKind::CanAttackDespiteDefender`
     /// says it of one creature. Wakestone Gargoyle.

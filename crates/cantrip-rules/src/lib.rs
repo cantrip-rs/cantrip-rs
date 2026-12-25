@@ -1724,8 +1724,8 @@ impl Game {
                 return false;
             }
             let reads = cast::as_cast::WithWords::effect(self, effect);
-            // One about a player's next turn takes in nothing before that turn begins.
-            !matches!(effect.duration, Duration::DuringNextTurnOf(_))
+            // One about a player's next turn, or an added combat phase, takes in nothing before that begins.
+            !static_rules::waits(self, effect)
                 && (rule.applies)(&reads, &static_rules::lasting_asker(self, effect, RuleList::LastingRules, card, usize::from(index)), about, id)
         })
     }
