@@ -1,0 +1,8 @@
+{
+  "name": "Ephara's Warden",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: Tap target creature with power 3 or less."
+}
