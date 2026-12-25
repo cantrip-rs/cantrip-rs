@@ -1,0 +1,60 @@
+# Roc Charger (Flying, 1/3) attacks beside Llanowar Elves and Grizzly Bears. Its trigger, "target attacking creature without
+# flying gains flying until end of turn", may not target the Charger itself (it has flying), nor Bot2's Grizzly Bears (not
+# attacking); Bot1 chooses Bot1's Grizzly Bears, which flies on turn five and has no flying on turn seven. The Elves keep no flying.
+# Bot2's Bears could block the Elves, but not the flying Bears.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Roc Charger
+Grizzly Bears
+Forest
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Roc Charger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Roc Charger > Bot2; Llanowar Elves > Bot2; Bot1.Battlefield.Grizzly Bears > Bot2)
+! Bot1.Target(Roc Charger)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Grizzly Bears)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 16

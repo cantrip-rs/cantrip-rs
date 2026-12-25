@@ -1,0 +1,11 @@
+{
+  "name": "Roc Charger",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature attacks, target attacking creature without flying gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
