@@ -1,0 +1,47 @@
+# Changeling Titan ({4}{G}, 7/7) needs green: six blue mana is refused, then Mox Emerald adds one green and the Titan is cast.
+# Its champion ask (CR 702.72a) lets Bot1 choose only Memnite: Mox Emerald is no creature, and the Titan is not "another" creature.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Memnite
+Changeling Titan
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Changeling Titan.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Changeling Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Mox Emerald)
+! Bot1.Choose(Changeling Titan)
+Bot1.Choose(Memnite)
+? Exile = Memnite
+
+[Expect]
+Turn = 1
+Exile = Memnite
+Bot1.Battlefield.Changeling Titan.Power = 7
