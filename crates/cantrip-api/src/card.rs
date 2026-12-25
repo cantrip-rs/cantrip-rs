@@ -4897,6 +4897,10 @@ pub struct CardDef {
     /// Its static abilities that require a player to attack with at least one creature (CR 508.1d), while it is on the
     /// battlefield with its abilities (`AttackDemand`).
     pub attack_demands: &'static [AttackDemand],
+    /// Its static abilities that require creatures to attack where some creature does (CR 508.1d), while it is on the
+    /// battlefield with its abilities: "if a creature an opponent controls attacks, all creatures that opponent controls attack
+    /// if able" (War's Toll). One requirement on each creature it is true of, binding only a declaration with an attacker in it.
+    pub attack_requirements_if_any: &'static [AttackRequirement],
     /// Count restrictions on complete attack/block declarations.
     pub combat_groups: &'static [CombatGroupRule],
     /// Its static abilities that make attacking cost something (CR 508.1d, 508.1h), while it is on the battlefield. An {X}
@@ -5290,6 +5294,7 @@ impl CardDef {
         attack_rules: &[],
         attack_requirements: &[],
         attack_demands: &[],
+        attack_requirements_if_any: &[],
         combat_groups: &[],
         attack_costs: &[],
         attack_cost_rules: &[],
@@ -5763,8 +5768,8 @@ rule_lists! {
         AbilityAlternatives => |d| d.ability_alternatives.len(),
         InstantActivation => |d| d.instant_activation.len(),
         BlockRequirements => |d| d.block_requirements.len() + d.blocks_each_combat.len(),
-        // The demands counted after the requirements.
-        AttackRequirements => |d| d.attack_requirements.len() + d.attack_demands.len(),
+        // The demands counted after the requirements, then those that bind only a declaration with an attacker.
+        AttackRequirements => |d| d.attack_requirements.len() + d.attack_demands.len() + d.attack_requirements_if_any.len(),
         MustBeBlocked => |d| d.must_be_blocked.len(),
         MustBeBlockedByExactlyOne => |d| d.must_be_blocked_by_exactly_one.len(),
         SkipSteps => |d| d.skip_steps.len(),

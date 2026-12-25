@@ -4445,7 +4445,11 @@ per "attacks [that player or permanent] if able" (`EffectKind::MustAttackAt`: Ur
 `Duration::DuringControllersNextTurn`, in force only during the first turn its controller then begins after both the effect
 and their gaining the creature (`controlled_since`) -
 asked of the history's `TurnBegan` records, `turn::in_force` - spent with that turn once attackers are declared or its
-cleanup comes, whoever controls the creature afterwards, `turn::spend_next_turn_effects`). An aim that is not among what may be attacked (the planeswalker gone) obeys nothing. The declaration must
+cleanup comes, whoever controls the creature afterwards, `turn::spend_next_turn_effects`). An aim that is not among what may be attacked (the planeswalker gone) obeys nothing. War's Toll's
+"if a creature an opponent controls attacks, all creatures that opponent controls attack if able"
+(`CardDef::attack_requirements_if_any`) makes requirements of a declaration with an attacker in it and none of the empty one:
+`AttackRules::if_any`, counted with the others, under a most of their own (`if_any_most`), once an attack is declared
+(`AttackRules::with_an_attacker`). The declaration must
 obey as many as any declaration can attacking for free (a cost is never a requirement): a goaded creature told to attack its
 goader may attack the goader or another player, each obeying two of three. `AttackRules::judge` (`cantrip_state::attacks`) is
 the one validator - complete, issue, addable, cost - that the core, the scenario harness and the host (`CheckAttacks`) use,
