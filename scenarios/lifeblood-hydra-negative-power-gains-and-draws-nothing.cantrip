@@ -1,0 +1,41 @@
+# Lifeblood Hydra's death trigger gains life and draws cards equal to its last known power, none for a power of 0 or less (CR 107.1b).
+# Bot1 casts the Hydra with X=1 (Black Lotus for GGG and a Forest). Bot2 Disfigures it ({B}, -2/-2): the Hydra is -1/-1, dies to
+# state-based actions, and its last known power is -1. Nothing is gained or drawn: Bot1 stays at 20 with its four Islands.
+[Bot1 Deck]
+Black Lotus
+Forest
+Lifeblood Hydra
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Swamp
+Disfigure
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lifeblood Hydra.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Lifeblood Hydra)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Lifeblood Hydra = (absent)
