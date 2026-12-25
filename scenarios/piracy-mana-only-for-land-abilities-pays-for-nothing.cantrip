@@ -1,0 +1,50 @@
+# Sunken Citadel's two mana are only for abilities of land sources, and tapped with Piracy only for spells: nothing satisfies both (CR
+# 106.6). The {R}{R} Bot1 makes with Bot2's Citadel pays neither Mishra's Factory's {1} nor Lightning Bolt's {R}. The Factory's own mana is spent in
+# the upkeep. Mox Ruby's {R} then casts the Bolt, and the two mana are still there.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Piracy
+Mishra's Factory
+Lightning Bolt
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Sunken Citadel
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mishra's Factory.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Sunken Citadel.Play
+Bot2.Colors(Red)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: Add {C})
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Piracy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sunken Citadel.Activate(Ability: two mana; Color: Red)
+? Bot1.Mana = {R}{R} (Nothing)
+! Bot1.Battlefield.Mishra's Factory.Activate(Ability: {1}; Mana: short)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+? Bot1.Mana = {R}{R} (Nothing)
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 17

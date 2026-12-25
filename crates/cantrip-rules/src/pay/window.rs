@@ -8,7 +8,7 @@ use crate::{Cx, R, static_rules, Stop};
 use crate::actions::stack_item;
 use crate::activate::{
     ability_text, ability_words, acquired_nth, activated, activation_permitted, activation_source, cost_asker, granted_by,
-    instance_nth, limit_reached, note_activation, restriction_of_activation, reveal_if_hidden,
+    instance_nth, limit_reached, mana_only_to_cast_spells, note_activation, restriction_of_activation, reveal_if_hidden,
 };
 use crate::cast::announce::{
     announce, announce_hybrids, announce_life, announce_reduction, announce_symbol_life, announce_x, choose_cost_way,
@@ -360,6 +360,7 @@ fn activate_mana_worded(
     }
     // What restricts its mana, read from the source as it is activated, before a cost may take it away (CR 106.6).
     let restricted = restriction_of_activation(cx, source, player, def).map(|r| restriction_from(cx, source, r, by));
+    let only_spells = mana_only_to_cast_spells(cx, source, player, def);
     // "When that mana is spent" (CR 603.7a): the delayed ability its mana will carry has the words of the ability as it
     // is activated, read before a cost may take the source away (CR 603.7, 113.7a).
     let rider_words = def.mana_rider.map(|_| Query::words(&*cx, source));
@@ -531,10 +532,14 @@ fn activate_mana_worded(
         }
         added?;
         // The ability's own restriction (CR 106.6) on the mana its effect added: what the effect did not restrict itself
-        // takes it, and what it did keeps its own.
+        // takes it, and what it did keeps its own - with the rule that lets another's land be tapped, where one does, beside it.
         if let Some(restriction) = own_restriction {
             for h in held.iter_mut().flatten() {
-                h.restriction = h.restriction.or(Some(restriction));
+                h.restriction = Some(match h.restriction {
+                    None => restriction,
+                    Some(own) if only_spells => own.only_to_cast_spells(),
+                    Some(own) => own,
+                });
             }
         }
         if let Some(held) = held.filter(|h| !h.is_empty()) {

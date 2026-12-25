@@ -1391,7 +1391,7 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
                         mana: *bundle, restriction: spent_on.map(|r| restriction_from(cx, id, r, by)), lasts: ManaLasts::Step }]);
                     for outcome in outcomes {
                         let mut each = Alternative { fixed: outcome.mana.0, k: 0, types: 0,
-                            restriction: outcome.restriction.filter(|&r| r != ManaRestriction::GainsHaste),
+                            restriction: outcome.restriction.filter(|r| r.limits()),
                             tapped: def.cost.taps(), ..alternative };
                         let types = each.produces(None);
                         if !waiting.is_empty() && def.cost.taps() && types != 0 {

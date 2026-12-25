@@ -1,0 +1,47 @@
+# Power Depot's colored mana is for artifact spells or abilities of artifacts, and tapped with Piracy only for spells: both hold (CR
+# 106.6), so Bot2's Depot makes Bot1 mana for artifact spells alone. The {R} can't pay Bonesplitter's equip {1}, nor cast Lightning
+# Bolt; it casts a second Bonesplitter.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Piracy
+Bonesplitter
+Bonesplitter
+Memnite
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Power Depot
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Bonesplitter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Power Depot.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Piracy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Power Depot.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R} (ArtifactSpells)
+! Bot1.Battlefield.Bonesplitter.Activate(Memnite; Mana: short)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Bonesplitter; Bonesplitter; Memnite; Mox Sapphire; Mox Sapphire
+Bot2.Life = 20

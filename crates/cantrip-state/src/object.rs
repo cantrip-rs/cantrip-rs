@@ -3803,6 +3803,20 @@ pub enum ManaRestriction {
     /// as a spell or ability resolves (Condescend's), a cost to attack - on any part of it, not only its {X}, and with X 0
     /// as well (the rulings of Rosheen Meanderer, Nexos and Elementalist's Palette). Rosheen Meanderer.
     XCosts,
+    /// `GainsHaste`'s mana that may be spent only to cast spells as well (CR 106.6; `only_to_cast_spells`): any spell, and a creature
+    /// spell gains haste. Piracy's Arena of Glory.
+    OnlySpellsGainsHaste,
+    /// `SubtypeGainsHaste`'s mana that may be spent only to cast spells as well (`only_to_cast_spells`).
+    OnlySpellsSubtypeGainsHaste(SubtypeSet),
+    /// `InstantOrSorceryUncounterable`'s mana that may be spent only to cast spells as well (`only_to_cast_spells`). Piracy's
+    /// Boseiju, Who Shelters All.
+    OnlySpellsInstantOrSorceryUncounterable,
+    /// `XCosts`'s mana that may be spent only to cast spells as well (`only_to_cast_spells`): on casting a spell whose total cost
+    /// contains {X}.
+    OnlySpellsXCosts,
+    /// Mana whose restrictions together leave nothing it may be spent on (CR 106.6): "only to activate abilities" and "only to cast
+    /// spells" (`only_to_cast_spells`).
+    Nothing,
 }
 
 /// Where the source of an ability that restricted mana may pay for must be (CR 106.6, 109.2).
@@ -4119,7 +4133,7 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 34] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 38] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::NotNonartifactSpells, "NotNonartifactSpells"),
@@ -4154,7 +4168,63 @@ impl ManaRestriction {
         (ManaRestriction::SPELLS, "Spells"),
         (ManaRestriction::ARTIFACT_OR_CREATURE_SPELLS, "ArtifactOrCreatureSpells"),
         (ManaRestriction::CLASS_LEVELS, "ClassLevels"),
+        (ManaRestriction::OnlySpellsGainsHaste, "Spells, GainsHaste"),
+        (ManaRestriction::OnlySpellsInstantOrSorceryUncounterable, "Spells, InstantOrSorcerySpellsCantBeCountered"),
+        (ManaRestriction::OnlySpellsXCosts, "SpellsWithXCosts"),
+        (ManaRestriction::Nothing, "Nothing"),
     ];
+
+    /// This restriction and "spend this mana only to cast spells" (`SPELLS`) on the same mana (CR 106.6): what satisfies both, with
+    /// what the mana does to what it pays for kept - Piracy's, over what the land's own ability says. Each answer is a restriction of
+    /// its own, so the mana is judged, grouped, shown and named as any is: one already only for spells is itself, one for spells
+    /// or something else is its part for spells, one for no spell pays for nothing.
+    pub const fn only_to_cast_spells(self) -> ManaRestriction {
+        match self {
+            ManaRestriction::GainsHaste => ManaRestriction::OnlySpellsGainsHaste,
+            ManaRestriction::SubtypeGainsHaste(subtypes) => ManaRestriction::OnlySpellsSubtypeGainsHaste(subtypes),
+            ManaRestriction::InstantOrSorceryUncounterable => ManaRestriction::OnlySpellsInstantOrSorceryUncounterable,
+            ManaRestriction::XCosts => ManaRestriction::OnlySpellsXCosts,
+            ManaRestriction::NotNonartifactSpells => ManaRestriction::ARTIFACT_SPELLS,
+            ManaRestriction::NotSpellsFrom(zone) => ManaRestriction::SpellsNotFrom(zone),
+            ManaRestriction::SpellsOrAbilities(types, _) => ManaRestriction::Spells(types),
+            ManaRestriction::Subtypes(s) => ManaRestriction::Subtypes(SubtypeSpells { abilities: None, equip: false, unlock: false, ..s }),
+            ManaRestriction::AnyOf(parts) => {
+                let mut spells = ManaRestriction::Nothing;
+                let mut i = 0;
+                while i < parts.len() {
+                    let part = parts[i].only_to_cast_spells();
+                    if !matches!(part, ManaRestriction::Nothing) {
+                        // Every union is one of `ANY_OF`, each judged as this is built (below).
+                        assert!(matches!(spells, ManaRestriction::Nothing), "a union of two restrictions to spells has no form limited to spells");
+                        spells = part;
+                    }
+                    i += 1;
+                }
+                spells
+            }
+            ManaRestriction::Abilities(..)
+            | ManaRestriction::UnlockDoors
+            | ManaRestriction::ClassLevels
+            | ManaRestriction::TurnFaceUp { .. }
+            | ManaRestriction::CumulativeUpkeep
+            | ManaRestriction::Nothing => ManaRestriction::Nothing,
+            ManaRestriction::LegendaryUncounterable
+            | ManaRestriction::LegendarySpells
+            | ManaRestriction::YourCommander
+            | ManaRestriction::Spells(_)
+            | ManaRestriction::FaceDownSpells
+            | ManaRestriction::ColorlessSpells
+            | ManaRestriction::NonSpells(_)
+            | ManaRestriction::ManaValue(_)
+            | ManaRestriction::SpellsFrom(_)
+            | ManaRestriction::SpellsNotFrom(_)
+            | ManaRestriction::Card(_)
+            | ManaRestriction::OnlySpellsGainsHaste
+            | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
+            | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable
+            | ManaRestriction::OnlySpellsXCosts => self,
+        }
+    }
 
     const fn same(self, other: ManaRestriction) -> bool {
         match (self, other) {
@@ -4169,6 +4239,10 @@ impl ManaRestriction {
             | (ManaRestriction::FaceDownSpells, ManaRestriction::FaceDownSpells)
             | (ManaRestriction::ColorlessSpells, ManaRestriction::ColorlessSpells)
             | (ManaRestriction::ClassLevels, ManaRestriction::ClassLevels)
+            | (ManaRestriction::OnlySpellsGainsHaste, ManaRestriction::OnlySpellsGainsHaste)
+            | (ManaRestriction::OnlySpellsInstantOrSorceryUncounterable, ManaRestriction::OnlySpellsInstantOrSorceryUncounterable)
+            | (ManaRestriction::OnlySpellsXCosts, ManaRestriction::OnlySpellsXCosts)
+            | (ManaRestriction::Nothing, ManaRestriction::Nothing)
             | (ManaRestriction::UnlockDoors, ManaRestriction::UnlockDoors) => true,
             (ManaRestriction::TurnFaceUp { creature: a }, ManaRestriction::TurnFaceUp { creature: b }) => a == b,
             (ManaRestriction::Spells(a), ManaRestriction::Spells(b)) | (ManaRestriction::NonSpells(a), ManaRestriction::NonSpells(b)) => {
@@ -4199,7 +4273,8 @@ impl ManaRestriction {
 
     /// Whether the wire has a word for it: one of `NAMED`, or any of `ManaValue` or `Subtypes` - but one of creature
     /// spells or abilities of creature permanents of a subtype, which no card prints, and of colorless spells any other way
-    /// than "colorless [subtype] spells or abilities of colorless [subtype]s" (Eldrazi Temple's), the one a card prints.
+    /// than "colorless [subtype] spells or abilities of colorless [subtype]s" (Eldrazi Temple's), the one a card prints, and
+    /// "colorless [subtype] spells", what that is as `only_to_cast_spells`.
     pub const fn is_known(self) -> bool {
         if let ManaRestriction::Subtypes(SubtypeSpells { creature: true, abilities: Some(AbilitiesOf::Permanents), .. }) = self {
             return false;
@@ -4207,9 +4282,14 @@ impl ManaRestriction {
         if let ManaRestriction::Subtypes(s) = self
             && s.colorless
         {
-            return !s.creature && matches!(s.abilities, Some(AbilitiesOf::Permanents)) && !s.equip && !s.unlock;
+            return !s.creature && !matches!(s.abilities, Some(AbilitiesOf::Sources)) && !s.equip && !s.unlock;
         }
-        if let ManaRestriction::Subtypes(_) | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::ManaValue(_) | ManaRestriction::Card(_) = self {
+        if let ManaRestriction::Subtypes(_)
+        | ManaRestriction::SubtypeGainsHaste(_)
+        | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
+        | ManaRestriction::ManaValue(_)
+        | ManaRestriction::Card(_) = self
+        {
             return true;
         }
         if let ManaRestriction::AnyOf(_) = self {
@@ -4237,7 +4317,10 @@ impl ManaRestriction {
     /// something only to a spell of some subtypes (`SubtypeGainsHaste`), which only then need working out.
     pub fn reads_subtypes_or_colors(self) -> bool {
         match self {
-            ManaRestriction::Subtypes(_) | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::ColorlessSpells => true,
+            ManaRestriction::Subtypes(_)
+            | ManaRestriction::SubtypeGainsHaste(_)
+            | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
+            | ManaRestriction::ColorlessSpells => true,
             ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_subtypes_or_colors()),
             _ => false,
         }
@@ -4290,6 +4373,12 @@ impl ManaRestriction {
     pub fn may_pay(self, payment: &ManaPayment) -> bool {
         match (self, *payment) {
             (ManaRestriction::CumulativeUpkeep, ManaPayment::CumulativeUpkeep) => true,
+            // Mana that does something to what it pays for and may be spent only to cast spells: any spell.
+            (
+                ManaRestriction::OnlySpellsGainsHaste | ManaRestriction::OnlySpellsSubtypeGainsHaste(_) | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable,
+                ManaPayment::Spell { .. },
+            ) => true,
+            (ManaRestriction::OnlySpellsXCosts, ManaPayment::Spell { x_cost, .. }) => x_cost,
             // Any part of a cost that contains {X}, whatever it is spent for (Rosheen Meanderer's rulings).
             (ManaRestriction::XCosts, payment) => payment.contains_x(),
             (ManaRestriction::AnyOf(parts), _) => parts.iter().any(|r| r.may_pay(payment)),
@@ -4335,8 +4424,13 @@ impl ManaRestriction {
     /// does to the one it is spent on is `effects_on`.
     pub fn effects(self) -> u8 {
         match self {
-            ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_) => MANA_GIVES_HASTE,
-            ManaRestriction::LegendaryUncounterable | ManaRestriction::InstantOrSorceryUncounterable => MANA_MAKES_UNCOUNTERABLE,
+            ManaRestriction::GainsHaste
+            | ManaRestriction::SubtypeGainsHaste(_)
+            | ManaRestriction::OnlySpellsGainsHaste
+            | ManaRestriction::OnlySpellsSubtypeGainsHaste(_) => MANA_GIVES_HASTE,
+            ManaRestriction::LegendaryUncounterable
+            | ManaRestriction::InstantOrSorceryUncounterable
+            | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable => MANA_MAKES_UNCOUNTERABLE,
             ManaRestriction::Subtypes(s) if s.uncounterable => MANA_MAKES_UNCOUNTERABLE,
             _ => 0,
         }
@@ -4348,23 +4442,29 @@ impl ManaRestriction {
     /// for anything else.
     pub fn effects_on(self, payment: &ManaPayment) -> u8 {
         match (self, payment) {
-            (ManaRestriction::SubtypeGainsHaste(wanted), ManaPayment::Spell { types, subtypes, .. }) => {
+            (ManaRestriction::SubtypeGainsHaste(wanted) | ManaRestriction::OnlySpellsSubtypeGainsHaste(wanted), ManaPayment::Spell { types, subtypes, .. }) => {
                 if types.has(CardType::Creature) && wanted.intersects(*subtypes) { MANA_GIVES_HASTE } else { 0 }
             }
-            (ManaRestriction::SubtypeGainsHaste(_), _) => 0,
-            (ManaRestriction::InstantOrSorceryUncounterable, ManaPayment::Spell { types, .. })
+            (ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::OnlySpellsSubtypeGainsHaste(_), _) => 0,
+            (ManaRestriction::InstantOrSorceryUncounterable | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable, ManaPayment::Spell { types, .. })
                 if types.has(CardType::Instant) || types.has(CardType::Sorcery) =>
             {
                 MANA_MAKES_UNCOUNTERABLE
             }
-            (ManaRestriction::InstantOrSorceryUncounterable, _) => 0,
+            (ManaRestriction::InstantOrSorceryUncounterable | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable, _) => 0,
             _ => self.effects(),
         }
     }
 
     /// Whether what it does depends on what it is spent on (`effects_on`), which is then worked out.
     pub fn effects_ask_payment(self) -> bool {
-        matches!(self, ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable)
+        matches!(
+            self,
+            ManaRestriction::SubtypeGainsHaste(_)
+                | ManaRestriction::InstantOrSorceryUncounterable
+                | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
+                | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable
+        )
     }
 
     /// The name a scenario's `Spend:` and the state dump write it by: the limit and the effect, as the C# engine does.
@@ -4382,10 +4482,10 @@ impl ManaRestriction {
         if let ManaRestriction::Card(_) = self {
             return "Card".to_string();
         }
-        // "DragonCreatureSpellsGainHaste".
-        if let ManaRestriction::SubtypeGainsHaste(subtypes) = self {
+        // "DragonCreatureSpellsGainHaste", "Spells, DragonCreatureSpellsGainHaste".
+        if let ManaRestriction::SubtypeGainsHaste(subtypes) | ManaRestriction::OnlySpellsSubtypeGainsHaste(subtypes) = self {
             let types: Vec<String> = subtypes.iter().map(|t| t.name().replace(' ', "")).collect();
-            return format!("{}CreatureSpellsGainHaste", types.join("Or"));
+            return format!("{}{}CreatureSpellsGainHaste", if self.limits() { "Spells, " } else { "" }, types.join("Or"));
         }
         if let ManaRestriction::Subtypes(s) = self {
             let types: Vec<String> = s.subtypes.iter().map(|t| t.name().replace(' ', "")).collect();
@@ -4454,6 +4554,12 @@ impl ManaRestriction {
         {
             return Some(ManaRestriction::SubtypeGainsHaste(names(body)?));
         }
+        if let [limit, does] = text.as_slice()
+            && limit == "spells"
+            && let Some(body) = does.strip_suffix("creaturespellsgainhaste")
+        {
+            return Some(ManaRestriction::OnlySpellsSubtypeGainsHaste(names(body)?));
+        }
         let uncounterable = text.iter().any(|w| w == "cantbecountered");
         if text.len() != 1 + uncounterable as usize {
             return None;
@@ -4496,6 +4602,20 @@ impl ManaRestriction {
         Some(ManaRestriction::Subtypes(SubtypeSpells { subtypes, chosen: false, creature, colorless, uncounterable, abilities, equip, unlock }))
     }
 }
+
+/// Fails the build where a union a card may print, or a named restriction, has no known form limited to casting spells.
+const _: () = {
+    let mut i = 0;
+    while i < ManaRestriction::ANY_OF.len() {
+        assert!(ManaRestriction::AnyOf(ManaRestriction::ANY_OF[i]).only_to_cast_spells().is_known());
+        i += 1;
+    }
+    let mut i = 0;
+    while i < ManaRestriction::NAMED.len() {
+        assert!(ManaRestriction::NAMED[i].0.only_to_cast_spells().is_known());
+        i += 1;
+    }
+};
 
 impl Player {
     /// The starting hand size a game has unless a variant says otherwise (CR 103.5).
@@ -5074,6 +5194,8 @@ mod tests {
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Equipment).or_equip_abilities()));
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors()));
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).colorless().or_abilities_of_permanents()));
+        all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).colorless()));
+        all.push(ManaRestriction::OnlySpellsSubtypeGainsHaste(SubtypeSet::of(&[Subtype::Dragon])));
         all.push(ManaRestriction::mana_value_at_least(4));
         all.push(ManaRestriction::mana_value_at_least_or_x(5));
         all.push(ManaRestriction::mana_value_at_least(12));
@@ -5084,6 +5206,68 @@ mod tests {
             let name = r.name();
             assert_eq!(ManaRestriction::parse(name.split_whitespace()), Some(r), "{name}");
         }
+    }
+
+    /// Two restrictions on the same mana both hold (CR 106.6; Piracy's "spend this mana only to cast spells" over what the land's
+    /// ability says): `only_to_cast_spells` pays for exactly the spells the restriction does and for nothing else, does to each what
+    /// it did, has a word on the wire, and is no larger a thing to keep.
+    #[test]
+    fn a_restriction_limited_to_casting_spells_pays_for_its_spells_and_nothing_else() {
+        let mut all: Vec<ManaRestriction> = ManaRestriction::NAMED.map(|(r, _)| r).to_vec();
+        all.extend(ManaRestriction::ANY_OF.map(ManaRestriction::AnyOf));
+        let elf = SubtypeSet::of(&[Subtype::Elf]);
+        all.extend([
+            ManaRestriction::SubtypeGainsHaste(elf),
+            ManaRestriction::OnlySpellsSubtypeGainsHaste(elf),
+            ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).uncounterable()),
+            ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).or_abilities()),
+            ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).or_abilities_of_permanents()),
+            ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).or_equip_abilities()),
+            ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).or_unlocking_doors()),
+            ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).colorless().or_abilities_of_permanents()),
+            ManaRestriction::Subtypes(SubtypeSpells { creature: true, ..SubtypeSpells::of(Subtype::Elf).or_abilities() }),
+            ManaRestriction::mana_value_at_least(4),
+            ManaRestriction::creature_mana_value_at_least_or_x(4),
+            ManaRestriction::Card(ObjectId(7)),
+            ManaRestriction::Card(ObjectId::NONE),
+        ]);
+        let mut spells = Vec::new();
+        for types in [&[CardType::Creature][..], &[CardType::Artifact], &[CardType::Instant], &[CardType::Enchantment], &[CardType::Planeswalker]] {
+            for (subtypes, colors) in [(SubtypeSet::NONE, ColorSet::NONE), (elf, ColorSet::NONE), (elf, ColorSet::of(Color::Green))] {
+                for from in [ZoneKind::Hand, ZoneKind::Exile] {
+                    for bit in [false, true] {
+                        spells.push(ManaPayment::Spell { types: TypeSet::of(types), subtypes, colors, legendary: bit, mana_value: if bit { 5 } else { 2 }, x: bit,
+                            from, own_card: true, commander: bit, card: if bit { ObjectId(7) } else { ObjectId::NONE }, face_down: bit, x_cost: bit });
+                    }
+                }
+            }
+        }
+        let mut others = vec![ManaPayment::UnlockDoor, ManaPayment::CumulativeUpkeep];
+        for x_cost in [false, true] {
+            others.extend([ManaPayment::Other { x_cost }, ManaPayment::PlayerAbility { x_cost }, ManaPayment::TurnFaceUp { creature: true, x_cost }]);
+            for source in [CardType::Artifact, CardType::Creature, CardType::Land] {
+                others.push(ManaPayment::Ability { source: TypeSet::of(&[source]), subtypes: elf, colors: ColorSet::NONE, on_battlefield: true, equip: true, class_level: true, x_cost });
+            }
+        }
+        for r in all {
+            let both = r.only_to_cast_spells();
+            let name = r.name();
+            for spell in &spells {
+                assert_eq!(both.may_pay(spell), r.may_pay(spell), "{name}: {spell:?}");
+                if r.may_pay(spell) {
+                    assert_eq!(both.effects_on(spell), r.effects_on(spell), "{name}: {spell:?}");
+                }
+            }
+            for other in &others {
+                assert!(!both.may_pay(other), "{name}: {other:?}");
+            }
+            assert!(both.limits() && both.is_known(), "{name}");
+            assert_eq!(both.only_to_cast_spells(), both, "{name}");
+            assert_eq!((both.reads_subtypes_or_colors(), both.reads_colors()), (r.reads_subtypes_or_colors(), r.reads_colors()), "{name}");
+            assert_eq!(ManaRestriction::parse(both.name().split_whitespace()).filter(|_| both.names_card().is_none()), Some(both).filter(|_| both.names_card().is_none()), "{name}");
+        }
+        assert_eq!(std::mem::size_of::<ManaRestriction>(), 80);
+        assert_eq!(std::mem::size_of::<ManaFrom>(), 120);
     }
 
     /// "Spend this mana only to cast creature spells with mana value 4 or greater or creature spells with {X} in their mana costs"
@@ -5387,8 +5571,8 @@ mod tests {
         assert_eq!(restriction.name(), "ColorlessEldraziSpellsOrAbilitiesOfPermanents");
         assert!(restriction.is_known() && restriction.reads_subtypes_or_colors() && restriction.limits());
         assert_eq!(restriction.effects(), 0);
-        // The forms no card prints have no word on the wire.
-        assert!(!ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).colorless()).is_known());
+        // Its form for spells alone has a word on the wire; the forms no card prints have none.
+        assert!(restriction.only_to_cast_spells().is_known());
         assert!(!ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).colorless().or_abilities()).is_known());
     }
 

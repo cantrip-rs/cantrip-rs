@@ -825,10 +825,16 @@ fn cast_card(cx: &Cx, payer: PlayerId, spell: ObjectId) -> ObjectId {
 /// (`ability_text`): a subtype its text names is read through its words (CR 612: Artificial Evolution makes Maelstrom of the Spirit Dragon's mana for Elf spells),
 /// and "the chosen type" is the creature type chosen for it as it entered (CR 607.2a, 614.12a), or none if none was.
 pub fn restriction_from(cx: &Cx, source: ObjectId, restriction: ManaRestriction, by: Option<Linked>) -> ManaRestriction {
+    let read = |subtypes: SubtypeSet| {
+        let words = Query::words(cx, source);
+        subtypes.iter().fold(SubtypeSet::NONE, |set, t| set.with(words.subtype(t)))
+    };
     // "If that mana is spent on a Dragon creature spell" (Carnelian Orb of Dragonkind): its subtypes read the same way.
     if let ManaRestriction::SubtypeGainsHaste(subtypes) = restriction {
-        let words = Query::words(cx, source);
-        return ManaRestriction::SubtypeGainsHaste(subtypes.iter().fold(SubtypeSet::NONE, |set, t| set.with(words.subtype(t))));
+        return ManaRestriction::SubtypeGainsHaste(read(subtypes));
+    }
+    if let ManaRestriction::OnlySpellsSubtypeGainsHaste(subtypes) = restriction {
+        return ManaRestriction::OnlySpellsSubtypeGainsHaste(read(subtypes));
     }
     let ManaRestriction::Subtypes(mut s) = restriction else { return restriction };
     if s.chosen {
@@ -836,8 +842,7 @@ pub fn restriction_from(cx: &Cx, source: ObjectId, restriction: ManaRestriction,
         s.subtypes = chosen.map_or(SubtypeSet::NONE, |t| SubtypeSet::of(&[t]));
         s.chosen = false;
     } else {
-        let words = Query::words(cx, source);
-        s.subtypes = s.subtypes.iter().fold(SubtypeSet::NONE, |set, t| set.with(words.subtype(t)));
+        s.subtypes = read(s.subtypes);
     }
     ManaRestriction::Subtypes(s)
 }

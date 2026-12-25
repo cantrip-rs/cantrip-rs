@@ -737,6 +737,12 @@ public sealed class PromptPresentationTests
         // Geosurge's: a spell of either card type.
         Assert.Equal("artifacts & creatures", Caption(ManaSpendFilterView.ArtifactOrCreatureSpells));
         Assert.Equal("costs with {X}", Caption(ManaSpendFilterView.XCosts));
+        // What Piracy's "only to cast spells" leaves of a land's own restriction, and what the mana still does.
+        Assert.Equal("spells · uncounterable", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.CantBeCountered, [], 0));
+        Assert.Equal("spells · haste", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.GainsHaste, [], 0));
+        Assert.Equal("spells with {X}", Caption(ManaSpendFilterView.SpellsWithXCosts));
+        Assert.Equal("nothing", Caption(ManaSpendFilterView.Nothing));
+        Assert.Equal("colorless eldrazi spells", Caption(ManaSpendFilterView.ColorlessSubtypeSpells, "Eldrazi"));
         Assert.Equal("no type chosen", Caption(ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents));
         Assert.Equal("dragon spells · uncounterable", CardActions.PoolCaption(ManaSpendFilterView.SubtypeSpells, ManaSpendEffectView.CantBeCountered, ["Dragon"], 0));
     }

@@ -1,0 +1,66 @@
+# With Bot2's Ashaya, Soul of the Wild out, its Flamebraider is a Forest land, which Bot1 taps with Piracy. Its effect restricts the mana
+# itself, to Elemental spells or abilities of Elemental sources, and Piracy's "only to cast spells" holds beside it (CR 106.6): the
+# {R}{R} can't pay "{R}: This creature gets +1/+0" of Bot1's Flamekin Brawler, an Elemental, and casts a second Brawler.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Piracy
+Flamekin Brawler
+Flamekin Brawler
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Flamebraider
+Ashaya, Soul of the Wild
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flamekin Brawler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Flamebraider.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ashaya, Soul of the Wild.Cast
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Piracy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Flamebraider.Activate(Ability: two mana)
+Bot1.Colors(Red; Red)
+? Bot1.Mana = {R}{R} (ElementalSpells)
+Bot1.Battlefield.Ashaya, Soul of the Wild.Activate
+Bot1.Hand.Flamekin Brawler.Cast(Spend: R ElementalSpells)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G} (Spells) {R} (ElementalSpells)
+! Bot1.Battlefield.Flamekin Brawler#1.Activate(Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Flamekin Brawler#1.Power = 0
+Bot1.Battlefield.Flamekin Brawler#2.Power = 0

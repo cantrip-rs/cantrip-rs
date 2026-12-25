@@ -147,11 +147,12 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         }
         r if r == ManaRestriction::NONCREATURE_SPELLS => ManaSpendFilterView::NoncreatureSpells,
         // Colorless spells of the subtypes, or abilities of colorless permanents of them (Eldrazi Temple's), the one colorless
-        // form a card prints (`ManaRestriction::is_known`).
+        // form a card prints (`ManaRestriction::is_known`), and its spells alone (`ManaRestriction::only_to_cast_spells`).
         ManaRestriction::Subtypes(s) if s.colorless => {
             subtypes = s.subtypes.iter().map(|t| t.name().to_string()).collect();
             match (s.creature, s.abilities, s.equip, s.unlock) {
                 (false, Some(AbilitiesOf::Permanents), false, false) => ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents,
+                (false, None, false, false) => ManaSpendFilterView::ColorlessSubtypeSpells,
                 _ => panic!("a mana restriction the wire has no word for: {}", restriction.name()),
             }
         }
@@ -187,6 +188,14 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
             subtypes = named.iter().map(|t| t.name().to_string()).collect();
             ManaSpendFilterView::None
         }
+        // The same, spent only to cast spells: told apart from plain `SPELLS` by their effects.
+        ManaRestriction::OnlySpellsGainsHaste | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable => ManaSpendFilterView::Spells,
+        ManaRestriction::OnlySpellsSubtypeGainsHaste(named) => {
+            subtypes = named.iter().map(|t| t.name().to_string()).collect();
+            ManaSpendFilterView::Spells
+        }
+        ManaRestriction::OnlySpellsXCosts => ManaSpendFilterView::SpellsWithXCosts,
+        ManaRestriction::Nothing => ManaSpendFilterView::Nothing,
         // Told apart on the wire by their effects.
         ManaRestriction::LegendaryUncounterable | ManaRestriction::LegendarySpells => ManaSpendFilterView::LegendarySpells,
         ManaRestriction::YourCommander => ManaSpendFilterView::YourCommander,
@@ -284,6 +293,7 @@ pub fn restriction_of(filter: ManaSpendFilterView, effect: ManaSpendEffectView, 
             | ManaSpendFilterView::SubtypeSpellsOrEquipAbilities
             | ManaSpendFilterView::SubtypeSpellsOrUnlockingDoors
             | ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents
+            | ManaSpendFilterView::ColorlessSubtypeSpells
     ) {
         let mut named = SubtypeSet::NONE;
         for name in subtypes {
@@ -293,7 +303,7 @@ pub fn restriction_of(filter: ManaSpendFilterView, effect: ManaSpendEffectView, 
             subtypes: named,
             chosen: false,
             creature: matches!(filter, ManaSpendFilterView::SubtypeCreatureSpells | ManaSpendFilterView::SubtypeCreatureSpellsOrAbilities),
-            colorless: filter == ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents,
+            colorless: matches!(filter, ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents | ManaSpendFilterView::ColorlessSubtypeSpells),
             uncounterable: effect == ManaSpendEffectView::CantBeCountered,
             equip: filter == ManaSpendFilterView::SubtypeSpellsOrEquipAbilities,
             unlock: filter == ManaSpendFilterView::SubtypeSpellsOrUnlockingDoors,
@@ -306,13 +316,14 @@ pub fn restriction_of(filter: ManaSpendFilterView, effect: ManaSpendEffectView, 
             },
         }));
     }
-    // Haste for creature spells of the subtypes beside it, with no limit.
-    if (filter, effect) == (ManaSpendFilterView::None, ManaSpendEffectView::GainsHaste) && !subtypes.is_empty() {
+    // Haste for creature spells of the subtypes beside it, with no limit or only to cast spells.
+    if matches!(filter, ManaSpendFilterView::None | ManaSpendFilterView::Spells) && effect == ManaSpendEffectView::GainsHaste && !subtypes.is_empty() {
         let mut named = SubtypeSet::NONE;
         for name in subtypes {
             named = named.with(Subtype::named(name)?);
         }
-        return Some(ManaRestriction::SubtypeGainsHaste(named));
+        let haste = ManaRestriction::SubtypeGainsHaste(named);
+        return Some(if filter == ManaSpendFilterView::Spells { haste.only_to_cast_spells() } else { haste });
     }
     let unions = ManaRestriction::ANY_OF.into_iter().map(ManaRestriction::AnyOf);
     ManaRestriction::NAMED.into_iter().map(|(r, _)| r).chain(unions).find(|&r| restriction_view(r) == (filter, effect, Vec::new(), 0))
@@ -3095,6 +3106,20 @@ mod tests {
         // Boseiju, Who Shelters All's: no limit, and the spell can't be countered.
         let (filter, effect, ..) = restriction_view(ManaRestriction::InstantOrSorceryUncounterable);
         assert_eq!((filter, effect), (ManaSpendFilterView::None, ManaSpendEffectView::CantBeCountered));
+        // The forms Piracy's "only to cast spells" gives what a land's own ability says (`only_to_cast_spells`).
+        for (own, filter, effect) in [
+            (ManaRestriction::InstantOrSorceryUncounterable, ManaSpendFilterView::Spells, ManaSpendEffectView::CantBeCountered),
+            (ManaRestriction::GainsHaste, ManaSpendFilterView::Spells, ManaSpendEffectView::GainsHaste),
+            (carnelian, ManaSpendFilterView::Spells, ManaSpendEffectView::GainsHaste),
+            (ManaRestriction::XCosts, ManaSpendFilterView::SpellsWithXCosts, ManaSpendEffectView::None),
+            (ManaRestriction::ABILITIES, ManaSpendFilterView::Nothing, ManaSpendEffectView::None),
+            (ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).colorless().or_abilities_of_permanents()), ManaSpendFilterView::ColorlessSubtypeSpells, ManaSpendEffectView::None),
+        ] {
+            let both = own.only_to_cast_spells();
+            let (f, e, subtypes, mana_value) = restriction_view(both);
+            assert_eq!((f, e), (filter, effect), "{}", both.name());
+            assert_eq!(restriction_of(f, e, &subtypes, mana_value, ObjectId::NONE), Some(both), "{}", both.name());
+        }
         // Smoky Lounge's: Room spells and unlocking doors.
         let lounge = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors());
         let (filter, effect, subtypes, mana_value) = restriction_view(lounge);

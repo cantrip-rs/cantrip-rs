@@ -497,12 +497,15 @@ public static class GameText
         // Mana a rule tells apart by the permanent that produced it (CR 106.3): "1 white from Barracks of the Thousand"; or only
         // by what that was: "1 green (as a source that was: creature)".
         // Mana only some costs take, said so: cumulative upkeep's, and that for costs that contain {X} (Rosheen Meanderer's).
-        foreach (RestrictedManaView apart in player.RestrictedMana.Where(mana => !mana.Source.IsNone || mana.SourceWas.Length > 0 || mana.Snow || mana.Filter is ManaSpendFilterView.CumulativeUpkeep or ManaSpendFilterView.XCosts))
+        foreach (RestrictedManaView apart in player.RestrictedMana.Where(mana => !mana.Source.IsNone || mana.SourceWas.Length > 0 || mana.Snow || mana.Filter is ManaSpendFilterView.CumulativeUpkeep or ManaSpendFilterView.XCosts
+            or ManaSpendFilterView.SpellsWithXCosts or ManaSpendFilterView.Nothing))
         {
             string only = apart.Filter switch
             {
                 ManaSpendFilterView.CumulativeUpkeep => " (only for cumulative upkeep costs)",
                 ManaSpendFilterView.XCosts => " (only for costs that contain {X})",
+                ManaSpendFilterView.SpellsWithXCosts => " (only for spells whose cost contains {X})",
+                ManaSpendFilterView.Nothing => " (can't be spent on anything)",
                 _ => "",
             };
             text.Append(CultureInfo.InvariantCulture,

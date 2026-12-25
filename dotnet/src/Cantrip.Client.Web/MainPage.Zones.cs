@@ -833,6 +833,9 @@ public sealed partial class MainPage
                 "Spend this mana only to cast a face-down spell or turn a creature face up.",
             ManaSpendFilterView.ColorlessSpells => "Spend this mana only to cast colorless spells.",
             ManaSpendFilterView.Spells => "Spend this mana only to cast spells.",
+            ManaSpendFilterView.SpellsWithXCosts => "Spend this mana only to cast spells whose total cost contains {X}.",
+            ManaSpendFilterView.Nothing => "This mana can't be spent on anything: what restricts it leaves nothing it may pay for.",
+            ManaSpendFilterView.ColorlessSubtypeSpells => $"Spend this mana only to cast colorless {CardActions.Subtypes(subtypes)} spells.",
             ManaSpendFilterView.GainingClassLevels => "Spend this mana only to gain a Class level.",
             ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels =>
                 "Spend this mana only to cast an instant or sorcery spell or to gain a Class level.",
@@ -841,9 +844,11 @@ public sealed partial class MainPage
 
         return effect switch
         {
-            ManaSpendEffectView.GainsHaste when filter == ManaSpendFilterView.None && subtypes.Count > 0 =>
+            ManaSpendEffectView.GainsHaste when filter is ManaSpendFilterView.None or ManaSpendFilterView.Spells && subtypes.Count > 0 =>
                 text + $" A {CardActions.Subtypes(subtypes)} creature spell it is spent on gains haste until end of turn.",
             ManaSpendEffectView.GainsHaste => text + " A creature spell it is spent on gains haste until end of turn.",
+            ManaSpendEffectView.CantBeCountered when filter == ManaSpendFilterView.Spells =>
+                text + " An instant or sorcery spell it is spent on can't be countered.",
             ManaSpendEffectView.CantBeCountered => text + " The spell it is spent on can't be countered.",
             _ => text,
         };

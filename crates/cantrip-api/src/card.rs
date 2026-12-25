@@ -3229,7 +3229,8 @@ pub enum LastingRuleKind {
     /// "[You] may tap [these lands] for mana. Spend this mana only to cast spells" (CR 106.6, 106.12, 602.2, 605.1a): the player the
     /// rule's words named (its `about`) may activate the mana abilities with {T} in their cost of each land the set takes in,
     /// though another player controls it. They are the abilities' activator: they pay the costs, the mana is theirs, and it may be
-    /// spent only on casting spells (`ManaRestriction::SPELLS`), unless the ability restricts it already. The set is asked as an
+    /// spent only on casting spells (`ManaRestriction::SPELLS`), and only as the ability restricts it too, where it does
+    /// (`ManaRestriction::only_to_cast_spells`). The set is asked as an
     /// ability would be activated, so it takes in a land that arrives later (CR 611.2c). A land that names who may activate its
     /// abilities (`ActivatedDef::activators`) is as it says. No other ability of the land is theirs to activate. Piracy.
     MayTapForManaToCastSpells,

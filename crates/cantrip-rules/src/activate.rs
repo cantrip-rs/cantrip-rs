@@ -199,11 +199,20 @@ fn taps_anothers_land(cx: &Cx, id: ObjectId, player: PlayerId, def: &ActivatedDe
         && static_rules::may_tap_for_mana(cx, player, id)
 }
 
+/// Whether the mana `player` makes by activating `def` of the permanent `id` may be spent only to cast spells, whatever the ability
+/// says of it (CR 106.6): a land's they may tap only because of a rule that says so (`LastingRuleKind::MayTapForManaToCastSpells`).
+pub(crate) fn mana_only_to_cast_spells(cx: &Cx, id: ObjectId, player: PlayerId, def: &ActivatedDef) -> bool {
+    def.activators.is_none() && taps_anothers_land(cx, id, player, def)
+}
+
 /// What restricts the mana `player` makes by activating `def` of the permanent `id` (CR 106.6), before the source's words and
-/// choices are read (`restriction_from`): what the ability says; else, of a land they may tap only because of a rule that says so,
-/// that the mana is spent on casting spells.
+/// choices are read (`restriction_from`): what the ability says, and what the rule that lets them tap the land says
+/// (`mana_only_to_cast_spells`), both of the mana where there are both.
 pub(crate) fn restriction_of_activation(cx: &Cx, id: ObjectId, player: PlayerId, def: &ActivatedDef) -> Option<ManaRestriction> {
-    def.restricted.or_else(|| (def.activators.is_none() && taps_anothers_land(cx, id, player, def)).then_some(ManaRestriction::SPELLS))
+    if mana_only_to_cast_spells(cx, id, player, def) {
+        return Some(def.restricted.map_or(ManaRestriction::SPELLS, ManaRestriction::only_to_cast_spells));
+    }
+    def.restricted
 }
 
 /// The activated abilities `player` may begin to activate now (CR 602.2), whatever they cost.

@@ -290,14 +290,15 @@ public sealed class CardActions
                     {
                         ManaSpendFilterView.NotNonartifactSpells => "can't be spent on nonartifact spells",
                         ManaSpendFilterView.NotSpellsFromHand => "can't be spent on spells cast from your hand",
+                        ManaSpendFilterView.Nothing => "can't be spent on anything",
                         _ => $"only for {Restricted(option.Filter, option.SpendSubtypes, option.SpendManaValue)}",
                     });
                 }
 
                 if (option.Effect == ManaSpendEffectView.GainsHaste)
                 {
-                    // With no filter, subtypes say which creature spells (Carnelian Orb of Dragonkind's Dragons).
-                    notes.Add(option.Filter == ManaSpendFilterView.None && option.SpendSubtypes is { Count: > 0 }
+                    // With no filter or any spell, subtypes say which creature spells (Carnelian Orb of Dragonkind's Dragons).
+                    notes.Add(option.Filter is ManaSpendFilterView.None or ManaSpendFilterView.Spells && option.SpendSubtypes is { Count: > 0 }
                         ? $"a {Subtypes(option.SpendSubtypes)} creature spell it pays for gains haste"
                         : "a creature spell it pays for gains haste");
                 }
@@ -759,6 +760,9 @@ public sealed class CardActions
         ManaSpendFilterView.ArtifactSpellsOrAbilities => "artifact spells and abilities of artifact sources",
         ManaSpendFilterView.ArtifactSpellsOrAnyAbility => "artifact spells and abilities",
         ManaSpendFilterView.Card => "casting one card",
+        ManaSpendFilterView.SpellsWithXCosts => "spells whose cost contains {X}",
+        ManaSpendFilterView.Nothing => "nothing",
+        ManaSpendFilterView.ColorlessSubtypeSpells => $"colorless {Subtypes(subtypes)} spells",
         _ => "anything",
     };
 
@@ -824,7 +828,13 @@ public sealed class CardActions
             (ManaSpendFilterView.FaceDownSpells, _) => "face-down spells",
             (ManaSpendFilterView.FaceDownSpellsOrTurningCreaturesFaceUp, _) => "face-down spells & turning creatures face up",
             (ManaSpendFilterView.ColorlessSpells, _) => "colorless spells",
+            // Boseiju, Who Shelters All's and Arena of Glory's, tapped with Piracy: any spell, and what the mana does to some.
+            (ManaSpendFilterView.Spells, ManaSpendEffectView.GainsHaste) => "spells · haste",
+            (ManaSpendFilterView.Spells, ManaSpendEffectView.CantBeCountered) => "spells · uncounterable",
             (ManaSpendFilterView.Spells, _) => "spells",
+            (ManaSpendFilterView.SpellsWithXCosts, _) => "spells with {X}",
+            (ManaSpendFilterView.Nothing, _) => "nothing",
+            (ManaSpendFilterView.ColorlessSubtypeSpells, _) => $"colorless {named} spells",
             (ManaSpendFilterView.GainingClassLevels, _) => "Class levels",
             (ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels, _) => "instants, sorceries & Class levels",
             (_, ManaSpendEffectView.GainsHaste) => "haste",

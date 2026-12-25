@@ -435,16 +435,26 @@ pub enum ManaSpendFilterView {
     SpellsNotFromHand,
     /// Artifact spells or creature spells: "artifact or creature spells" (Geosurge).
     ArtifactOrCreatureSpells,
+    /// Only to cast spells whose total cost contains {X} (CR 106.6, 107.3): `XCosts` mana that may be spent only to cast spells too
+    /// (Piracy's from a land that Rosheen Meanderer's restriction is on).
+    SpellsWithXCosts,
+    /// Nothing: its restrictions together leave nothing it may be spent on (CR 106.6), as "only to activate abilities" and "only to
+    /// cast spells" do (Piracy).
+    Nothing,
+    /// Only to cast colorless spells with one of the subtypes named beside it: Eldrazi Temple's mana that may be spent only to cast
+    /// spells too (Piracy).
+    ColorlessSubtypeSpells,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum ManaSpendEffectView {
     #[default]
     None,
-    /// A creature spell it pays for gains haste until end of turn - with no filter and subtypes beside it, only a creature
-    /// spell with one of them (`spend_subtypes`).
+    /// A creature spell it pays for gains haste until end of turn - with no filter or `Spells` and subtypes beside it, only a
+    /// creature spell with one of them (`spend_subtypes`).
     GainsHaste,
-    /// A spell it pays for can't be countered - with no filter, only an instant or sorcery spell (Boseiju, Who Shelters All).
+    /// A spell it pays for can't be countered - with no filter or `Spells`, only an instant or sorcery spell (Boseiju, Who Shelters
+    /// All).
     CantBeCountered,
 }
 
@@ -548,7 +558,7 @@ pub struct RestrictedManaView {
     pub filter: ManaSpendFilterView,
     pub effect: ManaSpendEffectView,
     /// For `SubtypeSpells` and `SubtypeCreatureSpells`: the subtypes, any one of which the spell must have; empty for a
-    /// chosen type never chosen, which no spell has. With no filter and `GainsHaste`: the subtypes a creature spell must
+    /// chosen type never chosen, which no spell has. With no filter or `Spells` and `GainsHaste`: the subtypes a creature spell must
     /// have one of to gain haste ("a Dragon creature spell"); empty for any creature spell.
     pub spend_subtypes: Vec<String>,
     /// For `ManaValueSpells`, `ManaValueOrXSpells` and `CreatureManaValueOrXSpells`: the least mana value the spell may have; 0 otherwise.

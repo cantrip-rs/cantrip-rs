@@ -534,6 +534,18 @@ public enum ManaSpendFilterView
     SpellsNotFromHand = 46,
     /// <summary>Only to cast artifact or creature spells, a spell with either card type (CR 106.6; Geosurge).</summary>
     ArtifactOrCreatureSpells = 47,
+    /// <summary>
+    /// Only to cast spells whose total cost contains {X} (CR 106.6, 107.3): <see cref="XCosts"/> mana that may be spent only to cast
+    /// spells too (Piracy).
+    /// </summary>
+    SpellsWithXCosts = 48,
+    /// <summary>Nothing: its restrictions together leave nothing it may be spent on, as "only abilities" and "only spells" do (Piracy).</summary>
+    Nothing = 49,
+    /// <summary>
+    /// Only to cast colorless spells with one of the subtypes named beside it: Eldrazi Temple's mana that may be spent only to cast
+    /// spells too (Piracy).
+    /// </summary>
+    ColorlessSubtypeSpells = 50,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

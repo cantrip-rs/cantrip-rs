@@ -431,6 +431,13 @@ is the `ManaSpendFilterView` `ArtifactOrCreatureSpells` (47): a spell with eithe
 or a creature. The pool chip reads "artifacts & creatures", its tooltip "Spend this mana only to cast artifact or creature
 spells." Version 268.
 
+**Mana two things restrict.** What Piracy's "Spend this mana only to cast spells" makes of mana the land's own ability restricts too
+(CR 106.6) is one restriction, the part both allow, with what the mana does to what it pays for beside it: most are words above
+(Power Depot's is `ArtifactSpells`). `Spells` with an effect is Boseiju, Who Shelters All's (`CantBeCountered`: an instant or sorcery
+spell) and Arena of Glory's (`GainsHaste`, with subtypes beside it only a creature spell with one of them). `SpellsWithXCosts` (48) is
+only for spells whose total cost contains {X}, `Nothing` (49) for mana nothing may be paid with ("only to activate abilities" of a land
+tapped so), and `ColorlessSubtypeSpells` (50) Eldrazi Temple's without its abilities. Version 270.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -716,6 +723,9 @@ are unchanged.
 
 Protocol 268 adds the mana spend filter `ArtifactOrCreatureSpells` (47; CR 106.6), for Geosurge. Prior filter values are
 unchanged.
+
+Protocol 270 adds the mana spend filters `SpellsWithXCosts` (48), `Nothing` (49) and `ColorlessSubtypeSpells` (50; CR 106.6), for mana
+Piracy restricts beside the land's own ability, and `Spells` may come with an effect. Prior filter values are unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

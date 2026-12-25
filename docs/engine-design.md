@@ -3835,7 +3835,12 @@ Sorcerer Class, in a union with instant and sorcery spells), and `NotNonartifact
 `SubtypeGainsHaste(subtypes)` limits nothing and gives haste only to a creature spell with one of the subtypes (Carnelian
 Orb of Dragonkind's "a Dragon creature spell", CR 106.6): an effect of the mana, no trigger, so what it does is judged
 per mana as it is spent (`ManaRestriction::effects_on`, the spell's subtypes worked out for it). `InstantOrSorceryUncounterable`
-is the same for Boseiju, Who Shelters All: no limit, and only an instant or sorcery spell can't be countered. A subtype
+is the same for Boseiju, Who Shelters All: no limit, and only an instant or sorcery spell can't be countered.
+Mana two things restrict - the land's own ability, and Piracy's "spend this mana only to cast spells" of a land another player
+controls - is under both (CR 106.6), kept as the one restriction that says so (`ManaRestriction::only_to_cast_spells`): the part of the
+ability's that is for spells, `OnlySpellsGainsHaste` and its like where the ability's mana limits nothing and only does something,
+`Nothing` where no spell is among what it pays for. So the pool, the payment, the advice and the wire read it as they read any, and a unit
+of mana is no larger for it. A subtype
 is any of hundreds, so the pool's list holds whatever restrictions the game made; those with no subtype or number are a named list
 (`ManaRestriction::NAMED`, which the build checks a card's `.only_for` against). A mana ability's restriction is made
 concrete as it is activated (`pay::mana::restriction_from`): its subtype words read through its source's words (CR 612),
