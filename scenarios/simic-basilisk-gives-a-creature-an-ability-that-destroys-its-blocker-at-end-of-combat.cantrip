@@ -1,0 +1,83 @@
+# Simic Basilisk (graft 3) enters 3/3 and gives a counter to Memnite. "{1}{G}: Until end of turn, target creature with
+# a +1/+1 counter on it gains 'Whenever this creature deals combat damage to a creature, destroy that creature at end
+# of combat.'" It is not paid with {B}{R}, and Bot2's Phyrexian Walker, with no counter, is refused. On turn 3 the 2/2
+# Memnite is blocked by the 0/3 Walker, which survives the damage and is destroyed at end of combat. On turn 5 Memnite
+# no longer has the ability: the second Walker blocks it and lives.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Simic Basilisk
+Memnite
+Mox Jet
+Mox Ruby
+Forest
+Island x13
+
+[Bot2 Deck]
+Phyrexian Walker
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Simic Basilisk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Simic Basilisk.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Simic Basilisk.Power = 3
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+! Bot1.Battlefield.Simic Basilisk.Activate(Bot1.Battlefield.Memnite; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Simic Basilisk.Activate(Bot2.Battlefield.Phyrexian Walker#1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Simic Basilisk.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Phyrexian Walker#1 > Memnite)
+[T3 Bot1.CombatDamage]
+? Bot2.Battlefield.Phyrexian Walker#1.Damage = 2
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Phyrexian Walker
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot2.Graveyard = Phyrexian Walker
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Battlefield.Simic Basilisk.Counters.PlusOnePlusOne = 2
