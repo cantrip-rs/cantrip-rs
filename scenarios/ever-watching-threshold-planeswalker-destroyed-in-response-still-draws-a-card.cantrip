@@ -1,0 +1,61 @@
+# Ever-Watching Threshold: "if they attacked you and/or a planeswalker you control" asks about the declaration of attackers, so
+# it stays true when that planeswalker is gone as the ability resolves (CR 508.6, 603.4, 608.2i). Bot2's Memnite attacks Ajani
+# Resolute on turn 4. With the trigger on the stack, Bot2 destroys Ajani with Hero's Downfall. Bot1 still draws.
+# Hand: 7 opening, minus Black Lotus and Ever-Watching on turn 1 (5), plus the turn-3 draw (6), minus the second Black Lotus and
+# Ajani on turn 3 (4), plus the trigger's draw on turn 4 (5).
+
+[Bot1 Deck]
+Ever-Watching Threshold
+Black Lotus
+Black Lotus
+Ajani Resolute
+Island x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Hero's Downfall
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ever-Watching Threshold.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani Resolute.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1.Battlefield.Ajani Resolute)
+? Stack.Count = 1
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Hero's Downfall.Cast(Bot1.Battlefield.Ajani Resolute)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield = Ever-Watching Threshold
+? Bot1.Hand.Count = 4
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 5
