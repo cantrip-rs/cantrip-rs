@@ -55,6 +55,23 @@ pub fn this_cant_attack_a_player_it_attacked_this_turn(q: &dyn Query, asker: &As
         || !q.history().this_turn().iter().any(|r| matches!(r.event, Event::Attacks { attacker: a, defender: d, .. } if a == attacker && d == defender))
 }
 
+/// "Each player may attack only the nearest opponent in the chosen direction and planeswalkers controlled by that opponent" (CR
+/// 508.1c) as a `CardDef::attack_rules` entry of `def`, whose `labels` are left and right in that order (`choose::chosen_option`): turn
+/// order goes to the left (CR 101.4), so the nearest opponent to the left is the first after the attacking creature's controller, and
+/// to the right the last, whoever has left the game passed over. With no direction chosen nothing is restricted. A battle is neither
+/// that opponent nor a planeswalker, whoever protects it, so no one may attack one (CR 506.3, 101.2). Creatures put onto the
+/// battlefield attacking are not declared (Mystic Barrier's ruling). Mystic Barrier and Pramikon, Sky Rampart print it.
+pub fn attack_only_the_nearest_opponent(q: &dyn Query, asker: &Asker, def: &'static CardDef, attacker: ObjectId, attacked: Target) -> bool {
+    let Some(direction) = crate::choose::chosen_option(q, asker, def) else { return true };
+    let mut others = q.state().turn_order_from(q.controller(attacker)).skip(1);
+    let nearest = if direction == 0 { others.next() } else { others.last() };
+    match attacked {
+        Target::Player(player) => Some(player) == nearest,
+        Target::Object(id) => q.chars(id).is(CardType::Planeswalker) && Some(q.controller(id)) == nearest,
+        _ => false,
+    }
+}
+
 /// "This creature can't block creatures with power 2 or greater" (CR 509.1b): as the source, a blocker, would block an attacker
 /// whose current power is 2 or more, as blockers are declared. Ironclaw Orcs and Brassclaw Orcs print it.
 pub fn this_cant_block_power_two_or_greater(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {

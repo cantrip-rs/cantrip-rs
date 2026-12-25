@@ -770,7 +770,8 @@ pub fn this_entered_this_turn(view: &dyn LayerQuery, source: ObjectId) -> bool {
     entered_this_turn(view.history(), source) || (view.state().obj(source).controlled_since == view.state().turn.number && !ever_entered())
 }
 
-/// `this_entered_this_turn` for a static ability that gives the permanent something itself (Drownyard Behemoth).
+/// `this_entered_this_turn` for a static ability that gives the permanent something itself (Drownyard Behemoth; Thrasta,
+/// Tempest's Roar).
 pub fn itself_while_it_entered_this_turn(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
     source == affected && this_entered_this_turn(view, source)
 }
