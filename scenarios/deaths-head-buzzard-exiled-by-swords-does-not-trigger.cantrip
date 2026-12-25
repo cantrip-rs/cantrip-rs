@@ -1,0 +1,33 @@
+# Death's-Head Buzzard (2/1 flying): "When this creature dies, all creatures get -1/-1 until end of turn." Bot2 exiles the Buzzard
+# with Swords to Plowshares on turn 2. The Buzzard leaves the battlefield but does not die, so the death trigger never fires and
+# Bot1's Memnite lives. Bot1 gains 2 life from Swords.
+
+[Bot1 Deck]
+Black Lotus
+Death's-Head Buzzard
+Memnite
+Swamp x14
+
+[Bot2 Deck]
+Swords to Plowshares
+Mox Pearl
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Death's-Head Buzzard.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Death's-Head Buzzard)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot1.Battlefield = Memnite; Swamp
+Bot2.Life = 20
+Bot2.Battlefield = Mox Pearl

@@ -1,0 +1,42 @@
+# Death's-Head Buzzard (2/1 flying): "all creatures get -1/-1 until end of turn". Bot2 Bolts it on turn 2: Bot2's Ornithopter
+# (0/2) survives as a -1/1 and is 0/2 again on turn 3, while Bot1's Memnite (1/1) dies.
+
+[Bot1 Deck]
+Black Lotus
+Death's-Head Buzzard
+Memnite
+Swamp x14
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Death's-Head Buzzard.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Death's-Head Buzzard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Battlefield = Swamp
+Bot2.Life = 20
+Bot2.Battlefield = Mountain; Ornithopter

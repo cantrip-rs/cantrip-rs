@@ -1,0 +1,32 @@
+# Death's-Head Buzzard (2/1 flying): "When this creature dies, all creatures get -1/-1 until end of turn." Bot2 Bolts the Buzzard
+# on turn 2, and its trigger gives Bot1's Memnite (1/1) -1/-1, which kills it. Bot1 and Bot2 keep their life totals.
+
+[Bot1 Deck]
+Black Lotus
+Death's-Head Buzzard
+Memnite
+Swamp x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Death's-Head Buzzard.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Death's-Head Buzzard)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Battlefield = Swamp
+Bot2.Life = 20
+Bot2.Battlefield = Mountain
