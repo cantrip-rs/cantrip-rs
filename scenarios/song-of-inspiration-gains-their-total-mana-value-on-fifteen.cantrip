@@ -1,0 +1,46 @@
+# The 9 becomes 15: the two cards return and Bot1 gains 6, their total mana value.
+
+[Bot1 Deck]
+Bazaar of Baghdad
+Black Lotus
+Mox Emerald
+Song of Inspiration
+Hill Giant
+Mind Stone
+Shock
+Black Lotus
+Memnite
+Forest
+Island x9
+
+[Bot2 Deck]
+Black Lotus
+Island x12
+
+[Dice]
+9
+
+[Actions]
+Bot1.Hand.Bazaar of Baghdad.Play
+Bot1.Battlefield.Bazaar of Baghdad.Activate
+Bot1.Choose(Hill Giant; Mind Stone; Shock)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Song of Inspiration.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Song of Inspiration.Cast
+Bot1.Target(Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Mind Stone)
+
+[Expect]
+Bot1.DiceRolled = d20: 15 (natural 9)
+Bot1.Hand = Hill Giant; Memnite; Mind Stone
+Bot1.Life = 26

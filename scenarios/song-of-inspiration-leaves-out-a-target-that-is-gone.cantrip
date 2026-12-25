@@ -1,0 +1,55 @@
+# Two targets, and Bot2's Withered Wretch exiles Hill Giant in response: only Mind Stone (2) is added, 13 becomes 15, it
+# returns, and Bot1 gains 2 (CR 608.2b).
+
+[Bot1 Deck]
+Bazaar of Baghdad
+Black Lotus
+Mox Emerald
+Song of Inspiration
+Hill Giant
+Mind Stone
+Shock
+Black Lotus
+Memnite
+Forest
+Island x9
+
+[Bot2 Deck]
+Black Lotus
+Withered Wretch
+Swamp
+Island x12
+
+[Dice]
+13
+
+[Actions]
+Bot1.Hand.Bazaar of Baghdad.Play
+Bot1.Battlefield.Bazaar of Baghdad.Activate
+Bot1.Choose(Hill Giant; Mind Stone; Shock)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Withered Wretch.Cast
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Song of Inspiration.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Song of Inspiration.Cast
+Bot1.Target(Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Mind Stone)
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Withered Wretch.Activate(Bot1.Graveyard.Hill Giant)
+
+[Expect]
+Bot1.DiceRolled = d20: 15 (natural 13)
+Bot1.Hand = Memnite; Mind Stone
+Bot1.Life = 22
+Exile = Hill Giant
