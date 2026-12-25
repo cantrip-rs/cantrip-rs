@@ -1,0 +1,71 @@
+# Najeela: any Warrior attacking triggers her. In Bot1's main phase the five-color ability is refused with the mana at hand
+# (only during combat). On turn 5 Bot2 attacks Bot3 with Crazed Goblin (a Warrior) and Memnite (none): one trigger, Bot1 decides, and
+# Bot2, who controls the Goblin, creates the token and has it attack Bot1. Bot1 then pays in Bot2's combat, and Bot2's three attackers
+# untap and gain lifelink.
+
+[Bot1 Deck]
+Najeela, the Blade-Blossom
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x14
+
+[Bot2 Deck]
+Mountain
+Crazed Goblin
+Memnite
+Island x17
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Najeela, the Blade-Blossom.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Crazed Goblin.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+! Bot1.Battlefield.Najeela, the Blade-Blossom.Activate
+[T5 Bot2.Main1]
+Bot2.Attack(Crazed Goblin > Bot3; Memnite > Bot3)
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Target(Bot1)
+? Combat.Attackers = Crazed Goblin > Bot3; Memnite > Bot3; Warrior Token > Bot1
+? Bot2.Battlefield.Warrior Token.Tapped = true
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Najeela, the Blade-Blossom.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot2.Battlefield.Warrior Token.Tapped = false
+? Bot2.Battlefield.Memnite.Keywords = Haste; Lifelink; Trample
+? Bot1.Battlefield.Najeela, the Blade-Blossom.Keywords = (absent)
+[T5 Bot2.EndCombat]
+
+[Expect]
+Bot1.Life = 19
+Bot3.Life = 18
+Bot2.Life = 23

@@ -1,0 +1,48 @@
+# Najeela attacks and triggers. In response Bot2 takes Najeela with Ray of Command. The ability is still Bot1's (CR 603.3a), so Bot1 decides;
+# the Warrior's controller as it resolves is Bot2, who creates the token (CR 608.2h). It is tapped, but isn't attacking: it is Bot1's
+# combat (CR 508.4).
+
+[Bot1 Deck]
+Najeela, the Blade-Blossom
+Black Lotus
+Island x18
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Ray of Command
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Najeela, the Blade-Blossom.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Najeela, the Blade-Blossom > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Najeela, the Blade-Blossom)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Najeela, the Blade-Blossom.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield.Warrior Token.Tapped = true
+? Bot1.Battlefield.Warrior Token = (absent)
+? Combat.Attackers =
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
