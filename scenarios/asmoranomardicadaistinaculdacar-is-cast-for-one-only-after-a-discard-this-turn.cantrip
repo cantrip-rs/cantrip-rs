@@ -1,0 +1,59 @@
+# Asmoranomardicadaistinaculdacar: "As long as you've discarded a card this turn, you may pay {B/R} to cast this spell"
+# (CR 118.6, 118.9). With {B} in the pool it can't be cast. After Faithless Looting discards two Islands it costs that
+# {B}; its enters ability searches a library with no card named The Underworld Cookbook, and Bot1 finds nothing. On turn
+# 3 the second one, with nothing discarded that turn, can't be cast until Tormenting Voice discards a single card.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Faithless Looting
+Asmoranomardicadaistinaculdacar
+Asmoranomardicadaistinaculdacar
+Island
+Island
+Tormenting Voice
+Plains
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Asmoranomardicadaistinaculdacar#1.Cast(Ability: Pay {B/R})
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast(Spend: R)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1; Island#2)
+? Bot1.Mana = {B}
+Bot1.Hand.Asmoranomardicadaistinaculdacar#1.Cast(Ability: Pay {B/R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Asmoranomardicadaistinaculdacar.Colors = Black; Red
+? Bot1.Hand = Asmoranomardicadaistinaculdacar; Tormenting Voice; Plains
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Asmoranomardicadaistinaculdacar.Cast(Ability: Pay {B/R})
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tormenting Voice.Cast(Spend: R, W)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+Bot1.Hand.Asmoranomardicadaistinaculdacar.Cast(Ability: Pay {B/R})
+
+[Expect]
+Turn = 3
+Bot1.Mana =
+Bot1.Hand = Island; Island
+Bot1.Battlefield.Asmoranomardicadaistinaculdacar.Power = 3
+Bot1.Battlefield.Asmoranomardicadaistinaculdacar.Subtypes = Human; Wizard

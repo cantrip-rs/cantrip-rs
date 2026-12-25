@@ -1,0 +1,66 @@
+# Asmoranomardicadaistinaculdacar: "Sacrifice two Foods: Target creature deals 6 damage to itself." The ability can't be
+# activated without two Foods. Witch's Oven makes two of Steel Wall (toughness 4). Bot2's Healer's Hawk (lifelink) deals
+# the damage itself: it dies and Bot2 gains 6 life (CR 702.15b). Bot1 declined the search.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Faithless Looting
+Asmoranomardicadaistinaculdacar
+Witch's Oven
+Steel Wall
+Island
+Black Lotus
+Island
+Island x15
+
+[Bot2 Deck]
+Mox Pearl
+Healer's Hawk
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1; Island#2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Asmoranomardicadaistinaculdacar.Cast(Ability: Pay {B/R})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Witch's Oven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healer's Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Asmoranomardicadaistinaculdacar.Activate(Bot2.Battlefield.Healer's Hawk; Cost: short)
+Bot1.Battlefield.Witch's Oven.Activate(Sacrifice: Steel Wall)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Asmoranomardicadaistinaculdacar.Activate(Bot2.Battlefield.Healer's Hawk; Sacrifice: Food Token#1; Sacrifice: Food Token#2)
+? Bot1.Battlefield.Food Token = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot2.Life = 26
+Bot2.Graveyard = Healer's Hawk
+Bot1.Life = 20

@@ -1,0 +1,59 @@
+# Asmoranomardicadaistinaculdacar: "you may pay {B/R} to cast this spell" names no zone, so it holds for a commander in the command
+# zone, plus the commander tax (CR 118.9d, 903.8). Bot1 discards to Faithless Looting and casts it for {B}. Lightning Bolt kills it,
+# and that turn Bot1 can't cast it again for {R} alone, and does for {R} and {2} more.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Asmoranomardicadaistinaculdacar
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Faithless Looting
+Lightning Bolt
+Black Lotus
+Lotus Petal
+Mountain
+Mountain x18
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Command.Asmoranomardicadaistinaculdacar.Cast(Ability: Pay {B/R})
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast(Spend: R)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain#1; Mountain#2)
+Bot1.Command.Asmoranomardicadaistinaculdacar.Cast(Ability: Pay {B/R})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Asmoranomardicadaistinaculdacar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Command = Asmoranomardicadaistinaculdacar
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Command.Asmoranomardicadaistinaculdacar.Cast(Ability: Pay {B/R}; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Asmoranomardicadaistinaculdacar.Cast(Ability: Pay {B/R})
+
+[Expect]
+Turn = 1
+Bot1.Mana = {R}
