@@ -1,0 +1,35 @@
+# Compelled Duel targets any creature, so Bot2's own Phyrexian Walker (0/3) is a legal target, and it is a 3/6 until
+# end of turn. No creature attacks, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Compelled Duel
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Compelled Duel.Cast(Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = 3
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 6
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
