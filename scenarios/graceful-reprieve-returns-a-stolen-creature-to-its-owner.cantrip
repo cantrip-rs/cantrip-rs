@@ -1,0 +1,48 @@
+# Graceful Reprieve: Bot1 has taken control of Bot2's Memnite with Act of Treason, casts Graceful Reprieve on it and
+# kills it with Lightning Bolt. It dies into Bot2's graveyard, and the delayed ability returns it under its owner's
+# control (CR 110.2a), not under Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Act of Treason
+Graceful Reprieve
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Types = Artifact; Creature
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Graceful Reprieve.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard =
+Bot2.Battlefield = Memnite; Ornithopter
+Bot1.Battlefield = Gleemox

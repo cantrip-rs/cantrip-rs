@@ -1,0 +1,36 @@
+# Graceful Reprieve on a Goblin token, which Lightning Bolt then kills: a token that has died has ceased to exist (CR
+# 111.7), so the delayed ability has no card to return.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Dragon Fodder
+Graceful Reprieve
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Graceful Reprieve.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Token#1)
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield = Gleemox; Goblin Token
