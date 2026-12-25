@@ -1,0 +1,8 @@
+{
+  "name": "Papercraft Decoy",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Frog",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature leaves the battlefield, you may pay {2}. If you do, draw a card."
+}
