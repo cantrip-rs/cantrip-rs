@@ -1,0 +1,45 @@
+# A permanent that becomes a creature once the ability has resolved is in neither pile, so it can't attack (CR 611.2c, the ruling): Bot2
+# animates Mutavault still in the beginning of combat on turn 4, and only its Memnite, in the pile it chose, may attack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Fight or Flight
+Island x17
+
+[Bot2 Deck]
+Memnite
+Mutavault
+Mox Ruby
+Island x17
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mutavault.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fight or Flight.Cast
+[T4 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot2.Modes(First pile)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mutavault.Activate(Ability: {1})
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mutavault.Types = Land; Creature
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Mutavault > Bot1)
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Battlefield.Mutavault.Tapped = false
