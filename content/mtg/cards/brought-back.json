@@ -1,0 +1,6 @@
+{
+  "name": "Brought Back",
+  "manaCost": "{W}{W}",
+  "type": "Instant",
+  "oracleText": "Choose up to two target permanent cards in your graveyard that were put there from the battlefield this turn. Return them to the battlefield tapped."
+}

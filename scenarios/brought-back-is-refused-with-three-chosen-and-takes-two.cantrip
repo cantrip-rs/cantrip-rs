@@ -1,0 +1,80 @@
+# Brought Back chooses up to two permanent cards. Three of Bot1's Thraben Inspectors die to Fatal Push on turn 11, so all three were
+# put into its graveyard from the battlefield this turn. Choosing all three is refused; the two that are chosen return, tapped, and
+# the third stays. Three Clue tokens come from the first three casts and two from the returned Inspectors.
+
+[Bot1 Deck]
+Plains
+Thraben Inspector
+Thraben Inspector
+Thraben Inspector
+Fatal Push
+Fatal Push
+Brought Back
+Swamp
+Swamp
+Plains
+Swamp
+Fatal Push
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Thraben Inspector#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Thraben Inspector#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Thraben Inspector)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Brought Back.Cast
+! Bot1.Target(Bot1.Graveyard.Thraben Inspector#1; Bot1.Graveyard.Thraben Inspector#2; Bot1.Graveyard.Thraben Inspector#3)
+Bot1.Target(Bot1.Graveyard.Thraben Inspector#1; Bot1.Graveyard.Thraben Inspector#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T11 Bot1.Main2]
+? Bot1.Graveyard.Count = 5
+? Bot1.Battlefield = Plains; Plains; Swamp; Swamp; Swamp; Thraben Inspector; Thraben Inspector; Clue Token; Clue Token; Clue Token; Clue Token; Clue Token
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+
+[Expect]
+Turn = 12
+Stack.Count = 0
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield = Plains; Plains; Swamp; Swamp; Swamp; Thraben Inspector; Thraben Inspector; Clue Token; Clue Token; Clue Token; Clue Token; Clue Token
+Bot1.Battlefield.Thraben Inspector#1.Tapped = true
+Bot1.Battlefield.Thraben Inspector#2.Tapped = true
