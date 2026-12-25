@@ -1,0 +1,72 @@
+# Mercurial Geists {2}{U}{R}, 1/3 flying: whenever you cast an instant or sorcery spell, it gets +3/+0 until end of turn.
+# Bot1 casts Mercurial Geists on turn 7 with two Islands and two Mountains; on turn 9 Lightning Bolt makes it 4/3; 1/3 again on turn 10.
+
+[Bot1 Deck]
+Island
+Mountain
+Mountain
+Mercurial Geists
+Lightning Bolt
+Island
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mercurial Geists.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mercurial Geists.Power = 1
+? Bot1.Battlefield.Mercurial Geists.Toughness = 3
+? Bot1.Battlefield.Mercurial Geists.Keywords = Flying
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mercurial Geists.Power = 4
+? Bot1.Battlefield.Mercurial Geists.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mercurial Geists.Power = 1
+
+[Expect]
+Bot1.Battlefield.Mercurial Geists.Power = 1
+Bot1.Battlefield.Mercurial Geists.Toughness = 3
+Bot2.Life = 17
