@@ -1,0 +1,11 @@
+{
+  "name": "Weatherseed Treefolk",
+  "manaCost": "{2}{G}{G}{G}",
+  "type": "Creature — Treefolk",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Trample\nWhen this creature dies, return it to its owner's hand.",
+  "keywords": [
+    "Trample"
+  ]
+}
