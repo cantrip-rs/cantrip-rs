@@ -7,6 +7,12 @@ use cantrip_state::{Frame, FrameKind};
 const A: PlayerId = PlayerId(0);
 const B: PlayerId = PlayerId(1);
 const C: PlayerId = PlayerId(2);
+static FLANKER: CardDef = CardDef {
+    name: "Flanking twice",
+    keywords: Keywords::of(&[Keyword::Banding]),
+    abilities: &[cantrip_mechanics::flanking::TRIGGER, cantrip_mechanics::flanking::TRIGGER],
+    ..PLAIN
+};
 fn legendary(q: &dyn Query, id: ObjectId) -> bool {
     q.chars(id).is(CardType::Creature) && q.chars(id).supertypes.legendary
 }
@@ -76,7 +82,7 @@ static SPELL: CardDef = CardDef {
 };
 fn board() -> Game {
     let cards = Box::leak(Box::new(CardTable::new([
-        &PLAIN, &LEGEND, &PROVIDER, &WRONG, &WOLF, &ORDINARY, &GIVER, &HUGE, &SPELL,
+        &PLAIN, &LEGEND, &PROVIDER, &WRONG, &WOLF, &ORDINARY, &GIVER, &HUGE, &SPELL, &FLANKER,
     ])));
     let fill = cards.id_of(&PLAIN);
     let mut g = Game::new(
@@ -215,6 +221,23 @@ fn family_loss_removes_all_kinds_but_keeps_ordinary_banding_and_later_grants() {
     assert!(!g.chars(p).abilities().any(|a| a == given));
     cx(&mut g).add_effect(giver, p, EffectKind::AddAbility(given), Duration::Indefinite);
     assert!(g.chars(p).abilities().any(|a| a == given));
+}
+/// "Loses flanking" (`EffectKind::LoseFlanking`, CR 702.25a, 613.1f): each instance goes (CR 702.25b), its other abilities stay, and
+/// flanking given after it is kept (CR 613.7).
+#[test]
+fn losing_flanking_removes_each_instance_but_keeps_other_abilities_and_later_grants() {
+    let mut g = board();
+    let p = put(&mut g, &FLANKER, A);
+    let giver = put(&mut g, &GIVER, A);
+    let other = AbilityRef::delayed(g.cards.id_of(&GIVER), 0);
+    let flanking = AbilityRef { card: g.cards.id_of(&FLANKER), index: 0 };
+    cx(&mut g).add_effect(giver, p, EffectKind::AddAbility(other), Duration::Indefinite);
+    assert_eq!(g.chars(p).abilities().count(), 3);
+    cx(&mut g).add_effect(giver, p, EffectKind::LoseFlanking, Duration::EndOfTurn);
+    assert_eq!(g.chars(p).abilities().collect::<Vec<_>>(), vec![other]);
+    assert!(g.chars(p).has(Keyword::Banding));
+    cx(&mut g).add_effect(giver, p, EffectKind::AddAbility(flanking), Duration::Indefinite);
+    assert!(g.chars(p).abilities().any(|a| a == flanking));
 }
 #[test]
 fn losing_ordinary_banding_also_loses_every_other_kind_even_without_an_ordinary_instance() {
