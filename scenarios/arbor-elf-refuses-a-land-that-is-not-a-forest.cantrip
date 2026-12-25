@@ -1,0 +1,40 @@
+# Arbor Elf can untap only a Forest (CR 115.1). Bot1's tapped Plains is not a legal target, so the Elf's ability is refused and
+# the Plains stays tapped. Its Forest, tapped too, is a legal target and untaps.
+
+[Bot1 Deck]
+Forest
+Arbor Elf
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arbor Elf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Arbor Elf.Activate(Bot1.Battlefield.Plains)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Arbor Elf.Activate(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Forest.Tapped = false

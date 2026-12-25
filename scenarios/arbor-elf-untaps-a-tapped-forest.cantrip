@@ -1,0 +1,39 @@
+# Arbor Elf ({G}, 1/1; {T}: Untap target Forest.). On turn 3 Bot1 taps its Forest for mana, and the Elf untaps that Forest
+# (CR 701.26b). The Forest is untapped and can tap for mana again. Arbor Elf's {T} ability is not summoning sick on turn 3.
+
+[Bot1 Deck]
+Forest
+Arbor Elf
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arbor Elf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Arbor Elf.Activate(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Forest.Activate
+? Bot1.Battlefield.Forest.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Arbor Elf.Tapped = true
