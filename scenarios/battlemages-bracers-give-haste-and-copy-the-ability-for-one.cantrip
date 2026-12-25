@@ -1,0 +1,53 @@
+# Battlemage's Bracers: Prodigal Pyromancer, cast this turn, has haste once equipped, so its {T} ability can be activated. Bot1
+# pays {1} to copy it and aims the copy at itself. Each player takes 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Prodigal Pyromancer
+Battlemage's Bracers
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Prodigal Pyromancer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Battlemage's Bracers.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Prodigal Pyromancer.Activate(Bot2; Cost: short)
+Bot1.Battlefield.Battlemage's Bracers.Activate(Prodigal Pyromancer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Pyromancer.Activate(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Target(Bot1)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Battlefield.Prodigal Pyromancer.Keywords = Haste
