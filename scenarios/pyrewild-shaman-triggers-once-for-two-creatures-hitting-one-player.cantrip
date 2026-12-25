@@ -1,0 +1,48 @@
+# "One or more creatures you control deal combat damage to a player" is one trigger for the player damaged (CR 603.2c), not one for each
+# creature: two Memnites hit Bot2 together, 4 and 1, and Pyrewild Shaman has one ability on the stack. Bot1 pays {3} once.
+
+[Bot1 Deck]
+Pyrewild Shaman
+Memnite
+Memnite
+Mox Ruby
+Mox Jet
+Sol Ring
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyrewild Shaman.Activate(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Damage]
+? Bot2.Life = 15
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Hand = Mountain; Pyrewild Shaman
+Bot1.Graveyard.Count = 0
