@@ -1,0 +1,55 @@
+# March from Velis Vel: the chosen nonbasic land type is Desert (CR 205.3i); Island is not offered. Desert becomes a copy of Memnite
+# with haste and attacks at once; the Island stays an Island, and the haste is not Memnite's. On turn 2 Desert is a land again. Turn
+# 3, the March is cast with flashback and exiled, naming Locus, which Bot1 has none of.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Memnite
+Desert
+Black Lotus
+March from Velis Vel
+Black Lotus x2
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Desert.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.March from Velis Vel.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(Island)
+Bot1.Modes(Desert)
+? Bot1.Battlefield = Memnite; Memnite
+? Bot1.Battlefield.Memnite#1.Keywords = (absent)
+? Bot1.Battlefield.Memnite#2.Keywords = Haste
+? Bot1.Battlefield.Memnite#2.Types = Artifact; Creature
+Bot1.Attack(Memnite#2 > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Bot2.Life = 19
+? Bot1.Battlefield.Desert.Types = Land
+? Bot1.Battlefield.Desert.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Graveyard.March from Velis Vel.Cast(Bot2.Battlefield.Ornithopter; Ability: Flashback)
+Bot1.Graveyard.March from Velis Vel.Cast(Bot1.Battlefield.Memnite; Ability: Flashback)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Locus)
+
+[Expect]
+Bot1.Battlefield = Desert; Memnite
+Exile.Count = 1
