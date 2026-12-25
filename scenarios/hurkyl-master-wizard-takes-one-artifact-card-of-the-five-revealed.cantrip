@@ -1,0 +1,41 @@
+# Hurkyl reveals five cards and takes one card for each type: with only artifact spells cast on turn 1, one of Mox Jet and Mox
+# Pearl may be taken, not both, not the Shock, and not the Mox Ruby, the sixth card, which is on top of the library afterwards
+# (CR 701.20a, 401.4).
+
+[Bot1 Deck]
+Hurkyl, Master Wizard
+Black Lotus
+Island x5
+Mox Jet
+Island
+Shock
+Island
+Mox Pearl
+Mox Ruby
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hurkyl, Master Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Ruby)
+! Bot1.Choose(Shock)
+! Bot1.Choose(Mox Jet; Mox Pearl)
+Bot1.Choose(Mox Pearl)
+! Bot1.Choose
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Mox Pearl
+Bot1.Library.Top = Mox Ruby
+Bot1.Library.Count = 30
