@@ -1,0 +1,11 @@
+{
+  "name": "Repulsor Bots",
+  "manaCost": "{4}{U}{U}",
+  "type": "Artifact Creature — Robot Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature enters, return up to two other target artifacts and/or creatures to their owners' hands.",
+  "keywords": [
+    "Flying"
+  ]
+}
