@@ -1,0 +1,46 @@
+# Jeskai Barricade {1}{W} (CR 603.1, 608.2d): Memnite is Bot1's only other creature, so the target is not asked; the "may" is asked as it
+# resolves and Bot1 accepts, returning Memnite to hand. The Barricade stays as a 0/4.
+
+[Bot1 Deck]
+Jeskai Barricade
+Memnite
+Black Lotus
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Jeskai Barricade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot1.Battlefield.Jeskai Barricade.Power = 0
+Stack.Count = 0

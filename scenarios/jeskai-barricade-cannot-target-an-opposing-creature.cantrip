@@ -1,0 +1,55 @@
+# Jeskai Barricade {1}{W} (CR 603.1, 115.1): "you may return another target creature you control". Bot2's Memnite is not a legal target; Bot1's
+# Memnite and Savannah Lions are the legal targets, so the prompt is asked and the Memnite is returned after Bot1 accepts. The Barricade stays as a 0/4.
+
+[Bot1 Deck]
+Jeskai Barricade
+Memnite
+Savannah Lions
+Black Lotus
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Jeskai Barricade.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot1.Battlefield.Jeskai Barricade.Power = 0
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Memnite.Power = 1
+Stack.Count = 0
