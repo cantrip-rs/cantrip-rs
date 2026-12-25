@@ -1,0 +1,35 @@
+# Built to Last {W}: target creature gets +2/+2 until end of turn, and if it is an artifact creature it gains indestructible (CR 205.2a).
+# Bot1's Memnite, an artifact creature, becomes 3/3 indestructible; next turn it is back to 1/1 without the indestructible.
+
+[Bot1 Deck]
+Plains
+Memnite
+Built to Last
+Plains x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Built to Last.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
