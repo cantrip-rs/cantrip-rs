@@ -1,0 +1,55 @@
+# Cultural Exchange in a three-player game, aimed at Bot2 and Bot3 by Bot1, who controls none of the creatures. Bot3 has one creature, so no more
+# than one of Bot2's two can be chosen (CR 608.2d), and Bot3's one goes for it. The two
+# players must be different ones.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Sol Ring
+Cultural Exchange
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Llanowar Elves
+Forest x16
+
+[Bot3 Deck]
+Ornithopter
+Forest x17
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Cultural Exchange.Cast
+! Bot1.Target(Bot2; Bot2)
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2; Bot3)
+! Bot1.Choose(Memnite; Llanowar Elves)
+Bot1.Choose(Llanowar Elves)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Gleemox; Memnite; Ornithopter
+Bot3.Battlefield = Llanowar Elves
