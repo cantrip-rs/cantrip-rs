@@ -1695,6 +1695,17 @@ pub fn a_player_cycles_a_card(_: &dyn Query, _: &Asker, event: &Event) -> Option
 
 pub const A_PLAYER_CYCLES_A_CARD: Trigger = when_asked(EventMask::CYCLED, a_player_cycles_a_card);
 
+/// "Whenever you cycle a card" (CR 702.29c): any card, whatever gave it cycling, cycled by this ability's controller. Jo Grant,
+/// Reptilian Reflection and Snare Tactician print it.
+pub fn you_cycle_a_card(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::Cycled { player, .. } if player == me.controller => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+pub const YOU_CYCLE_A_CARD: Trigger = when_asked(EventMask::CYCLED, you_cycle_a_card);
+
 /// "When this card becomes plotted" (CR 702.170a): the ability of a card with plot, functioning in exile where the plot action (or an
 /// effect that says it becomes plotted) has just put it (CR 113.6k). `Event::Plotted` names the card where it is in exile, the ability's
 /// source. Aloe Alchemist and Longhorn Sharpshooter print it.
@@ -2870,6 +2881,17 @@ pub fn opponent_casts_creature_spell(q: &dyn Query, me: &Asker, event: &Event) -
     }
 }
 
+/// "When an opponent casts an instant spell" and "an enchantment spell" (CR 603.2, 601.2i, 102.2): a spell cast, not one copied
+/// (CR 707.10), by an opponent of the ability's controller, that has one of `TYPES` (a set from `types`) as it stands on the stack.
+/// The trigger is about the player who cast it ("that player"). Hidden Gibbons, Hidden Ancients and Hidden Guerrillas ("an artifact
+/// spell") print it.
+pub fn opponent_casts_a_spell_of_types<const TYPES: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, .. } if has_types::<TYPES>(q, *spell) => an_opponent_casts_a_spell(q, me, event),
+        _ => None,
+    }
+}
+
 /// "Whenever you cast a spell from exile" (CR 601.2a, 603.2): the spell's controller is the ability's controller and the zone
 /// it was cast from, recorded on it, is exile. Appa, Steadfast Guardian and Quintorius Kand print it.
 pub fn you_cast_a_spell_from_exile(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -3659,6 +3681,7 @@ pub mod types {
     pub const CREATURE_OR_PLANESWALKER: u16 = TypeSet::of(&[CardType::Creature, CardType::Planeswalker]).0;
     pub const ARTIFACT: u16 = TypeSet::of(&[CardType::Artifact]).0;
     pub const ENCHANTMENT: u16 = TypeSet::of(&[CardType::Enchantment]).0;
+    pub const INSTANT: u16 = TypeSet::of(&[CardType::Instant]).0;
     pub const LAND: u16 = TypeSet::of(&[CardType::Land]).0;
 }
 
