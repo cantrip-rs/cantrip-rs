@@ -1,0 +1,48 @@
+# Thunderous Orator: "Whenever this creature attacks, it gains flying until end of turn if you control a creature with flying" (CR 508.1m,
+# 611.2a, 608.2c). Turn 1: Kinscaer Harpoonist (a flyer, {3}{U}) is cast with four Moxen. Turn 3: the Orator is cast with Mox Pearl and
+# Mox Ruby. Turn 5: the Orator attacks alone while Kinscaer stays home, so it gains flying from the flyer Bot1 controls, and no other keyword
+# (none of the other seven are on a creature Bot1 controls). It keeps its printed vigilance and deals 2 (Bot2 18). Flying is gone at turn 7.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Kinscaer Harpoonist
+Thunderous Orator
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kinscaer Harpoonist.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thunderous Orator.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Thunderous Orator > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Thunderous Orator.Keywords = Flying; Vigilance
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Thunderous Orator.Keywords = Vigilance
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Kinscaer Harpoonist.Keywords = Flying

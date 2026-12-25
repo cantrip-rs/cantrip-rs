@@ -1,0 +1,30 @@
+# Thunderous Orator attacks on turn three. Bot1's Memnite has none of the eight keywords, and the flying Ornithopter is Bot2's: the Orator
+# gains nothing and keeps its printed vigilance.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Memnite
+Thunderous Orator
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Thunderous Orator.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thunderous Orator > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Thunderous Orator.Keywords = Vigilance
+
+[Expect]
+Bot2.Life = 18

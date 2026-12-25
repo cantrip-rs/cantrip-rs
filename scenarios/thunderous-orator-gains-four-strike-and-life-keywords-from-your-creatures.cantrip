@@ -1,0 +1,47 @@
+# Bot1 controls Black Knight (first strike), Boros Swiftblade (double strike), Child of Night (lifelink) and Typhoid Rats (deathtouch). Thunderous
+# Orator (2/2) attacks on turn five and gains all four: it deals 2 twice, and Bot1 gains 4 life.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Swamp
+Thunderous Orator
+Black Knight
+Boros Swiftblade
+Child of Night
+Typhoid Rats
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Thunderous Orator.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Knight.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Boros Swiftblade.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Child of Night.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Battlefield.Swamp.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Thunderous Orator > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Thunderous Orator.Keywords = Deathtouch; DoubleStrike; FirstStrike; Lifelink; Vigilance
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 16
