@@ -1,0 +1,54 @@
+# Furyblade Vampire triggers "at the beginning of combat on your turn". On turn 1 Bot1 discards an Island and it is 4/2; on turn 2 it is
+# 1/2 again (CR 514.2) and Bot2's combat triggers nothing, so the hand stays at four cards. On turn 3 Bot1 discards nothing and it stays
+# 1/2, the hand five cards.
+
+[Bot1 Deck]
+Black Lotus
+Furyblade Vampire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furyblade Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Stack.Count = 0
+? Bot1.Battlefield.Furyblade Vampire.Power = 4
+? Bot1.Battlefield.Furyblade Vampire.Toughness = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Furyblade Vampire.Power = 1
+? Bot1.Battlefield.Furyblade Vampire.Toughness = 2
+Bot2.Pass
+Bot1.Pass
+? Step = BeginCombat
+? Stack.Count = 0
+? Bot1.Hand.Count = 4
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Furyblade Vampire.Power = 1
+? Bot1.Battlefield.Furyblade Vampire.Toughness = 2
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Furyblade Vampire.Power = 1
+Bot1.Battlefield.Furyblade Vampire.Toughness = 2
