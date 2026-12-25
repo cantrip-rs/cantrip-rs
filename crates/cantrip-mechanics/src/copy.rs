@@ -558,11 +558,25 @@ pub fn copy_target_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     Ok(())
 }
 
-/// "Copy that spell [or ability] for each other [creature you control] it could target. Each copy targets a different one of those"
-/// (CR 707.10, 115.1, 601.2c): of what `original`, a spell or an ability, could target and doesn't, each that `counts`. The
-/// resolving object's controller controls every copy and says which comes when, so the last one put onto the stack resolves first
-/// and the original after them all (the rulings). Radiant Performer, Radiate and Zada, Hedron Grinder print it.
+/// "Choose target spell that targets only a single [thing]. Copy that spell for each other [thing] it could target" (CR 707.10d):
+/// `copy_for_each_it_could_target` for what is other than the one the spell or ability `original` targets, which its text names.
+/// Radiant Performer and Radiate print it. Where the text names the object it is on ("targets only Zada"), "other" leaves out that
+/// one alone (CR 201.5), and `copy_for_each_it_could_target` is the function to call.
 pub fn copy_for_each_other_it_could_target(
+    g: &mut dyn Game,
+    item: &StackItem,
+    original: Target,
+    counts: impl Fn(&dyn Query, Target) -> bool,
+) -> Result<(), Suspend> {
+    let its_target = crate::targets::single_target(g, original);
+    copy_for_each_it_could_target(g, item, original, |q, t| Some(t) != its_target && counts(q, t))
+}
+
+/// "Copy that spell [or ability] for each [other creature you control] it could target. Each copy targets a different one of those"
+/// (CR 707.10, 707.10d): of what `original`, a spell or an ability, could target as this is done (CR 608.2h), each that `counts`,
+/// what it targets now not left out. The resolving object's controller controls every copy and says which comes when, so the last
+/// one put onto the stack resolves first and the original after them all (the rulings). Zada, Hedron Grinder prints it.
+pub fn copy_for_each_it_could_target(
     g: &mut dyn Game,
     item: &StackItem,
     original: Target,

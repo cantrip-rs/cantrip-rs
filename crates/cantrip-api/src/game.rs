@@ -1391,6 +1391,16 @@ pub trait Query {
     /// 702.16b). The slot's own filter is the card's; this is the rules'.
     fn can_target(&self, asker: &Asker, target: Target) -> bool;
 
+    /// The permanents and players a spell or ability "could target" (CR 707.10d): those that would be legal for every target of the
+    /// spell (`Target::Object`) or ability (`Target::Ability`) that `of` names, judged as its own: by the spell's controller, though
+    /// another player copies it. What it targets now is among them while it is legal: whom an "other" leaves out is said by the
+    /// card's own text, so by the caller. A spell or an activated ability that has left the stack is judged as it last was there
+    /// (CR 608.2h). Radiant Performer, Zada. Asked of the event as well, by an intervening "if you control one or more other
+    /// creatures that spell could target" (CR 603.4: Beamsplitter Mage). Implemented by the rules host, which judges targets.
+    fn things_it_could_target(&self, _of: Target) -> Vec<Target> {
+        panic!("what a spell could target requires a rules-host query")
+    }
+
     /// Whether the attachment's current characteristics allow `host` as an object host (CR 701.3b,
     /// 702.5, 702.16c-d), without targeting: hexproof is irrelevant, protection and every enchant
     /// ability still apply. This judges the host, not movement, timing or a choice's "another" clause.
@@ -1997,11 +2007,6 @@ pub trait Game: Query {
     /// 707.10), with the original's source; an activated one that has left the stack is copied as it last was there. With
     /// `new_targets` the copier may choose new targets (CR 707.10c). The copy's serial, or nothing.
     fn copy_ability(&mut self, ability: Target, copier: PlayerId, new_targets: bool) -> Result<Option<u32>, Suspend>;
-    /// "Each other permanent or player the spell or ability could target" (CR 115.1, 601.2c): the permanents and players that
-    /// are not targets of the spell (`Target::Object`) or ability (`Target::Ability`) that `of` names, and that would be legal
-    /// for every target it has, judged as its own: by the spell's controller, though another player copies it. A spell or an
-    /// activated ability that has left the stack is judged as it last was there (CR 608.2h). Radiant Performer, Zada.
-    fn things_it_could_target(&self, of: Target) -> Vec<Target>;
     /// "Copy that spell or ability for each other permanent or player it could target. Each copy targets a different one of those":
     /// one instruction (`copy_spell_times`) to copy the spell or ability that `of` names for `copier` (CR 707.10) once for each of
     /// `to`, taken from `things_it_could_target`, every target of that copy being it. The copies are put onto the stack in

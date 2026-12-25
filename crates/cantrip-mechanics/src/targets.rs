@@ -2015,19 +2015,30 @@ pub const INSTANT_OR_SORCERY_SPELL_AN_OPPONENT_CONTROLS: TargetSpec = target(ins
 /// "Target instant or sorcery spell you control" (CR 115.1, 109.5). Lutri, the Spellchaser prints it.
 pub const INSTANT_OR_SORCERY_SPELL_YOU_CONTROL: TargetSpec = target(instant_or_sorcery_spell_you_control_filter);
 
+/// The one object or player a spell (`Target::Object`) or ability (`Target::Ability`) `of` targets, however many times it says
+/// "target" (CR 115.1, 115.9c), or nothing if it has none or several: a spell that has left the stack is read as it last was there
+/// (CR 608.2h). An optional target not chosen is none. What "each other" is other than where the text names a spell's single target.
+pub fn single_target(q: &dyn Query, of: Target) -> Option<Target> {
+    let item = match of {
+        Target::Object(spell) => spell_or_last_known(q, spell)?,
+        Target::Ability(serial) => q.state().stack.iter().find(|i| i.kind != StackKind::Spell && i.serial == serial)?,
+        _ => return None,
+    };
+    let mut chosen = q.state().targets(item).iter().filter(|&&target| target != Target::None);
+    let &first = chosen.next()?;
+    chosen.all(|&target| target == first).then_some(first)
+}
+
 /// "Target spell or ability that targets only a single permanent or player" (CR 115.1, 115.9): one on the stack whose targets are
 /// all the same permanent or the same player, however many times it says "target". Radiant Performer prints it, and Radiate of an
 /// instant or sorcery spell alone.
 pub fn targets_only_a_single_permanent_or_player(q: &dyn Query, _: &Asker, t: Target) -> bool {
     let named = |item: &&StackItem| t == if item.kind == StackKind::Spell { Target::Object(item.object) } else { Target::Ability(item.serial) };
-    let Some(item) = q.state().stack.iter().find(named) else { return false };
-    let mut chosen = q.state().targets(item).iter().filter(|&&target| target != Target::None);
-    let Some(&first) = chosen.next() else { return false };
-    let permanent_or_player = match first {
-        Target::Object(id) => q.obj(id).zone.is(ZoneKind::Battlefield),
-        other => matches!(other, Target::Player(_)),
-    };
-    permanent_or_player && chosen.all(|&target| target == first)
+    q.state().stack.iter().any(|item| named(&item))
+        && single_target(q, t).is_some_and(|only| match only {
+            Target::Object(id) => q.obj(id).zone.is(ZoneKind::Battlefield),
+            other => matches!(other, Target::Player(_)),
+        })
 }
 
 /// "Target noncreature spell". Spell Pierce, Stubborn Denial, Negate and Dovin's Veto print it.

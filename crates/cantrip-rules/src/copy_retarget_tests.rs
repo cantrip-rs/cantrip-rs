@@ -735,8 +735,8 @@ fn a_copy_made_to_target_something_has_it_for_each_of_its_targets() {
     assert_eq!(copy_targeting(&mut g, object, Target::Object(mine)), None);
 }
 
-/// CR 115.1, 601.2c, 707.10: what else a spell could target is judged as the spell's own - its controller, its color - and
-/// leaves out what it targets; the copy made for one of them targets it, under the copier, and the original keeps its own.
+/// CR 707.10, 707.10d: what a spell could target is judged as the spell's own - its controller, its color - and what it
+/// targets now is part of it while legal; the copy made for one of them targets it, under the copier, and the original keeps its own.
 #[test]
 fn a_copy_is_made_for_another_thing_the_spell_could_target() {
     let mut g = game();
@@ -747,13 +747,13 @@ fn a_copy_is_made_for_another_thing_the_spell_could_target() {
     put(&mut g, &CREATURE, YOU, Zone::graveyard(YOU));
     let spell = on_stack(&mut g, &SPELL, THEM, current);
     let mut c = cx(&mut g);
-    assert_eq!(ops::things_it_could_target(&c, Target::Object(spell)), [Target::Object(other), Target::Object(own_hexproof)]);
+    assert_eq!(c.things_it_could_target(Target::Object(spell)), [current, other, own_hexproof].map(Target::Object));
     ops::copy_targeting_each(&mut c, Target::Object(spell), YOU, &[Target::Object(other)]).unwrap();
     let stack = c.s().stack.clone();
     assert_eq!(stack.len(), 2);
     assert_eq!((c.s().targets(&stack[0]), c.s().targets(&stack[1])), (&[Target::Object(current)][..], &[Target::Object(other)][..]));
     assert_eq!((stack[0].controller, stack[1].controller), (THEM, YOU));
-    assert_eq!(ops::things_it_could_target(&c, Target::Object(current)), [], "a permanent is no spell on the stack");
+    assert_eq!(c.things_it_could_target(Target::Object(current)), [], "a permanent is no spell on the stack");
 }
 
 /// A spell whose two slots both target one artifact creature could target only what is legal for both (CR 601.2c), and the
@@ -771,7 +771,7 @@ fn a_copy_for_another_thing_changes_every_slot() {
     item.inline_spec_of[1] = 1;
     g.state.stack_push(item);
     let mut c = cx(&mut g);
-    assert_eq!(ops::things_it_could_target(&c, Target::Object(spell)), [second], "the creature is no artifact");
+    assert_eq!(c.things_it_could_target(Target::Object(spell)), [first, second], "the creature is no artifact");
     ops::copy_targeting_each(&mut c, Target::Object(spell), YOU, &[second]).unwrap();
     assert_eq!(c.s().targets(&c.s().stack[1]), &[second, second]);
 
@@ -787,7 +787,7 @@ fn a_copy_for_another_thing_changes_every_slot() {
         })
         .collect();
     let mut c = cx(&mut g);
-    assert_eq!(ops::things_it_could_target(&c, serials[2]), [], "an ability on the stack is neither permanent nor player");
+    assert_eq!(c.things_it_could_target(serials[2]), [], "an ability on the stack is neither permanent nor player");
     ops::copy_targeting_each(&mut c, serials[2], YOU, &[first]).unwrap();
     assert_eq!(c.s().stack.len(), 5, "no copy with a creature as the target of \"target ability\"");
     ops::copy_targeting_each(&mut c, serials[2], YOU, &[serials[1]]).unwrap();
@@ -805,7 +805,7 @@ fn what_has_left_the_stack_could_target_what_it_could_there() {
     put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
     g.state.stack_remove(0);
     let mut c = cx(&mut g);
-    assert_eq!(ops::things_it_could_target(&c, Target::Object(spell)), [other], "only a creature of the spell's controller");
+    assert_eq!(c.things_it_could_target(Target::Object(spell)), [Target::Object(current), other], "only a creature of the spell's controller");
     ops::copy_targeting_each(&mut c, Target::Object(spell), YOU, &[other]).unwrap();
     assert_eq!(c.s().targets(&c.s().stack[0]), &[other]);
 }

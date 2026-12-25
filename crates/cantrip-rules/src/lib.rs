@@ -3486,6 +3486,10 @@ impl Query for Game {
     fn can_target(&self, asker: &Asker, target: Target) -> bool {
         layers::can_target(self.cards, &self.state, &self.log, asker, target)
     }
+
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        ops::things_it_could_target(&crate::resolve::Reader { cards: self.cards, state: &self.state, events: &self.log }, of)
+    }
 }
 
 impl Query for Cx<'_> {
@@ -3647,6 +3651,10 @@ impl Query for Cx<'_> {
         layers::can_target(self.g.cards, &self.g.state, &self.g.log, asker, target)
     }
 
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        ops::things_it_could_target(&self.reader(), of)
+    }
+
     /// The words of `id`'s text (CR 612) - but, while one ability's own text is read, its source's are the ability's: for one
     /// taken up (`Cx::ability_text`) or a resolved effect (`Cx::effect_text`) the words it was given in or made with, and for
     /// the resolving one (`Cx::own_text`) the words it was put on the stack with (`StackItem::words`), whatever has changed the
@@ -3675,6 +3683,11 @@ impl Query for Cx<'_> {
 }
 
 impl Cx<'_> {
+    /// The game as this frame has it, read only.
+    pub(crate) fn reader(&self) -> crate::resolve::Reader<'_> {
+        crate::resolve::Reader { cards: self.g.cards, state: &self.g.state, events: &self.g.log }
+    }
+
     /// `Query::chars`, borrowed where the object has its card's own values and nothing changes them (`layers::CharsRef`):
     /// for the hot reads that only look, so a card's printed values are not copied for each.
     pub(crate) fn chars_ref(&self, id: ObjectId) -> layers::CharsRef<'_> {
@@ -4470,10 +4483,6 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn copy_ability(&mut self, ability: Target, copier: PlayerId, new_targets: bool) -> Result<Option<u32>, Suspend> {
         ops::copy_ability(self, ability, copier, new_targets).map_err(|_| Suspend)
-    }
-
-    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
-        ops::things_it_could_target(self, of)
     }
 
     fn copy_targeting_each(&mut self, of: Target, copier: PlayerId, to: &[Target]) -> Result<(), Suspend> {

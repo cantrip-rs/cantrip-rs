@@ -431,6 +431,10 @@ impl Query for AsText<'_> {
         self.q.can_target(asker, target)
     }
 
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        self.q.things_it_could_target(of)
+    }
+
     fn chosen_targets(&self) -> &[Target] {
         self.q.chosen_targets()
     }

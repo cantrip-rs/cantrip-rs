@@ -4576,40 +4576,40 @@ impl CopyTargets {
 }
 
 /// The targets of `item`, each one it has changed to `to`, if they are then all legal (CR 115.7a judges a change the same way).
-fn all_targets_changed_to(cx: &Cx, item: &StackItem, to: Target) -> Option<Vec<Target>> {
-    let changed: Vec<Target> = cx.s().targets(item).iter().map(|&t| if t == Target::None { t } else { to }).collect();
-    let of = cx.s().spec_of(item);
+fn all_targets_changed_to(q: &crate::resolve::Reader, item: &StackItem, to: Target) -> Option<Vec<Target>> {
+    let changed: Vec<Target> = q.state.targets(item).iter().map(|&t| if t == Target::None { t } else { to }).collect();
+    let of = q.state.spec_of(item);
     let chosen: Vec<usize> = (0..changed.len()).filter(|&slot| changed[slot] != Target::None).collect();
-    let asker = crate::resolve::item_targeting_asker(cx, item);
+    let asker = crate::resolve::item_targeting_asker(q, item);
     let legal = chosen.iter().all(|&slot| {
-        crate::resolve::slot_spec(cx.cards(), cx.s(), item, slot).is_some_and(|(spec, slot_player)| {
-            crate::targets::item_target_candidates(cx, &asker, &spec, &changed[..slot], item, slot_player).contains(&to)
-                && fits_together(cx, item, &changed, slot, &spec, to)
+        crate::resolve::slot_spec(q.cards, q.state, item, slot).is_some_and(|(spec, slot_player)| {
+            crate::targets::item_target_candidates(q, &asker, &spec, &changed[..slot], item, slot_player).contains(&to)
+                && fits_together(q, item, &changed, slot, &spec, to)
         })
     });
     let distinct = chosen.iter().enumerate().all(|(n, &slot)| chosen[..n].iter().all(|&other| of[other] != of[slot]));
     (!chosen.is_empty() && legal && distinct).then_some(changed)
 }
 
-/// "Each other permanent or player the spell or ability could target" (Radiant Performer, CR 115.1, 601.2c): the permanents
-/// and players other than its present targets that would be legal for every target of the spell (`Target::Object`) or
-/// ability (`Target::Ability`) `of` names, judged as that spell's or ability's own (its controller and source). One that has
+/// What a spell or ability "could target" (Radiant Performer, CR 707.10d): the permanents and players, its present targets
+/// among them, that would be legal for every target of the spell (`Target::Object`) or ability (`Target::Ability`)
+/// `of` names, judged as that spell's or ability's own (its controller and source). One that has
 /// left the stack is judged as it last was there (CR 608.2h): Zada, Hedron Grinder copies a spell countered in response.
 /// Nothing for what is neither, or that has no target.
-pub fn things_it_could_target(cx: &Cx, of: Target) -> Vec<Target> {
-    let Some(item) = copied_item(cx.s(), of) else { return Vec::new() };
-    let current = cx.s().targets(&item).to_vec();
+pub fn things_it_could_target(q: &crate::resolve::Reader, of: Target) -> Vec<Target> {
+    let Some(item) = copied_item(q.state, of) else { return Vec::new() };
+    let current = q.state.targets(&item).to_vec();
     let Some(first) = current.iter().position(|&t| t != Target::None) else { return Vec::new() };
-    let Some((spec, slot_player)) = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, first) else { return Vec::new() };
-    let asker = crate::resolve::item_targeting_asker(cx, &item);
-    crate::targets::item_target_candidates(cx, &asker, &spec, &current[..first], &item, slot_player)
+    let Some((spec, slot_player)) = crate::resolve::slot_spec(q.cards, q.state, &item, first) else { return Vec::new() };
+    let asker = crate::resolve::item_targeting_asker(q, &item);
+    crate::targets::item_target_candidates(q, &asker, &spec, &current[..first], &item, slot_player)
         .into_iter()
         .filter(|&t| match t {
             Target::Player(_) => true,
-            Target::Object(id) => cx.s().obj(id).zone.is(ZoneKind::Battlefield),
+            Target::Object(id) => q.state.obj(id).zone.is(ZoneKind::Battlefield),
             _ => false,
         })
-        .filter(|t| !current.contains(t) && all_targets_changed_to(cx, &item, *t).is_some())
+        .filter(|t| all_targets_changed_to(q, &item, *t).is_some())
         .collect()
 }
 
@@ -4654,7 +4654,7 @@ fn copy_spell_with(cx: &mut Cx, spell: ObjectId, copier: PlayerId, copies: &[Cop
     for &targets in copies {
         let Some(mut item) = spell_copy(cx, spell, copier, values) else { return Ok(Vec::new()) };
         if let CopyTargets::This(to) = targets {
-            let Some(changed) = all_targets_changed_to(cx, &item, to) else {
+            let Some(changed) = all_targets_changed_to(&cx.reader(), &item, to) else {
                 cx.st().update_obj(item.object, |o| o.zone = Zone::GONE);
                 continue;
             };
@@ -4813,7 +4813,7 @@ fn copy_ability_with(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets
     // A copy that would target something it can't is not made, so nothing is recorded of one.
     let (mut changed, of, shares) = (Vec::new(), cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
     if let CopyTargets::This(to) = new_targets {
-        let Some(targets) = all_targets_changed_to(cx, &item, to) else { return Ok(None) };
+        let Some(targets) = all_targets_changed_to(&cx.reader(), &item, to) else { return Ok(None) };
         changed = targets;
     }
     // Reserve the copy's identity without putting an incompletely retargeted item on the stack. Cost queries made
@@ -4956,13 +4956,13 @@ fn left_with_a_player(s: &GameState, item: &StackItem) -> bool {
 /// Whether target `slot` of `item`, its targets being `targets`, changed to `to` keeps the targets of its slot as the rule of
 /// its targets together allows (`TargetSpec::together`, CR 115.7a, 601.2c), with the count they were chosen with; true
 /// for a slot with none.
-fn fits_together(cx: &Cx, item: &StackItem, targets: &[Target], slot: usize, spec: &TargetSpec, to: Target) -> bool {
+fn fits_together(q: &crate::resolve::Reader, item: &StackItem, targets: &[Target], slot: usize, spec: &TargetSpec, to: Target) -> bool {
     if spec.together.is_none() {
         return true;
     }
     let mut changed = targets.to_vec();
     changed[slot] = to;
-    crate::resolve::together_legal(cx.cards(), cx.s(), &cx.g.log, item, &changed, slot, spec)
+    crate::resolve::together_legal(q.cards, q.state, q.events, item, &changed, slot, spec)
 }
 
 /// `chooser` may choose new targets for the spell or ability on the stack that `of` names (CR 115.7d-f): a `Target::Object`
@@ -5051,7 +5051,7 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: NewTarget)
             let others: Vec<Target> =
                 crate::targets::item_target_candidates(cx, &asker, &spec, &judged[..slot], &item, slot_player)
                     .into_iter()
-                    .filter(|&t| t != all[slot] && new.allows(cx, t) && fits_together(cx, &item, &judged, slot, &spec, t))
+                    .filter(|&t| t != all[slot] && new.allows(cx, t) && fits_together(&cx.reader(), &item, &judged, slot, &spec, t))
                     .collect();
             if others.is_empty() {
                 return Ok(());
@@ -5065,7 +5065,7 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: NewTarget)
         for (slot, others) in options.into_iter().enumerate() {
             // A slot whose targets together are judged judges each new target with the ones already changed (CR 115.7a, 601.2c).
             let others: Vec<Target> = match crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot) {
-                Some((spec, _)) if spec.together.is_some() => others.into_iter().filter(|&t| fits_together(cx, &item, &changed, slot, &spec, t)).collect(),
+                Some((spec, _)) if spec.together.is_some() => others.into_iter().filter(|&t| fits_together(&cx.reader(), &item, &changed, slot, &spec, t)).collect(),
                 _ => others,
             };
             if others.is_empty() {
@@ -5127,7 +5127,7 @@ pub fn change_a_target_to(cx: &mut Cx, of: Target, to: ObjectId, chooser: Player
     let legal = |cx: &Cx, list: &[Target], slot: usize| -> bool {
         let Some((spec, slot_player)) = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot) else { return false };
         crate::targets::item_target_candidates(cx, &asker, &spec, &list[..slot], &item, slot_player).contains(&list[slot])
-            && fits_together(cx, &item, list, slot, &spec, list[slot])
+            && fits_together(&cx.reader(), &item, list, slot, &spec, list[slot])
     };
     let changeable: Vec<usize> = (0..count)
         .filter(|&slot| {
