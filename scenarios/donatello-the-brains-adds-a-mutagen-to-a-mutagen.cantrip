@@ -1,0 +1,40 @@
+# Donatello, the Brains: a Mutagen token is itself a token, so Crustacean Commando's "create a Mutagen token" makes that one plus
+# one more, and the added one adds no third (CR 614.5). The added token works: turn 3 it puts a +1/+1 counter on Donatello.
+
+[Bot1 Deck]
+Black Lotus
+Donatello, the Brains
+Mox Sapphire
+Mox Jet
+Crustacean Commando
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Donatello, the Brains.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crustacean Commando.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Crustacean Commando; Donatello, the Brains; Mox Jet; Mox Sapphire; Mutagen Token; Mutagen Token
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mutagen Token#2.Activate(Donatello, the Brains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Donatello, the Brains.Power = 3
+Bot1.Battlefield.Donatello, the Brains.Toughness = 5
