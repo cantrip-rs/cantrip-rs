@@ -1,0 +1,11 @@
+{
+  "name": "Magma Phoenix",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Phoenix",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature dies, it deals 3 damage to each creature and each player.\n{3}{R}{R}: Return this card from your graveyard to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

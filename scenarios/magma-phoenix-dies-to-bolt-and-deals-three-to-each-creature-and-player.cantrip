@@ -1,0 +1,68 @@
+# Magma Phoenix (3/3 flying): "When this creature dies, it deals 3 damage to each creature and each player." It attacks on turn 3
+# and Bot2's Memnite, without flying, cannot block it. Lightning Bolt kills it in the second main phase: Bot2's Memnite dies, its
+# Aegis Turtle (0/5) shows 3 damage, and each player takes 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Magma Phoenix
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Memnite
+Aegis Turtle
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Magma Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Magma Phoenix > Bot2)
+! Bot2.Block(Memnite > Magma Phoenix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Magma Phoenix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Aegis Turtle.Damage = 3
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 14
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Aegis Turtle; Mox Jet; Mox Ruby; Mox Sapphire
