@@ -1,0 +1,55 @@
+# Chandra, the Firebrand: −2 (loyalty 3 to 1): the next instant or sorcery spell this turn is copied. Lightning Bolt at Bot2 is,
+# with the copy at Bot1; the second Bolt is not. Bot1 goes to 17 and Bot2 to 14.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Chandra, the Firebrand
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chandra, the Firebrand.Cast
+Bot1.Battlefield.Chandra, the Firebrand.Activate(Ability: When you next)
+Bot1.Pass
+Bot2.Pass
+? Delayed.Count = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 14
+Bot1.Battlefield.Chandra, the Firebrand.Counters.Loyalty = 1
