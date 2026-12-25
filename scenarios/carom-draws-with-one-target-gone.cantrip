@@ -1,0 +1,64 @@
+# With one of its two targets illegal Carom moves nothing, but the rest of it happens (CR 608.2b). Bot2 casts Shock at
+# Bot1's Yoked Ox; Bot1 casts Carom from the Ox to Bot1's Memnite, and Bot2 kills the Memnite with Lightning Bolt in
+# response. Bot1 draws a card, and both of Shock's damage are dealt to the Ox.
+
+[Bot1 Deck]
+Mox Pearl x3
+Yoked Ox
+Memnite
+Carom
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x2
+Shock
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Yoked Ox)
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Carom.Cast
+Bot1.Target(Bot1.Battlefield.Yoked Ox)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Yoked Ox.Damage = 2
+Bot1.Graveyard = Carom; Memnite
