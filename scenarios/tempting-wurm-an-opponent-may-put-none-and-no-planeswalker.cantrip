@@ -1,0 +1,31 @@
+# Tempting Wurm, "artifact, creature, enchantment, and/or land cards": Bot2 is refused Chandra, Acolyte of Flame, a
+# planeswalker card, and puts none, so Ornithopter stays in Bot2's hand too.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Tempting Wurm
+Forest x12
+
+[Bot2 Deck]
+Chandra, Acolyte of Flame
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tempting Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Chandra, Acolyte of Flame)
+Bot2.Choose()
+
+[Expect]
+Turn = 1
+Bot2.Battlefield.Count = 0
+Bot2.Hand = Chandra, Acolyte of Flame; Island; Island; Island; Island; Island; Ornithopter

@@ -1,0 +1,45 @@
+# Tempting Wurm with three players: Bot2 is refused Lightning Bolt and puts a creature, an artifact, an enchantment and two
+# lands, none of them played; Bot3 puts Soul Warden. All enter together (CR 101.4), so the Warden sees Drover Grizzly enter and
+# Bot3 gains 1 life.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Tempting Wurm
+Forest x12
+
+[Bot2 Deck]
+Drover Grizzly
+Mox Emerald
+Glorious Anthem
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Soul Warden
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tempting Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Lightning Bolt)
+Bot2.Choose(Drover Grizzly; Mox Emerald; Glorious Anthem; Island; Island)
+Bot3.Choose(Soul Warden)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot2.Battlefield = Drover Grizzly; Glorious Anthem; Island; Island; Mox Emerald
+Bot2.Battlefield.Island#1.Tapped = false
+Bot2.LandsPlayed = 0
+Bot3.Battlefield = Soul Warden
+Bot3.Life = 21

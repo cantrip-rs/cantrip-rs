@@ -1,0 +1,8 @@
+{
+  "name": "Tempting Wurm",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Wurm",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "When this creature enters, each opponent may put any number of artifact, creature, enchantment, and/or land cards from their hand onto the battlefield."
+}
