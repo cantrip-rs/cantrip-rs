@@ -1,0 +1,27 @@
+# Abundant Harvest with an empty library: Bot1 still chooses, reveals nothing and takes nothing. No card is drawn, so Bot1 does not lose for it (CR
+# 704.5b).
+
+[Bot1 Deck]
+Mox Emerald
+Abundant Harvest
+Swamp x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abundant Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Land)
+? Turn = 1
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 0
+Bot1.Graveyard = Abundant Harvest

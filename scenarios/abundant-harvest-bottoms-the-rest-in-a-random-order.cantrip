@@ -1,0 +1,35 @@
+# Abundant Harvest: "the rest on the bottom of your library in a random order" (CR 701.20a, 401.4). Bot1 chooses nonland and takes the Sol Ring.
+# The five lands revealed go under the Plains, not in the order they were revealed, and Bot1 is not asked for an order.
+
+[Bot1 Deck]
+Mox Emerald
+Abundant Harvest
+Swamp x5
+Island
+Forest
+Mountain
+Swamp
+Mutavault
+Sol Ring
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abundant Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Nonland)
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 6
+Bot1.Library != Plains; Island; Forest; Mountain; Swamp; Mutavault
+Bot1.Hand = Swamp; Swamp; Swamp; Swamp; Swamp; Sol Ring
+Bot1.Shuffles = 0
