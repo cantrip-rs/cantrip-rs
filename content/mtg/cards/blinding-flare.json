@@ -1,0 +1,6 @@
+{
+  "name": "Blinding Flare",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Strive — This spell costs {R} more to cast for each target beyond the first.\nAny number of target creatures can't block this turn."
+}

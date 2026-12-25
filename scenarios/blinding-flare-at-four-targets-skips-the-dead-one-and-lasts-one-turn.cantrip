@@ -1,0 +1,64 @@
+# Blinding Flare at four targets, one of them Bot1's own Crimson Kobolds, costs {R}{R}{R}{R} (strive, CR 601.2f): Black Lotus
+# and Mox Ruby pay it exactly. An artifact that is no creature is refused as a target. Bot2's Lightning Bolt kills its own
+# Crimson Kobolds in response, and the others still can't block (CR 608.2b): Bot2's Memnite and Phyrexian Walker are each
+# refused as the blocker (CR 509.1b), while the Ornithopter, no target, blocks. On turn 5 the Walker blocks again (CR 514.2).
+
+[Bot1 Deck]
+Memnite
+Crimson Kobolds
+Black Lotus
+Mox Ruby
+Blinding Flare
+Island x15
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Crimson Kobolds
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blinding Flare.Cast
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot1.Battlefield.Crimson Kobolds; Bot2.Battlefield.Crimson Kobolds; Bot2.Battlefield.Memnite; Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Crimson Kobolds)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+! Bot2.Block(Phyrexian Walker > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Graveyard = Blinding Flare; Black Lotus
+Bot2.Graveyard = Crimson Kobolds; Lightning Bolt
