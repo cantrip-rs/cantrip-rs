@@ -192,6 +192,13 @@ pub fn attach_together(g: &mut dyn Game, attachments: &[ObjectId], host: ObjectI
     Ok(attached)
 }
 
+/// "The Curses attached to [a player]" (CR 303.4, 205.3h), whoever controls them, as the game is now. Curse of Thirst and Curse of
+/// Surveillance count them, and Curse of Misfortunes finds one with another name.
+pub fn curses_attached_to(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
+    let state = q.state();
+    state.battlefield().iter().copied().filter(|&id| state.obj(id).attached_player == Some(player) && q.chars(id).has_subtype(Subtype::Curse)).collect()
+}
+
 /// The Equipment attached to `creature` (CR 301.5a, 301.5c), through the layers, whoever controls them: those permanents on the
 /// battlefield that are Equipment and attached to it. Light of Judgment chooses among them. An ability that asks it of a permanent
 /// that may have left by then asks `equipment_last_attached_to`.

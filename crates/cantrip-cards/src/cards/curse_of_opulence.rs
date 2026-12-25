@@ -1,20 +1,15 @@
 use cantrip_api::*;
-use cantrip_mechanics::{targets, tokens};
+use cantrip_mechanics::{effects, targets, tokens};
 use cantrip_oracle as oracle;
 
-/// "Create a Gold token. Each opponent attacking that player does the same." Who is attacking that player is read as the
-/// ability resolves (CR 506.2): each opponent of the Aura's controller with a creature still attacking them.
+/// "Create a Gold token. Each opponent attacking that player does the same." The players who do it are read as the ability
+/// resolves (CR 506.2), by `effects::controller_and_each_opponent_attacking_enchanted_player`.
 fn gold(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(enchanted) = g.obj(item.object).attached_player else { return Ok(()) };
-    let token = g.card_id(&tokens::GOLD);
-    let mut makers = vec![item.controller];
-    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
-    let attackers: Vec<(ObjectId, Target)> = g.state().attackers.iter().map(|a| (a.id, a.target)).collect();
-    for p in opponents {
-        if attackers.iter().any(|&(id, target)| target == Target::Player(enchanted) && g.controller(id) == p) {
-            makers.push(p);
-        }
+    let makers = effects::controller_and_each_opponent_attacking_enchanted_player(g, item);
+    if makers.is_empty() {
+        return Ok(());
     }
+    let token = g.card_id(&tokens::GOLD);
     let tokens: Vec<(CardId, PlayerId)> = makers.into_iter().map(|p| (token, p)).collect();
     g.create_tokens_together(&tokens)?;
     Ok(())

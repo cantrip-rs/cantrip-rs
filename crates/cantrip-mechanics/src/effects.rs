@@ -1305,6 +1305,24 @@ pub fn plus_one_counter_on_that_permanent(g: &mut dyn Game, item: &StackItem) ->
     Ok(())
 }
 
+/// "Whenever enchanted player is attacked, [you do A]. Each opponent attacking that player does the same" (CR 506.2, 303.4):
+/// the players who do A, read as the ability resolves: the Aura's controller (`item.controller`) first, then each opponent of
+/// that controller who has a creature attacking the enchanted player then (their creature may be gone, and a planeswalker that
+/// player controls is not that player). An Aura that has left is read as it last was (CR 608.2h).
+/// Curse of Opulence, Verbosity, Vitality, Disturbance and Bounty print it.
+pub fn controller_and_each_opponent_attacking_enchanted_player(g: &mut dyn Game, item: &StackItem) -> Vec<PlayerId> {
+    let Some(enchanted) = g.obj(item.object).attached_player else { return Vec::new() };
+    let attackers: Vec<(ObjectId, Target)> = g.state().attackers.iter().map(|a| (a.id, a.target)).collect();
+    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
+    let mut makers = vec![item.controller];
+    for p in opponents {
+        if attackers.iter().any(|&(id, target)| target == Target::Player(enchanted) && g.controller(id) == p) {
+            makers.push(p);
+        }
+    }
+    makers
+}
+
 /// "This Vehicle becomes an artifact creature. Put `N` +1/+1 counters on it" (CR 301.7, 611.2a, 122.1): with no duration said it
 /// stays an artifact creature for as long as it is on the battlefield, still a Vehicle, its printed power and toughness and the
 /// counters making it. Done to the permanent whose ability this is, so a Vehicle that has left the battlefield by the time the

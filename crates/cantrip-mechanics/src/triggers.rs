@@ -1490,6 +1490,16 @@ pub fn enchanted_player_attacked(q: &dyn Query, source: ObjectId, event: &Event)
     }
 }
 
+/// "Whenever a player attacks enchanted player with one or more creatures" (CR 508.1m, 603.2c, 303.4), with `once_per_batch` and
+/// `batch_by_data`: the creatures one player declares as attackers of the player this Aura is attached to are one batch (`data[1]` is
+/// that attacking player, the ability's subject). A creature that attacks a planeswalker does not attack its controller. Curse of
+/// Chaos, Curse of Inertia and Curse of Shallow Graves print it.
+pub fn player_attacks_enchanted_player(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    let creature = enchanted_player_attacked(q, source, event)?.subject.object()?;
+    let attacking = q.controller(creature);
+    Some(Fired { subject: Target::Player(attacking), data: [0, u32::from(attacking.0)] })
+}
+
 /// "Whenever you attack" (CR 508.1m): the controller declares attackers, whatever their number. Guide of Souls and Inti,
 /// Seneschal of the Sun print it.
 pub fn you_attack(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -1549,6 +1559,18 @@ pub fn creature_deals_combat_damage_to_one_of_your_opponents(q: &dyn Query, me: 
         _ => None,
     }
 }
+
+/// "Whenever a creature deals combat damage to enchanted player" (CR 510.2, 603.2, 303.4), whoever controls the creature: one trigger for
+/// each creature that deals combat damage to the player this Aura is attached to. The creature is the subject and that player rides
+/// along in `data[0]` ("that player"). Curse of Hospitality and Curse of Stalked Prey print it.
+pub const CREATURE_DEALS_COMBAT_DAMAGE_TO_ENCHANTED_PLAYER: Trigger = when(EventMask::DAMAGE, |q, source, event| match event {
+    Event::Damage { source: from, target: Target::Player(p), amount, kind, .. }
+        if kind.is_combat() && *amount > 0 && q.chars(*from).is(CardType::Creature) && q.obj(source).attached_player == Some(*p) =>
+    {
+        Some(Fired { subject: Target::Object(*from), data: [u32::from(p.0), 0] })
+    }
+    _ => None,
+});
 
 /// "Whenever a goaded creature deals combat damage to one of your opponents" (CR 510.2, 603.2, 701.15a): goaded by any player, as the
 /// damage is dealt. The Rani prints it, and Puppet Master, String Puller "whenever one or more goaded creatures", with
@@ -3201,6 +3223,30 @@ pub fn chosen_players_upkeep(q: &dyn Query, me: &Asker, event: &Event) -> Option
     match event {
         Event::StepBegan { step: Step::Upkeep } if q.state().chosen_player(q.linked_to(me)) == Some(active) => {
             Fired::about(Target::Player(active))
+        }
+        _ => None,
+    }
+}
+
+/// "At the beginning of enchanted player's [step], that player ..." (CR 503.1a, 504.1, 513.1, 303.4): `step` began in the turn of the
+/// player this Aura is attached to, who is the ability's subject. Curse of Obsession prints it of the draw step and the end step.
+pub fn enchanted_players_step(q: &dyn Query, source: ObjectId, event: &Event, step: Step) -> Option<Fired> {
+    each_players_step(q, event, step).filter(|_| q.obj(source).attached_player == Some(q.state().turn.active))
+}
+
+/// "At the beginning of enchanted player's upkeep" (CR 503.1a): `enchanted_players_step` for the upkeep. Curse of Thirst, Cruel Reality
+/// and Torment of Scarabs print it.
+pub const ENCHANTED_PLAYERS_UPKEEP: Trigger =
+    when(EventMask::STEP_BEGAN, |q, source, event| enchanted_players_step(q, source, event, Step::Upkeep));
+
+/// "Whenever a [kind] enchanted player controls enters" (CR 603.6a, 303.4): a permanent of the card type `kind` entered under the
+/// control of the player this Aura is attached to, who is the ability's subject ("that player"). Curse of the Restless Dead (a land)
+/// and Trespasser's Curse (a creature) print it.
+pub fn permanent_enchanted_player_controls_enters(q: &dyn Query, source: ObjectId, event: &Event, kind: CardType) -> Option<Fired> {
+    let enchanted = q.obj(source).attached_player?;
+    match event {
+        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.controller(*new) == enchanted && q.chars(*new).is(kind) => {
+            Fired::about(Target::Player(enchanted))
         }
         _ => None,
     }
@@ -4958,6 +5004,7 @@ pub const EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT: Trigger =
     when(EventMask::DAMAGE, equipped_creature_deals_combat_damage_to_player_event);
 pub const EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger = EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT;
 pub const ENCHANTED_PLAYER_ATTACKED: Trigger = when(EventMask::ATTACKS, enchanted_player_attacked);
+pub const PLAYER_ATTACKS_ENCHANTED_PLAYER: Trigger = when(EventMask::ATTACKS, player_attacks_enchanted_player);
 pub const YOU_ATTACK_A_PLAYER: Trigger = when_asked(EventMask::ATTACKS, you_attack_a_player);
 pub const YOU_ATTACK: Trigger = when_asked(EventMask::ATTACKERS_DECLARED, you_attack);
 pub const INSTANT_OR_SORCERY_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_instant_or_sorcery);
