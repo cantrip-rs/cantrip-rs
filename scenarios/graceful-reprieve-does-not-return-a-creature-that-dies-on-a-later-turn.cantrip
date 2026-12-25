@@ -1,0 +1,55 @@
+# Graceful Reprieve: the delayed trigger is for "this turn" only (CR 603.7b). Bot1 casts Graceful Reprieve on its Thraben Inspector on turn 5,
+# the Inspector survives that turn, and Fatal Push (Swamp) kills it on turn 7. The delayed trigger expired at the end of turn 5, so
+# nothing returns: the Inspector stays in the graveyard, the Clue from its first cast stays, and the battlefield has no Inspector.
+
+[Bot1 Deck]
+Plains
+Swamp
+Thraben Inspector
+Fatal Push
+Graceful Reprieve
+Plains
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Graceful Reprieve.Cast(Bot1.Battlefield.Thraben Inspector)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Thraben Inspector)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Stack.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield = Plains; Plains; Plains; Swamp; Clue Token

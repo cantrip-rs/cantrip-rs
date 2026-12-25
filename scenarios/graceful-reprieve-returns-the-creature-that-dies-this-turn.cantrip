@@ -1,0 +1,55 @@
+# Graceful Reprieve: "Target creature. When target creature dies this turn, return that card to the battlefield under its owner's
+# control." Bot1 casts Graceful Reprieve on its Thraben Inspector on turn 5 with two Plains, then Fatal Push (Swamp) kills the Inspector
+# the same turn. The delayed trigger returns the card untapped as a new object, so its ETB investigates again: a second Clue.
+# Fatal Push and Graceful Reprieve are in the graveyard; the Inspector is back on the battlefield.
+
+[Bot1 Deck]
+Plains
+Swamp
+Thraben Inspector
+Fatal Push
+Graceful Reprieve
+Plains
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Graceful Reprieve.Cast(Bot1.Battlefield.Thraben Inspector)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Thraben Inspector)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield = Plains; Plains; Swamp; Thraben Inspector; Clue Token; Clue Token
+Bot1.Battlefield.Thraben Inspector.Tapped = false
