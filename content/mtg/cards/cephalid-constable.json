@@ -1,0 +1,8 @@
+{
+  "name": "Cephalid Constable",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Octopus Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals combat damage to a player, return up to that many target permanents that player controls to their owner's hand."
+}

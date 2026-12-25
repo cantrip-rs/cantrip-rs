@@ -1,0 +1,39 @@
+# Cephalid Constable ({1}{U}{U}, 1/1, "Whenever this creature deals combat damage to a player, return up to that many target
+# permanents that player controls to their owner's hand."): Bot1 casts it on turn 1 with Black Lotus (blue, UUU). Bot2 casts
+# Mox Jet and Mox Ruby on turn 2. On turn 3 the Constable hits Bot2 for 1, so Bot1 may target one permanent Bot2 controls:
+# Bot1 chooses Mox Jet, which returns to Bot2's hand. Mox Ruby stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Cephalid Constable
+Island x15
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cephalid Constable.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Cephalid Constable > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Jet)
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Mox Ruby
