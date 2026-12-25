@@ -1,0 +1,99 @@
+# Mirrorwood Treefolk (2/4): "{2}{R}{W}: The next time damage would be dealt to this creature this turn, that damage is
+# dealt to any target instead" (CR 614.9). {3}{G} can't be paid without green, nor {2}{R}{W} without white. Bot2 casts
+# Lightning Bolt at it: an artifact is refused as the target, and Bot1 chooses Bot2, who is dealt all 3. It has been
+# used: Bot2's Shock is dealt to the Treefolk.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x4
+Mirrorwood Treefolk
+Mox Emerald
+Mox Ruby x3
+Mox Pearl
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x2
+Lightning Bolt
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mirrorwood Treefolk.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mirrorwood Treefolk.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mirrorwood Treefolk.Activate(Bot2; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mirrorwood Treefolk)
+Bot2.Pass
+! Bot1.Battlefield.Mirrorwood Treefolk.Activate(Bot2.Battlefield.Mox Ruby)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mirrorwood Treefolk.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Mirrorwood Treefolk)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Mirrorwood Treefolk.Damage = 2
