@@ -1,0 +1,70 @@
+# Tovolar's Packleader at night (CR 603.2, 508.1, 701.14a, 115.1): Bot1 casts Tovolar's Huntmaster on turn 1 and gets two Wolf Tokens.
+# Bot2 casts no spell on turn 2, so turn 3 is night and the Huntmaster transforms into the 7/7 Packleader. Its enters-or-attacks trigger
+# (CR 508.1) makes two more Wolf Tokens when it attacks on turn 3, and Bot2 goes to 13. Bot2 casts Memnite on turn 4, a single spell,
+# so the night holds. On turn 5 Bot1 casts Black Lotus and pays {2}{G}{G} from its three green and one Forest, and the Packleader's
+# fight ability is targeted: the Packleader itself is refused as "another" Wolf or Werewolf, then a Wolf Token fights the Memnite.
+# The Memnite (1/1) dies and deals 1 to the 2/2 token.
+
+[Bot1 Deck]
+Black Lotus x2
+Tovolar's Huntmaster
+Forest x2
+Plains x2
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tovolar's Huntmaster.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Tovolar's Packleader.Power = 7
+? Bot1.Battlefield.Tovolar's Packleader.Toughness = 7
+? Bot1.Battlefield.Tovolar's Packleader.Transformed = true
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tovolar's Packleader > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+? Bot1.Battlefield.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Tovolar's Packleader.Activate
+! Bot1.Target(Bot1.Battlefield.Tovolar's Packleader)
+Bot1.Target(Bot1.Battlefield.Wolf Token)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+DayNight = Night
+Bot1.Battlefield.Tovolar's Packleader.Power = 7
+Bot1.Battlefield.Tovolar's Packleader.Transformed = true
+Bot2.Graveyard = Memnite
+Bot2.Life = 13
