@@ -1,0 +1,49 @@
+# Reverence: "Creatures with power 2 or less can't attack you." (CR 508.1c) guards Bot1 and nothing else: on turn 5 Bot2's Savannah Lions
+# may not attack Bot1, but may attack Bot1's planeswalker, and Bot2's Memnite may attack Bot3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Plains
+Reverence
+Ajani Resolute
+Plains x14
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Memnite
+Island x17
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Reverence.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ajani Resolute.Cast
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack(Savannah Lions > Bot1)
+Bot2.Attack(Savannah Lions > Ajani Resolute; Memnite > Bot3)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Ajani Resolute = (absent)
+Bot3.Life = 19

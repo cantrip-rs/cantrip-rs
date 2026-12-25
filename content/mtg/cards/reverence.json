@@ -1,0 +1,6 @@
+{
+  "name": "Reverence",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Creatures with power 2 or less can't attack you."
+}
