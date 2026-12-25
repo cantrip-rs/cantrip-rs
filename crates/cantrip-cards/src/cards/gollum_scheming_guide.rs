@@ -20,12 +20,7 @@ fn opponent_guesses_the_top_card(g: &mut dyn Game, item: &StackItem) -> Result<(
     g.arrange_library(you, &order, &[]);
     let gollum = g.card_id(&CARD);
     let land = choose::option(g, you, item.object, gollum, 0..2)? == 0;
-    let opponents: Vec<PlayerId> = g.state().opponents(you).collect();
-    let guesser = match opponents[..] {
-        [only] => Some(only),
-        _ => choose::player(g, you, item.object, opponents, "guesses the kind of the top card of your library", 0)?,
-    };
-    let Some(guesser) = guesser else { return Ok(()) };
+    let Some(guesser) = choose::an_opponent(g, you, item.object, "guesses the kind of the top card of your library", 0)? else { return Ok(()) };
     let guess = effects::ask_may(g, guesser, item.object, Purpose::Ask(if land { &IS_IT_A_LAND } else { &IS_IT_A_NONLAND }))?;
     let top = top_of_library(g, you, 1);
     g.reveal(you, &top);
