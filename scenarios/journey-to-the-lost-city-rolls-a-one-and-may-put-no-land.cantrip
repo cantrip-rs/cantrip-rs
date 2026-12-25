@@ -1,0 +1,42 @@
+# The d20 shows 1: "you may", and Bot1 doesn't. All four cards stay exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Forest
+Journey to the Lost City
+Plains
+Plains
+Plains
+Swamp
+Island
+Memnite
+Shock
+Darksteel Citadel
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Journey to the Lost City.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Journey to the Lost City.Cast
+? Bot1.Mana = {R}
+Bot1.Choose()
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.DiceRolled = d20: 1
+Exile.Count = 4
+Bot1.Battlefield = Forest; Journey to the Lost City; Mox Ruby

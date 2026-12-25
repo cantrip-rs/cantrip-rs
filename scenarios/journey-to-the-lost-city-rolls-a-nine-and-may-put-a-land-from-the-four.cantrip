@@ -1,0 +1,48 @@
+# Four red mana can't cast {3}{G}. At Bot1's upkeep the top four cards are exiled and the d20 shows 9: Bot1 may put a land card
+# from among them onto the battlefield, not Memnite, not two; Swamp enters untapped. The other three stay exiled, and Darksteel
+# Citadel, the fifth card, was the turn's draw.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Forest
+Journey to the Lost City
+Plains
+Plains
+Plains
+Swamp
+Island
+Memnite
+Shock
+Darksteel Citadel
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Journey to the Lost City.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Journey to the Lost City.Cast
+? Bot1.Mana = {R}
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Swamp; Island)
+Bot1.Choose(Swamp)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.DiceRolled = d20: 9
+Bot1.Battlefield = Forest; Journey to the Lost City; Mox Ruby; Swamp
+Bot1.Battlefield.Swamp.Tapped = false
+Exile = Island; Memnite; Shock
+Bot1.Hand = Darksteel Citadel; Plains; Plains; Plains

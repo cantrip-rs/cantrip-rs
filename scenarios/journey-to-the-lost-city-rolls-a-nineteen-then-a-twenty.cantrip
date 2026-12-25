@@ -1,0 +1,52 @@
+# 19 at the first upkeep, with no creature card among the four: a Wolf without counters. At Bot1's next, 20: every permanent
+# card exiled with it, of both upkeeps, enters under Bot1's control, Swamp, Mind Stone, Memnite and Grizzly Bears; the four
+# Shocks stay exiled, and the Journey is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Forest
+Journey to the Lost City
+Plains
+Plains
+Plains
+Swamp
+Mind Stone
+Shock
+Shock
+Island
+Memnite
+Grizzly Bears
+Shock
+Shock
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+19; 20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Journey to the Lost City.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Journey to the Lost City.Cast
+? Bot1.Mana = {R}
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d20: 19
+? Bot1.Battlefield.Wolf Token.Power = 2
+? Bot1.Battlefield.Wolf Token.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.DiceRolled = d20: 19; d20: 20
+Bot1.Battlefield = Forest; Grizzly Bears; Memnite; Mind Stone; Mox Ruby; Swamp; Wolf Token
+Exile = Shock; Shock; Shock; Shock
+Bot1.Graveyard = Journey to the Lost City; Black Lotus

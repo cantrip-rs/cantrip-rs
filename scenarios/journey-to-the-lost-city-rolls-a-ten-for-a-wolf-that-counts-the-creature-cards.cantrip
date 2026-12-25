@@ -1,0 +1,46 @@
+# The d20 shows 10: a Wolf, 2/2 and green, gets a +1/+1 counter for each of the two creature cards among the four, Memnite and
+# Grizzly Bears, not for Shock or Swamp.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Forest
+Journey to the Lost City
+Plains
+Plains
+Plains
+Swamp
+Grizzly Bears
+Memnite
+Shock
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Journey to the Lost City.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Journey to the Lost City.Cast
+? Bot1.Mana = {R}
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.DiceRolled = d20: 10
+Bot1.Battlefield.Wolf Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Wolf Token.Power = 4
+Bot1.Battlefield.Wolf Token.Toughness = 4
+Bot1.Battlefield.Wolf Token.Colors = Green
+Bot1.Battlefield.Wolf Token.Subtypes = Wolf
+Exile.Count = 4
