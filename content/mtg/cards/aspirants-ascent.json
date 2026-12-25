@@ -1,0 +1,6 @@
+{
+  "name": "Aspirant's Ascent",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, target creature gets +1/+3 and gains flying and toxic 1. (Players dealt combat damage by that creature also get a poison counter.)"
+}
