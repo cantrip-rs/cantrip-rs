@@ -966,6 +966,20 @@ impl<'a> Projector<'a> {
                 });
             }
         }
+        // "The next creature spell you cast this turn has cascade" (CR 611.2f): said the same way.
+        for e in s.effects.iter() {
+            if let EffectKind::SpellGain { card, index, player, words } = e.kind
+                && player == p
+            {
+                let def = game.cards.get(card);
+                let text = crate::text::changed_text(def.lasting_spell_gains[index as usize].text, def, game.cards, words);
+                summary.pending_effects.push(if p == self.viewer {
+                    format!("{}: {text}", def.name)
+                } else {
+                    format!("{}'s effect on their spells: {text}", def.name)
+                });
+            }
+        }
         // A rule a resolved spell or ability gives an open set of objects (CR 611.2c: "creatures without flying can't block this
         // turn"): about no one object, and reaching ones that arrive later, so the page says it beside its controller's life
         // total too, in the card's words and named for it. The other seat is told whose it is. A rule made once for each of

@@ -1,6 +1,7 @@
 //! What a spell gains as it is cast it has on the stack (CR 601.2a, 610.5, 611.3d), and so has the permanent it becomes, as it
 //! enters (CR 400.7a-b, 603.6a): an ability a permanent gives such spells, whatever they are cast for (`CardDef::spell_gains`),
-//! and one the way it is cast by gives it (`GrantedWay::gains`). One mechanism, an effect on the spell (`ops::carry_effects`),
+//! one the way it is cast by gives it (`GrantedWay::gains`), and one a resolved spell or ability gives those a player casts later in
+//! the turn (`CardDef::lasting_spell_gains`, CR 611.2f). One mechanism, an effect on the spell (`ops::carry_effects`),
 //! which layer 6 orders with every other (CR 613.7). Over test cards: an enters trigger given so, which no landed card
 //! gives (Ashling, the Limitless's evoke, Zinnia, Valley's Voice's offspring).
 
@@ -48,6 +49,47 @@ static WAY_GIVER: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Enchantment]),
     granted_ways: &[GrantedWay { text: "this way", cost: for_nothing, from: ZoneKind::Hand, gains: Some(0), ..GrantedWay::CAST }],
     delayed: &[ENTERS_GAIN],
+    ..CardDef::BLANK
+};
+
+/// "The next Elemental spell you cast from your hand this turn gains 'When this permanent enters, you gain 1 life.'", and the same
+/// of every such spell this turn; its third gives each "When you cast this spell, you gain 1 life" instead.
+static GIFT: CardDef = CardDef {
+    name: "Spell Gains Test Gift",
+    types: TypeSet::of(&[CardType::Instant]),
+    lasting_spell_gains: &[
+        LastingSpellGain { text: "the next", gain: SpellGain { gains: elemental_from_your_hand, ability: 0 }, next: true },
+        LastingSpellGain { text: "each", gain: SpellGain { gains: elemental_from_your_hand, ability: 0 }, next: false },
+        LastingSpellGain { text: "each, cast", gain: SpellGain { gains: elemental_from_your_hand, ability: 1 }, next: false },
+    ],
+    delayed: &[ENTERS_GAIN, CAST_GAIN],
+    ..CardDef::BLANK
+};
+const NEXT: u8 = 0;
+const EACH: u8 = 1;
+const EACH_CAST: u8 = 2;
+
+/// "When you cast this spell, you gain 1 life."
+const CAST_GAIN: AbilityDef = triggered(when_this_spell_is_cast(cast_this), gain_one, "When you cast this spell, you gain 1 life.");
+
+fn cast_this(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    matches!(event, Event::SpellCast { spell, .. } if *spell == source).then_some(Fired::default())
+}
+
+/// "This spell has 'When you cast this spell, you gain 1 life'", by a static ability of its own (Bloodbraid Marauder).
+static SELF_GIVER: CardDef = CardDef {
+    name: "Spell Gains Test Self Giver",
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    statics: &[static_ability(
+        Layer::Ability,
+        |_, source, affected, _| source == affected,
+        cantrip_mechanics::statics::grant_delayed_ability,
+        "This spell has \"When you cast this spell, you gain 1 life.\"",
+    )
+    .own()],
+    delayed: &[CAST_GAIN],
     ..CardDef::BLANK
 };
 
@@ -115,7 +157,7 @@ static FILLER: CardDef = CardDef { name: "Spell Gains Test Filler", has_cost: fa
 
 fn game() -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&FILLER, &GIVER, &WAY_GIVER, &ELEMENTAL, &ADVENTURER, &ADVENTURE, &GOBLIN, &STRIPPER, &TAX, &WARDEN])));
+        Box::leak(Box::new(CardTable::new([&FILLER, &GIVER, &WAY_GIVER, &GIFT, &SELF_GIVER, &ELEMENTAL, &ADVENTURER, &ADVENTURE, &GOBLIN, &STRIPPER, &TAX, &WARDEN])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -182,11 +224,15 @@ fn plain(o: &ActionOption) -> bool {
     o.index == 0 && o.granted_by.is_none()
 }
 
-/// Passes priority until nothing is on the stack and nothing waits to be put there.
+/// Passes priority until nothing is on the stack and nothing waits to be put there, putting triggers on it in the order asked in.
 fn settle(g: &mut Game) {
     for _ in 0..40 {
         g.run();
         let r = g.pending().cloned().expect("a question");
+        if let RequestKind::OrderTriggers { sources, .. } = &r.kind {
+            g.answer(r.id, r.player, Answer::Order((0..sources.len() as u32).collect())).expect("an order");
+            continue;
+        }
         if g.state.stack.is_empty() && g.state.triggers.is_empty() {
             return;
         }
@@ -387,4 +433,122 @@ fn the_giver_gives_it_in_the_words_of_its_text_as_the_spell_is_cast() {
     let spell = cast(&mut g, goblin, plain);
     let gained = g.state.effects.iter().find(|e| e.affected == spell).expect("the Goblin gains it");
     assert_eq!(gained.words.subtype(Subtype::Elemental), Subtype::Goblin);
+}
+
+/// `player`'s resolved GIFT, in its graveyard, made its `index`th effect, for the spells `player` casts.
+fn give(g: &mut Game, index: u8, player: PlayerId, words: Words) {
+    let gift = put(g, &GIFT, Zone::graveyard(player));
+    let kind = EffectKind::SpellGain { card: g.cards.id_of(&GIFT), index, player, words };
+    cantrip_api::Game::add_player_effect(&mut cx(g), player, gift, kind, Duration::EndOfTurn);
+}
+
+fn lasting_gains(g: &Game) -> usize {
+    g.state.effects.iter().filter(|e| matches!(e.kind, EffectKind::SpellGain { .. })).count()
+}
+
+/// How many times the object has the ability.
+fn times(g: &Game, id: ObjectId) -> usize {
+    crate::layers::chars(g.cards, &g.state, &g.log, id).abilities().filter(|a| a.is_delayed()).count()
+}
+
+/// "The next [such] spell you cast this turn" (CR 611.2f): a spell of another kind neither gains the ability nor uses the effect
+/// up, the first of its kind does both, and the one after has nothing. "[Such] spells you cast this turn": each has it.
+#[test]
+fn a_resolved_effect_gives_it_to_the_next_such_spell_or_to_each() {
+    for (index, second) in [(NEXT, false), (EACH, true)] {
+        let mut g = game();
+        give(&mut g, index, YOU, Words::NONE);
+        // In hand before the first question: a card put there behind one is not in what was offered.
+        let [goblin, first, next] = [&GOBLIN, &ELEMENTAL, &ELEMENTAL].map(|def| put(&mut g, def, Zone::hand(YOU)));
+        let has = |g: &mut Game, card| {
+            let spell = cast(g, card, plain);
+            let has = has_it(g, spell);
+            let before = life(g);
+            settle(g);
+            assert_eq!(life(g) - before, i32::from(has));
+            has
+        };
+        assert!(!has(&mut g, goblin));
+        assert_eq!(lasting_gains(&g), 1, "a Goblin does not use it up");
+        assert!(has(&mut g, first));
+        assert_eq!(lasting_gains(&g), usize::from(second));
+        assert_eq!(has(&mut g, next), second);
+    }
+}
+
+/// Two such effects both apply to one spell, which has the ability twice; two of "the next" are both used up by it.
+#[test]
+fn two_resolved_effects_both_apply_to_one_spell() {
+    for (indices, left) in [([NEXT, NEXT], 0), ([NEXT, EACH], 1)] {
+        let mut g = game();
+        for index in indices {
+            give(&mut g, index, YOU, Words::NONE);
+        }
+        let card = put(&mut g, &ELEMENTAL, Zone::hand(YOU));
+        let spell = cast(&mut g, card, plain);
+        assert_eq!((times(&g, spell), lasting_gains(&g)), (2, left));
+        let before = life(&g);
+        settle(&mut g);
+        assert_eq!(life(&g), before + 2);
+    }
+}
+
+/// It is for the spells of the player it was made for, and another player's spell neither has it nor uses it up.
+#[test]
+fn a_resolved_effect_is_for_its_own_players_spells() {
+    let mut g = game();
+    give(&mut g, NEXT, PlayerId(1), Words::NONE);
+    let card = put(&mut g, &ELEMENTAL, Zone::hand(YOU));
+    let spell = cast(&mut g, card, plain);
+    assert_eq!((times(&g, spell), lasting_gains(&g)), (0, 1));
+}
+
+/// The effect reads the words its text had as it resolved (CR 608.2h): made as "Goblin", it is for a Goblin.
+#[test]
+fn a_resolved_effect_keeps_the_words_it_was_made_with() {
+    let mut g = game();
+    let words = Words::NONE.changed(Word::Subtype(Subtype::Elemental), Word::Subtype(Subtype::Goblin));
+    give(&mut g, EACH, YOU, words);
+    let [elemental, goblin] = [&ELEMENTAL, &GOBLIN].map(|def| put(&mut g, def, Zone::hand(YOU)));
+    for (card, has) in [(elemental, false), (goblin, true)] {
+        let spell = cast(&mut g, card, plain);
+        assert_eq!(has_it(&g, spell), has, "a Goblin gains it, an Elemental does not");
+        settle(&mut g);
+    }
+}
+
+/// A cast taken back whole gives the effect back (CR 734.1), exactly.
+#[test]
+fn an_effect_used_up_is_there_again_once_the_cast_is_taken_back() {
+    let mut g = game();
+    give(&mut g, NEXT, YOU, Words::NONE);
+    let card = put(&mut g, &ELEMENTAL, Zone::hand(YOU));
+    g.run();
+    let mark = g.state.mark();
+    let before = g.state.clone();
+    cast(&mut g, card, plain);
+    assert_eq!(lasting_gains(&g), 0);
+    g.state.revert(mark);
+    assert_eq!(lasting_gains(&g), 1);
+    assert!(g.state == before);
+}
+
+/// A "when you cast this spell" given to a spell triggers as it is cast (CR 601.2i, 702.85a) in a game no permanent's static
+/// ability has touched: given by a resolved effect, and by a static ability of the spell itself (CR 113.6).
+#[test]
+fn a_cast_trigger_given_to_the_spell_triggers_with_no_static_ability_in_play() {
+    for (def, given) in [(&ELEMENTAL, true), (&SELF_GIVER, false)] {
+        let mut g = game();
+        if given {
+            give(&mut g, EACH_CAST, YOU, Words::NONE);
+        }
+        let card = put(&mut g, def, Zone::hand(YOU));
+        // No permanent has a static ability; only `put`, which does not look, says one may have.
+        g.state.statics_seen = false;
+        let before = life(&g);
+        cast(&mut g, card, plain);
+        assert!(!g.state.statics_seen, "{}", def.name);
+        settle(&mut g);
+        assert_eq!(life(&g), before + 1, "{}", def.name);
+    }
 }

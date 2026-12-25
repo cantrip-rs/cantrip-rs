@@ -103,9 +103,11 @@ impl SpellsAsCast {
 
 /// Whether something on the battlefield could make a spell other than its card is where it is: a static ability that functions
 /// outside the battlefield (`layers::statics_everywhere`), or one that gives spells abilities as they are cast
-/// (`CardDef::spell_gains`, CR 610.5).
+/// (`CardDef::spell_gains`, CR 610.5) - or a resolved effect that does (`EffectKind::SpellGain`, CR 611.2f).
 pub(crate) fn spells_changed(cx: &Cx) -> bool {
-    layers::statics_everywhere(cx.cards(), cx.s()) || static_rules::spell_gainers(cx).next().is_some()
+    layers::statics_everywhere(cx.cards(), cx.s())
+        || static_rules::spell_gainers(cx).next().is_some()
+        || cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::SpellGain { .. }))
 }
 
 /// Whether `card`'s card has a characteristic-defining ability (CR 604.3), which functions in every zone and could read the
