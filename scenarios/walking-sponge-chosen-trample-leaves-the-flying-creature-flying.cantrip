@@ -1,0 +1,38 @@
+# Walking Sponge: the controller's choice decides which keyword is lost. Bot1 chooses Trample for the Ornithopter, which does not have
+# trample, so the Ornithopter keeps its flying.
+[Bot1 Deck]
+Island
+Mox Sapphire
+Walking Sponge
+Island x20
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Walking Sponge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Walking Sponge.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Trample)
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Walking Sponge.Tapped = true
+Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Life = 20
