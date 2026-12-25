@@ -1,0 +1,6 @@
+{
+  "name": "Torment of Scarabs",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nAt the beginning of enchanted player's upkeep, that player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card."
+}
