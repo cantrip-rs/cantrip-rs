@@ -1,0 +1,57 @@
+# Bog Gnarr {4}{G}, 2/2: whenever a player casts a black spell, it gets +2/+2 until end of turn.
+# Bot1 casts Bog Gnarr on turn 1 with Black Lotus and three Moxes. On turn 2 Bot2 casts Dark Ritual (black): Gnarr is 4/4.
+# Back to 2/2 on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Bog Gnarr
+Island x20
+
+[Bot2 Deck]
+Swamp
+Swamp
+Dark Ritual
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bog Gnarr.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bog Gnarr.Power = 2
+? Bot1.Battlefield.Bog Gnarr.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bog Gnarr.Power = 4
+? Bot1.Battlefield.Bog Gnarr.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Bog Gnarr.Power = 2
+? Bot1.Battlefield.Bog Gnarr.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Bog Gnarr.Power = 2
+Bot1.Battlefield.Bog Gnarr.Toughness = 2
