@@ -1,0 +1,8 @@
+{
+  "name": "Tomorrow, Azami's Familiar",
+  "manaCost": "{5}{U}",
+  "type": "Legendary Creature — Spirit",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "If you would draw a card, look at the top three cards of your library instead. Put one of those cards into your hand and the rest on the bottom of your library in any order."
+}

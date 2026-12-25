@@ -1,0 +1,40 @@
+# Tomorrow, Azami's Familiar replaces Bot1's turn-3 draw (CR 614.1a, 121.6) by looking at the top three cards of the library
+# (Plains, Lightning Bolt, Grizzly Bears), with an Island under them that is not looked at. Bot1 puts Lightning Bolt into hand and
+# the other two on the bottom, in the order named (CR 401.4): Island stays on top. The draw itself does not happen, so the hand
+# gains exactly one card. Two Black Lotus (6 mana) pay for the {5}{U} cast on turn 1.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tomorrow, Azami's Familiar
+Island
+Forest
+Swamp
+Mountain
+Plains
+Lightning Bolt
+Grizzly Bears
+Island
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tomorrow, Azami's Familiar.Cast
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot1.Choose(Lightning Bolt)
+Bot1.Arrange(Plains; Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 3
+Bot1.Battlefield.Count = 2
+Bot1.Library = Island; Plains; Grizzly Bears
+Bot1.Revealed = (absent)
