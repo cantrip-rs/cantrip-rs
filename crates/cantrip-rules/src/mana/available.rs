@@ -447,6 +447,22 @@ impl Available {
         shared.then(|| available_judged(cx, player, skip, ManaWindow::Payment, true, None, Untold::Anything, claims))
     }
 
+    /// Whether some of it may be made by sacrificing `id`, a permanent of `player`'s, and none by tapping it: its own mana ability
+    /// ("Sacrifice this creature: Add {C}") or another's ("Sacrifice a Goblin: Add {R}"). Such a permanent can't both make its
+    /// mana and be sacrificed for the cost judged. One tapped for mana can, so where any mana ability of the player's could tap
+    /// it the answer is no. No, too, where something is left out already (`skip`) or the mana isn't known.
+    pub(crate) fn goes_for_mana(&self, cx: &Cx, id: ObjectId, player: PlayerId) -> bool {
+        if self.unknown || self.skip != ObjectId::NONE {
+            return false;
+        }
+        let any = |of: ObjectId, is: fn(&ActivatedDef) -> bool| cx.chars(of).abilities().any(|a| activated(cx, a).is_some_and(|def| def.is_mana_ability() && is(def)));
+        let taken = self.spent.contains(&id) || any(id, |def| def.cost.sacrifices_self());
+        taken
+            && (cx.s().obj(id).tapped
+                || !any(id, |def| def.cost.taps() && !def.cost.sacrifices_self())
+                    && !cx.permanents_of(player).into_iter().any(|of| any(of, |def| def.cost.parts.chooses_permanents_to(pay::Act::Tap))))
+    }
+
     /// The cards in their hand that make some of it (`More::cards`).
     fn cards(&self) -> &[ObjectId] {
         self.more.as_ref().map_or(&[], |m| &m.cards)

@@ -305,6 +305,7 @@ pub(crate) fn cast(
         o.cast_from = Some(from);
     });
     cx.g.casting = Some(crate::Casting { player, spell });
+    cx.g.offered.set(None);
     // Its cost is owed where that permission is all that lets it be cast now (CR 601.2b, 118.8): the other permissions are
     // judged on the spell it is on the stack.
     let flash_owed = flash_needed && other_flash_permissions(cx, player, spell, whole, way, by.flash_alternative).is_empty();
@@ -475,6 +476,10 @@ pub(crate) fn cast(
         let off = l.off(cx, player, spell);
         if l.part.rule.less.is_some_and(|less| less.fixed) { fixed_off += off } else { reduced += off }
     }
+    // What they take off in mana of each type (offering, CR 702.48a-c) is one more of the spell's cost changes: applied with the
+    // others wherever the total is worked out from here on, as it is announced and as it is determined (CR 601.2f).
+    let off_mana = lessened.iter().fold(ManaCost::ZERO, |sum, l| sum.plus(&l.off_mana(cx, player, spell)));
+    cx.g.offered.set((!off_mana.is_zero()).then_some((spell, off_mana)));
     // The permanent such a part taps for the cost (harmonize's creature), which makes no mana for it (CR 601.2h): one at most, as
     // harmonize taps up to one (CR 702.180a).
     let tapped_less = lessened.iter().filter(|l| l.part.rule.does.act == pay::Act::Tap).flat_map(|l| l.objects.iter().copied()).next();
