@@ -73,9 +73,31 @@ fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: Ob
 /// controller finds three cards of any kind, or all there are when the library has fewer (CR 701.23d), and they are exiled face up
 /// together; nothing if the player is no longer a legal target (CR 608.2b). Jester's Cap and Earwig Squad (an opponent's) print it.
 pub fn exile_three_cards_from_target_players_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    exile_cards_from_target_players_library(g, item, 3)
+}
+
+/// "Search target player's library for `n` cards and exile them. Then that player shuffles" (CR 701.23a, 701.13a, 701.24a), whatever the
+/// number: cards of any kind, all there are when the library has fewer (CR 701.23d), exiled face up together. The library is searched and
+/// shuffled even for zero cards. Bitter Ordeal (one), Neverending Torment (the cards in your hand) and
+/// `exile_three_cards_from_target_players_library` print it.
+pub fn exile_cards_from_target_players_library(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
     let Some(owner) = crate::targets::player(g, item, 0) else { return Ok(()) };
-    let found = search(g, item.controller, owner, item.object, SearchDestination::Exile, crate::select::cards(crate::select::as_many_as_can(3)))?;
+    let found = search(g, item.controller, owner, item.object, SearchDestination::Exile, crate::select::cards(crate::select::as_many_as_can(n)))?;
     g.exile_all(&found);
+    g.shuffle(owner);
+    Ok(())
+}
+
+/// "Search target opponent's library for [a card `rule` allows] and put that card onto the battlefield under your control. Then that player
+/// shuffles" (CR 701.23a, 701.23b, 110.2a, 701.24a): you search, may leave the card unfound where `rule` lets you, and the library is
+/// shuffled either way; nothing if the player is no longer a legal target (CR 608.2b). Eternal Dominion and Inevitable Betrayal
+/// print it.
+pub fn take_from_target_players_library_onto_battlefield(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
+    let Some(owner) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let you = item.controller;
+    let found = search(g, you, owner, item.object, SearchDestination::Battlefield, rule)?;
+    g.put_all_onto_battlefield(&found.into_iter().map(|card| (card, you)).collect::<Vec<_>>())?;
+    g.end_sentence();
     g.shuffle(owner);
     Ok(())
 }
