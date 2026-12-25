@@ -1,0 +1,11 @@
+{
+  "name": "Dawn Elemental",
+  "manaCost": "{W}{W}{W}{W}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nPrevent all damage that would be dealt to this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
