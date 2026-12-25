@@ -1,0 +1,49 @@
+# Rescue from the Underworld while Bot2 controls Kalitas, Traitor of Ghet: the sacrificed Memnite is exiled instead of
+# dying. Exile is a public zone, so the spell finds it there and it returns with Grizzly Bears at Bot1's next upkeep
+# (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Entomb
+Rescue from the Underworld
+Memnite
+Plains
+Plains
+Plains
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Kalitas, Traitor of Ghet
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Kalitas, Traitor of Ghet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rescue from the Underworld.Cast(Bot1.Graveyard.Grizzly Bears; Sacrifice: Memnite)
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Black Lotus; Entomb; Grizzly Bears; Black Lotus
+? Bot2.Battlefield = Kalitas, Traitor of Ghet; Mox Jet; Zombie Token
+? Exile = Memnite; Rescue from the Underworld
+[T5 Bot1.Main1]
+
+[Expect]
+Exile = Rescue from the Underworld
+Bot1.Battlefield = Grizzly Bears; Memnite

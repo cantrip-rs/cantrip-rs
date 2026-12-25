@@ -1,0 +1,38 @@
+# Rescue from the Underworld with a Goblin token as the sacrifice: the token has ceased to exist (CR 111.7) and does
+# not return, but the target, Grizzly Bears, still does (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Entomb
+Rescue from the Underworld
+Dragon Fodder
+Plains
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rescue from the Underworld.Cast(Grizzly Bears; Sacrifice: Goblin Token#1)
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Rescue from the Underworld
+Bot1.Battlefield = Goblin Token; Grizzly Bears

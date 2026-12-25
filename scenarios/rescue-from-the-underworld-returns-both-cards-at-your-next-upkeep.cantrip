@@ -1,0 +1,42 @@
+# Rescue from the Underworld: Bot1 sacrifices Memnite to cast it on Grizzly Bears in its graveyard. The spell exiles
+# itself as it resolves. "Your next upkeep" is Bot1's, so nothing returns in Bot2's turn 2; on turn 3 both creature
+# cards return.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Entomb
+Rescue from the Underworld
+Memnite
+Plains
+Plains
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rescue from the Underworld.Cast(Grizzly Bears; Sacrifice: Memnite)
+[T1 Bot1.Main2]
+? Exile = Rescue from the Underworld
+? Bot1.Battlefield =
+? Bot1.Graveyard = Memnite; Black Lotus; Entomb; Grizzly Bears; Black Lotus
+[T2 Bot2.Main1]
+? Bot1.Battlefield =
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Rescue from the Underworld
+Bot1.Battlefield = Grizzly Bears; Memnite
+Bot1.Graveyard = Black Lotus; Entomb; Black Lotus
