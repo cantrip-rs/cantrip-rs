@@ -1,0 +1,8 @@
+{
+  "name": "Aberrant Mind Sorcerer",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Human Elf Shaman Sorcerer",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Psionic Spells — When this creature enters, choose target instant or sorcery card in your graveyard, then roll a d20.\n1—9 | You may put that card on top of your library.\n10—20 | Return that card to your hand."
+}
