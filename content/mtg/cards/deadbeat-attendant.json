@@ -1,0 +1,8 @@
+{
+  "name": "Deadbeat Attendant",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire Employee",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, open an Attraction. (Put the top card of your Attraction deck onto the battlefield.)"
+}
