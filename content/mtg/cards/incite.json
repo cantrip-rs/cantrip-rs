@@ -1,0 +1,6 @@
+{
+  "name": "Incite",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Target creature becomes red until end of turn and attacks this turn if able."
+}

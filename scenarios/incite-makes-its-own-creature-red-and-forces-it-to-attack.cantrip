@@ -1,0 +1,60 @@
+# Incite (CR 611.2a, 508.1d): Bot1 casts it on its own Memnite on turn 4, paying {R} from Mox Ruby. The Memnite
+# becomes red until end of turn and must attack this turn if able, so declaring no attackers is refused, and its one
+# damage hits Bot2. On turn 5 it is colorless again, and on turn 7 Bot1 may declare no attackers.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Incite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Incite.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Colors = Red
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Colors = (absent)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack()
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 19
