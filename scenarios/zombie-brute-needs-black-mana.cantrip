@@ -1,0 +1,35 @@
+# Seven mana, none of it black, does not cast Zombie Brute ({6}{B}). With Mox Jet's {B} as well it is cast.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Zombie Brute
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Zombie Brute.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zombie Brute.Cast
+Bot1.Choose()
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Zombie Brute.Power = 5
+Bot1.Battlefield.Zombie Brute.Toughness = 4
