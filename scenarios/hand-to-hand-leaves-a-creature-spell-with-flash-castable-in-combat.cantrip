@@ -1,0 +1,38 @@
+# Hand to Hand stops instant spells and abilities in combat, not every spell: in the beginning of combat on turn 3 Bot2's instant Opt is
+# refused, and its Spectral Sailor, a creature with flash (CR 702.8a), is cast.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mountain
+Hand to Hand
+Memnite
+Island x15
+
+[Bot2 Deck]
+Opt
+Spectral Sailor
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hand to Hand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+! Bot2.Hand.Opt.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+? Step = BeginCombat
+
+[Expect]
+Bot2.Battlefield = Island; Spectral Sailor
