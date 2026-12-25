@@ -4363,6 +4363,21 @@ pub fn you_discard_a_creature_card(q: &dyn Query, me: &Asker, event: &Event) -> 
 /// "Whenever you discard a creature card" as a trigger condition: `triggered(YOU_DISCARD_A_CREATURE_CARD, ..)`.
 pub const YOU_DISCARD_A_CREATURE_CARD: Trigger = when_asked(EventMask::DISCARDED, you_discard_a_creature_card);
 
+/// "Whenever you discard a nonland card" (CR 701.9a, 701.9c, 603.2): `you_discard_a_creature_card` for every card that is not a land
+/// where it went; one put into a hidden zone unrevealed has no characteristics and is not known to be one. Oskar, Rubbish Reclaimer
+/// prints it for each card, Conspiracy Theorist for "one or more" (`.once_per_batch()`).
+pub fn you_discard_a_nonland_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match (event, crate::hand::discarded_card(q, event)) {
+        (Event::Discarded { player, card, .. }, Some((_, Some(chars)))) if *player == me.controller && !chars.is(CardType::Land) => {
+            Fired::about(Target::Object(*card))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever you discard a nonland card" as a trigger condition: `triggered(YOU_DISCARD_A_NONLAND_CARD, ..)`.
+pub const YOU_DISCARD_A_NONLAND_CARD: Trigger = when_asked(EventMask::DISCARDED, you_discard_a_nonland_card);
+
 /// "Whenever an opponent discards a card" (CR 701.9a, 603.2): each card of a discard is its own event, so the ability triggers
 /// once for each card an opponent of its controller discards, and the card is what it is about. Sangromancer, Abyssal
 /// Nocturnus and Nath of the Gilt-Leaf print it.
