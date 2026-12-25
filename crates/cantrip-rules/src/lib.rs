@@ -4707,6 +4707,10 @@ impl cantrip_api::Game for Cx<'_> {
         self.emit(Event::Clashed { player, won });
     }
 
+    fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool) {
+        self.emit(Event::CumulativeUpkeep { permanent, player, paid });
+    }
+
     fn bent(&mut self, player: PlayerId, bending: Bending) {
         self.emit(Event::Bent { player, bending });
     }

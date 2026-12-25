@@ -497,6 +497,12 @@ pub enum Event {
     /// (CR 107.14) or losing counters is not getting them, and is not recorded here. "Whenever you get one or more {E}"
     /// triggers on it (`EventMask::PLAYER_COUNTERS`); "how many {E} you got this turn" asks the history.
     PlayerCountersPut { player: PlayerId, kind: PlayerCounter, amount: u32, total: u32, by: PlayerId },
+    /// A cumulative upkeep ability of `permanent` resolved (CR 702.24a), and `player`, its controller, paid the cost for every age
+    /// counter on it, or did not, unable to included: partial payments aren't allowed, so it is one or the other. Recorded once
+    /// for each such ability that resolves (CR 702.24b) while the permanent is on the battlefield, right after the payment, or
+    /// before the permanent is sacrificed. For "whenever this creature's cumulative upkeep is paid" and "when a player doesn't
+    /// pay this enchantment's cumulative upkeep".
+    CumulativeUpkeep { permanent: ObjectId, player: PlayerId, paid: bool },
     /// A permanent transformed (CR 701.27a): its other face is up now.
     Transformed { object: ObjectId },
     /// A permanent converted (CR 701.28a): its other face is up now. What "transforms into" a face triggers on it too (CR
@@ -950,6 +956,7 @@ impl Event {
             | Event::Connived { player, .. }
             | Event::Discovered { player, .. }
             | Event::Clashed { player, .. }
+            | Event::CumulativeUpkeep { player, .. }
             | Event::Proliferated { player }
             | Event::Bent { player, .. }
             | Event::Foraged { player, .. }
@@ -1047,6 +1054,7 @@ impl Event {
             Event::SpentOnX { on, .. } => on == object,
             Event::Convoked { creature, spell } | Event::TappedForTeamwork { creature, spell } => creature == object || spell == object,
             Event::Fought { creature, other } => creature == object || other == object,
+            Event::CumulativeUpkeep { permanent, .. } => permanent == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
             Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
@@ -1193,6 +1201,8 @@ impl EventMask {
     /// Counters were put on a player (CR 122.6, `Event::PlayerCountersPut`): a bit of its own, apart from the counters put
     /// on and taken off objects, so the abilities listening for those are not asked about a player's.
     pub const PLAYER_COUNTERS: EventMask = EventMask(1 << 82);
+    /// A cumulative upkeep cost was paid, or was not (CR 702.24a).
+    pub const CUMULATIVE_UPKEEP: EventMask = EventMask(1 << 92);
     /// A creature fought (CR 701.14a).
     pub const FOUGHT: EventMask = EventMask(1 << 89);
     /// A choice made as a spell or ability resolved (CR 101.4b, `Event::Chose`): recorded only, for what the players know.
@@ -1297,6 +1307,7 @@ impl EventMask {
             // Counters put on and taken off share a kind: an ability listening for either tells them apart by the event.
             Event::CountersPut { .. } | Event::CountersRemoved { .. } => EventMask::COUNTERS,
             Event::PlayerCountersPut { .. } => EventMask::PLAYER_COUNTERS,
+            Event::CumulativeUpkeep { .. } => EventMask::CUMULATIVE_UPKEEP,
             Event::Transformed { .. } => EventMask::TRANSFORMED,
             Event::Converted { .. } => EventMask::CONVERTED,
             Event::Mutated { .. } => EventMask::MUTATED,
