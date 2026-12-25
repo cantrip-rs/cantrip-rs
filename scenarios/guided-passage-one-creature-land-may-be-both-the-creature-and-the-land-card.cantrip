@@ -1,5 +1,5 @@
-# Guided Passage with Dryad Arbor, a land and a creature (CR 205.2b): Bot2 may choose it as the creature card, and then it is no longer there to be
-# the land card, so Bot2 is held to the Forest. The noncreature, nonland card is Counterspell. The Memnite stays in the library.
+# Guided Passage with Dryad Arbor, a land and a creature (CR 205.2b): Bot2 may choose it as the creature card and again as the land
+# card, so Bot1 gets it and the Counterspell alone. The Forest and the Memnite stay in the library, which is shuffled.
 
 [Bot1 Deck]
 Mox Emerald
@@ -32,12 +32,11 @@ Bot1.Hand.Guided Passage.Cast
 Bot1.Pass
 Bot2.Pass
 Bot2.Choose(Dryad Arbor)
-! Bot2.Choose(Dryad Arbor)
-Bot2.Choose(Forest)
+Bot2.Choose(Dryad Arbor)
 Bot2.Choose(Counterspell)
 
 [Expect]
 Stack.Count = 0
-Bot1.Hand = Island; Island; Island; Dryad Arbor; Forest; Counterspell
-Bot1.Library = Memnite
+Bot1.Hand = Island; Island; Island; Dryad Arbor; Counterspell
+Bot1.Library.Count = 2
 Bot1.Shuffles = 1
