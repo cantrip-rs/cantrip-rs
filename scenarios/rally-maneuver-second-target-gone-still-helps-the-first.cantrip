@@ -1,0 +1,49 @@
+# Rally Maneuver with its second target gone: Bot2 Lightning Bolts the Ornithopter in response, and the spell still resolves for its first
+# target (CR 608.2b): the Phyrexian Walker (0/3) gets +2/+0 and first strike, and nothing of the second sentence.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Ornithopter
+Phyrexian Walker
+Rally Maneuver
+Plains x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rally Maneuver.Cast
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Phyrexian Walker.Power = 2
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+? Bot1.Battlefield.Phyrexian Walker.Keywords = FirstStrike
+
+[Expect]
+Bot1.Graveyard = Rally Maneuver; Ornithopter
+Bot2.Graveyard = Lightning Bolt
