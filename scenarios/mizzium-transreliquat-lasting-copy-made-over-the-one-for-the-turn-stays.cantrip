@@ -1,0 +1,47 @@
+# Mizzium Transreliquat: {3} is activated in response to {1}{U}{R}. It is a Mox Sapphire until end of turn first, then Memnite for
+# good (CR 611.2a, 613.7). As the turn ends it stays Memnite, with the {1}{U}{R} ability.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Mizzium Transreliquat
+Mox Sapphire
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mizzium Transreliquat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mizzium Transreliquat.Activate(Bot1.Battlefield.Memnite; Ability: {1}{U}{R})
+Bot1.Battlefield.Mizzium Transreliquat.Activate(Bot1.Battlefield.Mox Sapphire; Ability: {3})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Mox Sapphire; Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Memnite; Mox Sapphire
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Memnite; Memnite; Mox Sapphire

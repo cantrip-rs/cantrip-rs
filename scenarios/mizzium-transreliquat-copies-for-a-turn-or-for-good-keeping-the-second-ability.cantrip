@@ -1,0 +1,64 @@
+# Mizzium Transreliquat, {3}: it is a Mox Sapphire until end of turn. Turn 3, {1}{U}{R}: it becomes Memnite for good with that
+# ability alone (CR 707.9a, 611.2a), and pays again on turn 5 to become the Mox Sapphire. A nonartifact creature is no target.
+
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mizzium Transreliquat
+Mox Sapphire
+Memnite
+Black Lotus
+Ragavan, Nimble Pilferer
+Black Lotus x5
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mizzium Transreliquat.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ragavan, Nimble Pilferer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Mizzium Transreliquat.Activate(Bot1.Battlefield.Ragavan, Nimble Pilferer; Ability: {3})
+Bot1.Battlefield.Mizzium Transreliquat.Activate(Bot1.Battlefield.Mox Sapphire; Ability: {3})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+? Bot1.Battlefield = Memnite; Ragavan, Nimble Pilferer; Mox Sapphire; Mox Sapphire
+[T2 Bot2.Main1]
+? Bot1.Battlefield = Memnite; Mizzium Transreliquat; Ragavan, Nimble Pilferer; Mox Sapphire
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mizzium Transreliquat.Activate(Bot1.Battlefield.Memnite; Ability: {1}{U}{R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}{R}{R}
+? Bot1.Battlefield = Memnite; Memnite; Ragavan, Nimble Pilferer; Mox Sapphire
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Memnite#1.Activate(Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Ragavan, Nimble Pilferer; Mox Sapphire; Mox Sapphire
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Memnite; Ragavan, Nimble Pilferer; Mox Sapphire; Mox Sapphire
