@@ -1,0 +1,78 @@
+# Captain's Maneuver: "The next X damage that would be dealt to target creature, planeswalker, or player this turn is
+# dealt to another target creature, planeswalker, or player instead" (CR 614.9, 107.3a). {X}{R}{W} with X=2 can't be
+# paid with red mana alone. Bot2 casts Lightning Bolt at Bot1; an artifact is refused as a target, and so is Bot1 for
+# both ("another", CR 115.3). From Bot1 to Bot2, with X=2: Bot2 loses 2 and Bot1 1. It is used up, and Bot2's Shock is
+# dealt to Bot1.
+
+[Bot1 Deck]
+Mox Ruby x4
+Mox Pearl
+Captain's Maneuver
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x2
+Lightning Bolt
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Captain's Maneuver.Cast(X: 2; Mana: short)
+Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Captain's Maneuver.Cast(X: 2)
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot1)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+? Bot2.Life = 18
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 18
