@@ -58,8 +58,30 @@ static MODAL_ETB: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn a_player(_: &dyn Query, _: &Asker, target: Target) -> bool {
+    matches!(target, Target::Player(_))
+}
+
+fn a_different_player(q: &dyn Query, asker: &Asker, target: Target) -> bool {
+    a_player(q, asker, target) && !q.chosen_targets().contains(&target)
+}
+
+static EACH_A_DIFFERENT_PLAYER: ModalDef =
+    modes(&[mode(noop, "First mode.").targets(&[target(a_player)]), mode(noop, "Second mode.").targets(&[target(a_different_player)])]).choose(1, 2);
+
+static TARGETING_ETB: CardDef = CardDef {
+    name: "Dilemma Hothead",
+    cost: ManaCost::ZERO,
+    has_cost: true,
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    abilities: &[modal_triggered(THIS_ENTERS, &EACH_A_DIFFERENT_PLAYER, "When this creature enters, choose one or both. Each mode must target a different player.")],
+    ..CardDef::BLANK
+};
+
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &WATCHER, &MODAL_SPELL, &UP_TO_SPELL, &MODAL_ETB])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &WATCHER, &MODAL_SPELL, &UP_TO_SPELL, &MODAL_ETB, &TARGETING_ETB])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -192,4 +214,25 @@ fn a_copy_chooses_no_modes_and_faces_no_dilemma() {
     let copy = crate::ops::copy_spell(&mut cx(&mut g), cast, YOU, false).expect("nothing is asked").expect("a copy");
     assert_eq!(g.state.stack.iter().find(|i| i.object == copy).map(|i| i.modes), Some(MODES.with(0, 1)), "the copy copied the mode");
     assert_eq!((fired(&g, mine), dilemmas(&g, YOU)), (1, 1), "the copy faced no dilemma");
+}
+
+/// The filter of a later mode's target reads what the modes before it chose for a triggered ability as for a spell (CR 601.2c, 603.3d):
+/// "each mode must target a different player" leaves the second mode the player the first did not take.
+#[test]
+fn a_triggered_abilitys_later_mode_reads_the_targets_of_the_modes_before_it() {
+    let mut g = game();
+    let creature = put(&mut g, &TARGETING_ETB, YOU, Zone::hand(YOU));
+    cast(&mut g, creature, vec![]);
+    for _ in 0..2 {
+        let r = next(&mut g);
+        answer(&mut g, &r, Answer::Pass);
+    }
+    let r = next(&mut g);
+    answer(&mut g, &r, Answer::Modes(vec![0, 1]));
+    let r = next(&mut g);
+    assert!(matches!(&r.kind, RequestKind::ChooseTarget { candidates, .. } if candidates.len() == 2), "either player for the first mode, got {:?}", r.kind);
+    answer(&mut g, &r, Answer::Targets(vec![Target::Player(THEM)]));
+    until_priority(&mut g);
+    let item = g.state.stack.last().expect("the ability is on the stack");
+    assert_eq!(g.state.targets(item), &[Target::Player(THEM), Target::Player(YOU)]);
 }
