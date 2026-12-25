@@ -1,0 +1,43 @@
+# Everdawn Champion: its prevention covers only combat damage (CR 615.1). After it blocks the Piker and takes none, a Lightning Bolt
+# (noncombat damage, CR 120.3) deals its 3 to it and it dies, a 2/2.
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Everdawn Champion
+Plains x4
+Plains x20
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Everdawn Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Goblin Piker > Bot1)
+Bot1.Block(Everdawn Champion > Goblin Piker)
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Everdawn Champion)
+[Expect]
+Bot2.Graveyard = Lightning Bolt; Goblin Piker
+Bot1.Graveyard = Everdawn Champion
