@@ -1,0 +1,6 @@
+{
+  "name": "Ecological Appreciation",
+  "manaCost": "{X}{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Search your library and graveyard for up to four creature cards with different names that each have mana value X or less and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest onto the battlefield. Exile Ecological Appreciation."
+}

@@ -1,0 +1,41 @@
+# Ecological Appreciation with X = 0 in a three-player game: only creature cards of mana value 0 may be found. Bot1
+# finds Memnite, Ornithopter and Phyrexian Walker and picks Bot3, who chooses two to shuffle back; the third enters the
+# battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Ecological Appreciation
+Island x5
+Swamp
+Memnite
+Ornithopter
+Phyrexian Walker
+Llanowar Elves
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ecological Appreciation.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Memnite; Ornithopter; Phyrexian Walker)
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Bot1.Library.Memnite; Bot1.Library.Ornithopter)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Phyrexian Walker
+Bot1.Library.Count = 3
+Exile = Ecological Appreciation
+Bot1.Shuffles = 1
