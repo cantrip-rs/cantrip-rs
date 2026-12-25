@@ -1,0 +1,50 @@
+# Invasion Plans works for both players: on turn 4 Bot2 attacks Bot1 with Juggernaut, which can't be blocked by Walls, and Bot2 makes the blocks for
+# Bot1's creatures. Shield Sphere, a Wall, isn't able to block it (CR 509.1b) and Bot1's Ornithopter must (CR 509.1c).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Invasion Plans
+Ornithopter
+Shield Sphere
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Juggernaut
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invasion Plans.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Juggernaut.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Juggernaut > Bot1)
+! Bot2.Block(Count: 0)
+Bot2.Block(Ornithopter > Juggernaut)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Shield Sphere.Toughness = 6
