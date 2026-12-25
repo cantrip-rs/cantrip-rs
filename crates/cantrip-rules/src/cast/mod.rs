@@ -635,7 +635,7 @@ pub(crate) fn cast(
             Some(n) => n,
             None => announce_x(cx, player, spell, base, kicker, paid.as_ref(), least, cap, false, less_each,
                 // How many "sacrifice any number" takes is captioned by the reduction it buys (`advice::sacrifices_for_reduction`).
-                if less_each > 0 { "" } else { measured.first().copied().or_else(|| extra.parts.iter().find(|p| of_x && p.x)).map_or("", |p| p.rule.governs) })?,
+                if less_each > 0 && measured.iter().any(|p| p.rule.does.sacrifices()) { "" } else { measured.first().copied().or_else(|| extra.parts.iter().find(|p| of_x && p.x)).map_or("", |p| p.rule.governs) })?,
         };
         let n = announced;
         if let Some(k) = kicker {

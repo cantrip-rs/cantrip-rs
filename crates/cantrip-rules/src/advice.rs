@@ -696,12 +696,13 @@ pub fn payment_mana_options_with_mana_to_spare(game: &crate::Game, player: Playe
 
 /// For a spell being cast whose additional cost sacrifices any number of permanents for a reduction each (CR 601.2b,
 /// `Cost::less_each`): the generic mana each takes off, and how many its caster could sacrifice, for the announcement's prompt.
-/// None for any other spell.
+/// None for any other spell, one whose cost counts something else for the reduction included (Hierophant Bio-Titan's counters
+/// removed): its prompt says what the number is (`PayRule::governs`).
 pub fn sacrifices_for_reduction(advice: &Advice, spell: ObjectId, player: PlayerId) -> Option<(u8, usize)> {
     let game = advice.game;
     let obj = game.state.obj(spell);
     let def = game.cards.get(game.cards.cast_as(obj));
-    let cost = def.additional_cost.filter(|c| c.less_each() > 0 && c.parts.measures_x())?;
+    let cost = def.additional_cost.filter(|c| c.less_each() > 0 && c.parts.iter().any(|p| p.measures_x() && p.rule.does.sacrifices()))?;
     Some((cost.less_each(), advice.with(|cx| crate::pay::offer::spell_measured_most(cx, spell, player, cost.parts.iter())) as usize))
 }
 
