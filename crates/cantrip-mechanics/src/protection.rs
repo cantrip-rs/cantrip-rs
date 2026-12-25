@@ -38,9 +38,7 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     chars.protection_colored_spells |= theirs.protection_colored_spells;
     chars.protection_multicolored |= theirs.protection_multicolored;
     chars.protection_everything |= theirs.protection_everything;
-    if let Some(least) = theirs.protection_mana_value {
-        chars.protect_from_mana_value_at_least(least);
-    }
+    chars.protect_from_mana_values(theirs.protection_mana_values);
 }
 
 /// "You have protection from the chosen card type" (CR 702.16a, 607.2d) as a `CardDef::player_protection` entry: the
@@ -152,9 +150,9 @@ pub const fn from_multicolored(text: &'static str) -> StaticDef {
 
 /// "Protection from mana value N or greater" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`: it can't be the
 /// target of, enchanted or equipped by, blocked by, or dealt damage by a source whose mana value (CR 202.3) is `LEAST` or more
-/// (CR 702.16b-e, `Chars::protection_mana_value`). With more than one, the least rules. Mistmeadow Skulk prints it.
+/// (CR 702.16b-e, `Chars::protection_mana_values`). Mistmeadow Skulk prints it.
 pub fn from_mana_value_at_least_apply<const LEAST: u32>(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.protect_from_mana_value_at_least(LEAST);
+    chars.protect_from_mana_values(ManaValueSet::at_least(LEAST));
 }
 
 /// The permanent's own "protection from mana value N or greater" (CR 702.16a): Mistmeadow Skulk's "protection from mana value

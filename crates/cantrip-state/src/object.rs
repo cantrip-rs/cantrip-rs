@@ -1875,9 +1875,9 @@ pub enum EffectKind {
     /// Protection from creatures that don't have this subtype (CR 702.16a): "protection from non-Spirit creatures", layer 6. One
     /// instance per subtype, each covering the creatures that lack its own (`Chars::protection_creatures_without`).
     ProtectionFromCreaturesWithout(Subtype),
-    /// Protection from objects with this mana value or greater (CR 702.16a, 202.3): "protection from mana value 3 or greater",
-    /// layer 6. Several instances add up to the least of them (`Chars::protection_mana_value`).
-    ProtectionFromManaValueAtLeast(u32),
+    /// Protection from objects with any of these mana values (CR 702.16a, 202.3): "protection from mana value 3 or greater",
+    /// layer 6. Several instances add up (`Chars::protection_mana_values`).
+    ProtectionFromManaValues(ManaValueSet),
     /// Protection from spells that are one or more colors (CR 702.16a): Emrakul, the Aeons Torn's quality, layer 6.
     ProtectionFromColoredSpells,
     /// Protection from objects that are two or more colors (CR 702.16a, 105.2b): "protection from multicolored", layer 6.
@@ -2422,7 +2422,6 @@ impl EffectKind {
                 | EffectKind::PlayerHexproofFrom(_)
                 | EffectKind::CantActivatePowerUp
                 | EffectKind::PlayerProtectionFromEverything
-                | EffectKind::PlayerProtectionFromPlayer(_)
                 | EffectKind::ManaKept(_)
                 | EffectKind::CastAsThoughFlash(_)
                 | EffectKind::InstantLoyalty(_)
@@ -3303,8 +3302,8 @@ pub struct LastKnown {
     pub protection_subtypes: SubtypeSet,
     /// Its protection from creatures without a subtype as it last had it (`Chars::protection_creatures_without`).
     pub protection_creatures_without: SubtypeSet,
-    /// Its protection from a mana value at least this, as it last had it (`Chars::protection_mana_value`).
-    pub protection_mana_value: Option<u32>,
+    /// Its protection from mana values as it last had it (`Chars::protection_mana_values`).
+    pub protection_mana_values: ManaValueSet,
     /// Its protection from a name, as it last had it (`Chars::protection_name`).
     pub protection_name: Option<&'static str>,
     pub spell: bool,

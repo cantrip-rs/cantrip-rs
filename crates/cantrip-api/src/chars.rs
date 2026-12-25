@@ -44,9 +44,10 @@ pub struct Chars {
     /// Protection from creatures that lack a subtype (CR 702.16a), one instance for each subtype here: "protection from non-Spirit
     /// creatures". An instance covers a source that is a creature and doesn't have its subtype.
     pub protection_creatures_without: SubtypeSet,
-    /// Protection from objects with this mana value or more (CR 702.16a): "protection from mana value 3 or greater". With
-    /// several, the least covers the others' sources.
-    pub protection_mana_value: Option<u32>,
+    /// Protection from objects with any of these mana values (CR 702.16a, 202.3): "protection from mana value 3 or greater",
+    /// "from each mana value of the chosen quality" (odd or even), "from each mana value other than the chosen number", "from each
+    /// mana value among artifacts you control".
+    pub protection_mana_values: ManaValueSet,
     /// It is a spell on the stack (CR 112.1), not a card or a permanent: what "protection from spells" is about.
     pub spell: bool,
     /// Protection from spells that are one or more colors (CR 702.16a): Emrakul, the Aeons Torn.
@@ -342,7 +343,7 @@ impl Chars {
         protection_types: TypeSet::NONE,
         protection_subtypes: SubtypeSet::NONE,
         protection_creatures_without: SubtypeSet::NONE,
-        protection_mana_value: None,
+        protection_mana_values: ManaValueSet::NONE,
         spell: false,
         protection_colored_spells: false,
         protection_multicolored: false,
@@ -401,7 +402,7 @@ impl Chars {
         self.protection_types = last.protection_types;
         self.protection_subtypes = last.protection_subtypes;
         self.protection_creatures_without = last.protection_creatures_without;
-        self.protection_mana_value = last.protection_mana_value;
+        self.protection_mana_values = last.protection_mana_values;
         self.spell = last.spell;
         self.protection_colored_spells = last.protection_colored_spells;
         self.protection_multicolored = last.protection_multicolored;
@@ -456,7 +457,7 @@ impl Chars {
             || self.protection_types != TypeSet::NONE
             || self.protection_subtypes != SubtypeSet::NONE
             || !self.protection_creatures_without.is_empty()
-            || self.protection_mana_value.is_some()
+            || !self.protection_mana_values.is_empty()
             || self.protection_colored_spells
             || self.protection_multicolored
     }
@@ -483,7 +484,7 @@ impl Chars {
             || types.0 & source.types.0 != 0
             || self.protection_subtypes.intersects(source.subtypes)
             || (source.is(CardType::Creature) && !self.protection_creatures_without.minus(source.subtypes).is_empty())
-            || self.protection_mana_value.is_some_and(|least| mana_value() >= least)
+            || (!self.protection_mana_values.is_empty() && self.protection_mana_values.has(mana_value()))
             || (self.protection_colored_spells && source.spell && !source.colors.is_empty())
             || (self.protection_multicolored && source.colors.iter().count() >= 2)
     }
@@ -519,10 +520,10 @@ impl Chars {
         self.protection_spared.add(colors, types, spares);
     }
 
-    /// Protection from mana value `least` or greater (CR 702.16a, layer 6), beside any it has (CR 702.16j): a source covered
-    /// by any instance has a mana value at least the least of them, so the least is the whole of what they cover together.
-    pub fn protect_from_mana_value_at_least(&mut self, least: u32) {
-        self.protection_mana_value = Some(self.protection_mana_value.map_or(least, |had| had.min(least)));
+    /// Protection from each mana value in `values` (CR 702.16a, 202.3, layer 6), beside any it has (CR 702.16j): together the
+    /// instances cover what any of them does.
+    pub fn protect_from_mana_values(&mut self, values: ManaValueSet) {
+        self.protection_mana_values = self.protection_mana_values.union(values);
     }
 
     /// "Loses all abilities" (CR 613.1f): every ability it has now goes, keywords, protections and "hexproof from"
@@ -541,7 +542,7 @@ impl Chars {
         self.protection_types = TypeSet::NONE;
         self.protection_subtypes = SubtypeSet::NONE;
         self.protection_creatures_without = SubtypeSet::NONE;
-        self.protection_mana_value = None;
+        self.protection_mana_values = ManaValueSet::NONE;
         self.protection_colored_spells = false;
         self.protection_multicolored = false;
         self.protection_everything = false;

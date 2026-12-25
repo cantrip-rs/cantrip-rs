@@ -641,3 +641,24 @@ fn a_split_card_has_the_chosen_name_as_the_half_it_is_cast_as() {
     let card = g.state.push_obj(Obj::new(g.cards.id_of(&SPLIT), P0, Zone::graveyard(P0)));
     assert!(g.chars(card).is_named(INSTANT.name) && g.chars(card).is_named(SORCERY.name) && !g.chars(card).is_named(BEAR.name));
 }
+
+/// "You gain protection from [a player] until end of turn" (CR 702.16k): nothing that player controls targets, enchants or deals
+/// damage to you; what you control does as before, and so does what anyone controls to that player.
+#[test]
+fn a_player_can_gain_protection_from_a_player() {
+    let mut g = game([&[&SORCERY], &[&INSTANT]]);
+    let source = put(&mut g, &BEAR, P0);
+    let curse = put(&mut g, &CURSE, P1);
+    g.state.update_obj(curse, |o| o.attached_player = Some(P0));
+    assert!(crate::attach::player_allows(&cx(&mut g), curse, P0));
+    let kind = EffectKind::PlayerProtectionFromPlayer(P1);
+    cantrip_api::Game::add_player_effect(&mut cx(&mut g), P0, source, kind, Duration::EndOfTurn);
+    assert!(!crate::attach::player_allows(&cx(&mut g), curse, P0));
+    assert!(crate::attach::player_allows(&cx(&mut g), curse, P1), "only the effect's player has it");
+    let by = |g: &Game, player, controller| crate::layers::player_protection(g.cards, &g.state, &g.log, player, controller, || unreachable!("no quality is read")).is_some();
+    assert_eq!((by(&g, P0, P1), by(&g, P0, P0), by(&g, P1, P1)), (true, false, false));
+    let ask = priority(&mut g, 1, P0);
+    assert_eq!(players(&options_of(&g, &ask, ActionKind::CastSpell, &SORCERY)[0]), [P0, P1], "its own spells are its own");
+    let ask = until(&mut g, |_, r| r.player == P1 && matches!(r.kind, RequestKind::Priority { .. }));
+    assert_eq!(players(&options_of(&g, &ask, ActionKind::CastSpell, &INSTANT)[0]), [P1]);
+}

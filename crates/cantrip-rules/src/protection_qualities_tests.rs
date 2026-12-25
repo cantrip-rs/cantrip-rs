@@ -16,7 +16,7 @@ fn from_dragons(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 }
 
 fn from_mana_value_three_or_more(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.protection_mana_value = Some(3);
+    chars.protection_mana_values = ManaValueSet::at_least(3);
 }
 
 const DRAGON_WARDED_STATICS: &[StaticDef] = &[static_ability(Layer::Ability, itself, from_dragons, "Protection from Dragons")];
@@ -140,7 +140,7 @@ fn an_equipment_of_mana_value_three_can_not_equip_a_creature_with_protection_fro
     let cheap = put(&mut game, &CHEAP_EQUIPMENT, 1);
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let q: &dyn Query = &cx;
-    assert_eq!(q.chars(host).protection_mana_value, Some(3));
+    assert_eq!(q.chars(host).protection_mana_values, ManaValueSet::at_least(3));
     assert!(!crate::attach::host_allows(&cx, costly, host, true), "mana value 3 is covered (CR 702.16d)");
     assert!(crate::attach::host_allows(&cx, cheap, host, true), "mana value 2 is not");
 }
@@ -172,15 +172,15 @@ fn a_resolved_effect_grants_protection_from_a_subtype_a_mana_value_and_colored_s
     game.state.zone_push(Zone::STACK, spell);
     grant(&mut game, bear, EffectKind::ProtectionFromSubtype(Subtype::Dragon));
     grant(&mut game, bear, EffectKind::ProtectionFromSubtype(Subtype::Demon));
-    // Two instances (CR 702.16j): together they cover what the least does.
-    grant(&mut game, bear, EffectKind::ProtectionFromManaValueAtLeast(5));
-    grant(&mut game, bear, EffectKind::ProtectionFromManaValueAtLeast(3));
+    // Two instances (CR 702.16j): together they cover what either does.
+    grant(&mut game, bear, EffectKind::ProtectionFromManaValues(ManaValueSet::at_least(5)));
+    grant(&mut game, bear, EffectKind::ProtectionFromManaValues(ManaValueSet::at_least(3)));
     grant(&mut game, bear, EffectKind::ProtectionFromColoredSpells);
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let q: &dyn Query = &cx;
     let c = q.chars(bear);
     assert!(c.protection_subtypes.has(Subtype::Dragon) && c.protection_subtypes.has(Subtype::Demon), "each subtype instance adds its own");
-    assert_eq!(c.protection_mana_value, Some(3), "mana value 3 or greater and 5 or greater cover 3 or greater together");
+    assert_eq!(c.protection_mana_values, ManaValueSet::at_least(3), "mana value 3 or greater and 5 or greater cover 3 or greater together");
     assert!(c.protection_colored_spells);
     let judged = |source: ObjectId| q.chars(bear).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1));
     assert!(judged(dragon) && !judged(plain), "a Dragon source is covered");
@@ -193,7 +193,7 @@ fn losing_all_abilities_takes_granted_protection_from_a_subtype_a_mana_value_and
     let mut game = game();
     let bear = put(&mut game, &PLAIN_CREATURE, 0);
     grant(&mut game, bear, EffectKind::ProtectionFromSubtype(Subtype::Dragon));
-    grant(&mut game, bear, EffectKind::ProtectionFromManaValueAtLeast(3));
+    grant(&mut game, bear, EffectKind::ProtectionFromManaValues(ManaValueSet::at_least(3)));
     grant(&mut game, bear, EffectKind::ProtectionFromColoredSpells);
     grant(&mut game, bear, EffectKind::LoseAllAbilities);
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };

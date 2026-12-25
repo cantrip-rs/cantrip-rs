@@ -1831,7 +1831,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         protection_types: TypeSet::NONE,
         protection_subtypes: SubtypeSet::NONE,
         protection_creatures_without: SubtypeSet::NONE,
-        protection_mana_value: None,
+        protection_mana_values: ManaValueSet::NONE,
         protection_name: None,
         spell: false,
         protection_colored_spells: false,
@@ -3266,7 +3266,7 @@ fn fields(c: &Chars) -> [(&'static str, Field); 24] {
         ("protection from types", bits(c.protection_types.0.into())),
         ("protection from subtypes", Field::Bits(c.protection_subtypes.0.to_vec())),
         ("protection from creatures without", Field::Bits(c.protection_creatures_without.0.to_vec())),
-        ("protection from mana value", Field::Number(c.protection_mana_value.map(|v| v as i32))),
+        ("protection from mana values", bits(c.protection_mana_values.bits())),
         // The card name (CR 702.16a) as a hash.
         ("protection from players and a name", Field::Bits(vec![c.protection_players.into(), name_bits(c.protection_name)])),
         ("hexproof from", bits(c.hexproof_from.0.into())),
@@ -3415,7 +3415,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protection_types = TypeSet::of(&[CardType::Creature]));
     vary(&|c| c.protection_subtypes = SubtypeSet::of(&[Subtype::Demon]));
     vary(&|c| c.protection_creatures_without = SubtypeSet::of(&[Subtype::Demon]));
-    vary(&|c| c.protection_mana_value = Some(3));
+    vary(&|c| c.protection_mana_values = ManaValueSet::at_least(3));
     vary(&|c| c.protection_name = Some("Another Name"));
     vary(&|c| c.protection_players = 0b10);
     vary(&|c| c.hexproof_from = HexproofFrom(1));
@@ -4020,7 +4020,7 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::ProtectionFromTypes(_)
         | EffectKind::ProtectionFromSubtype(_)
         | EffectKind::ProtectionFromCreaturesWithout(_)
-        | EffectKind::ProtectionFromManaValueAtLeast(_)
+        | EffectKind::ProtectionFromManaValues(_)
         | EffectKind::ProtectionFromColoredSpells
         | EffectKind::ProtectionFromMulticolored
         | EffectKind::HexproofFrom(_)
@@ -4165,7 +4165,7 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Ability, EffectKind::ProtectionFromTypes(types)) => chars.protection_types = TypeSet(chars.protection_types.0 | types.0),
             (Layer::Ability, EffectKind::ProtectionFromSubtype(t)) => chars.protection_subtypes = chars.protection_subtypes.with(t),
             (Layer::Ability, EffectKind::ProtectionFromCreaturesWithout(t)) => chars.protection_creatures_without = chars.protection_creatures_without.with(t),
-            (Layer::Ability, EffectKind::ProtectionFromManaValueAtLeast(least)) => chars.protect_from_mana_value_at_least(least),
+            (Layer::Ability, EffectKind::ProtectionFromManaValues(values)) => chars.protect_from_mana_values(values),
             (Layer::Ability, EffectKind::ProtectionFromColoredSpells) => chars.protection_colored_spells = true,
             (Layer::Ability, EffectKind::ProtectionFromMulticolored) => chars.protection_multicolored = true,
             (Layer::Ability, EffectKind::HexproofFrom(qualities)) => chars.hexproof_from = chars.hexproof_from.and(qualities),
@@ -4361,7 +4361,6 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
             for e in state.effects.iter().filter(|e| e.controller == p) {
                 match e.kind {
                     EffectKind::PlayerProtectionFromEverything => return false,
-                    EffectKind::PlayerProtectionFromPlayer(from) if from == asker.controller => return false,
                     EffectKind::PlayerHexproof if opponent => return false,
                     EffectKind::PlayerHexproofFrom(qualities) if opponent => hexproof_from = hexproof_from.and(qualities),
                     _ => {}
@@ -4739,10 +4738,9 @@ pub fn player_protection_names(cards: &CardTable, state: &GameState, log: &[Reco
 }
 
 /// What gives `player` protection from an object (CR 702.16), if anything: a resolved effect giving them protection from
-/// everything (CR 702.16j: Teferi's Protection, The One Ring) or from who controls it (CR 702.16k: Eon Frolicker), or a static
-/// ability giving them protection from what the object is (CR 702.16a) or from who controls it (Absolute Virtue). The one
-/// question damage (CR 702.16e) and
-/// enchanting (CR 702.16c) ask, and targeting asks in its look at the battlefield (`player_statics_forbid_targeting`). The
+/// everything (CR 702.16j: Teferi's Protection, The One Ring) or from who controls it (CR 702.16k: Eon Frolicker, Guardian Archon), or
+/// a static ability giving them protection from what the object is (CR 702.16a) or from who controls it (Absolute Virtue). The
+/// one question damage (CR 702.16e) and enchanting (CR 702.16c) ask, and targeting asks in its look at the battlefield (`player_statics_forbid_targeting`). The
 /// answer is the object whose protection it is, for ordering it with replacement effects (CR 616.1) and recording a
 /// prevention.
 ///
@@ -4839,7 +4837,7 @@ mod tests {
             protection_types: TypeSet::NONE,
             protection_subtypes: SubtypeSet::NONE,
             protection_creatures_without: SubtypeSet::NONE,
-            protection_mana_value: None,
+            protection_mana_values: ManaValueSet::NONE,
             protection_name: None,
             spell: false,
             protection_colored_spells: false,
