@@ -2996,6 +2996,20 @@ pub fn this_dies(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired
     }
 }
 
+/// "When this dies or is put into exile from the battlefield" (CR 700.4, 603.10a): this permanent moving from the battlefield to
+/// a graveyard or to exile, looked back on as it last existed on the battlefield. God-Eternal Rhonas, God-Eternal Oketra and
+/// Ilharg, the Raze-Boar print it.
+pub fn this_dies_or_is_exiled(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, to, .. }
+            if *old == source && from.is(ZoneKind::Battlefield) && (to.is(ZoneKind::Graveyard) || to.is(ZoneKind::Exile)) =>
+        {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever a creature dealt damage by this [creature] this turn dies" (CR 603.2, 603.10a): a creature that was dealt damage
 /// (more than 0) this turn by the ability's source dies, the creature its subject. Sengir Vampire, Axelrod Gunnarson and
 /// Predator Ooze print it.
@@ -4913,6 +4927,7 @@ pub const NONCREATURE_SPELL_YOU_CAST_ABOUT_IT: Trigger = when_asked(EventMask::S
 pub const YOU_CAST_A_SPELL_FROM_EXILE: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_a_spell_from_exile);
 pub const YOU_CAST_A_SPELL_FROM_OUTSIDE_YOUR_HAND: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_a_spell_from_outside_your_hand);
 pub const THIS_DIES: Trigger = when(EventMask::ZONE_CHANGE, this_dies);
+pub const THIS_DIES_OR_IS_EXILED: Trigger = when(EventMask::ZONE_CHANGE, this_dies_or_is_exiled);
 pub const CREATURE_DEALT_DAMAGE_BY_THIS_DIES: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_dealt_damage_by_this_dies);
 pub const THIS_ENTERS_OR_DIES: Trigger = when(EventMask::ZONE_CHANGE, this_enters_or_dies);
 pub const ATTACHED_CREATURE_DIES: Trigger = when(EventMask::ZONE_CHANGE, attached_creature_dies);
