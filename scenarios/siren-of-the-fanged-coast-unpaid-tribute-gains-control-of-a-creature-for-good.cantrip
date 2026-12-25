@@ -1,0 +1,55 @@
+# Siren of the Fanged Coast: Bot2 does not pay, and Bot1 targets a creature, Memnite, not a Mox. Bot1 gains control of it with
+# no duration: when Bot2 destroys the Siren on turn 4, Memnite stays with Bot1.
+
+[Bot1 Deck]
+Siren of the Fanged Coast
+Black Lotus
+Mox Sapphire
+Island
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Mox Jet
+Go for the Throat
+Island x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Siren of the Fanged Coast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Decline
+! Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Island; Mox Sapphire; Siren of the Fanged Coast; Memnite
+? Bot1.Battlefield.Siren of the Fanged Coast.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Go for the Throat.Cast(Siren of the Fanged Coast)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Island; Mox Sapphire; Memnite
+Bot1.Graveyard = Siren of the Fanged Coast; Black Lotus
+Bot2.Battlefield = Ornithopter; Island; Mox Jet

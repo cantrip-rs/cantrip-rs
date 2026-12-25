@@ -1,0 +1,38 @@
+# Siren of the Fanged Coast: Bot2 pays tribute 3, so it is a 4/4 flier and Bot2 keeps both its creatures.
+
+[Bot1 Deck]
+Siren of the Fanged Coast
+Black Lotus
+Mox Sapphire
+Island
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Siren of the Fanged Coast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Ornithopter; Memnite
+Bot1.Battlefield.Siren of the Fanged Coast.Power = 4
+Bot1.Battlefield.Siren of the Fanged Coast.Toughness = 4
+Bot1.Battlefield.Siren of the Fanged Coast.Keywords = Flying
