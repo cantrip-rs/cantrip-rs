@@ -1,0 +1,32 @@
+# Skinbrand Goblin cast for {1}{R} on turn 3 (Mountain and Mox Ruby): a 2/1 with no keyword.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Skinbrand Goblin
+Mountain x4
+Forest
+Mountain x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skinbrand Goblin.Cast
+? Bot1.Mana =
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Skinbrand Goblin.Power = 2
+Bot1.Battlefield.Skinbrand Goblin.Toughness = 1
+Bot1.Battlefield.Skinbrand Goblin.Keywords = (absent)

@@ -1,0 +1,52 @@
+# Skinbrand Goblin's bloodrush, {R} and discarding the card (CR 207.2c, 602.1a). Turn 3: Memnite attacks and Bot1 has only a
+# Forest, so the ability can't be paid for (CR 118.3). Turn 5: with a Mountain it is paid for exactly; Ornithopter, at home and
+# not attacking, may not be the target (CR 115.1). Memnite is a 3/2 and Bot2 goes from 19 to 16. The effect is still there after
+# combat, and gone on turn 6 (CR 611.2a).
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Skinbrand Goblin
+Forest
+Mountain
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Hand.Skinbrand Goblin.Activate(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Skinbrand Goblin.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Skinbrand Goblin.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Graveyard = Skinbrand Goblin
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Memnite.Power = 3
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
