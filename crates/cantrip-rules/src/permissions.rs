@@ -189,6 +189,19 @@ pub(crate) fn play_rule_asker(q: &dyn Query, cards: &CardTable, player: PlayerId
     Asker { asks: Asking::Ability(AbilityInstance::new(g.ability, grant_acquired(q, cards, g))), source: g.object, controller: player, by: None }
 }
 
+/// Whether `player` reveals each card they draw (`PlayRule::RevealsCardsDrawn`), by a rule of any player's permanent.
+pub(crate) fn reveals_cards_drawn(q: &dyn Query, cards: &CardTable, player: PlayerId) -> bool {
+    let mut reveals = false;
+    for controller in q.state().apnap() {
+        each_play_rule_named(q, cards, controller, false, |source, ability, rule| {
+            if let PlayRule::RevealsCardsDrawn(applies) = rule {
+                reveals = reveals || applies(q, &play_rule_asker(q, cards, controller, Grant { object: source, ability }), player);
+            }
+        });
+    }
+    reveals
+}
+
 /// The timestamp of the effect of `source`'s play rule or way `ability` (CR 613.7a): its permanent's, or for one it was given
 /// (`AbilityDef::PlayRule`, `AbilityDef::GrantedWay`), the later of that and the timestamp of what gave it - the latest, where it was given twice. A
 /// resolved effect's grant is the layers' (`layers::effect_grants`), those a later "loses all abilities" effect took left out
@@ -269,6 +282,8 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
         PlayRule::ExtraLandPlays(n) | PlayRule::PlayersExtraLandPlays(n) => rules.extra += *n as u32,
         PlayRule::AnyNumberOfLandPlays => rules.unlimited = true,
         PlayRule::HandForetell => {}
+        // About cards being drawn, not land plays: Booby Trap.
+        PlayRule::RevealsCardsDrawn(_) => {}
         PlayRule::LandsFromGraveyard => {
             rules.graveyard.push(Grant { object: source, ability });
         }

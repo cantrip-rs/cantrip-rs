@@ -5001,6 +5001,10 @@ longer suspected"): no card in content says so.
 
 "You may look at the top card of your library any time" (CR 401.2) is `PlayRule::LookAtLibraryTop` (Bolas's Citadel, Mystic
 Forge, a solved Case of the Locked Hothouse): the host shows that card to its player (`Game::may_look_at_library_top`).
+
+"The chosen player reveals each card they draw" (CR 701.20a) is `PlayRule::RevealsCardsDrawn` (Booby Trap): the draw records
+`Event::Revealed` just before `Event::Drew`, one card at a time and once however many rules say so. It opens no hand.
+
 ### The Ring tempts you
 
 "The Ring tempts you" (CR 701.54) is a keyword action, `cantrip_mechanics::the_ring` (`the_ring_tempts_you`, `tempts`): the

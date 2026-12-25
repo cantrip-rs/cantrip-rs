@@ -5235,6 +5235,10 @@ fn draw_with_receipt(cx: &mut Cx, player: PlayerId) -> Option<ObjectId> {
         return None;
     };
     let card = move_to_for(cx, top, Zone::hand(player), ZoneReason::Draw);
+    // "The chosen player reveals each card they draw" (CR 701.20a): Booby Trap. Revealed as it is drawn, so before any trigger.
+    if cx.s().obj(card).zone == Zone::hand(player) && crate::permissions::reveals_cards_drawn(&*cx, cx.cards(), player) {
+        cx.emit(Event::Revealed { player, card });
+    }
     // Miracle (CR 702.94a): "you may reveal this card from your hand as you draw it" if it is the first card drawn this
     // turn, before anything else happens; only if it is revealed does the linked ability trigger. The window is the
     // drawing player's alone, so nobody else learns of a "no". The card has its own miracle and any a permanent gives
