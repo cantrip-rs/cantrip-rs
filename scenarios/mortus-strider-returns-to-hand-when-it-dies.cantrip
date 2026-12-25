@@ -1,0 +1,48 @@
+# Mortus Strider ({1}{U}{B}, "When this creature dies, return it to its owner's hand."): Bot1 plays an Island on turn 1 and
+# casts Black Lotus. On turn 3 Bot1 plays a Swamp, pays {1}{U}{B} with the Island and the Lotus (BBB), and Bot2 destroys
+# the Strider on turn 4. It returns to hand; the Lotus is in the graveyard and the library has ten Swamps.
+
+[Bot1 Deck]
+Black Lotus
+Mortus Strider
+Island
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mortus Strider.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Mortus Strider)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Mortus Strider; Swamp; Swamp; Swamp; Swamp
+Bot1.Library.Count = 10
+Bot1.Graveyard = Black Lotus
