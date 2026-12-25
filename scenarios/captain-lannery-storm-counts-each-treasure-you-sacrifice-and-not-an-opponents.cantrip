@@ -1,0 +1,67 @@
+# Captain Lannery Storm (2/2 haste): "Whenever you sacrifice a Treasure, Captain Lannery Storm gets +1/+0 until end of turn." Bot2
+# sacrifices a Treasure made by Strike It Rich: no trigger. The Captain attacks on turns 1 and 3, making a Treasure each time; Bot1
+# sacrifices both on turn 3, one trigger each: 4/2. On turn 4 it is 2/2.
+
+[Bot1 Deck]
+Gleemox x3
+Captain Lannery Storm
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Strike It Rich
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Captain Lannery Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Captain Lannery Storm > Bot2)
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Strike It Rich.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Treasure Token.Activate(Color: Red)
+? Stack.Count = 0
+? Bot1.Battlefield.Captain Lannery Storm.Power = 2
+? Bot1.Battlefield.Captain Lannery Storm.Toughness = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Captain Lannery Storm > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Treasure Token#1.Activate(Color: Red)
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Captain Lannery Storm.Power = 3
+? Bot1.Battlefield.Captain Lannery Storm.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Captain Lannery Storm.Power = 4
+? Bot1.Battlefield.Captain Lannery Storm.Toughness = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Captain Lannery Storm.Power = 2
+? Bot1.Battlefield.Captain Lannery Storm.Toughness = 2
+
+[Expect]
+Turn = 4
+Bot2.Life = 16
+Bot1.Battlefield.Count = 4
