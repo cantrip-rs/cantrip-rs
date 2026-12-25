@@ -1,0 +1,49 @@
+# Nulltread Gargantuan {1}{G}{U} (CR 608.2d): Bot1 chooses the Gargantuan itself ("a creature you control" includes it), so the Gargantuan
+# goes on top of the library and the Memnite stays.
+
+[Bot1 Deck]
+Nulltread Gargantuan
+Memnite
+Island
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Nulltread Gargantuan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Nulltread Gargantuan)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Nulltread Gargantuan
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Memnite.Power = 1
+Stack.Count = 0
