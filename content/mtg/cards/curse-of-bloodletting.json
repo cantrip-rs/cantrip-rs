@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Bloodletting",
+  "manaCost": "{3}{R}{R}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nIf a source would deal damage to enchanted player, it deals double that damage to that player instead."
+}

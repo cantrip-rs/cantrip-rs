@@ -1,0 +1,63 @@
+# Curse of Bloodletting ({3}{R}{R}, CR 303.4, 614.1a, 120.3): "If a source would deal damage to enchanted player, it deals double
+# that damage to that player instead." Bot1 casts it on Bot2 on turn 1 (Mountain and Mox Ruby make the two red). On turn 4 Bot1's
+# Lightning Bolt deals 3 to Bot2, doubled to 6, so Bot2 goes from 20 to 14. On turn 7 Bot1's second Bolt deals 3 to Bot3, who is not
+# enchanted, so Bot3 goes from 20 to 17. Bot1 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Curse of Bloodletting
+Lightning Bolt
+Lightning Bolt
+Mountain x11
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Curse of Bloodletting.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot3.Life = 17
+Bot1.Life = 20
