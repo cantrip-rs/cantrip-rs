@@ -1,0 +1,32 @@
+# Battle-Scarred Goblin (2/2): "Whenever this creature becomes blocked, it deals 1 damage to each creature blocking it." Unblocked,
+# the trigger never fires and the Goblin deals its 2 combat damage to the opponent.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Battle-Scarred Goblin
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Battle-Scarred Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Battle-Scarred Goblin > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Battle-Scarred Goblin; Mox Pearl; Mox Ruby

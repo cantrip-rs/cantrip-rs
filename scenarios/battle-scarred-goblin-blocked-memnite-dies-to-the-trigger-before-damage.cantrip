@@ -1,0 +1,60 @@
+# Battle-Scarred Goblin (2/2): "Whenever this creature becomes blocked, it deals 1 damage to each creature blocking it." Bot2's
+# Memnite wears Holy Strength (2/3) and blocks on turn 3. Combat damage alone (2) leaves it alive; the trigger's 1 damage first
+# makes the 3 total that kill it. The Goblin takes 2 from the Memnite and dies too.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Battle-Scarred Goblin
+Island x17
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Memnite
+Holy Strength
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Battle-Scarred Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Battle-Scarred Goblin > Bot2)
+Bot2.Block(Memnite > Battle-Scarred Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Damage = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Ruby
+Bot1.Graveyard = Battle-Scarred Goblin
+Bot2.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot2.Graveyard = Holy Strength; Memnite
+Bot2.Life = 20

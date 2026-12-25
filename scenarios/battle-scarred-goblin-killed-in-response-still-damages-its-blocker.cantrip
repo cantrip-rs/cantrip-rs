@@ -1,0 +1,41 @@
+# Battle-Scarred Goblin: Bot2 blocks with a Phyrexian Walker (0/3) and Bolts the Goblin with the trigger on the stack. The Goblin
+# is gone as the ability resolves, but the creature that was blocking it when it left still takes 1 (CR 113.7a, 608.2h).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Battle-Scarred Goblin
+Island x17
+
+[Bot2 Deck]
+Phyrexian Walker
+Mountain
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Battle-Scarred Goblin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Battle-Scarred Goblin > Bot2)
+Bot2.Block(Phyrexian Walker > Battle-Scarred Goblin)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Battle-Scarred Goblin)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Battle-Scarred Goblin
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+
+[Expect]
+Bot2.Battlefield = Mountain; Phyrexian Walker
+Bot2.Life = 20

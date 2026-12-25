@@ -1,0 +1,8 @@
+{
+  "name": "Battle-Scarred Goblin",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes blocked, it deals 1 damage to each creature blocking it."
+}
