@@ -1,0 +1,45 @@
+# Donatello, the Brains: "If one or more tokens would be created under your control, those tokens plus a Mutagen token are created
+# instead" (CR 614.1a). Bot1's Dragon Fodder makes two Goblins and one Mutagen, not two. Bot2's Dragon Fodder makes two Goblins
+# only: they are not under Bot1's control.
+
+[Bot1 Deck]
+Black Lotus
+Donatello, the Brains
+Mox Ruby
+Mox Jet
+Dragon Fodder
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Donatello, the Brains.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Donatello, the Brains; Goblin Token; Goblin Token; Mox Jet; Mox Ruby; Mutagen Token
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Goblin Token; Goblin Token; Mox Jet; Mox Ruby
+Bot1.Battlefield.Count = 6
