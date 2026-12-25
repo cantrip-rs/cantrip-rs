@@ -1,0 +1,45 @@
+# What Spatial Binding's ability made lasts until Bot1's next upkeep whatever becomes of the enchantment (CR 611.2a): Bot2 destroys it
+# with Disenchant on turn 2, and Bot1's Breezekeeper still does not phase out on turn 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Island
+Spatial Binding
+Breezekeeper
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Disenchant
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spatial Binding.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Breezekeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Spatial Binding.Activate(Bot1.Battlefield.Breezekeeper)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Spatial Binding)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Spatial Binding; Black Lotus
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Breezekeeper.Power = 4
