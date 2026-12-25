@@ -1620,7 +1620,7 @@ fn run_then<T>(cx: &mut Cx, applied: &[Applied], source: ObjectId, controller: P
 /// game, then restore the enclosing core instruction's bookkeeping.
 fn callback_instructions<T>(cx: &mut Cx, source: ObjectId, callback: impl FnOnce(&mut Cx) -> T) -> T {
     let outer = cx.g.check;
-    cx.g.check = crate::StateCheck { depth: 1, resolving: Some(source), due: outer.due, open: false, done: outer.done, judged: false, replacement_callback: true };
+    cx.g.check = crate::StateCheck { depth: 1, resolving: Some(source), due: outer.due, open: false, done: outer.done, judged: false, replacement_callback: true, unsettled: false };
     // Its instructions make continuous effects of their own, never parts of the one the event's instruction is making (CR
     // 613.6, `Game::effect_scope`).
     let outer_effect = cx.g.effect_scope.take();

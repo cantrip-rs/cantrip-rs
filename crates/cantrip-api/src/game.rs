@@ -2822,7 +2822,8 @@ pub trait Game: Query {
     /// (an effect beginning, an object becoming a copy) is judged by the state triggers once it is all done (CR 603.8), not
     /// part-way - an "each" or "all" is never judged half-applied (CR 611.2c). Animating a permanent (types, power and
     /// toughness, abilities), "gets +2/+2 and gains flying", and an exchange of control are each one. [`instruction`] is the
-    /// same for code that asks nothing.
+    /// same for code that asks nothing. A "for as long as" duration too is judged once it is all done (CR 611.2b): with
+    /// "all creatures get -1/-1", no creature's power is compared with another's that has yet to change.
     ///
     /// A resolution that changes the game with no event more than once says, between each two such changes, either this or
     /// [`Game::end_sentence`]: which calls are one instruction only the card's text knows, and under `CANTRIP_VERIFY` a

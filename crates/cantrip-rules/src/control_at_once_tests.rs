@@ -163,6 +163,32 @@ fn changes_of_control_said_to_be_one_action_or_two_sentences_are_accepted() {
     });
 }
 
+/// "All creatures get -1/-1" changes them at one time (CR 611.2c): the power Old Man's effect compares is judged once every
+/// creature has shrunk (CR 611.2b), whichever is reached first. Two sentences are two instructions: the first ends it.
+#[test]
+fn a_lasting_condition_is_judged_once_the_instruction_is_done() {
+    let run = |sentences: bool| {
+        let (mut game, table) = game();
+        let man = put(&mut game, table, &OLD_MAN, YOU);
+        let bear = put(&mut game, table, &BEAR, THEM);
+        let grows_no_larger = Duration::AsLongAs(table.id_of(&OLD_MAN), 0);
+        let mut cx = cx(&mut game);
+        cantrip_api::Game::gain_control(&mut cx, man, bear, YOU, grows_no_larger);
+        assert_eq!(cx.s().obj(bear).controller, YOU);
+        cantrip_api::instruction(&mut cx, |g| {
+            g.add_effect(man, bear, EffectKind::Pump(1, 0), Duration::EndOfTurn);
+            if sentences {
+                g.end_sentence();
+            }
+            g.add_effect(man, bear, EffectKind::Pump(-1, 0), Duration::EndOfTurn);
+        });
+        assert_eq!(Query::chars(&cx, bear).power, Some(2));
+        cx.s().obj(bear).controller
+    };
+    assert_eq!(run(false), YOU, "its power was never seen above 2");
+    assert_eq!(run(true), THEM, "the first sentence ended it for good");
+}
+
 /// An instruction that panics leaves settling as it found it: a host that catches the panic goes on with the game.
 #[test]
 fn a_panicking_instruction_does_not_leave_settling_held() {

@@ -755,10 +755,13 @@ pub(crate) struct StateCheck {
     judged: bool,
     /// Replacement or prevention follow-up instructions have their own causal source.
     replacement_callback: bool,
+    /// An effect began in the instruction now open, and the "for as long as" durations it may have ended, with the control
+    /// they gave, are not settled yet: they are once the instruction is done (`Cx::settle_begun`).
+    unsettled: bool,
 }
 
 impl StateCheck {
-    pub(crate) const NONE: StateCheck = StateCheck { depth: 0, resolving: None, due: false, open: false, done: false, judged: false, replacement_callback: false };
+    pub(crate) const NONE: StateCheck = StateCheck { depth: 0, resolving: None, due: false, open: false, done: false, judged: false, replacement_callback: false, unsettled: false };
 }
 
 /// The most events a game records before it is a draw (`docs/rules-exceptions.md`, RX-1): a run of play that never repeats
@@ -1178,7 +1181,7 @@ impl Game {
                             cx.st().update_frame(at, |f| f.unjudged = false);
                         }
                         let resolving = cx.resolving().map(|item| item.object);
-                        cx.g.check = StateCheck { depth: 1, resolving, due: carried, open: false, done: carried, judged: false, replacement_callback: false };
+                        cx.g.check = StateCheck { depth: 1, resolving, due: carried, open: false, done: carried, judged: false, replacement_callback: false, unsettled: false };
                         let flow = resolve::resolve(&mut cx);
                         let check = std::mem::replace(&mut cx.g.check, StateCheck::NONE);
                         if check.due {
@@ -2800,9 +2803,19 @@ impl<'a> Cx<'a> {
             ops::settle_control(self);
         }
         // What it changes may end a "for as long as" (Old Man of the Sea's "that creature's power remains less than or
-        // equal to"), and with it the control it gave, at once (CR 611.2b).
-        ops::settle_at_once(self);
+        // equal to"), and with it the control it gave (CR 611.2b): judged once the instruction is done, since "all creatures
+        // get -1/-1" changes them all at one time and no creature's power is compared with one it has not reached yet.
+        self.g.check.unsettled = true;
         self.state_changed();
+    }
+
+    /// Settles what the effects begun by the instruction that is done, or by the sentence that is, ended (CR 611.2b, 611.2c):
+    /// "for as long as" durations and the control they gave, before the state triggers judge it. An event inside the
+    /// instruction has settled them as it happened (`ops::settle_at_once`), as it judges the board it finds.
+    fn settle_begun(&mut self) {
+        if std::mem::take(&mut self.g.check.unsettled) && self.s().settle_held.get() == 0 && ops::settle_lasting_and_control(self) {
+            library_visibility::sync(self);
+        }
     }
 
     /// An action the rules make a point of the game is done (a draw, CR 121.2): what it changed with no event is judged now.
@@ -2819,14 +2832,15 @@ impl<'a> Cx<'a> {
 
     /// The state triggers have judged the game as it is now (`StateCheck`): every change so far is seen.
     pub(crate) fn state_judged(&mut self) {
-        let StateCheck { depth, resolving, replacement_callback, .. } = self.g.check;
-        self.g.check = StateCheck { depth, resolving, replacement_callback, judged: true, ..StateCheck::NONE };
+        let StateCheck { depth, resolving, replacement_callback, unsettled, .. } = self.g.check;
+        self.g.check = StateCheck { depth, resolving, replacement_callback, unsettled, judged: true, ..StateCheck::NONE };
     }
 
     /// Carries out `f` as one instruction (`StateCheck`): what it changes with no event is judged once it is done, and, within
     /// a resolution, is one change however many it makes.
     /// The outermost one open is the unit of one continuous effect too (`effect_scope`, CR 613.6): every change of a layer
-    /// it makes from one source is a part of that effect, until a sentence ends inside it (`end_sentence`).
+    /// it makes from one source is a part of that effect, until a sentence ends inside it (`end_sentence`). And "for as long
+    /// as" durations are judged once it is done, not between its effects (`settle_begun`).
     pub(crate) fn instruction<T>(&mut self, f: impl FnOnce(&mut Self) -> T, done: impl FnOnce(&T) -> bool) -> T {
         let outermost = self.g.effect_scope.is_none();
         if outermost {
@@ -2835,6 +2849,8 @@ impl<'a> Cx<'a> {
         self.g.check.depth = self.g.check.depth.saturating_add(1);
         let result = f(self);
         if outermost {
+            // Part of the instruction, so what it ends is one change with what the instruction did.
+            self.settle_begun();
             self.g.effect_scope = None;
         }
         self.g.check.depth = self.g.check.depth.saturating_sub(1);
@@ -5402,6 +5418,7 @@ impl cantrip_api::Game for Cx<'_> {
     fn end_sentence(&mut self) {
         // The next sentence's continuous effect is another (CR 613.6), even within an instruction the engine holds open.
         if self.g.effect_scope.is_some() {
+            self.settle_begun();
             self.g.effect_scope = Some(None);
         }
         self.judge_if_due();
