@@ -1,0 +1,11 @@
+{
+  "name": "Necromancer's Familiar",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Bird Spirit",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flying\nHellbent — This creature has lifelink as long as you have no cards in hand.\n{B}, Discard a card: This creature gains indestructible until end of turn. Tap it.",
+  "keywords": [
+    "Flying"
+  ]
+}
