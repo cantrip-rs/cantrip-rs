@@ -1,0 +1,43 @@
+# Skittering Skirge {B}{B}: two mana of white (Mox Pearl and Plains) is the right number but the wrong colour, so on turn 1
+# the cast is refused and the Skirge stays in hand (CR 601.2f). On turn 3 Mox Jet's black and a Swamp's black pay {B}{B}
+# exactly and the pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Skittering Skirge
+Swamp
+Mox Jet
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}{W}
+! Bot1.Hand.Skittering Skirge.Cast(Cost: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skittering Skirge.Cast(Spend: B, B)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Skittering Skirge.Power = 3
+Bot1.Battlefield.Skittering Skirge.Toughness = 2
+Bot1.Hand.Count = 3

@@ -1,0 +1,54 @@
+# Skittering Skirge {B}{B} 3/2 flying: "When you cast a creature spell, sacrifice this creature." Bot1's Exploration on turn 3
+# is a noncreature spell and does not count: the Skirge stays. On turn 5 Bot1 casts Llanowar Elves, a creature spell, and the
+# Skirge is sacrificed before the Elves resolve (CR 603.2, 601.2i). Its own casting on turn 1 did not count.
+
+[Bot1 Deck]
+Mox Jet
+Skittering Skirge
+Swamp
+Forest
+Llanowar Elves
+Exploration
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skittering Skirge.Cast(Spend: B, B)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skittering Skirge.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Exploration.Cast(Spend: G)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Skittering Skirge.Power = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast(Spend: G)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Skittering Skirge = (absent)
+
+[Expect]
+Bot1.Graveyard = Skittering Skirge
+Bot1.Battlefield.Exploration.Types = Enchantment
+Bot1.Battlefield.Llanowar Elves.Power = 1

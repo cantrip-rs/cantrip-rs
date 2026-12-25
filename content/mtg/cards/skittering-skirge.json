@@ -1,0 +1,11 @@
+{
+  "name": "Skittering Skirge",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Phyrexian Imp",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen you cast a creature spell, sacrifice this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
