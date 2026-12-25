@@ -1,0 +1,65 @@
+# Breath of Fury on Memnite, turn 3: Memnite deals 1 to Bot2 and is sacrificed, and the Aura is attached to Savannah Lions, chosen
+# among Bot1's creatures (Bot2's Kobolds is not one). Ornithopter, which attacked too, untaps, and there is an additional combat phase.
+# The Lions attack alone for 2 and are sacrificed in turn; Ornithopter gets the Aura. In the third combat it deals no damage, so
+# nothing triggers, and the second main phase follows.
+
+[Bot1 Deck]
+Breath of Fury
+Black Lotus
+Mox Ruby
+Mox Pearl
+Memnite
+Savannah Lions
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Crimson Kobolds
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Breath of Fury.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Crimson Kobolds)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Savannah Lions)
+? Bot1.Battlefield.Breath of Fury.AttachedTo = Savannah Lions
+? Bot1.Battlefield.Ornithopter.Tapped = false
+? Bot1.Battlefield.Memnite = (absent)
+[T3 Bot1.EndCombat]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block()
+[T3 Bot1.EndCombat]
+? Bot2.Life = 17
+? Bot1.Battlefield.Breath of Fury.AttachedTo = Ornithopter
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Breath of Fury.AttachedTo = Ornithopter
+Bot1.Graveyard = Savannah Lions; Memnite; Black Lotus
