@@ -1,0 +1,31 @@
+# Epiphany at the Drownyard with X = 3 and two cards in the library reveals those two. Bot1 separates them, and Bot2
+# chooses the pile it keeps.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Epiphany at the Drownyard
+Island x4
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Epiphany at the Drownyard.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Choose(Counterspell)
+Bot2.Modes(Second pile)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Lightning Bolt
+Bot1.Graveyard = Epiphany at the Drownyard; Counterspell; Black Lotus
+Bot1.Library.Count = 0
