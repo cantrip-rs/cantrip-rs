@@ -1,0 +1,8 @@
+{
+  "name": "Eruth, Tormented Prophet",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "If you would draw a card, exile the top two cards of your library instead. You may play those cards this turn."
+}
