@@ -1,0 +1,9 @@
+{
+  "name": "Concession Stand",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    2,
+    6
+  ],
+  "oracleText": "Visit — Create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this artifact: You gain 3 life.\")"
+}
