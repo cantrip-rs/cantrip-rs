@@ -1,0 +1,42 @@
+# Bearer of the Heavens (10/10): Swords to Plowshares exiles it on turn 2, so it does not die and nothing is destroyed. Bot1 gains
+# 10.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mountain
+Bearer of the Heavens
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bearer of the Heavens.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Bearer of the Heavens)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Life = 30
+Bot2.Battlefield = Mox Pearl

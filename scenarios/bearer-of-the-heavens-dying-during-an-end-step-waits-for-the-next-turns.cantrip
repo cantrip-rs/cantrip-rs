@@ -1,0 +1,48 @@
+# Bearer of the Heavens: Bot2 Terminates it during turn 2's end step, whose beginning has passed, so "the next end step" is turn
+# 3's (CR 513.2): everything is still there in turn 3's second main phase and gone in turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mountain
+Bearer of the Heavens
+Island x13
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Terminate
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bearer of the Heavens.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T2 Bot2.End]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Bearer of the Heavens)
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+? Bot2.Battlefield = Mox Jet; Mox Ruby
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield.Count = 0
