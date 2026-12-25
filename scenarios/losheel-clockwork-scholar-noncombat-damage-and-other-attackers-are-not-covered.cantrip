@@ -1,0 +1,44 @@
+# Losheel, Clockwork Scholar prevents combat damage, to artifact creatures only (CR 615.1, 510.2). Losheel and Ornithopter attack.
+# Goblin Piker blocks Losheel, who is no artifact, and deals her its 2; Shock's 2 damage to the attacking Ornithopter (0/2) is not
+# combat damage and kills it.
+[Bot1 Deck]
+Black Lotus
+Losheel, Clockwork Scholar
+Ornithopter
+Plains x20
+[Bot2 Deck]
+Mountain
+Black Lotus
+Goblin Piker
+Shock
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Losheel, Clockwork Scholar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Losheel, Clockwork Scholar > Bot2; Ornithopter > Bot2)
+Bot2.Block(Goblin Piker > Losheel, Clockwork Scholar)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Losheel, Clockwork Scholar.Damage = 2
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot2.Graveyard = Goblin Piker; Shock; Black Lotus

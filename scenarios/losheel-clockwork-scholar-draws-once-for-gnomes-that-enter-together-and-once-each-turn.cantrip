@@ -1,0 +1,58 @@
+# Losheel, Clockwork Scholar: "Whenever one or more artifact creatures you control enter, draw a card. This ability triggers only once
+# each turn." (CR 603.2c). The two Gnome tokens of Tinker's Tote enter together: one trigger, one card (library 20 to 19).
+# Ornithopter, later the same turn, draws nothing. Bot2's Ornithopter draws nothing on turn 2. On turn 3 Bot1's next Ornithopter draws
+# again: 19, 18 with the turn's draw, 17.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Losheel, Clockwork Scholar
+Tinker's Tote
+Ornithopter
+Ornithopter
+Plains
+Plains x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Losheel, Clockwork Scholar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tinker's Tote.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gnome Token#2.Subtypes = Gnome
+? Bot1.Library.Count = 19
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Stack.Count = 0
+? Bot1.Library.Count = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Stack.Count = 0
+? Bot1.Library.Count = 19
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 18
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+[Expect]
+Bot1.Library.Count = 17

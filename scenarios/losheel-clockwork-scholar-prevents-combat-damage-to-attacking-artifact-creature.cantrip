@@ -1,0 +1,62 @@
+# Losheel, Clockwork Scholar: "Prevent all combat damage that would be dealt to attacking artifact creatures you control" (CR 615.1). Bot1's Myr
+# Retriever (2/2 artifact creature) attacks, Bot2's Goblin Piker (2 power) blocks it: the 2 combat damage is prevented, the Myr survives, and the Piker
+# takes 2 from the Myr and dies. Losheel is cast with Black Lotus (WWW), the Myr with four Plains.
+[Bot1 Deck]
+Black Lotus
+Losheel, Clockwork Scholar
+Myr Retriever
+Plains x20
+[Bot2 Deck]
+Mountain
+Goblin Piker
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Losheel, Clockwork Scholar.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Myr Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Myr Retriever > Bot2)
+Bot2.Block(Goblin Piker > Myr Retriever)
+[T9 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Myr Retriever.Damage = 0
+Bot2.Graveyard = Goblin Piker
+Bot2.Life = 20

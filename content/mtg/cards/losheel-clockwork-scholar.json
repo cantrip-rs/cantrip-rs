@@ -1,0 +1,8 @@
+{
+  "name": "Losheel, Clockwork Scholar",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Elephant Artificer",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Prevent all combat damage that would be dealt to attacking artifact creatures you control.\nWhenever one or more artifact creatures you control enter, draw a card. This ability triggers only once each turn."
+}
