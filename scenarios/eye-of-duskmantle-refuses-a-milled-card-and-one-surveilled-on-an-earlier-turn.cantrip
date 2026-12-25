@@ -1,0 +1,51 @@
+# Eye of Duskmantle: "... from among cards in your graveyard you've surveilled this turn." Shows: Shock, surveilled on Bot2's turn 2, is refused on
+# turn 3 (not this turn), and Lightning Bolt, milled on turn 3 by Thought Scour, is refused (milled, not surveilled, CR 701.17a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Eye of Duskmantle
+Consider
+Thought Scour
+Island
+Shock
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Eye of Duskmantle.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Shock)
+? Turn = 2
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Shock.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Thought Scour; Island; Lightning Bolt; Consider; Shock; Black Lotus; Black Lotus
+! Bot1.Graveyard.Lightning Bolt.Cast
+! Bot1.Graveyard.Shock.Cast
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20

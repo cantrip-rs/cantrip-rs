@@ -1,0 +1,50 @@
+# Eye of Duskmantle: "If you cast a spell this way, you pay life equal to its mana value rather than paying its mana cost." Shows: additional
+# costs are still paid (CR 118.8, 118.9d): Burst Lightning, surveilled this turn, is cast for 1 life and kicked for {4}, and deals 4 damage.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Sol Ring
+Eye of Duskmantle
+Consider
+Island
+Burst Lightning
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Eye of Duskmantle.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Burst Lightning)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Graveyard.Burst Lightning.Cast(Bot2; Kicked: 1; Ability: You may play lands)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot2.Life = 16

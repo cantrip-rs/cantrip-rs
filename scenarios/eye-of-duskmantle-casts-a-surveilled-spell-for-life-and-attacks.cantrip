@@ -1,0 +1,54 @@
+# Eye of Duskmantle {5}{B}{B} 3/8: "Flying, lifelink. You may play lands and cast spells from among cards in your graveyard you've surveilled
+# this turn. If you cast a spell this way, you pay life equal to its mana value rather than paying its mana cost." Shows: Consider
+# surveils Lightning Strike into the graveyard (CR 701.25a), and it is cast from there with no mana for 2 life (CR 118.9). Consider itself, in the
+# graveyard this turn from the stack, is refused. The Eye then attacks over Memnite, which can't block a flier: 3 damage and 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Eye of Duskmantle
+Consider
+Island
+Island
+Island
+Lightning Strike
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Eye of Duskmantle.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Lightning Strike)
+? Bot1.Mana =
+! Bot1.Graveyard.Consider.Cast
+Bot1.Graveyard.Lightning Strike.Cast(Bot2; Ability: You may play lands)
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Eye of Duskmantle > Bot2)
+! Bot2.Block(Memnite > Eye of Duskmantle)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 21
+Bot2.Life = 14
+Bot2.Battlefield = Memnite
