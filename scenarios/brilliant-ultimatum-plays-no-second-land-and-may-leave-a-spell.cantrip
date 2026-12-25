@@ -1,0 +1,38 @@
+# Bot1 has played a land this turn, so Forest in the chosen pile can't be played (CR 305.2, the ruling). Bot1 casts
+# Memnite and declines Hill Giant, which stays exiled with Forest.
+
+[Bot1 Deck]
+Black Lotus x3
+Brilliant Ultimatum
+Island x3
+Forest
+Hill Giant
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Brilliant Ultimatum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose(Forest; Hill Giant; Memnite)
+Bot1.Modes(First pile)
+! Bot1.Choose(Forest)
+Bot1.Choose(Memnite)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island; Memnite
+Exile = Forest; Hill Giant

@@ -1,0 +1,43 @@
+# In a three-player game Bot1 has Bot3 separate the exiled cards. Bot3 leaves one pile empty and Bot1 chooses it:
+# nothing can be played and all five cards stay exiled.
+
+[Bot1 Deck]
+Black Lotus x3
+Brilliant Ultimatum
+Island x3
+Swamp
+Forest
+Hill Giant
+Shock
+Memnite
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Brilliant Ultimatum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose()
+Bot1.Modes(First pile: nothing)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 0
+Exile.Count = 5
+Bot1.Library.Count = 0
