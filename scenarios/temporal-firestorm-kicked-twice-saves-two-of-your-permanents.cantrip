@@ -1,0 +1,86 @@
+# Temporal Firestorm kicked with both kickers (CR 702.33c): up to two creatures and/or planeswalkers Bot1 controls. All
+# three are too many, and Bot2's Phyrexian Walker is refused. Memnite and Wrenn and Six phase out and the 5 damage
+# misses them (CR 702.26d); Bot1's Ornithopter and Bot2's Walker die. The two are back on turn 11.
+
+[Bot1 Deck]
+Gleemox x4
+Sol Ring x2
+Memnite
+Wrenn and Six
+Ornithopter
+Island
+Temporal Firestorm
+Island x15
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Temporal Firestorm.Cast(Kicked: 1)
+Bot1.Modes(Kicker {1}{U}: one more permanent may phase out)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Phyrexian Walker)
+! Bot1.Choose(Memnite; Wrenn and Six; Ornithopter)
+Bot1.Choose(Memnite; Wrenn and Six)
+? Bot1.PhasedOut = Memnite; Wrenn and Six
+? Bot2.Battlefield.Count = 0
+? Bot1.Graveyard = Ornithopter; Temporal Firestorm
+? Bot1.Life = 20
+? Bot2.Life = 20
+[T11 Bot1.Upkeep]
+
+[Expect]
+Turn = 11
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 3
