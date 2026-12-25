@@ -1,0 +1,56 @@
+# Wormfang Crab: as it enters Bot2 chooses a permanent Bot1 controls other than the Crab - the Crab itself is refused -
+# and exiles Memnite. On turn 3 the Crab attacks and Bot2's Ornithopter can't block it; then Unsummon returns the Crab
+# and Memnite comes back. Five mana without blue can't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Sapphire
+Wormfang Crab
+Memnite
+Unsummon
+Island x7
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mana Crypt.Activate
+! Bot1.Hand.Wormfang Crab.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wormfang Crab.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Bot1.Battlefield.Wormfang Crab)
+Bot2.Choose(Bot1.Battlefield.Memnite)
+? Exile = Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wormfang Crab > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Ornithopter > Wormfang Crab)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Wormfang Crab)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Exile.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Wormfang Crab.Power = 3
