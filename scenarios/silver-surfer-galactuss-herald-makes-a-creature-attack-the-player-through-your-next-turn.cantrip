@@ -1,0 +1,57 @@
+# Silver Surfer (Bot1 declines its search) hits Bot2 on turn 3 (20 to 16) and Bot1 names its own Memnite. Until the end of Bot1's next turn the
+# Memnite attacks Bot2 each combat if able: on turn 5 it may neither stay home nor attack Bot2's Liliana of the Veil instead. On turn 7 it is over, and
+# the Memnite stays home.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Island
+Silver Surfer, Galactus's Herald
+Memnite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silver Surfer, Galactus's Herald.Cast
+Bot1.Decline
+
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+
+[T3 Bot1.Main1]
+Bot1.Attack(Silver Surfer, Galactus's Herald > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Memnite.MustAttack = Bot2
+
+[T5 Bot1.Main1]
+! Bot1.Attack()
+! Bot1.Attack(Memnite > Bot2.Battlefield.Liliana of the Veil)
+Bot1.Attack(Memnite > Bot2)
+
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite.MustAttack = (absent)
+Bot1.Attack()
+
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
