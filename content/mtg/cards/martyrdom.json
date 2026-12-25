@@ -1,0 +1,6 @@
+{
+  "name": "Martyrdom",
+  "manaCost": "{1}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, target creature you control gains \"{0}: The next 1 damage that would be dealt to target creature, planeswalker, or player this turn is dealt to this creature instead.\" Only you may activate this ability."
+}
