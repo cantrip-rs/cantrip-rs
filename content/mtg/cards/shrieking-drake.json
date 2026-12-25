@@ -1,0 +1,11 @@
+{
+  "name": "Shrieking Drake",
+  "manaCost": "{U}",
+  "type": "Creature — Drake",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, return a creature you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
