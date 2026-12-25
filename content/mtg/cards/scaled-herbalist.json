@@ -1,0 +1,8 @@
+{
+  "name": "Scaled Herbalist",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Lizard Druid",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: You may put a land card from your hand onto the battlefield."
+}
