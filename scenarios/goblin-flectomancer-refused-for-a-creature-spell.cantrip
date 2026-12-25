@@ -1,0 +1,53 @@
+# Goblin Flectomancer: "Sacrifice this creature: You may change the targets of target instant or sorcery spell." Bot2 casts Grizzly Bears on
+# turn 4. Its spell is a creature spell, not an instant or sorcery, so Bot1's Flectomancer cannot target it (CR 115.1, 601.2c): the
+# activation is refused, the Flectomancer stays on the battlefield, and the Bears resolve.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Goblin Flectomancer
+Mountain
+Mountain
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Goblin Flectomancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+! Bot1.Battlefield.Goblin Flectomancer.Activate(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Goblin Flectomancer.Tapped = false
