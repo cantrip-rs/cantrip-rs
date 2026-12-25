@@ -1,0 +1,58 @@
+# Lifeblood Hydra has trample (CR 702.19b): cast with X=2 it is a 2/2 trample. On turn 5 it attacks and Bot2's Llanowar Elves (1/1,
+# cast on turn 2) blocks. The Hydra assigns lethal damage (1) to the Elves and the other 1 tramples over to Bot2: Bot2 goes to 19
+# and the Elves die. The Hydra, with 1 damage, survives as a 2/2. Without trample all 2 damage would stay with the Elves.
+[Bot1 Deck]
+Black Lotus
+Forest
+Lifeblood Hydra
+Forest
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lifeblood Hydra.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Lifeblood Hydra > Bot2)
+Bot2.Block(Llanowar Elves > Lifeblood Hydra)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Lifeblood Hydra.Power = 2

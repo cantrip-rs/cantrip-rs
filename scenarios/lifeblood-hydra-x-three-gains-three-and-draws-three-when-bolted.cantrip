@@ -1,0 +1,58 @@
+# Lifeblood Hydra: X=3 ({3}{G}{G}{G}: Black Lotus for GGG, Mox Emerald, and two Forests for the other three) enters with three
+# +1/+1 counters, so it is a 3/3. Lightning Bolt (3 damage) kills it, so Bot1 gains 3 life (20 to 23) and draws 3 cards.
+# Bot1's hand: Forest, Island, Island after the Hydra left it, then 3 drawn = 6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Lifeblood Hydra
+Forest
+Forest
+Island
+Island x15
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lifeblood Hydra.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lifeblood Hydra)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Count = 3
