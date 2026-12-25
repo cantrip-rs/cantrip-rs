@@ -8,7 +8,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(TAP, effects::first_target_cant_block_this_turn, "{T}: Target creature can't block this turn.")
             .targets(&[targets::CREATURE]),
-        ability(cost("{S}"), |g, item| effects::this_gains_until_end_of_turn(g, item, Keyword::Haste),
+        ability(cost("{S}"), effects::this_gains_haste,
             "{S}: This creature gains haste until end of turn."),
     ],
     ..oracle::GOBLIN_RIMERUNNER
