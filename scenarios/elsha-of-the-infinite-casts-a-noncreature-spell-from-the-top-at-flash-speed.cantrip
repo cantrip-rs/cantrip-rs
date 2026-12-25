@@ -1,0 +1,47 @@
+# Elsha of the Infinite {2}{U}{R}{W}: Legendary Creature — Djinn Monk 3/3. You may cast noncreature spells from the top of your library
+# as though they had flash. Turn 1: Bot1 casts Elsha with five Moxes and leaves its Mountain untapped. Turn 2 (Bot2's turn): Bot1 casts
+# Chain Lightning (a sorcery, the top card of its library) at instant speed with that Mountain, dealing 3 to Bot2 (CR 307.5, 601.3).
+# That noncreature cast also triggers prowess, so Elsha is 4/4 until end of turn.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mountain
+Elsha of the Infinite
+Chain Lightning
+Island x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elsha of the Infinite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Library.Chain Lightning.Cast(Bot2)
+Bot1.Pass
+Bot2.Decline
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.MayLookAtLibraryTop = true
+Bot2.MayLookAtLibraryTop = (absent)
+Bot1.Battlefield.Elsha of the Infinite.Power = 4
