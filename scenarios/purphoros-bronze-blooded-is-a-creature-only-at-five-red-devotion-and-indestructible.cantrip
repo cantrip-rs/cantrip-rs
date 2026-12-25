@@ -1,0 +1,52 @@
+# Purphoros, Bronze-Blooded: "As long as your devotion to red is less than five, Purphoros isn't a creature." and
+# "Indestructible". Turn 1: Bot1 casts both Black Lotuses and Mox Ruby, pays {4}{R} for Purphoros from the seven red mana, and
+# the last two red pay {1}{R} for Mons's Goblin Raiders (devotion 2 with Purphoros). Turn 3: Figure of Destiny's {R/W} adds 1
+# (devotion 3, no creature). Turn 5: Hurloon Minotaur's {1}{R}{R} adds 2 - devotion five, so Purphoros is a 7/6 creature. It is
+# indestructible throughout.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Purphoros, Bronze-Blooded
+Hurloon Minotaur
+Mons's Goblin Raiders
+Figure of Destiny
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Purphoros, Bronze-Blooded.Cast
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Figure of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Purphoros, Bronze-Blooded.Power = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hurloon Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Purphoros, Bronze-Blooded.Power = 7
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Purphoros, Bronze-Blooded.Power = 7
+Bot1.Battlefield.Purphoros, Bronze-Blooded.Keywords = Indestructible
+Bot1.Battlefield.Hurloon Minotaur.Tapped = false

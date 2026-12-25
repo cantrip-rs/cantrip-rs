@@ -1,0 +1,39 @@
+# Purphoros, Bronze-Blooded: "As long as your devotion to red is less than five, Purphoros isn't a creature." On turn 3 the red
+# pips are Purphoros {4}{R} (1), Mons's Goblin Raiders {1}{R} (1), and two Figure of Destiny {R/W} (1 each): devotion four.
+# Purphoros is not a creature (no Power) at four; it becomes one only at five.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Purphoros, Bronze-Blooded
+Mons's Goblin Raiders
+Figure of Destiny
+Figure of Destiny
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Purphoros, Bronze-Blooded.Cast
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Figure of Destiny.Cast
+Bot1.Hand.Figure of Destiny.Cast
+? Bot1.Battlefield.Purphoros, Bronze-Blooded.Power = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Purphoros, Bronze-Blooded.Power = (absent)
