@@ -1,0 +1,42 @@
+# Carapace Forger (2/2, metalcraft: +2/+2 while its controller controls three or more artifacts). Bot1 has Mox Emerald, Mox Pearl
+# and Sol Ring when the Forger is cast on turn 3, so it is 4/4.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Sol Ring
+Carapace Forger
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Carapace Forger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Carapace Forger.Power = 4
+? Bot1.Battlefield.Carapace Forger.Toughness = 4
+
+[Expect]
+Turn = 3
