@@ -1812,9 +1812,13 @@ fn lasting_colors_barring(cx: &Cx, attacker: ObjectId, colors: ColorSet) -> bool
 /// The most creatures that may block `attacker` (CR 509.1b): its own "can't be blocked by more than one creature"
 /// (`Chars::maximum_blockers`), and each limit a static ability of a permanent among `rule_sources` puts on it
 /// (`CardDef::blocker_limits`: Meltstrider's Resolve's on the creature it enchants, which is no ability of the creature and
-/// so outlasts its losing them, CR 113.1a, 613.1f). The restrictions are cumulative: the smallest holds.
+/// so outlasts its losing them, CR 113.1a, 613.1f), and a resolved rule that takes it in
+/// (`LastingRuleKind::CantBeBlockedByMoreThanOne`: Glorfindel, Dauntless Rescuer). The restrictions are cumulative: the smallest holds.
 pub(crate) fn maximum_blockers(cx: &Cx, attacker: ObjectId, rule_sources: &[ObjectId]) -> usize {
     let mut most = cx.chars(attacker).maximum_blockers();
+    if crate::static_rules::lasting_rules_on(cx, cx.cards(), attacker, LastingRuleKind::CantBeBlockedByMoreThanOne).next().is_some() {
+        most = most.min(1);
+    }
     let _others = cx.others_text();
     for &id in rule_sources {
         let limits: Vec<_> = cx.cards().texts(cx.s(), cx.s().obj(id)).flat_map(|card| cx.card(card).blocker_limits.iter().copied()).collect();
