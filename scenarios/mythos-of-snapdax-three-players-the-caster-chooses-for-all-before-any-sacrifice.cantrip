@@ -1,0 +1,58 @@
+# Mythos of Snapdax, three players, {B}{R} spent: Bot1 chooses for Bot2 and then for Bot3 too, and nothing is sacrificed until the last
+# choice. For Bot2 it takes Ornithopter as both the artifact and the creature; for Bot3 Memnite for the one and Phyrexian Walker for
+# the other, so both of Bot3's stay.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Plains
+Plains
+Mythos of Snapdax
+Island x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Memnite
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Mythos of Snapdax.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Mox Pearl)
+Bot1.Choose(Ornithopter)
+Bot1.Choose(Ornithopter)
+? Bot1.Graveyard.Count = 0
+? Bot2.Graveyard.Count = 0
+Bot1.Choose(Memnite)
+Bot1.Choose(Phyrexian Walker)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Mox Pearl; Plains; Plains
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Memnite
+Bot3.Battlefield = Memnite; Phyrexian Walker
