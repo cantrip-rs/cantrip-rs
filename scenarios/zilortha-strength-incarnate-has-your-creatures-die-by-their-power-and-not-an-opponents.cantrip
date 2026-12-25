@@ -1,0 +1,67 @@
+# Zilortha, Strength Incarnate: "Lethal damage dealt to creatures you control is determined by their power rather than
+# their toughness" (CR 704.5g, 120.4a). Bot2's Lightning Bolt deals 3 to the 7/3 Zilortha, who survives, and Shock's 2
+# destroy Bot1's Steel Wall (0/4), for which 1 damage is lethal. Bot2's own Steel Wall survives 2 damage: only the
+# creatures Zilortha's controller controls are so judged.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Steel Wall
+Zilortha, Strength Incarnate
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Steel Wall
+Lightning Bolt
+Shock
+Shock
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zilortha, Strength Incarnate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Zilortha, Strength Incarnate)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Zilortha, Strength Incarnate.Damage = 3
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Steel Wall)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Steel Wall = (absent)
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Steel Wall)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Steel Wall; Black Lotus
+Bot1.Battlefield.Zilortha, Strength Incarnate.Power = 7
+Bot2.Battlefield.Steel Wall.Damage = 2

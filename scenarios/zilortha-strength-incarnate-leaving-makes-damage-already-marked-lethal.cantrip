@@ -1,0 +1,54 @@
+# Zilortha, Strength Incarnate: damage already marked is judged anew as Zilortha leaves (CR 704.5g, 611.3a). Forked Bolt
+# deals 1 to Bot1's Savannah Lions (2/1), for which 2 is lethal while Zilortha is there: they survive. Unsummon returns
+# Zilortha to hand, and the Lions, with 1 damage and toughness 1, are destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Savannah Lions
+Zilortha, Strength Incarnate
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Forked Bolt
+Unsummon
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zilortha, Strength Incarnate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Forked Bolt.Cast
+Bot2.Divide(Savannah Lions: 1; Bot1: 1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+? Bot1.Battlefield.Savannah Lions.Damage = 1
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Zilortha, Strength Incarnate)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Savannah Lions = (absent)
+Bot1.Graveyard = Savannah Lions; Black Lotus
