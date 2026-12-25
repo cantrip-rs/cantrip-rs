@@ -4983,6 +4983,18 @@ pub fn may_return_subject_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<
     Ok(())
 }
 
+/// "That player returns a [quality] they control to its owner's hand" (CR 608.2d): `return_a_permanent_you_control_to_hand` for the
+/// player the trigger is about (`StackItem::subject`), who chooses, not the ability's controller. Sunken Hope prints it of a
+/// creature, Mana Breach, Overburden and Confounding Conundrum of a land, and Blizzard Specter of any permanent.
+/// A `rule` of `select::as_many_as_can(1)` returns nothing for a player with other permanents but none of that quality.
+pub fn that_player_returns_a_permanent_to_hand(g: &mut dyn Game, item: &StackItem, rule: crate::select::Selection) -> Result<(), Suspend> {
+    let Target::Player(player) = item.subject else { return Ok(()) };
+    let permanents = g.permanents_of(player);
+    let chosen = crate::choose::select(g, player, item.object, Purpose::ReturnToHand, permanents, rule)?;
+    g.return_to_hand(&chosen);
+    Ok(())
+}
+
 /// "Return a [quality] you control to its owner's hand" (CR 608.2d): nothing is targeted. As the ability resolves its controller
 /// chooses one permanent they control that `rule` takes ("creature", "blue creature", "enchantment", any permanent), asked
 /// whenever there is one to choose, and nothing happens with none, however the count of `rule` is written (CR 101.3). The chosen
