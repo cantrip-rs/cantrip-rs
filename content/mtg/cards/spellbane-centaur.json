@@ -1,0 +1,8 @@
+{
+  "name": "Spellbane Centaur",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Centaur",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Creatures you control can't be the targets of blue spells or abilities from blue sources."
+}

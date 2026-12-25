@@ -1,0 +1,44 @@
+# Spellbane Centaur: "blue spells or abilities from blue sources", whoever controls them, and "creatures you control" only (CR 101.2,
+# 109.5). Bot1's own Unsummon can't target the Centaur. Bot2's Prodigal Sorcerer, a blue source, can't target it with its ability and
+# can target Bot1. Bot1's Unsummon can target the Sorcerer, a creature Bot2 controls.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Unsummon
+Spellbane Centaur
+Forest x20
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spellbane Centaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Spellbane Centaur)
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+! Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Spellbane Centaur)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+[Expect]
+Bot2.Hand.Prodigal Sorcerer.Colors = Blue
+Bot1.Battlefield.Spellbane Centaur.Damage = 0

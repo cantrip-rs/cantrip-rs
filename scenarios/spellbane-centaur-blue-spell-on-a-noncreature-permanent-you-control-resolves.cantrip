@@ -1,0 +1,41 @@
+# Spellbane Centaur protects creatures you control only (CR 101.2, 601.2c): Bot2's blue Into the Roil targets Bot1's Black Lotus, a noncreature
+# permanent Bot1 controls, and resolves.
+[Bot1 Deck]
+Black Lotus
+Spellbane Centaur
+Forest
+Forest x20
+[Bot2 Deck]
+Island
+Into the Roil
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Spellbane Centaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Into the Roil.Cast(Bot1.Battlefield.Black Lotus)
+[Expect]
+Bot2.Graveyard = Into the Roil

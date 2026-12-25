@@ -1,0 +1,42 @@
+# Spellbane Centaur: "Creatures you control can't be the targets of blue spells or abilities from blue sources." (CR 101.2). Bot2's blue
+# Unsummon has no legal target among Bot1's creatures (the Elves and the Centaur are both protected), so it is never offered. Bot2's red
+# Lightning Bolt, not blue, is a legal target, and kills the Elves: the refusal is paired with that positive control.
+[Bot1 Deck]
+Forest
+Forest
+Llanowar Elves
+Spellbane Centaur
+Forest x20
+[Bot2 Deck]
+Island
+Unsummon
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Spellbane Centaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Llanowar Elves)
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Spellbane Centaur)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+[Expect]
+Bot1.Graveyard = Llanowar Elves
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Spellbane Centaur.Damage = 0
