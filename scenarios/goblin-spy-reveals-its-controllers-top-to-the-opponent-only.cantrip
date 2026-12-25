@@ -1,0 +1,27 @@
+# Goblin Spy {R}: Creature — Goblin Rogue
+#   Play with the top card of your library revealed.
+# Shows: the controller's top card is revealed to the opponent, not hidden from them; the controller still sees it as
+# before. The opponent's own top card stays hidden from the controller (CR 401.5, 701.20a).
+# Setup: Bot1 casts Goblin Spy on turn 1. Bot1's library top is Mountain; Bot2's library top is Island (unrevealed).
+
+[Bot1 Deck]
+Goblin Spy
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Spy.Cast
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+? Bot2.Sees.Bot1.LibraryTop = Mountain
+? Bot1.Sees.Bot1.LibraryTop = Mountain
+? Bot1.Sees.Bot2.LibraryTop = (hidden)
+? Bot2.Sees.Bot2.LibraryTop = (hidden)
