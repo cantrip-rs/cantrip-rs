@@ -1,0 +1,42 @@
+# "Forest" is a word of Arbor Elf's text (CR 612.2). Magical Hack turns it into Island: the Elf can no longer target Bot1's tapped
+# Forest, and untaps the Island Bot2 tapped on its own turn, for the ability takes any player's land of the type.
+
+[Bot1 Deck]
+Forest
+Arbor Elf
+Mox Sapphire
+Magical Hack
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arbor Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Arbor Elf)
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Arbor Elf.Activate(Bot1.Battlefield.Forest)
+? Bot2.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Arbor Elf.Activate(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Forest.Tapped = true
+Bot2.Battlefield.Island.Tapped = false

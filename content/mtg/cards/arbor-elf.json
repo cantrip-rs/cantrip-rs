@@ -1,0 +1,8 @@
+{
+  "name": "Arbor Elf",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Untap target Forest."
+}
