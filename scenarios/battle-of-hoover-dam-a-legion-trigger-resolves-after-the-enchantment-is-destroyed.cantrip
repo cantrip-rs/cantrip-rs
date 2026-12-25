@@ -1,0 +1,52 @@
+# Battle of Hoover Dam with Legion chosen: the enchantment has the ability only while Legion is chosen (CR 607.2f), but once the ability has triggered it is on the stack by itself (CR
+# 113.7a). Bot2 Shocks Bot1's Memnite on turn 2, and with the trigger on the stack destroys the enchantment with Disenchant: Ornithopter still gets two +1/+1
+# counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Ornithopter
+Battle of Hoover Dam
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Shock
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Battle of Hoover Dam.Cast
+Bot1.Name(Legion)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Battle of Hoover Dam)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Battle of Hoover Dam; Memnite; Black Lotus
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
