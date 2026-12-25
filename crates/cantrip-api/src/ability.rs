@@ -1576,7 +1576,7 @@ impl StaticDef {
         StaticDef { everywhere: true, ..self }
     }
 
-    /// It applies to its own object only.
+    /// It applies to its own object only. Where a card prints it, `affects` is never asked: a condition goes in `apply`.
     pub const fn own(self) -> StaticDef {
         StaticDef { own: true, ..self }
     }

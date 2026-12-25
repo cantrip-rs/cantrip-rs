@@ -855,6 +855,11 @@ pub(crate) fn way_timestamp(cx: &mut Cx, way: &Given<GrantedWay>) -> u32 {
 /// 400.7a-b, `ops::carry_effects`), whether or not what gave them is still there. Given as it is cast (`cast`), and to the
 /// spell it would be as it is judged before (`ops::as_cast`). One-shot effects (CR 610.5), so they are as old as the cast, not
 /// as what made them. Whether there were any.
+///
+/// So does each effect of a resolved spell or ability that gives spells of `player`'s an ability (`EffectKind::SpellGain`), which
+/// begins to apply as the spell is put on the stack (CR 611.2f) and so is as old as that too. "The next [such] spell" is this one:
+/// the effect is used up here, and is there again if the cast is taken back (CR 734.1), which takes the whole state back. Two
+/// such effects both apply to it.
 pub(crate) fn give_spell_gains(cx: &mut Cx, player: PlayerId, spell: ObjectId) -> bool {
     let gained: Vec<(ObjectId, PlayerId, AbilityRef)> = static_rules::spell_gainers(cx)
         .flat_map(|t| {
@@ -872,7 +877,27 @@ pub(crate) fn give_spell_gains(cx: &mut Cx, player: PlayerId, spell: ObjectId) -
         let timestamp = cx.st().timestamp();
         give_ability(cx, source, controller, spell, ability, timestamp, words);
     }
-    !gained.is_empty()
+    let lasting: Vec<(ContinuousEffect, LastingSpellGain, AbilityRef, Words)> =
+        cx.s().effects.iter().filter_map(|e| lasting_spell_gain(cx, e, player, spell).map(|(gain, ability, words)| (*e, gain, ability, words))).collect();
+    for &(e, _, ability, words) in &lasting {
+        let timestamp = cx.st().timestamp();
+        give_ability(cx, e.source, e.controller, spell, ability, timestamp, words);
+    }
+    if lasting.iter().any(|(_, gain, ..)| gain.next) {
+        cx.st().effects_retain(|e| !lasting.iter().any(|(used, gain, ..)| gain.next && used == e));
+    }
+    !gained.is_empty() || !lasting.is_empty()
+}
+
+/// What the lasting effect `e` gives `spell`, being cast by `player`, if it gives it anything (`EffectKind::SpellGain`): the
+/// ability, and the words it has, those of the text that made the effect as it resolved (CR 608.2h).
+fn lasting_spell_gain(cx: &Cx, e: &ContinuousEffect, player: PlayerId, spell: ObjectId) -> Option<(LastingSpellGain, AbilityRef, Words)> {
+    let EffectKind::SpellGain { card, index, player: whose, words } = e.kind else { return None };
+    let gain = cx.card(card).lasting_spell_gains[index as usize];
+    let ability = AbilityRef::delayed(card, gain.gain.ability);
+    let asker = Asker::ability(e.source, e.controller, AbilityInstance::new(ability, Acquired::OWN), None);
+    let reads = WithWords { q: cx, source: e.source, words, into: Target::None, value: 0, player: None };
+    (whose == player && (gain.gain.gains)(&reads, &asker, spell, player)).then_some((gain, ability, words))
 }
 
 /// `affected`, a spell being cast or a land played, gains `ability` from `source`, controlled by `controller`, whose text has

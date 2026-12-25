@@ -2461,6 +2461,13 @@ pub enum EffectKind {
     /// only the source. `words` are those of the text that made it as it resolved (CR 612.1, 608.2h): a text-changing effect
     /// on the source afterwards changes the source, not the effect already made ("red or green" stays so).
     SpellAlternative { card: CardId, index: u8, player: PlayerId, words: Words },
+    /// "The next creature spell you cast this turn has cascade", "as you cast spells from your hand this turn, they gain cascade"
+    /// (CR 611.2a, 611.2f, 601.2a): an ability a resolved spell or ability gives spells `player` casts, for as long as it lasts,
+    /// whether or not its source is still on the battlefield. It is the `index`th of the `lasting_spell_gains` of `card`, the card
+    /// whose spell or ability made it, which says which spells, which ability, and whether the first such spell uses it up.
+    /// About the player, so it reaches spells cast later and outlives its `affected` object, which is only the source. `words`
+    /// are those of the text that made it as it resolved (CR 612.1, 608.2h).
+    SpellGain { card: CardId, index: u8, player: PlayerId, words: Words },
     /// "Until end of turn, you may cast creature spells from your graveyard" (CR 611.2a, 601.3, 604): a way of casting cards that a
     /// resolved spell or ability gave `player` for as long as it lasts, whether or not its source is still on the battlefield. It
     /// is the `index`th of the `lasting_ways` of `card`, the card whose spell or ability made it, which says which cards it
@@ -2555,6 +2562,7 @@ impl EffectKind {
                 | EffectKind::NoLegendRule(_)
                 | EffectKind::SpellCostChange { .. }
                 | EffectKind::SpellAlternative { .. }
+                | EffectKind::SpellGain { .. }
                 | EffectKind::LastingWay { .. }
                 | EffectKind::LastingRule { .. }
                 | EffectKind::BlockersInstead { .. }
