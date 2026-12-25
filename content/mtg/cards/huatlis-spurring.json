@@ -1,0 +1,6 @@
+{
+  "name": "Huatli's Spurring",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +2/+0 until end of turn. If you control a Huatli planeswalker, that creature gets +4/+0 until end of turn instead."
+}

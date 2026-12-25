@@ -1,0 +1,32 @@
+# Huatli's Spurring {R} with no Huatli planeswalker in play: refused with only a Plains, then paid with a Mountain it gives the 1/1
+# Memnite +2/+0 until end of turn (CR 611.2a). On turn 4 the Memnite is 1/1 again.
+
+[Bot1 Deck]
+Memnite
+Plains
+Huatli's Spurring
+Mountain
+Plains x24
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Huatli's Spurring.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Huatli's Spurring.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Huatli's Spurring
