@@ -1,0 +1,43 @@
+# Magus of the Future {2}{U}{U}{U}: Creature — Human Wizard 2/3. Play with the top card of your library revealed. You may play lands
+# and cast spells from the top of your library. Shows: a land from the top counts as the land play for the turn (CR 305.2, the
+# ruling): after Bot1 plays the Island from hand on turn 3, the Island on top cannot be played (refused).
+
+[Bot1 Deck]
+Magus of the Future
+Black Lotus
+Black Lotus
+Forest
+Forest
+Island
+Island
+Forest
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Magus of the Future.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Sees.Bot1.LibraryTop = Island
+! Bot1.Library.Island.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Magus of the Future.Power = 2
+Bot1.LandsPlayed = 1
+Bot1.Library.Top = Island

@@ -1,0 +1,40 @@
+# Magus of the Future {2}{U}{U}{U}: Creature — Human Wizard 2/3. Play with the top card of your library revealed. You may play lands
+# and cast spells from the top of your library. Shows: the cast keeps its timing and its cost (the rulings; CR 307.1, 601.2f). Elvish
+# Mystic is on top. On turn 1 only an Island is untapped, which can't pay {G}, so the cast can't be finished. On turn 2, Bot2's turn,
+# Magus gives no flash, so it is refused (CR 302.1).
+
+[Bot1 Deck]
+Magus of the Future
+Black Lotus
+Black Lotus
+Island
+Island
+Island
+Island
+Elvish Mystic
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Magus of the Future.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+? Bot1.Sees.Bot1.LibraryTop = Elvish Mystic
+! Bot1.Library.Elvish Mystic.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Library.Elvish Mystic.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Magus of the Future.Power = 2
+Bot1.Library.Top = Elvish Mystic

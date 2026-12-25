@@ -1,0 +1,50 @@
+# Magus of the Future {2}{U}{U}{U}: Creature — Human Wizard 2/3. Play with the top card of your library revealed. You may play lands
+# and cast spells from the top of your library. Shows: Bot1 plays the Island from the top as its land play (CR 305.1), then on
+# turn 3 casts the Elvish Mystic from the top for {G} after drawing the Forest (CR 601.3), paying the full cost.
+# Turn 1: two Black Lotus (6 mana) pay the 5 of Magus.
+
+[Bot1 Deck]
+Magus of the Future
+Black Lotus
+Black Lotus
+Forest
+Forest
+Island
+Island
+Island
+Forest
+Elvish Mystic
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Magus of the Future.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Sees.Bot1.LibraryTop = Island
+? Bot2.Sees.Bot1.LibraryTop = Island
+Bot1.Library.Island.Play
+? Bot1.Sees.Bot1.LibraryTop = Forest
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Sees.Bot1.LibraryTop = Elvish Mystic
+Bot1.Battlefield.Forest.Activate
+Bot1.Library.Elvish Mystic.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Magus of the Future.Power = 2
+Bot1.Battlefield.Elvish Mystic.Power = 1

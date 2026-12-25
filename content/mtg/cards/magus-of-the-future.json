@@ -1,0 +1,8 @@
+{
+  "name": "Magus of the Future",
+  "manaCost": "{2}{U}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Play with the top card of your library revealed.\nYou may play lands and cast spells from the top of your library."
+}
