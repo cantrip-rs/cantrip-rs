@@ -1,0 +1,56 @@
+# Lucky Clover: Stomp, an Adventure instant, is copied, and Bot1 aims the copy at itself. Lightning Bolt is no Adventure, and
+# Bonecrusher Giant cast from exile is a creature spell: neither is copied. Bot1 goes to 18, Bot2 to 15.
+
+[Bot1 Deck]
+Black Lotus
+Lucky Clover
+Mox Ruby
+Bonecrusher Giant
+Mox Ruby
+Lightning Bolt
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lucky Clover.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonecrusher Giant.Cast(Bot2; Ability: Stomp)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Exile.Bonecrusher Giant.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 15
+Bot1.Battlefield.Bonecrusher Giant.Token = (absent)
