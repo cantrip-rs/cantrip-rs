@@ -1,0 +1,43 @@
+# Angelic Shield: "target creature" includes a creature its controller controls. On turn 3 Bot1 sacrifices the Shield to return its
+# own Ornithopter to hand (0/2 again as soon as the Shield is sacrificed for the cost), so the Ornithopter leaves the battlefield and the Shield is in the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Angelic Shield
+Ornithopter
+Island x21
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Angelic Shield.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Angelic Shield.Activate(Bot1.Battlefield.Ornithopter)
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Angelic Shield
+Bot1.Battlefield = Mox Pearl; Mox Sapphire
+LeftBattlefield = Angelic Shield; Ornithopter
+Bot1.Hand = Island; Island; Island; Island; Ornithopter

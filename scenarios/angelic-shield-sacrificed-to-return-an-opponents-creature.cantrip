@@ -1,0 +1,45 @@
+# Angelic Shield: "Sacrifice this enchantment: Return target creature to its owner's hand." On turn 3 Bot1 sacrifices the Shield
+# (cost, no mana) to return Bot2's Ornithopter. The Shield is in Bot1's graveyard, and the Ornithopter leaves Bot2's battlefield
+# without going to the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Angelic Shield
+Ornithopter
+Island x21
+
+[Bot2 Deck]
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Angelic Shield.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Angelic Shield.Activate(Bot2.Battlefield.Ornithopter)
+? Bot1.Graveyard = Angelic Shield
+? Stack.Count = 1
+? Bot2.Battlefield = Ornithopter
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Angelic Shield
+Bot1.Battlefield = Mox Pearl; Mox Sapphire
+Bot2.Battlefield.Count = 0
+Bot2.Hand.Count = 8
+Bot2.Graveyard.Count = 0
