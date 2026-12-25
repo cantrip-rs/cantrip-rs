@@ -1,0 +1,29 @@
+# "This turn" (CR 702.69a): the Black Lotus sacrificed on turn 1 doesn't count on turn 3, when nothing has died. Gravestorm triggers and makes
+# no copy, and the spell investigates once.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Follow the Bodies
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Follow the Bodies.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack = Follow the Bodies
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Clue Token; Island; Sol Ring
