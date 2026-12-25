@@ -1,0 +1,39 @@
+# Mystic Barrier with two players: the nearest opponent to the left and to the right is the one opponent (the ruling), so Bot2 attacks Bot1 after left
+# on turn 2 and after right on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mystic Barrier
+Plains x20
+
+[Bot2 Deck]
+Raging Goblin
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mystic Barrier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(left)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Attack(Raging Goblin > Bot1)
+[T3 Bot1.Upkeep]
+Bot1.Name(right)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
