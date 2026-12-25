@@ -1,0 +1,60 @@
+# Wild Defiance: "Whenever a creature you control becomes the target of an instant or sorcery spell, that creature gets +3/+3 until end
+# of turn." Confidence from Strength is a sorcery ({2}{G}: target creature gets +4/+4 and gains trample until end of turn). Grizzly
+# Bears is cast on turn 3; Wild Defiance on turn 5 (enchantment). On turn 7 Confidence from Strength targets Grizzly Bears: the
+# targeting triggers Wild Defiance, which resolves first, then Confidence resolves: Bears is 2/2 + 3/3 + 4/4 = 9/9 (CR 115.1, 603.2c).
+# On turn 9 both effects have ended and Bears is 2/2 again.
+
+[Bot1 Deck]
+Forest
+Forest
+Wild Defiance
+Grizzly Bears
+Confidence from Strength
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Wild Defiance.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wild Defiance.Types = Enchantment
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Confidence from Strength.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 9
+? Bot1.Battlefield.Grizzly Bears.Toughness = 9
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Wild Defiance.Types = Enchantment
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
