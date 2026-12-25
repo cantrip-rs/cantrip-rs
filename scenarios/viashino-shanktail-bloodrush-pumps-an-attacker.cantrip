@@ -1,0 +1,50 @@
+# Viashino Shanktail's bloodrush, {2}{R} (CR 207.2c, 602.1a): Bot1 attacks with Memnite (1/1), pays {2}{R} from Mountain, Mox Ruby
+# and Forest, and discards the card to give Memnite +3/+1 and first strike. Memnite is a 4/2 first striker, so Bot2 takes 4 and is
+# at 16. Ornithopter, at home and not attacking, may not be the target (CR 115.1). On turn 4 it is a 1/1 again (CR 611.2a).
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Mox Ruby
+Mountain
+Viashino Shanktail
+Mountain
+Mountain
+Forest
+Mountain x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Viashino Shanktail.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Viashino Shanktail.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Graveyard = Viashino Shanktail
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 16
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
