@@ -1,0 +1,66 @@
+# Treefolk Mystic (2/4): "Whenever this creature blocks or becomes blocked by a creature, destroy all Auras attached to that
+# creature." Bot2's Memnite (1/1) wears Holy Strength (+1/+2) and attacks on turn 4; Treefolk Mystic blocks, the Aura is
+# destroyed, and the Memnite (now 1/1) dies to the Mystic's 2 damage.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Ruby
+Mox Jet
+Treefolk Mystic
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Memnite
+Holy Strength
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Treefolk Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Treefolk Mystic > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Forest; Mox Jet; Mox Pearl; Mox Ruby; Treefolk Mystic
+Bot2.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot2.Graveyard = Memnite; Holy Strength
