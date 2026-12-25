@@ -1,0 +1,40 @@
+# Audacious Reshapers: one card revealed, and it is an artifact (Mox Pearl). The Reshapers puts Mox Pearl onto the battlefield
+# untapped and deals 1 damage to its controller (life 20 to 19). Island is drawn on turn 3 and is not revealed; the reveal
+# starts at Mox Pearl.
+
+[Bot1 Deck]
+Audacious Reshapers
+Mox Ruby
+Mox Jet
+Mountain
+Forest
+Island
+Island
+Island
+Mox Pearl
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Audacious Reshapers.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Audacious Reshapers.Activate
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Life = 19

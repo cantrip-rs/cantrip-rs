@@ -1,0 +1,48 @@
+# Audacious Reshapers: "{T}, Sacrifice an artifact: Reveal cards from the top of your library until you reveal an artifact
+# card. Put that card onto the battlefield and the rest on the bottom ... This creature deals damage to you equal to the number
+# of cards revealed." Cast on turn 1 with Mountain and two Moxen. On turn 3 the Reshapers sacrifices Mox Jet; Forest and then
+# Mox Sapphire are revealed, so Mox Sapphire enters untapped and Bot1 takes 2 damage (life 20 to 18). Island was drawn on turn
+# 3, before the reveal.
+
+[Bot1 Deck]
+Audacious Reshapers
+Mox Ruby
+Mox Jet
+Mountain
+Forest
+Island
+Island
+Island
+Forest
+Mox Sapphire
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Audacious Reshapers.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Audacious Reshapers.Activate
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Mox Jet = (absent)
+Bot1.Battlefield.Audacious Reshapers.Tapped = true
+Bot1.Graveyard = Mox Jet
+Bot1.Life = 18
+Bot1.Library.Count = 13
+Bot1.Library.Top = Island
