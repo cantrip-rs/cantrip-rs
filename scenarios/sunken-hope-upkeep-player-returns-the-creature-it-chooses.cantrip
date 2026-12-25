@@ -1,0 +1,51 @@
+# Sunken Hope (CR 603.2, 608.2d): at Bot2's upkeep Bot2 chooses which creature it controls returns to its owner's hand, not Bot1
+# (the controller). Bot2 has Ornithopter and Memnite, and a noncreature artifact, Mox Pearl; the artifact is refused as the
+# choice, so Bot2 returns Memnite and keeps Ornithopter.
+
+[Bot1 Deck]
+Sunken Hope
+Black Lotus
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sunken Hope.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Mox Pearl)
+Bot2.Choose(Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Ornithopter; Mox Pearl
+Bot2.Hand.Memnite.Power = 1

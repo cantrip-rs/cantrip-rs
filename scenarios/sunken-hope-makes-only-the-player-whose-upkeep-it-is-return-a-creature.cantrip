@@ -1,0 +1,36 @@
+# Sunken Hope: "At the beginning of each player's upkeep, that player returns a creature they control". On turn 2 it is Bot2's
+# upkeep: Bot2 has no creature, and Bot1's Ornithopter stays. On turn 3 it is Bot1's own upkeep and Bot1 returns the Ornithopter
+# to its hand.
+
+[Bot1 Deck]
+Mox Sapphire x5
+Sunken Hope
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Battlefield.Mox Sapphire#5.Activate
+Bot1.Hand.Sunken Hope.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Hand.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Mox Sapphire; Mox Sapphire; Mox Sapphire; Sunken Hope
+Bot1.Hand = Ornithopter; Island
