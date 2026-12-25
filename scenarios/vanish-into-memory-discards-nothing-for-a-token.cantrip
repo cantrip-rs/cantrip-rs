@@ -1,0 +1,34 @@
+# Vanish into Memory on a Goblin token: Bot1 draws one card for its power. The token has ceased to exist (CR 111.7)
+# and does not return, so nothing is discarded (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Dragon Fodder
+Vanish into Memory
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vanish into Memory.Cast(Bot1.Battlefield.Goblin Token#1)
+[T1 Bot1.Main2]
+? Bot1.Hand.Count = 3
+[T3 Bot1.Main1]
+
+[Expect]
+Exile =
+Bot1.Battlefield = Gleemox; Goblin Token
+Bot1.Hand.Count = 4

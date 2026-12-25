@@ -1,0 +1,47 @@
+# Vanish into Memory on Grizzly Bears that Giant Growth has made 5/5: Bot1 draws five cards, the power it had as it
+# left. At the beginning of Bot1's next upkeep it returns as a new 2/2 (CR 400.7), so two cards are discarded, not
+# five (the rulings).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Grizzly Bears
+Giant Growth
+Vanish into Memory
+Swamp
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Giant Growth.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vanish into Memory.Cast(Grizzly Bears)
+[T1 Bot1.Main2]
+? Bot1.Hand.Count = 6
+? Exile = Grizzly Bears
+[T2 Bot2.Main1]
+? Exile = Grizzly Bears
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp; Plains)
+[T3 Bot1.Main1]
+
+[Expect]
+Exile =
+Bot1.Battlefield = Gleemox; Grizzly Bears
+Bot1.Hand.Count = 5

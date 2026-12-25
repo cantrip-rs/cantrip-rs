@@ -1,0 +1,41 @@
+# Vanish into Memory on a crewed Smuggler's Copter: Bot1 draws three cards for its power. It returns as an artifact
+# that is no creature, which has no toughness, so nothing is discarded (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Memnite
+Smuggler's Copter
+Vanish into Memory
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vanish into Memory.Cast(Smuggler's Copter)
+[T1 Bot1.Main2]
+? Bot1.Hand.Count = 4
+? Exile = Smuggler's Copter
+[T3 Bot1.Main1]
+
+[Expect]
+Exile =
+Bot1.Battlefield = Gleemox; Memnite; Smuggler's Copter
+Bot1.Hand.Count = 5
