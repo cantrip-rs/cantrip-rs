@@ -1,0 +1,38 @@
+# Galvanic Blast (R: 2 damage; metalcraft, 4 instead). Bot1 controls three artifacts (Mox Ruby, Mox Pearl, Sol Ring) on turn 1 and
+# Blasts Bot2 for 4 with the Ruby's mana; Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Sol Ring
+Galvanic Blast
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Blast.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Turn = 1
+Bot2.Life = 16

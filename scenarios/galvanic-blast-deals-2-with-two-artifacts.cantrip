@@ -1,0 +1,33 @@
+# Galvanic Blast without metalcraft: Bot1 controls two artifacts (Mox Ruby, Sol Ring), so the Blast deals 2 and Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Sol Ring
+Galvanic Blast
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Blast.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Turn = 1
+Bot2.Life = 18
