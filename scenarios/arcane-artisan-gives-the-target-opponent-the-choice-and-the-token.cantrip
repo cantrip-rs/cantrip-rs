@@ -1,0 +1,48 @@
+# Arcane Artisan: "Target player draws a card, then exiles a card from their hand. If a creature card is exiled this way, that
+# player creates a token". Bot1 targets Bot2, who draws, exiles Memnite and gets the token. When the Artisan dies on turn 4 that
+# token is exiled at the next end step too, though Bot2 controls it, while Bot2's Ornithopter card stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Arcane Artisan
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Artisan.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot2.Hand.Count = 7
+Bot1.Battlefield.Arcane Artisan.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+? Bot2.Hand.Count = 7
+? Bot2.Battlefield = Memnite; Ornithopter
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Arcane Artisan)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield = Mountain; Ornithopter
+Exile = Memnite

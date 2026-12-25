@@ -1,0 +1,50 @@
+# Arcane Artisan: Bot2 Bolts it in response to its ability on turn 3. The leaves ability resolves first, then the first ability
+# creates a Memnite token; it was created with the Artisan all the same, so it is exiled at the next end step (2018-06-08 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Arcane Artisan
+Memnite
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Artisan.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Arcane Artisan.Activate(Bot1)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Arcane Artisan)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Memnite; Mox Pearl; Mox Ruby; Mox Sapphire
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Sapphire
+Exile = Memnite
