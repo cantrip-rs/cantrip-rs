@@ -8,10 +8,11 @@ fn copy_once(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     copy::copy_target_spell(g, item)
 }
 
-/// "... Copy target instant or sorcery spell twice ..." (CR 707.10): two copies, each with its own new targets.
+/// "... Copy target instant or sorcery spell twice ..." (CR 707.10): two copies, one instruction, each with its own new targets.
 fn copy_twice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    copy::copy_target_spell(g, item)?;
-    copy::copy_target_spell(g, item)
+    let Some(spell) = targets::object(g, item, 0) else { return Ok(()) };
+    g.copy_spell_times(spell, item.controller, true, 2)?;
+    Ok(())
 }
 
 pub static CARD: CardDef = CardDef {

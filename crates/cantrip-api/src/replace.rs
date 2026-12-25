@@ -207,6 +207,19 @@ pub struct MillInstruction {
     pub count: u32,
 }
 
+/// An instruction to copy a spell (CR 707.10), as its copies are about to be put onto the stack: "if you would copy a spell one
+/// or more times, instead copy it that many times plus an additional time" (Twinning Staff) changes `count` (CR 614.1a). It
+/// is how many copies the instruction would make, so a copy that can't be made ("the copy targets that creature", which it
+/// couldn't target) isn't counted, and one that would make none is no such event. Copying a card or an ability is not one.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SpellCopies {
+    /// The player copying the spell, who controls the copies.
+    pub copier: PlayerId,
+    /// The spell being copied, on the stack or as it last was there.
+    pub spell: ObjectId,
+    pub count: u32,
+}
+
 /// A permanent about to connive (CR 701.50): "if a creature you control would connive, instead you draw a card, then that
 /// creature connives" (Leader, Super-Genius), what the effect does besides being its `ReplacementThen`. The creature is
 /// its last known information if it has left the battlefield (CR 701.50b); `count` is the N of connive N.
@@ -458,6 +471,7 @@ pub enum Proposal {
     Explore(Explore),
     Proliferate(Proliferate),
     Mill(MillInstruction),
+    SpellCopies(SpellCopies),
     Damage(DamageEvent),
     TokenCreation(TokenCreation),
     LifeChange(LifeChange),
@@ -482,6 +496,8 @@ pub enum ReplacementKind {
     Proliferate,
     /// An instruction to mill cards (CR 701.17a): `Proposal::Mill`.
     Mill,
+    /// An instruction to copy a spell (CR 707.10): `Proposal::SpellCopies`.
+    SpellCopies,
     Damage,
     TokenCreation,
     LifeChange,
@@ -536,6 +552,7 @@ impl ReplacementKind {
             ReplacementKind::DrawInstruction | ReplacementKind::Draw | ReplacementKind::Connive | ReplacementKind::Explore | ReplacementKind::Proliferate => Some(MoreDone::AsItApplies),
             ReplacementKind::Counters | ReplacementKind::Mill | ReplacementKind::TokenCreation
             | ReplacementKind::ManaProduction | ReplacementKind::Untap | ReplacementKind::Tap | ReplacementKind::CombatDamageAssignment => None,
+            ReplacementKind::SpellCopies => None,
         }
     }
 }
@@ -551,6 +568,7 @@ impl Proposal {
             Proposal::Explore(_) => ReplacementKind::Explore,
             Proposal::Proliferate(_) => ReplacementKind::Proliferate,
             Proposal::Mill(_) => ReplacementKind::Mill,
+            Proposal::SpellCopies(_) => ReplacementKind::SpellCopies,
             Proposal::Damage(_) => ReplacementKind::Damage,
             Proposal::TokenCreation(_) => ReplacementKind::TokenCreation,
             Proposal::LifeChange(_) => ReplacementKind::LifeChange,

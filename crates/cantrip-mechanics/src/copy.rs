@@ -527,9 +527,8 @@ pub fn may_copy_the_cast_spell(g: &mut dyn Game, item: &StackItem) -> Result<(),
 /// copy of the spell, not cast, with its own choice of new targets, and none is made when `times` is zero. Summon: G.F. Cerberus's
 /// chapter III (twice) and Thousand-Year Storm (once for each other instant and sorcery cast before it) print it.
 pub fn copy_the_cast_spell_times(g: &mut dyn Game, item: &StackItem, times: u32) -> Result<(), Suspend> {
-    for _ in 0..times {
-        copy_the_cast_spell(g, item)?;
-    }
+    let spell = item.subject.object().expect("the cast spell");
+    g.copy_spell_times(spell, item.controller, true, times)?;
     Ok(())
 }
 
@@ -557,6 +556,28 @@ pub fn copy_target_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
     g.copy_spell(spell, item.controller, true)?;
     Ok(())
+}
+
+/// "Copy that spell [or ability] for each other [creature you control] it could target. Each copy targets a different one of those"
+/// (CR 707.10, 115.1, 601.2c): of what `original`, a spell or an ability, could target and doesn't, each that `counts`. The
+/// resolving object's controller controls every copy and says which comes when, so the last one put onto the stack resolves first
+/// and the original after them all (the rulings). Radiant Performer, Radiate and Zada, Hedron Grinder print it.
+pub fn copy_for_each_other_it_could_target(
+    g: &mut dyn Game,
+    item: &StackItem,
+    original: Target,
+    counts: impl Fn(&dyn Query, Target) -> bool,
+) -> Result<(), Suspend> {
+    let mut others = g.things_it_could_target(original);
+    others.retain(|&t| counts(&*g, t));
+    let mut ordered = Vec::new();
+    while let Some(next) =
+        crate::choose::one_target(g, item.controller, item.object, others.clone(), "target of the next copy, the last one resolving first")?
+    {
+        others.retain(|&t| t != next);
+        ordered.push(next);
+    }
+    g.copy_targeting_each(original, item.controller, &ordered)
 }
 
 /// "Copy that spell", of the spell a triggered ability is about. The text gives no new targets, so the copy keeps the spell's

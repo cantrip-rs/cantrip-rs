@@ -20,9 +20,7 @@ fn cast_this_spell(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fir
 /// Copies the spell once for each spell cast before it, each copy offered new targets (CR 707.10, 707.10c). A copy of a
 /// permanent spell becomes a token as it resolves (CR 707.10f).
 fn copy_per_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    for _ in 0..item.data[0] {
-        g.copy_spell(item.object, item.controller, true)?;
-    }
+    g.copy_spell_times(item.object, item.controller, true, item.data[0])?;
     Ok(())
 }
 

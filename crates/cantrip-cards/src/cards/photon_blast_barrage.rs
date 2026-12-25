@@ -8,9 +8,7 @@ use cantrip_oracle as oracle;
 /// so this trigger does not trigger for them (CR 707.10), and each has the same X (CR 107.3, 707.2).
 fn copy_x_times(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let x = g.obj(item.object).x;
-    for _ in 0..x {
-        g.copy_spell(item.object, item.controller, true)?;
-    }
+    g.copy_spell_times(item.object, item.controller, true, x)?;
     Ok(())
 }
 

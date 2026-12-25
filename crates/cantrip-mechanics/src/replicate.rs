@@ -25,9 +25,7 @@ fn replicated(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
 
 /// Copies the spell once for each time the replicate cost was paid, each copy offered new targets (CR 707.10c).
 fn copy_per_payment(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    for _ in 0..item.data[0] {
-        g.copy_spell(item.object, item.controller, true)?;
-    }
+    g.copy_spell_times(item.object, item.controller, true, item.data[0])?;
     Ok(())
 }
 
@@ -52,8 +50,6 @@ pub const fn granted_for_its_mana_cost(text: &'static str) -> AbilityDef {
 /// copies" (CR 702.56b, 707.10c): a copy of a permanent spell becomes a token as it resolves (CR 707.10f). The times are
 /// this instance's own (CR 702.56b), which the core gives the trigger as it fires (`Event::PaidRepeatedly`).
 fn copy_per_granted_payment(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    for _ in 0..item.data[0] {
-        g.copy_spell(item.object, item.controller, true)?;
-    }
+    g.copy_spell_times(item.object, item.controller, true, item.data[0])?;
     Ok(())
 }

@@ -12,9 +12,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = targets::object(g, item, 0) else { return Ok(()) };
     let you = item.controller;
     let copied = copy::each_may_copy_the_spell(g, item.object, spell, |g, p| g.state().opponents(you).any(|o| o == p))?;
-    for _ in 0..=copied {
-        g.copy_spell(spell, you, true)?;
-    }
+    g.copy_spell_times(spell, you, true, 1 + copied)?;
     Ok(())
 }
 
