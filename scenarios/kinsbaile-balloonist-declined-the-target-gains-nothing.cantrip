@@ -1,0 +1,41 @@
+# Bot1 targets Memnite with Kinsbaile Balloonist's trigger and declines as it resolves (CR 608.2d): Memnite gains no flying, and Bot2's
+# Phyrexian Walker blocks it. It can't block the flying Balloonist, whose 2 damage is dealt to Bot2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Plains
+Kinsbaile Balloonist
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Kinsbaile Balloonist.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kinsbaile Balloonist > Bot2; Memnite > Bot2)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot1.Decline
+! Bot2.Block(Phyrexian Walker > Kinsbaile Balloonist)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 18
