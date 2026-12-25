@@ -1,0 +1,53 @@
+# Curator Beastie ({4}{G}{G}) manifests dread as it enters: the face-down creature is colorless and enters with two +1/+1 counters.
+# So does Memnite, but not the green Llanowar Elves, nor Bot2's Ornithopter.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Curator Beastie
+Memnite
+Llanowar Elves
+Island
+Shock
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Curator Beastie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Shock | Lightning Bolt)
+? Bot1.Battlefield..FaceDownName = Shock
+? Bot1.Battlefield..Power = 4
+? Bot1.Battlefield..Counters.PlusOnePlusOne = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Curator Beastie.Keywords = Reach
+Bot1.Battlefield.Curator Beastie.Power = 6
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard.Count = 3
