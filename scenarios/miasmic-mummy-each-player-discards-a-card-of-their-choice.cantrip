@@ -1,0 +1,44 @@
+# Miasmic Mummy, three players: "each player" is Bot1, its controller, and both others. Each chooses which card of their own to
+# discard (CR 701.9b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Miasmic Mummy
+Shock
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Forest
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Miasmic Mummy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Shock)
+Bot2.Choose(Memnite)
+Bot3.Choose(Ornithopter)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Shock
+Bot2.Graveyard = Memnite
+Bot3.Graveyard = Ornithopter
+Bot1.Hand = Swamp; Swamp; Swamp; Swamp

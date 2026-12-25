@@ -1,0 +1,8 @@
+{
+  "name": "Miasmic Mummy",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Jackal",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, each player discards a card."
+}
