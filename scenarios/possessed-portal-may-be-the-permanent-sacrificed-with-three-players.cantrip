@@ -1,0 +1,53 @@
+# Possessed Portal, three players: at Bot1's end step every player answers. Bot1 sacrifices the Portal itself; Bot2 and Bot3 each discard a
+# card. With the Portal gone Bot2 draws on turn 2, and no end step asks for anything.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Possessed Portal
+Island x20
+
+[Bot2 Deck]
+Shock
+Island x20
+
+[Bot3 Deck]
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Possessed Portal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Sacrifice a permanent)
+Bot1.Choose(Possessed Portal)
+Bot2.Choose(Shock)
+Bot3.Choose(Shatter)
+? Bot1.Battlefield = Mox Pearl; Mox Sapphire
+? Bot2.Graveyard = Shock
+? Bot3.Graveyard = Shatter
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 7
+[T2 Bot2.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 6
