@@ -1,0 +1,6 @@
+{
+  "name": "Skyscribing",
+  "manaCost": "{X}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Each player draws X cards.\nForecast — {2}{U}, Reveal this card from your hand: Each player draws a card. (Activate only during your upkeep and only once each turn.)"
+}

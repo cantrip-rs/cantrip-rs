@@ -1,0 +1,42 @@
+# Forecast, {2}{U}, in Bot1's upkeep of turn 4: every one of three players draws one card, and Skyscribing is still in
+# Bot1's hand, where both opponents see it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Skyscribing
+Island x3
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T4 Bot1.Upkeep]
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skyscribing.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Step = Upkeep
+? Bot1.Hand.Count = 6
+? Bot2.Hand.Count = 8
+? Bot3.Hand.Count = 8
+? Bot2.Sees.Bot1.Hand = Skyscribing
+? Bot3.Sees.Bot1.Hand = Skyscribing
+
+[Expect]
+Bot1.Graveyard =

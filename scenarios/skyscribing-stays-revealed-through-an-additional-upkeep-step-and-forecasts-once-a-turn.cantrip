@@ -1,0 +1,58 @@
+# CR 702.57b with The Ninth Doctor, which untaps on turn 3 and gives Bot1 an additional upkeep step (CR 500.9):
+# Skyscribing's forecast is activated in the first upkeep step. In the second the card is still revealed, since no step
+# but an upkeep step has begun, and with {U}{U}{U} in the pool the forecast is refused: once each turn, not once each
+# upkeep. The draw step ends the reveal.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Black Lotus
+The Ninth Doctor
+Skyscribing
+Island
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Ninth Doctor.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(The Ninth Doctor > Bot2)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skyscribing.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Step = Upkeep
+? Bot2.Hand.Count = 8
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Step = Upkeep
+? Bot2.Sees.Bot1.Hand = Skyscribing
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}{U}
+! Bot1.Hand.Skyscribing.Activate
+Bot1.Pass
+Bot2.Pass
+? Step = Draw
+? Bot2.Sees.Bot1.Hand =
+
+[Expect]
+Bot2.Hand.Count = 8
