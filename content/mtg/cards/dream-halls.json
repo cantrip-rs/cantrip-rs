@@ -1,0 +1,6 @@
+{
+  "name": "Dream Halls",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell."
+}
