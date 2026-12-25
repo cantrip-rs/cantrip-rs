@@ -1,0 +1,44 @@
+# Animal Magnetism reveals five cards. Bot2 may choose only a creature card among them, not Lightning Bolt and not the
+# sixth card, Serra Angel; it chooses Dryad Arbor, a land creature card, which enters under Bot1's control, and the
+# other four go to the graveyard. Five mana without green can't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Emerald
+Animal Magnetism
+Island x3
+Lightning Bolt
+Craw Wurm
+Dryad Arbor
+Counterspell
+Hill Giant
+Serra Angel
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mana Crypt.Activate
+! Bot1.Hand.Animal Magnetism.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Animal Magnetism.Cast
+Bot1.Pass
+? Bot1.Mana = {R}
+Bot2.Pass
+? Bot1.Revealed = Lightning Bolt; Craw Wurm; Dryad Arbor; Counterspell; Hill Giant
+! Bot2.Choose(Bot1.Library.Lightning Bolt)
+! Bot2.Choose(Bot1.Library.Craw Wurm; Bot1.Library.Hill Giant)
+Bot2.Choose(Bot1.Library.Dryad Arbor)
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor.Tapped = false
+Stack.Count = 0
+Bot1.Battlefield = Mana Crypt; Mox Emerald; Dryad Arbor
+Bot1.Graveyard = Animal Magnetism; Hill Giant; Counterspell; Craw Wurm; Lightning Bolt; Black Lotus
+Bot1.Library = Serra Angel
+Bot1.Hand = Island; Island; Island
