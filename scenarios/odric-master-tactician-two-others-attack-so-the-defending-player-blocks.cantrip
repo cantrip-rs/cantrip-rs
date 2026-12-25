@@ -1,0 +1,51 @@
+# Odric, Master Tactician with only two other creatures attacking: "Odric and at least three other creatures attack" is not met, so the
+# trigger does nothing and Bot2 declares the blocks itself. Bot2's Hipparion blocks one Memnite; Odric (3) and the other Memnite (1) are
+# unblocked, so Bot2 goes 20 to 16.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Odric, Master Tactician
+Memnite
+Memnite
+Island x14
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Hipparion
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Odric, Master Tactician.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hipparion.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Odric, Master Tactician; Memnite; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Hipparion > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
