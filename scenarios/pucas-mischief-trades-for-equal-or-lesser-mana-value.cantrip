@@ -1,0 +1,58 @@
+# Puca's Mischief: "At the beginning of your upkeep, you may exchange control of target nonland permanent you control and target nonland
+# permanent an opponent controls with equal or lesser mana value." Bot2 has no nonland permanent of mana value 0, so a Gleemox (0) can't be
+# the first target. With the Sol Ring (1) chosen, the Grizzly Bears (2) and the Forest are refused, and Bot1 takes the Elves (1).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Sol Ring
+Puca's Mischief
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Llanowar Elves
+Grizzly Bears
+Sol Ring
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+[T1 Bot1.Main1]
+Bot1.Hand.Puca's Mischief.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Target(Bot1.Battlefield.Gleemox)
+Bot1.Target(Bot1.Battlefield.Sol Ring)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Puca's Mischief; Llanowar Elves
+Bot2.Battlefield = Forest; Grizzly Bears; Sol Ring; Sol Ring

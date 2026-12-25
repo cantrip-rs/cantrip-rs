@@ -1,0 +1,6 @@
+{
+  "name": "Puca's Mischief",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, you may exchange control of target nonland permanent you control and target nonland permanent an opponent controls with equal or lesser mana value."
+}
