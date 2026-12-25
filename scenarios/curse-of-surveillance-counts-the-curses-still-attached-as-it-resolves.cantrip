@@ -1,0 +1,57 @@
+# Curse of Surveillance (CR 608.2h, 113.7a): the Curses are counted as the ability resolves. Bot1 has it and Curse of Bounty on Bot2. In
+# Bot2's upkeep on turn 5, with the ability on the stack, Bot2 destroys Curse of Surveillance with Disenchant: only Curse of Bounty is
+# still attached to Bot2, so Bot1 and Bot3 each draw one, not two. Bot1 had one card from turn 4 and Bot3 seven.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Curse of Surveillance
+Curse of Bounty
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Disenchant
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Surveillance.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Curse of Bounty.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Upkeep]
+Bot1.Target()
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T5 Bot2.Upkeep]
+Bot1.Target(Bot1; Bot3)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Curse of Surveillance)
+[T5 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot3.Hand.Count = 8
+Bot1.Graveyard = Curse of Surveillance; Black Lotus

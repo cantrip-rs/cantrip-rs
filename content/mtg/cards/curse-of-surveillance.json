@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Surveillance",
+  "manaCost": "{4}{U}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nAt the beginning of enchanted player's upkeep, any number of target players other than that player each draw cards equal to the number of Curses attached to that player."
+}
