@@ -1,0 +1,37 @@
+# Bull Elephant {3}{G}: "sacrifice it unless you return two Forests you control to their owner's hand". Bot2's Forest is
+# refused; Taiga has the land type Forest, so a Forest and the Taiga pay (CR 118.12, 205.3i).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Bull Elephant
+Forest
+Taiga
+Forest
+Island x12
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Taiga.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bull Elephant.Cast
+Bot1.PayCost
+! Bot1.Choose(Bot2.Battlefield.Forest)
+Bot1.Choose(Bot1.Battlefield.Forest#1; Taiga)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Bull Elephant; Forest; Mox Emerald
+Bot2.Battlefield = Forest
