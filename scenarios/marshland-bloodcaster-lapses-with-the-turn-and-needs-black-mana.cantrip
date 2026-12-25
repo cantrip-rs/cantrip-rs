@@ -1,0 +1,53 @@
+# The alternative cost lasts for the turn (CR 514.2, 611.2a): Bot1 activates Marshland Bloodcaster on turn 5 and casts nothing, and on turn 7
+# no life can be paid for Grizzly Bears. The ability costs {1}{B}: with both Swamps tapped in the upkeep, two Mountains can't pay it.
+# On turn 9 it is activated again, and the Bears, a creature spell of mana value 2, cost 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Marshland Bloodcaster
+Grizzly Bears
+Swamp
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Marshland Bloodcaster.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Marshland Bloodcaster.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Marshland Bloodcaster.Tapped = true
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Grizzly Bears.Cast(Ability: Rather than pay)
+! Bot1.Battlefield.Marshland Bloodcaster.Activate(Mana: short)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Marshland Bloodcaster.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Rather than pay)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Life = 18
+Bot1.Battlefield.Grizzly Bears.Power = 2

@@ -1,0 +1,44 @@
+# Marshland Bloodcaster's ability is activated in Bot2's turn 6 upkeep and covers "the next spell you cast this turn" (CR 118.9, 611.2a):
+# Bot2 can't pay life for its Shock, Bot1 pays 1 life for the first Lightning Bolt with no mana to spend, and the second Bolt isn't
+# covered. The Bears can't be cast at all in Bot2's turn: the ability changes a cost, not when a spell may be cast (CR 118.9).
+
+[Bot1 Deck]
+Black Lotus
+Marshland Bloodcaster
+Lightning Bolt
+Lightning Bolt
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Marshland Bloodcaster.Cast
+[T6 Bot2.Upkeep]
+? Bot1.Battlefield.Marshland Bloodcaster.Keywords = Flying
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Marshland Bloodcaster.Activate
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Shock.Cast(Bot1; Ability: Rather than pay)
+Bot2.Pass
+! Bot1.Hand.Grizzly Bears.Cast(Ability: Rather than pay)
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Rather than pay)
+? Bot1.Life = 19
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Rather than pay)
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Black Lotus

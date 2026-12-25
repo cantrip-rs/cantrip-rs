@@ -1,0 +1,11 @@
+{
+  "name": "Marshland Bloodcaster",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Vampire Warlock",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flying\n{1}{B}, {T}: Rather than pay the mana cost of the next spell you cast this turn, you may pay life equal to that spell's mana value.",
+  "keywords": [
+    "Flying"
+  ]
+}
