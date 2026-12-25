@@ -1,0 +1,38 @@
+# Dream Eater {4}{U}{U} with flash (CR 702.8a): Bot1 casts it in Bot2's turn 2 main phase, after Bot2 casts Memnite, and returns the Memnite.
+
+[Bot1 Deck]
+Dream Eater
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dream Eater.Cast
+? Turn = 2
+Bot1.Arrange( | Island; Island; Island; Island)
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot2.Hand.Memnite.Power = 1
+Bot1.Battlefield.Dream Eater.Power = 4
