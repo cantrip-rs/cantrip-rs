@@ -1,0 +1,35 @@
+# Scroll of Fate ({3}): {T} manifests a card of Bot1's choice from hand, the Llanowar Elves; Bot2 doesn't see which.
+
+[Bot1 Deck]
+Black Lotus
+Scroll of Fate
+Llanowar Elves
+Forest
+Shock
+Island x12
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scroll of Fate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Scroll of Fate.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+? Bot2.Sees.Bot1.FaceDown =
+? Bot1.Battlefield..FaceDownName = Llanowar Elves
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.#1.Activate
+Bot1.Battlefield.Forest.Activate
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Scroll of Fate.Tapped = true
+Bot1.Hand.Count = 3
