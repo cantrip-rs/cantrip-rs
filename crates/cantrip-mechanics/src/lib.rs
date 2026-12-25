@@ -60,6 +60,7 @@ pub mod harmonize;
 pub mod flurry;
 pub mod gift;
 pub mod goad;
+pub mod graft;
 pub mod goyf;
 pub mod graveyards;
 pub mod greatest_power;
@@ -330,7 +331,7 @@ pub fn you_have_delirium(q: &dyn Query, asker: &Asker) -> bool {
 }
 
 /// "This creature has a +1/+1 counter on it" (CR 122.1, 602.5b, 603.4) as an ability's condition, whatever put the counter there.
-/// Skarrgan Hellkite may activate only then, and Ingenious Prodigy's upkeep trigger asks it.
+/// Skarrgan Hellkite may activate only then, and Ingenious Prodigy's upkeep trigger and graft's trigger ask it.
 pub fn this_has_a_plus_one_counter(q: &dyn Query, asker: &Asker) -> bool {
     q.obj(asker.source).counters(CounterKind::PlusOne) > 0
 }

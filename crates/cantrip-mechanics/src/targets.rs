@@ -261,6 +261,13 @@ pub fn creature_with_a_minus_one_counter_filter(q: &dyn Query, asker: &Asker, t:
 /// exiles any number of them.
 pub const CREATURE_WITH_A_MINUS_ONE_COUNTER: TargetSpec = target(creature_with_a_minus_one_counter_filter);
 
+fn creature_with_a_plus_one_counter_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.obj(id).counters(CounterKind::PlusOne) > 0)
+}
+/// "Target creature with a +1/+1 counter on it" (CR 115.1, 122.1): whoever controls it, with one or more on it now, so one that has
+/// lost its counters is an illegal target (CR 608.2b). Tomik, Orzhov Lawmage, Helium Squirter and Vigean Graftmage print it.
+pub const CREATURE_WITH_A_PLUS_ONE_COUNTER: TargetSpec = target(creature_with_a_plus_one_counter_filter);
+
 fn creature_with_power_four_or_greater_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).power.is_some_and(|v| v >= 4))
 }
