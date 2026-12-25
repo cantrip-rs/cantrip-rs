@@ -1,0 +1,56 @@
+# Rings of Brighthearth: Bot2's Walking Ballista and Bot1's Black Lotus, a mana ability, trigger nothing. Bot1's Aeolipile does;
+# Bot1 declines to pay and there is no copy.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Rings of Brighthearth
+Aeolipile
+Mox Ruby
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Walking Ballista
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rings of Brighthearth.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Battlefield.Walking Ballista.Activate(Bot1; Ability: Remove)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Stack.Count = 0
+Bot1.Hand.Aeolipile.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Aeolipile.Activate(Bot2)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 18
