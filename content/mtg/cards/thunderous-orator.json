@@ -1,0 +1,11 @@
+{
+  "name": "Thunderous Orator",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\nWhenever this creature attacks, it gains flying until end of turn if you control a creature with flying. The same is true for first strike, double strike, deathtouch, indestructible, lifelink, menace, and trample.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
