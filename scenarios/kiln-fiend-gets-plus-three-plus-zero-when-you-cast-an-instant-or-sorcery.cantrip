@@ -1,0 +1,58 @@
+# Kiln Fiend: whenever you cast an instant or sorcery spell, this creature gets +3/+0 until end of turn (base 1/2).
+# Bot1 casts Kiln Fiend on turn 3 with two Mountains, then on turn 5 casts Lightning Bolt at Bot2: Kiln Fiend is 4/2 that turn, back to 1/2 on turn 6.
+
+[Bot1 Deck]
+Mountain x2
+Kiln Fiend
+Lightning Bolt
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kiln Fiend.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kiln Fiend.Power = 1
+? Bot1.Battlefield.Kiln Fiend.Toughness = 2
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kiln Fiend.Power = 1
+? Bot1.Battlefield.Kiln Fiend.Toughness = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kiln Fiend.Power = 4
+? Bot1.Battlefield.Kiln Fiend.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Kiln Fiend.Power = 1
+? Bot1.Battlefield.Kiln Fiend.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Kiln Fiend.Power = 1
+Bot1.Battlefield.Kiln Fiend.Toughness = 2
+Bot2.Life = 17
