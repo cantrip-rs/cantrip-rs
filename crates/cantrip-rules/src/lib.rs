@@ -4253,6 +4253,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::could_enter_attached(self, object, controller, host)
     }
 
+    fn could_enter(&mut self, object: ObjectId, controller: PlayerId) -> bool {
+        ops::could_enter(self, object, controller)
+    }
+
     fn sacrifice_and_return(&mut self, player: PlayerId, sacrificed: &[ObjectId], returned: &[(ObjectId, PlayerId)]) -> Result<(), Suspend> {
         ops::sacrifice_and_return(self, player, sacrificed, returned).map_err(|_| Suspend)
     }

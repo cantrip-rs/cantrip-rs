@@ -3393,6 +3393,23 @@ pub fn could_enter_attached(cx: &mut Cx, object: ObjectId, controller: PlayerId,
         .is_some_and(|entering| !entry_forbidden(cx, &entering) && attached_entry(cx, &entering, &[object]) == AttachedEntry::Attached)
 }
 
+/// Whether the card `object`, from wherever it is, could be put onto the battlefield under `controller` now (`Game::could_enter`):
+/// it can be put there at all (`can_be_put_there`, `entry_forbidden`), and an Aura - judged as it would exist there (CR 614.12) -
+/// has something it could enchant (`attach::aura_hosts`, CR 303.4f-g). As with `could_enter_attached`, nothing enters beside it and
+/// its own entering replacements are not asked.
+pub fn could_enter(cx: &mut Cx, object: ObjectId, controller: PlayerId) -> bool {
+    let bans = crate::static_rules::enter_bans(cx);
+    let entering = Entering::new(object, controller);
+    if !can_be_put_there(cx, &bans, object) || entry_forbidden(cx, &entering) {
+        return false;
+    }
+    if cx.card(entering_card(cx, &entering)).enchant.is_none() {
+        return true;
+    }
+    let would = as_it_would_exist(cx, &entering);
+    !would.chars.has_subtype(Subtype::Aura) || !crate::attach::aura_hosts(cx, object, &would.chars, controller, would.mana_value, &[object]).is_empty()
+}
+
 /// Transforms a permanent (CR 701.27a): its other face is up. The same object, so nothing about it is new (CR 712.15)
 /// but its timestamp (CR 613.7g, `turn_over`).
 /// Only a double-faced card on the battlefield transforms; a copy of one does not (CR 701.27d).
