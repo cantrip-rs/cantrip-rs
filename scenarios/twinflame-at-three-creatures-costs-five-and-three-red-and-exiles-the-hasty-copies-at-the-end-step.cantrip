@@ -1,0 +1,63 @@
+# Twinflame, "Strive — This spell costs {2}{R} more to cast for each target beyond the first" (CR 601.2f): three targets cost
+# {5}{R}{R}{R}, the whole pool of three red and five other mana. Bot1 gets a copy of each of the three with haste (CR 707.9a) and none of
+# the Sol Ring's or of Bot2's Memnite. The Memnite copy attacks at once beside the Memnite; at the end step the three tokens
+# are exiled and the creatures copied stay.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Black Lotus
+Black Lotus
+Mox Jet
+Sol Ring
+Twinflame
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Mana = {U}{U}{B}{R}{R}{R}{C}{C}
+Bot1.Hand.Twinflame.Cast
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Sol Ring)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter; Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Memnite; Ornithopter; Ornithopter; Phyrexian Walker; Phyrexian Walker; Mox Jet; Sol Ring
+? Bot1.Battlefield.Memnite#1.Keywords = (absent)
+? Bot1.Battlefield.Memnite#2.Keywords = Haste
+? Bot1.Battlefield.Memnite#2.Token = true
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying; Haste
+? Bot1.Battlefield.Phyrexian Walker#2.Keywords = Haste
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Count = 8
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Ornithopter; Phyrexian Walker; Mox Jet; Sol Ring
+Bot1.Battlefield.Memnite.Token = (absent)
+Bot1.Graveyard = Twinflame; Black Lotus; Black Lotus
+Bot2.Battlefield = Memnite
+Bot2.Life = 18
