@@ -1,0 +1,40 @@
+# Scaled Herbalist: "{T}: You may put a land card from your hand onto the battlefield." Turn 1 Bot1 casts the Herbalist for
+# {1}{G} (Mox Jet and the Forest). On turn 3, before playing a land, the Herbalist puts the Plains from hand onto the
+# battlefield untapped; the Plains is not played, so Bot1 still plays a Forest that turn (LandsPlayed goes 0 -> 1).
+
+[Bot1 Deck]
+Mox Jet
+Forest
+Scaled Herbalist
+Plains
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scaled Herbalist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scaled Herbalist.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Bot1.Battlefield.Plains.Tapped = false
+? Bot1.LandsPlayed = 0
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.LandsPlayed = 1
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Scaled Herbalist.Tapped = true
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.LandsPlayed = 1
+Bot1.Battlefield.Count = 5
