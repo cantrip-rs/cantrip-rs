@@ -1,0 +1,44 @@
+# Confusion in the Ranks among three players: "another player" is any but the one whose permanent entered. Bot3's Memnite is exchanged for Bot2's
+# Ornithopter, and Bot1, who has the Confusion, neither chooses nor trades anything.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Confusion in the Ranks
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Forest x16
+
+[Bot3 Deck]
+Memnite
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Confusion in the Ranks.Cast
+[T6 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Target(Bot2.Battlefield.Ornithopter)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Confusion in the Ranks
+Bot2.Battlefield = Memnite
+Bot3.Battlefield = Ornithopter

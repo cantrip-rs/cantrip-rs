@@ -1,0 +1,50 @@
+# Confusion in the Ranks triggers once for each permanent: Bot2's Krenko's Command makes two Goblins at once, and Bot2 chooses a target for each.
+# One takes the Memnite and the other the Ornithopter. A Goblin, which Bot2 controls itself, is no target of either.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ornithopter
+Confusion in the Ranks
+Memnite
+Island x14
+
+[Bot2 Deck]
+Mountain
+Mountain
+Krenko's Command
+Mountain x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Confusion in the Ranks.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Krenko's Command.Cast
+! Bot2.Target(Bot2.Battlefield.Goblin Token#1)
+Bot2.Target(Bot1.Battlefield.Memnite)
+Bot2.Target(Bot1.Battlefield.Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Confusion in the Ranks; Goblin Token; Goblin Token
+Bot2.Battlefield = Mountain; Mountain; Ornithopter; Memnite

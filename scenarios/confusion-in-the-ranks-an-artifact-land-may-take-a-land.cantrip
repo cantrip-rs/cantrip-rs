@@ -1,0 +1,40 @@
+# Confusion in the Ranks triggers for the Great Furnace, an artifact, and "shares a card type with it" is any of its types: Bot2 takes Bot1's Island, a
+# land (the ruling). A plain land triggers nothing: Bot2's Forest on turn 4 stays.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island
+Confusion in the Ranks
+Island x14
+
+[Bot2 Deck]
+Great Furnace
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Confusion in the Ranks.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Great Furnace.Play
+Bot2.Target(Bot1.Battlefield.Island)
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Confusion in the Ranks; Great Furnace
+Bot2.Battlefield = Island; Forest
