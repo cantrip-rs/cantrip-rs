@@ -1,0 +1,40 @@
+# Slithering Shade without hellbent: Bot1 keeps Swamps and Mountains in hand, so the Shade keeps defender and its attack is refused.
+# An Ornithopter (0/2 flier) attacks alongside it, so the declared attack is legal; Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Slithering Shade
+Ornithopter
+Mox Jet
+Swamp
+Swamp
+Swamp
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Slithering Shade.Cast
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Slithering Shade > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20

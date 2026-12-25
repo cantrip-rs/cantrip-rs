@@ -1,0 +1,48 @@
+# Slithering Shade: "Hellbent — This creature can attack as though it didn't have defender as long as you have no cards in hand."
+# Bot1 opens with the Shade, five Mox Jets and a Swamp. Turn 1 it plays the Swamp, casts the Moxes, and casts the Shade with one Mox.
+# Turn 3 Bot1 draws a Swamp and plays it, so the hand is empty. Mox Jet pays {B} for +1/+1, and the 1/2 Shade attacks for 1.
+
+[Bot1 Deck]
+Slithering Shade
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Slithering Shade.Cast
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Slithering Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Slithering Shade.Power = 1
+? Bot1.Battlefield.Slithering Shade.Toughness = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Slithering Shade > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
