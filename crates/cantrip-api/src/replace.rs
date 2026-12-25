@@ -514,15 +514,16 @@ impl ReplacementKind {
     /// immediately afterward" (CR 615.5). What else an effect does instead (Kalitas's Zombie, Soul-Scar Mage's counters) is
     /// part of the one modified event (CR 614.6), so it must not be there while the event is worked out or be seen by what
     /// leaves in it; it is done with the rest. A draw is one at a time (CR 121.2), and all that replaced one is completed before the next (CR
-    /// 614.11a); conniving, exploring and proliferating are each one action of one player, replaced whole.
+    /// 614.11a), as all that replaced the instruction to draw several is before any draw it still has (CR 121.2a, 614.11);
+    /// conniving, exploring and proliferating are each one action of one player, replaced whole.
     ///
     /// None for a kind no printed effect does anything besides reshaping: the verb that makes such an event waits for nothing
     /// once it has happened (`cantrip_rules::replace::event`), and has to before an effect can be given more to do.
     pub const fn more_done(self) -> Option<MoreDone> {
         match self {
             ReplacementKind::LifeChange | ReplacementKind::Damage | ReplacementKind::ZoneChange => Some(MoreDone::AfterTheEvent),
-            ReplacementKind::Draw | ReplacementKind::Connive | ReplacementKind::Explore | ReplacementKind::Proliferate => Some(MoreDone::AsItApplies),
-            ReplacementKind::Counters | ReplacementKind::DrawInstruction | ReplacementKind::Mill | ReplacementKind::TokenCreation
+            ReplacementKind::DrawInstruction | ReplacementKind::Draw | ReplacementKind::Connive | ReplacementKind::Explore | ReplacementKind::Proliferate => Some(MoreDone::AsItApplies),
+            ReplacementKind::Counters | ReplacementKind::Mill | ReplacementKind::TokenCreation
             | ReplacementKind::ManaProduction | ReplacementKind::Untap | ReplacementKind::Tap | ReplacementKind::CombatDamageAssignment => None,
         }
     }
