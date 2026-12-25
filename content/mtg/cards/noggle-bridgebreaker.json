@@ -1,0 +1,8 @@
+{
+  "name": "Noggle Bridgebreaker",
+  "manaCost": "{2}{U/R}{U/R}",
+  "type": "Creature — Noggle Rogue",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, return a land you control to its owner's hand."
+}
