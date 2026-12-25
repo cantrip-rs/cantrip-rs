@@ -1,0 +1,49 @@
+# Bot2 chooses its Memnite and may choose no creature of Bot1's; Bot1 then chooses its Attendant and exiles both. They
+# return at the beginning of the next end step, so the Attendant enters again and opens the next Attraction.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Tunnel of Love
+Information Booth
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Stack = Tunnel of Love
+Bot1.Pass
+Bot2.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot2)
+! Bot2.Target(Bot1.Battlefield.Deadbeat Attendant)
+Bot2.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Deadbeat Attendant)
+Bot1.Accept
+? Exile = Deadbeat Attendant; Memnite
+[T3 Bot1.Main2]
+? Exile = Deadbeat Attendant; Memnite
+? Bot1.AttractionDeck = Information Booth
+[T4 Bot2.Main1]
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Ornithopter; Memnite
+Bot1.Battlefield = Mox Jet; Mox Ruby; Tunnel of Love; Deadbeat Attendant; Information Booth
