@@ -1,0 +1,31 @@
+# Lurking Evil: half of 2 life is 1. Half of the 1 life left is a half, rounded up 1 (CR 107.1a): a player may pay all of the life
+# there is (CR 119.4), and Bot1, at 0 life, loses the game (CR 704.5a) with the ability still on the stack.
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Black Lotus
+Lurking Evil
+Swamp x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lurking Evil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lurking Evil.Activate
+? Bot1.Life = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lurking Evil.Activate
+
+[Expect]
+Bot1.Status = Lost
+Bot1.LostTo = Life
