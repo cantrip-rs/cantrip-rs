@@ -1,0 +1,37 @@
+# Death or Glory with no creature card in Bot1's graveyard: there is nothing to separate, no pile is chosen, and
+# nothing is exiled or returned. The Memnite in Bot2's graveyard is not Bot1's to take.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Lightning Bolt
+Death or Glory
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Death or Glory.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot1.Battlefield = Gleemox
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Death or Glory; Black Lotus; Black Lotus; Lightning Bolt
