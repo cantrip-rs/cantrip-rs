@@ -1,0 +1,79 @@
+# Gloryscale Viashino (3/3): "Whenever you cast a multicolored spell, this creature gets +3/+3 until end of turn." Bot2's Coiling
+# Oracle is green and blue but is not cast by Bot1, and Bot1's own Shock has one color: neither triggers it. Bot1's Terminate is
+# black and red (CR 105.2b): 6/6 until end of turn.
+
+[Bot1 Deck]
+Gleemox x4
+Gloryscale Viashino
+Shock
+Terminate
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Coiling Oracle
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Gloryscale Viashino.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Coiling Oracle.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Gloryscale Viashino.Power = 3
+? Bot1.Battlefield.Gloryscale Viashino.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gloryscale Viashino.Power = 3
+? Bot1.Battlefield.Gloryscale Viashino.Toughness = 3
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Terminate.Cast(Bot2.Battlefield.Coiling Oracle)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gloryscale Viashino.Power = 6
+? Bot1.Battlefield.Gloryscale Viashino.Toughness = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Gloryscale Viashino.Power = 3
+? Bot1.Battlefield.Gloryscale Viashino.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Gloryscale Viashino.Power = 3
+Bot2.Life = 18
