@@ -1,0 +1,52 @@
+# Hunting Drake (CR 115.1): "target red or green creature". Bot2's Memnite is colorless and not offered; its only red or green creature,
+# Armorer Guildmage, is the sole legal target and goes on top of Bot2's library.
+[Bot1 Deck]
+Hunting Drake
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Armorer Guildmage
+Memnite
+Mountain
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Armorer Guildmage.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Hunting Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Top = Armorer Guildmage
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Armorer Guildmage = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Stack.Count = 0

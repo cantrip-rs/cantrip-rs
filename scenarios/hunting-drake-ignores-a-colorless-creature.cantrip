@@ -1,0 +1,48 @@
+# Hunting Drake {4}{U} (CR 603.3d, 105.2): Bot2's Memnite is colorless and Bot1's Drake is blue, so neither is a red or green creature.
+# The trigger has no legal target and nothing is put on a library; Memnite stays on Bot2's battlefield.
+
+[Bot1 Deck]
+Hunting Drake
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Hunting Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Island; Memnite
+Bot1.Battlefield.Count = 4
+Stack.Count = 0

@@ -1,0 +1,49 @@
+# Hunting Drake {4}{U} (CR 115.1, 105.2): Bot2's Llanowar Elves is green, the only red or green creature, so the trigger has one
+# legal target and no question. The Elves go on top of Bot2's library and Bot2's turn-6 draw puts them in Bot2's hand.
+
+[Bot1 Deck]
+Hunting Drake
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Llanowar Elves
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Hunting Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Island
+Bot2.Hand.Llanowar Elves.Power = 1
+Stack.Count = 0
