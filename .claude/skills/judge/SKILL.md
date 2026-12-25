@@ -38,6 +38,10 @@ the question, written as above, in your report: whoever started you asks the jud
 It runs in the background and takes about five minutes. Go on with what doesn't depend on the answer, but don't send your report
 before the answer has come: once you have stopped, nobody reads it.
 
+**Don't end your turn to wait for it:** a stopped agent loses its worktree slot, and every command after that is refused. When
+nothing else is left to do, wait with short foreground commands (`sleep 60`, one per call): the answer arrives between two of
+them.
+
 The judge joins no worktree and needs no token.
 
 ## 4. Act on the answer
