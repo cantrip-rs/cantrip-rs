@@ -4970,6 +4970,19 @@ pub fn return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     Ok(())
 }
 
+const MAY_RETURN_SUBJECT_TO_HAND: Question = Question::new("ReturnToHand", "return it to its owner's hand?", "", "Return it", "Leave it");
+
+/// "You may return it to its owner's hand" (CR 400.3, 608.2d) where "it" is the permanent the trigger is about (`StackItem::subject`):
+/// asked as the ability resolves, and only while that permanent is still on the battlefield (CR 400.7). Cunning Evasion and Cloud
+/// Cover print it.
+pub fn may_return_subject_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(it) = item.subject else { return Ok(()) };
+    if g.is_on_battlefield(it) && ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_RETURN_SUBJECT_TO_HAND))? {
+        g.return_to_hand(&[it]);
+    }
+    Ok(())
+}
+
 /// "Return a [quality] you control to its owner's hand" (CR 608.2d): nothing is targeted. As the ability resolves its controller
 /// chooses one permanent they control that `rule` takes ("creature", "blue creature", "enchantment", any permanent), asked
 /// whenever there is one to choose, and nothing happens with none, however the count of `rule` is written (CR 101.3). The chosen
