@@ -2384,6 +2384,10 @@ pub enum Keyword {
     Haste = 1,
     Vigilance = 2,
     Trample = 3,
+    /// Trample over planeswalkers (CR 702.19c-f), a variant of trample: attacking anything, it assigns as trample does, and
+    /// attacking a planeswalker, what it assigns past that planeswalker's loyalty may go to the planeswalker's controller. A
+    /// keyword of its own beside `Trample`, since "loses trample" and a reference to trample name the other.
+    TrampleOverPlaneswalkers = 96,
     FirstStrike = 4,
     DoubleStrike = 5,
     Deathtouch = 6,

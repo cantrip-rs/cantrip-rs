@@ -213,7 +213,7 @@ fn becomes_a_creature(g: &mut Game, id: ObjectId) {
     Rules::add_effect(&mut cx(g), id, id, EffectKind::Pump(3, 3), Duration::Indefinite);
 }
 fn attacks(id: ObjectId, target: Target, attacked_as: TypeSet) -> cantrip_state::Attacker {
-    cantrip_state::Attacker { id, target, defending: YOU, attacked_as, blocked: true, first_strike: false, band: 0 }
+    cantrip_state::Attacker { blocked: true, ..cantrip_state::Attacker::new(id, target, YOU, attacked_as) }
 }
 /// The Aura, a creature itself, can enchant nothing (CR 303.4d).
 #[test]

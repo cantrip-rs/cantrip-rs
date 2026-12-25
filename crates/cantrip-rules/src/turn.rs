@@ -2711,13 +2711,19 @@ fn deal_combat_damage(cx: &mut Cx, assignments: &[(ObjectId, Target, u32)]) {
     cx.instruction(|cx| ops::damage_batch(cx, assignments, true), |_| true);
 }
 
-/// The attackers dealing combat damage in this combat damage step (CR 510.1, 510.4).
+/// The attackers dealing combat damage in this combat damage step (CR 510.1, 510.4), each with what its damage goes to: what
+/// it attacks, or its defending player for one with trample over planeswalkers whose planeswalker was removed from combat
+/// (CR 702.19e), which is not attacking that player for it.
 fn attackers_dealing_now(cx: &Cx, first_strike_step: bool) -> Vec<Attacker> {
     cx.s()
         .attackers
         .iter()
         .copied()
         .filter(|a| live(cx.s(), a.id) && deals_now(cx, a.id, a.first_strike, first_strike_step) && assigns_combat_damage(cx, a.id))
+        .map(|a| {
+            let past = a.planeswalker_gone && cx.chars(a.id).has(Keyword::TrampleOverPlaneswalkers);
+            if past { Attacker { target: Target::Player(a.defending), ..a } } else { a }
+        })
         .collect()
 }
 
@@ -2864,13 +2870,69 @@ fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectI
         }
     }
     if announced.is_empty() {
-        return Ok(combat_assignments(cx, attackers, blockers, &chosen));
+        let mut assigned = combat_assignments(cx, attackers, blockers, &chosen);
+        past_planeswalkers(cx, attackers, &mut assigned)?;
+        return Ok(assigned);
     }
     let attacking: Vec<Attacker> = attackers.iter().copied().filter(|a| live(cx.s(), a.id) && !announced.contains(&a.id)).collect();
     let blocking: Vec<ObjectId> = blockers.iter().copied().filter(|&b| live(cx.s(), b) && !announced.contains(&b)).collect();
     assigned.extend(combat_assignments(cx, &attacking, &blocking, &chosen));
+    past_planeswalkers(cx, attackers, &mut assigned)?;
     Ok(assigned)
 }
+
+/// Whether `attacker` assigns its combat damage as trample has it (CR 702.19b): with trample, or its variant trample over
+/// planeswalkers (CR 702.19c).
+fn tramples(cx: &Cx, attacker: ObjectId) -> bool {
+    let chars = cx.chars(attacker);
+    chars.has(Keyword::Trample) || chars.has(Keyword::TrampleOverPlaneswalkers)
+}
+
+/// Trample over planeswalkers (CR 702.19c): of the damage `assigned` to the planeswalker such a creature attacks, what is past
+/// that planeswalker's loyalty - the damage other creatures assign it in this step counted, no change to what will be dealt
+/// counted - goes to the planeswalker's controller as far as the creature's controller chooses. Asked once every attacker's
+/// damage is assigned, of one such creature after another. A planeswalker creature blocking its own attacker must be left what
+/// is lethal to it too.
+fn past_planeswalkers(cx: &mut Cx, attackers: &[Attacker], assigned: &mut Vec<(ObjectId, Target, u32)>) -> R<()> {
+    for a in attackers {
+        let Target::Object(planeswalker) = a.target else { continue };
+        if !live(cx.s(), a.id)
+            || !combat_defender_present(cx, a.target)
+            || !cx.chars(a.id).has(Keyword::TrampleOverPlaneswalkers)
+            || !cx.chars(planeswalker).is(CardType::Planeswalker)
+        {
+            continue;
+        }
+        let mut keeps = cx.s().obj(planeswalker).counters(CounterKind::Loyalty).max(0) as u32;
+        if blockers_of(cx, a.id).contains(&planeswalker) {
+            keeps = keeps.max(lethal_for(cx, a.id, &[planeswalker])[0]);
+        }
+        let to_it = |source: Option<ObjectId>| -> u32 {
+            assigned.iter().filter(|s| s.1 == a.target && source.is_none_or(|id| s.0 == id)).map(|s| s.2).sum()
+        };
+        let most = to_it(Some(a.id)).min(to_it(None).saturating_sub(keeps));
+        if most == 0 {
+            continue;
+        }
+        let (by, to) = (cx.s().obj(a.id).controller, cx.s().obj(planeswalker).controller);
+        let ask = RequestKind::ChooseNumber { source: a.id, least: 0, most, heading: TRAMPLE_PAST };
+        let Some(Answer::Announce(mut past)) = cx.ask_rule(by, ask)? else { continue };
+        if past == 0 {
+            continue;
+        }
+        assigned.push((a.id, Target::Player(to), past));
+        for share in assigned.iter_mut().filter(|s| s.0 == a.id && s.1 == a.target) {
+            let taken = share.2.min(past);
+            share.2 -= taken;
+            past -= taken;
+        }
+        assigned.retain(|s| s.2 > 0);
+    }
+    Ok(())
+}
+
+/// The question `past_planeswalkers` asks.
+const TRAMPLE_PAST: &str = "Assign how much of its excess combat damage to the planeswalker's controller? The rest stays on the planeswalker";
 
 /// Whether `attacker` would assign combat damage now (CR 510.1a-c): more than 0, to what it attacks if it is unblocked, to
 /// its blockers if it is blocked - or, with none left, to what it attacks with trample (CR 702.19d) or an ability that lets it
@@ -2884,7 +2946,7 @@ fn attacker_would_assign(cx: &Cx, attacker: &Attacker) -> bool {
     }
     !blockers_of(cx, attacker.id).is_empty()
         || may_assign_as_though_unblocked(cx, attacker)
-        || (cx.chars(attacker.id).has(Keyword::Trample) && combat_defender_present(cx, attacker.target))
+        || (tramples(cx, attacker.id) && combat_defender_present(cx, attacker.target))
 }
 
 /// Whether `blocker` would assign combat damage now (CR 510.1a, 510.1d): more than 0, to a creature it still blocks.
@@ -2951,7 +3013,7 @@ fn combat_assignments(cx: &Cx, attackers: &[Attacker], blockers: &[ObjectId], ch
             // CR 510.1c: a blocked attacker whose blockers are all gone assigns no combat damage - unless it has trample,
             // which then assigns all of it to the player or planeswalker it attacks (CR 702.19d).
             [] => {
-                if cx.chars(attacker.id).has(Keyword::Trample) && combat_defender_present(cx, attacker.target) {
+                if tramples(cx, attacker.id) && combat_defender_present(cx, attacker.target) {
                     assignments.push((attacker.id, attacker.target, power));
                 }
             }
@@ -3053,7 +3115,7 @@ fn attacker_division(cx: &Cx, attacker: &Attacker) -> Option<DamageDivision> {
         return None;
     }
     let banding = crate::banding::controls_assignment(cx, &blockers);
-    let trample = cx.chars(attacker.id).has(Keyword::Trample) && !banding && combat_defender_present(cx, attacker.target);
+    let trample = tramples(cx, attacker.id) && !banding && combat_defender_present(cx, attacker.target);
     let lethal = lethal_for(cx, attacker.id, &blockers);
     if blockers.len() == 1 && (!trample || power <= lethal[0]) {
         return None;
