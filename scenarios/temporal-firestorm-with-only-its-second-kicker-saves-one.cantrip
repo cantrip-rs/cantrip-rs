@@ -1,0 +1,60 @@
+# Temporal Firestorm kicked with {1}{U} alone: up to one creature. Bot1 chooses Llanowar Elves, which phases out; the
+# Ornithopter is dealt 5 and dies.
+
+[Bot1 Deck]
+Gleemox x4
+Sol Ring
+Llanowar Elves
+Ornithopter
+Island
+Temporal Firestorm
+Island x15
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Temporal Firestorm.Cast(Kicked: 0)
+Bot1.Modes(Kicker {1}{U}: one more permanent may phase out)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Choose(Llanowar Elves; Ornithopter)
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+Turn = 5
+Bot1.PhasedOut = Llanowar Elves
+Bot1.Graveyard = Ornithopter; Temporal Firestorm
