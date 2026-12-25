@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::tokens;
+use cantrip_mechanics::{tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// The 2/2 green Lizard creature token (CR 111.4). Predatory Advantage makes it.
@@ -17,20 +17,10 @@ fn did_not_cast_a_creature_spell_this_turn(q: &dyn Query, player: PlayerId) -> b
     !q.history().casts_by(player).any(|cast| cast.is(CardType::Creature))
 }
 
-/// "At the beginning of each opponent's end step" (CR 513.1, 603.2): an opponent's end step began, the ability about that player
-/// (`StackItem::subject`). Asked here as it triggers, with the intervening "if" that player didn't cast a creature spell this turn.
+/// "At the beginning of each opponent's end step, if that player didn't cast a creature spell this turn" (CR 603.4): the "if" is about
+/// the player the trigger is about, so it is asked with the event.
 fn opponents_end_step_without_a_creature_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::StepBegan { step: Step::End } => {
-            let active = q.state().turn.active;
-            if q.state().opponents(me.controller).any(|o| o == active) && did_not_cast_a_creature_spell_this_turn(q, active) {
-                Fired::about(Target::Player(active))
-            } else {
-                None
-            }
-        }
-        _ => None,
-    }
+    triggers::each_opponents_end_step(q, me, event).filter(|_| did_not_cast_a_creature_spell_this_turn(q, q.state().turn.active))
 }
 
 /// "If that player didn't cast a creature spell this turn, create a 2/2 green Lizard creature token." The condition is asked
