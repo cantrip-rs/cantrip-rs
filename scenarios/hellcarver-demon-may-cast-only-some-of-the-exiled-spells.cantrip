@@ -1,0 +1,46 @@
+# Hellcarver Demon: "You may cast any number of spells from among cards exiled this way without paying their mana costs." Bot1
+# casts only Hill Giant from the six; Grizzly Bears, Llanowar Elves and the three Islands stay in exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Hellcarver Demon
+Savannah Lions
+Island x2
+Grizzly Bears
+Hill Giant
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hellcarver Demon.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hellcarver Demon > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+Bot1.Choose()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Hellcarver Demon; Hill Giant
+Bot1.Hand.Count = 0
+Exile = Grizzly Bears; Island; Island; Island; Llanowar Elves

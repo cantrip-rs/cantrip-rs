@@ -1,0 +1,65 @@
+# Hellcarver Demon (6/6 flying): "Whenever this creature deals combat damage to a player, sacrifice all other permanents you
+# control and discard your hand. Exile the top six cards of your library. You may cast any number of spells from among cards
+# exiled this way without paying their mana costs." On turn 5 it hits Bot2 for 6: Bot1 sacrifices all four Moxen, discards
+# Savannah Lions and two Islands, and casts Grizzly Bears, Hill Giant and Llanowar Elves from the top six; the three Islands stay
+# in exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Hellcarver Demon
+Savannah Lions
+Island x2
+Grizzly Bears
+Hill Giant
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hellcarver Demon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hellcarver Demon > Bot2)
+! Bot2.Block(Memnite > Hellcarver Demon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Hill Giant)
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Hellcarver Demon; Hill Giant; Llanowar Elves
+Bot1.Graveyard.Count = 8
+Bot1.Hand.Count = 0
+Bot2.Battlefield = Memnite
+Bot2.Life = 14
+Exile = Island; Island; Island
