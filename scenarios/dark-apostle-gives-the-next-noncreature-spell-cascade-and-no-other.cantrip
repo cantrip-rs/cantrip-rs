@@ -1,0 +1,61 @@
+# Dark Apostle: "The next noncreature spell you cast this turn has cascade." On turn 3, Memnite, a creature spell (and an artifact),
+# is cast first: no trigger, and it doesn't use the effect up. Sol Ring, an artifact but no creature, has cascade: past the Island
+# it finds Tormod's Crypt, which Bot1 casts. The Crypt is the second noncreature spell and has none.
+
+[Bot1 Deck]
+Dark Apostle
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Memnite
+Sol Ring
+Island
+Tormod's Crypt
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Apostle.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Dark Apostle.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dark Apostle.Tapped = true
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tormod's Crypt.Tapped = false
+? Bot1.Battlefield.Sol Ring.Tapped = false
+
+[Expect]
+Bot1.Library.Count = 12
+Exile.Count = 0
