@@ -1,0 +1,53 @@
+# Misthollow Griffin {2}{U}{U}: Creature — Griffin 3/3 flying. You may cast this card from exile. Shows: from exile the Griffin needs two
+# blue. On turn 3 Bot1 spends Mox Sapphire's blue on Delver of Secrets ({U}), then the Island (U), Mox Pearl (W), Mox Jet (B) and a Mountain (R)
+# make four mana with one blue, so {U}{U} is short by one blue and the cast is refused. Any-type or any-colour mana would pay it, so the
+# refusal shows the colour rule for the exile permission. Its counterpart with real blue is misthollow-griffin-pays-its-full-cost-from-exile.
+# Swords exiles the Griffin on turn 2.
+
+[Bot1 Deck]
+Misthollow Griffin
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Mountain
+Delver of Secrets
+Island x14
+
+[Bot2 Deck]
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Misthollow Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Misthollow Griffin)
+Bot2.Pass
+Bot1.Pass
+? Exile = Misthollow Griffin
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Delver of Secrets.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Exile.Misthollow Griffin.Cast(Mana: short)
+
+[Expect]
+Exile = Misthollow Griffin

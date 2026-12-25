@@ -1,0 +1,48 @@
+# Misthollow Griffin {2}{U}{U}: Creature — Griffin 3/3 flying. You may cast this card from exile. Shows: the permission is optional;
+# with mana for it on turn 3, Bot1 passes and the Griffin stays in exile (CR 113.6e "may").
+# Setup as in the cast-from-exile scenario: Swords exiles it on turn 2.
+
+[Bot1 Deck]
+Misthollow Griffin
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Misthollow Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Misthollow Griffin)
+Bot2.Pass
+Bot1.Pass
+? Exile = Misthollow Griffin
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Misthollow Griffin
+Exile.Count = 1
