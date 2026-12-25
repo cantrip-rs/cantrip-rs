@@ -1,0 +1,6 @@
+{
+  "name": "Kimoyo Beads",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your end step, choose one that hasn't been chosen —\n• AV Bead — Draw a card.\n• Communication Bead — Create two 1/1 white Soldier creature tokens.\n• Prime Bead — You gain 3 life. Exile this artifact, then return it to the battlefield under its owner's control."
+}
