@@ -1,0 +1,53 @@
+# Scalding Salamander (2/1): "Whenever this creature attacks, you may have it deal 1 damage to each creature without flying defending
+# player controls." Bot1 accepts on turn 3: Bot2's Memnite (artifact creature) dies, Bot2's Gray Ogre (2/2, not an artifact) takes 1
+# and survives, the flying Ornithopter takes nothing, and the 2 power connects.
+
+[Bot1 Deck]
+Black Lotus
+Scalding Salamander
+Island x18
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Memnite
+Ornithopter
+Gray Ogre
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Scalding Salamander.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Scalding Salamander > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield.Gray Ogre.Damage = 1
+? Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Gray Ogre; Mox Jet; Mox Ruby; Mox Sapphire; Ornithopter
+Bot2.Life = 18
