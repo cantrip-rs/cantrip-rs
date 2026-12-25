@@ -1,0 +1,31 @@
+# Turn to Mist exiles a Goblin token. The token ceases to exist in exile (CR 111.7) and does not return.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dragon Fodder
+Turn to Mist
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Turn to Mist.Cast(Bot1.Battlefield.Goblin Token#1)
+[T1 Bot1.Main2]
+? Exile =
+[T2 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot1.Hand.Count = 3
+Bot1.Battlefield = Goblin Token
