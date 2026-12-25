@@ -1,0 +1,6 @@
+{
+  "name": "Horn of Plenty",
+  "manaCost": "{6}",
+  "type": "Artifact",
+  "oracleText": "Whenever a player casts a spell, they may pay {1}. If the player does, they draw a card at the beginning of the next end step."
+}
