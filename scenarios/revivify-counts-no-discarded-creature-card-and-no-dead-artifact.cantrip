@@ -1,0 +1,32 @@
+# Bazaar of Baghdad discards Memnite this turn, and Black Lotus, no creature card, went from the battlefield to the graveyard:
+# neither counts. The 15 stays 15 and nothing returns.
+
+[Bot1 Deck]
+Bazaar of Baghdad
+Black Lotus
+Memnite
+Revivify
+Island
+Island
+Island
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+15
+
+[Actions]
+Bot1.Hand.Bazaar of Baghdad.Play
+Bot1.Battlefield.Bazaar of Baghdad.Activate
+Bot1.Choose(Memnite; Island; Island)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Revivify.Cast
+
+[Expect]
+Bot1.DiceRolled = d20: 15
+Bot1.Battlefield = Bazaar of Baghdad
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Revivify; Black Lotus; Island; Island; Memnite

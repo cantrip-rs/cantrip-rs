@@ -1,0 +1,6 @@
+{
+  "name": "Revivify",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Roll a d20 and add the number of creature cards in your graveyard that were put there from the battlefield this turn.\n1—14 | Return all creature cards in your graveyard that were put there from the battlefield this turn to your hand.\n15+ | Return those cards from your graveyard to the battlefield."
+}

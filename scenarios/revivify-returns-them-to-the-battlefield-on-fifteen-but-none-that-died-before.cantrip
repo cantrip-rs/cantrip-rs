@@ -1,0 +1,52 @@
+# Three blue mana can't cast {2}{W}. Memnite died on turn 1; Grizzly Bears die this turn to Bot2's Lightning Bolt. Only they
+# count: 14 and 1 make 15, and they return to the battlefield, untapped, while Memnite stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Shock
+Grizzly Bears
+Mox Emerald
+Revivify
+Plains
+Island x9
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x12
+
+[Dice]
+14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+? Bot1.Graveyard = Grizzly Bears; Memnite; Shock; Black Lotus
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Revivify.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Revivify.Cast
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.DiceRolled = d20: 15 (natural 14)
+Bot1.Battlefield = Grizzly Bears; Mox Emerald; Plains
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Graveyard.Count = 5
+Bot1.Hand.Count = 0
