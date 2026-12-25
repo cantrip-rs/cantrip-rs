@@ -135,6 +135,9 @@ abilities: &[
   "Whenever a creature you control fights" listens to `EventMask::FOUGHT` (`fight::creature_you_control_fights`): `Game::fight` records
   `Event::Fought { creature, other }` for each of the two together before their damage (CR 701.14a), and nothing when no fight happens
   (CR 701.14b).
+  "Whenever this creature's cumulative upkeep is paid" and "when a player doesn't pay" it
+  (`cumulative_upkeep::A_PLAYER_DOESNT_PAY_THIS`) listen to `EventMask::CUMULATIVE_UPKEEP`: the keyword's resolution records `Event::CumulativeUpkeep { permanent, player, paid }` once, before the permanent of a cost not paid is
+  sacrificed (CR 702.24a).
   "Whenever ... activate(s) an ability" listens to `EventMask::ABILITY_ACTIVATED` and reads the event with
   `triggers::activation` (the object, the activating player, the `ActivatedDef`: `is_loyalty_ability()`,
   `is_mana_ability()`, `from`); only abilities that use the stack are activations a trigger sees - a mana ability's is
