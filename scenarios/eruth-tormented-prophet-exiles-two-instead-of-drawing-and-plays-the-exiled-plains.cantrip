@@ -1,0 +1,38 @@
+# Eruth, Tormented Prophet replaces Bot1's turn-3 draw (CR 614.1a, 121.6) by exiling the top two cards of the library: Lightning
+# Bolt and Plains (CR 406.3). Bot1 hand stays at three cards, so no card is drawn, and the exiled Plains is played as the
+# land drop of the turn (the playable permission lasts the turn, the exile does not). Lightning Bolt stays in exile.
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Ruby
+Eruth, Tormented Prophet
+Island
+Forest
+Swamp
+Lightning Bolt
+Plains
+Grizzly Bears
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Eruth, Tormented Prophet.Cast
+Bot1.Pass
+[T3 Bot1.Draw]
+[T3 Bot1.Main1]
+Bot1.Exile.Plains.Play
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 1
+Exile.Count = 1
+Bot1.Battlefield.Count = 5
