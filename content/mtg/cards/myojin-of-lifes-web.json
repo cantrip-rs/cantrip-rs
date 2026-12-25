@@ -1,0 +1,8 @@
+{
+  "name": "Myojin of Life's Web",
+  "manaCost": "{6}{G}{G}{G}",
+  "type": "Legendary Creature — Spirit",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Myojin of Life's Web enters with a divinity counter on it if you cast it from your hand.\nMyojin of Life's Web has indestructible as long as it has a divinity counter on it.\nRemove a divinity counter from Myojin of Life's Web: Put any number of creature cards from your hand onto the battlefield."
+}
