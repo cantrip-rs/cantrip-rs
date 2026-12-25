@@ -1,0 +1,51 @@
+# Opal Champion: "When an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 3/3 Knight creature
+# with first strike." Bot1 casts Opal Champion on turn 3 with two Plains and Mox Pearl. Bot2 casts Savannah Lions (a creature spell)
+# on turn 4: the trigger makes Opal Champion a 3/3 Knight with first strike for good (CR 603.2, 613.1d, 613.1f).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Opal Champion
+Plains x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Opal Champion.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Opal Champion.Types = Enchantment
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Opal Champion.Types = Creature
+? Bot1.Battlefield.Opal Champion.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Opal Champion.Types = Creature
+Bot1.Battlefield.Opal Champion.Power = 3
+Bot1.Battlefield.Opal Champion.Toughness = 3
+Bot1.Battlefield.Opal Champion.Subtypes = Knight
+Bot1.Battlefield.Opal Champion.Keywords = FirstStrike
