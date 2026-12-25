@@ -582,8 +582,8 @@ pub fn have_landwalk<const SUBTYPE: u16>(q: &dyn LayerQuery, source: ObjectId, c
 
 /// "[Subtype]s you control" (CR 613.1f, layer 6) as `StaticDef::affects`, `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): every
 /// permanent under the source's controller's control that is that creature type as the earlier layers made it, the source
-/// itself among them, the type read through the words of the source's text (CR 612.2). Corpses of the Lost (Skeletons) and
-/// Saheeli, Jewel of Avishkar (Thopters) print it.
+/// itself among them, the type read through the words of the source's text (CR 612.2). Corpses of the Lost (Skeletons),
+/// Saheeli, Jewel of Avishkar (Thopters) and Wren's Run Packmaster (Wolves) print it.
 pub fn your_of_subtype<const SUBTYPE: u16>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     subtype_word(q, source, SUBTYPE).is_some_and(|word| so_far.has_subtype(word))
         && q.state().obj(affected).controller == q.state().obj(source).controller

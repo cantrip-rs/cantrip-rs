@@ -1,0 +1,74 @@
+# "Wolves you control have deathtouch" is for every Wolf permanent (the 2007-10-01 ruling), creature or not. Artificial Evolution makes
+# Wren's Run Packmaster read Faerie for Wolf (CR 612.2): Bot1's Bitterblossom, a kindred enchantment that is a Faerie, and the token
+# it made both have deathtouch. The Packmaster, no Faerie, has none, and neither does Bot2's Bitterblossom.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Llanowar Elves
+Wren's Run Packmaster
+Bitterblossom
+Artificial Evolution
+Mox Sapphire
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Bitterblossom
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wren's Run Packmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Llanowar Elves)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bitterblossom.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Bitterblossom.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Bitterblossom.Keywords = (absent)
+? Bot1.Battlefield.Faerie Rogue Token.Keywords = Flying
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Wren's Run Packmaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wolf)
+Bot1.Modes(Faerie)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Bitterblossom.Keywords = Deathtouch
+Bot1.Battlefield.Faerie Rogue Token.Keywords = Deathtouch; Flying
+Bot1.Battlefield.Wren's Run Packmaster.Keywords = (absent)
+Bot2.Battlefield.Bitterblossom.Keywords = (absent)
