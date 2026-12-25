@@ -1,0 +1,8 @@
+{
+  "name": "Bloodrage Vampire",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)"
+}

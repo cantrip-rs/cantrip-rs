@@ -1,0 +1,25 @@
+# No damage to an opponent: Bloodrage Vampire is the printed 3/1 with no counters.
+[Bot1 Deck]
+Gleemox x3
+Bloodrage Vampire
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Bloodrage Vampire.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodrage Vampire.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Bloodrage Vampire.Power = 3
+Bot1.Battlefield.Bloodrage Vampire.Toughness = 1
