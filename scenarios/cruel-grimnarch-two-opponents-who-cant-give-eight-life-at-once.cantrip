@@ -1,0 +1,60 @@
+# Cruel Grimnarch, three players: neither Bot2 nor Bot3 has a card to discard, so Bot1 gains 4 life for each of them, 8 in one event (CR
+# 119.3, 119.9): Ajani's Pridemate, "whenever you gain life", gets one +1/+1 counter (2/2 -> 3/3), not two.
+
+[Variant]
+Bot1: hand 10
+Bot2: hand 0
+Bot3: hand 0
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ajani's Pridemate
+Cruel Grimnarch
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Pridemate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cruel Grimnarch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Life = 28
+Bot1.Battlefield.Ajani's Pridemate.Power = 3
