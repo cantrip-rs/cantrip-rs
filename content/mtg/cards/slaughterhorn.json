@@ -1,0 +1,8 @@
+{
+  "name": "Slaughterhorn",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Bloodrush — {G}, Discard this card: Target attacking creature gets +3/+2 until end of turn."
+}
