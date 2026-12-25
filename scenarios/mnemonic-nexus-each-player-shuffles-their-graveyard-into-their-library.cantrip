@@ -1,0 +1,46 @@
+# Mnemonic Nexus {3}{U} (CR 701.24c, 101.4): "Each player shuffles their graveyard into their library." Bot1's Black Lotus (sacrificed) and Bot2's
+# Black Lotus (sacrificed) each go into their owner's library, and both libraries shuffle. Mnemonic Nexus itself goes to Bot1's graveyard after it
+# resolves, so Bot1's graveyard holds only it.
+
+[Bot1 Deck]
+Black Lotus
+Mnemonic Nexus
+Island x6
+Mountain x15
+
+[Bot2 Deck]
+Black Lotus
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mnemonic Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Shuffles = 1
+? Bot2.Shuffles = 1
+? Bot1.Library.Count = 16
+? Bot2.Library.Count = 16
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Mnemonic Nexus
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1
+Bot1.Library.Count = 16
+Bot2.Library.Count = 16
+Bot2.Graveyard.Count = 0
