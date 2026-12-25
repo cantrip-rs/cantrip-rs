@@ -1,0 +1,51 @@
+# Patron of the Kitsune on Bot2's turn 4, offered Filigree Familiar, an artifact creature - Fox: its {3} takes {3} off the
+# generic mana only (CR 702.48c, 118.7a), so {1}{W}{W} is left, and one of Bot1's four mana stays unused. Then two of Bot2's
+# creatures attack: "whenever a creature attacks" triggers for each, whoever controls it, and Bot1 may gain 1 life (CR 603.5):
+# it takes the first and declines the second.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Filigree Familiar
+Patron of the Kitsune
+Island
+Island x14
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Filigree Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+? Bot1.Life = 22
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Patron of the Kitsune.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite; Ornithopter > Bot1)
+Bot1.Accept
+Bot1.Decline
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Island.Tapped = false
+Stack.Count = 0
