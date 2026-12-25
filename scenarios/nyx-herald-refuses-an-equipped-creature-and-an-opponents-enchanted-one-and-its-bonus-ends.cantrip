@@ -1,0 +1,96 @@
+# Nyx Herald's target is an "enchanted creature or enchantment creature you control". Enchanted means having an Aura attached (CR
+# 303.4b), so Ornithopter with Bonesplitter on it is refused, and so is Bot2's Memnite, enchanted by its own Holy Strength. Bot1's
+# Memnite with Holy Strength (2/3) is legal: 3/4 with trample. On turn 4 it is 2/3 again (CR 514.2), and that combat is not "on your
+# turn", so nothing triggers.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Black Lotus
+Holy Strength
+Bonesplitter
+Memnite
+Ornithopter
+Nyx Herald
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nyx Herald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Memnite.Keywords = Trample
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Pass
+Bot1.Pass
+? Step = BeginCombat
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
