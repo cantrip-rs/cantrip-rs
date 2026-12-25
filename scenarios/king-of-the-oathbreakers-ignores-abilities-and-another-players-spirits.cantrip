@@ -1,0 +1,76 @@
+# King of the Oathbreakers triggers on a spell: Prodigal Sorcerer's ability that targets him makes nothing trigger and
+# deals its 1 damage. "Another Spirit you control": Bot2's Holy Strength on its own Will-o'-the-Wisp makes nothing
+# trigger either, and the Wisp stays with it.
+
+[Bot1 Deck]
+Gleemox x4
+King of the Oathbreakers
+Island x15
+
+[Bot2 Deck]
+Gleemox x4
+Prodigal Sorcerer
+Will-o'-the-Wisp
+Holy Strength
+Plains x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.King of the Oathbreakers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Will-o'-the-Wisp.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.King of the Oathbreakers)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.King of the Oathbreakers.Damage = 1
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Holy Strength.Cast(Will-o'-the-Wisp)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Will-o'-the-Wisp.Power = 1
+Bot2.PhasedOut.Count = 0
+Bot1.PhasedOut.Count = 0
