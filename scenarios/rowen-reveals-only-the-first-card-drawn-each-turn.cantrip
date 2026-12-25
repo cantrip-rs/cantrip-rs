@@ -1,0 +1,45 @@
+# "The first card you draw each turn" (CR 121.2, 603.2c): the first draw of each turn is revealed. The turn-3 draw is Mox
+# Ruby: revealed, and nothing more is drawn. The turn-5 draw is an Island: revealed, and one more card is drawn.
+[Bot1 Deck]
+Rowen
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Jet
+Island
+Island
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rowen.Cast
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Island; Mox Ruby
+? Bot1.Revealed = Mox Ruby
+[T5 Bot1.Draw]
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Revealed = Mox Ruby; Island
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Count = 5

@@ -1,0 +1,45 @@
+# Rowen: Ancestral Recall draws Island, Forest and Plains one after another (CR 121.2). Only the first card of the turn is revealed, though
+# all three are basic lands, and the ability triggers once. It waits until the Recall has finished resolving (CR 603.3), then
+# draws Mountain, which is not the first card of the turn and is not revealed.
+
+[Bot1 Deck]
+Gleemox x5
+Rowen
+Ancestral Recall
+Island
+Forest
+Plains
+Mountain
+Swamp x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Rowen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Forest; Plains
+? Stack.Count = 1
+? Bot1.Revealed = Island
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand = Island; Forest; Plains; Mountain
+Bot1.Revealed = Island
