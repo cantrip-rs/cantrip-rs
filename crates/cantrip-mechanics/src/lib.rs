@@ -1227,6 +1227,16 @@ pub fn exile_target_until_leaves_effect(g: &mut dyn Game, item: &StackItem) -> R
     Ok(())
 }
 
+/// "Exile that creature until this creature leaves the battlefield" (CR 610.3): the creature the trigger is about, its subject, if it
+/// is still the object it was (CR 400.7). It is not exiled at all if the source already left (CR 610.3b). Grasping Giant prints it of a
+/// creature that blocked it, Hixus, Prison Warden of one that dealt combat damage to you.
+pub fn exile_subject_until_leaves(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(creature) = item.subject {
+        g.exile_with(&[creature], g.linked(item), true);
+    }
+    Ok(())
+}
+
 const EXILE_UNTIL_LEAVES: Question = Question::new(
     "ExileUntilLeaves",
     "exile the target until {source} leaves the battlefield?",

@@ -5335,6 +5335,22 @@ pub fn creature_deals_combat_damage_to_you(q: &dyn Query, me: &Asker, event: &Ev
 
 /// "Whenever a creature deals combat damage to you" as a trigger condition: `triggered(CREATURE_DEALS_COMBAT_DAMAGE_TO_YOU, ..)`.
 pub const CREATURE_DEALS_COMBAT_DAMAGE_TO_YOU: Trigger = when_asked(EventMask::DAMAGE, creature_deals_combat_damage_to_you);
+
+/// "Whenever a creature deals damage to you" (CR 120.3, 603.2): one trigger for each creature that deals damage to the ability's
+/// controller, of any kind (combat or not) and whoever controls it, with that creature as the trigger's subject. A source that is
+/// not a creature is no trigger. No Mercy and Dread print it.
+pub fn creature_deals_damage_to_you(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: from, target: Target::Player(p), .. } if *p == me.controller && q.chars(*from).is(CardType::Creature) => {
+            Fired::about(Target::Object(*from))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever a creature deals damage to you" as a trigger condition: see `creature_deals_damage_to_you`.
+pub const CREATURE_DEALS_DAMAGE_TO_YOU: Trigger = when_asked(EventMask::DAMAGE, creature_deals_damage_to_you);
+
 pub const OPPONENT_ACTIVATES_ABILITY_OF_ARTIFACT_CREATURE_OR_LAND: Trigger =
     when_asked(EventMask::ABILITY_ACTIVATED, opponent_activates_ability_of_artifact_creature_or_land);
 pub const YOU_ACTIVATE_A_LOYALTY_ABILITY: Trigger = when_asked(EventMask::ABILITY_ACTIVATED, you_activate_a_loyalty_ability);

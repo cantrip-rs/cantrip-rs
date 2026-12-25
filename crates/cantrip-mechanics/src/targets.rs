@@ -2518,6 +2518,15 @@ pub fn creature_card_in_that_players_graveyard(q: &dyn Query, _: &Asker, t: Targ
 /// "Up to one target creature card from that player's graveyard": see `creature_card_in_that_players_graveyard`.
 pub const UP_TO_ONE_CREATURE_CARD_IN_THAT_PLAYERS_GRAVEYARD: TargetSpec = target(creature_card_in_that_players_graveyard).optional();
 
+/// "Target card from that player's graveyard" (CR 115.1, 603.3d): a card of any type in the graveyard of the player the trigger is
+/// about (its subject: the player combat damage was dealt to). Skullsnatcher, Zombie Cannibal and Froghemoth print it.
+pub fn card_in_that_players_graveyard(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    match (t, q.event_subject()) {
+        (Target::Object(id), Target::Player(p)) => card_in_graveyard(q, t, &CardType::ALL) && q.obj(id).zone == Zone::graveyard(p),
+        _ => false,
+    }
+}
+
 /// "Target creature that player controls" (CR 115.1, 603.3d): a creature under the control of the trigger's subject
 /// (`controlled_by_that_player`), the player dealt the damage or whose upkeep it is. With none, a trigger that needs the target is
 /// removed from the stack. Alela, Cunning Conqueror, Fear of Burning Alive, Mistblade Shinobi and Sigil of Sleep print it, and

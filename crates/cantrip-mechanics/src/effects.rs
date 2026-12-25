@@ -5245,6 +5245,20 @@ pub fn exile_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     Ok(())
 }
 
+const MAY_EXILE_TARGET: Question = Question::new("Exile", "exile the target?", "", "Exile it", "Leave it");
+
+/// "You may exile target [object]" (CR 701.13a, 608.2b, 608.2d): the target is chosen as the ability goes on the stack, whatever its
+/// controller means to do, and whether to exile it as the ability resolves, if it is still legal. It stays exiled whatever happens
+/// to the source, and nothing refers to it. Blood Operative and Zombie Cannibal print it of a card in a graveyard, Lightwielder
+/// Paladin of a permanent.
+pub fn may_exile_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(it) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    if ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_EXILE_TARGET))? {
+        g.exile(it);
+    }
+    Ok(())
+}
+
 /// "Exile [up to N] target [objects]" (CR 701.13a, 608.2b): the targets still legal as it resolves are exiled together, and one
 /// that became illegal is left alone. Chancellor Gorkon, Dust to Dust and Ulamog, the Ceaseless Hunger print it of permanents,
 /// Arashin Sunshield and Skullsnatcher of cards in a graveyard.
@@ -6752,6 +6766,12 @@ pub fn exile_first_target_and_may_cast_it_this_turn(g: &mut dyn Game, item: &Sta
 /// Pickpocket (`any_type`) and Quistis Trepe (`any_type`, exiling) print it, besides the two wrappers above.
 pub fn may_cast_first_target(g: &mut dyn Game, item: &StackItem, instead: Option<ManaCost>, any_type: bool, exile_instead: ExileInstead) -> Result<(), Suspend> {
     let Some(card) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    may_cast_card(g, item, card, instead, any_type, exile_instead)
+}
+
+/// "You may cast that card" as the ability resolves: `may_cast_first_target`, for a `card` that is no target of this ability. Power
+/// Pack's delayed ability, about a card exiled earlier, prints it.
+pub fn may_cast_card(g: &mut dyn Game, item: &StackItem, card: ObjectId, instead: Option<ManaCost>, any_type: bool, exile_instead: ExileInstead) -> Result<(), Suspend> {
     // Judged by its terms: with its costs paid, X announced, a ban some X lifts lets it be begun (CR 601.3a).
     let terms = CastTerms { instead, any_type, exile_instead, ..CastTerms::default() };
     let asked = if instead == Some(ManaCost::ZERO) { Purpose::CastFree } else { Purpose::Cast };
