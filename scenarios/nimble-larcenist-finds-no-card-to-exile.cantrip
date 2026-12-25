@@ -1,0 +1,43 @@
+# Nimble Larcenist: Bot2's hand is revealed and has no artifact, instant, or sorcery card in it, so nothing is exiled
+# (CR 101.3); Bot1 goes on to play a land.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Nimble Larcenist
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Pacifism
+Island
+Island
+Island
+Forest
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nimble Larcenist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = Grizzly Bears; Pacifism; Island; Island; Island; Forest; Plains
+? Stack.Count = 0
+Bot1.Hand.Swamp.Play
+
+[Expect]
+Turn = 1
+Step = Main1
+Bot1.Battlefield.Swamp.Tapped = false
+Exile.Count = 0
+Bot2.Hand = Grizzly Bears; Pacifism; Island; Island; Island; Forest; Plains
