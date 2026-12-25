@@ -1,0 +1,8 @@
+{
+  "name": "Sandsteppe Scavenger",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Dog Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, bolster 2. (Choose a creature with the least toughness among creatures you control and put two +1/+1 counters on it.)"
+}
