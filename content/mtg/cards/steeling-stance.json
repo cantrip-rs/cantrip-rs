@@ -1,0 +1,6 @@
+{
+  "name": "Steeling Stance",
+  "manaCost": "{1}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Creatures you control get +1/+1 until end of turn.\nForecast — {W}, Reveal this card from your hand: Target creature gets +1/+1 until end of turn. (Activate only during your upkeep and only once each turn.)"
+}

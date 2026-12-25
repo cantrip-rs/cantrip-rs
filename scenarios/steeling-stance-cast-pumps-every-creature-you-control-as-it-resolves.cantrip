@@ -1,0 +1,46 @@
+# "Creatures you control get +1/+1 until end of turn" (CR 611.2c): both of Bot1's creatures, for {1}{W}{W}, not Bot2's
+# Memnite and not the Memnite Bot1 casts afterwards. On turn 4 the bonus is gone.
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Sapphire
+Memnite x2
+Ornithopter
+Steeling Stance
+Plains x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Steeling Stance.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 2
+? Bot1.Battlefield.Memnite#1.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Bot1.Battlefield.Memnite#2.Power = 1
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard = Steeling Stance

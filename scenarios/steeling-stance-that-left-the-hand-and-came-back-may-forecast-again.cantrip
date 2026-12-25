@@ -1,0 +1,52 @@
+# A card that left the hand is a new object when it comes back (CR 400.7): in one upkeep Bot1 activates Steeling
+# Stance's forecast, puts the card on top of its library with Brainstorm, where Bot2 no longer sees it in the hand, and
+# draws it again with a second Brainstorm. The new card is not revealed and its forecast has not been activated this
+# turn, so it may be: Bot2's Memnite gets +1/+1 twice.
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Sapphire x2
+Brainstorm x2
+Steeling Stance
+Plains x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Steeling Stance.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Sees.Bot1.Hand = Steeling Stance
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Brainstorm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains; Steeling Stance)
+? Bot2.Sees.Bot1.Hand =
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Brainstorm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains; Plains)
+? Bot2.Sees.Bot1.Hand =
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Steeling Stance.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Step = Upkeep
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Sees.Bot1.Hand = Steeling Stance
