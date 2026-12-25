@@ -1,0 +1,38 @@
+# Open the Way with X=1 (CR 107.3a, 701.20): Memnite and Plains are revealed, the first land (Plains) enters tapped, the Memnite goes to
+# the bottom, and the Island is not revealed, so it stays on top. The library loses only the Plains: 11 cards become 10.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest
+Open the Way
+Memnite
+Plains
+Memnite
+Island
+Plains x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Open the Way.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Tapped = true
+? Bot1.Library.Count = 10
+? Bot1.Hand.Count = 2
+
+[Expect]
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Library.Count = 10
+Bot2.Life = 20

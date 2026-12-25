@@ -1,0 +1,37 @@
+# Open the Way with X=2 and one land left in the library (CR 609.3): all eleven cards are revealed, Plains enters
+# tapped, and the ten Memnites go to the bottom.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest
+Open the Way
+Memnite
+Memnite x5
+Plains
+Memnite x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Open the Way.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Tapped = true
+
+[Expect]
+Turn = 1
+Bot1.Library.Count = 10
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Open the Way
