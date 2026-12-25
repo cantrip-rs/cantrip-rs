@@ -1218,6 +1218,14 @@ pub fn creature_or_land_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
 }
 pub const CREATURE_OR_LAND: TargetSpec = target(creature_or_land_filter);
 
+fn creature_or_land_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_or_land_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
+}
+
+/// "Target creature or land you control" (CR 115.1, 205.2): a creature or land on the battlefield under the ability's controller's control,
+/// judged as the ability is put on the stack and again as it resolves (CR 608.2b). Vengeant Earth prints it.
+pub const CREATURE_OR_LAND_YOU_CONTROL: TargetSpec = target(creature_or_land_you_control_filter);
+
 /// The filter of `NONBASIC_LAND`, for a card that narrows it further.
 pub fn nonbasic_land_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     land_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).supertypes.basic)

@@ -5834,6 +5834,32 @@ pub fn planeswalker_becomes_creature_preventing_damage(
     crate::prevention::this_turn(g, item, Target::Object(item.object), index, Shield::All);
 }
 
+/// "Target creature or land you control becomes a 4/4 Elemental creature with haste in addition to its other types until end of turn. It
+/// must be blocked this turn if able." (CR 613.1d, 613.4b, 611.2a, 509.1c, 608.2b): the first target, if still legal as this resolves,
+/// is animated as a 4/4 Elemental with haste (`animate`: the creature type and the Elemental added, its other types and abilities kept,
+/// its colors untouched), then, in its own sentence, the requirement on that object for the turn (a rule of the game, CR 611.2c). The
+/// card lists its `MustBeBlocked` rule `0`th in its `lasting_rules`. Vengeant Earth and Elemental Uprising print it. Nothing happens if
+/// the target is no longer legal.
+pub fn target_becomes_4_4_elemental_with_haste_that_must_be_blocked(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let subtypes = [g.words(item.object).subtype(Subtype::Elemental)];
+    let animation = crate::Animation {
+        power: 4,
+        toughness: 4,
+        colors: None,
+        types: TypeSet::NONE,
+        subtypes: &subtypes,
+        all_creature_types: false,
+        replaces_creature_types: false,
+        keywords: Keywords::of(&[Keyword::Haste]),
+        ability: None,
+    };
+    crate::animate(g, item.object, permanent, &animation, Duration::EndOfTurn);
+    g.end_sentence();
+    g.add_lasting_rule(item, 0, Target::Object(permanent), Duration::EndOfTurn);
+    Ok(())
+}
+
 /// "Put `N` -1/-1 counters on target creature" (CR 122.1a, 608.2b), the first target still legal on resolution; nothing when the
 /// slot was left empty ("up to one") or the target is gone. Emptiness (three), Bile-Vial Boggart and Nightmare Sower (one) and
 /// Blight Rot (four) print it.
