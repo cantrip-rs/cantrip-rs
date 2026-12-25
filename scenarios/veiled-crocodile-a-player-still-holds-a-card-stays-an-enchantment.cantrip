@@ -1,0 +1,48 @@
+# Veiled Crocodile: the state trigger needs a player with NO cards in hand. Bot1 casts the same spells on turn 1 but keeps a Forest in
+# hand, so no player's hand is empty (Bot2 holds seven cards). Veiled Crocodile stays an enchantment (CR 603.8).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ornithopter
+Ornithopter
+Veiled Crocodile
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Veiled Crocodile.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Veiled Crocodile.Types = Enchantment
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Veiled Crocodile.Types = Enchantment
+Bot1.Battlefield.Veiled Crocodile.Power = (absent)
