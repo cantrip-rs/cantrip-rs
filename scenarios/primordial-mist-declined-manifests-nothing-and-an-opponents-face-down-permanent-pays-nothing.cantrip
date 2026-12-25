@@ -1,0 +1,45 @@
+# Bot1 declines to manifest. Bot2 manifests a card of its own with Soul Summons: it is not a face-down permanent Bot1 controls, so
+# Bot1 can't activate the ability.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Primordial Mist
+Island x3
+Forest
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Soul Summons
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Primordial Mist.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Soul Summons.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield..FaceDown = true
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Primordial Mist.Activate(Cost: short)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3

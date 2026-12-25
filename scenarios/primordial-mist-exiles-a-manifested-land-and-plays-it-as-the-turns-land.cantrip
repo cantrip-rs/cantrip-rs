@@ -1,0 +1,45 @@
+# Primordial Mist: at Bot1's end step Bot1 may manifest the top card, a Forest. On turn 3 Bot1 exiles that face-down permanent face
+# up as the cost (CR 118.3) and plays the Forest from exile: it is the turn's land play (CR 305.2), so the Island in hand waits.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Primordial Mist
+Island x3
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Primordial Mist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T1 Bot1.End]
+Bot1.Accept
+[T2 Bot2.Main1]
+? Bot1.Battlefield..FaceDownName = Forest
+[T3 Bot1.Main1]
+Bot1.Battlefield.Primordial Mist.Activate
+Bot1.Choose(#1)
+? Exile = Forest
+! Bot1.Exile.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Forest.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 3
+Exile =
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Count = 4
