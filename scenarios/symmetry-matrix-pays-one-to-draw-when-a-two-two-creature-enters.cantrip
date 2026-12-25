@@ -1,0 +1,81 @@
+# Symmetry Matrix: "Whenever a creature you control with power equal to its toughness enters, you may pay {1}. If you do, draw a card."
+# Bot1 casts Symmetry Matrix on turn 5 with Plains, Mox Pearl, Forest and Mountain. On turn 7 it casts Grizzly Bears (2/2, power equal
+# to toughness) with Forest and Mountain, pays {1} with Plains, and draws. Hand: 7, minus 2 on turn 1 (Plains, Mox Pearl), plus 1 on
+# turn 3 (Island), minus 1 (Forest), plus 1 on turn 5 (Island), minus 2 (Mountain, Symmetry Matrix), plus 1 on turn 7 (Island),
+# minus 1 (Island), minus 1 (Grizzly Bears), plus 1 for the paid draw = 4.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Forest
+Symmetry Matrix
+Grizzly Bears
+Mountain
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Symmetry Matrix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand.Count = 4
