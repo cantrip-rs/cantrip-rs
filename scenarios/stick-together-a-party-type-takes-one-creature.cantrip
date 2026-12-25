@@ -1,0 +1,89 @@
+# Stick Together ({3}{W}{W}, sorcery): "Each player chooses a party from among creatures they control, then sacrifices the rest."
+# Bot1 (the caster) controls two Clerics, Abuna Acolyte and Joined Researchers (also a Wizard). The Cleric question offers both, and
+# choosing both is refused: a party type takes up to one creature. Abuna is chosen for Cleric, so Joined Researchers is still
+# eligible for Wizard and is chosen there. Bot2 controls Grizzly Bears, no party member, sacrificed. Bot3 controls no creatures.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Plains
+Joined Researchers
+Abuna Acolyte
+Stick Together
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Island x14
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Joined Researchers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Abuna Acolyte.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stick Together.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Joined Researchers; Abuna Acolyte)
+Bot1.Choose(Abuna Acolyte)
+Bot1.Choose(Joined Researchers)
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Abuna Acolyte.ManaValue = 2
+Bot1.Battlefield.Joined Researchers.ManaValue = 2
+Bot1.Graveyard.Count = 1
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard.Count = 1
