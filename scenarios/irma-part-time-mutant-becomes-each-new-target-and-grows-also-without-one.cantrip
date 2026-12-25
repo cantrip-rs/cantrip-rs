@@ -1,0 +1,47 @@
+# Irma, Part-Time Mutant: turn 1 she becomes a copy of Memnite with her name and this ability, for good, then gets a +1/+1 counter
+# (CR 707.9a-b, 611.2a). Turn 3 she becomes a Phyrexian Walker and keeps the counter. Turn 5, with no target, she only grows.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Irma, Part-Time Mutant
+Memnite
+Phyrexian Walker
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Irma, Part-Time Mutant.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T1 Bot1.BeginCombat]
+! Bot1.Target(Bot1.Battlefield.Irma, Part-Time Mutant)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Irma, Part-Time Mutant.Types = Artifact; Creature
+? Bot1.Battlefield.Irma, Part-Time Mutant.Subtypes = Construct
+? Bot1.Battlefield.Irma, Part-Time Mutant.Supertypes = (absent)
+? Bot1.Battlefield.Irma, Part-Time Mutant.Power = 2
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Irma, Part-Time Mutant.Power = 2
+? Bot1.Battlefield.Irma, Part-Time Mutant.Toughness = 5
+[T5 Bot1.BeginCombat]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Irma, Part-Time Mutant.Power = 3
+Bot1.Battlefield.Irma, Part-Time Mutant.Toughness = 6
+Bot1.Battlefield.Irma, Part-Time Mutant.Counters.PlusOnePlusOne = 3
