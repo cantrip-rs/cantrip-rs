@@ -2,8 +2,8 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose, select, triggers::THIS_ENTERS};
 use cantrip_oracle as oracle;
 
-/// "Choose a nonland card" (CR 101.4): exactly one, among the nonland cards exiled this way; none when there is none.
-const NONLAND_CHOICE: Selection = Selection::of(select::exactly(1), &[select::NONLAND]).called("nonland");
+/// "Choose a nonland card" (CR 608.2d): one of the nonland cards exiled this way, not one fewer; none only when there is none (CR 609.3).
+const NONLAND_CHOICE: Selection = Selection::of(select::as_many_as_can(1), &[select::NONLAND]).called("nonland");
 
 /// "When this creature enters, exile all opponents' graveyards. Choose a nonland card exiled this way. You may cast that card for
 /// as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell" (CR 406.3,
