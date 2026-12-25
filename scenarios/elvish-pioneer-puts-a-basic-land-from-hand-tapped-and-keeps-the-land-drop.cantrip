@@ -1,0 +1,37 @@
+# Elvish Pioneer: "When this creature enters, you may put a basic land card from your hand onto the battlefield tapped." Turn 1
+# Bot1 plays a Forest and passes. On turn 3, before the land drop, Bot1 casts the Pioneer with that Forest; its trigger puts
+# the Plains from hand onto the battlefield tapped. The Plains is not played, so Bot1 still plays a Forest that turn
+# (LandsPlayed goes 0 -> 1).
+
+[Bot1 Deck]
+Forest
+Elvish Pioneer
+Plains
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Pioneer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Bot1.Battlefield.Plains.Tapped = true
+? Bot1.LandsPlayed = 0
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.LandsPlayed = 1
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Elvish Pioneer.Tapped = false
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.LandsPlayed = 1
+Bot1.Battlefield.Count = 4

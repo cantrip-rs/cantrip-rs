@@ -1,0 +1,34 @@
+# Elvish Pioneer, "basic land": on turn 3 Bot1 casts the Pioneer and is asked for a basic land card. A nonbasic land (Krosan
+# Verge) is refused; Bot1 chooses none, though Plains would do, so both lands stay in hand.
+
+[Bot1 Deck]
+Forest
+Elvish Pioneer
+Krosan Verge
+Plains
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Pioneer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Krosan Verge)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Elvish Pioneer; Forest
+Bot1.Battlefield.Plains = (absent)
+Bot1.Battlefield.Krosan Verge = (absent)
+Bot1.Battlefield.Count = 2
+Bot1.Hand = Forest; Forest; Forest; Forest; Krosan Verge; Plains

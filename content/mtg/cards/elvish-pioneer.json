@@ -1,0 +1,8 @@
+{
+  "name": "Elvish Pioneer",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may put a basic land card from your hand onto the battlefield tapped."
+}
