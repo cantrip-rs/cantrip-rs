@@ -532,7 +532,7 @@ pub fn minus_one_minus_one_per_card_in_your_hand(view: &dyn LayerQuery, source: 
 
 /// "... attacks each combat if able" (CR 508.1d, layer 6) as a static ability's `StaticDef::apply`: one more requirement to attack
 /// (`Chars::must_attack`), an ability of the creature it is applied to. Another permanent's "enchanted creature attacks each combat
-/// if able" gives no ability: it is a `CardDef::attack_requirements` entry (CR 613.11). Akoum Firebird, Alpine Guide, Anje's Ravager, Dragon's Rage Channeler (with delirium) and The Void, the
+/// if able" gives no ability: it is a `CardDef::attack_requirements` entry (CR 613.11). Akoum Firebird, Alpine Guide, Anje's Ravager, Dragon's Rage Channeler (with delirium), Xantcha, Sleeper Agent and The Void, the
 /// token The Sentry, Golden Guardian gives, print it.
 pub fn attacks_each_combat_if_able(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.must_attack += 1;
@@ -962,7 +962,7 @@ pub fn have_flying_menace_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut
 }
 
 /// "... has hexproof" (CR 702.11, layer 6) as a static ability's `StaticDef::apply`. Kaito, Bane of Nightmares' ninja form,
-/// Shardmage's Rescue's enchanted creature and Stoic Sphinx print it.
+/// Shardmage's Rescue's enchanted creature, Stoic Sphinx and Thrasta, Tempest's Roar print it.
 pub fn have_hexproof(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Hexproof);
 }
@@ -1964,10 +1964,11 @@ pub fn every_player_while_this_is_untapped(q: &dyn Query, asker: &Asker, _: Play
 }
 
 /// "Each creature you control" of a static rule asked of one creature (an `Asker` rule: `CardDef::activate_as_though_haste`,
-/// `damage_by_toughness`, `stations_by_toughness`, and `attacks_despite_defender` asked of every attack): a creature its source's controller controls,
+/// `damage_by_toughness`, `lethal_by_power`, `stations_by_toughness`, and `attacks_despite_defender` asked of every attack): a creature its source's controller controls,
 /// the source included, read as it last existed if it has left. Shang-Chi, Master of Kung Fu and Tyvar, Jubilant Brawler
 /// ("You may activate abilities of creatures you control as though those creatures had haste", CR 302.6), Assault Formation
-/// (CR 510.1a), Felothar the Steadfast (both) and Ghalta the Immovable (CR 702.3b) print it.
+/// (CR 510.1a), Felothar the Steadfast (both), Ghalta the Immovable (CR 702.3b) and
+/// Zilortha, Strength Incarnate (CR 704.5g) print it.
 pub fn creature_you_control(q: &dyn Query, asker: &Asker, creature: ObjectId) -> bool {
     q.controller(creature) == asker.controller && q.chars(creature).is(CardType::Creature)
 }

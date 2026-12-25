@@ -4656,7 +4656,8 @@ pub fn sacrifice_this_unless_pay_one_for_each_card_in_hand(g: &mut dyn Game, ite
 }
 
 /// "Sacrifice this [permanent] unless you pay [cost]" (CR 608.2c, 701.21a, 118.1): the resolving ability's controller pays
-/// `payment` or sacrifices the source. Arcades Sabboth and Phantasmal Forces print it at the beginning of their controller's upkeep.
+/// `payment` or sacrifices the source. Arcades Sabboth, Circling Vultures and Phantasmal Forces
+/// print it at the beginning of their controller's upkeep.
 pub fn sacrifice_this_unless_pay(g: &mut dyn Game, item: &StackItem, payment: Cost) -> Result<(), Suspend> {
     static QUESTION: Question = Question::new("Pay", "pay {cost}?", "If you don't, sacrifice {subject} if you control it", "Pay {cost}", "Don't pay").no_default();
     if !g.may_pay(g.item_asker(item, item.controller), item.object, payment, &QUESTION)? {
@@ -6431,7 +6432,7 @@ pub fn cant_gain_life_for_the_rest_of_the_game(g: &mut dyn Game, item: &StackIte
 }
 
 /// "That player loses `N` life" (CR 119.3): the player a trigger fired about (`Fired::about(Target::Player(..))`, its subject). Kai
-/// Winn, Faithless Leader (3) and Massacre Wurm (2) print it.
+/// Winn, Faithless Leader (3), Liesa, Shroud of Dusk (2) and Massacre Wurm (2) print it.
 pub fn that_player_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Target::Player(player) = item.subject {
         g.lose_life(player, N);

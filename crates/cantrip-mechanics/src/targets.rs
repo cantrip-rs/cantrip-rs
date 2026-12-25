@@ -1190,8 +1190,8 @@ pub fn permanents_targeted_as_cast(q: &dyn Query, spell: ObjectId) -> Vec<Object
 
 /// "Target spell or ability that targets [something]" (CR 115.1, 115.9b): whether `t` names a spell, or an activated or triggered
 /// ability, on the stack with at least one target that passes `test`. The targets are read as they are now, so the filter built
-/// on it answers for the spell or ability again as the ability resolves (CR 608.2b). Diplomatic Escort and Siren Stormtamer
-/// print it.
+/// on it answers for the spell or ability again as the ability resolves (CR 608.2b). Diplomatic Escort, Emissary of Grudges
+/// and Siren Stormtamer print it.
 pub fn spell_or_ability_with_a_target(q: &dyn Query, t: Target, test: impl Fn(Target) -> bool) -> bool {
     let named = |i: &StackItem| match t {
         Target::Object(id) => i.kind == StackKind::Spell && i.object == id,

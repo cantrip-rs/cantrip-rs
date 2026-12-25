@@ -2756,8 +2756,8 @@ pub fn a_player_casts_a_spell_on_a_turn_not_theirs(q: &dyn Query, _: ObjectId, e
 
 /// "Whenever a player casts a spell", for an ability whose effect is about "that player" (CR 601.2i, 603.2): any player's spell,
 /// the ability's controller's own included; a spell cast, not a copy (CR 707.10). The trigger is about the player who cast it
-/// (`StackItem::subject`). `a_player_casts_a_spell` is the same event for an effect that names nobody. Standstill and Unifying
-/// Theory print it.
+/// (`StackItem::subject`). `a_player_casts_a_spell` is the same event for an effect that names nobody. Liesa, Shroud of Dusk,
+/// Standstill and Unifying Theory print it.
 pub fn a_player_casts_a_spell_about_that_player(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
     match event {
         Event::SpellCast { player, .. } => Fired::about(Target::Player(*player)),
