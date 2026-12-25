@@ -1,0 +1,48 @@
+# "Visit — Tap target creature an opponent controls" (CR 701.26a): on a 2, a lit number, Bot1 may not target its own Memnite, and
+# it taps Bot2's Memnite. Bot1's Memnite stays untapped; Bot2's untaps in its own untap step on turn 4 (CR 502.2).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Memnite
+Spinny Ride
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 2
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack = Spinny Ride
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = false
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false
