@@ -1,0 +1,72 @@
+# Godo, Bandit Warlord finds Bonesplitter as he enters (Sol Ring is no Equipment). On turn 5 he attacks with Devoted Retainer, a Samurai,
+# and Memnite: he and the Retainer untap, Memnite and Bot2's tapped Retainer do not, and a combat phase is added. His second attack
+# this turn triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Devoted Retainer
+Memnite
+Godo, Bandit Warlord
+Island
+Island
+Sol Ring
+Bonesplitter
+Island x9
+
+[Bot2 Deck]
+Plains
+Devoted Retainer
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devoted Retainer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Devoted Retainer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Godo, Bandit Warlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Sol Ring)
+Bot1.Search(Bonesplitter)
+? Bot1.Battlefield.Bonesplitter.Tapped = false
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Devoted Retainer)
+Bot1.Block()
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Godo, Bandit Warlord; Devoted Retainer; Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Godo, Bandit Warlord.Tapped = false
+? Bot1.Battlefield.Devoted Retainer.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Devoted Retainer.Tapped = true
+Bot1.Attack(Godo, Bandit Warlord; Devoted Retainer)
+? Stack.Count = 0
+[T5 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
+Bot2.Life = 11

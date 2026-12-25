@@ -1,0 +1,56 @@
+# Godo's search is declined: Bonesplitter stays in the library. On turn 5 Artificial Evolution (CR 612.2) turns "Samurai" into
+# "Construct" in his text: Memnite untaps with him, Devoted Retainer, a Samurai, does not.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Devoted Retainer
+Memnite
+Godo, Bandit Warlord
+Artificial Evolution
+Island
+Bonesplitter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devoted Retainer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Godo, Bandit Warlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Library.Count = 12
+? Bot1.Battlefield.Bonesplitter = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Godo, Bandit Warlord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Samurai)
+Bot1.Modes(Construct)
+Bot1.Attack(Godo, Bandit Warlord; Devoted Retainer; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Godo, Bandit Warlord.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Devoted Retainer.Tapped = true
+
+[Expect]
+Turn = 5
