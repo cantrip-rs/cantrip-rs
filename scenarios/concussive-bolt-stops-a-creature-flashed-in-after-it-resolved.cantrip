@@ -1,0 +1,49 @@
+# "Creatures controlled by that player can't block this turn" is a rule about the player (CR 611.2c), not a list of the creatures there
+# were: Bot2 flashes in Snapcaster Mage after Concussive Bolt has resolved, with four artifacts on Bot1's side, and it still can't block
+# Bot1's Memnite. Bot2 goes 20 to 16 to 15. The control is concussive-bolt-aimed-at-its-caster-leaves-a-flashed-in-blocker-free.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Black Lotus
+Concussive Bolt
+Mountain x13
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Snapcaster Mage
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Concussive Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Snapcaster Mage.Cast
+Bot1.Attack(Memnite)
+! Bot2.Block(Snapcaster Mage > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot2.Battlefield.Snapcaster Mage.Damage = 0
