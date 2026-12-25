@@ -1,0 +1,38 @@
+# "{3}{G}: Put a +1/+1 counter on target creature." (CR 115.1): any creature. Bot2 casts Memnite and Mox Jet on turn 2.
+# On turn 3 Bot1 pays four mana, all it has: the Mox, no creature, is refused, and Bot2's Memnite becomes 2/2.
+
+[Bot1 Deck]
+Black Lotus x2
+Hound Tamer
+Forest
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hound Tamer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+? DayNight = Day
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Hound Tamer.Activate(Bot2.Battlefield.Mox Jet)
+Bot1.Battlefield.Hound Tamer.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Mana =
+Bot2.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Toughness = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
