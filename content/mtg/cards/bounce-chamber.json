@@ -1,0 +1,9 @@
+{
+  "name": "Bounce Chamber",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    2,
+    6
+  ],
+  "oracleText": "Visit — Return a creature you don't control with the lowest toughness among creatures you don't control to its owner's hand. (If multiple creatures are tied, choose any one of them.)"
+}

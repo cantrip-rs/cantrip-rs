@@ -1,0 +1,46 @@
+# "Visit — Return a creature you don't control with the lowest toughness among creatures you don't control to its owner's
+# hand" (no targets): on a 2, a lit number, the visit returns Bot2's Memnite (1/1), the only opponent creature with the least
+# toughness. Bot1's own Memnite and Deadbeat Attendant, both 1/1, are decoys that must not count, so nothing is tied and no
+# choice is asked. Bot2's Ornithopter (0/2) stays on the battlefield. Deadbeat Attendant's ETB opens Bounce Chamber (CR 718.2).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Memnite
+Bounce Chamber
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 2
+? Stack = Bounce Chamber
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Memnite; Bounce Chamber

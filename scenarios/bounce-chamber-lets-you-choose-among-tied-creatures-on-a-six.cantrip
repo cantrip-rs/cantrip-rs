@@ -1,0 +1,51 @@
+# "Visit — Return a creature you don't control with the lowest toughness among creatures you don't control" (no targets): on a
+# 6, a lit number, Bot2's Memnite and Elvish Mystic are tied at 1 toughness, so Bot1 chooses one of them. Bot1's own Memnite
+# and Deadbeat Attendant, also 1/1, are not offered. Bot1 chooses Elvish Mystic, which goes to its owner's hand; Bot2's Memnite
+# stays. Deadbeat Attendant's ETB opens Bounce Chamber (CR 718.2).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Memnite
+Bounce Chamber
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Elvish Mystic
+Forest
+Island x20
+
+[Dice]
+6
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 6
+? Stack = Bounce Chamber
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot1.Battlefield.Memnite)
+Bot1.Choose(Bot2.Battlefield.Elvish Mystic)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield = Forest; Memnite
+Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Memnite; Bounce Chamber
