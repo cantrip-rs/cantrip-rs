@@ -1,0 +1,45 @@
+# Canopy Crawler (3/3 with one +1/+1 counter) is tapped for Memnite, and Bot2's Lightning Bolt kills it in response. The ability resolves all the
+# same and counts the counter it last had (CR 113.7a, 608.2h): Memnite gets +1/+1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Canopy Crawler
+Brushstrider
+Memnite
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Canopy Crawler.Cast
+Bot1.Choose(Brushstrider)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Canopy Crawler.Activate(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Canopy Crawler)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Canopy Crawler; Black Lotus
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2

@@ -1,0 +1,42 @@
+# Canopy Crawler enters with one +1/+1 counter for Brushstrider. Ghostly Flicker exiles and returns it: a new object (CR 400.7) that amplifies as
+# it enters, though it was not cast. Bot1 reveals Brushstrider again, and Arboreal Grazer too: two counters, not three.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Canopy Crawler
+Brushstrider
+Arboreal Grazer
+Ghostly Flicker
+Mox Sapphire
+Sol Ring
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Canopy Crawler.Cast
+Bot1.Choose(Brushstrider)
+? Bot1.Battlefield.Canopy Crawler.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ghostly Flicker.Cast
+Bot1.Target(Bot1.Battlefield.Canopy Crawler; Bot1.Battlefield.Mox Emerald)
+Bot1.Choose(Brushstrider; Arboreal Grazer)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Canopy Crawler.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Canopy Crawler.Tapped = false

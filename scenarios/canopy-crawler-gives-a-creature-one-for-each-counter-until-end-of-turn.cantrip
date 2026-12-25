@@ -1,0 +1,49 @@
+# Canopy Crawler ({3}{G} 2/2, amplify 1), paid with exactly {R}{R}{R}{G}, reveals two Beast cards and enters with two +1/+1 counters. It can't tap
+# the turn it came (CR 302.6). On turn 3 "{T}: Target creature gets +1/+1 until end of turn for each +1/+1 counter on this creature" makes
+# Bot1's own Ornithopter a 2/4 until the turn ends; Mox Emerald is no creature and is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Canopy Crawler
+Brushstrider
+Arboreal Grazer
+Ornithopter
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Canopy Crawler.Cast
+? Bot1.Mana =
+Bot1.Choose(Brushstrider; Arboreal Grazer)
+? Bot1.Battlefield.Canopy Crawler.Counters.PlusOnePlusOne = 2
+! Bot1.Battlefield.Canopy Crawler.Activate(Ornithopter; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Canopy Crawler.Activate(Mox Emerald)
+Bot1.Battlefield.Canopy Crawler.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Canopy Crawler.Tapped = true
+? Bot1.Battlefield.Canopy Crawler.Power = 4
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Canopy Crawler.Power = 4
