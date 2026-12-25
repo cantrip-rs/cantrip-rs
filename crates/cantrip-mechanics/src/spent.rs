@@ -13,6 +13,12 @@ pub fn two<const M: u8>(q: &dyn Query, asker: &Asker) -> bool {
     q.obj(asker.source).spent.get(Mana::ALL[M as usize]) >= 2
 }
 
+/// Whether at least one mana of the kind `M` (`spent::one::<{ Mana::U as u8 }>`) was spent to cast the source of the ability, read
+/// as `two` reads it. "If {U} was spent to cast it" (CR 601.2h, 603.4): Ogre Savant prints it.
+pub fn one<const M: u8>(q: &dyn Query, asker: &Asker) -> bool {
+    q.obj(asker.source).spent.get(Mana::ALL[M as usize]) >= 1
+}
+
 /// "When this creature enters, sacrifice it unless {C} was spent to cast it" (CR 608.2c, 601.2h, 701.21a): when the ability
 /// resolves, its controller sacrifices the permanent it came from unless at least one mana of the kind `M` (a `Mana` as `u8`:
 /// `spent::sacrifice_this_unless_spent::<{ Mana::W as u8 }>`) was spent to cast it. The mana is read from the object, so it
