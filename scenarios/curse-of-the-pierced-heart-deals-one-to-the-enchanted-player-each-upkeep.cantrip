@@ -1,0 +1,40 @@
+# Curse of the Pierced Heart (CR 503.1a, 120.3): "At the beginning of enchanted player's upkeep, this Aura deals 1 damage to that
+# player or a planeswalker that player controls." Bot1 casts it on Bot2 on turn 1 (Mountain and Mox Emerald pay {1}{R}). Bot2 has no
+# planeswalker, so the damage goes to Bot2 itself at each of its upkeeps on turns 2 and 5: 20 to 18. Bot1 and Bot3 take nothing.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Curse of the Pierced Heart
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Curse of the Pierced Heart.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 20

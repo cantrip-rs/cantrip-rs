@@ -1,0 +1,6 @@
+{
+  "name": "Curse of the Pierced Heart",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nAt the beginning of enchanted player's upkeep, this Aura deals 1 damage to that player or a planeswalker that player controls."
+}
