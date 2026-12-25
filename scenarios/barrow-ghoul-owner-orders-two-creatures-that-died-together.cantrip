@@ -1,0 +1,49 @@
+# Pyroclasm on turn 4 puts Memnite and Ornithopter into Bot1's graveyard together. Barrow Ghoul reads the order of that graveyard,
+# so Bot1 arranges them (CR 404.3), Memnite on top, and the upkeep trigger on turn 5 exiles Memnite, not Ornithopter.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Memnite
+Ornithopter
+Barrow Ghoul
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Pyroclasm
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Barrow Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Memnite; Ornithopter)
+? Bot1.Graveyard = Memnite; Ornithopter
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+
+[Expect]
+Exile = Memnite
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield = Barrow Ghoul; Mox Jet; Mox Ruby

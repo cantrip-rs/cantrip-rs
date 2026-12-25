@@ -1,0 +1,49 @@
+# Barrow Ghoul exiles the top creature card of the graveyard (CR 404.2): two Entombs put Grizzly Bears, then Memnite there, and
+# the second Entomb and Black Lotus lie among them. The Memnite, the higher of the two creature cards, is exiled though a
+# noncreature card is above it, and the Bears stay.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Barrow Ghoul
+Entomb
+Entomb
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Barrow Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+? Bot1.Graveyard = Entomb; Memnite; Entomb; Grizzly Bears; Black Lotus
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Memnite
+Bot1.Graveyard = Entomb; Entomb; Grizzly Bears; Black Lotus
+Bot1.Battlefield = Barrow Ghoul; Gleemox
