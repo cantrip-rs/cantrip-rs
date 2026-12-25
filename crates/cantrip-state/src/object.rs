@@ -2188,6 +2188,10 @@ pub enum EffectKind {
     /// "It can't be sacrificed" (CR 101.2, 701.21a) for as long as the effect lasts (Slicer, Hired Muscle's "this turn"): as
     /// `Keyword::CantBeSacrificed`, but an effect, not an ability, so a permanent that loses its abilities is still under it.
     CantBeSacrificed,
+    /// "You can't sacrifice [it]" (CR 101.2, 701.21a) for as long as the effect lasts: its controller, "you", can't, while
+    /// another player who comes to control the permanent can (Call for Aid's "you can't sacrifice those creatures this turn").
+    /// An effect, not an ability of the permanent, as `CantBeSacrificed` is.
+    CantBeSacrificedByYou,
     /// "[It] can't phase out" (CR 101.2, 702.26) for as long as the effect lasts: phasing does not phase it out in its
     /// controller's untap step, and no effect does (Ertai's Familiar). A resolved effect, not an ability of the permanent.
     CantPhaseOut,

@@ -2039,12 +2039,17 @@ pub fn cant_phase_out(q: &dyn Query, id: ObjectId) -> bool {
 
 /// Whether the permanent `id` can't be sacrificed (CR 101.2, 701.21a), for any reason and by anyone: it has "this permanent
 /// can't be sacrificed" (`Keyword::CantBeSacrificed`, printed or granted, so losing its abilities ends it), a resolved effect
-/// says so (`EffectKind::CantBeSacrificed`, which it keeps whatever abilities it loses), or a static ability of a permanent or
+/// says so (`EffectKind::CantBeSacrificed`, which it keeps whatever abilities it loses; `EffectKind::CantBeSacrificedByYou`,
+/// while the effect's controller controls it, as only who controls a permanent can sacrifice it), or a static ability of a permanent or
 /// of an emblem does (`CardDef::sacrifice_bans`: Assault Suit's equipped creature). Asked only where a sacrifice would be
 /// made, chosen or paid.
 pub fn cant_be_sacrificed(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -> bool {
     q.chars(id).has(Keyword::CantBeSacrificed)
-        || q.state().effects.iter().any(|e| e.affected == id && e.kind == EffectKind::CantBeSacrificed)
+        || q.state().effects.iter().any(|e| {
+            e.affected == id
+                && (e.kind == EffectKind::CantBeSacrificed
+                    || e.kind == EffectKind::CantBeSacrificedByYou && e.controller == q.state().obj(id).controller)
+        })
         || any_static(q, cards, RuleList::SacrificeBans, |d| d.sacrifice_bans, |rule, asker| rule(q, asker, id))
 }
 

@@ -102,3 +102,20 @@ fn a_choice_of_what_to_sacrifice_offers_only_the_choosers_own_permanents() {
         other => panic!("expected the question narrowed, got {other:?}"),
     }
 }
+
+/// "You can't sacrifice [it]" (CR 101.2): the effect's controller can't, while the player who controls the permanent next can.
+#[test]
+fn a_permanent_you_cant_sacrifice_is_sacrificed_by_another_player_who_controls_it() {
+    let (mut game, table) = game();
+    let relic = put(&mut game, table, &RELIC, YOU);
+    let theirs = put(&mut game, table, &RELIC, THEM);
+    let bear = put(&mut game, table, &BEAR, YOU);
+    let mut cx = cx(&mut game);
+    cantrip_api::Game::add_effect(&mut cx, relic, bear, EffectKind::CantBeSacrificedByYou, Duration::EndOfTurn);
+    assert!(!cantrip_api::Game::can_sacrifice(&cx, YOU, bear));
+    assert!(cantrip_api::Game::sacrifice(&mut cx, YOU, &[bear]).is_empty());
+    assert!(cantrip_api::Game::can_sacrifice(&cx, YOU, relic), "only that permanent");
+    cantrip_api::Game::add_effect(&mut cx, theirs, bear, EffectKind::Control(THEM), Duration::Indefinite);
+    assert!(cantrip_api::Game::can_sacrifice(&cx, THEM, bear));
+    assert_eq!(cantrip_api::Game::sacrifice(&mut cx, THEM, &[bear]).count(), 1);
+}

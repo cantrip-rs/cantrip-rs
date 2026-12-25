@@ -2188,6 +2188,7 @@ impl<'a> Projector<'a> {
                     }
                     EffectKind::CantActivateAbilities => "Its activated abilities can't be activated",
                     EffectKind::CantBeSacrificed => "Can't be sacrificed",
+                    EffectKind::CantBeSacrificedByYou => "Can't be sacrificed by the player who gained control of it",
                     EffectKind::CantPhaseOut => "Can't phase out",
                     EffectKind::CantBecomeUntapped => "Can't become untapped",
                     EffectKind::CantPhaseIn => "Can't phase in",
