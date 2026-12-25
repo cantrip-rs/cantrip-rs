@@ -1,0 +1,46 @@
+# Serene Remembrance with all its targets illegal does not resolve (CR 608.2b; the ruling): Bot1 answers its own spell with Tormod's Crypt, exiling
+# Bot2's graveyard and both targets in it. No library is shuffled and Serene Remembrance goes to Bot1's graveyard, not into the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Thought Scour
+Serene Remembrance
+Tormod's Crypt
+Forest x10
+
+[Bot2 Deck]
+Island x7
+Sol Ring
+Memnite
+Island x5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Serene Remembrance.Cast
+Bot1.Target(Bot2.Graveyard.Sol Ring; Bot2.Graveyard.Memnite)
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Sol Ring; Memnite
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
+Bot1.Graveyard = Serene Remembrance; Tormod's Crypt; Black Lotus; Thought Scour

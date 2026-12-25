@@ -1,0 +1,6 @@
+{
+  "name": "Serene Remembrance",
+  "manaCost": "{G}",
+  "type": "Sorcery",
+  "oracleText": "Shuffle Serene Remembrance and up to three target cards from a single graveyard into their owners' libraries."
+}
