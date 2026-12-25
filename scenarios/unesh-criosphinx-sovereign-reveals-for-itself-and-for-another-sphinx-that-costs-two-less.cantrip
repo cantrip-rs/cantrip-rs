@@ -1,0 +1,59 @@
+# Unesh, Criosphinx Sovereign costs its whole {4}{U}{U}: it works only from the battlefield. As it enters four cards are
+# revealed, Bot2 separates them and Bot1 keeps the first pile. Sphinx of Clear Skies, {3}{U}{U}, then costs {1}{U}{U}
+# and, being another Sphinx, reveals the next four. Unesh has flying.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Mana Crypt
+Unesh, Criosphinx Sovereign
+Sphinx of Clear Skies
+Island
+Lightning Bolt
+Counterspell
+Dark Ritual
+Memnite
+Shock
+Hill Giant
+Grizzly Bears
+Ornithopter
+Giant Growth
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mana Crypt.Activate
+! Bot1.Hand.Unesh, Criosphinx Sovereign.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unesh, Criosphinx Sovereign.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose(Bot1.Library.Lightning Bolt; Bot1.Library.Memnite)
+Bot1.Modes(First pile)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sphinx of Clear Skies.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose()
+Bot1.Modes(Second pile)
+? Bot1.Battlefield.Unesh, Criosphinx Sovereign.Keywords = Flying
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Grizzly Bears; Hill Giant; Island; Lightning Bolt; Memnite; Ornithopter; Shock
+Bot1.Graveyard = Black Lotus; Dark Ritual; Counterspell; Black Lotus
+Bot1.Library = Giant Growth
