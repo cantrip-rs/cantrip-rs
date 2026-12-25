@@ -1,0 +1,59 @@
+# Time and Tide ({U}{U}) on turn 3: Bot1's Breezekeeper (phasing) phased out in the untap step before it, and phases in; Bot2's
+# Sandbar Crocodile (phasing) phases out. It is one event for every player: Breezekeeper, back with phasing, does not go out again.
+# Memnite, without phasing, stays. The Crocodile is back in Bot2's next untap step (CR 502.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Breezekeeper
+Time and Tide
+Memnite
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Sandbar Crocodile
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breezekeeper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Sandbar Crocodile.Cast
+[T3 Bot1.Main1]
+? Bot1.PhasedOut = Breezekeeper
+? Bot2.PhasedOut.Count = 0
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Time and Tide.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield = Breezekeeper; Island; Memnite; Mox Sapphire
+? Bot1.PhasedOut.Count = 0
+? Bot2.PhasedOut = Sandbar Crocodile
+? Bot2.Battlefield = Mox Sapphire; Mox Sapphire
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.PhasedOut.Count = 0
+Bot2.Battlefield = Mox Sapphire; Mox Sapphire; Sandbar Crocodile
