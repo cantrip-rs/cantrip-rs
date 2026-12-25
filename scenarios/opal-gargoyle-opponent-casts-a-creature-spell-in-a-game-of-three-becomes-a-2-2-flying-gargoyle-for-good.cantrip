@@ -1,0 +1,53 @@
+# Opal Gargoyle in a game of three: Bot3 (not the next player) casts Savannah Lions on turn 3. Opal Gargoyle becomes a 2/2 Gargoyle
+# with flying. Bot2, the other opponent, casts nothing and is left alone.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Opal Gargoyle
+Plains x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Opal Gargoyle.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+? Bot1.Battlefield.Opal Gargoyle.Types = Enchantment
+Bot3.Hand.Plains.Play
+Bot3.Hand.Savannah Lions.Cast
+Bot3.Battlefield.Plains.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Opal Gargoyle.Types = Creature
+Bot1.Battlefield.Opal Gargoyle.Keywords = Flying
+Bot1.Battlefield.Opal Gargoyle.Subtypes = Gargoyle
+Bot2.Battlefield.Count = 0

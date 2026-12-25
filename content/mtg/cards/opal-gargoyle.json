@@ -1,0 +1,6 @@
+{
+  "name": "Opal Gargoyle",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "When an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 2/2 Gargoyle creature with flying."
+}

@@ -1,0 +1,42 @@
+# Opal Gargoyle: the trigger is for an opponent casting a CREATURE spell. Bot2 casts Lightning Bolt (an instant) on turn 2, so the
+# trigger does not fire and Opal Gargoyle stays an enchantment (CR 603.2, 205.2a).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Opal Gargoyle
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Opal Gargoyle.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Opal Gargoyle.Types = Enchantment
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Opal Gargoyle.Types = Enchantment
+Bot1.Battlefield.Opal Gargoyle.Power = (absent)
