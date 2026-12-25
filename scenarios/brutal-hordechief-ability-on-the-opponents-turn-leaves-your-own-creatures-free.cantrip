@@ -1,0 +1,52 @@
+# Bot1 uses Brutal Hordechief's ability on Bot2's turn 4. Only creatures its opponents control must block, so when Bot2's Memnite attacks Bot1,
+# Bot1's untapped Hordechief may stay back: Bot1 takes 1 (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Brutal Hordechief
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Brutal Hordechief.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Brutal Hordechief.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block()
+
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
