@@ -1,0 +1,91 @@
+# Shriveling Rot entwined in the main phase, with exactly its seven mana and no red ({2}{B}{B} plus {2}{B}). Bot2 Shocks its own Yoked Ox
+# (0/4): the 2 damage wouldn't kill it, but the first mode destroys it, and the second costs Bot2 its toughness, 4 life. Bot2 then
+# Disfigures its Muck Rats (1/1): it dies as a -1/-1, dealt no damage, and a negative toughness costs no life (CR 107.1b).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Sol Ring
+Mox Jet
+Mox Pearl
+Shriveling Rot
+Island x20
+[Bot2 Deck]
+Plains
+Yoked Ox
+Mox Jet
+Muck Rats
+Mountain
+Shock
+Disfigure
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Shriveling Rot.Cast
+Bot1.Modes(Entwine {2}{B})
+Bot1.Modes(1; 2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Yoked Ox = (absent)
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disfigure.Cast(Muck Rats)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Muck Rats = (absent)
+Bot2.Life = 16
+Bot1.Life = 20
