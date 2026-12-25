@@ -1,0 +1,32 @@
+# Pit Raptor costs {2}{B}{B} (4 mana). On turn 1 Swamp, Mox Jet and Mox Pearl make only 3 mana, one short, so the cast is refused (Mana: short)
+# and the Raptor stays in hand.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Pit Raptor
+Swamp
+Plains
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Pit Raptor.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Hand.Count = 4

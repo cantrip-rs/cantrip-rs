@@ -1,0 +1,79 @@
+# Pit Raptor 4/3 first strike. Turn 1 and turn 2 as in the flying scenario: Bot2's Hill Giant (3/3) is on the battlefield by turn 2.
+# Turn 3 the Raptor pays its upkeep and stays home. Turn 4 Bot2 attacks with the Hill Giant and Bot1 blocks with the Raptor. First strike:
+# the Raptor deals 4 before the Giant deals damage, so the Giant dies and the Raptor (toughness 3) survives undamaged. Without first strike
+# the 3 damage would kill the Raptor.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Pit Raptor
+Swamp
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Hill Giant
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pit Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hill Giant.Cast(Spend: R, G, W, B)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Pit Raptor > Hill Giant)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Pit Raptor.Power = 4
+Bot1.Battlefield.Pit Raptor.Toughness = 3
+Bot2.Graveyard = Hill Giant
