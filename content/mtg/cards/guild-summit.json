@@ -1,0 +1,6 @@
+{
+  "name": "Guild Summit",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, you may tap any number of untapped Gates you control. Draw a card for each Gate tapped this way.\nWhenever a Gate you control enters, draw a card."
+}

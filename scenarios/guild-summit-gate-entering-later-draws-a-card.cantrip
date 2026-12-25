@@ -1,0 +1,38 @@
+# Guild Summit's second ability: "Whenever a Gate you control enters, draw a card." Guild Summit is cast first with no Gates on the
+# battlefield (nothing to tap), then Bot1's Azorius Guildgate enters on turn 3 and draws one card.
+[Bot1 Deck]
+Guild Summit
+Black Lotus
+Azorius Guildgate
+Simic Guildgate
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Guild Summit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+[T3 Bot1.Main1]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Azorius Guildgate.Tapped = true
+Bot1.Battlefield.Guild Summit.Tapped = false
