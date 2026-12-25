@@ -1,0 +1,54 @@
+# Boros Elite ({W}, 1/1): battalion, this creature gets +2/+2 until end of turn when it and two other creatures attack.
+# Turn 1 Bot1 plays Plains and casts Boros Elite. Turn 3 Plains and Thraben Inspector. Turn 5 Mountain and Akrasan Squire.
+# Turn 7 Inspector, Boros Elite and Squire attack Bot2: Elite is 3/3 in combat, damage 1 + 1 + 3 = 5, Bot2 20 -> 15.
+# On turn 9 Elite is 1/1 again: the bonus ended at the cleanup step of turn 7.
+
+[Bot1 Deck]
+Plains
+Boros Elite
+Thraben Inspector
+Akrasan Squire
+Plains
+Mountain
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boros Elite.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Attack(Thraben Inspector > Bot2; Boros Elite > Bot2; Akrasan Squire > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Boros Elite.Power = 3
+? Bot1.Battlefield.Boros Elite.Toughness = 3
+[T7 Bot1.Main2]
+Bot1.Pass
+[T8 Bot2.End]
+[T9 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Battlefield.Boros Elite.Power = 1
+Bot1.Battlefield.Boros Elite.Toughness = 1
+Bot1.Battlefield.Count = 7
