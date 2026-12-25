@@ -1,0 +1,38 @@
+# Aether Channeler ({2}{U}, "When this creature enters, choose one — • Create a 1/1 white Bird creature token with flying. • Return
+# another target nonland permanent to its owner's hand. • Draw a card."): the same turns as the mode-three scenario, but Bot1 chooses
+# the first mode. One 1/1 white Bird with flying enters, no card is drawn, and nothing is returned: the battlefield is the Island,
+# the Channeler and the Bird, and the hand keeps its four Islands.
+
+[Bot1 Deck]
+Black Lotus
+Aether Channeler
+Island
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aether Channeler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Bird Token.Power = 1
+Bot1.Battlefield.Bird Token.Toughness = 1
+Bot1.Battlefield.Bird Token.Colors = White
+Bot1.Battlefield.Bird Token.Keywords = Flying
+Bot1.Graveyard = Black Lotus
