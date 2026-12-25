@@ -1,0 +1,11 @@
+{
+  "name": "Chasm Drake",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Drake",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature attacks, target creature you control gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
