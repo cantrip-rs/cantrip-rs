@@ -342,8 +342,9 @@ pub struct LifeChange {
     pub paid: u32,
     /// The controller of the spell or ability whose effect this is (CR 109.5, 119.3, 609.1; `Query::effect_controller`): what "if
     /// a spell or ability would cause its controller to gain life" is about, Rain of Gore's. A replacement effect's is its
-    /// controller, and so is that of a prevention effect that gains what it prevented. None for what damage itself causes, whoever
-    /// deals it - the loss (CR 120.3a) and lifelink's gain (CR 120.3f, 702.15b) - and for a cost, whose life no effect gives or
+    /// controller, and so is that of a prevention effect that gains what it prevented. Lifelink's gain (CR 120.3f, 702.15b) is caused by
+    /// the spell or ability whose effect dealt the damage (CR 120.2b, Firesong and Sunspeaker's ruling of 2018-04-27). None for
+    /// lifelink's gain from combat damage, for the loss damage causes (CR 120.3a), and for a cost, whose life no effect gives or
     /// takes (CR 118.1). Set by the core, never by a replacement.
     pub by: Option<PlayerId>,
 }

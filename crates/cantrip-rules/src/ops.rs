@@ -5920,10 +5920,12 @@ impl DamageBatch {
     /// game as it now is - and none applied yet.
     fn prepare_results(&mut self, cx: &mut Cx, prevention_gains: Vec<(PlayerId, i64)>) -> DamageResults {
         // Each result: its player, its signed amount, whether it is the loss damage dealt to them causes (CR 120.3a), and whose
-        // effect it is: a prevention effect's gain is by its controller, what damage and lifelink cause is no effect's.
+        // effect it is: a prevention effect's gain is by its controller; lifelink's is by the controller of the spell or ability whose
+        // effect dealt the damage, no one's where combat did (CR 120.2a, 120.2b); the loss damage causes is no effect's.
         let mut life: Vec<(PlayerId, i64, bool, Option<PlayerId>)> =
             std::mem::take(&mut self.life).into_iter().map(|(p, amount)| (p, amount, true, None)).collect();
-        life.extend(std::mem::take(&mut self.lifelink).into_iter().map(|(_, controller, amount)| (controller, amount, false, None)));
+        let by = cx.effect_controller();
+        life.extend(std::mem::take(&mut self.lifelink).into_iter().map(|(_, controller, amount)| (controller, amount, false, by)));
         life.extend(prevention_gains.into_iter().map(|(p, amount)| (p, amount, false, Some(p))));
         let mut changes = Vec::with_capacity(life.len());
         let mut counters = std::mem::take(&mut self.counters);

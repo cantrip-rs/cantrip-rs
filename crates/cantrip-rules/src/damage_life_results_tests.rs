@@ -220,18 +220,20 @@ fn the_floor_knows_a_loss_is_damages_result() {
     assert_eq!(cx.s().player(YOU).life, -5);
 }
 
-/// `LifeChange::by`: lifelink's gain is a result of the damage, no spell's or ability's doing (CR 120.3f, 702.15b), and a change made
-/// with nothing resolving is nobody's. A prevention effect's gain is its controller's (CR 615.5): that one Rain of Gore turns.
+/// `LifeChange::by`: lifelink's gain is the doing of the spell or ability whose effect dealt the damage (CR 120.2b, 120.3f), nobody's
+/// where none did, and so is a change made with nothing resolving. A prevention effect's gain is its controller's (CR 615.5): that one Rain of Gore turns.
 #[test]
 fn a_gain_knows_the_controller_of_the_effect_that_causes_it() {
     let Table { mut game, strike, giant, lifelinker, .. } = table(&[&RAIN]);
     let mut cx = cx(&mut game);
     damage(&mut cx, lifelinker, Target::Player(THEM), 3, false);
-    assert_eq!(changes(&cx, YOU), [3], "lifelink is not a spell or ability causing the gain");
+    assert_eq!(changes(&cx, YOU), [3], "no spell or ability dealt the damage");
     change_life(&mut cx, YOU, 1);
     assert_eq!(changes(&cx, YOU), [3, 1], "nothing is resolving");
     awe_strike(&mut cx, strike, giant);
     damage(&mut cx, giant, Target::Player(YOU), 5, false);
     assert_eq!(changes(&cx, YOU), [3, 1, -5]);
     assert_eq!(cx.s().player(YOU).life, 1);
+    cx.acting_as(YOU, |cx| damage(cx, lifelinker, Target::Player(THEM), 3, false));
+    assert_eq!(changes(&cx, YOU), [3, 1, -5, -3], "an effect of YOU's dealt the damage, so it causes lifelink's gain");
 }
