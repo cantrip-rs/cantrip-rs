@@ -1,0 +1,6 @@
+{
+  "name": "Stranglehold",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "Your opponents can't search libraries.\nIf an opponent would begin an extra turn, that player skips that turn instead."
+}
