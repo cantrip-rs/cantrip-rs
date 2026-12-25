@@ -530,7 +530,8 @@ searches only the values those players have. An activated ability's defined X is
   creatures without a type (`protection_creatures_without`: Harbinger of Spring's non-Spirit creatures), a least mana value
   (`protection_mana_value`: Mistmeadow Skulk), players, colored spells and everything; `Chars::protected_from_by` judges a
   source against them for targeting, damage, blocking and attaching, reading the source's mana value (a closure, worked out only
-  when the protection reads it) at each of those sites. Protection whose effect "doesn't remove this Aura" or "doesn't
+  when the protection reads it) at each of those sites. Protection from snow (`protection_snow`: Ronom Hulk) reads its supertypes.
+  Protection whose effect "doesn't remove this Aura" or "doesn't
   remove Auras" (702.16n: Black Ward, Cho-Manno's Blessing, Tattoo Ward, Spectra Ward) is `Chars::protection_spared`
   (`Chars::protect_sparing`, `Spares`), from colors and card types, kept apart from `protection`: it is protection everywhere
   (`protection_colors`, `protection_card_types`), and only the Aura state-based action (704.5m, `attach::host_allows` not

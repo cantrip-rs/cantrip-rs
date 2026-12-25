@@ -1836,6 +1836,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         spell: false,
         protection_colored_spells: false,
         protection_multicolored: false,
+        protection_snow: false,
         protection_everything: false,
         hexproof_from: worded_hexproof(def.hexproof_from, words),
         must_attack: 0,
@@ -3268,7 +3269,7 @@ fn fields(c: &Chars) -> [(&'static str, Field); 24] {
         ("protection from creatures without", Field::Bits(c.protection_creatures_without.0.to_vec())),
         ("protection from mana value", Field::Number(c.protection_mana_value.map(|v| v as i32))),
         // The card name (CR 702.16a) as a hash.
-        ("protection from players and a name", Field::Bits(vec![c.protection_players.into(), name_bits(c.protection_name)])),
+        ("protection from players, snow and a name", Field::Bits(vec![u64::from(c.protection_players) | u64::from(c.protection_snow) << 8, name_bits(c.protection_name)])),
         ("hexproof from", bits(c.hexproof_from.0.into())),
         ("abilities", Field::Abilities(c.abilities.iter().flatten().copied().collect())),
         ("name", plain(&|h| c.name.hash(h))),
@@ -3432,6 +3433,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protection_colorless = !c.protection_colorless);
     vary(&|c| c.protection_colored_spells = !c.protection_colored_spells);
     vary(&|c| c.protection_multicolored = !c.protection_multicolored);
+    vary(&|c| c.protection_snow = true);
     vary(&|c| c.protection_everything = !c.protection_everything);
     vary(&|c| c.must_attack += 1);
     vary(&|c| c.toxic += 1);
@@ -4023,6 +4025,7 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::ProtectionFromManaValueAtLeast(_)
         | EffectKind::ProtectionFromColoredSpells
         | EffectKind::ProtectionFromMulticolored
+        | EffectKind::ProtectionFromSnow
         | EffectKind::HexproofFrom(_)
         | EffectKind::ProtectionFromEverything
         | EffectKind::ProtectionFromPlayer(_)
@@ -4168,6 +4171,7 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Ability, EffectKind::ProtectionFromManaValueAtLeast(least)) => chars.protect_from_mana_value_at_least(least),
             (Layer::Ability, EffectKind::ProtectionFromColoredSpells) => chars.protection_colored_spells = true,
             (Layer::Ability, EffectKind::ProtectionFromMulticolored) => chars.protection_multicolored = true,
+            (Layer::Ability, EffectKind::ProtectionFromSnow) => chars.protection_snow = true,
             (Layer::Ability, EffectKind::HexproofFrom(qualities)) => chars.hexproof_from = chars.hexproof_from.and(qualities),
             (Layer::Ability, EffectKind::ProtectionFromEverything) => chars.protection_everything = true,
             (Layer::Ability, EffectKind::ProtectionFromPlayer(p)) => chars.protection_players |= 1 << p.0,
@@ -4844,6 +4848,7 @@ mod tests {
             spell: false,
             protection_colored_spells: false,
             protection_multicolored: false,
+            protection_snow: false,
             protection_everything: false,
             hexproof_from: HexproofFrom::NONE,
             must_attack: 0,

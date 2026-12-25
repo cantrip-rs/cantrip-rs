@@ -36,6 +36,7 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     chars.protection_players |= theirs.protection_players;
     chars.protection_colorless |= theirs.protection_colorless;
     chars.protection_colored_spells |= theirs.protection_colored_spells;
+    chars.protection_snow |= theirs.protection_snow;
     chars.protection_multicolored |= theirs.protection_multicolored;
     chars.protection_everything |= theirs.protection_everything;
     if let Some(least) = theirs.protection_mana_value {
@@ -161,6 +162,17 @@ pub fn from_mana_value_at_least_apply<const LEAST: u32>(_: &dyn LayerQuery, _: O
 /// 3 or greater".
 pub const fn from_mana_value_at_least<const LEAST: u32>(text: &'static str) -> StaticDef {
     static_ability(Layer::Ability, itself, from_mana_value_at_least_apply::<LEAST>, text)
+}
+
+/// "Protection from snow" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`: from every source with the snow
+/// supertype (CR 205.4a, `Chars::protection_snow`), which is no color or type word of the text (CR 612.2).
+pub fn from_snow_apply(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.protection_snow = true;
+}
+
+/// The permanent's own "protection from snow" (CR 702.16a): Ronom Hulk prints it.
+pub const fn from_snow(text: &'static str) -> StaticDef {
+    static_ability(Layer::Ability, itself, from_snow_apply, text)
 }
 
 /// "Enchanted creature has protection from [color]. This effect doesn't remove this Aura." (CR 702.16n, layer 6) as a static

@@ -54,6 +54,8 @@ pub struct Chars {
     /// Protection from multicolored (CR 702.16a): from objects that are two or more colors (CR 105.2b), which `has_protection`
     /// and `protected_from` read like the others.
     pub protection_multicolored: bool,
+    /// Protection from snow (CR 702.16a, 205.4a): from every source that has the snow supertype, permanent, spell or card.
+    pub protection_snow: bool,
     /// Protection from everything (CR 702.16e): from every source, whatever it is.
     pub protection_everything: bool,
     /// Protection from objects with this name (CR 702.16a, 201.2a): "protection from the chosen card name" (Runed Halo). One
@@ -346,6 +348,7 @@ impl Chars {
         spell: false,
         protection_colored_spells: false,
         protection_multicolored: false,
+        protection_snow: false,
         protection_everything: false,
         protection_name: None,
         hexproof_from: HexproofFrom::NONE,
@@ -405,6 +408,7 @@ impl Chars {
         self.spell = last.spell;
         self.protection_colored_spells = last.protection_colored_spells;
         self.protection_multicolored = last.protection_multicolored;
+        self.protection_snow = last.protection_snow;
         self.protection_everything = last.protection_everything;
         self.protection_name = last.protection_name;
         self.hexproof_from = last.hexproof_from;
@@ -441,7 +445,7 @@ impl Chars {
     }
 
     /// Whether it has any protection (CR 702.16a) - a quality `protected_from` or `protected_from_by` reads: from a color,
-    /// colorless, a player, a card type, a subtype, creatures without one, a mana value, colored spells or everything.
+    /// colorless, a player, a card type, a subtype, creatures without one, a mana value, snow, colored spells or everything.
     pub fn has_protection(&self) -> bool {
         self.protection_reads_source() || self.protection_players != 0 || self.protection_everything
     }
@@ -459,6 +463,7 @@ impl Chars {
             || self.protection_mana_value.is_some()
             || self.protection_colored_spells
             || self.protection_multicolored
+            || self.protection_snow
     }
 
     /// Whether its protection covers every source `controller` controls, whatever its characteristics: from everything (CR
@@ -468,7 +473,7 @@ impl Chars {
     }
 
     /// Whether its protection covers a source with these characteristics (CR 702.16a): a color it is protected
-    /// from, colorless, a card type, a subtype, creatures without one, or a mana value. `mana_value` is the source's,
+    /// from, colorless, a card type, a subtype, creatures without one, a mana value, or snow. `mana_value` is the source's,
     /// worked out only when the protection reads it.
     pub fn protected_from(&self, source: &Chars, mana_value: impl FnOnce() -> u32) -> bool {
         self.covers(self.protection_colors(), self.protection_card_types(), source, mana_value)
@@ -486,6 +491,7 @@ impl Chars {
             || self.protection_mana_value.is_some_and(|least| mana_value() >= least)
             || (self.protection_colored_spells && source.spell && !source.colors.is_empty())
             || (self.protection_multicolored && source.colors.iter().count() >= 2)
+            || (self.protection_snow && source.supertypes.snow)
     }
 
     /// Whether its protection covers a source with these characteristics controlled by `controller` (CR 702.16a):
@@ -544,6 +550,7 @@ impl Chars {
         self.protection_mana_value = None;
         self.protection_colored_spells = false;
         self.protection_multicolored = false;
+        self.protection_snow = false;
         self.protection_everything = false;
         self.protection_name = None;
         self.hexproof_from = HexproofFrom::NONE;

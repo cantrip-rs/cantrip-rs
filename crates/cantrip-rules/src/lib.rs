@@ -1622,6 +1622,7 @@ impl Game {
                     spell: c.spell,
                     protection_colored_spells: c.protection_colored_spells,
                     protection_multicolored: c.protection_multicolored,
+                    protection_snow: c.protection_snow,
                     protection_everything: c.protection_everything,
                     hexproof_from: c.hexproof_from,
                     must_attack: c.must_attack,
