@@ -1,0 +1,53 @@
+# Flamekin Herald: "Commander spells you cast have cascade." Bot1's Isamaru cast from the command zone triggers it. With the trigger
+# on the stack Bot1 Shocks the Herald: the ability is the spell's and has triggered (CR 113.7a), so the cascade still goes past
+# the Island into Memnite. The Shock is no commander spell and asks nothing of its own.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Flamekin Herald
+Black Lotus
+Mox Pearl
+Mox Ruby
+Shock
+Island x3
+Island
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flamekin Herald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+? Stack.Count = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Flamekin Herald)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Flamekin Herald; Shock; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Exile.Count = 0

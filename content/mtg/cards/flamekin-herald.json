@@ -1,0 +1,8 @@
+{
+  "name": "Flamekin Herald",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Elemental Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Commander spells you cast have cascade. (Whenever you cast a commander, exile cards from the top of your library until you exile a nonland card with lesser mana value. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+}
