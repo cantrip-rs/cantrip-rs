@@ -1,0 +1,8 @@
+{
+  "name": "Courtly Provocateur",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Target creature attacks this turn if able.\n{T}: Target creature blocks this turn if able."
+}
