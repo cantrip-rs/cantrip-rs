@@ -1,0 +1,8 @@
+{
+  "name": "Mogg Sentry",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever an opponent casts a spell, this creature gets +2/+2 until end of turn."
+}
