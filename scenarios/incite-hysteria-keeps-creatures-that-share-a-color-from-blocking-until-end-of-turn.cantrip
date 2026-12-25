@@ -1,0 +1,62 @@
+# Incite Hysteria on Bot2's Raging Goblin: that Goblin and Bot2's red Mons's Goblin Raiders can't block on turn 3, while the white
+# Savannah Lions can. On turn 5 the Raiders block again. {2}{R} is paid exactly, and isn't paid without red.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Memnite
+Memnite
+Incite Hysteria
+Mountain
+Island x15
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Raging Goblin
+Mons's Goblin Raiders
+Savannah Lions
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Incite Hysteria.Cast(Raging Goblin; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Incite Hysteria.Cast(Raging Goblin)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite#1; Memnite#2 > Bot2)
+! Bot2.Block(Raging Goblin > Memnite#1)
+! Bot2.Block(Mons's Goblin Raiders > Memnite#1)
+Bot2.Block(Savannah Lions > Memnite#1)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Mons's Goblin Raiders > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Memnite; Memnite; Incite Hysteria

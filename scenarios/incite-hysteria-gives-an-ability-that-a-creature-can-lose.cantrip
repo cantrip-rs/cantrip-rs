@@ -1,0 +1,60 @@
+# Incite Hysteria's "This creature can't block." is an ability the creatures gain, so Turn to Frog, which makes Raging Goblin lose all
+# abilities (CR 613.1f), lets it block again. Mons's Goblin Raiders, which keep the ability, can't.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Memnite
+Incite Hysteria
+Mountain
+Island x15
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Raging Goblin
+Mons's Goblin Raiders
+Turn to Frog
+Mox Jet
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Incite Hysteria.Cast(Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Turn to Frog.Cast(Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Mons's Goblin Raiders > Memnite)
+Bot2.Block(Raging Goblin > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Raging Goblin = (absent)
