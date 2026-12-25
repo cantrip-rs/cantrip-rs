@@ -1,0 +1,40 @@
+# Magistrate's Veto: "White creatures and blue creatures can't block." (CR 509.1b). Bot1's Memnite attacks on turn 3. Bot2's white
+# Savannah Lions may not block it, nor may its blue Merfolk of the Pearl Trident; its colorless Ornithopter may, and does.
+
+[Bot1 Deck]
+Black Lotus
+Magistrate's Veto
+Memnite
+Island x17
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Merfolk of the Pearl Trident
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Magistrate's Veto.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Savannah Lions > Memnite)
+! Bot2.Block(Merfolk of the Pearl Trident > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 1

@@ -1,0 +1,54 @@
+# Sleight of Mind changes "white" to "black" in Magistrate's Veto (CR 612.1, 612.2): on turn 3 Bot2's black Bog Rats may not block Bot1's
+# Memnite, its blue Merfolk of the Pearl Trident still may not, and its white Savannah Lions now may: they kill the Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Magistrate's Veto
+Memnite
+Mox Sapphire
+Sleight of Mind
+Island x15
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Savannah Lions
+Bog Rats
+Merfolk of the Pearl Trident
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Magistrate's Veto.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Magistrate's Veto)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Bog Rats > Memnite)
+! Bot2.Block(Merfolk of the Pearl Trident > Memnite)
+Bot2.Block(Savannah Lions > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Memnite; Sleight of Mind; Black Lotus
