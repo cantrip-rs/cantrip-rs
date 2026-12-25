@@ -1,0 +1,60 @@
+# Arcbound Hybrid dies on turn 2 and Bot1 declines its modular. On turn 3 Arcbound Reclaimer, drawn that turn, puts Hybrid on top of
+# the library. Shock in Bot1's graveyard is no artifact card and Black Lotus is in Bot2's graveyard: neither is a legal target.
+[Bot1 Deck]
+Ancient Tomb
+Sol Ring
+Mox Jet
+Mox Ruby
+Shock
+Arcbound Hybrid
+Memnite
+Arcbound Reclaimer
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Forest x12
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Hand.Arcbound Hybrid.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Arcbound Hybrid)
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+? Bot2.Graveyard = Lightning Bolt; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Arcbound Reclaimer.Cast
+Bot1.Pass
+! Bot1.Battlefield.Arcbound Reclaimer.Activate(Bot1.Graveyard.Shock)
+! Bot1.Battlefield.Arcbound Reclaimer.Activate(Bot2.Graveyard.Black Lotus)
+Bot1.Battlefield.Arcbound Reclaimer.Activate(Bot1.Graveyard.Arcbound Hybrid)
+? Bot1.Battlefield.Arcbound Reclaimer.Counters.PlusOnePlusOne = 1
+? Bot1.Graveyard = Arcbound Hybrid; Shock
+Bot1.Pass
+
+[Expect]
+Bot1.Library.Top = Arcbound Hybrid
+Bot1.Graveyard = Shock
+Bot1.Battlefield.Arcbound Reclaimer.Counters.PlusOnePlusOne = 1
