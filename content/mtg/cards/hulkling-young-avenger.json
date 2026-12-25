@@ -1,0 +1,11 @@
+{
+  "name": "Hulkling, Young Avenger",
+  "manaCost": "{2}{R}{R}",
+  "type": "Legendary Creature — Kree Skrull Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cast a noncreature spell, Hulkling becomes a copy of up to one other target creature until end of turn, except his name is Hulkling, Young Avenger, he's 4/4, and he has flying and this ability.",
+  "keywords": [
+    "Flying"
+  ]
+}

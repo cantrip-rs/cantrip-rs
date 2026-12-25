@@ -1,0 +1,73 @@
+# Hulkling, Young Avenger: a Mox is cast, and he becomes a copy of Phyrexian Walker, except he keeps his name, is 4/4 and has flying
+# and this ability (CR 707.9a-b); he is not legendary, as the Walker isn't. A second Mox makes him a Hill Giant, a third with no
+# target chosen changes nothing. A creature spell does not trigger him. On turn 2 he is himself.
+
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Hill Giant
+Phyrexian Walker
+Black Lotus x2
+Hulkling, Young Avenger
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hulkling, Young Avenger.Cast
+Bot1.Hand.Mox Sapphire.Cast
+! Bot1.Target(Bot1.Battlefield.Hulkling, Young Avenger)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hulkling, Young Avenger.Types = Artifact; Creature
+? Bot1.Battlefield.Hulkling, Young Avenger.Power = 4
+? Bot1.Battlefield.Hulkling, Young Avenger.Toughness = 4
+? Bot1.Battlefield.Hulkling, Young Avenger.Keywords = Flying
+? Bot1.Battlefield.Hulkling, Young Avenger.Supertypes = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hulkling, Young Avenger.Types = Creature
+? Bot1.Battlefield.Hulkling, Young Avenger.Subtypes = Giant
+? Bot1.Battlefield.Hulkling, Young Avenger.Power = 4
+? Bot1.Battlefield.Hulkling, Young Avenger.Keywords = Flying
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hulkling, Young Avenger.Subtypes = Giant
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Hulkling, Young Avenger.Supertypes = Legendary
+Bot1.Battlefield.Hulkling, Young Avenger.Keywords = Flying
