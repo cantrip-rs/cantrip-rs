@@ -608,12 +608,7 @@ pub const DAMAGE_CANT_REDUCE_YOUR_LIFE_BELOW_1: ReplacementDef = replacement(
 /// it. Ancient Adamantoise and Palisade Giant print it.
 fn damage_to_you_and_your_other_permanents(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     let Proposal::Damage(d) = proposal else { return false };
-    d.amount > 0
-        && match d.target {
-            Target::Player(p) => p == asker.controller,
-            Target::Object(id) => id != asker.source && q.is_on_battlefield(id) && q.controller(id) == asker.controller,
-            _ => false,
-        }
+    d.amount > 0 && d.target != Target::Object(asker.source) && crate::redirection::to_you_or_a_permanent_you_control(q, asker, d)
 }
 
 /// "All damage that would be dealt to you" (CR 614.1a, 120.3): damage above zero to the ability's controller, from any source, combat or
@@ -629,6 +624,22 @@ pub fn dealt_to_this_creature_instead(_: &dyn Query, asker: &Asker, proposal: &m
     }
 }
 
+/// "... is dealt to enchanted creature instead" (CR 614.9), or "to equipped creature": the same source deals the same damage to the
+/// creature the source of this static ability is attached to, and the effects not yet applied are judged against it (CR 616.1f);
+/// attached to nothing, it leaves the damage alone. Pariah, Pariah's Shield and With Great Power print it.
+pub fn dealt_to_the_attached_creature_instead(q: &dyn Query, asker: &Asker, proposal: &mut Proposal) {
+    if let (Proposal::Damage(d), Some(creature)) = (proposal, q.state().obj(asker.source).attached_to) {
+        d.target = Target::Object(creature);
+    }
+}
+
+/// "As long as this creature is untapped, ... damage that would be dealt to you by unblocked creatures" (CR 509.1h, 604.1): damage of
+/// any kind, combat or not. Veteran Bodyguard prints it; Weathered Bodyguards' is combat damage only.
+pub fn damage_to_you_by_an_unblocked_creature_while_this_is_untapped(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Damage(d) if d.target == Target::Player(asker.controller) && crate::combat::is_unblocked(q, d.source))
+        && !q.state().obj(asker.source).tapped
+}
+
 /// "... that damage [is] dealt to you instead" (CR 614.9): a lasting replacement effect a spell or ability made redirects the
 /// damage it replaces to its controller, the player its "you" means (CR 109.5). Blood of the Martyr ("you may have that
 /// damage dealt to you instead") and Jade Monolith ("that source deals that damage to you instead").
@@ -638,10 +649,19 @@ pub fn damage_dealt_to_you_instead(_: &dyn Query, asker: &Asker, _: ObjectId, pr
     }
 }
 
+/// "... is dealt to its controller instead", or "to that source's controller" (CR 614.9): the same damage, dealt to the player who
+/// controls its source as it would be dealt - for a source that has left, who last controlled it (CR 608.2h). Harsh Judgment,
+/// Mirror Strike, Reflect Damage and Reverberation print it.
+pub fn dealt_to_its_sources_controller_instead(q: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal) {
+    if let Proposal::Damage(d) = proposal {
+        d.target = Target::Player(q.controller(d.source));
+    }
+}
+
 /// "... that damage is dealt to target creature instead" (CR 614.9): the same damage, dealt to the creature the lasting effect names
 /// (`Query::redirected_to`, `EffectKind::Replacement`'s `into`). Its legality as a target is not checked again; where it has left the
 /// battlefield or is no longer a creature or planeswalker, the core leaves the damage where it was and the effect waiting (CR 614.9,
-/// 609.7b). Nova Pentacle and Soltari Guerrillas print it.
+/// 609.7b). Soltari Guerrillas prints it, and so do the redirections of `redirection`, whose recipient may also be a player.
 pub fn dealt_to_the_named_creature_instead(q: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal) {
     if let Proposal::Damage(d) = proposal {
         d.target = q.redirected_to();

@@ -159,7 +159,8 @@ pub fn enters_with_plus_one_counter_per_mana_spent(g: &mut dyn Game, entering: &
 }
 
 /// "As this [permanent] enters, choose a color" (CR 614.12a), any color, kept on the permanent (CR 607.2d); a color chosen for the
-/// mana it will add is `mana::aura_enters_choosing_a_color`'s. Prismatic Ward, Chromatic Armor, Psychic Allergy and Ward Sliver print it.
+/// mana it will add is `mana::aura_enters_choosing_a_color`'s. Prismatic Ward, Chromatic Armor, Psychic Allergy, Ward Sliver, Diamond
+/// Mare, Prism Ring and Harsh Judgment print it.
 pub fn enters_choosing_a_color(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     entering.chosen_color = Some(crate::choose_color(g, entering.controller, entering.object)?);
     Ok(())
@@ -2573,6 +2574,16 @@ pub fn gain_life_for_each_attacking_creature(g: &mut dyn Game, item: &StackItem)
 /// damage events. This has no legacy `data[0]` fallback.
 pub fn gain_matched_damage_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.gain_life(item.controller, item.matched_damage_amount() as i32);
+    Ok(())
+}
+
+/// "Until end of turn, target creature gains [ability]" as a spell's whole effect (CR 611.2a, 613.1f): the ability is the card's delayed
+/// ability 0, and the creature is its source, so a {T} in its cost is subject to summoning sickness (CR 302.6). Banishing Knack,
+/// Martyrdom and Retraction Helix print it.
+pub fn first_target_gains_first_delayed_ability_until_end_of_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let this = g.obj(item.object).card;
+    g.add_effect(item.object, creature, EffectKind::AddAbility(AbilityRef::delayed(this, 0)), Duration::EndOfTurn);
     Ok(())
 }
 

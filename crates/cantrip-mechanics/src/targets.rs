@@ -14,6 +14,22 @@ fn any_target_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     }
 }
 
+fn creature_planeswalker_or_player_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    player_filter(q, asker, t) || creature_or_planeswalker_filter(q, asker, t)
+}
+
+/// "Target creature, planeswalker, or player" (CR 115.1): no battle, unlike "any target" (CR 115.4). Captain's Maneuver and
+/// Martyrdom print it.
+pub const CREATURE_PLANESWALKER_OR_PLAYER: TargetSpec = target(creature_planeswalker_or_player_filter);
+
+fn creature_planeswalker_or_player_other_than_those_chosen_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_planeswalker_or_player_filter(q, asker, t) && !q.chosen_targets().contains(&t)
+}
+
+/// "Another target creature, planeswalker, or player" after an earlier target of the same spell or ability (CR 115.1, 115.3).
+/// Captain's Maneuver prints it.
+pub const CREATURE_PLANESWALKER_OR_PLAYER_OTHER_THAN_THOSE_CHOSEN: TargetSpec = target(creature_planeswalker_or_player_other_than_those_chosen_filter);
+
 /// A creature, planeswalker or battle on the battlefield (CR 110.4).
 fn creature_planeswalker_or_battle(q: &dyn Query, id: ObjectId) -> bool {
     on_battlefield(q, id) && {
@@ -363,6 +379,14 @@ pub fn attacking_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> boo
 /// "Target attacking creature" (CR 115.1, 506.4): a creature on the battlefield that is attacking when it is chosen and
 /// still is as the ability resolves, or the target is illegal. Raffine, Scheming Seer and Raubahn, Bull of Ala Mhigo print it.
 pub const ATTACKING_CREATURE: TargetSpec = target(attacking_creature_filter);
+
+fn unblocked_creature_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if crate::combat::is_unblocked(q, id))
+}
+
+/// "Target unblocked creature" (CR 115.1, 509.1h): an attacking creature that is not blocked, so none before blockers are
+/// declared (`combat::is_unblocked`). Gossamer Chains and Mirror Strike print it.
+pub const UNBLOCKED_CREATURE: TargetSpec = target(unblocked_creature_filter);
 
 fn attacking_creature_token_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     attacking_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.obj(id).token)
@@ -2114,6 +2138,16 @@ fn creature_of_color_filter<const C: u8>(q: &dyn Query, asker: &Asker, t: Target
 /// `targets::creature_of_color::<{ Color::Black as u8 }>()`.
 pub const fn creature_of_color<const C: u8>() -> TargetSpec {
     target(creature_of_color_filter::<C>)
+}
+
+fn creature_of_color_you_control_filter<const C: u8>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_of_color_filter::<C>(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
+}
+
+/// "Target [color] creature you control" (CR 115.1, 105.2, 109.5): `creature_of_color` under the spell or ability's controller.
+/// Hazduhr the Abbot (white) prints it.
+pub const fn creature_of_color_you_control<const C: u8>() -> TargetSpec {
+    target(creature_of_color_you_control_filter::<C>)
 }
 
 /// "Target [color A] or [color B] creature" (CR 115.1, 105.2): a creature that is either color, or both (two
