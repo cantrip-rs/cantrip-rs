@@ -1,0 +1,57 @@
+# Bot2 controls no black or red permanent, and Bot1's only black permanent is its own Zombie Cannibal (cast on turn 5 with Mox Jet). The
+# trigger has no legal target, so nothing is exiled and Bot1's Zombie Cannibal stays on the battlefield with power 1. Bot2 takes 4 (20 -> 16).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Lightwielder Paladin
+Plains
+Zombie Cannibal
+Swamp x17
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Lightwielder Paladin.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zombie Cannibal.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Lightwielder Paladin > Bot2)
+! Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Exile.Count = 0
+Bot1.Battlefield.Zombie Cannibal.Power = 1

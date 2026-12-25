@@ -1,0 +1,58 @@
+# Sleight of Mind changes "black" to "blue" in Lightwielder Paladin's text (CR 612.2), so its trigger now targets a blue or red permanent:
+# Bot2's black Zombie Cannibal is refused, and its blue Merfolk of the Pearl Trident is chosen and exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Lightwielder Paladin
+Island
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Zombie Cannibal
+Raging Goblin
+Merfolk of the Pearl Trident
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lightwielder Paladin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Zombie Cannibal.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Lightwielder Paladin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Blue)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lightwielder Paladin > Bot2)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot2.Battlefield.Zombie Cannibal)
+Bot1.Target(Bot2.Battlefield.Merfolk of the Pearl Trident)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Exile = Merfolk of the Pearl Trident
+Bot2.Battlefield.Zombie Cannibal.Power = 1
