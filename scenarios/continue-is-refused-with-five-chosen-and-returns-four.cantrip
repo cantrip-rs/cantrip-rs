@@ -1,0 +1,52 @@
+# Continue? chooses up to four creature cards put into your graveyard from the battlefield this turn. Damnation
+# destroys Bot1's five creatures and Bot2's Ornithopter. All five are refused, one too many; Bot1's Black Lotus,
+# no creature card, and Bot2's Ornithopter, in another graveyard, are refused too. Four are chosen and return
+# together, untapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Damnation
+Continue?
+Memnite
+Memnite
+Memnite
+Ornithopter
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Damnation.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Continue?.Cast
+! Bot1.Target(Bot1.Graveyard.Memnite#1; Bot1.Graveyard.Memnite#2; Bot1.Graveyard.Memnite#3; Bot1.Graveyard.Ornithopter#1; Bot1.Graveyard.Ornithopter#2)
+! Bot1.Target(Bot1.Graveyard.Black Lotus#1)
+! Bot1.Target(Bot2.Graveyard.Ornithopter)
+Bot1.Target(Bot1.Graveyard.Memnite#1; Bot1.Graveyard.Memnite#2; Bot1.Graveyard.Ornithopter#1; Bot1.Graveyard.Ornithopter#2)
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Memnite; Memnite; Ornithopter; Ornithopter
+Bot1.Battlefield.Memnite#1.Tapped = false
+Bot1.Graveyard = Continue?; Damnation; Memnite; Black Lotus; Black Lotus
+Bot2.Graveyard = Ornithopter; Island
