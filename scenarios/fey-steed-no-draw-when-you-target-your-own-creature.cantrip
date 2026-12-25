@@ -1,0 +1,37 @@
+# Bot1 casts Giant Growth on its own Fey Steed. The spell is not one an opponent controls, so Bot1 is not asked to draw: only
+# Giant Growth is on the stack, and Bot1's hand is empty after it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Fey Steed
+Giant Growth
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Fey Steed.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Giant Growth.Cast(Fey Steed)
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Fey Steed.Power = 7
+
+[Expect]
+Bot1.Hand.Count = 0
