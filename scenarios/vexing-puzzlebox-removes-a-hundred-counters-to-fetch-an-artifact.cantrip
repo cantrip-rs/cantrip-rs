@@ -1,0 +1,60 @@
+# Under two Doubling Seasons 20 and 5 are 80 and 20 counters: exactly 100, removed all. The search takes an artifact card, not
+# Shock; Darksteel Colossus enters untapped and Bot1's library is shuffled: reversed, it leaves Mind Stone under the last
+# Islands.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Doubling Season
+Vexing Puzzlebox
+Doubling Season
+Island
+Island
+Mind Stone
+Darksteel Colossus
+Shock
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20; 5
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vexing Puzzlebox.Cast(Spend: G, G, G)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot1.Battlefield.Vexing Puzzlebox.Activate(Color: Red)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = 80
+Bot1.Battlefield.Vexing Puzzlebox.Activate(Color: Red)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = 100
+Bot1.Battlefield.Vexing Puzzlebox.Activate(Ability: Remove 100 charge counters)
+! Bot1.Search(Shock)
+Bot1.Search(Darksteel Colossus)
+
+[Expect]
+Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = (absent)
+Bot1.Battlefield.Vexing Puzzlebox.Tapped = true
+Bot1.Battlefield.Darksteel Colossus.Tapped = false
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Shock; Mind Stone

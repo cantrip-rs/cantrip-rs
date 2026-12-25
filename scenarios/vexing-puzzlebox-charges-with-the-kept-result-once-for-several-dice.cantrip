@@ -1,0 +1,39 @@
+# Three players: Iron Mastiff attacks Bot2, Memnite Bot3. Two dice are rolled, 14 and 6; the 6 is ignored (CR 706.6): one
+# trigger, 14 counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Vexing Puzzlebox
+Iron Mastiff
+Memnite
+Mox Ruby
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+6; 14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vexing Puzzlebox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Iron Mastiff.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Iron Mastiff > Bot2; Memnite > Bot3)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = 14
+Bot2.Life = 12

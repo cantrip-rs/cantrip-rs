@@ -1,0 +1,40 @@
+# {3} is not paid by two mana. The first ability is a mana ability: the green mana and the d20's 17 come at once, with nothing
+# on the stack but the trigger, which puts 17 charge counters on it. The green mana casts Elvish Mystic.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Island
+Vexing Puzzlebox
+Elvish Mystic
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Vexing Puzzlebox.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vexing Puzzlebox.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Vexing Puzzlebox.Activate(Color: Green)
+? Bot1.Mana = {G}
+? Bot1.DiceRolled = d20: 17
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = 17
+Bot1.Hand.Elvish Mystic.Cast
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot1.Battlefield.Vexing Puzzlebox.Tapped = true
+Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = 17
