@@ -250,6 +250,20 @@ pub fn you_or_your_permanent_targeted_by_an_opponent(q: &dyn Query, source: Obje
     Some(Fired { subject: if *ability { Target::Ability(*serial) } else { Target::Object(*by) }, data: [controller.0 as u32, by.0] })
 }
 
+/// "Whenever a creature becomes the target of a spell or ability" (CR 115.1, 603.2c): a creature on the battlefield, whoever
+/// controls it and whoever controls the spell or ability. Each creature that becomes a target is its own event, and the creature
+/// is the event's subject. Cowardice and Horobi, Death's Wail print it.
+pub fn a_creature_becomes_the_target(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::BecameTarget { target: Target::Object(t), .. } if q.is_on_battlefield(*t) && q.chars(*t).is(CardType::Creature) => {
+            Fired::about(Target::Object(*t))
+        }
+        _ => None,
+    }
+}
+
+pub const A_CREATURE_BECOMES_THE_TARGET: Trigger = when(EventMask::BECAME_TARGET, a_creature_becomes_the_target);
+
 /// Valiant: "Whenever this creature becomes the target of a spell or ability you control for the first time each turn"
 /// (CR 115.1, 603.2): the creature became the target of something its controller controls, and no earlier event this turn
 /// made it the target of something they control - the history is as it was just before this event, so it holds the earlier
