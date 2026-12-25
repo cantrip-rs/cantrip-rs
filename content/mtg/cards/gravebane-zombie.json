@@ -1,0 +1,8 @@
+{
+  "name": "Gravebane Zombie",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "If this creature would die, put it on top of its owner's library instead."
+}
