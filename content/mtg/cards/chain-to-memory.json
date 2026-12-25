@@ -1,0 +1,6 @@
+{
+  "name": "Chain to Memory",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -4/-0 until end of turn. Scry 2."
+}
