@@ -1,0 +1,8 @@
+{
+  "name": "Rad Rascal",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Devil Employee",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, open an Attraction. (Put the top card of your Attraction deck onto the battlefield.)"
+}
