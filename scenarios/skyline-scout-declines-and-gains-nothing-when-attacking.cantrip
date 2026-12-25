@@ -1,0 +1,32 @@
+# Skyline Scout attacks on turn three with Mox Pearl and Mox Jet untapped, and Bot1 declines to pay {1}{W}: the Scout gains no flying, and Bot2's
+# Phyrexian Walker blocks it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Skyline Scout
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Skyline Scout.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Skyline Scout > Bot2)
+Bot1.Pass
+Bot1.Decline
+Bot2.Block(Phyrexian Walker > Skyline Scout)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Skyline Scout.Keywords = (absent)
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+
+[Expect]
+Bot2.Life = 20
