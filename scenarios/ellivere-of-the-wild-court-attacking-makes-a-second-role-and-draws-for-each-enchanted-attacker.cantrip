@@ -1,0 +1,52 @@
+# Ellivere's attack makes a second Virtuous Role, on Memnite. Bot1 now controls two enchantments, so each Role gives +2/+2: Savannah
+# Lions is 4/3 and Memnite 3/3. Lions, Memnite and Ellivere (4/4, not enchanted) deal 11 combat damage, and Bot1 draws two cards, one
+# for each enchanted creature.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Black Lotus
+Ellivere of the Wild Court
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ellivere of the Wild Court.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Library.Count = 12
+Bot1.Attack(Ellivere of the Wild Court > Bot2; Savannah Lions > Bot2; Memnite > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot1.Battlefield.Savannah Lions.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 3
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 9
+Bot1.Library.Count = 10

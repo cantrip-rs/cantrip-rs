@@ -3,6 +3,17 @@
 
 use cantrip_api::*;
 
+/// "With a mana ability" (CR 605.1a, 605.1b): `chars` has an activated or a triggered mana ability, printed or gained, a basic land type's
+/// own included (CR 305.6). Read off the characteristics given, so a continuous effect may ask it of what the earlier layers made (CR
+/// 613.1f). Moonsilver Key searches for an artifact card with one; Raggadragga, Goreguts Boss cares about creatures with one.
+pub fn has_a_mana_ability(cards: &CardTable, chars: &Chars) -> bool {
+    chars.abilities().any(|a| match cards.ability(a) {
+        AbilityDef::Activated(d) => d.is_mana_ability(),
+        AbilityDef::Triggered(t) => t.mana_ability,
+        _ => false,
+    })
+}
+
 /// "any color that a land an opponent controls could produce" (CR 106.7, 800.4a): capabilities through the current
 /// layers and replacement effects, irrespective of costs or tapped state; only lands of opponents still in the game. Exotic Orchard and Fellwar Stone print it.
 /// Colorless is deliberately absent from the colors returned by the rules query (CR 106.1b).
@@ -16,6 +27,14 @@ pub fn opponents_land_colors(q: &dyn Query, me: &Asker) -> ColorSet {
         }
     }
     colors
+}
+
+/// "You don't lose unspent red mana as steps and phases end" (CR 106.4, 500.5): the red mana of the permanent's controller,
+/// restricted or not, stays in their pool while the permanent is on the battlefield; once it leaves, it is lost as the step or
+/// phase that is under way ends. "Red" is a color word, read through the permanent's words (CR 612.1, 612.2): a text change makes
+/// it another color's mana that is kept. A card's `mana_kept`: Electro, Assaulting Battery and Leyline Tyrant print it.
+pub fn your_unspent_red_mana(q: &dyn Query, asker: &Asker, player: PlayerId, mana: Mana) -> bool {
+    player == asker.controller && mana == q.words(asker.source).color(Color::Red).mana()
 }
 
 /// "Add one mana of any type that a land you control could produce" (CR 106.7, 106.1b): the type, chosen by the ability's
@@ -421,6 +440,50 @@ pub fn enchanted_lands_controller_adds_one_mana_of_any_color(g: &mut dyn Game, i
     Ok(())
 }
 
+/// "... its controller adds an additional {G}" (CR 605.1b, 605.4a): the controller of the land in the trigger's subject
+/// (`enchanted_permanent_tapped_for_mana`) adds one green mana at once. Wild Growth and Wolfwillow Haven print it.
+pub fn enchanted_lands_controller_adds_green(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(land) = item.subject {
+        g.add_mana(g.controller(land), Mana::G, 1);
+    }
+    Ok(())
+}
+
+/// "... its controller adds an additional two mana in any combination of colors" (CR 605.1b, 605.4a, 106.4): the land's
+/// controller chooses each mana, as `add_in_any_combination` asks, and the two are added at once. Market Festival and
+/// Dawn's Reflection print it.
+pub fn enchanted_lands_controller_adds_two_in_any_combination(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(land) = item.subject else { return Ok(()) };
+    let asker = g.item_asker(item, g.controller(land));
+    add_in_any_combination(g, &asker, ColorSet(0b11111), 2)
+}
+
+/// "Enchanted land has "{T}: Add one mana of any color."" (CR 613.1f, 605.1a): the land is granted the mana ability, which is
+/// the Aura's delayed ability at index 0 (`TAP_ADD_ANY_COLOR_ONE`). Urban Utopia, Abundant Growth and Unbridled Growth print it.
+pub const ENCHANTED_LAND_HAS_TAP_ADD_ANY_COLOR_ONE: StaticDef = static_ability(
+    Layer::Ability,
+    crate::attach::attached_object,
+    crate::statics::grant_delayed_ability,
+    "Enchanted land has \"{T}: Add one mana of any color.\"",
+);
+
+/// "{T}: Add one mana of any color." as the delayed ability of the Aura that grants it (CR 605.1a). See
+/// `ENCHANTED_LAND_HAS_TAP_ADD_ANY_COLOR_ONE`.
+pub const TAP_ADD_ANY_COLOR_ONE: AbilityDef = mana_ability(TAP, add_any_color(1), "{T}: Add one mana of any color.");
+
+/// "Enchanted land has "{T}: Add two mana of any one color."" (CR 613.1f, 605.1a): the land is granted the mana ability, which is
+/// the Aura's delayed ability at index 0 (`TAP_ADD_TWO_ANY_ONE_COLOR`). Gift of Paradise, New Horizons and Sheltered Aerie print it.
+pub const ENCHANTED_LAND_HAS_TAP_ADD_TWO_ANY_ONE_COLOR: StaticDef = static_ability(
+    Layer::Ability,
+    crate::attach::attached_object,
+    crate::statics::grant_delayed_ability,
+    "Enchanted land has \"{T}: Add two mana of any one color.\"",
+);
+
+/// "{T}: Add two mana of any one color." as the delayed ability of the Aura that grants it (CR 605.1a). See
+/// `ENCHANTED_LAND_HAS_TAP_ADD_TWO_ANY_ONE_COLOR`.
+pub const TAP_ADD_TWO_ANY_ONE_COLOR: AbilityDef = mana_ability(TAP, add_any_color(2), "{T}: Add two mana of any one color.");
+
 /// "Whenever you tap a creature for mana" (CR 605.1b), the player in `data[0]` for `that_player_adds_an_additional`. Badgermole
 /// Cub prints it.
 pub fn you_tap_a_creature_for_mana(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
@@ -430,6 +493,17 @@ pub fn you_tap_a_creature_for_mana(q: &dyn Query, source: ObjectId, event: &Even
 /// "Whenever you tap a land for mana" (CR 605.1b), as `you_tap_a_creature_for_mana`. Groundchuck & Dirtbag prints it.
 pub fn you_tap_a_land_for_mana(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     you_tap_for_mana(q, source, event, CardType::Land)
+}
+
+/// "Whenever you tap a land for mana, add one mana of any type that land produced" (CR 106.12, 106.12a, 605.1b): a land tapped
+/// for mana by the ability's controller, whoever controls the land, handed to `that_land_produced` for the types of mana its
+/// ability produced - nothing produced triggers nothing. Zendikar Resurgent and Vorinclex, Voice of Hunger print it.
+pub fn you_tap_a_land_for_its_produced_types(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    let (land, player, produced) = land_tapped_for_mana(q, event)?;
+    if player != q.controller(source) {
+        return None;
+    }
+    that_land_produced(land, player, produced)
 }
 
 /// "{T}: Choose a color. Add one mana of that color for each charge counter on this [permanent]" (CR 605.1a, 106.3, 122.6):
@@ -561,5 +635,33 @@ pub fn reveal_from_hand_and_add_for_each(g: &mut dyn Game, asker: &Asker, rule: 
         g.reveal(you, &revealed);
         g.add_mana(you, mana, each * revealed.len() as u32);
     }
+    Ok(())
+}
+
+/// "Destroy target [permanent]. Add [mana]." (CR 701.8a, 106.4, 608.2c): the target is destroyed, then `N` mana of the kind `M`
+/// (`Mana::R as u8`) goes into the spell's controller's pool, whether or not the permanent could be destroyed. A spell whose only
+/// target is illegal doesn't resolve (CR 608.2b), so it adds none. Seismic Spike ({R}{R}), Deconstruct ({G}{G}{G}) and Liturgy of
+/// Blood ({B}{B}{B}) print it.
+pub fn destroy_first_target_then_add<const M: u8, const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::effects::destroy_first_target(g, item)?;
+    g.end_sentence();
+    g.add_mana(item.controller, Mana::ALL[M as usize], N);
+    Ok(())
+}
+
+/// "Add {W}{U}{B}{R}{G}" as a spell or ability that uses the stack resolves (CR 106.4): one mana of each color, in the order
+/// printed. Channel the Suns and Iridescent Tiger print it.
+pub fn add_one_of_each_color(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    for mana in [Mana::W, Mana::U, Mana::B, Mana::R, Mana::G] {
+        g.add_mana(item.controller, mana, 1);
+    }
+    Ok(())
+}
+
+/// "Add `N` mana of any one color" as a spell or ability that uses the stack resolves (CR 106.4, 608.2d): its controller chooses
+/// the color then, and all `N` are of it. Apex of Power (ten), Traitorous Greed and Culber and Stamets, Star-Crossed (two) print it.
+pub fn add_of_any_one_color<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let color = crate::choose_color_for(g, item.controller, item.object, ColorUse::AddMana)?;
+    g.add_mana(item.controller, color.mana(), N);
     Ok(())
 }

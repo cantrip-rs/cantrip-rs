@@ -1,0 +1,8 @@
+{
+  "name": "Lunk Errant",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Giant Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks alone, it gets +1/+1 and gains trample until end of turn."
+}

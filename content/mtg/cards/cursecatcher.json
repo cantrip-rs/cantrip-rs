@@ -1,0 +1,8 @@
+{
+  "name": "Cursecatcher",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Counter target instant or sorcery spell unless its controller pays {1}."
+}

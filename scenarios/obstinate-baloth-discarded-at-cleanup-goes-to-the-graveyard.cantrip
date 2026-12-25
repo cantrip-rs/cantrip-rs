@@ -1,0 +1,22 @@
+# Obstinate Baloth is put onto the battlefield only when "a spell or ability an opponent controls" causes the discard.
+# Discarding down to the maximum hand size is no spell's or ability's doing (CR 514.1), so the Baloth goes to Bot1's
+# graveyard.
+
+[Bot1 Deck]
+Obstinate Baloth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Discard(Obstinate Baloth)
+
+[Expect]
+Bot1.Graveyard = Obstinate Baloth
+Bot1.Hand.Count = 7
+Bot1.Battlefield.Count = 0
+Bot1.Life = 20

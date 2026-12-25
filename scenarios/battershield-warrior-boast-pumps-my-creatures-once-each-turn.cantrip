@@ -1,0 +1,78 @@
+# Battershield Warrior (2/2, {2}{W}; Boast {1}{W}: creatures you control get +1/+1 until end of turn). On turn 5 Bot1 has six
+# sources. Before it attacks, a boast is refused with two mana in the pool (enough for the cost). After the attack one boast
+# pumps every creature Bot1 controls: the Warrior 3/3 and Bot1's Ornithopter 1/3, but Bot2's Ornithopter stays 0/2. A second boast
+# with two more mana is refused (once each turn). Bot2's Ornithopter blocks; on turn 6 the Warrior is 2/2 and Bot1's Ornithopter 0/2.
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Ornithopter
+Battershield Warrior
+Plains x10
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Battershield Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+! Bot1.Battlefield.Battershield Warrior.Activate
+Bot1.Attack(Battershield Warrior > Bot2)
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Battershield Warrior.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Plains#3.Activate
+! Bot1.Battlefield.Battershield Warrior.Activate
+? Bot1.Mana = {W}{W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battershield Warrior.Power = 3
+? Bot1.Battlefield.Battershield Warrior.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Battershield Warrior)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Graveyard = Ornithopter
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Battershield Warrior.Power = 2
+? Bot1.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot1.Battlefield.Battershield Warrior.Power = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Graveyard = Ornithopter

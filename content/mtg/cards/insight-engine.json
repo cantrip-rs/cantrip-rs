@@ -1,0 +1,6 @@
+{
+  "name": "Insight Engine",
+  "manaCost": "{2}{U}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}: Put a charge counter on this artifact, then draw a card for each charge counter on it."
+}

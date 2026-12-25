@@ -1,0 +1,8 @@
+{
+  "name": "Sliptide Serpent",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Serpent",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{3}{U}: Return this creature to its owner's hand."
+}

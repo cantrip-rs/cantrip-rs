@@ -1,0 +1,45 @@
+# "Activate only during your turn, before attackers are declared" (CR 506.8a, 506.8d): refused in the declare attackers step of
+# turn 3, in the main phase after it and in Bot2's main phase of turn 4; still allowed in the beginning of combat step of turn
+# 5.
+[Bot1 Deck]
+Cunning Advisor
+Black Lotus
+Mox Jet
+Memnite
+Plains x12
+
+[Bot2 Deck]
+Shock
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cunning Advisor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Battlefield.Cunning Advisor.Activate(Bot2)
+? Step = Attackers
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Cunning Advisor.Activate(Bot2)
+? Step = Main2
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+! Bot1.Battlefield.Cunning Advisor.Activate(Bot2)
+? Turn = 4
+? Step = Main1
+[T5 Bot1.BeginCombat]
+Bot1.Battlefield.Cunning Advisor.Activate(Bot2)
+? Turn = 5
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock)
+? Bot2.Graveyard = Shock

@@ -128,16 +128,19 @@ impl BlockRequirements {
         if self.obeyed(blocks) < self.most {
             // A requirement left unobeyed by a creature that obeys none, so the caption names a creature that can still obey
             // it; any unobeyed one where every such creature obeys another.
-            let unobeyed = |r: &&crate::RequiredBlock| !blocks.iter().any(|&(b, x)| self.obeys(r, b, x));
+            let unobeyed = |r: &&crate::RequiredBlock| !self.obeyed_by(r, blocks);
             let obeys_any = |c: ObjectId| blocks.iter().any(|&(b, x)| b == c && self.required.iter().any(|r| self.obeys(r, b, x)));
             let r = self
                 .required
                 .iter()
                 .filter(unobeyed)
+                // Nor one to be blocked by exactly one creature that no fewer than two may block, which nothing obeys.
+                .filter(|r| !r.exactly_one || r.attacker.is_none_or(|a| self.limits_of(a).0 <= 1))
                 .find(|r| r.blocker.is_none_or(|b| !obeys_any(b)))
                 .or_else(|| self.required.iter().find(unobeyed))?;
             return match (r.blocker, r.attacker) {
                 (Some(b), other) => issue(b, "must block".into(), other, "509.1c", true),
+                (None, Some(a)) if r.exactly_one => issue(a, "must be blocked by exactly one creature".into(), None, "509.1c", true),
                 (None, Some(a)) => issue(a, "must be blocked".into(), None, "509.1c", true),
                 (None, None) => None,
             };
@@ -155,8 +158,9 @@ impl BlockRequirements {
     /// an attacker's fewest blockers, so only those are searched: the blockers with the most to obey first, their best blocks
     /// first, each choosing which of them to block (a creature that can block several, any set of them up to its capacity). A
     /// branch is cut when it cannot beat the best found (or reach `enough`) - bounded by what the creatures still to come could
-    /// obey, and by what the attackers' room for more blockers lets them obey, whichever is less - or when it leaves an attacker
-    /// short of blockers no remaining creature can make up; the search ends once a declaration reaches the bound.
+    /// obey, and by what the attackers' room for more blockers lets them obey, whichever is less, with the requirements on
+    /// attackers those creatures could be matched to (`Search::matched`) - or when it leaves attackers
+    /// short of blockers the remaining creatures can't make up; the search ends once a declaration reaches the bound.
     pub fn solve(
         &self,
         allowed: &[(ObjectId, ObjectId)],
@@ -188,16 +192,16 @@ impl BlockRequirements {
         let limits: Vec<(u32, u32)> = targets.iter().map(|&a| self.limits_of(a)).collect();
         // A requirement to block a given attacker (Lure, "blocks each attacking creature if able") counts block by block; one
         // on a blocker to block whichever attacker ("blocks this turn if able") once for the creature, however many it blocks;
-        // and one on an attacker ("must be blocked if able") once, however many creatures block it, so the search keeps how
-        // many blocks obey each.
+        // and one on an attacker ("must be blocked if able") once, however many creatures block it - or only while exactly one
+        // does (`RequiredBlock::exactly_one`) - so the search keeps how many blocks match each.
         let own = |b: ObjectId, a: ObjectId| {
             count_u32(self.required.iter().filter(|r| r.blocker == Some(b) && r.attacker.is_some() && self.obeys(r, b, a)).count())
         };
         let own_any = |b: ObjectId| count_u32(self.required.iter().filter(|r| r.blocker == Some(b) && r.attacker.is_none()).count());
-        let on_attacker: Vec<ObjectId> = self.required.iter().filter(|r| r.blocker.is_none()).filter_map(|r| r.attacker).collect();
+        let on_attacker: Vec<(ObjectId, bool)> =
+            self.required.iter().filter(|r| r.blocker.is_none()).filter_map(|r| Some((r.attacker?, r.exactly_one))).collect();
         let through: Vec<Vec<usize>> =
-            targets.iter().map(|&t| (0..on_attacker.len()).filter(|&k| self.blocks_through(t, on_attacker[k])).collect()).collect();
-        let meets: Vec<Vec<usize>> = (0..on_attacker.len()).map(|k| (0..targets.len()).filter(|&t| through[t].contains(&k)).collect()).collect();
+            targets.iter().map(|&t| (0..on_attacker.len()).filter(|&k| self.blocks_through(t, on_attacker[k].0)).collect()).collect();
         let mut counts = vec![0u32; targets.len()];
         let mut met = vec![0u32; on_attacker.len()];
         let mut fixed_gain = 0;
@@ -209,13 +213,11 @@ impl BlockRequirements {
             if let Some(t) = targets.iter().position(|&x| x == a) {
                 counts[t] += 1;
                 for &k in &through[t] {
-                    if met[k] == 0 {
-                        fixed_gain += 1;
-                    }
                     met[k] += 1;
                 }
             }
         }
+        fixed_gain += count_u32((0..met.len()).filter(|&k| obeyed_with(met[k], on_attacker[k].1)).count());
         if counts.iter().zip(&limits).any(|(&n, &(_, most))| n > most) {
             return None;
         }
@@ -247,9 +249,11 @@ impl BlockRequirements {
         // for each target, the blockers that could block it by what that block obeys, the most first.
         let mut best_after = vec![0u32; blockers.len() + 1];
         let mut able_after = vec![vec![0u32; targets.len()]; blockers.len() + 1];
+        let mut room_after = vec![0u32; blockers.len() + 1];
         for i in (0..blockers.len()).rev() {
             let e = &blockers[i];
             best_after[i] = best_after[i + 1] + e.any + e.options.iter().take(e.room as usize).map(|o| o.1).sum::<u32>();
+            room_after[i] = room_after[i + 1] + e.room.min(count_u32(e.options.len()));
             able_after[i] = able_after[i + 1].clone();
             for &(t, _) in &e.options {
                 able_after[i][t] += 1;
@@ -273,9 +277,12 @@ impl BlockRequirements {
             limits: &'a [(u32, u32)],
             best_after: &'a [u32],
             able_after: &'a [Vec<u32>],
+            /// How many more blocks the blockers from each point on could make in all.
+            room_after: &'a [u32],
             by_target: &'a [Vec<(usize, u32)>],
+            /// The requirements on an attacker each target's blocks count for, and whether each asks for exactly one blocker.
             through: &'a [Vec<usize>],
-            meets: &'a [Vec<usize>],
+            on_attacker: &'a [(ObjectId, bool)],
             /// The band of each target, 0 for none.
             bands: &'a [u32],
             enough: Option<u32>,
@@ -307,25 +314,103 @@ impl BlockRequirements {
                         break;
                     }
                 }
-                // A requirement on an attacker not yet obeyed counts only where a creature still to come may block an attacker
-                // that obeys it, with room for one more blocker.
-                let open = (0..self.met.len())
-                    .filter(|&k| {
-                        self.met[k] == 0 && self.meets[k].iter().any(|&t| self.counts[t] < self.limits[t].1 && self.able_after[i][t] > 0)
-                    })
-                    .count();
-                by_blocker.min(by_room) + count_u32(open)
+                by_blocker.min(by_room) + if self.met.contains(&0) { self.matched(i) } else { 0 }
+            }
+
+            /// The most requirements on attackers no block matches yet that the blockers from `i` on could still obey: each
+            /// attacker those are obeyed through needs its fewest blockers, and each blocker makes no more blocks than it can.
+            /// An attacker's requirements are shared out evenly over the blockers it needs, and the blocks worth the most are
+            /// matched to blockers first, each moving an earlier one to another blocker where that makes room: the best there
+            /// is of blocks so counted, so never less than what whole declarations obey. Without it, attackers that must be
+            /// blocked and outnumber the creatures able to block them would have every way of assigning those looked at.
+            fn matched(&self, i: usize) -> u32 {
+                // Divisible by every fewest number of blockers up to ten; any other rounds up, which keeps it a bound.
+                const WHOLE: u64 = 2520;
+                let mut open: Vec<usize> = Vec::new();
+                let mut worth: Vec<(u64, usize, u32)> = Vec::new();
+                for t in 0..self.counts.len() {
+                    let least = self.limits[t].0.max(1);
+                    if self.counts[t] >= self.limits[t].1 || self.able_after[i][t] < least {
+                        continue;
+                    }
+                    let mut obeys = 0;
+                    for &k in &self.through[t] {
+                        // One to be blocked by exactly one creature is never obeyed by blocking an attacker that needs two.
+                        if self.met[k] == 0 && (least == 1 || !self.on_attacker[k].1) {
+                            obeys += 1;
+                            if !open.contains(&k) {
+                                open.push(k);
+                            }
+                        }
+                    }
+                    if obeys > 0 {
+                        worth.push(((obeys * WHOLE).div_ceil(u64::from(least)), t, least));
+                    }
+                }
+                worth.sort_by_key(|w| std::cmp::Reverse(w.0));
+                let most = open.len() as u64 * WHOLE;
+                let mut held: Vec<Vec<usize>> = vec![Vec::new(); self.blockers.len()];
+                let mut total = 0;
+                for (each, t, least) in worth {
+                    for _ in 0..least {
+                        if total >= most || !self.place(i, t, &mut held, &mut vec![false; self.blockers.len()]) {
+                            break;
+                        }
+                        total += each;
+                    }
+                }
+                (total.min(most) / WHOLE) as u32
+            }
+
+            /// Gives a block of target `t` to a blocker from `i` on that can make one more, moving blocks `held` to others where
+            /// that makes room for it.
+            fn place(&self, i: usize, t: usize, held: &mut Vec<Vec<usize>>, tried: &mut Vec<bool>) -> bool {
+                for &(b, _) in &self.by_target[t] {
+                    if b < i || tried[b] || held[b].contains(&t) {
+                        continue;
+                    }
+                    tried[b] = true;
+                    if held[b].len() < self.blockers[b].room as usize {
+                        held[b].push(t);
+                        return true;
+                    }
+                    for n in 0..held[b].len() {
+                        let moved = held[b][n];
+                        if self.place(i, moved, held, tried) {
+                            held[b][n] = t;
+                            return true;
+                        }
+                    }
+                }
+                false
+            }
+
+            /// What a block of target `t`, obeying `own` requirements on its blocker, does to the declaration so far, to try
+            /// the most promising first: whether it goes to an attacker still short of its fewest blockers, then how many
+            /// requirements more are obeyed with it, fewer than none where it is one creature too many.
+            fn promise(&self, t: usize, own: u32) -> (bool, i64) {
+                let on = |k: usize| i64::from(obeyed_with(self.met[k] + 1, self.on_attacker[k].1)) - i64::from(obeyed_with(self.met[k], self.on_attacker[k].1));
+                let short = self.counts[t] > 0 && self.counts[t] < self.limits[t].0;
+                (short, i64::from(own) + self.through[t].iter().map(|&k| on(k)).sum::<i64>())
             }
 
             fn done(&self) -> bool {
                 self.best.as_ref().is_some_and(|(n, _)| self.enough.is_some() || *n >= self.ceiling)
             }
 
+            /// Every way the blockers from `i` on may block, `obeyed` requirements obeyed so far.
             fn go(&mut self, i: usize, obeyed: u32) {
                 #[cfg(test)] MULTI_SEARCH_NODES.with(|nodes| nodes.set(nodes.get() + 1));
-                // An attacker blocked by fewer than it may be needs that many more of the creatures still to come.
-                if self.counts.iter().zip(self.limits).enumerate().any(|(t, (&n, &(least, _)))| n > 0 && n < least && self.able_after[i][t] < least - n) {
-                    return;
+                // An attacker blocked by fewer than it may be needs that many more of the creatures still to come, each of them
+                // making no more blocks than it can.
+                let mut short = 0;
+                for (t, (&n, &(least, _))) in self.counts.iter().zip(self.limits).enumerate() {
+                    if n > 0 && n < least {
+                        short += least - n;
+                        if self.able_after[i][t] < least - n || self.room_after[i] < short {
+                            return;
+                        }
+                    }
                 }
                 if !self.groups.is_empty() {
                     let has = |id| self.fixed.iter().any(|p| p.0 == id) || self.chosen.iter().any(|p| self.blockers[p.0].id == id);
@@ -352,16 +437,19 @@ impl BlockRequirements {
                     None if self.best.as_ref().is_some_and(|(n, _)| reach <= *n) => return,
                     _ => {}
                 }
-                self.pick(i, 0, self.blockers[i].room, true, obeyed);
+                let options = &self.blockers[i].options;
+                let mut order: Vec<usize> = (0..options.len()).collect();
+                order.sort_by_cached_key(|&k| std::cmp::Reverse(self.promise(options[k].0, options[k].1)));
+                self.pick(i, &order, self.blockers[i].room, true, obeyed);
             }
 
-            /// Blocker `i`'s blocks: each of its options from `from` on, with up to `left` more after it, then no more (with
-            /// `first`, no block at all) - each set of attackers it can block once, in the order of its options.
-            fn pick(&mut self, i: usize, from: usize, left: u32, first: bool, obeyed: u32) {
+            /// Blocker `i`'s blocks: each of its options in `order`, with up to `left` more after it, then no more (with
+            /// `first`, no block at all) - each set of attackers it can block once.
+            fn pick(&mut self, i: usize, order: &[usize], left: u32, first: bool, obeyed: u32) {
                 #[cfg(test)] MULTI_SEARCH_NODES.with(|nodes| nodes.set(nodes.get() + 1));
                 let blockers = self.blockers;
                 let blocker = &blockers[i];
-                for k in from..blocker.options.len() {
+                for (n, &k) in order.iter().enumerate() {
                     let (t, gain) = blocker.options[k];
                     if self.counts[t] >= self.limits[t].1 {
                         continue;
@@ -370,19 +458,19 @@ impl BlockRequirements {
                     if self.bands[t] != 0 && self.chosen.iter().rev().take_while(|c| c.0 == i).any(|c| self.bands[c.1] == self.bands[t]) {
                         continue;
                     }
-                    let mut more = gain + if first { blocker.any } else { 0 };
+                    let mut now = obeyed + gain + if first { blocker.any } else { 0 };
                     for &r in &self.through[t] {
-                        if self.met[r] == 0 {
-                            more += 1;
-                        }
+                        let exactly_one = self.on_attacker[r].1;
+                        now -= u32::from(obeyed_with(self.met[r], exactly_one));
                         self.met[r] += 1;
+                        now += u32::from(obeyed_with(self.met[r], exactly_one));
                     }
                     self.counts[t] += 1;
                     self.chosen.push((i, t));
                     if left > 1 {
-                        self.pick(i, k + 1, left - 1, false, obeyed + more);
+                        self.pick(i, &order[n + 1..], left - 1, false, now);
                     } else {
-                        self.go(i + 1, obeyed + more);
+                        self.go(i + 1, now);
                     }
                     self.chosen.pop();
                     self.counts[t] -= 1;
@@ -403,26 +491,30 @@ impl BlockRequirements {
             limits: &limits,
             best_after: &best_after,
             able_after: &able_after,
+            room_after: &room_after,
             by_target: &by_target,
             through: &through,
-            meets: &meets,
+            on_attacker: &on_attacker,
             bands: &bands,
-            enough: enough.map(|n| n.saturating_sub(fixed_gain)),
+            enough,
             counts,
             met,
             chosen: Vec::new(),
             best: None,
             ceiling: 0,
         };
-        search.ceiling = search.bound(0);
-        search.go(0, 0);
+        search.ceiling = fixed_gain + search.bound(0);
+        search.go(0, fixed_gain);
         let (obeyed, chosen) = search.best?;
         let mut declaration = fixed.to_vec();
         declaration.extend(chosen.into_iter().map(|(i, t)| (blockers[i].id, targets[t])));
-        Some((obeyed + fixed_gain, declaration))
+        Some((obeyed, declaration))
     }
+}
 
-
+/// Whether a requirement on an attacker is obeyed with `n` creatures blocking it (`RequiredBlock::exactly_one`).
+fn obeyed_with(n: u32, exactly_one: bool) -> bool {
+    if exactly_one { n == 1 } else { n > 0 }
 }
 
 /// A creature `solve` may have block, with what its blocks could obey.
@@ -447,7 +539,7 @@ mod tests {
     const Y: ObjectId = ObjectId(11);
 
     fn blocks(blocker: ObjectId) -> RequiredBlock {
-        RequiredBlock { blocker: Some(blocker), attacker: None }
+        RequiredBlock { blocker: Some(blocker), attacker: None, exactly_one: false }
     }
 
     #[test]
@@ -478,8 +570,8 @@ mod tests {
     fn additional_blocks_still_need_distinct_creatures_to_satisfy_menace() {
         let allowed = [(X, A), (X, B), (Y, A), (Y, B)];
         let mut r = BlockRequirements { capacities: vec![(X, 2), (Y, 2)],
-            required: vec![RequiredBlock { blocker: None, attacker: Some(A) },
-                RequiredBlock { blocker: None, attacker: Some(B) }],
+            required: vec![RequiredBlock { blocker: None, attacker: Some(A), exactly_one: false },
+                RequiredBlock { blocker: None, attacker: Some(B), exactly_one: false }],
             limits: vec![(A, 2, 2), (B, 2, 2)], ..Default::default() };
         let (most, suggested) = r.solve(&allowed, &[], None, true).unwrap();
         assert_eq!(most, 2);
@@ -522,8 +614,9 @@ mod tests {
     fn multiple_block_completion_matches_exhaustive_small_declarations() {
         let all = [(X, A), (X, B), (Y, A), (Y, B)];
         let required = [vec![blocks(X)], vec![lure(X, A), lure(X, B)],
-            vec![RequiredBlock { blocker: None, attacker: Some(A) }, RequiredBlock { blocker: None, attacker: Some(B) }],
-            vec![blocks(X), blocks(X), lure(Y, B)]];
+            vec![RequiredBlock { blocker: None, attacker: Some(A), exactly_one: false }, RequiredBlock { blocker: None, attacker: Some(B), exactly_one: false }],
+            vec![blocks(X), blocks(X), lure(Y, B)],
+            vec![exactly_one(A), exactly_one(B)], vec![exactly_one(A), lure(X, A), lure(Y, A)], vec![exactly_one(A), blocks(X), blocks(Y)]];
         for allowed_mask in 0u32..16 {
             let allowed: Vec<_> = all.iter().enumerate().filter(|(i, _)| allowed_mask & (1 << i) != 0).map(|(_, p)| *p).collect();
             for (cx, cy) in [(1, 1), (2, 1), (1, 2), (2, 2), (0, 2)] {
@@ -544,8 +637,10 @@ mod tests {
                                     })
                             };
                             // This oracle checks requirements directly instead of using solve or judge.
-                            let score = |decl: &Vec<(ObjectId, ObjectId)>| needs.iter().filter(|need| decl.iter()
-                                .any(|&(b, a)| need.blocker.is_none_or(|id| id == b) && need.attacker.is_none_or(|id| id == a))).count() as u32;
+                            let score = |decl: &Vec<(ObjectId, ObjectId)>| needs.iter().filter(|need| {
+                                let n = decl.iter().filter(|&&(b, a)| need.blocker.is_none_or(|id| id == b) && need.attacker.is_none_or(|id| id == a)).count();
+                                if need.exactly_one { n == 1 } else { n > 0 }
+                            }).count() as u32;
                             let best = declarations.iter().filter(|d| valid(d) && (!paid || !d.contains(&(X, A))))
                                 .map(score).max().unwrap();
                             let found = r.solve(&allowed, &[], None, true).unwrap();
@@ -568,7 +663,11 @@ mod tests {
     }
 
     fn lure(blocker: ObjectId, attacker: ObjectId) -> RequiredBlock {
-        RequiredBlock { blocker: Some(blocker), attacker: Some(attacker) }
+        RequiredBlock { blocker: Some(blocker), attacker: Some(attacker), exactly_one: false }
+    }
+
+    fn exactly_one(attacker: ObjectId) -> RequiredBlock {
+        RequiredBlock { blocker: None, attacker: Some(attacker), exactly_one: true }
     }
 
     fn rules(required: Vec<RequiredBlock>, limits: Vec<(ObjectId, u32, u32)>, allowed: &[(ObjectId, ObjectId)]) -> BlockRequirements {
@@ -640,13 +739,70 @@ mod tests {
     #[test]
     fn a_requirement_on_an_attacker_is_obeyed_by_any_blocker_once() {
         let allowed = [(X, A), (Y, A), (X, B), (Y, B)];
-        let must_be_blocked = RequiredBlock { blocker: None, attacker: Some(A) };
+        let must_be_blocked = RequiredBlock { blocker: None, attacker: Some(A), exactly_one: false };
         let r = rules(vec![must_be_blocked], vec![(A, 1, u32::MAX), (B, 1, u32::MAX)], &allowed);
         assert_eq!(r.most, 1);
         assert!(!r.judge(&allowed, &[(X, B)], false).complete);
         assert!(r.judge(&allowed, &[(Y, A)], false).complete && r.judge(&allowed, &[(X, A), (Y, A)], false).complete);
         let none = r.judge(&allowed, &[], false);
         assert_eq!(none.issue.map(|i| (i.creature, i.words)), Some((A, "must be blocked".to_string())));
+    }
+
+    /// "Must be blocked by exactly one creature if able" (CR 509.1c): one creature must block it and a second may not join, but it
+    /// is no restriction - under menace, which no single creature can block, two may block it or none; and where every creature
+    /// of three is lured to it, all of them block it, as that obeys more requirements than one lure and it.
+    #[test]
+    fn exactly_one_blocker_is_required_only_where_it_can_be_had() {
+        let allowed = [(X, A), (Y, A)];
+        let r = rules(vec![exactly_one(A)], vec![(A, 1, u32::MAX)], &allowed);
+        assert_eq!(r.most, 1);
+        assert!(r.judge(&allowed, &[(X, A)], false).complete && r.judge(&allowed, &[(Y, A)], false).complete);
+        assert!(r.judge(&allowed, &[(X, A)], true).addable.is_empty());
+        for wrong in [&[][..], &allowed[..]] {
+            let issue = r.judge(&allowed, wrong, false).issue.expect("refused");
+            assert_eq!((issue.creature, issue.words.as_str(), issue.rule), (A, "must be blocked by exactly one creature", "509.1c"));
+        }
+
+        let menace = rules(vec![exactly_one(A)], vec![(A, 2, u32::MAX)], &allowed);
+        assert_eq!(menace.most, 0);
+        assert!(menace.judge(&allowed, &[], false).complete && menace.judge(&allowed, &allowed, false).complete);
+        assert!(!menace.judge(&allowed, &[(X, A)], false).complete);
+
+        let z = ObjectId(12);
+        let three = [(X, A), (Y, A), (z, A)];
+        let lured = rules(vec![exactly_one(A), lure(X, A), lure(Y, A), lure(z, A)], vec![(A, 1, u32::MAX)], &three);
+        assert_eq!(lured.most, 3);
+        assert!(lured.judge(&three, &three, false).complete && !lured.judge(&three, &[(X, A)], false).complete);
+    }
+
+    /// Attackers that must be blocked, by any creature or by exactly one, and outnumber the creatures able to block them
+    /// (Nacatl War-Pride's tokens are one more than the defending player's creatures), some of them out of reach of most
+    /// creatures, with menace or without: the most is found and every block judged without looking at every way of assigning them.
+    #[test]
+    fn attackers_that_outnumber_their_blockers_are_judged_at_practical_scale() {
+        let attackers: Vec<ObjectId> = (1..=13).map(ObjectId).collect();
+        let creatures: Vec<ObjectId> = (100..112).map(ObjectId).collect();
+        let on = |a, exactly_one| RequiredBlock { blocker: None, attacker: Some(a), exactly_one };
+        for (exact, least, fliers, most) in [(true, 1, 0, 12), (false, 1, 0, 12), (true, 2, 0, 0), (false, 2, 0, 6), (true, 1, 10, 5), (false, 2, 10, 4)] {
+            // The first attackers fly, and only the first two creatures reach them.
+            let allowed: Vec<(ObjectId, ObjectId)> = creatures
+                .iter()
+                .enumerate()
+                .flat_map(|(i, &b)| attackers.iter().enumerate().filter(move |&(j, _)| j >= fliers || i < 2).map(move |(_, &a)| (b, a)))
+                .collect();
+            let required = attackers.iter().map(|&a| on(a, exact)).collect();
+            MULTI_SEARCH_NODES.with(|nodes| nodes.set(0));
+            let r = rules(required, attackers.iter().map(|&a| (a, least, u32::MAX)).collect(), &allowed);
+            assert_eq!(r.most, most, "exactly one: {exact}, fewest {least}, {fliers} out of reach");
+            assert_eq!(r.obeyed(&r.suggested), most);
+            let none = r.judge(&allowed, &[], true);
+            assert_eq!(none.complete, most == 0);
+            if most == 12 {
+                assert_eq!(none.addable.len(), allowed.len());
+            }
+            let nodes = MULTI_SEARCH_NODES.with(|nodes| nodes.get());
+            assert!(nodes <= 20_000, "{nodes} search nodes, exactly one: {exact}, fewest {least}, {fliers} out of reach");
+        }
     }
 
     /// A block that costs something obeys no requirement the player must obey (CR 509.1c): with X's only block costing {2},
@@ -713,7 +869,7 @@ mod tests {
     #[test]
     fn requirements_on_two_attackers_one_creature_can_meet_one() {
         let allowed = [(X, A), (X, B)];
-        let on = |a| RequiredBlock { blocker: None, attacker: Some(a) };
+        let on = |a| RequiredBlock { blocker: None, attacker: Some(a), exactly_one: false };
         let r = rules(vec![on(A), on(B)], vec![(A, 1, u32::MAX), (B, 1, u32::MAX)], &allowed);
         assert_eq!(r.most, 1);
         let none = r.judge(&allowed, &[], true);
@@ -807,10 +963,11 @@ mod tests {
             for _ in 0..next(5) {
                 let b = blockers[next(blockers.len() as u64) as usize];
                 let a = attackers[next(attackers.len() as u64) as usize];
-                required.push(match next(3) {
-                    0 => RequiredBlock { blocker: Some(b), attacker: None },
-                    1 => RequiredBlock { blocker: None, attacker: Some(a) },
-                    _ => RequiredBlock { blocker: Some(b), attacker: Some(a) },
+                required.push(match next(4) {
+                    0 => RequiredBlock { blocker: Some(b), attacker: None, exactly_one: false },
+                    1 => RequiredBlock { blocker: None, attacker: Some(a), exactly_one: false },
+                    2 => exactly_one(a),
+                    _ => RequiredBlock { blocker: Some(b), attacker: Some(a), exactly_one: false },
                 });
             }
             let bands = if attackers.len() > 1 && next(4) == 0 { vec![(attackers[0], 1), (attackers[1], 1)] } else { Vec::new() };

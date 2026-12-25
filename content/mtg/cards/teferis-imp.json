@@ -1,0 +1,12 @@
+{
+  "name": "Teferi's Imp",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Imp",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nPhasing (This phases in or out before you untap during each of your untap steps. While it's phased out, it's treated as though it doesn't exist.)\nWhenever this creature phases out, discard a card.\nWhenever this creature phases in, draw a card.",
+  "keywords": [
+    "Flying",
+    "Phasing"
+  ]
+}

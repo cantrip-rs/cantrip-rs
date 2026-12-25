@@ -1,0 +1,48 @@
+# Howling Golem blocks (CR 509.1, 603.2): "Whenever this creature attacks or blocks, each player draws a card." Bot2's Memnite attacks
+# on turn 4 and Bot1's Golem blocks it. The block is the trigger, so both players draw one card: Bot1 from 16 to 15 cards in
+# library, Bot2 from 12 to 11. The Golem kills the 1/1 and survives with 1 damage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Howling Golem
+Savannah Lions x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Howling Golem.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Howling Golem > Memnite)
+? Stack = Howling Golem
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 15
+? Bot2.Library.Count = 11
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Howling Golem.Damage = 1
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Howling Golem
+Bot1.Battlefield.Howling Golem.Damage = 1
+Bot1.Library.Count = 15
+Bot2.Library.Count = 11

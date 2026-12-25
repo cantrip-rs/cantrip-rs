@@ -1,0 +1,32 @@
+# Elderscale Wurm (7/7) has trample: blocked by Memnite (1/1), it deals 1 damage to Memnite and the other 6 to Bot2 (20 ->
+# 14).
+
+[Bot1 Deck]
+Elderscale Wurm
+Black Lotus
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elderscale Wurm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elderscale Wurm > Bot2)
+Bot2.Block(Memnite > Elderscale Wurm)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Graveyard = Memnite

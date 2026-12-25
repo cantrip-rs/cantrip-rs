@@ -1,0 +1,52 @@
+# Megatherium (4/4, Trample): kept by paying {3} from the second Black Lotus for the three Islands in hand as its ability
+# resolves. On turn 3 it attacks Bot2, which blocks with Grizzly Bears (toughness 2). Trample assigns 2 to the Bears
+# and the other 2 to Bot2: 20 -> 18.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Megatherium
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Megatherium.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Megatherium > Bot2)
+Bot2.Block(Grizzly Bears > Megatherium)
+Bot1.AssignDamage(Megatherium > Grizzly Bears: 2; Megatherium > Bot2: 2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Megatherium.Power = 4

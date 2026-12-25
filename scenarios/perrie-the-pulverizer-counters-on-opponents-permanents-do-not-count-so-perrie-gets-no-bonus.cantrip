@@ -1,0 +1,62 @@
+# Perrie, the Pulverizer is cast on turn 3 (Forest and three Moxes). Its ETB shield counter goes on Bot2's Ornithopter, not on a permanent
+# Bot1 controls, so the kinds of counters among permanents Bot1 controls are none: X = 0. Perrie's attack trigger gives her trample only.
+# Perrie stays 3/3 and Bot2 goes 20 -> 17.
+
+[Bot1 Deck]
+Perrie, the Pulverizer
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Perrie, the Pulverizer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Perrie, the Pulverizer > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block()
+? Bot1.Battlefield.Perrie, the Pulverizer.Power = 3
+? Bot1.Battlefield.Perrie, the Pulverizer.Keywords = Trample
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Perrie, the Pulverizer.Power = 3

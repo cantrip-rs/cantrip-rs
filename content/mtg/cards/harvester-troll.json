@@ -1,0 +1,8 @@
+{
+  "name": "Harvester Troll",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Troll",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may sacrifice a creature or land. If you do, put two +1/+1 counters on this creature."
+}

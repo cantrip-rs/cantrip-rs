@@ -1,0 +1,86 @@
+# Descendant of Kiyomaro: with more cards in hand than each opponent it is +1/+2 and has "Whenever this creature deals combat damage,
+# you gain 3 life" (CR 613.1d/f, 604.2). On turn 7 Bot1 has 6 cards to Bot2's 4, so the Descendant attacks as a 3/5 and Bot2 (no
+# creatures) takes 3, and Bot1 gains 3: 20 - 9 from three Bolts = 11, then 14. Its hand was equal on turn 5 (see the sibling scenario).
+[Bot1 Deck]
+Plains
+Plains
+Forest
+Descendant of Kiyomaro
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Descendant of Kiyomaro.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 6
+? Bot2.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Descendant of Kiyomaro > Bot2)
+[T7 Bot1.DeclareBlockers]
+Bot1.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 14
+Bot1.Battlefield.Descendant of Kiyomaro.Power = 3
+Bot1.Battlefield.Descendant of Kiyomaro.Toughness = 5

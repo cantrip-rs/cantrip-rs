@@ -1,0 +1,54 @@
+# Diabolic Servitude: "When this enchantment leaves the battlefield, exile the creature put onto the battlefield with this enchantment"
+# (CR 603.6c, 607.2c). Bot2's Disenchant destroys it, so the Grizzly Bears it returned are exiled; Bot1's Memnite, cast as usual, stays.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Entomb
+Memnite
+Black Lotus
+Diabolic Servitude
+Swamp
+Island x8
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diabolic Servitude.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Diabolic Servitude)
+[T4 Bot2.Main2]
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Graveyard = Diabolic Servitude; Black Lotus; Entomb
+Bot1.Battlefield = Swamp; Mox Jet; Memnite

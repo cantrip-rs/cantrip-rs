@@ -1,0 +1,11 @@
+{
+  "name": "Phantasmal Sphere",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Illusion",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Flying\nAt the beginning of your upkeep, put a +1/+1 counter on this creature, then sacrifice this creature unless you pay {1} for each +1/+1 counter on it.\nWhen this creature leaves the battlefield, target opponent creates an X/X blue Orb creature token with flying, where X is the number of +1/+1 counters on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

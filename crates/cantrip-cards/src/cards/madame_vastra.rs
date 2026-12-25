@@ -6,9 +6,7 @@ use cantrip_oracle as oracle;
 /// instruction that creates both at once, under the ability's controller (CR 111.2), so what replaces the creation of "one or
 /// more tokens" applies to it once (CR 614.1a: Worldwalker Helm).
 fn create_a_clue_and_a_food(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let (clue, food) = (g.card_id(&tokens::CLUE), g.card_id(&tokens::FOOD));
-    g.create_tokens_together(&[(clue, item.controller), (food, item.controller)])?;
-    Ok(())
+    tokens::create_one_of_each(g, item, &[&tokens::CLUE, &tokens::FOOD])
 }
 
 pub static CARD: CardDef = CardDef {

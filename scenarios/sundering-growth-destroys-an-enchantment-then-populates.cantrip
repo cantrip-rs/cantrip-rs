@@ -1,0 +1,53 @@
+# Sundering Growth takes an enchantment as well as an artifact, Bot1's own too: Intangible Virtue is destroyed, and then one of the two
+# Goblin Tokens is copied. With the Virtue gone the copy is a 1/1 without vigilance.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Intangible Virtue
+Dragon Fodder
+Sundering Growth
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Intangible Virtue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#1.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+! Bot1.Hand.Sundering Growth.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Hand.Sundering Growth.Cast(Bot1.Battlefield.Intangible Virtue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Token#1)
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Goblin Token#3.Power = 1

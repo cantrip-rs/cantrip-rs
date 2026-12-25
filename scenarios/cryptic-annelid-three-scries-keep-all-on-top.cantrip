@@ -1,0 +1,44 @@
+# Same setup as the bottom-all scenario, but every scry keeps its cards on top in the order given, so the Island (8) is still the top
+# (CR 701.22a). Each later scry sees the cards the earlier one left on top, so the second and third Arrange repeat the first two.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Cryptic Annelid
+Plains
+Forest
+Island
+Mountain
+Forest
+Swamp
+Plains
+Mountain
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cryptic Annelid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+Bot1.Arrange(Island; Mountain | )
+Bot1.Arrange(Island; Mountain; Forest | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Island
+Bot1.Library.Count = 17

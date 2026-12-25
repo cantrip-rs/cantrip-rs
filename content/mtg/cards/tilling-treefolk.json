@@ -1,0 +1,8 @@
+{
+  "name": "Tilling Treefolk",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Treefolk Druid",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may return up to two target land cards from your graveyard to your hand."
+}

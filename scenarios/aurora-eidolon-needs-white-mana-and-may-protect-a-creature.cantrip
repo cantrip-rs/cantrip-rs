@@ -1,0 +1,47 @@
+# {W}, Sacrifice: with only {R} in the pool the ability may not be activated (CR 107.4a). With {W} on turn 2 Bot1 answers Bot2's Lightning
+# Bolt by preventing 3 damage to Memnite ("any target", CR 115.4), which survives.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Aurora Eidolon
+Mox Ruby
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aurora Eidolon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Aurora Eidolon.Activate(Memnite; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Aurora Eidolon.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Memnite; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Aurora Eidolon; Black Lotus

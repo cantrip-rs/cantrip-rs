@@ -1,0 +1,58 @@
+# Leonin Squire: "artifact card with mana value 1 or less" in the graveyard. Aether Spellbomb (mana value 1, an artifact) is sacrificed for
+# its draw ability on turn 1, so it is in the graveyard with Black Lotus (mana value 0, sacrificed on turn 3 for the Squire's cost).
+# Both qualify, and Bot1 chooses Aether Spellbomb (the value-1 card): it goes to hand. Only a limit of 1 keeps it, so a limit of 0
+# would leave Black Lotus as the only target and the choice would not be offered.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Aether Spellbomb
+Plains
+Black Lotus
+Leonin Squire
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Aether Spellbomb.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Aether Spellbomb.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Leonin Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Aether Spellbomb)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Aether Spellbomb; Plains; Plains; Plains
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Leonin Squire.Power = 2

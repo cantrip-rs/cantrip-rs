@@ -1,0 +1,8 @@
+{
+  "name": "Bilbo, Birthday Celebrant",
+  "manaCost": "{W}{B}{G}",
+  "type": "Legendary Creature — Halfling Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "If you would gain life, you gain that much life plus 1 instead.\n{2}{W}{B}{G}, {T}, Exile Bilbo: Search your library for any number of creature cards, put them onto the battlefield, then shuffle. Activate only if you have 111 or more life."
+}

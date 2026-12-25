@@ -1,0 +1,60 @@
+# Alms ({W}; {1}, exile the top card of your graveyard: prevent the next 1 damage to target creature this turn): Bot1 puts Lightning Bolt
+# in its graveyard on turn 3, so Bolt is the top card. On turn 7 Bot1 pays {1} and exiles Bolt, targeting Bot2's Gutter Skulk. Skulk blocks
+# Savannah Lions: the Lions' 2 damage to Skulk loses 1, so Skulk (2/2) survives with 1 damage, and the Lions (2/1) still die to Skulk's 2.
+
+[Bot1 Deck]
+Plains
+Alms
+Lightning Bolt
+Mountain
+Savannah Lions
+Plains
+Plains
+Island x16
+[Bot2 Deck]
+Swamp
+Gutter Skulk
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Alms.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Alms.Activate(Gutter Skulk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Gutter Skulk > Savannah Lions)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Gutter Skulk.Damage = 1
+Bot1.Graveyard = Savannah Lions

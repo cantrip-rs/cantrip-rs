@@ -1,0 +1,54 @@
+# Hedron Detonator, cast on turn 1, taps and sacrifices Mox Ruby and Mox Jet on turn 4: the top card, Forest, is exiled and Bot1 plays
+# it as its land drop that turn, leaving the exile empty. The two Moxen are the only artifacts sacrificed.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Hedron Detonator
+Plains
+Island
+Island
+Forest
+Forest
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hedron Detonator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Hedron Detonator.Activate
+Bot1.Choose(Mox Ruby; Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Exile.Forest.Play
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Hedron Detonator.Tapped = true
+Exile.Count = 0

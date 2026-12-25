@@ -1,0 +1,42 @@
+# Abzan Ascendancy: "When this enchantment enters, put a +1/+1 counter on each creature you control." Turn 1 Bot1 casts Llanowar Elves with its
+# Forest, then Abzan Ascendancy with the three Moxes (W, B, G). The Elves get a counter as the enter trigger resolves: 2/2.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Pearl
+Mox Jet
+Mox Emerald
+Abzan Ascendancy
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abzan Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2

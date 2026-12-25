@@ -1,0 +1,58 @@
+# Rat King, Pale Piper's trigger covers Rat King or another nontoken creature its controller controls leaving the battlefield (CR 603.6c,
+# 603.10a). Nested Shambler is a nontoken creature that is not an artifact, and Bot2's Lightning Bolt kills it on turn 2, so Bot1 creates
+# one 1/1 black Rat token. The Shambler's own dies trigger also makes a Squirrel.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Black Lotus
+Plains
+Rat King, Pale Piper
+Nested Shambler
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rat King, Pale Piper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Nested Shambler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Nested Shambler)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Rat Token.Token = true
+Bot1.Battlefield.Rat Token.Power = 1
+Bot1.Battlefield.Rat Token.Toughness = 1
+Bot1.Battlefield.Rat Token#2 = (absent)
+Bot1.Battlefield.Squirrel Token.Token = true
+Bot2.Graveyard = Lightning Bolt

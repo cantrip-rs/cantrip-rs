@@ -1,0 +1,61 @@
+# Pyroclasm kills Tobias, Bot1's Memnite and two of Bot1's Spirit tokens together with Bot2's Memnite. "Each nontoken creature you
+# controlled that died this turn" is Tobias himself and Bot1's Memnite (CR 603.10a): two 2/2 black Zombies, none for the tokens or
+# for Bot2's creature.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Memnite
+Lingering Souls
+Tobias, Doomed Conqueror
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Pyroclasm
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tobias, Doomed Conqueror.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Zombie Token; Zombie Token
+Bot1.Battlefield.Zombie Token#1.Power = 2
+Bot1.Battlefield.Zombie Token#1.Toughness = 2
+Bot1.Battlefield.Zombie Token#1.Colors = Black
+Bot1.Battlefield.Zombie Token#1.Subtypes = Zombie
+Bot2.Graveyard = Memnite; Pyroclasm; Black Lotus

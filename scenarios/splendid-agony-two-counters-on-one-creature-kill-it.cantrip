@@ -1,0 +1,40 @@
+# Both of Splendid Agony's -1/-1 counters on Bot2's Ornithopter (0/2): it becomes -2/0 and dies as a state-based action (CR
+# 704.5f). Bot1's Aegis Turtle is not targeted and stays 0/5.
+
+[Bot1 Deck]
+Black Lotus
+Aegis Turtle
+Splendid Agony
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Splendid Agony.Cast
+Bot1.Divide(Ornithopter: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Aegis Turtle.Power = 0
+Bot1.Battlefield.Aegis Turtle.Toughness = 5
+Bot1.Life = 20

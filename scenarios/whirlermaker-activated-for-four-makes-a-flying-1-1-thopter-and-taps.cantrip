@@ -1,0 +1,45 @@
+# Whirlermaker: "{4}, {T}: Create a 1/1 colorless Thopter artifact creature token with flying." (CR 111.1, 702.9). Bot1 casts Whirlermaker
+# for {3} with three Moxen on turn 1, then on turn 3 pays {4} from four Moxen: exactly one Thopter token, a 1/1 colorless artifact creature
+# with flying, comes to Bot1, and Whirlermaker is tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Whirlermaker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Whirlermaker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Whirlermaker.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Whirlermaker.Tapped = true
+Bot1.Battlefield.Thopter Token.Power = 1
+Bot1.Battlefield.Thopter Token.Toughness = 1
+Bot1.Battlefield.Thopter Token.Types = Artifact; Creature
+Bot1.Battlefield.Thopter Token.Colors = (absent)
+Bot1.Battlefield.Thopter Token.Subtypes = Thopter
+Bot1.Battlefield.Thopter Token.Keywords = Flying
+Bot2.Battlefield.Count = 0

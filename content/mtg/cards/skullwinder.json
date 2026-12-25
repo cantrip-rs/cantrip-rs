@@ -1,0 +1,11 @@
+{
+  "name": "Skullwinder",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Snake",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Deathtouch\nWhen this creature enters, return target card from your graveyard to your hand, then choose an opponent. That player returns a card from their graveyard to their hand.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

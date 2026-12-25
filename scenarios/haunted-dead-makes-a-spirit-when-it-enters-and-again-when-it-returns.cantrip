@@ -1,0 +1,70 @@
+# Haunted Dead is cast on turn 1 with {3}{B} from Mox Jet, Mox Sapphire, Mox Pearl and an Island: its enters-the-battlefield
+# trigger creates a 1/1 white Spirit with flying (CR 603.2, 111.1). A Lightning Bolt kills the 2/2 on turn 2 (CR 704.5g), and the
+# Spirit stays. On turn 3 Bot1 discards exactly its two Islands and pays {1}{B} with Mox Jet and Mox Pearl, leaving an Island untapped: the
+# Haunted Dead returns tapped (CR 113.6m), its enters trigger makes a second Spirit (the return is an entry), the pool is empty.
+# From the battlefield the ability is not offered.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Haunted Dead
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Haunted Dead.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 1
+? Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Haunted Dead)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Graveyard.Haunted Dead.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+? Bot1.Battlefield.Haunted Dead.Tapped = True
+? Bot1.Battlefield.Spirit Token#2.Power = 1
+? Bot1.Battlefield.Spirit Token#2.Keywords = Flying
+! Bot1.Battlefield.Haunted Dead.Activate
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Mox Pearl; Island; Island; Spirit Token; Haunted Dead; Spirit Token
+Bot1.Mana =

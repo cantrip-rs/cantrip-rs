@@ -1,0 +1,90 @@
+# Mardu Roughrider's attack trigger may target Mardu Roughrider itself: "target creature can't block this turn" (CR 509.1b). Blocking is all it
+# stops: Mardu still attacks in each later combat of the turn. Full Throttle (CR 500.8) adds two combats before the turn's own
+# combat, and the untap trigger frees Mardu each time, so Mardu hits 3 times for 5, from 20 to 15, 10 and 5.
+
+[Bot1 Deck]
+Mardu Roughrider
+Mountain x3
+Plains
+Swamp
+Mox Ruby
+Full Throttle
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mardu Roughrider.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Full Throttle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mardu Roughrider)
+[T9 Bot1.EndCombat]
+? Bot2.Life = 15
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mardu Roughrider.Tapped = false
+Bot1.Attack(Mardu Roughrider)
+[T9 Bot1.EndCombat]
+? Bot2.Life = 10
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mardu Roughrider.Tapped = false
+Bot1.Attack(Mardu Roughrider)
+[T9 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Bot2.Life = 5
+Bot1.Battlefield.Mardu Roughrider.Tapped = true

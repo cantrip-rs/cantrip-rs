@@ -1,0 +1,12 @@
+{
+  "name": "Bard, Heir of Girion",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Creature — Human Archer",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Reach, vigilance\nOther creatures you control get +1/+1.\nWhenever you attack, draw a card.",
+  "keywords": [
+    "Reach",
+    "Vigilance"
+  ]
+}

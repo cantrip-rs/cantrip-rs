@@ -1,0 +1,6 @@
+{
+  "name": "Inner Fire",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Add {R} for each card in your hand."
+}

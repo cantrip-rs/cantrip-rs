@@ -1,0 +1,40 @@
+# At the upkeep on turn 7 Bot1 has a Forest, an Island and a Swamp and pays with the Forest and the Swamp, so Cosmic Larva
+# stays and the Island is kept. It then attacks and tramples over Memnite: 6 of its 7 damage reach Bot2.
+
+[Bot1 Deck]
+Forest
+Island
+Swamp
+Black Lotus
+Cosmic Larva
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cosmic Larva.Cast
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Forest; Swamp)
+[T7 Bot1.Main1]
+Bot1.Attack(Cosmic Larva > Bot2)
+Bot2.Block(Memnite > Cosmic Larva)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Cosmic Larva; Island
+Bot1.Graveyard = Swamp; Forest; Black Lotus
+Bot2.Life = 14

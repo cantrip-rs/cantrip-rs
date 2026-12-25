@@ -1,0 +1,62 @@
+# Surly Badgersaur: on turn 5 Bot1 casts Abandon Attachments and discards Island, a land card, so Bot1 gets a Treasure token.
+# Surly gets no counter, since Island is not a creature card.
+# Surly does not fight: a land discard asks for no fight target, so the Memnite on Bot2's battlefield takes no damage and Surly takes none.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Surly Badgersaur
+Abandon Attachments
+Island
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Surly Badgersaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abandon Attachments.Cast
+Bot1.Choose(Island)
+? Stack = Surly Badgersaur
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Token = true
+? Stack.Count = 0
+? Turn = 5
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Surly Badgersaur.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Surly Badgersaur.Damage = 0

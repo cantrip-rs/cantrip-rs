@@ -1,0 +1,43 @@
+# Mnemonic Wall {4}{U} 0/4 with Defender: Bot1 casts it on turn 1 with Island and four moxen, so it is on the battlefield on turn 3 and
+# may not attack. The Memnite cast on turn 1 is the passing attacker in the same declaration; Bot2 has no creature to block with, so Bot2 takes 1.
+
+[Bot1 Deck]
+Mnemonic Wall
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate(Ability: {U})
+Bot1.Hand.Mnemonic Wall.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Mnemonic Wall > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Mnemonic Wall.Power = 0
+? Stack.Count = 0
+? Bot1.Mana =

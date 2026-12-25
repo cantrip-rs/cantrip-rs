@@ -1,0 +1,8 @@
+{
+  "name": "Emberstrike Duo",
+  "manaCost": "{1}{B/R}",
+  "type": "Creature — Elemental Warrior Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever you cast a black spell, this creature gets +1/+1 until end of turn.\nWhenever you cast a red spell, this creature gains first strike until end of turn."
+}

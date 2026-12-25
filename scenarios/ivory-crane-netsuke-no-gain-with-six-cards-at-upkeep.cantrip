@@ -1,0 +1,54 @@
+# Ivory Crane Netsuke: six cards in hand is not seven or more. As in the other scenario, Bot1 casts two moxes and the Netsuke on turn 1, but plays an
+# Island on turn 3, so at its turn 9 upkeep its hand is six and the trigger does nothing (Bot1 stays on 20).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Ivory Crane Netsuke
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ivory Crane Netsuke.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Upkeep]
+? Stack.Count = 0
+? Bot1.Hand.Count = 6
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

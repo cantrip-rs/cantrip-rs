@@ -1,0 +1,59 @@
+# Spiteful Banditry ({X}{R}{R}) with X = 2 deals 2 damage to each creature (CR 120.3). Bot2 casts Lyra, Tolarian Archangel (a 3/3, {1}{U}{U}) on turn 2
+# with Mox Sapphire, Mox Sapphire and Mox Pearl. The 2 damage does not kill it, so it stays on the battlefield; the Ornithopters (0/2) still die.
+# A mutant that deals one more damage would kill it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Ornithopter
+Spiteful Banditry
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Lyra, Tolarian Archangel
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lyra, Tolarian Archangel.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Spiteful Banditry.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+? Bot2.Battlefield.Lyra, Tolarian Archangel.Toughness = 3
+? Bot2.Graveyard.Count = 1
+? Bot1.Graveyard.Count = 1

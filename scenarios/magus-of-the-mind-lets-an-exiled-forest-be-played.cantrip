@@ -1,0 +1,39 @@
+# Magus of the Mind's sacrifice ability on turn 5, with no spell cast, exiles one card: a Forest, since the library holds only Forests. Bot1
+# may play it that turn, and it is played as the land drop, so nothing remains in exile.
+
+[Bot1 Deck]
+Island
+Island
+Black Lotus
+Black Lotus
+Magus of the Mind
+Mox Ruby
+Mountain
+Forest x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Magus of the Mind.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Magus of the Mind.Activate
+Bot1.Exile.Forest.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Magus of the Mind; Black Lotus; Black Lotus
+Bot1.Shuffles = 1

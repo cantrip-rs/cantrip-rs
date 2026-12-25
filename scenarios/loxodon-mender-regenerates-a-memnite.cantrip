@@ -1,0 +1,68 @@
+# Loxodon Mender: "{W}, {T}: Regenerate target artifact." (CR 701.19a, 118.3). Six mana on turn 1 (Island and five Moxen) casts the 3/3. Memnite (cost {0}) is drawn on turn 3.
+# Bot2's turn-4 Shock on Memnite is answered by the Mender targeting it, paid with Mox Pearl's {W}. Memnite survives tapped; the Mender is tapped too. Bot1 stays at 20.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Loxodon Mender
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Loxodon Mender.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Loxodon Mender.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Loxodon Mender.Tapped = true
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,42 @@
+# Glissa, the Traitor has first strike and deathtouch: on turn 3 Bot2's Pet Avengers (4/4) blocks her. Her 3 first-strike deathtouch
+# damage destroys the Pet before it deals damage, so Glissa takes none. The Pet's death is an opponent's creature dying, so her
+# trigger asks, and Bot1 declines the optional artifact return.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Glissa, the Traitor
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Pet Avengers
+Forest x3
+Forest x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Glissa, the Traitor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Pet Avengers.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Glissa, the Traitor)
+Bot2.Block(Pet Avengers > Glissa, the Traitor)
+[T3 Bot1.CombatDamage]
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Pet Avengers = (absent)
+Bot2.Graveyard = Pet Avengers; Black Lotus
+Bot1.Battlefield.Glissa, the Traitor.Damage = 0
+Bot2.Life = 20

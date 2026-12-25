@@ -10,7 +10,7 @@ const YOU: PlayerId = PlayerId(0);
 const THEM: PlayerId = PlayerId(1);
 fn nothing(_: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> { Ok(()) }
 fn you_would_pay_life(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
-    matches!(proposal, Proposal::LifeChange(l) if l.player == asker.controller && l.paid && l.amount < 0)
+    matches!(proposal, Proposal::LifeChange(l) if l.player == asker.controller && l.paid > 0 && l.amount < 0)
 }
 fn leave_it_unpaid(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::LifeChange(l) = proposal { l.amount = 0; }
@@ -18,8 +18,8 @@ fn leave_it_unpaid(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
 /// What the replacement does in place of the payment: a gain of 1, so the tests see it applied.
 fn gain_one(_: &mut dyn Game, asker: &Asker, parts: &[Replaced]) -> Vec<Together> {
     let [Replaced { before, after }] = parts else { panic!("one payment") };
-    assert!(matches!(before, Proposal::LifeChange(l) if l.paid && l.amount < 0), "it is told the payment as proposed");
-    assert!(matches!(after, Proposal::LifeChange(l) if l.paid && l.amount == 0), "and as it left it, still a payment");
+    assert!(matches!(before, Proposal::LifeChange(l) if l.paid > 0 && l.amount < 0), "it is told the payment as proposed");
+    assert!(matches!(after, Proposal::LifeChange(l) if l.paid > 0 && l.amount == 0), "and as it left it, still a payment");
     vec![Together::Life { player: asker.controller, amount: 1 }]
 }
 static PAYMENT_REPLACER: CardDef = CardDef {
@@ -106,4 +106,36 @@ fn a_replacement_judges_whose_payment_it_is() {
     assert_eq!(g.state.player(YOU).life, 21);
     ops::pay_life(&mut cx(&mut g), THEM, 5);
     assert_eq!(g.state.player(THEM).life, 15, "another player's payment is not this replacement's");
+}
+
+/// Each life change announced so far: whose, how much, and how much life was paid by it.
+fn announced(g: &RulesGame) -> Vec<(PlayerId, i32, u32)> {
+    g.log.iter().filter_map(|r| if let Event::LifeChange { player, delta, paid } = r.event { Some((player, delta, paid)) } else { None }).collect()
+}
+#[test]
+fn the_event_of_life_a_cost_or_an_instruction_pays_says_so() {
+    let mut g = board(); let source = put(&mut g, &PAYER, YOU, Zone::BATTLEFIELD);
+    let a = AbilityRef { card: g.cards.id_of(&PAYER), index: 0 };
+    activate(&mut cx(&mut g), YOU, source, a, 0, &[], None, None, None).unwrap();
+    ops::pay_life(&mut cx(&mut g), THEM, 5);
+    assert_eq!(announced(&g), [(YOU, -2, 2), (THEM, -5, 5)]);
+}
+#[test]
+fn the_event_of_life_paid_beside_a_destruction_says_so() {
+    let mut g = board(); let source = put(&mut g, &PAYER, THEM, Zone::BATTLEFIELD);
+    let spared = put(&mut g, &PAYER, YOU, Zone::BATTLEFIELD);
+    let lost = put(&mut g, &PAYER, YOU, Zone::BATTLEFIELD);
+    ops::pay_life_with_permanents(&mut cx(&mut g), source, &[spared, lost], &[(YOU, 1, spared)]);
+    assert_eq!(announced(&g), [(YOU, -1, 1)], "with a permanent destroyed at the same time");
+    ops::pay_life_with_permanents(&mut cx(&mut g), source, &[spared], &[(YOU, 1, spared)]);
+    assert_eq!(announced(&g)[1..], [(YOU, -1, 1)], "and with none");
+}
+#[test]
+fn the_event_of_life_lost_or_gained_otherwise_does_not() {
+    let mut g = board(); let source = put(&mut g, &PAYER, THEM, Zone::BATTLEFIELD);
+    ops::change_life(&mut cx(&mut g), YOU, 4);
+    cx(&mut g).lose_life(YOU, 3);
+    cx(&mut g).lose_life_together(&[(YOU, 1), (THEM, 1)]);
+    cx(&mut g).damage(source, Target::Player(YOU), 2);
+    assert_eq!(announced(&g), [(YOU, 4, 0), (YOU, -3, 0), (YOU, -1, 0), (THEM, -1, 0), (YOU, -2, 0)]);
 }

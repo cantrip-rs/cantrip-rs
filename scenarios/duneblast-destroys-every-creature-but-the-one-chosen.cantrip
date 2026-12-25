@@ -1,0 +1,51 @@
+# Duneblast (CR 701.8a): "Choose up to one creature. Destroy the rest." Bot1 (the caster) has Llanowar Elves; Bot2 has Savannah Lions. Bot1 may
+# not choose both (refused); it chooses the Lions, so the Elves are destroyed and the Lions stay. Mana (CR 106.4): Mox Pearl W, Mox Jet B,
+# Mox Emerald G, and the Lotus's three red plus Sol Ring's two for the four generic.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Sol Ring
+Llanowar Elves
+Duneblast
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Duneblast.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Llanowar Elves; Savannah Lions)
+Bot1.Choose(Savannah Lions)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Savannah Lions
+Bot1.Graveyard = Duneblast; Llanowar Elves; Black Lotus
+Stack.Count = 0

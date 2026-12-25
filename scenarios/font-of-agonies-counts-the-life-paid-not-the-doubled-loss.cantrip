@@ -1,0 +1,51 @@
+# "Whenever you pay life, put that many blood counters": how much was paid, not how much was lost. Bot1 pays 2 life for Greed on the
+# turn of Bot2, whose Bloodletter of Aclazotz makes the loss twice that; the cost was still a payment of 2 (CR 119.4, 118.11), so
+# Font of Agonies gets two counters though Bot1 lost 4.
+
+[Bot1 Deck]
+Font of Agonies
+Mox Jet
+Greed
+Black Lotus
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Bloodletter of Aclazotz
+Black Lotus
+Mox Jet
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Font of Agonies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Greed.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bloodletter of Aclazotz.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Greed.Activate
+? Bot1.Life = 16
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 16
+Bot1.Battlefield.Font of Agonies.Counters.Blood = 2

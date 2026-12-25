@@ -1,0 +1,8 @@
+{
+  "name": "Vermin Gorger",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}, Sacrifice another creature: Each opponent loses 2 life and you gain 2 life."
+}

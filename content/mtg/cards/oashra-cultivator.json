@@ -1,0 +1,8 @@
+{
+  "name": "Oashra Cultivator",
+  "manaCost": "{G}",
+  "type": "Creature — Human Druid",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "{2}{G}, {T}, Sacrifice this creature: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+}

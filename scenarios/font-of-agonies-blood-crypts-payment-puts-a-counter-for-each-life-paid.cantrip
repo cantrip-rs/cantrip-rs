@@ -1,0 +1,34 @@
+# Font of Agonies: "Whenever you pay life, put that many blood counters on this enchantment." Bot1 pays 2 life as Blood Crypt enters on
+# turn 1, so the Font gets two counters. On turn 3 Bot1 declines to pay for the second Blood Crypt: no life is paid and nothing triggers.
+
+[Bot1 Deck]
+Font of Agonies
+Mox Jet
+Blood Crypt x2
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Font of Agonies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Blood Crypt.Play
+Bot1.Accept
+? Bot1.Life = 18
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Font of Agonies.Counters.Blood = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Blood Crypt.Play
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Life = 18
+Bot1.Battlefield.Font of Agonies.Counters.Blood = 2

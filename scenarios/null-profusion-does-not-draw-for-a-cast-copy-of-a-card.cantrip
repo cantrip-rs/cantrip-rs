@@ -1,0 +1,52 @@
+# Null Profusion, "Whenever you play a card": on turn 5 Bot1 casts Isochron Scepter's copy of Lightning Bolt, a spell but no card
+# (CR 108.2, 707.12, and the ruling), so nothing triggers: the copy is alone on the stack.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Jet
+Isochron Scepter
+Lightning Bolt
+Black Lotus
+Null Profusion
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Null Profusion.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+
+[Expect]
+Turn = 5
+Bot2.Life = 17

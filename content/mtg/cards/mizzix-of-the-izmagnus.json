@@ -1,0 +1,8 @@
+{
+  "name": "Mizzix of the Izmagnus",
+  "manaCost": "{2}{U}{R}",
+  "type": "Legendary Creature — Goblin Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+}

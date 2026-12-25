@@ -1,0 +1,58 @@
+# Multani's Presence: "Whenever a spell you've cast is countered, draw a card." Bot1 casts Multani's Presence on turn 1 (Forest). On turn 5
+# Bot1 casts Lightning Bolt at Bot2, and Bot2 counters it with Counterspell: the Bolt, a spell Bot1 cast, is countered, so Bot1 draws
+# one card (6 in hand) (CR 701.6a, 603.2).
+
+[Bot1 Deck]
+Forest
+Multani's Presence
+Mountain
+Lightning Bolt
+Forest x10
+
+[Bot2 Deck]
+Island
+Island
+Counterspell
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Multani's Presence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Lightning Bolt)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0

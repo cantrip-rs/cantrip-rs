@@ -1,0 +1,42 @@
+# Chieftain en-Dal (2/2): "Whenever this creature attacks, attacking creatures gain first strike until end of turn." (CR 611.2c,
+# 702.7b). On turn 3 it attacks with Memnite and both gain first strike; the Ornithopter that stays home does not. Bot2's
+# Memnite (1/1) blocks Bot1's and dies before it deals damage, so Bot1's lives. 20 - 2 = 18. On turn 4 the first strike is gone
+# (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Chieftain en-Dal
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Chieftain en-Dal.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Chieftain en-Dal > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Chieftain en-Dal.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Keywords = (absent)

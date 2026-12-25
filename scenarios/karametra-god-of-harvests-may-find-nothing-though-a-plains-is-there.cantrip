@@ -1,0 +1,32 @@
+# A search for a card with a stated quality may find none though one is there (CR 701.23b): Bot1 accepts for Memnite, takes no
+# land, and still shuffles.
+
+[Bot1 Deck]
+Gleemox x5
+Karametra, God of Harvests
+Memnite
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Karametra, God of Harvests.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Memnite.Cast
+Bot1.Accept
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Searches = 1
+Bot1.Shuffles = 1

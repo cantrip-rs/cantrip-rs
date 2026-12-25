@@ -1,0 +1,51 @@
+# Spider-Man, Hometown Hero {4}{R} (CR 702.17 reach, CR 509.1b): Spider-Man has reach, so it may block a creature with flying. Turn 1: Black
+# Lotus (red), Mox Ruby and Mox Pearl pay for Spider-Man; its enter trigger has no legal target (only Spider-Man, power 5). Turn 2: Bot2 casts
+# Ornithopter (flying, 0/2). Turn 4: Ornithopter attacks Bot1 and Spider-Man (reach) blocks it, dealing 5 and killing it. Bot1 stays at 20.
+
+[Bot1 Deck]
+Spider-Man, Hometown Hero
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spider-Man, Hometown Hero.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Spider-Man, Hometown Hero > Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)

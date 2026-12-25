@@ -1,0 +1,35 @@
+# Kavu Lair on Bot1's side; Bot2 casts Alpine Grizzly (power 4) on turn 2. The Grizzly's controller, Bot2, draws from the trigger,
+# and Bot1, the Lair's controller, does not.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Kavu Lair
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Alpine Grizzly
+Island x15
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kavu Lair.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Alpine Grizzly.Power = 4
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 6

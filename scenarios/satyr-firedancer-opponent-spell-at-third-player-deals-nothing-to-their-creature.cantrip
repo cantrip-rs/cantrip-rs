@@ -1,0 +1,65 @@
+# Satyr Firedancer: "Whenever an instant or sorcery spell you control deals damage to an opponent..." Three players, global turn numbering
+# (T1 Bot1, T2 Bot2, T3 Bot3, T4 Bot1, T5 Bot2). Bot1 casts Satyr Firedancer on turn 4 with two moxen. On turn 5 Bot2 casts Lightning Bolt
+# at Bot3 (20 to 17): the spell is Bot2's, not Bot1's, so Satyr's trigger does nothing and Bot3's Memnite (1/1) survives. A mutant that
+# fires for any spell that damages an opponent of Satyr's controller would deal 3 to Memnite and kill it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Satyr Firedancer
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Satyr Firedancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 17
+Bot3.Battlefield = Memnite

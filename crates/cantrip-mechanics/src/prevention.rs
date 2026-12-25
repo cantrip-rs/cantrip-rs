@@ -187,6 +187,14 @@ pub fn next_1_damage_to_this_this_turn(g: &mut dyn Game, item: &StackItem) -> Re
     Ok(())
 }
 
+/// "Prevent the next N damage that would be dealt to you this turn" (CR 615.7): a shield of N on the ability's controller, until end
+/// of turn. Shield of the Ages, Reinforced Bulwark and Palliation Accord (1), Conservator and Esper Battlemage (2) print it; the card
+/// lists `ANY_DAMAGE` first in its `granted_preventions`.
+pub fn next_damage_to_you_this_turn<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_turn(g, item, Target::Player(item.controller), 0, Shield::Next(N));
+    Ok(())
+}
+
 /// "Prevent all combat damage that would be dealt this turn" (CR 615.1): Fog, Holy Day, Moment's Peace. The card lists
 /// `COMBAT_DAMAGE` `index`th in its `granted_preventions`.
 pub fn all_combat_damage_this_turn(g: &mut dyn Game, item: &StackItem, index: u8) {
@@ -202,6 +210,14 @@ pub fn next_damage_to_target(g: &mut dyn Game, item: &StackItem, slot: usize, in
     }
     let target = g.state().target(item, slot);
     this_turn(g, item, target, index, Shield::Next(n));
+}
+
+/// "Prevent the next `N` damage that would be dealt to any target this turn" as a spell's, a mode's or an ability's whole effect (CR
+/// 615.7): `next_damage_to_target` for its first target, under the card's granted prevention 0. Healing Salve, Candles' Glow and
+/// Dawnfluke (3) print it.
+pub fn prevent_the_next_damage_to_first_target<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    next_damage_to_target(g, item, 0, 0, N);
+    Ok(())
 }
 
 /// The sources of damage a player may choose for "a source of your choice" (CR 609.7a): every permanent; every spell on the

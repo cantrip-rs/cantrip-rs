@@ -1,0 +1,35 @@
+# Auriok (power 1) targets Bot2's Ornithopter (0/2) and gives it +1/+1 (it becomes 1/3): X is Auriok's power, not the Ornithopter's (0),
+# which would leave it 0/2. Targets may be any creature, opponent's included (CR 115.1).
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Auriok Bladewarden
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Auriok Bladewarden.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Auriok Bladewarden.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 1
+? Bot2.Battlefield.Ornithopter.Toughness = 3
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Auriok Bladewarden.Tapped = true

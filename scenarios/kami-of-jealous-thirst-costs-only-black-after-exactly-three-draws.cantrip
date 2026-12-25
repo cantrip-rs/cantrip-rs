@@ -1,0 +1,43 @@
+# Kami of Jealous Thirst: its {4}{B} ability costs only {B} once three cards are drawn this turn. Turn 1: Black Lotus pays for the Kami,
+# Mox Sapphire pays {U} for Ancestral Recall, which draws three (no draw step on turn 1). The Swamp then pays {B} for the ability:
+# Bot2 20 -> 18, Bot1 20 -> 22.
+
+[Bot1 Deck]
+Black Lotus
+Kami of Jealous Thirst
+Mox Sapphire
+Ancestral Recall
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kami of Jealous Thirst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Kami of Jealous Thirst.Activate(Ability: Each opponent loses 2 life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield.Kami of Jealous Thirst.Keywords = Deathtouch

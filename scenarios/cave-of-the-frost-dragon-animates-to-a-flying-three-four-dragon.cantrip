@@ -1,0 +1,48 @@
+# Cave of the Frost Dragon (on the battlefield since turn 1) is animated on turn 11 by {4}{W}, paid from five Plains. It becomes
+# a 3/4 white Dragon with flying (layer 4 type, layer 6 keyword, layer 7b base P/T) and attacks for 3. On turn 13 it is a land
+# again.
+
+[Bot1 Deck]
+Cave of the Frost Dragon
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cave of the Frost Dragon.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Cave of the Frost Dragon.Activate(Ability: {4}{W})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Cave of the Frost Dragon.Types = Land; Creature
+? Bot1.Battlefield.Cave of the Frost Dragon.Subtypes = Dragon
+? Bot1.Battlefield.Cave of the Frost Dragon.Colors = White
+? Bot1.Battlefield.Cave of the Frost Dragon.Power = 3
+? Bot1.Battlefield.Cave of the Frost Dragon.Toughness = 4
+? Bot1.Battlefield.Cave of the Frost Dragon.Keywords = Flying
+Bot1.Attack(Cave of the Frost Dragon > Bot2)
+[T11 Bot1.Main2]
+? Bot2.Life = 17
+[T13 Bot1.Main1]
+? Bot1.Battlefield.Cave of the Frost Dragon.Types = Land
+
+[Expect]
+Turn = 13
+Bot2.Life = 17
+Bot1.Battlefield.Cave of the Frost Dragon.Types = Land

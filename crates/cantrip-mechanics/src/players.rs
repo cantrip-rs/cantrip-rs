@@ -17,7 +17,7 @@ pub fn reached(g: &mut dyn Game, player: PlayerId) -> bool {
 /// reaches them (`reached`), each one's choices told to every player as they make them, so that each player after knows
 /// them as they choose (CR 101.4b; a card in a hidden zone only as a card, CR 101.4a; `Game::choosing_in_turn`). The caller
 /// does what was chosen once this returns. A question among the turns whose answer would say what a hidden card is goes
-/// through `unannounced`; votes cast in secret and then revealed are `vote`'s own loop, never
+/// through `unannounced`; choices made in secret and then revealed are `each_in_secret`'s, never
 /// this. Innocent Blood, Pox, Show and Tell and every "each player" mechanic print it.
 pub fn each_in_turn(
     g: &mut dyn Game,
@@ -34,6 +34,27 @@ pub fn each_in_turn(
     })
 }
 
+const MAY_SCRY_ONE: Question = Question::new("Scry", "scry 1?", "", "Scry 1", "Don't scry");
+
+/// "Each [of `players`] may scry 1" (CR 101.4, 608.2d, 701.22c): each of them, in the order given (turn order from the active
+/// player) and told what those before chose (CR 101.4b), says whether to; then those who accepted scry their own libraries, in the
+/// same order. Eager Construct ("each player") and Myr Custodian ("each opponent") print it.
+pub fn each_may_scry_one(g: &mut dyn Game, item: &StackItem, players: &[PlayerId]) -> Result<(), Suspend> {
+    let mut accepted: Vec<PlayerId> = Vec::new();
+    each_in_turn(g, players, |g, player| {
+        if crate::effects::ask_may(g, player, item.object, Purpose::Ask(&MAY_SCRY_ONE))? {
+            accepted.push(player);
+        }
+        Ok(())
+    })?;
+    for player in accepted {
+        if reached(g, player) {
+            crate::scry(g, player, item.object, 1)?;
+        }
+    }
+    Ok(())
+}
+
 /// A question asked inside `each_in_turn` that is not told to the other players: one whose meaning rests on a hidden card
 /// (`discard_two_unless_discarding`'s "discard one card of the quality", offered with none in hand too so that being asked
 /// says nothing, CR 400.2): telling which was answered would say what the hand holds. What it leads to - the cards then
@@ -47,6 +68,44 @@ pub fn unannounced<T>(g: &mut dyn Game, ask: impl FnOnce(&mut dyn Game) -> Resul
         Ok(())
     })?;
     answer.ok_or(Suspend)
+}
+
+/// "Each [of `players`] secretly chooses ..., then those choices are revealed" (CR 101.4): as `each_in_turn`, but nobody is told a
+/// choice while a player has yet to make theirs, and then every choice is told (`ChoicesTold::Together`). The secret votes
+/// (`vote::secretly_for_options`) and Malik, Grim Manipulator's two choices are made this way.
+pub fn each_in_secret(
+    g: &mut dyn Game,
+    players: &[PlayerId],
+    mut step: impl FnMut(&mut dyn Game, PlayerId) -> Result<(), Suspend>,
+) -> Result<(), Suspend> {
+    g.choosing_in_turn(ChoicesTold::Together, &mut |g| {
+        for &player in players {
+            if reached(g, player) {
+                step(g, player)?;
+            }
+        }
+        Ok(())
+    })
+}
+
+/// "Each opponent sacrifices a permanent of their choice unless they pay {N}" (CR 118.12a, 608.2d, 701.21a): each opponent in turn
+/// order from the active player pays the generic cost `N`, making mana for it while asked (CR 605.3a), or chooses a permanent
+/// they control. Each knows what those before them did (CR 101.4b), and the permanents chosen are sacrificed together once
+/// every opponent has answered (CR 101.4). Rishadan Cutpurse ({1}), Rishadan Footpad ({2}) and Rishadan Brigand ({3}) print it.
+pub fn each_opponent_sacrifices_a_permanent_unless_pays<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    static PAY_OR_SACRIFICE: Question = Question::new("Pay", "pay {cost}, or sacrifice a permanent?", "", "Pay {cost}", "Sacrifice a permanent").no_default();
+    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
+    let mut chosen = Vec::new();
+    each_in_turn(g, &opponents, |g, opponent| {
+        let cost = Cost { mana: generic(N), ..Cost::NONE };
+        if !g.may_pay(g.item_asker(item, opponent), item.object, cost, &PAY_OR_SACRIFICE)? {
+            let permanents = g.permanents_of(opponent);
+            chosen.extend(crate::chosen_to_sacrifice(g, opponent, item.object, 1, permanents)?.into_iter().map(|id| (opponent, id)));
+        }
+        Ok(())
+    })?;
+    g.sacrifice_each(&chosen);
+    Ok(())
 }
 
 /// The choices "[a player] loses N life unless they sacrifice a nonland permanent of their choice or discard a card" asks, in the

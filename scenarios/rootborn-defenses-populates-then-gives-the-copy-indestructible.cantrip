@@ -1,0 +1,45 @@
+# Rootborn Defenses on Bot1's turn 3: with two Spirit Tokens from Lingering Souls, populate asks which to copy (Bot1 picks a Spirit),
+# then the creatures Bot1 controls gain indestructible until end of turn, the new copy included (CR 701.36a, 611.2c). Bot2 has no creatures.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Lingering Souls
+Rootborn Defenses
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rootborn Defenses.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Spirit Token)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Spirit Token#1.Keywords = Flying; Indestructible
+Bot1.Battlefield.Spirit Token#3.Keywords = Flying; Indestructible

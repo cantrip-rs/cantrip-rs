@@ -1,0 +1,33 @@
+# "Target opponent loses 1 life and you gain 1 life", once: in a three-player game Bot1 targets Bot3, itself refused, and Bot2 loses nothing.
+
+[Bot1 Deck]
+Black Lotus x2
+Ghost Council of Orzhova
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ghost Council of Orzhova.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot3.Life = 19

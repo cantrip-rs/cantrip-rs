@@ -1,0 +1,49 @@
+# Vodalian Hypnotist costs {1}{U}: Mox Jet and Mox Ruby refuse the cast, and with Mox Sapphire it is exact. Its ability costs
+# {2}{B}: with Mox Jet spent in the upkeep, three moxen refuse it, and a Swamp then pays for it exactly. Bot1 targets itself and
+# chooses the card it discards.
+[Bot1 Deck]
+Vodalian Hypnotist
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Swamp
+Shock
+Unsummon
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Vodalian Hypnotist.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vodalian Hypnotist.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+? Bot1.Mana =
+! Bot1.Battlefield.Vodalian Hypnotist.Activate(Bot1; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Vodalian Hypnotist.Activate(Bot1)
+? Bot1.Mana =
+? Bot1.Battlefield.Vodalian Hypnotist.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+? Bot1.Graveyard = Shock
+? Bot1.Hand = Unsummon
+? Turn = 3

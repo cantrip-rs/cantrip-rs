@@ -1,0 +1,75 @@
+# Warmonger (cast on turn one with Black Lotus and a Mountain) is activated by Bot2 on Bot2's own turn four, paid with a Plains and an
+# Island. Any player may activate it. One damage goes to every creature without flying and every player: Bot2's Savannah Lions (2/1)
+# dies, Warmonger (3/3) takes 1, and both players go to 19.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Warmonger
+Plains
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Warmonger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Warmonger.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Warmonger
+Bot1.Battlefield.Warmonger.Damage = 1
+Bot1.Graveyard = Black Lotus
+Bot1.Life = 19
+Bot2.Battlefield = Plains; Island
+Bot2.Graveyard = Savannah Lions
+Bot2.Life = 19

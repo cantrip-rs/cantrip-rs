@@ -1,0 +1,55 @@
+# MACH-1, Swooping Scoundrel: "whenever you gain life" includes a gain of exactly 1 (CR 119.3, 603.2). MACH-1 enters on turn 1 and
+# surveils, so its once-each-turn limit is used then. On turn 9 Speakeasy Server (5 mana) gains 1 for the one other creature Bot1
+# controls, MACH-1 (CR 119.3), so the gain of exactly 1 triggers MACH-1 again and it surveils. Bot1 goes 20 -> 21; Bot2 stays at 20.
+
+[Bot1 Deck]
+MACH-1, Swooping Scoundrel
+Mox Jet
+Swamp
+Speakeasy Server
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.MACH-1, Swooping Scoundrel.Cast
+Bot1.Arrange(| Plains)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Speakeasy Server.Cast
+Bot1.Arrange(| Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Stack.Count = 0
+
+[Expect]
+Turn = 9
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Graveyard = Plains; Plains

@@ -1,0 +1,73 @@
+# Teleport {3}{W}: This creature phases out. Blink Dog is cast on turn 5 with three Plains ({2}{W}); with every Plains tapped
+# that turn the ability is refused (Mana: short). On turn 7, before the fourth Plains is played, three untapped Plains are refused
+# too: {3}{W} needs four mana (CR 602.2b). On turn 7 Bot1 pays {3}{W} from four Plains and the Dog phases
+# out (CR 702.26b). It is treated as not existing through Bot2's turn 8, and phases in before Bot1 untaps during turn 9
+# (CR 502.1, 702.26b). On turn 7 the Dog attacks first (double strike, CR 702.4): 1 and 1 damage, 20 to 18, before it teleports in the second main phase.
+
+[Bot1 Deck]
+Blink Dog
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Blink Dog.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Blink Dog; Plains; Plains; Plains
+! Bot1.Battlefield.Blink Dog.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Blink Dog.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Attack(Blink Dog > Bot2)
+[Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Blink Dog.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Blink Dog
+[T8 Bot2.Main1]
+? Bot1.PhasedOut = Blink Dog
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+? Bot1.PhasedOut.Count = 0
+
+[Expect]
+Turn = 9
+ActivePlayer = Bot1
+Bot1.PhasedOut.Count = 0

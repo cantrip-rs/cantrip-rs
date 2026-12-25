@@ -1,0 +1,62 @@
+# Squall, Gunblade Duelist ({R}{W}{B}, 3/2 first strike): "As Squall enters, choose a number." Bot1 chooses 3. "Whenever one
+# or more creatures attack one of your opponents, if any of those creatures have power or toughness equal to the chosen
+# number, Squall deals damage equal to its power to defending player." On turn 3 two Phyrexian Walkers (0/3, by toughness)
+# and Memnite (neither) attack Bot2: one trigger, 3 damage, though Squall stays home. With combat Bot2 goes to 16. On turn 5
+# only Memnite attacks: no trigger, 15.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Squall, Gunblade Duelist
+Phyrexian Walker
+Phyrexian Walker
+Memnite
+Forest x12
+
+[Bot2 Deck]
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Squall, Gunblade Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Phyrexian Walker#1 > Bot2; Phyrexian Walker#2 > Bot2)
+? Stack = Squall, Gunblade Duelist
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Step = Attackers
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

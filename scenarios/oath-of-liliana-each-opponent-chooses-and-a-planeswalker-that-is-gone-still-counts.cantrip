@@ -1,0 +1,98 @@
+# Oath of Liliana ({2}{B}), three players: Bot2 and Bot3 each sacrifice a creature of their choice, and Bot1, who isn't an opponent, keeps its Memnite.
+# On turn 5 Bot2's own Wrenn and Six makes no Zombie. On turn 7 Bot1's Liliana of the Veil enters and dies to Bot2's Lightning Bolt: a planeswalker
+# still "entered the battlefield under your control this turn", so Bot1 gets a 2/2 black Zombie.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Oath of Liliana
+Memnite
+Liliana of the Veil
+Forest x14
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Ornithopter
+Lightning Bolt
+Wrenn and Six
+Island x16
+
+[Bot3 Deck]
+Memnite
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Oath of Liliana.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Ornithopter)
+Bot3.Choose(Phyrexian Walker)
+? Bot2.Graveyard = Ornithopter
+? Bot3.Graveyard = Phyrexian Walker
+[T4 Bot1.End]
+? Stack.Count = 0
+[T5 Bot2.Main1]
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Wrenn and Six.Types = Planeswalker
+[T5 Bot2.End]
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Liliana of the Veil)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Graveyard = Liliana of the Veil
+[T7 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Memnite.Types = Artifact; Creature
+Bot1.Battlefield.Zombie Token.Token = true
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black

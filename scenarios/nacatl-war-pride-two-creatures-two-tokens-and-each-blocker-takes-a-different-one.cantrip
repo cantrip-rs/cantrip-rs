@@ -1,0 +1,71 @@
+# Bot2 controls two Llanowar Elves as Nacatl War-Pride attacks, so X is two: three attackers in all, each of which "must be
+# blocked by exactly one creature if able" (CR 509.1c). Bot2 can't let them all through, can't block with only one of the Elves,
+# and can't put both in front of one attacker; the Elves must block two different ones. The third deals three to Bot2. The tokens
+# stay until the next end step, when they are exiled.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Forest
+Forest
+Nacatl War-Pride
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mox Emerald
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Nacatl War-Pride.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nacatl War-Pride > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Nacatl War-Pride > Bot2; Nacatl War-Pride > Bot2; Nacatl War-Pride > Bot2
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Count: 0)
+! Bot2.Block(Llanowar Elves#1 > Nacatl War-Pride#1)
+! Bot2.Block(Llanowar Elves#1 > Nacatl War-Pride#1; Llanowar Elves#2 > Nacatl War-Pride#1)
+Bot2.Block(Llanowar Elves#1 > Nacatl War-Pride#1; Llanowar Elves#2 > Nacatl War-Pride#2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Nacatl War-Pride#3.Token = true
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Llanowar Elves; Llanowar Elves
+Bot1.Battlefield.Nacatl War-Pride.Token = (absent)
+Bot1.Battlefield.Nacatl War-Pride#2 = (absent)

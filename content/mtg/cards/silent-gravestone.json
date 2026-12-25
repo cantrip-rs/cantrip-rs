@@ -1,0 +1,6 @@
+{
+  "name": "Silent Gravestone",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "Cards in graveyards can't be the targets of spells or abilities.\n{4}, {T}: Exile this artifact and all cards from all graveyards. Draw a card."
+}

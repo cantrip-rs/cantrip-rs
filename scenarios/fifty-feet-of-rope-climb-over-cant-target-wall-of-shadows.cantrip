@@ -1,0 +1,41 @@
+# Fifty Feet of Rope, Climb Over can target only Walls, so Wall of Shadows ("can't be the target of ... abilities that can
+# target only Walls") is refused, and the Wall of Wood beside it is not. Tie Up targets any creature, Wall of Shadows too.
+
+[Bot1 Deck]
+Black Lotus
+Fifty Feet of Rope
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Wall of Shadows
+Mox Emerald
+Wall of Wood
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fifty Feet of Rope.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Wall of Shadows.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Fifty Feet of Rope.Activate(Bot2.Battlefield.Wall of Shadows; Ability: Climb Over)
+Bot1.Battlefield.Fifty Feet of Rope.Activate(Bot2.Battlefield.Wall of Wood; Ability: Climb Over)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Fifty Feet of Rope.Activate(Bot2.Battlefield.Wall of Shadows; Ability: Tie Up)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fifty Feet of Rope.Tapped = true

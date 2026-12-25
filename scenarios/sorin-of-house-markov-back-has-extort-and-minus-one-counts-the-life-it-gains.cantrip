@@ -1,0 +1,77 @@
+# Sorin, Ravenous Neonate prints extort too, and with his back face up he has it. Bot1
+# gains 3 life in the first main phase of turn 3, so Sorin returns transformed; in the second, Bot1 casts Mox Emerald
+# with a Swamp untapped, and the planeswalker's extort triggers and is paid (Bot1 23 to 24, Bot2 17 to 16). His -1 then
+# deals 4: the life gained before he came back and the life gained since.
+
+[Bot1 Deck]
+Black Lotus
+Sorin of House Markov
+Swamp
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin of House Markov.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sorin, Ravenous Neonate.Counters.Loyalty = 3
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 24
+? Bot2.Life = 16
+Bot1.Battlefield.Sorin, Ravenous Neonate.Activate(Bot2; Ability: deals damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 12
+Bot1.Battlefield.Sorin, Ravenous Neonate.Counters.Loyalty = 2
+Stack.Count = 0

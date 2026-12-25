@@ -1,0 +1,6 @@
+{
+  "name": "Seal from Existence",
+  "manaCost": "{1}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Ward {3} (Whenever this enchantment becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)\nWhen this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield."
+}

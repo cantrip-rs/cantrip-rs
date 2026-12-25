@@ -1,0 +1,11 @@
+{
+  "name": "Ayara's Oathsworn",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Menace\nWhenever this creature deals combat damage to a player, if it has fewer than four +1/+1 counters on it, put a +1/+1 counter on it. Then if it has exactly four +1/+1 counters on it, search your library for a card, put it into your hand, then shuffle.",
+  "keywords": [
+    "Menace"
+  ]
+}

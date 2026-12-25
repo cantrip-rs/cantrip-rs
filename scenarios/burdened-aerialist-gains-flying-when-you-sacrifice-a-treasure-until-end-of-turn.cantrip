@@ -1,0 +1,40 @@
+# Burdened Aerialist: "Whenever you sacrifice a token, this creature gains flying until end of turn." Turn 3: the Aerialist enters with
+# a Treasure from its own trigger, which is not a sacrifice, so no flying yet. Turn 5: sacrificing the Treasure for mana is a sacrifice
+# of a token, so the Aerialist gains flying. Turn 7: the flying has ended.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Burdened Aerialist
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Burdened Aerialist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burdened Aerialist.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Treasure Token.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burdened Aerialist.Keywords = Flying
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Burdened Aerialist.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Burdened Aerialist.Power = 3
+Bot1.Battlefield.Burdened Aerialist.Toughness = 1
+Stack.Count = 0

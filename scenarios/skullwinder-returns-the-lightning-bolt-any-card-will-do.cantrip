@@ -1,0 +1,53 @@
+# Skullwinder's first return takes any card from your graveyard, not only a creature: Bot1 targets Lightning Bolt (an instant), and
+# the Bolt returns to hand. Bot2's only graveyard card is Black Lotus (cast and sacrificed on turn 2), which Bot2 must then return.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Black Lotus
+Skullwinder
+Forest
+Forest
+Island
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Skullwinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Forest; Island; Lightning Bolt
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Skullwinder.Power = 1
+Bot2.Graveyard.Count = 0

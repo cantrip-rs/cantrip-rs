@@ -1,0 +1,54 @@
+# Trigon of Thought: "This artifact enters with three charge counters on it." (CR 614.1c) "{U}{U}, {T}: Put a charge counter on this
+# artifact." One {U} with {C}{C}{R} can't pay it; with a second {U} it is activated and {C}{C}{R} is left.
+
+[Bot1 Deck]
+Trigon of Thought
+Black Lotus
+Sol Ring
+Mox Ruby
+Island
+Mox Sapphire
+Swamp
+Plains
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trigon of Thought.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trigon of Thought.Counters.Charge = 3
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{R}{C}{C}
+! Bot1.Battlefield.Trigon of Thought.Activate(Ability: Put a charge; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Trigon of Thought.Activate(Ability: Put a charge)
+? Bot1.Mana = {R}{C}{C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Trigon of Thought.Counters.Charge = 4
+Bot1.Battlefield.Trigon of Thought.Tapped = True
+Bot1.Hand = Plains; Swamp

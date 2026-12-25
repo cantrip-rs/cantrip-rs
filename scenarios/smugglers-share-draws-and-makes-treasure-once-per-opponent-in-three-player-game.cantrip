@@ -1,0 +1,65 @@
+# Smuggler's Share: "At the beginning of each end step" (CR 603.2) Bot1 draws one card for each opponent who drew two or more cards this
+# turn (CR 121.1), then makes one Treasure for each opponent who had two or more lands enter the battlefield under their control this
+# turn (CR 111.10a). Bot1 is not its own opponent. T1: every player draws one, so no opponent qualifies. T2: Bot2 casts Night's Whisper
+# (its draw step plus two = three draws), so Bot1 draws one at the T2 end step. T3: Bot3 plays Evolving Wilds and searches a Forest (two
+# lands enter under its control), so Bot1 gets one Treasure at the T3 end step and no draw. Bot1 draws on T1 and at the T2 end step only,
+# so its library is 20 - 2 = 18 at the T3 end step.
+
+[Bot1 Deck]
+Black Lotus
+Smuggler's Share
+Island x5
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Night's Whisper
+Swamp x5
+Island x20
+
+[Bot3 Deck]
+Evolving Wilds
+Forest x6
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Smuggler's Share.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Night's Whisper.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Evolving Wilds.Play
+Bot3.Battlefield.Evolving Wilds.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Search(Forest)
+[T3 Bot3.End]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Library.Count = 18
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot2.Battlefield.Treasure Token = (absent)
+Bot3.Battlefield.Treasure Token = (absent)

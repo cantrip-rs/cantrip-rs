@@ -1,0 +1,57 @@
+# Protective Sphere: Bot1 copies its ability, paid with white mana, with Return the Favor, and activates it once more above the copy. No cost was
+# paid for the copy, so no mana was spent on it (CR 707.10): it asks for no source, although Bot2's white Savannah Lions are there and both
+# activations take them.
+
+[Bot1 Deck]
+Black Lotus
+Protective Sphere
+Black Lotus
+Mox Pearl
+Mox Pearl
+Return the Favor
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Protective Sphere.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Protective Sphere.Activate
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Return the Favor.Cast
+Bot1.Modes(Copy target)
+Bot1.Target(Stack.Protective Sphere)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Protective Sphere.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah Lions)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah Lions)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 18
+Stack.Count = 0

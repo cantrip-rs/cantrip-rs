@@ -1,0 +1,41 @@
+# Treetop Village enters tapped on turn 1. On turn 5 Bot1 pays {1}{G} from its two Forests and animates the Village, which has
+# been under Bot1's control since turn 1, so it may attack as a 3/3 green Ape with trample. Bot2 has no creature and takes 3. On
+# turn 7 it is a plain land again.
+
+[Bot1 Deck]
+Treetop Village
+Forest x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Treetop Village.Play
+? Bot1.Battlefield.Treetop Village.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Treetop Village.Activate(Ability: {1}{G})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Treetop Village.Types = Land; Creature
+? Bot1.Battlefield.Treetop Village.Subtypes = Ape
+? Bot1.Battlefield.Treetop Village.Colors = Green
+? Bot1.Battlefield.Treetop Village.Power = 3
+? Bot1.Battlefield.Treetop Village.Toughness = 3
+? Bot1.Battlefield.Treetop Village.Keywords = Trample
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Treetop Village > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Treetop Village.Types = Land
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.Battlefield.Treetop Village.Types = Land

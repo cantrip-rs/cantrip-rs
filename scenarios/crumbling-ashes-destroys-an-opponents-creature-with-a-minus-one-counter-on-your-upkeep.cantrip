@@ -1,0 +1,50 @@
+# Crumbling Ashes: "At the beginning of your upkeep, destroy target creature with a -1/-1 counter on it." Bot1 casts Crumbling Ashes on turn 1. Bot2
+# casts Encumbered Reejerey on turn 2; it enters with three -1/-1 counters. At Bot1's upkeep on turn 3 the opponent's Reejerey is the only legal
+# target, so it is destroyed and goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Crumbling Ashes
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Encumbered Reejerey
+Plains
+Plains
+Plains
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crumbling Ashes.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Encumbered Reejerey.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Stack.Count = 0
+Bot2.Graveyard = Encumbered Reejerey
+Bot2.Battlefield = Mox Pearl; Plains

@@ -1,0 +1,65 @@
+# Syndicate Heavy: the end step trigger needs 4 or more life gained this turn; 3 is not enough. Same opening as the four-life scenario,
+# but Bot1 casts only three Moxen with extort paid (Pearl, Jet, Ruby): Bot1 gains 3 (20 to 23), Bot2 goes to 17. Mox Emerald stays in hand.
+# At Bot1's end step nothing triggers, so no Clue token enters.
+
+[Bot1 Deck]
+Black Lotus
+Syndicate Heavy
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Syndicate Heavy.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 23
+? Bot2.Life = 17
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Battlefield = Syndicate Heavy; Mox Pearl; Mox Jet; Mox Ruby; Plains; Plains
+Stack.Count = 0

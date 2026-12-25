@@ -1,0 +1,68 @@
+# Wayta, Trainer Prodigy doubles only a trigger caused by a creature Bot1 controls being dealt damage. Memnite entering is
+# no damage: Soul Warden's trigger gives 1 life, once. On turn 5 Scroll Thief's combat damage to Bot2, a player, draws one
+# card, not two.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Wayta, Trainer Prodigy
+Soul Warden
+Scroll Thief
+Mox Sapphire
+Memnite
+Forest x12
+
+[Bot2 Deck]
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wayta, Trainer Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soul Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack = Soul Warden
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scroll Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T5 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 1
+Bot1.Attack(Scroll Thief > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Life = 22

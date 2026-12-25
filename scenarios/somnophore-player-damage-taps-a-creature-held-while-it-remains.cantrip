@@ -1,0 +1,81 @@
+# Somnophore (CR 120.3, 603.2, 701.26a, 611.2b): Somnophore deals 2 combat damage to Bot2 on turn 9, so its trigger taps Bot2's only
+# creature, Memnite, which then doesn't untap in Bot2's untap steps for as long as Somnophore remains on the battlefield: still
+# tapped on turns 10 and 12. Bot2's Lightning Bolt removes Somnophore on turn 12, and Memnite untaps on turn 14.
+
+[Bot1 Deck]
+Island x4
+Somnophore
+Island x20
+[Bot2 Deck]
+Memnite
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Somnophore.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Somnophore > Bot2)
+[T9 Bot1.CombatDamage]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Somnophore)
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false

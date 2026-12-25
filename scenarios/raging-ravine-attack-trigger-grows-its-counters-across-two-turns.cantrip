@@ -1,0 +1,62 @@
+# Raging Ravine animated on turn 9 is a 3/3 with its attack trigger: it attacks, the trigger puts a +1/+1 counter on it, and
+# Bot2 takes 4 (20 to 16). The counter stays. On turn 11 it is animated again as a 4/4 (3/3 plus the counter); the second attack
+# trigger makes it 5/5 and Bot2 takes 5 (16 to 11). On turn 13 it is only a land again, and it keeps both counters.
+
+[Bot1 Deck]
+Raging Ravine
+Mountain
+Forest
+Mountain
+Forest
+Mountain
+Forest
+Mountain
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Raging Ravine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Raging Ravine.Activate(Ability: {2}{R}{G})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Ravine.Types = Land; Creature
+? Bot1.Battlefield.Raging Ravine.Subtypes = Elemental
+? Bot1.Battlefield.Raging Ravine.Colors = Green; Red
+? Bot1.Battlefield.Raging Ravine.Toughness = 3
+? Bot1.Battlefield.Raging Ravine.Power = 3
+Bot1.Attack(Raging Ravine > Bot2)
+[T9 Bot1.Main2]
+? Bot2.Life = 16
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Raging Ravine.Activate(Ability: {2}{R}{G})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Ravine.Power = 4
+Bot1.Attack(Raging Ravine > Bot2)
+[T11 Bot1.Main2]
+? Bot2.Life = 11
+[T13 Bot1.Main1]
+? Bot1.Battlefield.Raging Ravine.Types = Land
+? Bot1.Battlefield.Raging Ravine.Counters.PlusOnePlusOne = 2
+
+[Expect]
+Turn = 13
+Bot2.Life = 11

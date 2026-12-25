@@ -1,0 +1,64 @@
+# Wormfang Turtle returns the exiled card "under its owner's control". Bot1 controls Bot2's Swamp through Annex and exiles it with
+# the Turtle's enters ability on turn 3 (Annex then goes to the graveyard, CR 704.5m). Bot2 kills the Turtle on turn 6 with
+# Terror, and the Swamp comes back under Bot2's control, not Bot1's.
+
+[Bot1 Deck]
+Island
+Island
+Black Lotus
+Annex
+Black Lotus
+Wormfang Turtle
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mountain
+Mountain
+Terror
+Badlands
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Annex.Cast(Bot2.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wormfang Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+? Exile = Swamp
+? Bot1.Graveyard = Annex; Black Lotus; Black Lotus
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Badlands.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Badlands.Activate(Ability: Add {B})
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Wormfang Turtle)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Exile.Count = 0
+
+[Expect]
+Turn = 6
+Bot2.Battlefield = Badlands; Mountain; Swamp
+Bot1.Battlefield = Island; Island

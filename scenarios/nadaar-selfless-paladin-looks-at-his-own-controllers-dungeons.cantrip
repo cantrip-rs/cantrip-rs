@@ -1,0 +1,42 @@
+# Nadaar, Selfless Paladin: "as long as you've completed a dungeon" is his controller's completed dungeon. Bot1 has
+# completed one; Bot2 has not, so Bot2's Nadaar leaves Bot2's Memnite 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Radiant Solar x3
+Island
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Nadaar, Selfless Paladin
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Modes(Oubliette)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DungeonsCompleted = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Nadaar, Selfless Paladin.Cast
+Bot2.Modes(Tomb of Annihilation)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.The Atropal.Power = 4
+Bot2.DungeonsCompleted = (absent)

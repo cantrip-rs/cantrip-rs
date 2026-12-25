@@ -1,0 +1,64 @@
+# Bot2 answers Nacatl War-Pride's attack trigger with a Lightning Bolt on it. The defending player is still the one it attacked
+# and the tokens are copies of it as it last was (CR 608.2h): Bot2 controls one creature, Memnite, so one token enters attacking.
+# It must be blocked, and Memnite can block, so Bot2 can't let it through. The token kills Memnite and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Forest
+Forest
+Nacatl War-Pride
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Nacatl War-Pride.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nacatl War-Pride > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Nacatl War-Pride)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Nacatl War-Pride
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Nacatl War-Pride > Bot2
+? Bot1.Battlefield.Nacatl War-Pride.Token = true
+? Bot1.Battlefield.Nacatl War-Pride.Tapped = true
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Count: 0)
+Bot2.Block(Memnite > Nacatl War-Pride)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot1.Battlefield.Nacatl War-Pride = (absent)

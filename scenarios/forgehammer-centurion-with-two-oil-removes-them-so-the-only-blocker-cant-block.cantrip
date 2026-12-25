@@ -1,0 +1,62 @@
+# Forgehammer Centurion: Memnite dies blocked by Bot2's Grizzly Bears (oil 1 on turn 5); a second Memnite cast after that combat dies the same way (oil 2 on turn 7). On turn 9 Centurion attacks, Bot1 removes both oil so the Bears can't block, and Centurion deals 3 (Bot2 20 -> 17). The oil is gone.
+
+[Bot1 Deck]
+Black Lotus
+Forgehammer Centurion
+Memnite
+Memnite
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Forgehammer Centurion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Grizzly Bears > Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+[T7 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Grizzly Bears > Memnite)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Forgehammer Centurion > Bot2)
+Bot1.Accept
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Forgehammer Centurion.Counters.Oil = (absent)

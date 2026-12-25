@@ -1,0 +1,6 @@
+{
+  "name": "No Mercy",
+  "manaCost": "{2}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature deals damage to you, destroy it."
+}

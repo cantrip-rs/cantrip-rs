@@ -1,0 +1,6 @@
+{
+  "name": "Golem's Heart",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever a player casts an artifact spell, you may gain 1 life."
+}

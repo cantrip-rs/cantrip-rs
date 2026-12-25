@@ -1,0 +1,31 @@
+# "Under an opponent's control": a Forest that Bot1's own Rampant Growth finds puts no ability on the stack.
+
+[Bot1 Deck]
+Gleemox x4
+Deep Gnome Terramancer
+Rampant Growth
+Island
+Forest x3
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Deep Gnome Terramancer.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Search(Forest)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot1.Battlefield.Count = 6

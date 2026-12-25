@@ -1,0 +1,49 @@
+# Sardian Avenger with two opponents (CR 120.3): "deals 1 damage to that player" is the opponent who controlled the artifact.
+# Bot3 sacrifices a Treasure, an artifact token, and goes to 19; Bot2 stays at 20. On turn 4 the Avenger attacks Bot2: its
+# opponents control Mox Pearl (Bot2) and Mox Jet (Bot3), and Bot1's own Mox Ruby is not counted, so it is 3/1 and Bot2 goes to
+# 17.
+
+[Bot1 Deck]
+Sardian Avenger
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Forest x20
+
+[Bot3 Deck]
+Strike It Rich
+Mox Jet
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sardian Avenger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Mox Jet.Cast
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Strike It Rich.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Treasure Token.Activate(Color: Red)
+[T3 Bot3.Main2]
+? Bot3.Life = 19
+? Bot2.Life = 20
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Sardian Avenger > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sardian Avenger.Power = 3
+Bot1.Battlefield.Sardian Avenger.Toughness = 1
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 19

@@ -1,0 +1,45 @@
+# Leonin Battlemage: "{T}: Target creature gets +1/+1 until end of turn." and "Whenever you cast a spell, you may untap this creature."
+# Turn 1 Bot1 plays a Plains, casts Black Lotus and taps it for white to cast the Battlemage ({3}{W}). On turn 3 the Battlemage taps to
+# pump itself (3/4 until end of turn), then Bot1 casts Memnite ({0}, a spell); accepting "you may untap" untaps it as the trigger
+# resolves (CR 603.3, 608.2d). The pump lasts until end of turn, so the Battlemage is 3/4 after the untap.
+
+[Bot1 Deck]
+Black Lotus
+Leonin Battlemage
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Leonin Battlemage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Leonin Battlemage.Activate(Bot1.Battlefield.Leonin Battlemage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leonin Battlemage.Tapped = true
+? Bot1.Battlefield.Leonin Battlemage.Power = 3
+? Bot1.Battlefield.Leonin Battlemage.Toughness = 4
+[T3 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leonin Battlemage.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Leonin Battlemage.Tapped = false
+Bot1.Battlefield.Leonin Battlemage.Power = 3
+Bot1.Battlefield.Leonin Battlemage.Toughness = 4

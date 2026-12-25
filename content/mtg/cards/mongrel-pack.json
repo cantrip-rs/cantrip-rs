@@ -1,0 +1,8 @@
+{
+  "name": "Mongrel Pack",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Dog",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "When this creature dies during combat, create four 1/1 green Dog creature tokens."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Rainbow Efreet",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Efreet",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flying\n{U}{U}: This creature phases out. (While it's phased out, it's treated as though it doesn't exist. It phases in before you untap during your next untap step.)",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,53 @@
+# Mayael's ability costs {3}{R}{G}{W} and {T}. On turn 3 without a land drop Bot1 has five mana (Mox Ruby, Mox Emerald, Plains,
+# Mox Sapphire and Mox Jet), one short of six, so the ability is refused for want of mana and the library is not touched.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mayael the Anima
+Plains
+Island
+Island
+Brontotherium
+Alpine Grizzly
+Forest
+Swamp
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mayael the Anima.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Mayael the Anima.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Ruby; Mox Emerald; Mox Jet; Mox Sapphire; Mayael the Anima
+Bot1.Revealed = (absent)
+Bot1.Hand = Island; Island
+Bot1.Library.Top = Brontotherium

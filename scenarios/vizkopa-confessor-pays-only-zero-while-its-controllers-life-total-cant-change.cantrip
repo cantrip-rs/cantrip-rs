@@ -1,0 +1,58 @@
+# Vizkopa Confessor under Platinum Emperion, whose controller can't pay any amount of life except 0 (CR 119.4b, 119.8):
+# Bot1 has 20 life, and 1 is refused. Bot1 pays 0 and Bot2 reveals nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Platinum Emperion
+Vizkopa Confessor
+Plains
+Sol Ring
+Mox Jet
+Plains
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Platinum Emperion)
+Bot2.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vizkopa Confessor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Number(1)
+Bot1.Number(0)
+[T3 Bot1.Main2]
+
+[Expect]
+Step = Main2
+Bot1.Life = 20
+Bot2.Revealed = (absent)
+Exile =
+Stack.Count = 0

@@ -1,0 +1,39 @@
+# Contaminated Ground on Bot2's Island: the Island becomes a Swamp (CR 305.7), so Bot2 taps it for {B}; tapping it costs Bot2
+# (its controller) 2 life, not Bot1.
+
+[Bot1 Deck]
+Contaminated Ground
+Forest
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Contaminated Ground.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Island.Subtypes = Swamp
+Bot2.Battlefield.Island.Activate(Ability: Add {B})
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+? Bot1.Life = 20
+? Bot2.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Contaminated Ground.AttachedTo = Island

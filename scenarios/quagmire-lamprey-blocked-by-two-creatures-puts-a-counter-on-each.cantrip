@@ -1,0 +1,33 @@
+# Quagmire Lamprey: "Whenever this creature becomes blocked by a creature" triggers once for each blocker (CR 509.3d). Two Phyrexian
+# Walkers block it: two triggers, and each Walker gets one -1/-1 counter.
+
+[Bot1 Deck]
+Black Lotus
+Quagmire Lamprey
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Quagmire Lamprey.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Quagmire Lamprey > Bot2)
+Bot2.Block(Phyrexian Walker#1 > Quagmire Lamprey; Phyrexian Walker#2 > Quagmire Lamprey)
+Bot1.Triggers(Quagmire Lamprey; Quagmire Lamprey)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker#1.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Phyrexian Walker#2.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Phyrexian Walker#1.Toughness = 2
+Bot1.Battlefield.Quagmire Lamprey.Counters.MinusOneMinusOne = (absent)
+Bot2.Life = 20

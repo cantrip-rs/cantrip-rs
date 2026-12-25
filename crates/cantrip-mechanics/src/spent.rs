@@ -13,6 +13,19 @@ pub fn two<const M: u8>(q: &dyn Query, asker: &Asker) -> bool {
     q.obj(asker.source).spent.get(Mana::ALL[M as usize]) >= 2
 }
 
+/// "When this creature enters, sacrifice it unless {C} was spent to cast it" (CR 608.2c, 601.2h, 701.21a): when the ability
+/// resolves, its controller sacrifices the permanent it came from unless at least one mana of the kind `M` (a `Mana` as `u8`:
+/// `spent::sacrifice_this_unless_spent::<{ Mana::W as u8 }>`) was spent to cast it. The mana is read from the object, so it
+/// still answers when the permanent has left the battlefield (CR 113.7a); a permanent put onto the battlefield without being
+/// cast has had nothing spent, and is sacrificed. Court Hussar, Patagia Viper, Squealing Devil, Plaxmanta, Azorius Herald and
+/// Crypt Champion print it.
+pub fn sacrifice_this_unless_spent<const M: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if g.obj(item.object).spent.get(Mana::ALL[M as usize]) < 1 {
+        g.sacrifice(item.controller, &[item.object]);
+    }
+    Ok(())
+}
+
 /// Converge (an ability word, CR 207.2c): "This creature enters with a +1/+1 counter on it for each color of mana spent to cast
 /// it", the `enters` replacement (CR 614.1c, 122.6) that puts one counter on it for each color `sunburst::colors_spent` finds. A
 /// creature put onto the battlefield without being cast has had no mana spent, so it enters with none. Magmablood Archaic,

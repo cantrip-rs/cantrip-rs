@@ -1,0 +1,58 @@
+# Eradicator Valkyrie's boast costs {1}{B} and sacrifices a creature: Each opponent sacrifices a creature or planeswalker. T1: the
+# Swamp and three Mox Jet (four black mana) cast Eradicator Valkyrie, and Memnite is cast for nothing. T2: Bot2's Memnite is cast.
+# T3: the boast before the attack is refused (Eradicator has not attacked). After the attack the boast sacrifices Bot1's Memnite and
+# makes Bot2 sacrifice its only creature, Memnite; then Eradicator deals 4 (Bot2 to 16).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Jet
+Mox Jet
+Memnite
+Eradicator Valkyrie
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Eradicator Valkyrie.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Eradicator Valkyrie#1.Activate
+Bot1.Attack(Eradicator Valkyrie#1 > Bot2)
+Bot1.Battlefield.Eradicator Valkyrie#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Eradicator Valkyrie.Power = 4

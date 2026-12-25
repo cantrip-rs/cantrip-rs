@@ -1,0 +1,41 @@
+# Sandstalker Moloch flashed in on Bot2's turn after Bot2 casts Llanowar Elves (green): no opponent cast a blue or black spell this turn, so the
+# intervening if fails and nothing is looked at. The library keeps its seven cards.
+
+[Bot1 Deck]
+Sandstalker Moloch
+Black Lotus
+Forest
+Forest
+Island
+Island
+Island
+Mox Ruby
+Forest
+Serra Angel
+Opt
+Island
+Island
+Island
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot1.Hand.Sandstalker Moloch.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sandstalker Moloch.Power = 4
+Bot1.Library.Count = 7

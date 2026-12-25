@@ -1,0 +1,62 @@
+# Warden of the Eye {2}{U}{R}{W} 3/3: "When this creature enters, return target noncreature, nonland card from your graveyard to your hand."
+# Bot1's graveyard holds two Lightning Bolts, a Black Lotus, a Memnite and an Island (destroyed by Bot2's Strip Mine). The Memnite (a
+# creature), the Island (a land) and Bot2's Bolt (not in Bot1's graveyard) are refused as targets; a Bolt of Bot1's returns.
+
+[Bot1 Deck]
+Warden of the Eye
+Mox Ruby
+Black Lotus
+Island
+Island
+Memnite
+Lightning Bolt
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Strip Mine
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Island)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate(Ability: {U})
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Warden of the Eye.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Island)
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt#1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot1.Hand.Lightning Bolt.Colors = Red
+Bot2.Graveyard = Strip Mine; Lightning Bolt
+Bot1.Battlefield.Warden of the Eye.Power = 3
+? Stack.Count = 0
+? Bot1.Mana =

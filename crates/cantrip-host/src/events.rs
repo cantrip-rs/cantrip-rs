@@ -203,7 +203,7 @@ impl Tracker {
                     out.push(Proto::Moved { old, new, from, to, reason, part, arranged });
                 }
             }
-            Event::LifeChange { player, delta } => {
+            Event::LifeChange { player, delta, .. } => {
                 let total = self.life.get_mut(player.index()).map(|l| {
                     *l += delta;
                     *l

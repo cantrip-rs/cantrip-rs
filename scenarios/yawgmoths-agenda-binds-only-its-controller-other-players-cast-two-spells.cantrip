@@ -1,0 +1,42 @@
+# Yawgmoth's Agenda: "You can't cast more than one spell each turn" binds only its controller. With the Agenda out on
+# turn 3, Bot2 casts Mox Sapphire and Mox Jet, two spells, on its own turn 4 (CR 101.2: a rule that binds one player does
+# not bind the others). Bot1's Agenda does not stop the second spell.
+
+[Bot1 Deck]
+Mountain
+Swamp
+Swamp
+Lightning Bolt
+Yawgmoth's Agenda
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Yawgmoth's Agenda.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+
+[Expect]
+Bot2.Battlefield = Mox Sapphire; Mox Jet
+Bot1.Battlefield = Yawgmoth's Agenda; Mountain; Swamp

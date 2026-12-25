@@ -1,0 +1,8 @@
+{
+  "name": "The Tarrasque",
+  "manaCost": "{6}{G}{G}{G}",
+  "type": "Legendary Creature — Dinosaur",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "The Tarrasque has haste and ward {10} as long as it was cast.\nWhenever The Tarrasque attacks, it fights target creature defending player controls."
+}

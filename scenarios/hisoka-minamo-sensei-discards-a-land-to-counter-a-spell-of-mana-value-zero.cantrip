@@ -1,0 +1,45 @@
+# Hisoka, Minamo Sensei, "{2}{U}, Discard a card: Counter target spell if it has the same mana value as the discarded card." A
+# land card has mana value 0 (CR 202.3a), so discarding an Island counters Bot2's Ornithopter, which costs {0}.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Hisoka, Minamo Sensei
+Island
+Divination
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hisoka, Minamo Sensei.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Hisoka, Minamo Sensei.Activate(Stack.Ornithopter)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Island; Black Lotus
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter

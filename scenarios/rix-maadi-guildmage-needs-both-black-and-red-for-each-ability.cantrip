@@ -1,0 +1,64 @@
+# Rix Maadi Guildmage: with Steel Wall blocking and Bot1 having lost life to City of Brass both abilities have a target, but {B}{B} (turn 3)
+# and {R}{R} (turn 5) pay for neither.
+
+[Bot1 Deck]
+Rix Maadi Guildmage
+Mox Jet
+City of Brass
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Steel Wall
+Island x20
+
+[Actions]
+Bot1.Hand.City of Brass.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.City of Brass.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Rix Maadi Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Rix Maadi Guildmage > Bot2)
+Bot2.Block(Steel Wall > Rix Maadi Guildmage)
+Bot1.Battlefield.City of Brass.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}{B}
+! Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target blocking creature; Mana: short)
+! Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target player who lost life; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Attack(Rix Maadi Guildmage > Bot2)
+Bot2.Block(Steel Wall > Rix Maadi Guildmage)
+Bot1.Battlefield.City of Brass.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana = {R}{R}
+! Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target blocking creature; Mana: short)
+! Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target player who lost life; Mana: short)
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield.Steel Wall.Toughness = 4

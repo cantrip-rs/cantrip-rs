@@ -1,0 +1,43 @@
+# Skalla Wolf: the top five hold two green cards, Llanowar Elves and Grizzly Bears. Taking both is refused, since it takes
+# one at most, and Bot1 can decline: all five go to the bottom and the top of the rest is Hill Giant.
+[Bot1 Deck]
+Skalla Wolf
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island
+Llanowar Elves
+Grizzly Bears
+Serra Angel
+Island
+Mox Ruby
+Hill Giant
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Skalla Wolf.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange(Llanowar Elves; Grizzly Bears | Serra Angel; Island; Mox Ruby)
+Bot1.Arrange( | Llanowar Elves; Grizzly Bears; Serra Angel; Island; Mox Ruby)
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 8
+Bot1.Library.Top = Hill Giant

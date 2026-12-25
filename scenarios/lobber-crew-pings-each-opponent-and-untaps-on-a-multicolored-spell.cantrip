@@ -1,0 +1,46 @@
+# Lobber Crew: Defender, "{T}: This creature deals 1 damage to each opponent." and "Whenever you cast a multicolored spell, untap
+# this creature." Lobber Crew pings Bot2 on turn 3, then Bot1 casts Lightning Helix ({R}{W}, multicolored). The trigger is not a
+# "may", so Lobber Crew untaps with no question asked (CR 603.3, 608.2d). Bot2 takes 1 from the ping and 3 from Helix.
+
+[Bot1 Deck]
+Black Lotus x2
+Lobber Crew
+Lightning Helix
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lobber Crew.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lobber Crew.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Bot1.Battlefield.Lobber Crew.Tapped = false
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 23
+Bot1.Battlefield.Lobber Crew.Tapped = false

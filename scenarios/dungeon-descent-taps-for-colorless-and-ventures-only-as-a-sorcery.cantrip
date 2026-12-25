@@ -1,0 +1,27 @@
+# Dungeon Descent: "{T}: Add {C}." gives one colorless mana. In the upkeep the venture ability is refused with the mana
+# and Rograkh ready (CR 602.5d), while the mana ability works there.
+
+[Bot1 Deck]
+Dungeon Descent
+Black Lotus
+Mox Pearl
+Rograkh, Son of Rohgahh
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Dungeon Descent.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Dungeon Descent.Activate(Ability: {4})
+Bot1.Battlefield.Dungeon Descent.Activate(Ability: {T}: Add)
+
+[Expect]
+Bot1.Mana = {W}{R}{R}{R}{C}
+Bot1.Battlefield.Dungeon Descent.Tapped = true

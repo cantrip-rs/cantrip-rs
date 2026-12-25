@@ -1,0 +1,8 @@
+{
+  "name": "Viashino Skeleton",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Lizard Skeleton",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{1}{B}, Discard a card: Regenerate this creature."
+}

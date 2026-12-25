@@ -1,0 +1,11 @@
+{
+  "name": "Eel-Hounds",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Fish Dog",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Trample (This creature can deal excess combat damage to the player it's attacking.)\nWhenever this creature attacks, another target creature you control gets +2/+2 and gains trample until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

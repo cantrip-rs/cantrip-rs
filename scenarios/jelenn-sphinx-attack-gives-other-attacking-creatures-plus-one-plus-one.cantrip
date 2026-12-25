@@ -1,0 +1,39 @@
+# Jelenn Sphinx: "Whenever this creature attacks, other attacking creatures get +1/+1 until end of turn." (CR 611.2c)
+# Turn 1: two Black Lotus pay {3}{W}{U}. Turn 3: Sphinx (1/5, vigilance) and Memnite attack; Ornithopter stays home. Memnite is
+# 2/2; the Sphinx stays 1/5. 20 - 1 - 2 = 17. Turn 4: the +1/+1 is gone.
+
+[Bot1 Deck]
+Black Lotus x2
+Jelenn Sphinx
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Jelenn Sphinx.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Jelenn Sphinx > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Jelenn Sphinx.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Jelenn Sphinx.Power = 1
+? Bot1.Battlefield.Jelenn Sphinx.Toughness = 5
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Toughness = 1

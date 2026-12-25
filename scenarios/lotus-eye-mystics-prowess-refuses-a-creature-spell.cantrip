@@ -1,0 +1,38 @@
+# Lotus-Eye Mystics {3}{W} 3/2 with prowess, with a creature spell cast after it instead of a noncreature one. Memnite is a creature spell, so prowess does not trigger and Lotus-Eye Mystics stays a 3/2 that turn: the one thing that differs from the passing scenario is the spell's card type.
+
+[Bot1 Deck]
+Lotus-Eye Mystics
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lotus-Eye Mystics.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Lotus-Eye Mystics.Power = 3
+Bot1.Battlefield.Memnite.Power = 1
+? Stack.Count = 0
+? Bot1.Mana =

@@ -1,0 +1,39 @@
+# Arcanist's Owl, paid with four hybrid W/U from Black Lotus (White) and Mox Sapphire: of the top four, Mox Ruby and Mox Jet are
+# artifacts. Taking both is refused, since it takes one at most. Bot1 can decline: all four go to the bottom and the top card is an Island.
+
+[Bot1 Deck]
+Arcanist's Owl
+Black Lotus
+Mox Sapphire
+Island
+Island
+Island
+Island
+Mox Ruby
+Grizzly Bears
+Mox Jet
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Arcanist's Owl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange(Mox Ruby; Mox Jet | Grizzly Bears; Island)
+Bot1.Arrange( | Mox Ruby; Grizzly Bears; Mox Jet; Island)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 6
+Bot1.Library.Top = Island

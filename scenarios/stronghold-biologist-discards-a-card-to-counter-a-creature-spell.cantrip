@@ -1,0 +1,56 @@
+# Stronghold Biologist: "{U}{U}, {T}, Discard a card: Counter target creature spell." On turn 4 Bot2 casts Grizzly Bears. Bot1 pays
+# {U}{U} (Island and Mox Sapphire), taps the Biologist, discards an Island, and the Bears are countered into Bot2's graveyard.
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Stronghold Biologist
+Island x15
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Forest x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Stronghold Biologist.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Stronghold Biologist.Activate(Stack.Grizzly Bears)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Island
+Bot1.Battlefield.Stronghold Biologist.Tapped = true

@@ -1,0 +1,46 @@
+# Leonin of the Lost Pride ({1}{W}, 3/1): "When this creature dies, exile target card from an opponent's graveyard."
+# Bot1 casts it on turn 1 (Black Lotus is sacrificed first, so it is in Bot1's own graveyard). On turn 2 Bot2 sacrifices Black Lotus for
+# red and Lightning Bolts the Leonin; the trigger refuses Bot1's own Black Lotus and exiles Bot2's Lightning Bolt (an instant).
+
+[Bot1 Deck]
+Black Lotus
+Leonin of the Lost Pride
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Leonin of the Lost Pride.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Leonin of the Lost Pride)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Leonin of the Lost Pride; Black Lotus
+Bot2.Graveyard = Black Lotus
+Exile.Count = 1

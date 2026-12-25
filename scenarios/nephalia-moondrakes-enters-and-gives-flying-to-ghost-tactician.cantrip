@@ -1,0 +1,61 @@
+# Nephalia Moondrakes: "When this creature enters, target creature gains flying until end of turn." Cast on turn 13, it gives
+# flying to Ghost Tactician, which has none again on turn 15; the Moondrakes' own flying stays.
+[Bot1 Deck]
+Plains
+Plains
+Island
+Island
+Ghost Tactician
+Nephalia Moondrakes
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Ghost Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Nephalia Moondrakes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Ghost Tactician)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghost Tactician.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Ghost Tactician.Keywords = (absent)
+Bot1.Battlefield.Nephalia Moondrakes.Keywords = Flying

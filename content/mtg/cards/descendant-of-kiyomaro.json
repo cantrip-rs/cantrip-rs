@@ -1,0 +1,8 @@
+{
+  "name": "Descendant of Kiyomaro",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "As long as you have more cards in hand than each opponent, this creature gets +1/+2 and has \"Whenever this creature deals combat damage, you gain 3 life.\""
+}

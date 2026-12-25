@@ -1,0 +1,11 @@
+{
+  "name": "Lantern Spirit",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\n{U}: Return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

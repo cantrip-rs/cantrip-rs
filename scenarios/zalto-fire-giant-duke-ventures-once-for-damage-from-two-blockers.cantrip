@@ -1,0 +1,34 @@
+# Zalto, Fire Giant Duke: two blocking Memnites deal it damage at the same time, and Bot1 ventures once (its ruling). Its trample
+# puts the damage past the two of them, 5, on Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Zalto, Fire Giant Duke
+Island x30
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Zalto, Fire Giant Duke.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite#1.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zalto, Fire Giant Duke > Bot2)
+Bot2.Block(Memnite#1 > Zalto, Fire Giant Duke; Memnite#2 > Zalto, Fire Giant Duke)
+Bot1.Modes(Dungeon of the Mad Mage)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Zalto, Fire Giant Duke.Damage = 2
+Bot1.Dungeon = Dungeon of the Mad Mage: Yawning Portal
+Bot2.Battlefield.Count = 0
+Bot2.Life = 15

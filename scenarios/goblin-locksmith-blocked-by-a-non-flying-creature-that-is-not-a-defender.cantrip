@@ -1,0 +1,39 @@
+# Goblin Locksmith {1}{R} (CR 509.1a, 509.1b): the attack trigger stops creatures with defender from blocking, and nothing else. Bot2's
+# Memnite has no flying and no defender, so it may block Goblin Locksmith. Turn 1: Black Lotus pays for Goblin Locksmith (2 of its 3 red).
+# Turn 3: Locksmith attacks Bot2, Memnite blocks, and Bot2 stays at 20. A rule that stops creatures without flying would refuse this block.
+
+[Bot1 Deck]
+Goblin Locksmith
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Locksmith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Locksmith > Bot2)
+Bot2.Block(Memnite > Goblin Locksmith)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)

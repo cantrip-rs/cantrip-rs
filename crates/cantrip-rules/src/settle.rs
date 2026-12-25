@@ -489,7 +489,7 @@ fn check_once(cx: &mut Cx) -> R<bool> {
     // neither is last known as the other left it (CR 608.2h): the dungeon card goes first, with the permanents this check moves
     // still there (Painter's Servant dying in it), and that it was completed is said after the last of them has gone (Nadaar,
     // Selfless Paladin's "as long as you've completed a dungeon" never applied to a creature dying in it).
-    let completed = crate::designations::remove_finished_dungeons(cx);
+    let completed = crate::designations::finished_dungeons_removed(cx);
     if !sba_moves.is_empty() {
         ops::move_together(cx, &sba_moves, ZoneReason::StateBased);
         acted = true;
@@ -526,7 +526,7 @@ fn check_once(cx: &mut Cx) -> R<bool> {
     // The dungeons removed above are completed (CR 309.7), by a player who lost in this same check too: both happened (CR 704.3).
     // Nothing of theirs is left to see it (CR 800.4a), but what another player has may.
     if !completed.is_empty() {
-        crate::designations::completed(cx, &completed);
+        crate::designations::dungeons_completed(cx, &completed);
         acted = true;
     }
 
@@ -570,7 +570,7 @@ fn check_once(cx: &mut Cx) -> R<bool> {
 fn triggered(cx: &Cx, ability: AbilityRef) -> &'static TriggeredDef {
     match cx.cards().ability(ability) {
         AbilityDef::Triggered(t) => t,
-        AbilityDef::Activated(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => unreachable!("a triggered ability"),
+        AbilityDef::Activated(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => unreachable!("a triggered ability"),
     }
 }
 
@@ -610,7 +610,9 @@ fn put_triggers_on_stack(cx: &mut Cx) -> R<()> {
 
 /// Chooses the targets of a triggered ability's slots as it is put on the stack (CR 603.3d). Whether it can be put
 /// there at all: a required slot with no legal target removes it. `all_of_few` takes every candidate of a required
-/// slot without asking when there are no more than its fewest, so no choice is left (CR 601.2c).
+/// slot without asking when there are no more than its fewest, so no choice is left (CR 601.2c). `opponent` is the one who
+/// chooses the ability's slots of an opponent's choice (`TargetSpec::opponent_chooses`), once decided.
+#[allow(clippy::too_many_arguments)]
 fn choose_trigger_targets(
     cx: &mut Cx,
     trigger: &PendingTrigger,
@@ -619,14 +621,16 @@ fn choose_trigger_targets(
     targets: &mut Vec<Target>,
     of: &mut Vec<u8>,
     first_spec: u8,
+    opponent: &mut Option<PlayerId>,
 ) -> R<bool> {
-    choose_trigger_targets_after(cx, trigger, specs, all_of_few, targets, of, first_spec, false)
+    choose_trigger_targets_after(cx, trigger, specs, all_of_few, targets, of, first_spec, false, opponent)
 }
 
 #[allow(clippy::too_many_arguments)]
 fn choose_trigger_targets_after(
     cx: &mut Cx, trigger: &PendingTrigger, specs: &[TargetSpec], all_of_few: bool,
     targets: &mut Vec<Target>, of: &mut Vec<u8>, first_spec: u8, after_divided: bool,
+    opponent: &mut Option<PlayerId>,
 ) -> R<bool> {
     // Asked as the ability it is (CR 607.5): one an effect gave its source reads only its own links.
     let asker = Asker { asks: Asking::Ability(trigger.asked()), source: trigger.source, controller: trigger.controller, by: layers::given_link(cx.cards(), cx.s(), trigger.source, trigger.ability, trigger.acquired) };
@@ -650,17 +654,31 @@ fn choose_trigger_targets_after(
         let spec = &spec.when_paid(kicked);
         let before = targets.len();
         'slot: loop {
-            let candidates = crate::targets::target_candidates_with_text(
-                cx,
-                &asker,
-                spec,
-                if after_divided { &targets[..] } else if slots.len() > 1 { &targets[start..] } else { &[] },
-                trigger.subject,
-                trigger.data,
-                *slot_player,
-                text,
-            );
             let counted = u32::from(trigger_counted(cx, trigger));
+            let earlier = if after_divided { &targets[..] } else if slots.len() > 1 { &targets[start..] } else { &[] };
+            let candidates_for = |cx: &Cx, player: Option<PlayerId>| {
+                crate::targets::target_candidates_with_text(cx, &asker, spec, earlier, trigger.subject, trigger.data, player, text)
+            };
+            // "Of an opponent's choice" (CR 603.3d by way of 601.2c): the opponent who chooses is decided first, among those the
+            // slot has a legal choice for, and its filter asks about them, as for a spell (`targets::opponent_choosing`).
+            let slot_player = if spec.opponent_chooses {
+                let decided = crate::targets::decide_opponent_choosing(cx, &asker, *opponent, false, &|cx, p| {
+                    let own = crate::resolve::Given { q: cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None };
+                    let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates_for(cx, Some(p)));
+                    crate::targets::enough_together(&own, &asker, &together, &candidates, spec.bounds(counted).0)
+                })?;
+                match decided {
+                    crate::targets::Deciding::Opponent(p) => *opponent = Some(p),
+                    // No opponent has a legal choice: it is removed from the stack (CR 603.3d).
+                    crate::targets::Deciding::Nobody => return Ok(false),
+                    crate::targets::Deciding::Again if cx.s().in_game(trigger.controller) => continue,
+                    crate::targets::Deciding::Again => return Ok(false),
+                }
+                *opponent
+            } else {
+                *slot_player
+            };
+            let candidates = candidates_for(cx, slot_player);
             let own = crate::resolve::Given { q: &*cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None };
             let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates);
             let (least, most) = spec.bounds(counted);
@@ -687,11 +705,19 @@ fn choose_trigger_targets_after(
             if most == 0 {
                 break 'slot;
             }
+            // "Chosen at random": the game chooses among the legal targets and no player is asked (`TargetSpec::at_random`).
+            if spec.at_random {
+                let chosen = cx.choose_at_random(candidates.len());
+                targets.push(candidates[chosen]);
+                break 'slot;
+            }
             // No more than there are candidates to choose (CR 601.2c: each target is a different object or player).
             let count = most.min(cantrip_state::count_u32(candidates.len()));
-            // The ability's controller chooses its targets (CR 603.3d), unless it says that player does: the one it is about.
+            // The ability's controller chooses its targets (CR 603.3d), unless it says that player does, the one it is about, or
+            // that they are of an opponent's choice.
             let chooser = match trigger.subject {
                 Target::Player(p) if triggered(cx, trigger.ability).subject_chooses_targets => cx.who_chooses(p, trigger.controller, trigger.source)?,
+                _ if spec.opponent_chooses => slot_player,
                 _ => Some(trigger.controller),
             };
             // A player who leaves the game as the slot is asked (CR 104.3a) takes what is theirs with them (CR 800.4a): whether it
@@ -702,7 +728,7 @@ fn choose_trigger_targets_after(
                 }
                 continue;
             };
-            let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: spec.label, slot_player: *slot_player,
+            let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: spec.label, slot_player,
                 source: trigger.source,
                 purpose: Purpose::Targets,
                 candidates,
@@ -809,6 +835,7 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
     let mut of: Vec<u8> = Vec::new();
     let mut shares: Vec<u32> = Vec::new();
     let mut mask = 0u32;
+    let mut opponent = None;
     if let Some(modal) = def.modal {
         // A modal ability's modes are chosen as it is put on the stack (CR 603.3c, 700.2), then each chosen mode's
         // target, in printed order. A mode whose required target has no candidate cannot be chosen (CR 700.2a), and with
@@ -822,6 +849,8 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         }
         let chosen = if most == modal.min && eligible.len() == modal.min as usize {
             eligible
+        } else if modal.at_random {
+            vec![eligible[cx.choose_at_random(eligible.len())]]
         } else {
             if left_the_game(cx, trigger.controller) {
                 return Ok(None);
@@ -858,7 +887,7 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         let mut first_spec = 0u8;
         for (n, mode) in modal.modes.iter().enumerate() {
             for _ in 0..modal.times(mask, n) {
-                if !choose_trigger_targets(cx, &trigger, mode.targets, true, &mut targets, &mut of, first_spec)? {
+                if !choose_trigger_targets(cx, &trigger, mode.targets, true, &mut targets, &mut of, first_spec, &mut opponent)? {
                     return Ok(None);
                 }
                 first_spec += mode.targets.len() as u8;
@@ -882,10 +911,10 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
             crate::targets::Divided::Impossible => return Ok(None),
         }
         of.resize(targets.len(), 0);
-        if !choose_trigger_targets_after(cx, &trigger, &def.targets[1..], false, &mut targets, &mut of, 1, true)? {
+        if !choose_trigger_targets_after(cx, &trigger, &def.targets[1..], false, &mut targets, &mut of, 1, true, &mut opponent)? {
             return Ok(None);
         }
-    } else if !choose_trigger_targets(cx, &trigger, def.targets, false, &mut targets, &mut of, 0)? {
+    } else if !choose_trigger_targets(cx, &trigger, def.targets, false, &mut targets, &mut of, 0, &mut opponent)? {
         return Ok(None);
     }
     let mut item = StackItem { instance: trigger.asked().acquisition, event_amount: trigger.event_amount,
@@ -911,7 +940,7 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         // give its gift after the permanent has left.
         gift: cx.s().obj(trigger.source).gift,
         shares: StackItem::NO_SHARES,
-        opponent_choosing: None,
+        opponent_choosing: opponent,
         spill: 0,
         exile_instead: ExileInsteads::NONE,
         flashback: false,
@@ -1562,6 +1591,9 @@ pub struct Then {
     board: Vec<(ObjectId, Chars, PlayerId, Option<ObjectId>)>,
     /// The battlefield then, in its order.
     battlefield: Vec<ObjectId>,
+    /// What each permanent leaving with a player who loses could produce then, where an ability may still ask it
+    /// (`LastKnown::producible`): taken by `BeforeLoss`, since the loss changes the board before they leave.
+    producible: Vec<(ObjectId, (ColorSet, bool))>,
 }
 
 /// How an object had acquired its abilities as a `Then` was taken: by the text it had, and each slot's where an effect could
@@ -1603,9 +1635,14 @@ impl Then {
         self.on_board(id).map(|(_, chars, controller, _)| (chars, *controller))
     }
 
+    /// What `id` could produce then, if it was taken (`BeforeLoss`).
+    pub(crate) fn producible(&self, id: ObjectId) -> Option<(ColorSet, bool)> {
+        self.producible.iter().find(|r| r.0 == id).map(|r| r.1)
+    }
+
     /// Nothing taken: the look-back pass judges the permanents as they are now.
     pub(crate) fn none() -> Then {
-        Then { taken: false, rules_given: false, rule_words: Vec::new(), trigger_effects: Vec::new(), objects: Vec::new(), acquired: Vec::new(), board: Vec::new(), battlefield: Vec::new() }
+        Then { taken: false, rules_given: false, rule_words: Vec::new(), trigger_effects: Vec::new(), objects: Vec::new(), acquired: Vec::new(), board: Vec::new(), battlefield: Vec::new(), producible: Vec::new() }
     }
 
     /// The whole battlefield as it is now, and which of its permanents could look back: called just before the events.
@@ -1646,7 +1683,7 @@ impl Then {
         } else {
             Vec::new()
         };
-        Then { taken: true, rules_given, rule_words, trigger_effects, objects, acquired, board, battlefield }
+        Then { taken: true, rules_given, rule_words, trigger_effects, objects, acquired, board, battlefield, producible: Vec::new() }
     }
 }
 
@@ -1945,8 +1982,13 @@ pub(crate) struct BeforeLoss {
 
 impl BeforeLoss {
     pub(crate) fn now(cx: &mut Cx, losses: &[(PlayerId, LossReason)]) -> BeforeLoss {
-        let (battlefield, then) = (cx.s().battlefield().to_vec(), Then::now(cx));
+        let (battlefield, mut then) = (cx.s().battlefield().to_vec(), Then::now(cx));
         let losers: Vec<PlayerId> = losses.iter().map(|&(p, _)| p).collect();
+        then.producible = battlefield
+            .iter()
+            .filter(|&&id| losers.contains(&cx.s().obj(id).owner))
+            .filter_map(|&id| crate::mana::yields::producible_as_it_leaves(cx, id).map(|types| (id, types)))
+            .collect();
         // Where they leave one player or none the game ends, and nobody's objects go anywhere (`ops::leave_game`).
         let goes_on = cx.s().apnap().filter(|p| !losers.contains(p)).count() > 1;
         let had = losers.iter().map(|&p| goes_on.then(|| had(cx, &then, p, &losers))).collect();
@@ -2610,6 +2652,16 @@ pub(crate) fn expire_step_deadlines(cx: &mut Cx, step: Step) {
 
 /// A step has begun: its "at the beginning of" abilities trigger, and so do the delayed abilities waiting for it,
 /// which are used up (CR 603.7c) unless they wait for each such step for the rest of the game.
+/// Whether a delayed triggered ability whose step begins triggers (CR 603.4): its intervening "if", asked as the event-based
+/// ones' is (`delayed_fires`) - of its source, by its controller, in the words of the text that created it - and told the
+/// object or player it is about (`Query::event_subject`).
+fn delayed_step_triggers(cx: &Cx, d: &cantrip_state::Delayed) -> bool {
+    let AbilityDef::Triggered(TriggeredDef { condition: Some(condition), .. }) = cx.cards().ability(d.ability) else { return true };
+    let asker = Asker { asks: Asking::Ability(AbilityInstance::new(d.ability, d.acquired)), source: d.source, controller: d.controller, by: delayed_link(cx, d) };
+    let worded = crate::resolve::Given::worded(cx, d.words.map(|w| (d.source, w)));
+    condition(&crate::resolve::Given { subject: d.subject, chosen: d.chosen, ..worded }, &asker)
+}
+
 pub fn step_began(cx: &mut Cx, step: Step) {
     let active = cx.s().turn.active;
     expire_step_deadlines(cx, step);
@@ -2647,7 +2699,9 @@ pub fn step_began(cx: &mut Cx, step: Step) {
             } else {
                 at += 1;
             }
-            cx.st().trigger_push(PendingTrigger { cause: None, event_amount: None, source: d.source, ability: d.ability, controller: d.controller, subject: d.subject, data: [0; 2], members: d.members, count: None, since: Some(d.since), acquired: d.acquired, instance: d.acquired, words: d.words, chosen: d.chosen });
+            if delayed_step_triggers(cx, &d) {
+                cx.st().trigger_push(PendingTrigger { cause: None, event_amount: None, source: d.source, ability: d.ability, controller: d.controller, subject: d.subject, data: [0; 2], members: d.members, count: None, since: Some(d.since), acquired: d.acquired, instance: d.acquired, words: d.words, chosen: d.chosen });
+            }
         } else {
             at += 1;
         }
@@ -2657,11 +2711,13 @@ pub fn step_began(cx: &mut Cx, step: Step) {
     cx.emit(Event::StepBegan { step });
 }
 
-/// Whether a triggered ability's intervening "if" still holds as it resolves (CR 603.4).
+/// Whether a triggered ability's intervening "if" still holds as it resolves (CR 603.4), told what the ability is about and the
+/// value it carries as it was as it triggered.
 pub fn still_holds(cx: &Cx, item: &StackItem) -> bool {
     match cx.cards().ability(item.ability) {
         AbilityDef::Triggered(TriggeredDef { condition: Some(condition), .. }) => {
-            condition(cx, &Asker { asks: Asking::Ability(item.asked()), source: item.object, controller: item.controller, by: cx.link_of(item) })
+            let given = crate::resolve::Given { subject: item.subject, ..crate::resolve::as_item(cx, item) };
+            condition(&given, &Asker { asks: Asking::Ability(item.asked()), source: item.object, controller: item.controller, by: cx.link_of(item) })
         }
         _ => true,
     }

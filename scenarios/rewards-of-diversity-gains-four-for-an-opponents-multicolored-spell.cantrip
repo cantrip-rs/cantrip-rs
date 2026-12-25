@@ -1,0 +1,53 @@
+# Rewards of Diversity ({2}{W}): "Whenever an opponent casts a multicolored spell, you gain 4 life." Bot1 casts it on turn 1 with two Mox
+# Pearls and a Plains. On turn 2 Bot2 casts Lightning Helix (red and white, CR 105.2b) at Bot1: +4, then 3 damage: 20 -> 21.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Rewards of Diversity
+Plains
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mountain
+Plains
+Lightning Helix
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rewards of Diversity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21

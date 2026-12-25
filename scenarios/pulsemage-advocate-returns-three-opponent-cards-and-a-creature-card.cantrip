@@ -1,0 +1,64 @@
+# Pulsemage Advocate: "{T}: Return three target cards from an opponent's graveyard to their hand. Return target creature card from your
+# graveyard to the battlefield." Bot2's graveyard holds Black Lotus, Lotus Petal and Lightning Bolt by turn 5 (the Bolt kills Brass Man).
+# Pulsemage is summoning sick on the turn it is cast (CR 302.6), so its {T} ability is refused. On turn 7 the first target must come from
+# the opponent's graveyard (Bot1's own Brass Man is refused), and no card may be chosen twice (CR 115.3): a second Lotus Petal is refused.
+# The three cards return to Bot2's hand together and Brass Man returns to the battlefield untapped.
+
+[Bot1 Deck]
+Plains x3
+Brass Man
+Pulsemage Advocate
+Plains x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Black Lotus
+Lotus Petal
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Brass Man.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brass Man)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Brass Man
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Pulsemage Advocate.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Graveyard.Count = 3
+! Bot1.Battlefield.Pulsemage Advocate.Activate(Cost: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Pulsemage Advocate.Activate
+! Bot1.Target(Bot1.Graveyard.Brass Man)
+Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Target(Bot2.Graveyard.Lotus Petal)
+! Bot1.Target(Bot2.Graveyard.Lotus Petal)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Brass Man)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 0
+? Bot1.Battlefield.Brass Man.Tapped = False
+
+[Expect]
+Bot1.Battlefield = Plains; Plains; Plains; Pulsemage Advocate; Brass Man

@@ -1,0 +1,64 @@
+# Alexi, Zephyr Mage: "{X}{U}, {T}, Discard two cards: Return X target creatures to their owners' hands." On turn 1 Bot1
+# casts Memnite, plays Forest and casts Mox Jet, then Black Lotus (blue, UUU) and Mox Jet and Forest pay the {3}{U}{U} of Alexi
+# exactly, leaving the pool empty. On turn 2 Bot2 casts Ornithopter and Memnite. On turn 3 Bot1 plays an Island, announces X = 2
+# and chooses two targets after X (CR 107.3, 601.2b-c): a noncreature (Mox Jet, Forest) and three creatures are refused, then
+# Bot1's own Memnite and Bot2's Ornithopter are chosen. The cost {2}{U} is paid with Mox Jet, Forest and the Island, and Bot1
+# discards the Island and Mountain. Each target returns to its owner's hand; Bot2's Memnite stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Alexi, Zephyr Mage
+Memnite
+Forest
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Alexi, Zephyr Mage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Alexi, Zephyr Mage.Activate(X: 2)
+! Bot1.Target(Bot1.Battlefield.Mox Jet; Bot1.Battlefield.Forest)
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Choose(Island; Mountain)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Memnite
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield = Memnite

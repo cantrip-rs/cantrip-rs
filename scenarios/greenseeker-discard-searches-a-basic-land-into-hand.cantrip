@@ -1,0 +1,29 @@
+# Greenseeker: {G}, {T}, discard a card - the discarded Forest is in the graveyard, and the basic land searched (a Forest) is put into the hand, not onto the battlefield.
+
+[Bot1 Deck]
+Forest
+Greenseeker
+Forest x12
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Greenseeker.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Greenseeker.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+Bot1.Choose(Forest)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Graveyard = Forest
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Greenseeker.Tapped = true

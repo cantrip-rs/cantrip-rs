@@ -1,0 +1,30 @@
+# Flowering Field on your Plains: "{T}: Prevent the next 1 damage that would be dealt to any target this turn." Activated on
+# your own turn it shields you (Bot1) for that turn; the Plains is tapped, so the second activation is refused (CR 615.7, 602.2).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Flowering Field
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Flowering Field.Cast(Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate(Ability: Prevent; Target: Bot1)
+? Bot1.Battlefield.Plains.Tapped = true
+! Bot1.Battlefield.Plains.Activate(Ability: Prevent; Target: Bot1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Flowering Field.AttachedTo = Plains

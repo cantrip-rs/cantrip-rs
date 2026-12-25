@@ -1,0 +1,54 @@
+# Smellerbee, Rebel Fighter: "Other creatures you control have haste." Bot1 casts Grizzly Bears on turn 3 and attacks with it at once (CR 702.10).
+# Smellerbee attacks too, and the attack trigger's discard is accepted: Bot1 discards the Island drawn on turn 3 and draws two, the number of attackers.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Smellerbee, Rebel Fighter
+Mountain
+Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Smellerbee, Rebel Fighter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Smellerbee, Rebel Fighter > Bot2; Grizzly Bears > Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Sapphire; Mox Pearl; Mountain; Forest; Smellerbee, Rebel Fighter; Grizzly Bears
+Bot1.Graveyard = Island
+Bot1.Hand.Count = 2
+Bot1.Life = 20
+Bot2.Life = 15
+Bot1.Battlefield.Smellerbee, Rebel Fighter.Keywords = FirstStrike

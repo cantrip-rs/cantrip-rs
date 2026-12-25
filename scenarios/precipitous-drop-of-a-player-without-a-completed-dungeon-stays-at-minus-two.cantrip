@@ -1,0 +1,39 @@
+# Precipitous Drop asks whether its own controller has completed a dungeon: Bot2 puts it on Bot1's Atropal (4/4), and
+# though Bot1 has completed the Tomb, Bot2 hasn't, so it is 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Radiant Solar x3
+Island
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Precipitous Drop
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Modes(Oubliette)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DungeonsCompleted = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Precipitous Drop.Cast(Bot1.Battlefield.The Atropal)
+Bot2.Modes(Tomb of Annihilation)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.The Atropal.Power = 2
+Bot1.Battlefield.The Atropal.Toughness = 2

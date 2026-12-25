@@ -1,0 +1,37 @@
+# Chocobo Knights: attacking alone with no creature that has counters, its own trigger finds nothing to give double strike to, so it deals its printed 3 (Bot2 20 -> 17).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Mox Pearl
+Urdnan, Dromoka Warrior
+Chocobo Knights
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Chocobo Knights.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Chocobo Knights > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Chocobo Knights.Counters.PlusOnePlusOne = (absent)

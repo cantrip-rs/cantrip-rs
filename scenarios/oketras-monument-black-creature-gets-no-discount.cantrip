@@ -1,0 +1,39 @@
+# Oketra's Monument discounts only WHITE creature spells. Orcish Bowmasters is black ({1}{B}): with Mox Jet's single {B} in the pool
+# it can't be cast, so the refusal shows full price (a discount to {B} would let Mox Jet pay it). The Monument's trigger is for any
+# creature spell, but this cast is refused, so no Warrior appears.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Oketra's Monument
+Orcish Bowmasters
+Island x13
+
+[Bot2 Deck]
+Plains x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Oketra's Monument.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Orcish Bowmasters.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Orcish Bowmasters = (absent)
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Oketra's Monument
+Bot1.Battlefield.Warrior Token = (absent)
+Stack.Count = 0

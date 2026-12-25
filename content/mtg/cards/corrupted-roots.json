@@ -1,0 +1,6 @@
+{
+  "name": "Corrupted Roots",
+  "manaCost": "{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant Forest or Plains\nWhenever enchanted land becomes tapped, its controller loses 2 life."
+}

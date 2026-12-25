@@ -1,0 +1,40 @@
+# Teferi's Tutelage's "whenever you draw a card" is the controller's draw only: Bot2's own turn-2 draw triggers nothing, so Bot2's graveyard stays at the
+# two it milled from the enter trigger's draw on turn 1 (CR 603.2).
+
+[Bot1 Deck]
+Teferi's Tutelage
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Teferi's Tutelage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+? Bot2.Graveyard.Count = 2
+
+[Expect]
+Bot2.Graveyard.Count = 2

@@ -1,0 +1,80 @@
+# Dosan the Falling Leaf: "Players can cast spells only during their own turns" (CR 101.2, 601.3). On Bot3's turn 3 Bot3 casts
+# Lightning Bolt, and Bot2 and Bot1, Dosan's controller, each with {R} in the pool, are refused theirs. Each of them casts one
+# on its own turn (2 and 4). An ability is not a spell: Bot1 activates Fountain of Youth on Bot2's turn 5.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Dosan the Falling Leaf
+Fountain of Youth
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Fountain of Youth.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dosan the Falling Leaf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Turn = 2
+[T3 Bot3.Main1]
+? Bot1.Life = 17
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot3)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot3)
+? Bot2.Mana = {R}
+Bot2.Pass
+? Turn = 3
+[T4 Bot1.Main1]
+? Bot1.Life = 14
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Turn = 4
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Fountain of Youth.Activate
+? Turn = 5
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 17
+Bot3.Life = 20
+Bot2.Hand.Count = 6

@@ -1,0 +1,49 @@
+# Both of Selkie Hedge-Mage's abilities say "you may". Bot1 meets both conditions with two Tropical Islands and declines
+# twice: it stays at 19 (Memnite's attack) and Memnite stays on the battlefield.
+
+[Bot1 Deck]
+Selkie Hedge-Mage
+Mox Emerald
+Mox Ruby
+Mox Jet
+Tropical Island
+Tropical Island
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Tropical Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Tropical Island.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Selkie Hedge-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,42 @@
+# Bola Warrior (1/1): "{R}, {T}, Discard a card: Target creature can't block this turn." Turn 1: two Mox Rubies pay {1}{R} for the Warrior and
+# Bot1's Memnite comes in free. Turn 3: one Mox Ruby pays {R}, the Warrior taps and discards a card (one card in the graveyard), and
+# Bot2's Memnite can't block; Bot1's Memnite attacks and Bot2 goes 20 to 19.
+
+[Bot1 Deck]
+Mox Ruby x2
+Bola Warrior
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Bola Warrior.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Bola Warrior.Activate(Ability: {R}, {T}, Discard a card; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Bola Warrior.Tapped = true

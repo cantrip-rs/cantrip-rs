@@ -1,0 +1,38 @@
+# Three animations of one land in one turn: Blinkmoth Nexus becomes a 1/1 Blinkmoth, Disturbed Slumber makes it a 4/4 Dinosaur,
+# and its own ability makes it a 1/1 again: the latest timestamp sets power and toughness (CR 613.7). "It's still a land" leaves
+# it every type and subtype it had (CR 205.1b), so it is a Blinkmoth Dinosaur.
+
+[Bot1 Deck]
+Blinkmoth Nexus
+Disturbed Slumber
+Black Lotus
+Mox Pearl
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blinkmoth Nexus.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Blinkmoth Nexus.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blinkmoth Nexus.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Disturbed Slumber.Cast(Bot1.Battlefield.Blinkmoth Nexus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blinkmoth Nexus.Power = 4
+? Bot1.Battlefield.Blinkmoth Nexus.Toughness = 4
+Bot1.Battlefield.Blinkmoth Nexus.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blinkmoth Nexus.Types = Land; Artifact; Creature
+Bot1.Battlefield.Blinkmoth Nexus.Subtypes = Blinkmoth; Dinosaur
+Bot1.Battlefield.Blinkmoth Nexus.Power = 1
+Bot1.Battlefield.Blinkmoth Nexus.Toughness = 1

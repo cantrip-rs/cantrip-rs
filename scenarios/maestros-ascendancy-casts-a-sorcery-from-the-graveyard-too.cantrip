@@ -1,0 +1,52 @@
+# Maestros Ascendancy: "instant or sorcery spell", so a sorcery such as Duress is cast from the graveyard by sacrificing a creature
+# too (CR 601.3). Duress cast from hand on turn 3 goes to the graveyard; Black Lotus makes BBB for both Duresses. The graveyard
+# Duress is then exiled as it resolves, since it is the spell cast this way (CR 614.1a).
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Jet
+Duress
+Maestros Ascendancy
+Black Lotus
+Duress
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Maestros Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Duress.Cast(Bot2; Ability: cast an instant or sorcery spell from your graveyard)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Duress
+Bot1.Battlefield = Maestros Ascendancy; Mountain; Mox Jet; Mox Sapphire
+Bot1.Hand = Duress

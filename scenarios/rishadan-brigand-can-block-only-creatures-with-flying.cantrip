@@ -1,0 +1,38 @@
+# Rishadan Brigand {4}{U} 3/2: "Flying. This creature can block only creatures with flying." Bot2 has nothing when the Brigand
+# enters on turn 1. On turn 4 it attacks with Memnite and Ornithopter: the Brigand can't block Memnite, which has no flying,
+# and may block Ornithopter, which has. Memnite deals its 1 damage to Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Rishadan Brigand
+Island x24
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rishadan Brigand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1)
+! Bot1.Block(Rishadan Brigand > Memnite)
+Bot1.Block(Rishadan Brigand > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Rishadan Brigand.Damage = 0
+Bot2.Battlefield = Memnite
+Bot2.Graveyard = Ornithopter

@@ -1,0 +1,45 @@
+# Hammer Mage ({X}{R}, {T}, Discard a card: Destroy all artifacts with mana value X or less.): with X 2 the two mana value 0 artifacts
+# (Mox Pearl, Ornithopter) are destroyed on Bot2's side, while Ensnaring Bridge (mana value 3) stays. The discard is the Mountain.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hammer Mage
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Ornithopter
+Ensnaring Bridge
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hammer Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ensnaring Bridge.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Hammer Mage.Activate(X: 2)
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hammer Mage; Mountain
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield = Island; Ensnaring Bridge
+Bot2.Graveyard = Ornithopter; Mox Pearl; Black Lotus

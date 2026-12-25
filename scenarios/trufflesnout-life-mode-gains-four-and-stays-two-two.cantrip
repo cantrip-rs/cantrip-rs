@@ -1,0 +1,47 @@
+# Trufflesnout enters and its second mode ("You gain 4 life") is chosen: Bot1 goes 20 -> 24 and the Boar stays a 2/2 with no counter (CR 603.3c, 700.2b).
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Trufflesnout
+Forest x16
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Trufflesnout.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Trufflesnout.Power = 2
+Bot1.Battlefield.Trufflesnout.Toughness = 2

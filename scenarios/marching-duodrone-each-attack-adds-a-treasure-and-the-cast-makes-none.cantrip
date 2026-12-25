@@ -1,0 +1,48 @@
+# Marching Duodrone: the cast makes no Treasure - only the attack trigger does. Turn 1 Bot1 casts it with two Moxen and
+# nothing else happens (its Battlefield is the Moxen and the Duodrone). Turn 4 it attacks: one Treasure each for all three
+# players. Turn 7 it attacks again (the trigger is "whenever", so every attack counts): each player has two Treasures now.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Marching Duodrone
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Marching Duodrone.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Mox Emerald; Mox Ruby; Marching Duodrone
+[T4 Bot1.Main1]
+Bot1.Attack(Marching Duodrone > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Attack(Marching Duodrone > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Ruby; Marching Duodrone; Treasure Token; Treasure Token
+Bot2.Battlefield = Treasure Token; Treasure Token
+Bot3.Battlefield = Treasure Token; Treasure Token
+Bot1.Battlefield.Marching Duodrone.Tapped = true

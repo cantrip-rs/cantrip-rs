@@ -1,0 +1,6 @@
+{
+  "name": "Open the Graves",
+  "manaCost": "{3}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a nontoken creature you control dies, create a 2/2 black Zombie creature token."
+}

@@ -1,0 +1,53 @@
+# Durkwood Tracker (4/3) deals its power, 4, to Bot2's attacking Ancient Crab (1/5), which survives; the Crab deals its
+# power, 1, back (CR 608.2h, 120.3e).
+[Bot1 Deck]
+Durkwood Tracker
+Black Lotus x2
+Forest x4
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Ancient Crab
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Durkwood Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ancient Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Ancient Crab > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Durkwood Tracker.Activate(Bot2.Battlefield.Ancient Crab)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ancient Crab.Damage = 4
+? Bot1.Battlefield.Durkwood Tracker.Damage = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Durkwood Tracker.Tapped = true

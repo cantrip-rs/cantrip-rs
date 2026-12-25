@@ -1,0 +1,49 @@
+# Security Blockade on Bot2's Plains (cast by Bot1 on turn 5). The granted prevention ability belongs to the Plains, so its controller, Bot2,
+# taps it on Bot1's turn 7 main phase (before the attack) to prevent the 1 damage that Bot1's Knight would deal to Bot2: Bot2 ends at 19, not 18.
+
+[Bot1 Deck]
+Security Blockade
+Plains x30
+
+[Bot2 Deck]
+Plains x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Security Blockade.Cast(Bot2.Battlefield.Plains#1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knight Token.Power = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Battlefield.Plains#1.Activate(Ability: Prevent the next 1 damage)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Knight Token > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot2.Battlefield.Plains#1.Tapped = true

@@ -1,0 +1,38 @@
+# Mournful Zombie {2}{B} (2/1): "{W}, {T}: Target player gains 1 life." On turn 1, with {W} in the pool, it is refused: the
+# Zombie came under Bot1's control this turn (CR 302.6). On turn 3 Bot1 targets itself (20 to 21) and {T} is paid, so a second
+# activation is refused with another {W} in the pool.
+
+[Bot1 Deck]
+Black Lotus
+Mournful Zombie
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mournful Zombie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+! Bot1.Battlefield.Mournful Zombie.Activate(Bot1; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mournful Zombie.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot1.Mana = {W}
+! Bot1.Battlefield.Mournful Zombie.Activate(Bot1; Cost: short)
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Battlefield.Mournful Zombie.Tapped = true

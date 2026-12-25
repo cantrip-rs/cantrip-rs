@@ -1,0 +1,53 @@
+# Scuttling Butler: "At the beginning of combat on your turn, if you control two or more multicolored permanents, this creature gains
+# double strike until end of turn." (CR 603.4) Turn 1 Bot1 casts Mox Pearl and Mox Emerald (both one color) and Butler. On turn 3 Bot1
+# has one multicolored permanent, Kitchen Finks ({G/W} hybrid, two colors, CR 105.2b): one is not two or more, so the trigger's
+# intervening "if" is false and Butler attacks with no double strike: 4 damage, Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Emerald
+Kitchen Finks
+Kitchen Finks
+Scuttling Butler
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Scuttling Butler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kitchen Finks.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Scuttling Butler > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Turn = 3
+Bot2.Life = 16

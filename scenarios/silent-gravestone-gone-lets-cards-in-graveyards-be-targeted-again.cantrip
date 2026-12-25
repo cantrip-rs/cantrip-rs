@@ -1,0 +1,50 @@
+# Silent Gravestone: its first ability works only while it is on the battlefield (CR 611.3b). On turn 3 Raise Dead can't target the
+# creature card in Bot1's graveyard; Shatter destroys the Gravestone, and then it can.
+
+[Bot1 Deck]
+Silent Gravestone
+Black Lotus
+Black Lotus
+Memnite
+Shatter
+Raise Dead
+Shatter
+Swamp
+Mountain
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Silent Gravestone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Raise Dead.Cast
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Silent Gravestone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Raise Dead.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Memnite
+Bot1.Graveyard = Raise Dead; Shatter; Silent Gravestone; Black Lotus; Shatter; Black Lotus

@@ -1,0 +1,50 @@
+# Shu Yun, the Silent Tempest: "you may pay {R/W}{R/W}" is two mana, not one (CR 107.4e, 601.2h). Turn 3: Mox Ruby is the only red or
+# white source Bot1 has (Mox Pearl stays in hand), and Black Lotus pays for Shu Yun. Turn 5: Sol Ring is cast paid by an Island, so Mox
+# Ruby is tapped into the pool, so one R/W mana is there. The question is asked, and `! Bot1.PayCost` holds: one mana cannot pay
+# {R/W}{R/W}. Bot1 declines and no creature gains double strike.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Shu Yun, the Silent Tempest
+Sol Ring
+Mox Ruby
+Mox Pearl
+Island
+Island x13
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shu Yun, the Silent Tempest.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shu Yun, the Silent Tempest.Keywords = (absent)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Shu Yun, the Silent Tempest.Power = 3
+Bot1.Battlefield.Shu Yun, the Silent Tempest.Toughness = 2

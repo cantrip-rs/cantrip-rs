@@ -1,0 +1,45 @@
+# Metrognome: "{4}, {T}: Create a 1/1 colorless Gnome artifact creature token." (CR 111.1, 602.2). Bot1 casts Metrognome for {4} with four
+# Moxen, then on turn 3 pays {4} from the four Moxen (the mana is spent: the pool is empty afterwards). Exactly one Gnome token, a 1/1
+# artifact creature, comes to Bot1, and Metrognome is tapped. Metrognome is an artifact, so it is not summoning sick.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Metrognome
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Metrognome.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Metrognome.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Metrognome.Tapped = true
+Bot1.Battlefield.Gnome Token.Power = 1
+Bot1.Battlefield.Gnome Token.Toughness = 1
+Bot1.Battlefield.Gnome Token.Types = Artifact; Creature
+Bot1.Battlefield.Gnome Token.Colors = (absent)
+Bot1.Battlefield.Gnome Token.Subtypes = Gnome
+Bot2.Battlefield.Count = 0

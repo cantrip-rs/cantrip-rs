@@ -1,0 +1,50 @@
+# Bast, Panther Goddess with only Memnite as another creature (two creatures in all) cannot attack: the declaration is refused.
+# Memnite attacks alone. Bast's trigger still fires for the attack, X = 2 (Bast and Memnite), and the only attacking creature is
+# its target: Memnite becomes 3/3 and Bot2 goes 20 -> 17.
+
+[Bot1 Deck]
+Bast, Panther Goddess
+Memnite
+Ornithopter
+Mox Pearl
+Mox Ruby
+Mox Jet
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bast, Panther Goddess.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Bast, Panther Goddess > Bot2)
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Power = 3

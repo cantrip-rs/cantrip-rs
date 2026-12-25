@@ -1,0 +1,44 @@
+# Trading Post: "{1}, {T}, Discard a card: You gain 4 life." Bot1 casts Trading Post on turn 3 with Mox Jet, Mox Ruby, Swamp and
+# Mountain (all four mana). On turn 5 it pays {1} from an Island and discards Lightning Bolt: life 20 to 24, and Bolt is in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Trading Post
+Swamp
+Mountain
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Trading Post.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Trading Post.Activate(Ability: Discard)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Trading Post.Tapped = true
+Bot2.Life = 20

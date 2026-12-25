@@ -1,0 +1,6 @@
+{
+  "name": "Fire Nation Occupation",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, create a 2/2 red Soldier creature token with firebending 1. (Whenever it attacks, add {R}. This mana lasts until end of combat.)\nWhenever you cast a spell during an opponent's turn, create a 2/2 red Soldier creature token with firebending 1."
+}

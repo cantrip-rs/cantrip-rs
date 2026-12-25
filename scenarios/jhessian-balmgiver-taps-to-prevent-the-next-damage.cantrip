@@ -1,0 +1,49 @@
+# Jhessian Balmgiver ({T}: prevent the next 1 damage that would be dealt to any target this turn). Cast on turn 1 for {1}{W}{U} with Black Lotus's three white and
+# Mox Sapphire's blue. On turn 3 the Balmgiver taps to shield Bot2, and Bot1's Memnite (unblocked, Bot2 has no creature) deals 1 that is prevented (20 stays 20).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Jhessian Balmgiver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jhessian Balmgiver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jhessian Balmgiver.Activate(Bot2; Ability: Prevent)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Prevented = 1 Memnite > Bot2 by Jhessian Balmgiver

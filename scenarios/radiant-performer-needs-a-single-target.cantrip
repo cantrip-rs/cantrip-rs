@@ -1,0 +1,72 @@
+# Prodigal Sorcerer's ability aimed at Bot2, Run Away Together aimed at two creatures, Opt aimed at nothing and Bot2's
+# Red Elemental Blast aimed at Opt, a spell and not a permanent, wait on the stack. The Sorcerer's ability is the only legal target, so Bot1 is not asked for one. Its four copies deal 1 damage to Bot1, Memnite,
+# the Sorcerer and the Performer.
+
+[Bot1 Deck]
+Black Lotus x4
+Prodigal Sorcerer
+Run Away Together
+Radiant Performer
+Opt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Red Elemental Blast
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Run Away Together.Cast
+Bot1.Target(Bot1.Battlefield.Prodigal Sorcerer; Bot2.Battlefield.Memnite)
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Red Elemental Blast.Cast
+Bot2.Modes(1)
+Bot2.Target(Opt)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Radiant Performer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2)
+Bot1.Target(Bot1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Prodigal Sorcerer)
+? Stack.Count = 8
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield = Radiant Performer
+? Stack.Count = 4
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Radiant Performer.Damage = 1

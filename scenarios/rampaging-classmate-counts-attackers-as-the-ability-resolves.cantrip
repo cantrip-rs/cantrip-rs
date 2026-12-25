@@ -1,0 +1,38 @@
+# The other attackers are counted as the ability resolves (CR 608.2h): Memnite attacks too, but Bot2's Lightning Bolt kills it in
+# response, so Rampaging Classmate stays 3/2 and deals 3 (20 to 17).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Island
+Rampaging Classmate
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rampaging Classmate.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Rampaging Classmate > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Rampaging Classmate.Power = 3
+Bot2.Life = 17

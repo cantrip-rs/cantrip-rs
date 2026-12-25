@@ -10,6 +10,14 @@ pub fn cards_in_graveyards(s: &GameState) -> impl Iterator<Item = ObjectId> + '_
     s.seats().flat_map(|p| s.graveyard_cards(p))
 }
 
+/// "If this card is in your graveyard" (CR 603.4, 400.7), the condition of an ability that functions there: its source is still the
+/// card it was, in the graveyard of the ability's controller. Master of Death prints it, and Genesis in its older wording, "if this
+/// creature is in your graveyard".
+pub fn this_card_is_in_your_graveyard(q: &dyn Query, asker: &Asker) -> bool {
+    let obj = q.obj(asker.source);
+    obj.became.is_none() && obj.zone == Zone::graveyard(asker.controller)
+}
+
 /// "As this enters, exile [`count`] creature cards from your graveyard" (CR 614.1c, 614.12): a replacement effect, so the choice
 /// is made before the permanent is on the battlefield and nobody can respond to it. The cards are linked to the permanent
 /// `entering` becomes (CR 607.2b), for its other ability to find, and returned as they are in exile. Mimeoplasm, Revered One (up to X)
@@ -37,6 +45,34 @@ pub fn creature_cards_in_graveyards_in_layers(q: &dyn LayerQuery) -> impl Iterat
     creature_cards(q.state(), move |id| q.chars(id))
 }
 
+/// "Each player puts a creature card [`allowed`] from their graveyard onto the battlefield" (CR 101.4, 110.2a): each in turn
+/// order chooses one from their own graveyard, which is not a target; one with no such card there chooses nothing. Then the
+/// cards chosen enter all at once, each under its chooser's control. Exhume (any creature card) and Crypt Champion ("with mana
+/// value 3 or less") print it.
+pub fn each_player_puts_a_creature_card_onto_the_battlefield(g: &mut dyn Game, source: ObjectId, allowed: fn(&dyn Query, ObjectId) -> bool) -> Result<(), Suspend> {
+    let mut entering = Vec::new();
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    crate::players::each_in_turn(g, &players, |g, player| {
+        let graveyard: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
+        let eligible: Vec<ObjectId> = graveyard.iter().copied().filter(|&c| g.chars(c).is(CardType::Creature) && allowed(g, c)).collect();
+        if !eligible.is_empty() {
+            let rule = Selection::listed(Count::Exactly(1), &graveyard, eligible).called("creature card");
+            let chosen = crate::choose::select(g, player, source, Purpose::PutOntoBattlefield, graveyard, rule)?;
+            entering.extend(chosen.into_iter().map(|card| (card, player, false, player)));
+        }
+        Ok(())
+    })?;
+    g.put_all_onto_battlefield_by(&entering, &[])?;
+    Ok(())
+}
+
 fn creature_cards<'a>(s: &'a GameState, chars: impl Fn(ObjectId) -> Chars + 'a) -> impl Iterator<Item = ObjectId> + 'a {
     cards_in_graveyards(s).filter(move |&card| chars(card).is(CardType::Creature))
+}
+
+/// "The top creature card of your graveyard": a graveyard is kept in order, its last card the top one (CR 404.2), and cards put
+/// into it together are in the order their owner chose (CR 404.3), so there is nothing to choose or target. Shallow Grave, Corpse
+/// Dance and Zombie Scavengers print it; each declares `CardDef::reads_graveyard_order`.
+pub fn top_creature_card(q: &dyn Query, player: PlayerId) -> Option<ObjectId> {
+    q.state().graveyard_cards(player).filter(|&card| q.chars(card).is(CardType::Creature)).last()
 }

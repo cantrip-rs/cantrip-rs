@@ -1,0 +1,58 @@
+# Same sequence as the returning scenario, but Bot1 declines the {G}{G} payment when the second Evolving Wilds goes to the graveyard.
+# Vinecrasher stays in the graveyard, so the graveyard holds five cards and Bot1 still has the fetched Island from the Wilds' search.
+
+[Bot1 Deck]
+Evolving Wilds
+Black Lotus
+Black Lotus
+Centaur Vinecrasher
+Evolving Wilds
+Island
+Island
+Island
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Forest)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Centaur Vinecrasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Centaur Vinecrasher)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Decline
+Bot1.Search(Island)
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Count = 2
+Bot2.Graveyard = Lightning Bolt

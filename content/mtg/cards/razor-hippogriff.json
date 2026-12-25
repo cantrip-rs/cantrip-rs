@@ -1,0 +1,11 @@
+{
+  "name": "Razor Hippogriff",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Hippogriff",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, return target artifact card from your graveyard to your hand. You gain life equal to that card's mana value.",
+  "keywords": [
+    "Flying"
+  ]
+}

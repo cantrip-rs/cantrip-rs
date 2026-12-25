@@ -1,0 +1,53 @@
+# One card is in each graveyard. The Mimeoplasm copies Bot2's Triskelion, which enters with three +1/+1 counters, and gets three
+# more for Hill Giant's power: a 7/7.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+The Mimeoplasm
+Entomb
+Black Lotus
+Island x4
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Swamp
+Entomb
+Forest x8
+Triskelion
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Triskelion)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Mimeoplasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Bot1.Graveyard.Hill Giant; Bot2.Graveyard.Triskelion)
+Bot1.Target(Triskelion)
+
+[Expect]
+Bot1.Battlefield.Triskelion.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Triskelion.Power = 7
+Exile = Hill Giant; Triskelion

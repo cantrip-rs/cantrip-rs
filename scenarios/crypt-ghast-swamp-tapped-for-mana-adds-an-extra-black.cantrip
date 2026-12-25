@@ -1,0 +1,39 @@
+# Crypt Ghast: "Whenever you tap a Swamp for mana, add an additional {B}." Turn 1, Bot1 casts Crypt Ghast with Black Lotus's three black
+# and Mox Jet. Turn 3, Bot1 plays a Swamp and taps it: its {B} and the additional {B} both go to the pool, so {B}{B} is there to spend.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Crypt Ghast
+Swamp
+Island
+Swamp
+Mox Pearl
+Mox Emerald
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crypt Ghast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield = Mox Jet; Crypt Ghast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B}{B}
+
+[Expect]
+Bot1.Mana = {B}{B}
+Bot1.Battlefield.Crypt Ghast.Power = 2

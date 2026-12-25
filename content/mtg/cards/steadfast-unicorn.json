@@ -1,0 +1,8 @@
+{
+  "name": "Steadfast Unicorn",
+  "manaCost": "{W}",
+  "type": "Creature — Unicorn",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{3}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn. Activate only during your turn. (Attacking doesn't cause them to tap.)"
+}

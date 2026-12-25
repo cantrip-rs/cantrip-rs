@@ -1,0 +1,36 @@
+# "Whenever a Swamp you control enters, you may": Bot2's Swamp on turn 2 and Bot1's Plains on turn 3 trigger nothing. Bot1's Swamp on turn 5
+# does; Bot1 declines and the Ghoul stays in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Plains
+Swamp
+Island x20
+Veilborn Ghoul
+
+[Bot2 Deck]
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Veilborn Ghoul)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Entomb; Veilborn Ghoul

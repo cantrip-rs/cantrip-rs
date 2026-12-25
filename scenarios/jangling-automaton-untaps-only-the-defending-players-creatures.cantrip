@@ -1,0 +1,48 @@
+# Three players: Bot2's and Bot3's Memnites attacked Bot1 on turns 5 and 6 and are tapped when Jangling Automaton attacks Bot3 on turn 7.
+# "Defending player" is Bot3 (CR 508.5): only Bot3's Memnite untaps; Bot2's and the Automaton itself stay tapped.
+
+[Bot1 Deck]
+Jangling Automaton
+Mox Sapphire
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jangling Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot3.DeclareAttackers]
+Bot3.Attack(Memnite > Bot1)
+[T7 Bot1.DeclareAttackers]
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot3.Battlefield.Memnite.Tapped = true
+Bot1.Attack(Jangling Automaton > Bot3)
+? Stack.Count = 1
+[T7 Bot1.Main2]
+? Bot3.Battlefield.Memnite.Tapped = false
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Jangling Automaton.Tapped = true
+
+[Expect]
+Turn = 7
+Bot3.Life = 17
+Bot1.Life = 18

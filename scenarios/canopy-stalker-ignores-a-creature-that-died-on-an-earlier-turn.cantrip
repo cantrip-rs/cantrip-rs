@@ -1,0 +1,47 @@
+# Limit: "each creature that died this turn" counts only this turn. Turn 3 Bot2's Memnite blocks the Stalker (which must be blocked, CR 509.1c)
+# and dies, while the 4/2 Stalker survives with 1 damage. Turn 4 Lightning Bolt kills the Stalker alone; the Memnite's death was on an earlier
+# turn and does not count, so Bot1 gains 1 (20 -> 21), not 2.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Canopy Stalker
+Forest x17
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Canopy Stalker.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Canopy Stalker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Canopy Stalker > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Memnite > Canopy Stalker)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Canopy Stalker)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2

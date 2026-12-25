@@ -1,0 +1,56 @@
+# Elrond enters (its first ability resolution this turn: scry 1, no Ring), then Memnite enters under Bot1 (the second resolution:
+# scry 1 and the Ring tempts Bot1, which must choose a creature: Elrond or Memnite, Memnite chosen). Mana: Island, Mox Jet and
+# Mox Ruby pay Elrond's {2}{U}. The first scry looks at Lightning Bolt (put on the bottom); the second at Island (put on the bottom).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Elrond, Lord of Rivendell
+Memnite
+Counterspell
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elrond, Lord of Rivendell.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Lightning Bolt)
+? Bot1.Emblems = 
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Memnite.RingBearer = true
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire; Mox Jet; Mox Ruby; Elrond, Lord of Rivendell; Memnite
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Emblems = The Ring
+Bot1.RingTempted = 1

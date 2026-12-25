@@ -1,0 +1,86 @@
+# Bot1 sacrifices its own Ornithopter to Krark-Clan Shaman on turn seven. One damage goes to each creature without flying: Bot2's Savannah Lions dies,
+# and so does the Shaman itself (1/1). Glory Seeker (2/2) survives with exactly 1 damage, so the amount is 1. Bot2's flying Ornithopter is not dealt damage.
+
+[Bot1 Deck]
+Mountain
+Krark-Clan Shaman
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Glory Seeker
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Krark-Clan Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Glory Seeker.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Krark-Clan Shaman.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain
+Bot1.Graveyard = Krark-Clan Shaman; Ornithopter
+Bot1.Life = 20
+Bot2.Battlefield = Plains; Ornithopter; Island; Island; Glory Seeker
+Bot2.Battlefield.Glory Seeker.Damage = 1
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Graveyard = Savannah Lions
+Bot2.Life = 20

@@ -1,0 +1,94 @@
+# In a game of four, Shredder attacks Bot2 on turn 5 (Bot1's second turn). For each other opponent, Bot3 and Bot4, one token copy of
+# Shredder enters tapped and attacking that player (CR 508.4, 707.2), so three attackers in all, one at each opponent. Bot2 starts at
+# 100 (a [Life] line): it takes five, to 95, and loses half its life rounded up, 48, to 47. Bot3 and Bot4 each take five from their
+# own token, to 15, and lose eight, to 7. The tokens are sacrificed at end of combat.
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Shredder, Shadow Master
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Forest x30
+
+[Bot4 Deck]
+Mountain x30
+
+[Life]
+Bot2: 100
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shredder, Shadow Master.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot4.Main1]
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Shredder, Shadow Master > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+? Combat.Attackers = Shredder, Shadow Master > Bot2; Shredder, Shadow Master > Bot3; Shredder, Shadow Master > Bot4
+? Bot1.Battlefield.Shredder, Shadow Master#2.Tapped = true
+? Bot1.Battlefield.Shredder, Shadow Master#3.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+
+[Expect]
+Bot2.Life = 47
+Bot3.Life = 7
+Bot4.Life = 7
+Bot1.Battlefield.Shredder, Shadow Master.Power = 5
+Bot1.Battlefield.Shredder, Shadow Master#2 = (absent)

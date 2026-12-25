@@ -1,0 +1,11 @@
+{
+  "name": "Flameskull",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Skeleton",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature can't block.\nRejuvenation — When this creature dies, exile it. If you do, exile the top card of your library. Until the end of your next turn, you may play one of those cards. (If you cast Flameskull this way, you can't play the other card, and vice versa.)",
+  "keywords": [
+    "Flying"
+  ]
+}

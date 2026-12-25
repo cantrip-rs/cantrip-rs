@@ -1,0 +1,8 @@
+{
+  "name": "Sefris of the Hidden Ways",
+  "manaCost": "{W}{U}{B}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever one or more creature cards are put into your graveyard from anywhere, venture into the dungeon. This ability triggers only once each turn. (To venture into the dungeon, enter the first room or advance to the next room.)\nCreate Undead — Whenever you complete a dungeon, return target creature card from your graveyard to the battlefield."
+}

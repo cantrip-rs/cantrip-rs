@@ -1,0 +1,58 @@
+# Dega Sanctuary ({2}{W}): "At the beginning of your upkeep, if you control a black or red permanent, you gain 2 life. If you control a
+# black permanent and a red permanent, you gain 4 life instead." Bot1 casts Dega on turn 1 with two Mox Pearls and a Plains. Mox Ruby is
+# colourless, so turn 3 upkeep gains nothing (20). On turn 3 Bot1 casts Akoum Hellhound, a red creature, with no black permanent: turn 5
+# upkeep gains exactly 2 (20 -> 22). A black-for-red or red-for-green mutant would gain 4 or nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Plains
+Dega Sanctuary
+Akoum Hellhound
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dega Sanctuary.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Akoum Hellhound.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20

@@ -1,0 +1,82 @@
+# Surly Badgersaur: on turn 4 Bot2 discards Memnite to Abandon Attachments; Surly watches only Bot1's discards and nothing
+# triggers. On turn 5 Bot1 discards Mox Opal and targets Bot2's Memnite, which Bot2 returns to hand in response: the ability
+# doesn't resolve and Surly is undamaged (the ruling of 2020-04-17).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Surly Badgersaur
+Mox Jet
+Abandon Attachments
+Mox Opal
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Memnite
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Abandon Attachments
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Surly Badgersaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Abandon Attachments.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite)
+? Bot2.Graveyard = Abandon Attachments; Memnite
+? Stack.Count = 0
+? Bot1.Battlefield.Surly Badgersaur.Power = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Abandon Attachments.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Opal)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+
+[Expect]
+Bot2.Hand.Memnite.Power = 1
+Bot1.Battlefield.Surly Badgersaur.Damage = 0
+Bot1.Battlefield.Surly Badgersaur.Counters.PlusOnePlusOne = (absent)

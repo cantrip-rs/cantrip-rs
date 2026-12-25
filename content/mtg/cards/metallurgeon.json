@@ -1,0 +1,8 @@
+{
+  "name": "Metallurgeon",
+  "manaCost": "{1}{W}",
+  "type": "Artifact Creature — Human Artificer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{W}, {T}: Regenerate target artifact."
+}

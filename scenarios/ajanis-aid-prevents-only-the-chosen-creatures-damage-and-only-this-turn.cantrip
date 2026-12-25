@@ -1,0 +1,52 @@
+# Ajani's Aid: of Bot2's two attackers Bot1 chooses Gutter Skulk, so Savannah Lions still deal their 2 on turn 4 (18). On turn 6 the prevention is
+# over and both deal damage (14).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani's Aid
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Jet
+Savannah Lions
+Gutter Skulk
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Aid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Gutter Skulk.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1; Gutter Skulk > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Ajani's Aid.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gutter Skulk)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+[T6 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1; Gutter Skulk > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 14

@@ -1,0 +1,85 @@
+# In a Commander game Titania, Voice of Gaea is the commander and Argoth, Sanctum of Nature is in the deck. Melded, Titania,
+# Gaea Incarnate is Bot1's commander too (CR 903.3e); destroyed, both cards go to the graveyard (CR 713.8), and only the card
+# that is the commander may be put into the command zone (CR 903.9a). Argoth stays in the graveyard: its going there with her
+# triggers nothing, for the Titania that would see it is on the melded permanent no more. Bot1's life is 40 + 2 + 2, from turn
+# 3's two batches.
+
+[Format]
+Commander
+[Bot1 Commander]
+Titania, Voice of Gaea
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Stitcher's Supplier
+Faithless Looting
+Forest
+Argoth, Sanctum of Nature
+Forest
+Forest
+Forest
+Swamp x40
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Murder
+Swamp x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Titania, Voice of Gaea.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Argoth, Sanctum of Nature.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 44
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Commanders = Titania, Gaea Incarnate
+? Bot1.Graveyard = Faithless Looting
+[T6 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Murder.Cast(Titania, Gaea Incarnate)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Command = Titania, Voice of Gaea
+Bot1.Graveyard = Argoth, Sanctum of Nature; Faithless Looting
+Exile =
+Bot1.Life = 44

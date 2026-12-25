@@ -1,0 +1,58 @@
+# Phyrexian Dreadnought: declining to sacrifice other creatures sacrifices the Dreadnought itself (CR 118.12, 701.21a). Same board as
+# the pay scenario, but Bot1 declines: the Dreadnought goes to the graveyard and Soulgorger (8) and Alpine Grizzly (4) stay.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Alpine Grizzly
+Phyrexian Soulgorger
+Phyrexian Dreadnought
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Soulgorger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Dreadnought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Phyrexian Dreadnought = (absent)
+Bot1.Battlefield.Phyrexian Soulgorger.Power = 8
+Bot1.Battlefield.Alpine Grizzly.Power = 4
+Bot1.Graveyard = Phyrexian Dreadnought

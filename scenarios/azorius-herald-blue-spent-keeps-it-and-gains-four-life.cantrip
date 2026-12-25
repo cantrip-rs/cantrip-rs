@@ -1,0 +1,38 @@
+# Azorius Herald: "When this creature enters, you gain 4 life." (CR 119.3) and "sacrifice it unless {U} was spent to cast it"
+# (CR 601.2h, 701.21a). Bot1 casts it with one blue and two white Gleemoxen, exactly {2}{W}, so blue is spent and the
+# Herald stays. Bot1 goes from 20 to 24.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Azorius Herald
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Azorius Herald.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Azorius Herald.Power = 2
+Bot1.Life = 24
+Bot1.Graveyard.Count = 0

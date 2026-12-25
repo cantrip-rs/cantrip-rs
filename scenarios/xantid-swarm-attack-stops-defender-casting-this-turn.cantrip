@@ -1,0 +1,48 @@
+# Xantid Swarm {G} (CR 508.1, 611.2c): "Whenever this creature attacks, defending player can't cast spells this turn." Turn 1: Black
+# Lotus pays {G} for Xantid Swarm. Turn 2: Bot2 casts Mox Sapphire ({0}). Turn 3: Swarm attacks Bot2; when the trigger resolves, Bot2
+# can't cast Reach Through Mists ({U}) with its untapped Mox Sapphire, though it has priority in the declare attackers step. Turn 4:
+# the restriction has ended, and Bot2 casts Reach Through Mists on its own turn.
+
+[Bot1 Deck]
+Xantid Swarm
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Reach Through Mists
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Xantid Swarm.Cast
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Xantid Swarm > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Reach Through Mists.Cast
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Reach Through Mists.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Reach Through Mists
+Bot2.Life = 20

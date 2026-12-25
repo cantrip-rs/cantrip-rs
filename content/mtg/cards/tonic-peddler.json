@@ -1,0 +1,8 @@
+{
+  "name": "Tonic Peddler",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, {T}, Discard a card: Target player gains 3 life."
+}

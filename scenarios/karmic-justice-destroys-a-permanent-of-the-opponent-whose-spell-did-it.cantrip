@@ -1,0 +1,48 @@
+# Karmic Justice: "Whenever a spell or ability an opponent controls destroys a noncreature permanent you control, you may destroy target permanent
+# that opponent controls" (CR 603.2, 701.8b). In a three-player game Bot2's Disenchant destroys Bot1's Mox Jet. Bot3's Island and Bot1's own
+# Plains are refused as targets, as "that opponent" is Bot2; Bot1 destroys Bot2's Mox Pearl.
+
+[Bot1 Deck]
+Black Lotus
+Karmic Justice
+Mox Jet
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x20
+
+[Bot3 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Karmic Justice.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T5 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Mox Jet)
+! Bot1.Target(Bot3.Battlefield.Island)
+! Bot1.Target(Bot1.Battlefield.Plains)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Accept
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield = Karmic Justice; Plains
+Bot2.Battlefield = Plains
+Bot2.Graveyard = Mox Pearl; Disenchant
+Bot3.Battlefield = Island

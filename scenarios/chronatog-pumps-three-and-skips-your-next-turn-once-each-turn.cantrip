@@ -1,0 +1,53 @@
+# Chronatog's {0} ability gets +3/+3 and skips its controller's next turn (CR 500.11). Bot1 casts Chronatog on turn 1 with four
+# Moxes ({2}{U}{U}). It activates on turn 5, once: the second activation the same turn is refused (CR 602.5b, the once-each-turn
+# restriction). The pump ends with turn 5 (CR 514.2), and Bot1's turn 7 is skipped, so Bot2 takes turn 7 and Bot1 next takes turn 8.
+
+[Bot1 Deck]
+Chronatog
+Mox Sapphire x4
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Hand.Chronatog.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Chronatog.Activate
+! Bot1.Battlefield.Chronatog.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chronatog.Power = 4
+? Bot1.Battlefield.Chronatog.Toughness = 5
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Chronatog.Power = 1
+[T7 Bot2.Main1]
+? ActivePlayer = Bot2
+[T8 Bot1.Main1]
+
+[Expect]
+Turn = 8
+ActivePlayer = Bot1
+Bot1.Battlefield.Chronatog.Power = 1

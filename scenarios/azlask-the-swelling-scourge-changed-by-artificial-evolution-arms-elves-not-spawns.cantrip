@@ -1,0 +1,108 @@
+# Azlask, the Swelling Scourge reads "Scions and Spawns" in its own text (CR 612.2): Artificial Evolution changes Spawn to Elf
+# there, so Llanowar Elves gains indestructible, and the Eldrazi Spawns of Glaring Fleshraker, still Spawns by their own type
+# line, do not. With no experience counters X is 0 and no creature grows.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Azlask, the Swelling Scourge
+Glaring Fleshraker
+Mox Sapphire
+Artificial Evolution
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Azlask, the Swelling Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glaring Fleshraker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Azlask, the Swelling Scourge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spawn)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Azlask, the Swelling Scourge.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot1.Battlefield.Llanowar Elves.Keywords = Indestructible
+? Bot1.Battlefield.Eldrazi Spawn Token#1.Power = 0
+? Bot1.Battlefield.Eldrazi Spawn Token#1.Toughness = 1
+? Bot1.Battlefield.Eldrazi Spawn Token#1.Keywords = (absent)
+? Bot1.Battlefield.Glaring Fleshraker.Power = 2
+? Bot1.Battlefield.Glaring Fleshraker.Toughness = 2
+? Bot1.Battlefield.Glaring Fleshraker.Keywords = (absent)
+[T12 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Battlefield.Llanowar Elves.Keywords = (absent)

@@ -1,16 +1,11 @@
 use cantrip_api::*;
 use cantrip_api::select::{set_part, LargestFn};
 use cantrip_mechanics::effects::ask_may;
-use cantrip_mechanics::triggers::{deals_combat_damage_to_player, this_enters};
+use cantrip_mechanics::triggers::THIS_ENTERS_OR_DEALS_COMBAT_DAMAGE_TO_PLAYER;
 use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
 
 const EXCHANGE: Question = Question::new("Exchange", "exchange control of those creatures?", "Chosen as the ability resolves", "Exchange", "Don't");
-
-/// "Whenever Kitsune enters or deals combat damage to a player" (CR 603.6a, 510.2).
-fn enters_or_deals_combat_damage_to_a_player(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    this_enters(q, source, event).or_else(|| deals_combat_damage_to_player(q, source, event))
-}
 
 /// "Two other target creatures": any creature on the battlefield but Kitsune itself.
 fn other_creature(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -47,7 +42,7 @@ fn exchange(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::DAMAGE.0), enters_or_deals_combat_damage_to_a_player),
+        THIS_ENTERS_OR_DEALS_COMBAT_DAMAGE_TO_PLAYER,
         exchange,
         "Whenever Kitsune enters or deals combat damage to a player, you may exchange control of two other target creatures controlled by different players.",
     )

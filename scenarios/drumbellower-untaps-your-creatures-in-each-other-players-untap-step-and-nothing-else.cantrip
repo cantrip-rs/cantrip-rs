@@ -1,0 +1,56 @@
+# Drumbellower (CR 502.3, 611.3a): "Untap all creatures you control during each other player's untap step", with three players. Llanowar
+# Elves, tapped for mana on turn 4, untaps in Bot2's turn-5 untap step; tapped again on turn 5, it untaps in Bot3's turn-6 untap step. The
+# Forest tapped on turn 4 is no creature and stays tapped, and Bot2's Ornithopter, tapped by attacking on turn 5, is not Bot1's and stays
+# tapped on turn 6.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Pearl
+Mox Jet
+Mox Ruby
+Drumbellower
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Drumbellower.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+[T5 Bot2.Main1]
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Activate
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Attack(Ornithopter > Bot1)
+[T6 Bot3.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Forest.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = true

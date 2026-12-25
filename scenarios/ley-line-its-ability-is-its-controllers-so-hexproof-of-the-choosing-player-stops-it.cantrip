@@ -1,0 +1,50 @@
+# The ability is that of Ley Line's controller although Bot2 chooses its target: Bot2 can't target their own Slippery Bogle, which has
+# hexproof from Bot1's ability (CR 702.11b, 113.8), and targets Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Ley Line
+Ornithopter
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Slippery Bogle
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ley Line.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Slippery Bogle.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T4 Bot2.Upkeep]
+! Bot2.Target(Bot2.Battlefield.Slippery Bogle)
+Bot2.Target(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot2.Battlefield.Slippery Bogle.Counters.PlusOnePlusOne = (absent)

@@ -1,0 +1,47 @@
+# Wormfang Newt, {1}{U}, 2/2: "When this creature enters, exile a land you control" and "When this creature leaves the battlefield,
+# return the exiled card to the battlefield under its owner's control" (CR 603.1, 607.2a). Bot1 pays two with a Black Lotus (blue) on
+# turn 1 and exiles its only land, the Island. On turn 3 Bot1 plays a Mountain and Bolts the Newt; the Island comes back.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Wormfang Newt
+Island
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wormfang Newt.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Stack.Count = 0
+? Exile.Count = 1
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wormfang Newt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 0
+[T4 Bot2.Main1]
+? ActivePlayer = Bot2
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot2
+Exile.Count = 0

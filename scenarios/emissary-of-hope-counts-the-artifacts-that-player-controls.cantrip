@@ -1,0 +1,38 @@
+# Emissary of Hope's 2 combat damage to Bot2 gains Bot1 1 life for each artifact Bot2 controls: Mox Pearl and Mox Jet (both cost {0}, cast on T2), so Bot1 goes 20 -> 22 and Bot2 goes 20 -> 18.
+
+[Bot1 Deck]
+Black Lotus
+Emissary of Hope
+Plains x25
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Emissary of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Emissary of Hope)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18

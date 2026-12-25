@@ -1,0 +1,8 @@
+{
+  "name": "Verdant Eidolon",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{G}, Sacrifice this creature: Add three mana of any one color.\nWhenever you cast a multicolored spell, you may return this card from your graveyard to your hand."
+}

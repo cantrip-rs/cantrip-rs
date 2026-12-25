@@ -1,0 +1,32 @@
+# The Forest and Trace of Abundance together can pay {G}{U} before the Forest is tapped (CR 605.4a): Gaea's Skyfolk is cast with an
+# empty pool and no other mana, then the Forest adds {G} and the trigger one mana, chosen blue.
+
+[Bot1 Deck]
+Trace of Abundance
+Mox Ruby
+Mox Emerald
+Forest
+Gaea's Skyfolk
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Trace of Abundance.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Gaea's Skyfolk.Cast
+? Turn = 1
+Bot1.Battlefield.Forest.Activate
+Bot1.Colors(Blue)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gaea's Skyfolk.Power = 2

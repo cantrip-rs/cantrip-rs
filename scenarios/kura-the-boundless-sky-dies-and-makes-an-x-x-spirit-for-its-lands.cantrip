@@ -1,0 +1,62 @@
+# Kura, the Boundless Sky dies to two Lightning Bolts on turn 4; its death trigger, mode 2, creates an X/X green Spirit token where X is
+# the lands Bot1 controls as it resolves: two Forests, so a 2/2. The Spirit is a token, not Kura, and the search of mode 1 does not
+# happen: the hand keeps its four cards and the library its 22.
+[Bot1 Deck]
+Forest
+Black Lotus
+Forest
+Kura, the Boundless Sky
+Forest
+Forest
+Forest
+Plains
+Tropical Island
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kura, the Boundless Sky.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kura, the Boundless Sky)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kura, the Boundless Sky)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kura, the Boundless Sky = (absent)
+Bot1.Battlefield.Spirit Token.Power = 2
+Bot1.Battlefield.Spirit Token.Toughness = 2
+Bot1.Battlefield.Spirit Token.Colors = Green
+Bot1.Battlefield.Spirit Token.Subtypes = Spirit
+Bot1.Battlefield.Count = 3
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 22
+Bot2.Life = 20

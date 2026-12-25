@@ -1,0 +1,53 @@
+# Topography Tracker: "When this creature enters, create a Map token." Cast with Forest, Mox Jet and Mox Pearl; the Tracker and its
+# Map token are on the battlefield (the Mox Sapphire is left untapped), so the battlefield has seven permanents.
+
+[Bot1 Deck]
+Forest
+Memnite
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Topography Tracker
+Island
+Island
+Lightning Bolt
+Island
+Island x12
+
+[Bot2 Deck]
+Island x7
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Topography Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Topography Tracker.Power = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0

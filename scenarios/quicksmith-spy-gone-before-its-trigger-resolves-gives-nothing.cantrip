@@ -1,0 +1,54 @@
+# Quicksmith Spy: Unsummon returns the Spy with its trigger on the stack, so Bot1 no longer controls it as the trigger
+# resolves and Mox Pearl never gains the ability (CR 611.2b).
+
+[Bot1 Deck]
+Quicksmith Spy
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Unsummon
+Island
+Mountain
+Swamp
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Quicksmith Spy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Pearl)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Quicksmith Spy)
+Bot1.Battlefield.Island.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mox Pearl.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Quicksmith Spy
+Bot1.Battlefield.Mox Pearl.Tapped = false

@@ -1,0 +1,48 @@
+# Bot1 controls Dawn Evangel and Pacifism, and enchants its own Ornithopter with Pacifism. Lightning Bolt kills the Ornithopter: the
+# Aura you controlled was attached to it, so Dawn Evangel returns the Ornithopter (mana value 0) from the graveyard to hand. Pacifism
+# and Lightning Bolt go to the graveyard too; the three Lotuses were spent on mana.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dawn Evangel
+Ornithopter
+Pacifism
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Dawn Evangel.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield = Dawn Evangel
+Bot1.Hand = Island; Ornithopter
+Bot1.Graveyard.Count = 5

@@ -1,0 +1,26 @@
+# Scythe Tiger {G}, 3/2 Shroud: "When this creature enters, sacrifice it unless you sacrifice a land." Bot1 declines to sacrifice its
+# only land, a tapped Forest, so the Tiger is sacrificed and the Forest stays (CR 118.12a, 701.21a).
+
+[Bot1 Deck]
+Forest
+Scythe Tiger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scythe Tiger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Scythe Tiger = (absent)
+Bot1.Graveyard = Scythe Tiger
+Bot1.Battlefield.Forest.Tapped = true

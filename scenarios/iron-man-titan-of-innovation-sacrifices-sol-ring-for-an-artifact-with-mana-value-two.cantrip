@@ -1,0 +1,44 @@
+# Bot1 sacrifices Sol Ring (mana value 1), so the card found must have mana value 2 (CR 202.3): another Sol Ring and Grizzly
+# Bears, no artifact, are refused, and Mind Stone enters tapped and unrevealed.
+
+[Bot1 Deck]
+Gleemox x5
+Iron Man, Titan of Innovation
+Sol Ring
+Island x2
+Sol Ring
+Mind Stone
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Iron Man, Titan of Innovation.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+[T5 Bot1.Main1]
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+[T5 Bot1.Main1]
+Bot1.Attack(Iron Man, Titan of Innovation > Bot2)
+Bot1.Choose(Bot1.Battlefield.Sol Ring)
+! Bot1.Search(Sol Ring)
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Mind Stone)
+
+[Expect]
+Bot1.Battlefield.Mind Stone.Tapped = true
+Bot1.Graveyard = Sol Ring
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)

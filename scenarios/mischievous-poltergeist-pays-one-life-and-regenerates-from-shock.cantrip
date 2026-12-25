@@ -1,0 +1,51 @@
+# Mischievous Poltergeist: "Pay 1 life: Regenerate this creature." (CR 701.19a, 118.3). Bot2's Shock destroys the 1/1 Poltergeist on turn 2; Bot1 pays 1 life
+# (20 to 19) and the Poltergeist survives tapped with no damage. Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mischievous Poltergeist
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mischievous Poltergeist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Mischievous Poltergeist)
+Bot1.Battlefield.Mischievous Poltergeist.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield.Mischievous Poltergeist.Tapped = true
+Bot1.Battlefield.Mischievous Poltergeist.Damage = 0
+Bot1.Battlefield.Mischievous Poltergeist.Power = 1
+Bot1.Graveyard.Count = 0

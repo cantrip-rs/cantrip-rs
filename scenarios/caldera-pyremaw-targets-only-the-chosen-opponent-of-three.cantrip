@@ -1,0 +1,62 @@
+# Caldera Pyremaw, three players: Dark Ritual's trigger asks for a target opponent. Pyremaw itself is refused (not a player), and Bot3
+# is chosen: Bot3 goes from 20 to 16 and Bot2 stays at 20. The Pyremaw is a 4/4 with its counter.
+
+[Bot1 Deck]
+Caldera Pyremaw
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Dark Ritual
+Swamp
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Bot3 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Caldera Pyremaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+! Bot1.Target(Bot1.Battlefield.Caldera Pyremaw)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[Expect]
+Bot3.Life = 16
+Bot2.Life = 20
+Bot1.Life = 20
+Stack.Count = 0

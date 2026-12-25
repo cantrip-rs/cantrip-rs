@@ -1,0 +1,25 @@
+# Fates' Reversal: "up to one target creature card" may be none, so it is cast with an empty graveyard and Bot1
+# ventures.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Fates' Reversal
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fates' Reversal.Cast
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot1.Graveyard = Fates' Reversal

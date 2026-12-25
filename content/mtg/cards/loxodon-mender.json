@@ -1,0 +1,8 @@
+{
+  "name": "Loxodon Mender",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Elephant Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{W}, {T}: Regenerate target artifact."
+}

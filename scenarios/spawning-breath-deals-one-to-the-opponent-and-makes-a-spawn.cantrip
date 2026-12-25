@@ -1,0 +1,27 @@
+# Spawning Breath {1}{R}: 1 damage to Bot2 (20 to 19), and Bot1 makes one Eldrazi Spawn token (CR 120.3, 111.1). Two Mountains pay the
+# cost on Bot1's turn 3; the instant is cast in the main phase, and the spell is in the graveyard afterwards.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Spawning Breath
+Forest x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Spawning Breath.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Eldrazi Spawn Token; Mountain; Mountain
+Bot1.Graveyard = Spawning Breath

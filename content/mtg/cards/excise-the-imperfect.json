@@ -1,0 +1,6 @@
+{
+  "name": "Excise the Imperfect",
+  "manaCost": "{1}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target nonland permanent. Its controller incubates X, where X is its mana value. (They create an Incubator token with X +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)"
+}

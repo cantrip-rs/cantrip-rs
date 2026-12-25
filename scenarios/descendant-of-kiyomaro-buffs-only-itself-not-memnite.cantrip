@@ -1,0 +1,87 @@
+# Descendant of Kiyomaro: "As long as you have more cards in hand than each opponent" (CR 613.1) applies to this creature only. Bot1
+# keeps Memnite (1/1) on the battlefield. On turn 7 Bot1 has 6 cards in hand and casts Descendant to 5, while Bot2 has 4, so the
+# condition holds: Descendant is 3/5, and Memnite stays 1/1. A mutant that lets the condition touch other objects would make Memnite 2/3.
+[Bot1 Deck]
+Plains
+Plains
+Forest
+Descendant of Kiyomaro
+Memnite
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 6
+? Bot2.Hand.Count = 4
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Descendant of Kiyomaro.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Descendant of Kiyomaro.Power = 3
+Bot1.Battlefield.Descendant of Kiyomaro.Toughness = 5
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

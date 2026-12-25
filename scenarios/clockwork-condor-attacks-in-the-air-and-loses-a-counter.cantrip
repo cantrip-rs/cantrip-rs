@@ -1,0 +1,36 @@
+# Flying, enters with three +1/+1 counters; attacking unblocked removes one at end of combat, and a second attack leaves two
+# (CR 702.9, 603.7c). Shows the condor after two attacks is still on the battlefield as 1/1 at the last.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Clockwork Condor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clockwork Condor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clockwork Condor.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Clockwork Condor.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Clockwork Condor > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Clockwork Condor.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Clockwork Condor.Power = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Clockwork Condor > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Clockwork Condor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Clockwork Condor.Power = 1
+Bot2.Life = 15
+Bot1.Battlefield.Clockwork Condor.Keywords = Flying

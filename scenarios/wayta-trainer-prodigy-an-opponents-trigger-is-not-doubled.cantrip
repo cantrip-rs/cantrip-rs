@@ -1,0 +1,53 @@
+# Wayta, Trainer Prodigy doubles only triggers of permanents Bot1 controls. On turn 4 Wayta blocks Bot2's Queen of Ice, which
+# deals it combat damage: Wayta is a creature Bot1 controls being dealt damage, but the Queen is Bot2's, so its ability
+# triggers once.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Wayta, Trainer Prodigy
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Queen of Ice
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wayta, Trainer Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Queen of Ice.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Queen of Ice > Bot1)
+Bot1.Block(Wayta, Trainer Prodigy > Queen of Ice)
+[T4 Bot2.CombatDamage]
+? Stack = Queen of Ice
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wayta, Trainer Prodigy.Tapped = true
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Wayta, Trainer Prodigy.Damage = 2

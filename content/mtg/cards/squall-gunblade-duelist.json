@@ -1,0 +1,11 @@
+{
+  "name": "Squall, Gunblade Duelist",
+  "manaCost": "{R}{W}{B}",
+  "type": "Legendary Creature — Human Mercenary",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "First strike\nAs Squall enters, choose a number.\nWhenever one or more creatures attack one of your opponents, if any of those creatures have power or toughness equal to the chosen number, Squall deals damage equal to its power to defending player.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

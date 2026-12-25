@@ -1,0 +1,70 @@
+# Redoubled Stormsinger attacks on turn 7 with no creature token yet on the battlefield: the attack trigger finds no token that
+# entered this turn, so it makes no copies and Bot2 takes only the 3 of the first-strike Stormsinger, 20 -> 17. Dragon Fodder is
+# cast in the postcombat main phase, after the trigger has resolved; its two Goblins are not copied (they did not exist at the
+# attack), and they stay on the battlefield (no sacrifice is set up for them).
+
+[Bot1 Deck]
+Mountain
+Redoubled Stormsinger
+Dragon Fodder
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Redoubled Stormsinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Redoubled Stormsinger > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T7 Bot1.Main2]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Goblin Token; Goblin Token; Mountain; Mountain; Mountain; Redoubled Stormsinger

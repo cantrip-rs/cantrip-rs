@@ -1,0 +1,36 @@
+# Dream Thief: "another blue spell" becomes "another red spell" when Sleight of Mind changes blue to red with the Thief on
+# the stack (CR 612.1). The blue Sleight itself was cast this turn, but no red spell was, so Bot1 draws nothing.
+
+[Bot1 Deck]
+Dream Thief
+Sleight of Mind
+Black Lotus
+Mox Sapphire
+Shock x3
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dream Thief.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Dream Thief)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Shock; Shock; Shock

@@ -17,7 +17,7 @@ fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> 
 
 fn opponent_lost_life(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match *event {
-        Event::LifeChange { player, delta } if player != me.controller && delta < 0 => Fired::about(Target::Player(player)),
+        Event::LifeChange { player, delta, .. } if player != me.controller && delta < 0 => Fired::about(Target::Player(player)),
         _ => None,
     }
 }
@@ -173,7 +173,7 @@ static ARMOR: CardDef = CardDef {
 
 fn gained(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match *event {
-        Event::LifeChange { player, delta } if player == me.controller && delta > 0 => Fired::PLAIN,
+        Event::LifeChange { player, delta, .. } if player == me.controller && delta > 0 => Fired::PLAIN,
         _ => None,
     }
 }
@@ -537,7 +537,7 @@ fn cx(g: &mut Game) -> Cx<'_> {
 
 fn changes(g: &Game) -> Vec<(PlayerId, i32)> {
     g.log.iter().filter_map(|r| match r.event {
-        Event::LifeChange { player, delta } => Some((player, delta)),
+        Event::LifeChange { player, delta, .. } => Some((player, delta)),
         _ => None,
     }).collect()
 }
@@ -1161,7 +1161,7 @@ fn proliferate_mixed_counter_kinds_are_prepared_together_and_replay_once() {
         initial[CounterKind::Shield as usize] = 2;
         crate::counters::put_all(&mut cx(&mut g), creature, initial, FIRST, crate::counters::How::Effect);
         crate::counters::put_on_player(&mut cx(&mut g), ACTIVE,
-            crate::counters::PlayerCounts { poison: 1, energy: 2, experience: 3, rad: 4 }, FIRST);
+            crate::counters::PlayerCounts { poison: 1, energy: 2, experience: 3, rad: 4, contract: 0 }, FIRST);
         put(&mut g, &REVIEW_TALENT, ACTIVE);
         put(&mut g, &REVIEW_TALENT, ACTIVE);
         let source = put(&mut g, &REVIEW_CLASP, ACTIVE);
@@ -1619,7 +1619,7 @@ fn replacement_choices_are_apnap_before_all_updates_and_survive_undo_redo() {
 }
 
 fn life_after_land_destroyed(q: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
-    if matches!(event, Event::LifeChange { player: YOU, delta: -1 }) {
+    if matches!(event, Event::LifeChange { player: YOU, delta: -1, .. }) {
         assert!(!q.state().battlefield().iter().any(|&id| q.chars(id).is(CardType::Land)), "the life payment and destruction must already both have happened");
         Fired::PLAIN
     } else { None }

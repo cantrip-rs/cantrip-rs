@@ -1,0 +1,6 @@
+{
+  "name": "Selective Obliteration",
+  "manaCost": "{3}{C}{C}",
+  "type": "Sorcery",
+  "oracleText": "Each player chooses a color. Then exile each permanent unless it's colorless or it's only the color its controller chose."
+}

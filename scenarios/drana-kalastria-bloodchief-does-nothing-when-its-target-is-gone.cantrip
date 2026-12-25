@@ -1,0 +1,65 @@
+# "{X}{B}{B}: Target creature gets -0/-X until end of turn and Drana gets +X/+0 until end of turn." Bot2 returns the targeted
+# Memnite to hand in response, so the ability does not resolve and Drana gets nothing (CR 608.2b): she stays 4/4. Then three
+# green mana and one black are refused, since the cost has two black symbols; with a second black mana X = 3 uses the whole
+# pool, Bot2's Ornithopter (0/2) dies, and Drana still gets the full +3/+0.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Drana, Kalastria Bloodchief
+Black Lotus
+Black Lotus
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Memnite
+Ornithopter
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Drana, Kalastria Bloodchief.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Drana, Kalastria Bloodchief.Activate(X: 1; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Drana, Kalastria Bloodchief.Power = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Drana, Kalastria Bloodchief.Activate(X: 0; Bot2.Battlefield.Ornithopter; Cost: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Drana, Kalastria Bloodchief.Activate(X: 3; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter; Unsummon
+? Bot1.Battlefield.Drana, Kalastria Bloodchief.Power = 7
+? Bot1.Battlefield.Drana, Kalastria Bloodchief.Toughness = 4

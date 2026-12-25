@@ -1,0 +1,24 @@
+# Eyes of Gitaxias's text is "Incubate 3. Draw a card." (CR 608.2c): the Incubator Token with three +1/+1 counters is made
+# first, then Bot1 draws the top card of its library. Black Lotus's three blue mana pays {2}{U}.
+
+[Bot1 Deck]
+Black Lotus
+Eyes of Gitaxias
+Island x5
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Eyes of Gitaxias.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 3
+Bot1.Library.Count = 12
+Bot1.Hand.Count = 6

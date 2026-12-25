@@ -1,0 +1,79 @@
+# Treasury Thrull, "target artifact, creature, or enchantment card from your graveyard": a creature card that is not an artifact. Turn 1
+# Bot1 casts Treasury Thrull from Black Lotus and three Moxen (the Lotus is sacrificed). Turn 3 Bot1 plays Plains, casts Wakandan Shield
+# Guard (its Soldier token is not a card), and Lightning Bolts it: Wakandan Shield Guard goes to Bot1's graveyard. Treasury Thrull attacks;
+# Bot1 targets Wakandan Shield Guard and accepts: it returns to hand. Black Lotus stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Treasury Thrull
+Wakandan Shield Guard
+Lightning Bolt
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Treasury Thrull.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wakandan Shield Guard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Wakandan Shield Guard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Treasury Thrull > Bot2)
+Bot1.Target(Wakandan Shield Guard)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand = Wakandan Shield Guard
+
+[Expect]
+Bot1.Hand = Wakandan Shield Guard
+Stack.Count = 0

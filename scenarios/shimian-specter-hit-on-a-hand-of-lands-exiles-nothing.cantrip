@@ -1,0 +1,54 @@
+# Shimian Specter: Bot2 reveals a hand of only lands and Bot1 chooses no card, since there is no nonland card to take (CR 608.2d).
+# Bot2's turn-2 draw is a Mountain (the top card) and Bot2 plays one, so the hand is seven at the cleanup step (CR 514.1) and no card
+# is discarded; the Lightning Bolt beneath the draw stays in the library. Nothing is named, searched for or exiled, and the shuffle
+# still happens.
+
+[Bot1 Deck]
+Black Lotus
+Shimian Specter
+Swamp
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shimian Specter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Shimian Specter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Shimian Specter; Swamp
+Bot2.Battlefield = Mountain
+Bot2.Hand = Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Life = 18
+Bot2.Shuffles = 1
+Exile.Count = 0

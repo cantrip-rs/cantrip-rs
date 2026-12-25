@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, party, select, targets, triggers};
+use cantrip_mechanics::{hand, party, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Target opponent reveals a number of cards from their hand equal to the number of creatures in your party. You choose one of
@@ -8,17 +8,8 @@ use cantrip_oracle as oracle;
 /// revealed cards. An empty hand, or no party, reveals nothing; a target that is no longer legal does nothing (CR 608.2b).
 fn reveal_and_discard_one_you_choose(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
-    let hand = g.state().zone(Zone::hand(player)).to_vec();
     let count = party::size(g, item.controller);
-    if hand.is_empty() || count == 0 {
-        return Ok(());
-    }
-    let rule = Selection::new(select::as_many_as_can(count));
-    let revealed = choose::select(g, player, item.object, Purpose::Reveal, hand, rule)?;
-    g.reveal(player, &revealed);
-    let chosen = choose::select(g, item.controller, item.object, Purpose::Discard, revealed, Selection::new(select::exactly(1)))?;
-    g.discard_revealed(&chosen);
-    Ok(())
+    hand::reveals_some_you_choose_one_to_discard(g, item, player, count)
 }
 
 pub static CARD: CardDef = CardDef {

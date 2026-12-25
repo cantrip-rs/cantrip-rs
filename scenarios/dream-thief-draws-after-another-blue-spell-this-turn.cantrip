@@ -1,0 +1,49 @@
+# Dream Thief: "draw a card if you've cast another blue spell this turn." Merfolk Looter (blue) is cast first this turn, so when the
+# Dream Thief's trigger resolves it draws the top card, Lightning Bolt (CR 121.1, 608.2h). The Thief's own cast does not count.
+
+[Bot1 Deck]
+Dream Thief
+Merfolk Looter
+Black Lotus
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Merfolk Looter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dream Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt
+Bot1.Library = Shock; Grizzly Bears; Hill Giant; Forest; Forest; Forest; Forest; Forest; Forest

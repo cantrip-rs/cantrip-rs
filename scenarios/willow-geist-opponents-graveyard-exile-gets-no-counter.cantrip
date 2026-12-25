@@ -1,0 +1,43 @@
+# Bot2's Tormod's Crypt exiles Bot2's own graveyard (its Lightning Bolt), not Bot1's: Bot1's graveyard is untouched, so Willow #2 gets no counter and stays a 1/1 ("your graveyard" is the controller's, CR 109.4).
+[Bot1 Deck]
+Forest
+Willow Geist
+Willow Geist
+Forest x18
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Tormod's Crypt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Willow Geist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Willow Geist)
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Willow Geist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot2)
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Willow Geist.Power = 1

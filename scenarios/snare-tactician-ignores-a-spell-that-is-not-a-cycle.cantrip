@@ -1,0 +1,35 @@
+# Snare Tactician: only cycling triggers it. Turn 1 Bot1 plays an Island, casts Black Lotus for white and casts Snare Tactician. Bot2
+# casts Memnite on turn 2. On turn 3 Bot1 casts its own Memnite ({0}, a spell, not a cycle): Bot2's Memnite stays untapped (CR 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Snare Tactician
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Snare Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false

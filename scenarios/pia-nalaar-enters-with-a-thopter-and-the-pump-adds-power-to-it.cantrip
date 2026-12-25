@@ -1,0 +1,47 @@
+# Pia Nalaar ({2}{R} 2/2): "When Pia Nalaar enters, create a 1/1 colorless Thopter artifact creature token with
+# flying." and "{1}{R}: Target artifact creature gets +1/+0 until end of turn." Turn 1: three Mox Rubies pay for Pia,
+# and the Thopter comes in. Turn 3: two Moxes pay {1}{R} to give the Thopter +1/+0; it attacks as a 2/1 flyer and
+# Bot2 (no creatures) goes 20 to 18. Pia herself is not an artifact, so the pump can't target her: that activation is
+# refused while the Moxes still have mana. In turn 5 the Thopter is a 1/1 again.
+
+[Bot1 Deck]
+Mox Ruby x3
+Pia Nalaar
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Pia Nalaar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Battlefield.Pia Nalaar.Activate(Ability: {1}{R}; Bot1.Battlefield.Pia Nalaar)
+Bot1.Battlefield.Pia Nalaar.Activate(Ability: {1}{R}; Bot1.Battlefield.Thopter Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thopter Token > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Thopter Token.Power = 2
+? Bot1.Battlefield.Thopter Token.Toughness = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Thopter Token.Power = 1
+Bot1.Battlefield.Thopter Token.Toughness = 1

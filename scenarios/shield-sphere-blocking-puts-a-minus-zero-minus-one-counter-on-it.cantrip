@@ -1,0 +1,37 @@
+# Shield Sphere (cost 0, 0/6 defender): "Whenever this creature blocks, put a -0/-1 counter on it." Bot2's Llanowar Elves attacks on
+# turn 4 and Shield Sphere blocks it: the trigger puts one Plus0Minus1 counter on the Sphere (toughness 5, power still 0, CR 122.1).
+# The Elves deal 1 damage to it and nothing to Bot1, so Bot1 stays at 20 (CR 510.1, no trample).
+
+[Bot1 Deck]
+Shield Sphere
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot1.Block(Shield Sphere > Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shield Sphere.Counters.Plus0Minus1 = 1
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Shield Sphere.Power = 0
+Bot1.Battlefield.Shield Sphere.Toughness = 5
+Bot1.Battlefield.Shield Sphere.Counters.Plus0Minus1 = 1
+Bot1.Battlefield.Shield Sphere.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 1

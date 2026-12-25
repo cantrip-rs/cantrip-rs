@@ -1,0 +1,45 @@
+# Namor, Atlantean King: the life totals are compared as Namor attacks, and are not asked again as the ability resolves, since
+# "who has more life than you" is part of the trigger event and no intervening "if" (CR 603.4). Bot1 is at 19 and Bot2 at 20. In
+# response to the trigger Bot1 gains 3 with Healing Salve and is at 22, and Memnite still gets +2/+0. 20 - 2 - 3 = 15.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Namor, Atlantean King
+Memnite
+Healing Salve
+Plains x21
+
+[Bot2 Deck]
+Island x23
+
+[Life]
+Bot1: 19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Namor, Atlantean King.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Namor, Atlantean King > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

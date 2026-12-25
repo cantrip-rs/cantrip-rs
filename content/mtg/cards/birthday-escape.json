@@ -1,0 +1,6 @@
+{
+  "name": "Birthday Escape",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw a card. The Ring tempts you."
+}

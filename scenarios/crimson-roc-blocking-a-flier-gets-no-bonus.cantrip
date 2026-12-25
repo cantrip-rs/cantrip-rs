@@ -1,0 +1,36 @@
+# Crimson Roc (2/2 flying): a blocked flier is not a creature without flying, so no bonus. Bot2's Wind Drake (2/2 flying) is blocked by the Roc:
+# both 2-power creatures die. Bot1's graveyard holds the Roc and two Black Lotuses (3 cards); Bot2's holds the Drake and its sacrificed Lotus (2 cards).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Crimson Roc
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Wind Drake
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crimson Roc.Cast
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Wind Drake > Bot1)
+Bot1.Block(Crimson Roc > Wind Drake)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 2

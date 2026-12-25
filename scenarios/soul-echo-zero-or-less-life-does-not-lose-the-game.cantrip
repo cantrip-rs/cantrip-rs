@@ -1,0 +1,56 @@
+# "You don't lose the game for having 0 or less life" (CR 104.3b, 119.4): Bot1 starts at 2, and Shock on T2 takes it to 0 while no
+# echo replacement exists (CR 614.1a). The game goes on, so Bot1 is still in it on T4, when a second Shock takes it to -2. Bot1 keeps
+# both echo counters, as Bot2 declines the upkeep choice on T3.
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Soul Echo
+Mox Pearl x2
+Mox Sapphire x2
+Plains x2
+Plains x18
+
+[Bot2 Deck]
+Shock x2
+Mountain x5
+Mountain x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Soul Echo.Cast(X: 2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 0
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = -2
+Bot1.Battlefield.Soul Echo.Counters.Echo = 2

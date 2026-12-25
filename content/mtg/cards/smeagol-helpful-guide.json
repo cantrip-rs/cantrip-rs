@@ -1,0 +1,8 @@
+{
+  "name": "Sméagol, Helpful Guide",
+  "manaCost": "{1}{B}{G}",
+  "type": "Legendary Creature — Halfling Horror",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "At the beginning of your end step, if a creature died under your control this turn, the Ring tempts you.\nWhenever the Ring tempts you, target opponent reveals cards from the top of their library until they reveal a land card. Put that card onto the battlefield tapped under your control and the rest into their graveyard."
+}

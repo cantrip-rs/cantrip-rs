@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{earthbend, triggers};
+use cantrip_mechanics::{earthbend, effects, triggers};
 use cantrip_oracle as oracle;
 
 /// "When this creature enters, earthbend 1, then earthbend 1." (CR 701.66a, 608.2c, 115.3): two instructions, each with its own
@@ -12,11 +12,7 @@ fn earthbend_twice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// "Each opponent loses X life and you gain X life, where X is the number of creatures you control with +1/+1 counters on them"
 /// (CR 119.3, 608.2h): counted as the ability resolves, in the layers; the opponents lose it together.
 fn drain_for_creatures_with_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let x = g
-        .permanents_of(item.controller)
-        .into_iter()
-        .filter(|&id| g.chars(id).is(CardType::Creature) && g.obj(id).counters(CounterKind::PlusOne) > 0)
-        .count() as i32;
+    let x = effects::creatures_you_control_with_plus_one_counters(g, item.controller).len() as i32;
     g.each_opponent_loses_life(item.controller, x);
     g.gain_life(item.controller, x);
     Ok(())

@@ -1,0 +1,52 @@
+# Chaos Harlequin exiles Grizzly Bears on turn 3 and is a 4/4 until end of turn. On turn 5 it is a 2/4 again, and the exiled
+# card may not be cast.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Chaos Harlequin
+Mountain
+Plains
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Chaos Harlequin.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Chaos Harlequin.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chaos Harlequin.Power = 4
+[T5 Bot1.Main1]
+! Bot1.Exile.Grizzly Bears.Cast
+
+[Expect]
+Bot1.Battlefield.Chaos Harlequin.Power = 2
+Exile = Grizzly Bears

@@ -1,0 +1,55 @@
+# Sinister Concoction's {B} can't be paid with white mana, and with an empty hand there is no card to discard (CR 118.3, 602.2b). On turn 3 Bot1
+# has black mana and no hand, and is refused. On turn 5 it has a card, but its Swamp was tapped in the upkeep and its Moxen make only white mana, so
+# it is refused again. On turn 7 it has both, and Memnite is destroyed.
+
+[Bot1 Deck]
+Swamp
+Sinister Concoction
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sinister Concoction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Sinister Concoction.Activate(Bot2.Battlefield.Memnite; Cost: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 1
+! Bot1.Battlefield.Sinister Concoction.Activate(Bot2.Battlefield.Memnite; Cost: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sinister Concoction.Activate(Bot2.Battlefield.Memnite)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Life = 19
+Bot1.Hand = Plains
+Bot2.Battlefield = Ornithopter

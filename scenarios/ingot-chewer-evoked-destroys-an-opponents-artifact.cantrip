@@ -1,0 +1,52 @@
+# Ingot Chewer evoked for {R} with exactly one mana (CR 702.74a). The enters trigger refuses Bot2's Island and Llanowar
+# Elves, which are no artifacts, and destroys Bot2's Mox Emerald, though Bot1 has a Mox too. The sacrifice trigger then
+# resolves.
+
+[Bot1 Deck]
+Ingot Chewer
+Mox Ruby
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ingot Chewer.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(sacrifice; destroy)
+! Bot1.Target(Bot2.Battlefield.Island)
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ingot Chewer.Power = 3
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Mox Emerald
+Bot2.Battlefield = Island; Llanowar Elves
+Bot1.Graveyard = Ingot Chewer
+Bot1.Battlefield = Mox Ruby
+Stack.Count = 0

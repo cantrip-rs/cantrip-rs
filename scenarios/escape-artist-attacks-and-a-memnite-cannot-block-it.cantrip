@@ -1,0 +1,41 @@
+# Escape Artist (1/1, can't be blocked) is cast on turn 1 with Mox Pearl and Mox Sapphire. On turn 3 it attacks Bot2, and Bot2's Memnite
+# cannot block it: the printed "can't be blocked" makes the block refused (CR 509.1b). Bot2 goes from 20 to 19.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Escape Artist
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Escape Artist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Escape Artist > Bot2)
+! Bot2.Block(Memnite > Escape Artist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Escape Artist.Power = 1

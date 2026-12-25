@@ -1,0 +1,51 @@
+# Howling Golem stays home (CR 508.1): its trigger is about the Golem attacking or blocking only. Bot1 casts the Golem on turn 1 with
+# three Moxen, then Savannah Lions with Mox Pearl on turn 3, and on turn 5 attacks with the Lions alone. No trigger goes on the
+# stack (`? Stack.Count = 0`) and no player draws: Bot2 and Bot1 libraries are unchanged by combat.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Howling Golem
+Savannah Lions
+Plains x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Howling Golem.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Library.Count = 15
+? Bot2.Library.Count = 11
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Howling Golem; Savannah Lions
+Bot2.Life = 18
+Bot1.Library.Count = 15
+Bot2.Library.Count = 11

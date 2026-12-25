@@ -9,7 +9,7 @@ use cantrip_oracle as oracle;
 /// payment to replace: it can't be paid at all (`pay::bans::can_pay_life`), so no one asks.
 fn you_pay_life_with_that_many_cards_in_your_library(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     let Proposal::LifeChange(l) = proposal else { return false };
-    l.paid && l.player == asker.controller && l.amount < 0 && q.state().zone(Zone::library(l.player)).len() as i64 >= -i64::from(l.amount)
+    l.paid > 0 && l.player == asker.controller && l.amount < 0 && q.state().zone(Zone::library(l.player)).len() as i64 >= -i64::from(l.amount)
 }
 
 /// "... instead": nothing of the life is paid; the cards are exiled in its place (`exile_that_many_from_the_top`). It is not

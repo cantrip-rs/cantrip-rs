@@ -1,0 +1,43 @@
+# Bringer of the Black Dawn: Bot1 pays 2 life at its upkeep and searches for an Island; the library is shuffled and the Island is put
+# on top, so it is turn 3's draw. The Life total drops by exactly 2 (CR 118.12, 701.23, 701.20).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Bringer of the Black Dawn
+Plains
+Plains
+Island
+Plains x8
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bringer of the Black Dawn.Cast(Ability: {W}{U}{B}{R}{G})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Island)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand = Plains; Island
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)

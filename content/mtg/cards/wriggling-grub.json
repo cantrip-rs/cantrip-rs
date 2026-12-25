@@ -1,0 +1,8 @@
+{
+  "name": "Wriggling Grub",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Worm",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, create two 1/1 black and green Worm creature tokens."
+}

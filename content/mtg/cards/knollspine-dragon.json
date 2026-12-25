@@ -1,0 +1,11 @@
+{
+  "name": "Knollspine Dragon",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, you may discard your hand and draw cards equal to the damage dealt to target opponent this turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

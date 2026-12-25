@@ -1,0 +1,48 @@
+# "{T}: Target creature gets +X/+X until end of turn, where X is this creature's power": Auriok (power 1) pumps Bot1's own Grizzly Bears
+# (2/2) to 3/3, not 4/4 (its own power is the X, not the target's). Auriok is tapped, so a second activation is refused (the {T} cost), and
+# the pump is over on Bot2's turn (CR 611.2a).
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Forest
+Auriok Bladewarden
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Auriok Bladewarden.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Auriok Bladewarden.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Auriok Bladewarden.Tapped = true
+! Bot1.Battlefield.Auriok Bladewarden.Activate(Bot1.Battlefield.Grizzly Bears; Cost: short)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Plains; Forest; Auriok Bladewarden; Grizzly Bears
+Bot1.Battlefield.Auriok Bladewarden.Tapped = true

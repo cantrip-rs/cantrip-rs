@@ -1,0 +1,68 @@
+# Vindictive Flamestoker with three oil counters costs {3}{R} (CR 601.2f, 602.2b). On turn 4 the Mountain is still tapped from turn 3,
+# so the only mana Bot1 has is Forest, Mox Sapphire, Mox Pearl and Mox Jet: four mana with no red. The activation is refused.
+# On turn 5 Mountain untaps and Forest, Sapphire, Pearl and Mountain pay exactly four: the Flamestoker discards the two Islands
+# in hand, draws four, and is sacrificed (hand 4, graveyard 3).
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Vindictive Flamestoker
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vindictive Flamestoker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Vindictive Flamestoker.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Vindictive Flamestoker.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Hand.Count = 4

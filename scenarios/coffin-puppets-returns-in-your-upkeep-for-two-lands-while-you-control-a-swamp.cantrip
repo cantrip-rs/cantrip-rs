@@ -1,0 +1,52 @@
+# Coffin Puppets is cast on T9 with five lands (two Swamps for BB). Bot2's Lightning Bolt kills it on T10. In Bot1's T11 upkeep, with a
+# Swamp still on the battlefield, the sacrifice-two-lands ability returns it to the battlefield.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Coffin Puppets
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Coffin Puppets.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T10 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Coffin Puppets)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Coffin Puppets
+[T11 Bot1.Upkeep]
+Bot1.Graveyard.Coffin Puppets.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? LeftBattlefield.Count = 3
+
+[Expect]
+Bot1.Battlefield.Coffin Puppets.Tapped = false

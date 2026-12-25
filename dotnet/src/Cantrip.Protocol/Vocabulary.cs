@@ -448,7 +448,7 @@ public enum ManaSpendFilterView
     ManaValueOrXSpells = 14,
     /// <summary>Only to cast a spell from exile: "spend this mana only to cast spells from exile".</summary>
     SpellsFromExile = 15,
-    /// <summary>On anything but a spell cast from the hand: "this mana can't be spent to cast spells from your hand".</summary>
+    /// <summary>On anything but a spell cast from the payer's own hand: "this mana can't be spent to cast spells from your hand".</summary>
     NotSpellsFromHand = 16,
     /// <summary>Only to activate abilities of creature sources.</summary>
     CreatureAbilities = 17,
@@ -527,6 +527,11 @@ public enum ManaSpendFilterView
     /// or to gain a Class level" (Sorcerer Class).
     /// </summary>
     InstantOrSorcerySpellsOrGainingClassLevels = 45,
+    /// <summary>
+    /// Only to cast a spell from anywhere other than the payer's own hand: "spend this mana only to cast a spell from anywhere
+    /// other than your hand" (Mm'menon, the Right Hand) - unlike <see cref="NotSpellsFromHand"/>, never on an ability.
+    /// </summary>
+    SpellsNotFromHand = 46,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

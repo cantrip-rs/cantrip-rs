@@ -1,0 +1,65 @@
+# Crypt Angel (3/3 flying, protection from white) attacks on turn 5. Bot2 has Mesa Pegasus (a white flier) and Grizzly Bears (green, no flying).
+# Protection from white refuses the Pegasus block; flying refuses the Bears block. Bot2 takes 3 (20 to 17).
+# Bot2 casts Mesa Pegasus on turn 2 with Black Lotus (WWW), and Grizzly Bears on turn 4 with Forest and Plains.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Crypt Angel
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mesa Pegasus
+Grizzly Bears
+Plains
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mesa Pegasus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Crypt Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Crypt Angel > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Mesa Pegasus > Crypt Angel)
+! Bot2.Block(Grizzly Bears > Crypt Angel)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Grizzly Bears.Power = 2

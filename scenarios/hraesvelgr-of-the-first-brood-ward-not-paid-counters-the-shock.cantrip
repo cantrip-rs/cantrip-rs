@@ -1,0 +1,46 @@
+# Ward {2}: Bot2 has {R}{R} left and does not pay as Shock targets Hraesvelgr, so the Shock is countered and Hraesvelgr is unhurt.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Hraesvelgr of the First Brood
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Hraesvelgr of the First Brood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Hraesvelgr of the First Brood)
+Bot2.Decline
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Shock; Black Lotus
+Bot1.Battlefield.Hraesvelgr of the First Brood.Damage = 0

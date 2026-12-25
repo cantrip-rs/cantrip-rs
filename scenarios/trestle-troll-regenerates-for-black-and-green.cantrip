@@ -1,0 +1,49 @@
+# Trestle Troll: "{1}{B}{G}: Regenerate this creature." (CR 701.19a). Mox Jet, Mox Emerald and Mox Pearl cast the 1/4 on turn 1. On turn 4 Bot2 deals 5 damage with
+# Shock then Lightning Bolt (4 toughness). Bot1 holds priority with Bolt on the stack and pays {1}{B}{G} from the untapped Moxen: the Troll survives tapped, damage removed.
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Trestle Troll
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trestle Troll.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Trestle Troll)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Trestle Troll)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Trestle Troll.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Trestle Troll.Tapped = true
+Bot1.Battlefield.Trestle Troll.Damage = 0
+Bot1.Graveyard.Count = 0

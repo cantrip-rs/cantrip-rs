@@ -1,0 +1,8 @@
+{
+  "name": "Transplant Theorist",
+  "manaCost": "{3}{U}",
+  "type": "Artifact Creature — Phyrexian Artificer",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever this creature or another artifact you control enters, you may draw a card. If you do, discard a card.\n{2}: Put target card from your graveyard on the bottom of your library."
+}

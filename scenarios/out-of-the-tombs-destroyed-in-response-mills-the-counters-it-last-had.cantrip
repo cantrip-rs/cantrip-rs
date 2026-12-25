@@ -1,0 +1,42 @@
+# Bot2 destroys Out of the Tombs with its turn-5 trigger on the stack. No counters can be put on it, and Bot1 mills two cards, the
+# number of eon counters it had as it left (CR 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Out of the Tombs
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Disenchant
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Out of the Tombs.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Out of the Tombs)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 4
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard.Count = 6

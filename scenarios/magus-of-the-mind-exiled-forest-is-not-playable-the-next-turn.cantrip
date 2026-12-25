@@ -1,0 +1,36 @@
+# Magus of the Mind exiles a Forest on turn 5 and Bot1 leaves it there. "Until end of turn" is over on turn 7, so it is
+# refused though Bot1 has played no land.
+
+[Bot1 Deck]
+Island
+Island
+Black Lotus
+Black Lotus
+Magus of the Mind
+Mox Ruby
+Mountain
+Forest x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Magus of the Mind.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Magus of the Mind.Activate
+[T7 Bot1.Main1]
+! Bot1.Exile.Forest.Play
+
+[Expect]
+Exile = Forest

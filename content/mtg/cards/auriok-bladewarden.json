@@ -1,0 +1,8 @@
+{
+  "name": "Auriok Bladewarden",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Target creature gets +X/+X until end of turn, where X is this creature's power."
+}

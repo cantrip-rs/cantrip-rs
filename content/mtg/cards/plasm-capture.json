@@ -1,0 +1,6 @@
+{
+  "name": "Plasm Capture",
+  "manaCost": "{G}{G}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. At the beginning of your next first main phase, add X mana in any combination of colors, where X is that spell's mana value."
+}

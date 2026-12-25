@@ -1,0 +1,47 @@
+# Cataclysmic Gearhulk: "each player chooses from among the nonland permanents they control an artifact, a creature, ..., then
+# sacrifices the rest" (CR 101.4, 701.21a). Bot2 has two Memnites (artifact creatures) and a Forest, and chooses one Memnite as the
+# artifact and the other as the creature, so both stay. The Forest is a land: neither chosen nor sacrificed.
+
+[Bot1 Deck]
+Plains
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Cataclysmic Gearhulk
+Island x12
+
+[Bot2 Deck]
+Forest
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Cataclysmic Gearhulk.Cast
+Bot1.Choose(Gleemox#1)
+Bot2.Choose(Memnite#1)
+Bot2.Choose(Memnite#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Plains; Gleemox; Cataclysmic Gearhulk
+Bot1.Graveyard = Gleemox; Gleemox; Gleemox
+Bot2.Battlefield = Forest; Memnite; Memnite

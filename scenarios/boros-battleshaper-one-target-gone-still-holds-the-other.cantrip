@@ -1,0 +1,44 @@
+# CR 608.2b: with the trigger on the stack, Lightning Bolt destroys Memnite, its first target. The ability still resolves for the
+# second: Ornithopter can't block Boros Battleshaper, Phyrexian Walker may, and nothing has to.
+
+[Bot1 Deck]
+Mountain
+Black Lotus x2
+Boros Battleshaper
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boros Battleshaper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Target(Memnite)
+Bot1.Target(Ornithopter)
+? Stack.Count = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Attack(Boros Battleshaper > Bot2)
+? Turn = 3
+! Bot2.Block(Ornithopter > Boros Battleshaper)
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Life = 15

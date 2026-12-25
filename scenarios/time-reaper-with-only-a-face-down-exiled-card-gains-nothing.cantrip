@@ -1,0 +1,53 @@
+# Bot2's one card in exile is Saw It Coming, foretold and face down (CR 406.3), and Bot1's own face-up Ornithopter is not Bot2's: Time Reaper's
+# ability has no target and leaves the stack (CR 603.3d). Bot1 gains nothing. Memnite can't block it: it has flying.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Swords to Plowshares
+Black Lotus
+Mox Jet
+Mox Ruby
+Time Reaper
+Swamp x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Saw It Coming
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Saw It Coming.Foretell
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Time Reaper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Time Reaper > Bot2)
+! Bot2.Block(Memnite > Time Reaper)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Exile.Count = 2

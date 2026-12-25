@@ -1,0 +1,50 @@
+# With no creature card in Bot1's graveyard there is no target to choose, and "up to one" lets the ability go on the stack without one (CR
+# 601.2c, 603.3d): Bot2 sacrifices Memnite. A gain of life on Bot2's turn 4 does nothing then, as it is not Bot1's end step.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Witch of the Moors
+Zuran Orb
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Witch of the Moors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Swamp)
+Bot1.Hand.Swamp.Play
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Swamp)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.End]
+? Bot1.Life = 24
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot2.Battlefield = Ornithopter

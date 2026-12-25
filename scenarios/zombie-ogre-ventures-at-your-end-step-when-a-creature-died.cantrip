@@ -1,0 +1,45 @@
+# Zombie Ogre: Bot1's own Memnite dies to a Shock on turn 1, so at Bot1's end step it ventures. In Bot2's turn 2 Bot2's
+# Memnite dies too, but that is not Bot1's end step, and on turn 3 no creature died.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Zombie Ogre
+Mox Ruby
+Shock
+Memnite
+Island x30
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Shock
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Ogre.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Dungeon = (absent)
+Bot1.Modes(Tomb of Annihilation)
+[T2 Bot2.Main1]
+? Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+? Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot1.Life = 19

@@ -1,0 +1,49 @@
+# Usher of the Fallen (2/1, {W}; Boast {1}{W}: create a 1/1 white Human Warrior token). Turn 1: Mox Pearl pays for Usher. On turn 3
+# Bot1 pools both Pearls and tries the boast before the attack: refused (not attacked). After the attack Plains and Plains pay the cost:
+# a Human Warrior token appears (1/1 white) and Bot2 takes Usher's 2 (20 to 18) (CR 602.2, 111.1, 111.4).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Usher of the Fallen
+Usher of the Fallen
+Usher of the Fallen
+Plains
+Plains
+Usher of the Fallen
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Usher of the Fallen.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Battlefield.Usher of the Fallen#1.Activate
+Bot1.Attack(Usher of the Fallen#1 > Bot2)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Usher of the Fallen#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Warrior Token.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Human Warrior Token.Power = 1

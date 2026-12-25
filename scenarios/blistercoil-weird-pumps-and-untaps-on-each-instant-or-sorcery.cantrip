@@ -1,0 +1,59 @@
+# Blistercoil Weird {U/R}: "Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. Untap it."
+# Bot1 casts the 1/1 with Island on turn 1 and attacks with it on turn 3, so it is tapped. In its second main phase Lightning Bolt
+# (cast with Mox Ruby) makes it 2/2 and untaps it, so it is untapped when the Bolt resolves (before the Bolt, which deals 3 to Bot2).
+# Shock (second Mox Ruby) then makes it 3/3. The pumps wear off at end of turn: a 1/1 again on turn 5.
+
+[Bot1 Deck]
+Island
+Blistercoil Weird
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Shock
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blistercoil Weird.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Blistercoil Weird > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Blistercoil Weird.Tapped = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blistercoil Weird.Tapped = false
+? Bot1.Battlefield.Blistercoil Weird.Power = 2
+? Bot1.Battlefield.Blistercoil Weird.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blistercoil Weird.Power = 3
+? Bot1.Battlefield.Blistercoil Weird.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Blistercoil Weird.Power = 1
+? Bot1.Battlefield.Blistercoil Weird.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blistercoil Weird.Power = 1
+Bot1.Battlefield.Blistercoil Weird.Toughness = 1
+Bot2.Life = 14

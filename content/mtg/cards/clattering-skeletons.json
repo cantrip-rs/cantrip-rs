@@ -1,0 +1,8 @@
+{
+  "name": "Clattering Skeletons",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Skeleton",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature dies, venture into the dungeon. (Enter the first room or advance to the next room.)"
+}

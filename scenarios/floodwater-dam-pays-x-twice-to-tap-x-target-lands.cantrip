@@ -1,0 +1,54 @@
+# Floodwater Dam: "{X}{X}{1}, {T}: Tap X target lands" (CR 107.3a, 601.2c). On turn 7 Bot2 has three Islands and a Memnite. X = 2 costs
+# exactly the five mana Bot1 has made; a single land is refused, and so are Memnite and Mox Pearl, and of the three Islands the two chosen are
+# tapped.
+[Bot1 Deck]
+Floodwater Dam
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Floodwater Dam.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Floodwater Dam.Activate(X: 2)
+! Bot1.Target(Bot2.Battlefield.Island#1)
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Island#1; Bot2.Battlefield.Island#2)
+? Bot1.Mana =
+? Bot1.Battlefield.Floodwater Dam.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Island#1.Tapped = true
+Bot2.Battlefield.Island#2.Tapped = true
+Bot2.Battlefield.Island#3.Tapped = false

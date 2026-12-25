@@ -1,0 +1,63 @@
+# Sculpted Sunburst (CR 608.2c): Bot1 (the caster) chooses its Grizzly Bears (power 2). Bot2 then chooses a creature it controls with
+# power 2 or less: Llanowar Elves (power 1) and Savannah Lions (power 2) both qualify, so Bot2 picks the Lions; a non-creature is refused.
+# The Elves are chosen by no one and are exiled; the Bears and the Lions stay. Mana: Forest, Mox Emerald, Mox Pearl, Mox Jet, Plains
+# (WW from Plains and Pearl, three generic from the rest).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Grizzly Bears
+Sculpted Sunburst
+Plains
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Savannah Lions
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sculpted Sunburst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+! Bot2.Choose(Mox Pearl)
+Bot2.Choose(Savannah Lions)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Exile = Llanowar Elves
+Bot2.Battlefield = Forest; Mox Pearl; Savannah Lions
+Bot1.Graveyard = Sculpted Sunburst
+Stack.Count = 0

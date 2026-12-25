@@ -1,0 +1,27 @@
+# Putrid Cyclops with no cards in its controller's library: nobody is asked to scry, no card is revealed and the Cyclops
+# stays 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Putrid Cyclops
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Putrid Cyclops.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Putrid Cyclops.Power = 3
+Bot1.Battlefield.Putrid Cyclops.Toughness = 3
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 0

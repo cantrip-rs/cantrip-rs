@@ -1,0 +1,11 @@
+{
+  "name": "Conclave Cavalier",
+  "manaCost": "{G}{G}{W}{W}",
+  "type": "Creature — Centaur Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Vigilance\nWhen this creature dies, create two 2/2 green and white Elf Knight creature tokens with vigilance.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

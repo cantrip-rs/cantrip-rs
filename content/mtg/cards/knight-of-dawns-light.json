@@ -1,0 +1,11 @@
+{
+  "name": "Knight of Dawn's Light",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "First strike\nIf you would gain life, you gain that much life plus 1 instead.\n{1}{W}: This creature gets +1/+1 until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

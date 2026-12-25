@@ -1,0 +1,54 @@
+# Spawnwrithe has trample: Bot2's Memnite (1/1) blocks it on turn 7, so 1 of its 2 combat damage must be assigned to Memnite and the
+# other 1 is dealt to Bot2 (20 to 19). That damage to a player is combat damage, so the trigger makes a token copy of Spawnwrithe.
+
+[Bot1 Deck]
+Spawnwrithe
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Spawnwrithe.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Spawnwrithe > Bot2)
+Bot2.Block(Memnite > Spawnwrithe)
+[T7 Bot1.Blockers]
+Bot1.AssignDamage(Spawnwrithe > Memnite: 1; Spawnwrithe > Bot2: 1)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Spawnwrithe; Spawnwrithe

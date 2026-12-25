@@ -1,0 +1,48 @@
+# "Defending player can't cast spells this turn", in a game of three: the Swarm attacks Bot2, so Bot2's Shock is refused, while Bot3 and
+# Bot1 cast theirs in the same turn.
+
+[Bot1 Deck]
+Xantid Swarm
+Black Lotus
+Shock
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Bot3 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Xantid Swarm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Xantid Swarm > Bot2)
+[T4 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Shock.Cast(Bot1)
+[T4 Bot1.End]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot2.Hand.Count = 7
+Bot3.Graveyard = Shock

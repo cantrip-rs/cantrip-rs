@@ -1,0 +1,61 @@
+# Sephiroth attacks on turn 5 and Bot1 declines the "may", so no cell counter goes on Memnite: Memnite is not modified and stays 1/1,
+# and Phyrexian Walker stays 0/3. Sephiroth still deals 7 (Bot2 to 13): the rest of the trigger does not depend on the counter.
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Sol Ring
+Sephiroth, Fallen Hero
+Memnite
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Sephiroth, Fallen Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sephiroth, Fallen Hero > Bot2)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Counters.Cell = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Counters.Cell = (absent)
+Bot1.Battlefield.Phyrexian Walker.Power = 0

@@ -1,0 +1,31 @@
+# Disfigure makes Nested Shambler -1/-1. A number of tokens can't be negative: X is 0 (CR 107.1b), and no Squirrel is made.
+
+[Bot1 Deck]
+Mox Jet
+Nested Shambler
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Disfigure
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nested Shambler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Nested Shambler)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Nested Shambler
+Bot1.Battlefield = Mox Jet

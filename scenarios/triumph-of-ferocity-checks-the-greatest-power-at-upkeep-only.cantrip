@@ -1,0 +1,55 @@
+# Triumph of Ferocity draws at the beginning of YOUR UPKEEP, and only then. On turn 3 at upkeep Bot2's Savannah Lions (2) is greater than Bot1's
+# Llanowar Elves (1): no draw. Bot1 draws Disfigure in the draw step, kills the Lions in its main phase, and so controls the greatest power at its
+# end step. An end-step trigger would draw there; the upkeep trigger draws nothing. Hand: 2 (Island, Island).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Triumph of Ferocity
+Swamp
+Island
+Island
+Disfigure
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Triumph of Ferocity.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Disfigure.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot2.Graveyard.Count = 1

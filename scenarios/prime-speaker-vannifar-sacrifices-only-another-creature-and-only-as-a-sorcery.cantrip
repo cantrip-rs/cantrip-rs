@@ -1,0 +1,55 @@
+# Prime Speaker Vannifar: "{T}, Sacrifice another creature: ... Activate only as a sorcery." On Bot2's turn 4 it is refused though Llanowar
+# Elves could be sacrificed. On turn 5 Vannifar itself is refused as the sacrifice and the Elves (mana value 1) are accepted: exactly mana
+# value 2 is looked for, so another Llanowar Elves (1) and Mind Stone (2, but no creature) are refused and Grizzly Bears enters untapped.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Prime Speaker Vannifar
+Forest
+Llanowar Elves
+Ornithopter
+Island x8
+Llanowar Elves
+Mind Stone
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Prime Speaker Vannifar)
+Bot2.Choose()
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Prime Speaker Vannifar.Activate(Ability: Search your library)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Prime Speaker Vannifar.Activate(Ability: Search your library)
+! Bot1.Choose(Prime Speaker Vannifar)
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Llanowar Elves)
+! Bot1.Search(Mind Stone)
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Bot1.Graveyard = Llanowar Elves; Show and Tell; Black Lotus
+Bot1.Battlefield = Forest; Grizzly Bears; Ornithopter; Prime Speaker Vannifar
+Bot1.Battlefield.Grizzly Bears.Tapped = false

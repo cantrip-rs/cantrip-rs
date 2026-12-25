@@ -1,0 +1,54 @@
+# Rod of Absorption: "You MAY cast any number of spells" (CR 601.3): with X = 2 Bot1 casts neither the Lightning Bolt nor the Shock exiled with
+# the Rod. Both stay in exile, the Rod is sacrificed, and Bot2 has taken only the 3 + 2 of the casts from hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Rod of Absorption
+Lightning Bolt
+Shock
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rod of Absorption.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack = Rod of Absorption; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+? Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Rod of Absorption.Activate(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Exile = Lightning Bolt; Shock
+Bot1.Graveyard = Rod of Absorption

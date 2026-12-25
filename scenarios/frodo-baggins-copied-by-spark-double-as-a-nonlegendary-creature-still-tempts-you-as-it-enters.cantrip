@@ -1,0 +1,48 @@
+# Spark Double enters as a copy of Frodo Baggins that isn't legendary. "Whenever Frodo Baggins or another legendary creature
+# you control enters" asks nothing of Frodo himself (CR 603.6a): the copy's own ability triggers, once, and the first Frodo's
+# doesn't, for the copy is not a legendary creature. The Ring tempts Bot1 a second time.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Frodo Baggins
+Spark Double
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Frodo Baggins.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Frodo Baggins)
+? Bot1.RingTempted = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Spark Double.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Choose(Frodo Baggins#1)
+
+[Expect]
+Stack.Count = 0
+Bot1.RingTempted = 2

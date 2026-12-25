@@ -1,0 +1,70 @@
+# Strax, Sontaran Nurse: the die shows 1, Bot1 itself. The target is another creature Bot1 controls: Strax is refused,
+# Memnite dies. Bot2's Ornithopter is refused too.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Strax, Sontaran Nurse
+Memnite
+Mox Jet
+Phyrexian Walker
+Forest x12
+
+[Bot2 Deck]
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Strax, Sontaran Nurse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Strax, Sontaran Nurse.Activate
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Strax, Sontaran Nurse)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Strax, Sontaran Nurse.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Phyrexian Walker.Damage = 0
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Graveyard = Memnite; Mox Ruby; Black Lotus

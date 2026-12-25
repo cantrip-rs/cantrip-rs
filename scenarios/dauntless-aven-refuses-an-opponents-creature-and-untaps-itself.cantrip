@@ -1,0 +1,45 @@
+# Dauntless Aven attacks alone: its trigger refuses the opponent's Elvish Mystic ("you control") and untaps Aven itself (CR 115.1, 701.26b).
+[Bot1 Deck]
+Dauntless Aven
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Ornithopter
+Plains
+Plains x20
+[Bot2 Deck]
+Elvish Mystic
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Dauntless Aven.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dauntless Aven > Bot2)
+! Bot1.Target(Elvish Mystic)
+Bot1.Target(Dauntless Aven)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dauntless Aven.Tapped = false

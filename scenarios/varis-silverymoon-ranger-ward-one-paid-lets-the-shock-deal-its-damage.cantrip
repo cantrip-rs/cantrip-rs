@@ -1,0 +1,35 @@
+# Varis, Silverymoon Ranger, ward {1} (CR 702.21a): Bot2 has exactly one more mana after casting Shock and pays it, so
+# Shock resolves and deals Varis 2 damage.
+
+[Bot1 Deck]
+Black Lotus
+Varis, Silverymoon Ranger
+Island x30
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Shock
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Varis, Silverymoon Ranger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Varis, Silverymoon Ranger)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Shock
+Bot2.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Battlefield.Varis, Silverymoon Ranger.Damage = 2

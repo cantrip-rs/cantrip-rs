@@ -1,0 +1,60 @@
+# Legolas, Master Archer: Bot1's Lightning Bolt targets Legolas, so the first trigger puts a +1/+1 counter on him (2/5 with the Bolt's 3 damage).
+# The Bolt targets no creature you don't control, so the second trigger does not fire: it asks for no target and the Memnite is untouched.
+# On turn 4 the Ornithopter (0/2, flying) attacks and Bot1 blocks it with Legolas: that block is legal only because Legolas has reach,
+# and Legolas's 2 combat damage (his power after the counter) kills the Ornithopter.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Legolas, Master Archer
+Lightning Bolt
+Lightning Bolt
+Forest
+Forest x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Legolas, Master Archer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Legolas, Master Archer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+? Bot1.Battlefield.Legolas, Master Archer.Damage = 3
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Legolas, Master Archer > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Legolas, Master Archer.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Memnite.Damage = 0

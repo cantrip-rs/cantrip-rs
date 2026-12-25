@@ -1,0 +1,53 @@
+# Bloodwater Entity (2/2 flying) is cast on turn 3 with Black Lotus (U) and Mountain (R); no instant or sorcery is in the graveyard,
+# so its enters trigger has no target. It attacks on turn 5 and Bot2's Grizzly Bears cannot block a flier: Bot2 takes 2 (20 to 18).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Bloodwater Entity
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bloodwater Entity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Bloodwater Entity > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Bloodwater Entity)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

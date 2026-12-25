@@ -1,0 +1,57 @@
+# Vigilant Martyr's ability costs {W}{W}, {T}, and sacrifice (CR 602.1, 302.6): it has {T} in its cost, so it can't be activated while summoning sick.
+# Bot1 casts the Martyr on turn 3; on turn 4 Bot2 casts Naturalize at Pacifism (an enchantment), and the Martyr's ability is refused while the Martyr is
+# still summoning sick. Naturalize resolves, destroying Pacifism, and the Martyr stays on the battlefield.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Pacifism
+Vigilant Martyr
+Memnite
+Plains x14
+[Bot2 Deck]
+Forest
+Naturalize
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pacifism.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vigilant Martyr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Pacifism)
+! Bot1.Battlefield.Vigilant Martyr.Activate(Stack.Naturalize; Ability: {W}{W}, {T}, Sacrifice this creature; Cost: short)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Naturalize
+Bot1.Graveyard = Pacifism
+Bot1.Battlefield.Vigilant Martyr.Power = 1
+Bot1.Life = 20

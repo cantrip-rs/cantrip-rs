@@ -1,0 +1,11 @@
+{
+  "name": "Captain America, Steve Rogers",
+  "manaCost": "{3}{W}{W}",
+  "type": "Legendary Creature — Human Soldier Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nWhenever Captain America attacks, put a +1/+1 counter on another target creature you control. That creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "keywords": [
+    "Lifelink"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Duke Ulder Ravengard",
+  "manaCost": "{4}{R}{W}",
+  "type": "Legendary Creature — Human Noble Soldier",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "At the beginning of combat on your turn, another target creature you control gains haste and myriad until end of turn. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)"
+}

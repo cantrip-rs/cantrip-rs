@@ -1,0 +1,6 @@
+{
+  "name": "Song of the Worldsoul",
+  "manaCost": "{4}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast a spell, populate. (Create a token that's a copy of a creature token you control.)"
+}

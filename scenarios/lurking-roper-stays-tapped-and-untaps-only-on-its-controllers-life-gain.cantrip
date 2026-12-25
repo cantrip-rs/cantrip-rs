@@ -1,0 +1,69 @@
+# Lurking Roper {2}{G}: "This creature doesn't untap during your untap step. Whenever you gain life, untap this creature."
+# Bot1 casts it on turn 1 with three Moxen (Emerald, Pearl, Jet) and attacks on turn 3, so it is tapped. Its turn 5 untap step leaves
+# it tapped. On turn 4 Bot2 casts Lightning Helix at Bot1 (3 damage): Bot2 gains 3, not Bot1, so the Roper stays tapped. On turn 5
+# Bot1 casts Lightning Helix at Bot2 (Mox Ruby and Plains): Bot1 gains 3, and the Roper untaps when the trigger resolves.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Lurking Roper
+Mox Ruby
+Lightning Helix
+Plains
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Helix
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lurking Roper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Lurking Roper > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Lurking Roper.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Lurking Roper.Tapped = true
+? Bot2.Life = 19
+? Bot1.Life = 17
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Lurking Roper.Tapped = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lurking Roper.Tapped = false
+? Bot1.Life = 20
+? Bot2.Life = 16
+
+[Expect]
+Bot1.Battlefield.Lurking Roper.Tapped = false
+Bot1.Life = 20
+Bot2.Life = 16

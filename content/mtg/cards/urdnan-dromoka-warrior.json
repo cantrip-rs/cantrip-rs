@@ -1,0 +1,8 @@
+{
+  "name": "Urdnan, Dromoka Warrior",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When Urdnan enters, put a +1/+1 counter on target creature.\nWhenever you attack, target attacking creature with a +1/+1 counter on it gains first strike until end of turn. If that creature has two or more +1/+1 counters on it, it gains double strike until end of turn instead."
+}

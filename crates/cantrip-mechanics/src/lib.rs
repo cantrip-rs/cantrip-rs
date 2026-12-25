@@ -49,6 +49,7 @@ pub mod party;
 pub mod players;
 pub mod poison;
 pub mod snow;
+pub mod populate;
 pub mod history;
 pub mod library;
 pub mod impending;
@@ -170,6 +171,7 @@ pub mod prepare;
 pub mod prototype;
 pub mod prevention;
 pub mod absorb;
+pub mod processors;
 pub mod protection;
 pub mod prowl;
 pub mod rad;
@@ -202,6 +204,7 @@ pub mod sneak;
 pub mod solved;
 pub mod spectacle;
 pub mod surge;
+pub mod sweep;
 pub mod spent;
 pub mod suspend;
 pub mod teamwork;
@@ -402,7 +405,7 @@ pub fn each_discards_cards(g: &mut dyn Game, players: &[PlayerId], source: Objec
 /// and Teferi Akosa of Zhalfir print it with two cards, Thirst for Identity and Winternight Stories with three.
 pub fn draw_then_discard_two_unless_discarding(g: &mut dyn Game, item: &StackItem, count: u32, qualifies: fn(&Chars) -> bool) -> Result<(), Suspend> {
     g.draw(item.controller, count);
-    discard_two_unless_discarding(g, &[item.controller], item.object, qualifies)?;
+    discard_two_unless_discarding(g, item, &[item.controller], qualifies)?;
     Ok(())
 }
 
@@ -418,10 +421,11 @@ pub fn draw_then_discard_two_unless_discarding(g: &mut dyn Game, item: &StackIte
 /// Scholar, Thirst for Identity, Winternight Stories and Bandit's Talent print it.
 pub fn discard_two_unless_discarding(
     g: &mut dyn Game,
+    item: &StackItem,
     players: &[PlayerId],
-    source: ObjectId,
     qualifies: fn(&Chars) -> bool,
 ) -> Result<Vec<ObjectId>, Suspend> {
+    let source = item.object;
     let (mut chosen, mut paying) = (Vec::new(), Vec::new());
     players::each_in_turn(g, players, |g, player| {
         let hand = g.state().zone(Zone::hand(player)).to_vec();
@@ -430,7 +434,7 @@ pub fn discard_two_unless_discarding(
         // none, the one card is not there to discard and the two are. Its answer is not told either, for the same reason
         // (`players::unannounced`): the cards then chosen are, face down (CR 101.4a).
         if !hand.is_empty() {
-            let card = g.obj(source).card;
+            let card = item.ability.card;
             let one = players::unannounced(g, |g| choose::one_of(g, player, source, vec![Label::Card(card, 0), Label::Card(card, 1)]))? == 0;
             if one && !qualifying.is_empty() {
                 let one = choose::cards_from(g, player, source, Purpose::Discard, hand, qualifying, 1, false)?;
@@ -569,9 +573,32 @@ pub fn each_opponent_keeps_one_of_each_type(
     kinds: &[CardType],
     among: fn(&Chars) -> bool,
 ) -> Result<(), Suspend> {
-    let mut doomed = Vec::new();
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != controller).collect();
-    players::each_in_turn(g, &opponents, |g, who| {
+    keep_one_of_each_type(g, &opponents, source, kinds, among)
+}
+
+/// "Each player chooses [one permanent of each of `kinds`] from among the [`among`] permanents they control, then sacrifices
+/// the rest" (CR 701.21a, 101.4): `each_opponent_keeps_one_of_each_type` for every player. Cataclysmic Gearhulk prints it.
+pub fn each_player_keeps_one_of_each_type(
+    g: &mut dyn Game,
+    source: ObjectId,
+    kinds: &[CardType],
+    among: fn(&Chars) -> bool,
+) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    keep_one_of_each_type(g, &players, source, kinds, among)
+}
+
+/// The choices and the sacrifice of the two above, for `players` in the order given.
+fn keep_one_of_each_type(
+    g: &mut dyn Game,
+    players: &[PlayerId],
+    source: ObjectId,
+    kinds: &[CardType],
+    among: fn(&Chars) -> bool,
+) -> Result<(), Suspend> {
+    let mut doomed = Vec::new();
+    players::each_in_turn(g, players, |g, who| {
         let theirs: Vec<ObjectId> = g.permanents_of(who).into_iter().filter(|&id| among(&g.chars(id))).collect();
         let mut kept: Vec<ObjectId> = Vec::new();
         for &kind in kinds {
@@ -651,10 +678,24 @@ pub fn half_chosen_to_sacrifice(g: &mut dyn Game, player: PlayerId, source: Obje
     chosen_to_sacrifice(g, player, source, half as u32, counted)
 }
 
+/// "if this [permanent] is untapped" as an intervening condition (CR 603.4): the ability's source is untapped as the trigger
+/// is checked and again as it resolves, read from its last status if it has left (CR 608.2h). Genesis Chamber and Howling Mine
+/// print it.
+pub fn source_is_untapped(q: &dyn Query, asker: &Asker) -> bool {
+    !q.obj(asker.source).tapped
+}
+
 /// "An untapped creature you control" as the permanents a cost taps (CR 118.3): `TAP_AN_UNTAPPED_CREATURE` taps one, Group Project's
 /// flashback (`tap_untapped(3, ..)`) three. A creature that came under your control this turn counts (CR 302.6 limits only {T}).
 pub fn untapped_creature_you_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
     untapped_you_control::<{ card_types(&[CardType::Creature]) }>(q, asker, id)
+}
+
+/// "An untapped legendary creature you control" as the permanent a cost taps (CR 118.3, 205.4a): legendary is a supertype, read
+/// as the layers made it. One that came under its controller's control this turn counts: the cost is not that creature's {T}
+/// (CR 302.6). Relic of Legends and Dungeon Descent print it.
+pub fn untapped_legendary_creature_you_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    untapped_creature_you_control(q, asker, id) && q.chars(id).supertypes.legendary
 }
 
 /// "An untapped artifact you control" as the permanents a cost taps (CR 118.3): Urza, Lord High Artificer's mana ability taps
@@ -705,6 +746,12 @@ pub fn spell_mastery(q: &dyn Query, player: PlayerId) -> bool {
 /// Troopers and Klaw, Sonic Subjugator ask it against a limit.
 pub fn creature_cards_in_graveyard(q: &dyn Query, player: PlayerId) -> usize {
     q.graveyard_of(player).iter().filter(|&&card| q.chars(card).is(CardType::Creature)).count()
+}
+
+/// How many land cards are in `player`'s graveyard (CR 404.1, 205.2): cards only, never tokens, counted as it is asked. Cavalier of
+/// Flame and Ruination Rioter deal that much damage.
+pub fn land_cards_in_graveyard(q: &dyn Query, player: PlayerId) -> usize {
+    q.graveyard_of(player).iter().filter(|&&card| q.chars(card).is(CardType::Land)).count()
 }
 
 /// How many noncreature, nonland cards are in `player`'s graveyard (CR 404.1, 205.2): cards only, never tokens, counted as it is
@@ -867,6 +914,22 @@ pub fn each_in_turn(
     Ok(())
 }
 
+/// "Exile target [permanent], then return it to the battlefield tapped under its owner's control" (CR 608.2c, 110.5b): the first
+/// target, if it is still legal, leaves and comes back as a new object (CR 400.7), as `exile_and_return` does it but tapped. A merged
+/// permanent is exiled as each of its cards, and each returns (CR 731.3c). The Mighty Thor, Jane Foster and Eldrazi Confluence
+/// print it.
+pub fn exile_first_target_then_return_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = targets::object(g, item, 0) else { return Ok(()) };
+    let returning: Vec<(ObjectId, PlayerId, bool)> = g
+        .exile_all(&[permanent])
+        .into_iter()
+        .filter(|&card| !g.obj(card).token && g.obj(card).zone.is(ZoneKind::Exile))
+        .map(|card| (card, g.obj(card).owner, true))
+        .collect();
+    g.put_all_onto_battlefield_as(&returning)?;
+    Ok(())
+}
+
 /// "Exile [it], then return it to the battlefield transformed under [a player's] control" (CR 712.11a): Ajani,
 /// Nacatl Pariah, Fable of the Mirror-Breaker and The Legend of Roku print it. Nothing if the permanent has left the
 /// battlefield already, since the new object is not the one the ability means (CR 400.7).
@@ -901,6 +964,28 @@ pub fn exile_and_return_objects(g: &mut dyn Game, permanents: &[ObjectId]) -> Re
         .map(|card| (card, g.obj(card).owner))
         .collect();
     g.put_all_onto_battlefield(&returning)
+}
+
+/// "Exile target creature you control, then return it to the battlefield under its owner's control" (CR 701.13, 400.7), the target in
+/// slot 0: `exile_and_return` as an ability's whole effect. Nothing if it is no longer a legal target (CR 608.2b), and a token does
+/// not return (CR 111.7). Airbender Ascension, Distinguished Conjurer, Go Ninja Go and Pegasus Guardian print it.
+pub fn exile_and_return_target_0(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
+    exile_and_return(g, &[creature])
+}
+
+/// "Exile [this permanent], then return it to the battlefield under your control" (CR 701.13, 400.7, 110.2a): `exile_and_return`,
+/// the new object entering under `player`, whoever owns it. Nothing if the permanent has left the battlefield already (CR 400.7),
+/// and a token does not return (CR 111.7). Deadeye Navigator and Ruin Ghost print it.
+pub fn exile_and_return_under(g: &mut dyn Game, permanent: ObjectId, player: PlayerId) -> Result<(), Suspend> {
+    let returning: Vec<(ObjectId, PlayerId)> = g
+        .exile_all(&[permanent])
+        .into_iter()
+        .filter(|&card| !g.obj(card).token && g.obj(card).zone.is(ZoneKind::Exile))
+        .map(|card| (card, player))
+        .collect();
+    g.put_all_onto_battlefield(&returning)?;
+    Ok(())
 }
 
 /// Exiles the targeted card, if it is still a legal target.
@@ -1055,6 +1140,24 @@ pub fn exile_target_until_leaves_effect(g: &mut dyn Game, item: &StackItem) -> R
     Ok(())
 }
 
+const EXILE_UNTIL_LEAVES: Question = Question::new(
+    "ExileUntilLeaves",
+    "exile the target until {source} leaves the battlefield?",
+    "It returns to the battlefield then",
+    "Exile it",
+    "Don't",
+);
+
+/// "You may exile target ... until this leaves the battlefield" as a triggered ability's effect (CR 603.1, 610.3): the target is
+/// chosen as the ability goes on the stack, and whether to exile it as it resolves; a no exiles nothing. It is not exiled at all
+/// if the source already left (CR 610.3b). Angel of Sanctions and Suspension Field print it.
+pub fn may_exile_target_until_leaves_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if effects::ask_may(g, item.controller, item.object, Purpose::Ask(&EXILE_UNTIL_LEAVES))? {
+        exile_target_until_leaves(g, item, 0);
+    }
+    Ok(())
+}
+
 /// "Exile <target> until this enchantment leaves the battlefield. You gain 2 life." (CR 610.3), whatever the slot 0 target
 /// is: the life is gained whether or not a target was chosen (an "up to one" slot). A target that was chosen and is illegal as
 /// the ability resolves makes the whole ability not resolve, the life included (CR 608.2b, the rulings): the core never runs
@@ -1170,6 +1273,13 @@ pub fn creatures_you_control(q: &dyn Query, player: PlayerId) -> usize {
     q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Creature)).count()
 }
 
+/// "The number of other creatures [player] controls" (CR 109.1): every creature `player` controls except `except`, the
+/// ability's own source, whether or not it is still on the battlefield. Speakeasy Server and Goldnight Redeemer print
+/// "for each other creature you control".
+pub fn creatures_you_control_except(q: &dyn Query, player: PlayerId, except: ObjectId) -> usize {
+    q.permanents_of(player).into_iter().filter(|&id| id != except && q.chars(id).is(CardType::Creature)).count()
+}
+
 /// "The number of attacking creatures" (CR 508.1k, 611.2c): every creature attacking right now, whoever controls it, counted as
 /// the ability resolves. Marshal of the Lost and Raffine, Scheming Seer count it for their triggers, Jazal Goldmane for its pump.
 pub fn attacking_creatures(q: &dyn Query) -> usize {
@@ -1181,6 +1291,12 @@ pub fn attacking_creatures(q: &dyn Query) -> usize {
 /// and Desert's Due's Deserts are such counts.
 pub fn permanents_with_subtype_you_control(q: &dyn Query, player: PlayerId, subtype: Subtype) -> usize {
     q.permanents_of(player).into_iter().filter(|&id| q.chars(id).has_subtype(subtype)).count()
+}
+
+/// "The number of creatures with defender [player] controls" (CR 109.4, 702.3): every permanent they control that is a creature
+/// and has defender, both read through the layers. The count of Axebane Guardian, Blight Pile and Overgrown Battlement.
+pub fn creatures_with_defender_you_control(q: &dyn Query, player: PlayerId) -> usize {
+    q.permanents_of(player).into_iter().map(|id| q.chars(id)).filter(|c| c.is(CardType::Creature) && c.keywords.has(Keyword::Defender)).count()
 }
 
 /// "Mounts and Vehicles [player] controls" (CR 205.3, 109.4): every permanent of either subtype they control, read through the

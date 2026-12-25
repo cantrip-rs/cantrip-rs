@@ -1,0 +1,58 @@
+# Diplomatic Escort, "Counter target spell or ability that targets a creature" (CR 115.1, 701.6a): on turn 4 Prodigal Sorcerer's
+# ability targets Bot1, a player, and the Escort is refused for it; on turn 6 it targets Bot2's own Ornithopter, a creature
+# whoever controls it, and is countered. Bot1 discards an Island for it.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Diplomatic Escort
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Mox Ruby
+Prodigal Sorcerer
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Diplomatic Escort.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+! Bot1.Battlefield.Diplomatic Escort.Activate(Stack.Prodigal Sorcerer)
+[T6 Bot2.Main1]
+? Bot1.Life = 19
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Diplomatic Escort.Activate(Stack.Prodigal Sorcerer)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Island
+Bot1.Battlefield.Diplomatic Escort.Tapped = true
+Bot2.Battlefield.Prodigal Sorcerer.Tapped = true
+Bot2.Battlefield.Ornithopter.Damage = 0

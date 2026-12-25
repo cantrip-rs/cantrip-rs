@@ -1,0 +1,8 @@
+{
+  "name": "Vodalian Illusionist",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{U}{U}, {T}: Target creature phases out. (While it's phased out, it's treated as though it doesn't exist. It phases in before its controller untaps during their next untap step.)"
+}

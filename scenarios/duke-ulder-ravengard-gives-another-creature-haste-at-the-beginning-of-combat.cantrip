@@ -1,0 +1,65 @@
+# Duke Ulder Ravengard: "At the beginning of combat on your turn, another target creature you control gains haste and myriad until end
+# of turn." (CR 611.2a, 702.10). Turn 3: Bot1 casts a second Savannah Lions (cast in main phase, so summoning sick) and Duke Ulder, paid
+# with Black Lotus (three white), Mox Pearl, Mox Ruby and two Mountains. At the beginning of combat the trigger has two candidates (both
+# Lions) and Bot1 targets the new one, which gains haste (CR 702.10b) and so attacks alongside the first Lions. 2 + 2 = 4 damage:
+# Bot2 from 20 to 16. Two players means no opponent other than the defending player, so myriad makes no token.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Ruby
+Savannah Lions
+Savannah Lions
+Black Lotus
+Duke Ulder Ravengard
+Mountain
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Duke Ulder Ravengard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Target(Savannah Lions#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions#2.Toughness = 1
+? Bot1.Battlefield.Savannah Lions#2.Keywords = Haste
+[T3 Bot1.Attackers]
+Bot1.Attack(Savannah Lions#1 > Bot2; Savannah Lions#2 > Bot2)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Turn = 3
+Bot2.Life = 16

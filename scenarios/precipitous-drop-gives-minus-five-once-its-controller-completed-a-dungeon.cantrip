@@ -1,0 +1,49 @@
+# Precipitous Drop: Bot1 has completed a dungeon, so Bot2's Colossal Dreadmaw (6/6) is a 1/1: -5/-5 instead of -2/-2.
+# Bot1 ventures all the same.
+
+[Bot1 Deck]
+Black Lotus
+Radiant Solar x3
+Island
+Black Lotus
+Precipitous Drop
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Colossal Dreadmaw
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Modes(Oubliette)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DungeonsCompleted = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Colossal Dreadmaw.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Precipitous Drop.Cast(Bot2.Battlefield.Colossal Dreadmaw)
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Colossal Dreadmaw.Power = 1
+Bot2.Battlefield.Colossal Dreadmaw.Toughness = 1
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry

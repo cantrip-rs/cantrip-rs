@@ -1,0 +1,39 @@
+# A blocking Vorrac loses one counter at end of combat (CR 509.1, 603.7c); on its controller's next turn, not attacking or
+# blocking, its {T} ability adds one back and nothing is removed (CR 602.2, 122.1a).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Clockwork Vorrac
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clockwork Vorrac.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+Bot1.Block(Clockwork Vorrac > Phyrexian Walker)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Clockwork Vorrac.Counters.PlusOnePlusOne = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Clockwork Vorrac.Activate
+[T5 Bot1.Main2]
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Battlefield.Clockwork Vorrac.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Clockwork Vorrac.Power = 4

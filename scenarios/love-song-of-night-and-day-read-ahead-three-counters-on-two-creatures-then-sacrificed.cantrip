@@ -1,0 +1,65 @@
+# Love Song of Night and Day read ahead choosing chapter III (CR 702.155a-b): chapters I and II, skipped, do nothing. Chapter III: "Put a +1/+1
+# counter on each of up to two target creatures" (CR 122.1): Bot1's Border Guard (1/4 to 2/5) and Bot2's Llanowar Elves (1/1 to 2/2), both
+# targets chosen as the chapter goes on the stack. Then the Saga, with its last chapter done, is sacrificed.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Border Guard
+Love Song of Night and Day
+Island
+Island
+Island
+Plains
+Forest
+Island x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Border Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Love Song of Night and Day.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+Bot1.Target(Bot1.Battlefield.Border Guard; Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Border Guard.Power = 2
+Bot1.Battlefield.Border Guard.Toughness = 5
+Bot2.Battlefield.Llanowar Elves.Power = 2
+Bot2.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Graveyard = Love Song of Night and Day
+Bot2.Hand.Count = 6

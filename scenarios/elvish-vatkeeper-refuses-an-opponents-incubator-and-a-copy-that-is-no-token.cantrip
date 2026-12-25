@@ -1,0 +1,64 @@
+# Elvish Vatkeeper: "target Incubator token you control". Bot2's Incubator is refused, and so is Bot1's own Copy Artifact that is a copy of an
+# Incubator, since it is a card and not a token (CR 111.1). Bot1's Incubator token is taken, and ends with 4 counters.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Elvish Vatkeeper
+Copy Artifact
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Searing Barb
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elvish Vatkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Searing Barb.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Copy Artifact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Incubator Token)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Battlefield.Incubator Token#2.Types = Artifact; Enchantment
+! Bot1.Battlefield.Elvish Vatkeeper.Activate(Bot2.Battlefield.Incubator Token)
+! Bot1.Battlefield.Elvish Vatkeeper.Activate(Bot1.Battlefield.Incubator Token#2)
+Bot1.Battlefield.Elvish Vatkeeper.Activate(Bot1.Battlefield.Incubator Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Phyrexian Token.Power = 4
+Bot1.Battlefield.Incubator Token.Types = Artifact; Enchantment
+Bot2.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 1

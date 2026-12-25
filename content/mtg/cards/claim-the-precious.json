@@ -1,0 +1,6 @@
+{
+  "name": "Claim the Precious",
+  "manaCost": "{1}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature. The Ring tempts you."
+}

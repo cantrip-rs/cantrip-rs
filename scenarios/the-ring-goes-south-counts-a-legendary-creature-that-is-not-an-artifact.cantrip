@@ -1,0 +1,42 @@
+# Bot1 casts Memnite (an artifact creature) and Crookshank Kobolds (a creature that is not an artifact), both costing nothing, and four
+# Moxes, then The Ring Goes South on turn 1. The Ring tempts Bot1 and Bot1 chooses Crookshank Kobolds as Ring-bearer, so it becomes
+# legendary and X is 1: a legendary creature counts whether or not it is an artifact. Memnite is not legendary and adds nothing. The
+# opening hand is the first seven listed cards, so the library holds 20 cards before the reveal and 19 after.
+
+[Bot1 Deck]
+The Ring Goes South
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Memnite
+Crookshank Kobolds
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Crookshank Kobolds.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Ring Goes South.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Crookshank Kobolds)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Crookshank Kobolds.RingBearer = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Library.Count = 19

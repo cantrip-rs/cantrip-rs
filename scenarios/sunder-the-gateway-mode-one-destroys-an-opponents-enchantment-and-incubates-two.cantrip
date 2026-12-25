@@ -1,0 +1,44 @@
+# Sunder the Gateway's first mode (CR 701.8a, 701.53a): Bot2's Pacifism, an enchantment and not a token, is destroyed on turn 3, and Bot1
+# incubates 2. Pacifism was cast by Bot2 on turn 2, enchanting Bot1's Memnite, so the Memnite is free once it goes.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Sunder the Gateway
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sunder the Gateway.Cast
+Bot1.Modes(Destroy target nontoken)
+Bot1.Target(Pacifism)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Pacifism
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2

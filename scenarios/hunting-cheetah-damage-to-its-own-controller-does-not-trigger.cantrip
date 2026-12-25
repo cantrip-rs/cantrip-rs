@@ -1,0 +1,40 @@
+# "To an opponent": Gravitic Punch makes the Cheetah deal 2 damage to Bot1, its own controller, and nothing goes on the stack.
+
+[Bot1 Deck]
+Gleemox x7
+Hunting Cheetah
+Gravitic Punch
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Hunting Cheetah.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T5 Bot1.Main1]
+Bot1.Hand.Gravitic Punch.Cast
+Bot1.Target(Bot1)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Searches = 0

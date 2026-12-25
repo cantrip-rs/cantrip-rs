@@ -1,0 +1,8 @@
+{
+  "name": "Rootwater Alligator",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Crocodile",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Sacrifice a Forest: Regenerate this creature."
+}

@@ -1,0 +1,72 @@
+# Summoning Station: "Whenever an artifact is put into a graveyard from the battlefield". Bot2 sacrifices its Treasure
+# token, an artifact of
+# an opponent and a token, and the tapped Station untaps. Bot1 taps it again for a second Pincher; then Bot2's Shock
+# destroys a Pincher token,
+# a creature that is no artifact: nothing triggers, and the Station stays tapped. The spent Shock is an instant card, no
+# artifact, either.
+
+[Bot1 Deck]
+Black Lotus
+Summoning Station
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Prized Statue
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Summoning Station.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Summoning Station.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Prized Statue.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Summoning Station.Tapped = true
+Bot2.Battlefield.Treasure Token.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Summoning Station.Tapped = false
+Bot2.Pass
+Bot1.Battlefield.Summoning Station.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Pincher Token#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Summoning Station.Tapped = true
+Bot1.Battlefield.Pincher Token.Power = 2
+Bot1.Battlefield.Pincher Token#2 = (absent)
+Bot2.Graveyard = Shock

@@ -1,0 +1,48 @@
+# Woodcaller Automaton prototype {2}{G}{G}: turn 1 has Mountain, Mox Ruby, Mox Jet and no green, so it is refused; Mox Emerald adds one green
+# (still refused). Turn 3 a Forest adds the second green and the prototype cast is allowed. Its trigger animates the Forest as a 3/3.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Forest
+Woodcaller Automaton
+Island
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Woodcaller Automaton.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Woodcaller Automaton.Cast(Ability: Prototype; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Woodcaller Automaton.Cast(Ability: Prototype)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Woodcaller Automaton.Prototyped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Forest)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Forest.Power = 3
+Bot1.Battlefield.Forest.Toughness = 3

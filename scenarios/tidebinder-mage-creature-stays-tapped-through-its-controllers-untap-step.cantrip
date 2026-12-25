@@ -1,0 +1,36 @@
+# Tidebinder Mage: "doesn't untap during its controller's untap step for as long as you control this creature" (CR 502.3, 611.2b).
+# Elvish Mystic, tapped on turn 3, is still tapped at Bot2's turn 4 main phase, after the untap step, while Bot1 controls Tidebinder Mage.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Tidebinder Mage
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tidebinder Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic.Tapped = true

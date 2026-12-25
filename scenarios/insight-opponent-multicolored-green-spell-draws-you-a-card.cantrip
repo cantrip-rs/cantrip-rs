@@ -1,0 +1,49 @@
+# Insight's trigger reads "a green spell", so a multicolored spell that is green (Botanical Brawler, green and white) counts (CR 105.2b).
+# Bot2 plays a Forest on turn 2 and a Plains on turn 4, taps both for the {G}{W} Brawler; Bot1 draws one card for it (hand 4 -> 5; Bot1 also draws on its turn 3).
+
+[Bot1 Deck]
+Insight
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Botanical Brawler
+Forest
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Insight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Plains.Activate
+? Bot1.Hand.Count = 4
+Bot2.Hand.Botanical Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Hand.Count = 5

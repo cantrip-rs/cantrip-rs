@@ -1,0 +1,40 @@
+# Tempest Caller in a game of three: "tap all creatures target opponent controls" (CR 115.1, 701.26a). Bot1 may not choose itself;
+# it chooses Bot3, whose Ornithopter is tapped, and Bot2's stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Tempest Caller
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tempest Caller.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot3.Battlefield.Ornithopter.Tapped = true

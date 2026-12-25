@@ -1,0 +1,56 @@
+# Wall of Limbs: two life gains make two counters. Death Cultist is sacrificed on turn 3 (Mox Jet) and a second one on turn 5 (a Swamp): the Wall grows to 2/5,
+# Bot2 20 -> 18, Bot1 20 -> 22.
+
+[Bot1 Deck]
+Black Lotus
+Wall of Limbs
+Mox Jet
+Death Cultist
+Death Cultist
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wall of Limbs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Death Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Death Cultist.Activate(Ability: loses 1 life and you gain 1; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Death Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Death Cultist.Activate(Ability: loses 1 life and you gain 1; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield.Wall of Limbs.Power = 2
+Bot1.Battlefield.Wall of Limbs.Toughness = 5

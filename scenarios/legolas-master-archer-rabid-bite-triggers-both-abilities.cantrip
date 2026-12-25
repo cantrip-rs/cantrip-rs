@@ -1,0 +1,60 @@
+# Legolas, Master Archer: Rabid Bite targets Legolas (Bot1's creature) and the Memnite (a creature Bot1 doesn't control). Both of his triggers fire:
+# the first puts a +1/+1 counter on him, the second asks for a target for Legolas's damage, which is Bot1's choice (the Ornithopter).
+# The Bite's damage kills the Memnite. Bite's first slot has only Legolas to choose, so the engine picks it and asks for no target.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Legolas, Master Archer
+Rabid Bite
+Lightning Bolt
+Forest
+Forest x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Legolas, Master Archer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rabid Bite.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Legolas, Master Archer.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Memnite

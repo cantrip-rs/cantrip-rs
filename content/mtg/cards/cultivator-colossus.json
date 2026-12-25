@@ -1,0 +1,11 @@
+{
+  "name": "Cultivator Colossus",
+  "manaCost": "{4}{G}{G}{G}",
+  "type": "Creature — Plant Beast",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Trample\nCultivator Colossus's power and toughness are each equal to the number of lands you control.\nWhen this creature enters, you may put a land card from your hand onto the battlefield tapped. If you do, draw a card and repeat this process.",
+  "keywords": [
+    "Trample"
+  ]
+}

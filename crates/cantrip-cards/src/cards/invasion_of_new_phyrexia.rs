@@ -62,6 +62,8 @@ pub static BACK: CardDef = CardDef {
         "When you do, shuffle target nonland permanent an opponent controls with mana value X or less into its owner's library, where X is the number of creatures tapped this way.",
     )
     .targets(&[targets::NONLAND_PERMANENT_AN_OPPONENT_CONTROLS.together(select::total_mana_value_at_most(TargetSpec::COUNTED))])],
+    // What +1 asks with.
+    labels: &["Discard a creature card", "Discard two cards"],
     ..oracle::TEFERI_AKOSA_OF_ZHALFIR
 };
 
@@ -72,8 +74,6 @@ pub static CARD: CardDef = CardDef {
         "When this Siege enters, create X 2/2 white and blue Knight creature tokens with vigilance.",
     )],
     back: Some(&BACK),
-    // Teferi's +1 asks with these: a permanent's question reads the labels of its card, which is this face.
-    labels: &["Discard a creature card", "Discard two cards"],
     ..oracle::INVASION_OF_NEW_PHYREXIA
 };
 

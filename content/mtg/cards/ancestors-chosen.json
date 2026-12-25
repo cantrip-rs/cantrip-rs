@@ -1,0 +1,11 @@
+{
+  "name": "Ancestor's Chosen",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "First strike (This creature deals combat damage before creatures without first strike.)\nWhen this creature enters, you gain 1 life for each card in your graveyard.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

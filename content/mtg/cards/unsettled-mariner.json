@@ -1,0 +1,11 @@
+{
+  "name": "Unsettled Mariner",
+  "manaCost": "{W}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Changeling (This card is every creature type.)\nWhenever you or a permanent you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.",
+  "keywords": [
+    "Changeling"
+  ]
+}

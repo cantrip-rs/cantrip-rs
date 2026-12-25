@@ -1,0 +1,11 @@
+{
+  "name": "Hall Monitor",
+  "manaCost": "{R}",
+  "type": "Creature — Lizard Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\n{1}{R}, {T}: Target creature can't block this turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

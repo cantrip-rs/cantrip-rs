@@ -1,0 +1,75 @@
+# Treasury Thrull: "target artifact, creature, or enchantment card from your graveyard". Bot1's graveyard holds Black
+# Lotus, Lotus Petal and Lightning Bolt, Bot2's holds the Memnite the Bolt killed. As the Thrull attacks, the Bolt (an
+# instant) and Bot2's Memnite (another graveyard) are refused; of the two legal cards Bot1 targets Lotus Petal, which
+# returns to hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Treasury Thrull
+Mountain
+Lightning Bolt
+Lotus Petal
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Treasury Thrull.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Lightning Bolt; Lotus Petal; Black Lotus
+? Bot2.Graveyard = Memnite
+Bot1.Attack(Treasury Thrull > Bot2)
+! Bot1.Target(Graveyard.Lightning Bolt)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Graveyard.Lotus Petal)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Lotus Petal
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot2.Graveyard = Memnite
+Stack.Count = 0

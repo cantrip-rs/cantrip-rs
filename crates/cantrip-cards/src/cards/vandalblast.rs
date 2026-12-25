@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::overload;
+use cantrip_mechanics::{overload, targets};
 use cantrip_oracle as oracle;
-
-/// "Target artifact you don't control": not "an opponent controls" (a teammate's artifact is one you don't control).
-fn artifact_you_dont_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if is_live(q, id) && q.is_on_battlefield(id)
-        && q.chars(id).is(CardType::Artifact) && q.controller(id) != asker.controller)
-}
 
 /// Destroy target artifact you don't control. Overloaded (CR 702.96a), destroy each artifact you don't control.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -16,7 +10,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[target(artifact_you_dont_control)], effect),
+    spell: spell(&[targets::ARTIFACT_YOU_DONT_CONTROL], effect),
     overload: Some(mana("{4}{R}")),
     ..oracle::VANDALBLAST
 };

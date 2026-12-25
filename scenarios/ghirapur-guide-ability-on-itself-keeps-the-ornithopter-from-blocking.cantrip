@@ -1,0 +1,56 @@
+# Ghirapur Guide ({2}{G}: target creature you control can't be blocked by creatures with power 2 or less this turn).
+# Cast on turn 1 with the first Black Lotus's green. On turn 3 the second Black Lotus pays {2}{G} to target the Guide
+# itself, and the Ornithopter (power 0) is refused as a blocker. The 3/2 hits for 3 (20 to 17). In turn 5 the effect
+# is over: Ghirapur Guide attacks again and the Ornithopter blocks it, so Bot2 stays at 17.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ghirapur Guide
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ghirapur Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Ghirapur Guide.Activate(Bot1.Battlefield.Ghirapur Guide)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghirapur Guide.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ghirapur Guide > Bot2)
+! Bot2.Block(Ornithopter > Ghirapur Guide)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ghirapur Guide > Bot2)
+Bot2.Block(Ornithopter > Ghirapur Guide)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17

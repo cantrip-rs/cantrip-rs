@@ -1,0 +1,8 @@
+{
+  "name": "Centaur Rootcaster",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Centaur Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature deals combat damage to a player, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+}

@@ -1,0 +1,42 @@
+# Genesis Hydra cast with X = 2 (four mana: Black Lotus and Mox Sapphire): the cast trigger reveals the top two. Serra Angel (mana value 4) is refused;
+# Grizzly Bears (mana value 2) enters the battlefield. Then Bot1's library is shuffled.
+
+[Bot1 Deck]
+Genesis Hydra
+Black Lotus
+Mox Sapphire
+Island
+Island
+Island
+Island
+Serra Angel
+Grizzly Bears
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Genesis Hydra.Cast(X: 2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+! Bot1.Choose(Serra Angel)
+Bot1.Choose(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Genesis Hydra.Power = 2
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Revealed = Serra Angel; Grizzly Bears
+Bot1.Shuffles = 1
+Bot1.Library.Count = 5

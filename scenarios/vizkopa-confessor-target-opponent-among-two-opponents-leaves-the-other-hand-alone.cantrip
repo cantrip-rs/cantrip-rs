@@ -1,0 +1,63 @@
+# Vizkopa Confessor with three players: "Target opponent reveals that many cards from their hand." Bot1 pays 2 life (20 to 18) and
+# targets Bot3, whose hand holds Lightning Bolt and Memnite. Bot2 is the refused candidate: its hand (seven Islands) is untouched and
+# it reveals nothing. Bot1 exiles the Bolt from Bot3's hand; Bot3 keeps its Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Vizkopa Confessor
+Plains x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vizkopa Confessor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Number(2)
+Bot3.Choose(Lightning Bolt; Memnite)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 18
+? Bot2.Life = 20
+? Bot3.Life = 20
+? Bot2.Revealed = (absent)
+? Bot3.Revealed = Lightning Bolt; Memnite
+? Bot2.Hand = Island; Island; Island; Island; Island; Island; Island
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot3.Life = 20
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Island
+Bot2.Revealed = (absent)
+Bot3.Revealed = Lightning Bolt; Memnite
+Exile = Lightning Bolt
+Stack.Count = 0

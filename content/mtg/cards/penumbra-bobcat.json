@@ -1,0 +1,8 @@
+{
+  "name": "Penumbra Bobcat",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Cat",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature dies, create a 2/1 black Cat creature token."
+}

@@ -1,0 +1,42 @@
+# Woodlurker Mimic (2/1, {1}{B/G}). Turn 3 Forest and Swamp pay for the Mimic. Turn 5: Llanowar Elves ({G}, green only) is cast; it is not
+# black, so no trigger goes on the stack and the Mimic stays 2/1 with no wither.
+
+[Bot1 Deck]
+Forest
+Swamp
+Woodlurker Mimic
+Llanowar Elves
+Forest
+Swamp
+Forest
+Swamp x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Woodlurker Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Woodlurker Mimic.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Woodlurker Mimic.Power = 2
+? Bot1.Battlefield.Woodlurker Mimic.Toughness = 1
+? Bot1.Battlefield.Woodlurker Mimic.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot1.Battlefield.Woodlurker Mimic.Power = 2

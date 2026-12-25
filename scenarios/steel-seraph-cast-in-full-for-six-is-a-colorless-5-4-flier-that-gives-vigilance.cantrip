@@ -1,0 +1,60 @@
+# Steel Seraph cast in full for {6} is a colorless 5/4 flier. Its prototype needs {1}{W}{W}, so before Black Lotus is on the battlefield
+# the prototype cast is refused with Mana Crypt and Mox Pearl (3 mana, only one white). Then Lotus makes WWW and the full {6} is paid exactly.
+# On turn 3 the beginning-of-combat trigger chooses vigilance; the Seraph attacks for 5 without tapping (CR 702.20b). On turn 4 vigilance is gone.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Pearl
+Black Lotus
+Steel Seraph
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Steel Seraph.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Steel Seraph.Cast
+? Stack.Steel Seraph.ManaValue = 6
+? Stack.Steel Seraph.Prototyped = (absent)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Modes(Vigilance)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Steel Seraph > Bot2)
+[T3 Bot1.CombatDamage]
+? Step = Damage
+[T3 Bot1.EndCombat]
+? Bot2.Life = 15
+? Bot1.Battlefield.Steel Seraph.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Steel Seraph.Tapped = false
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Steel Seraph.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Pearl; Steel Seraph
+Bot1.Battlefield.Steel Seraph.Power = 5
+Bot1.Battlefield.Steel Seraph.Toughness = 4
+Bot1.Battlefield.Steel Seraph.Colors = (absent)
+Bot1.Battlefield.Steel Seraph.ManaValue = 6
+Bot1.Battlefield.Steel Seraph.Prototyped = (absent)
+Bot1.Battlefield.Steel Seraph.Keywords = Flying
+Bot2.Life = 15

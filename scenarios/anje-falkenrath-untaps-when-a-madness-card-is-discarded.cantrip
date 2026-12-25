@@ -1,0 +1,35 @@
+# Anje Falkenrath (1/3 haste; "{T}, Discard a card: Draw a card."; "Whenever you discard a card, if it has madness, untap Anje Falkenrath."):
+# on turn 1, with haste, Anje taps and discards Anje's Ravager, which has madness. The discard triggers Anje's untap (CR 701.9a, 603.4),
+# so Anje is untapped after the ability resolves. Bot1 declines the madness cast, so the Ravager goes to the graveyard (CR 702.35a).
+[Bot1 Deck]
+Black Lotus
+Anje Falkenrath
+Anje's Ravager
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Anje Falkenrath.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Anje Falkenrath.Activate
+Bot1.Choose(Anje's Ravager)
+? Turn = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Anje Falkenrath.Tapped = false
+Bot1.Graveyard.Count = 2
+Exile.Count = 0
+Bot1.Hand.Count = 4

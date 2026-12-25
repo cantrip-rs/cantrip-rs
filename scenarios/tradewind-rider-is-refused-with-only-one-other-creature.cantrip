@@ -1,0 +1,45 @@
+# Tradewind Rider's cost needs two untapped creatures besides itself. On turn 3 the Rider can tap itself and Memnite, but there is no
+# second other creature, so the ability is refused with the Rider untapped; Bot2's Elvish Mystic stays (CR 118.3, 602.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Tradewind Rider
+Memnite
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tradewind Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tradewind Rider.Activate(Bot2.Battlefield.Elvish Mystic; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic.Power = 1
+Bot1.Battlefield.Tradewind Rider.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false

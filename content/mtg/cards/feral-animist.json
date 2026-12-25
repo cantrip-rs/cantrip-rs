@@ -1,0 +1,8 @@
+{
+  "name": "Feral Animist",
+  "manaCost": "{1}{R}{G}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{3}: This creature gets +X/+0 until end of turn, where X is its power."
+}

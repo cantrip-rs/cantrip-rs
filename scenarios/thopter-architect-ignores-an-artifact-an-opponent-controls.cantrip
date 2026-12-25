@@ -1,0 +1,67 @@
+# Thopter Architect: "an artifact you control" (CR 109.5). Bot2 casts Sol Ring on turn 4 while the Architect is on the battlefield. No
+# trigger goes on the stack, so the Savannah Lions must not gain flying: the Lions' keywords stay absent on turn 4 and on turn 5.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Thopter Architect
+Savannah Lions
+Sol Ring
+Plains
+Plains x3
+Island x30
+
+[Bot2 Deck]
+Sol Ring
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thopter Architect.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Savannah Lions > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot2.Life = 18

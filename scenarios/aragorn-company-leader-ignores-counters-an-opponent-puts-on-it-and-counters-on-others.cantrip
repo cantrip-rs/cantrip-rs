@@ -1,0 +1,54 @@
+# Aragorn, Company Leader's second ability asks for counters you put on Aragorn. Bot2's Efflorescence puts two +1/+1 counters on Bot1's
+# Aragorn: nothing triggers, and Bot2 passes with an empty stack. Bot1's own Efflorescence on Memnite
+# does not trigger it either.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Aragorn, Company Leader
+Memnite
+Efflorescence
+Forest
+Forest
+Forest x9
+
+[Bot2 Deck]
+Black Lotus
+Efflorescence
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Forest.Play
+Bot1.Hand.Aragorn, Company Leader.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Efflorescence.Cast(Bot1.Battlefield.Aragorn, Company Leader)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Aragorn, Company Leader.Counters.PlusOnePlusOne = 2
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Efflorescence.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Aragorn, Company Leader.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2

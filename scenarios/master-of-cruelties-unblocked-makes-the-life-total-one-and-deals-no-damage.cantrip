@@ -1,0 +1,35 @@
+# Master of Cruelties attacks Bot2 and isn't blocked: Bot2's life total becomes 1, and the Master assigns no combat damage this combat, so Bot2
+# is still at 1, and in the game, after combat (CR 119.5, 510.1a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Master of Cruelties
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Master of Cruelties.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Master of Cruelties > Bot2)
+[T3 Bot1.DeclareBlockers]
+? Stack.Count = 1
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Bot1.Life = 20
+Bot2.Life = 1

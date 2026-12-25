@@ -1,0 +1,40 @@
+# Mm'menon's artifacts have "{T}: Add {U}. Spend this mana only to cast a spell from anywhere other than your hand" (CR 106.6): only
+# a spell, so Mox Jet's {U} can't pay the {1} of Chromatic Star's ability, which Mox Jet's own {B} pays a turn later.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mm'menon, the Right Hand
+Mox Jet
+Chromatic Star
+Swamp x14
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chromatic Star.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mm'menon, the Right Hand.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate(Ability: {U})
+? Bot1.Mana = {U} (SpellsNotFromHand)
+! Bot1.Battlefield.Chromatic Star.Activate(Ability: any color; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate(Ability: {B})
+Bot1.Battlefield.Chromatic Star.Activate(Ability: any color; Color: Red)
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Chromatic Star; Black Lotus

@@ -1,0 +1,54 @@
+# Village Elder: "{G}, {T}, Sacrifice a Forest: Regenerate target creature." (CR 701.19a, 118.3). Turn 1 Forest pays {G} for the 1/1; Bot2's turn-4 Shock is answered by
+# tapping the other Forest for {G}, sacrificing a Forest, and targeting the Elder itself. The Elder survives tapped; a Forest is in the graveyard. Bot1 stays at 20.
+
+[Bot1 Deck]
+Forest
+Forest
+Village Elder
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Village Elder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Village Elder)
+Bot1.Battlefield.Village Elder.Activate(Bot1.Battlefield.Village Elder)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Village Elder.Tapped = true
+Bot1.Battlefield.Village Elder.Damage = 0
+Bot1.Battlefield.Village Elder.Power = 1
+Bot1.Graveyard = Forest

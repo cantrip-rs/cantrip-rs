@@ -1,0 +1,33 @@
+# Sage Owl looks at the two cards there are (Mountain, Forest), not four, and puts them back as Forest, Mountain (CR 609.3).
+
+[Bot1 Deck]
+Sage Owl
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island
+Mountain
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Sage Owl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Forest; Mountain)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sage Owl.Power = 1
+Bot1.Battlefield.Sage Owl.Toughness = 1
+Bot1.Library = Forest; Mountain

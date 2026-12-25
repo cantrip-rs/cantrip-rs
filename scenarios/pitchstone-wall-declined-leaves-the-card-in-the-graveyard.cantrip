@@ -1,0 +1,35 @@
+# Same board as the accepted scenario, but Bot1 declines the sacrifice. The Wall stays on the battlefield and Brush with Death stays in the
+# graveyard: the discarded card is not returned, because the trigger did nothing (CR 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Pitchstone Wall
+Brush with Death
+Island x20
+
+[Bot2 Deck]
+Duress
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Pitchstone Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield = Pitchstone Wall
+Bot1.Graveyard = Brush with Death; Black Lotus
+Bot1.Hand.Count = 4
+Bot2.Graveyard = Duress

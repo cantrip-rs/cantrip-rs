@@ -1,0 +1,40 @@
+# Galvanic Key has flash: Bot1 casts it on Bot2's turn 2 with two Moxen left untapped (CR 702.8a). On turn 3 its {3}, {T} refuses Bot1's
+# tapped Island, no artifact, and untaps the Mox Sapphire that had paid for it (CR 701.26b).
+[Bot1 Deck]
+Galvanic Key
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Galvanic Key.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Galvanic Key.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Galvanic Key.Activate(Bot1.Battlefield.Island)
+Bot1.Battlefield.Galvanic Key.Activate(Bot1.Battlefield.Mox Sapphire)
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Galvanic Key.Tapped = true

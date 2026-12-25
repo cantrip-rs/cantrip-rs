@@ -1,0 +1,49 @@
+# Civil Servant: "another untapped Citizen you control". Bot1's Memnite is no Citizen, and one of its two Delighted Halflings was tapped for
+# mana; both are refused and the untapped Halfling is tapped (CR 701.26a). The +1/+0 is gone on turn 4 (CR 611.2a).
+
+[Bot1 Deck]
+Civil Servant
+Mox Emerald
+Mox Pearl
+Forest
+Delighted Halfling
+Delighted Halfling
+Memnite
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Delighted Halfling.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Civil Servant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Delighted Halfling.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Delighted Halfling#1.Activate(Color: White; Ability: any color)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Civil Servant > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Delighted Halfling#1)
+Bot1.Choose(Delighted Halfling#2)
+? Bot1.Battlefield.Delighted Halfling#2.Tapped = true
+? Bot1.Battlefield.Civil Servant.Power = 3
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Civil Servant.Power = 2
+
+[Expect]
+Turn = 6
+Bot1.Life = 23
+Bot2.Life = 17

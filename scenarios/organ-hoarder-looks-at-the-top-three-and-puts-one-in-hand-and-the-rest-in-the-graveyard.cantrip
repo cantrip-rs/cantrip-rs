@@ -1,0 +1,48 @@
+# Organ Hoarder ({3}{U}, paid by four moxes on turn 1): its enters trigger looks at the top three cards (Memnite, Ornithopter,
+# Darksteel Myr). Bot1 takes the Ornithopter; the Memnite and the Darksteel Myr go to the graveyard, and Lightning Bolt stays on top (CR 701.20e, 400.3).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Organ Hoarder
+Island
+Island
+Memnite
+Ornithopter
+Darksteel Myr
+Lightning Bolt
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Organ Hoarder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ornithopter | Memnite; Darksteel Myr)
+
+[Expect]
+Result = InProgress
+Bot1.Looked = Memnite; Ornithopter; Darksteel Myr
+Bot1.Hand = Island; Island; Ornithopter
+Bot1.Graveyard = Darksteel Myr; Memnite
+Bot1.Library.Top = Lightning Bolt
+Bot1.Library.Count = 7

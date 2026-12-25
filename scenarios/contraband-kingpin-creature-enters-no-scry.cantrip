@@ -1,0 +1,44 @@
+# Contraband Kingpin {U}{B}, "Whenever an artifact you control enters, scry 1." A creature that is no artifact does not count.
+# On turn 3 Bot1 casts Glistener Seer (a creature, not an artifact) with Mox Sapphire; no scry, so the top card stays the
+# Mountain (library 24 - 7 - 1 draw = 16).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Contraband Kingpin
+Glistener Seer
+Island
+Swamp
+Plains
+Forest
+Mountain
+Swamp
+Island
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Contraband Kingpin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Contraband Kingpin.Keywords = Lifelink
+Bot1.Library.Top = Mountain
+Bot1.Library.Count = 16

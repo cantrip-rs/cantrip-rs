@@ -1,0 +1,8 @@
+{
+  "name": "Master Skald",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Dwarf Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you may exile a creature card from your graveyard. If you do, return target artifact or enchantment card from your graveyard to your hand."
+}

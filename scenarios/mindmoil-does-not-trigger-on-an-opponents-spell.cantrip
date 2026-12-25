@@ -1,0 +1,45 @@
+# Mindmoil is on the battlefield (turn 1). On turn 2 Bot2 casts Mox Pearl: an opponent's spell does not trigger it, so Bot1
+# is asked nothing (`! Bot1.Arrange`) and keeps the hand it had: Mox Emerald, Island and Forest. Library: 23 cards, none drawn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mindmoil
+Mox Emerald
+Island
+Forest
+Swamp
+Plains
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mindmoil.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+! Bot1.Arrange
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Mox Emerald; Island; Forest
+Bot1.Library.Count = 23

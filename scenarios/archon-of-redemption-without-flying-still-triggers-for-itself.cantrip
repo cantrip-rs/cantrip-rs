@@ -1,0 +1,43 @@
+# "Whenever this creature or another creature you control with flying enters": the words "with flying" belong to the other
+# creature, not to the Archon. Gravity Sphere ("All creatures lose flying") is on the battlefield, so the Archon enters
+# without flying and still triggers: Bot1 gains 3 (20 -> 23). Suntail Hawk, which enters without flying too, is not a
+# creature with flying and does not trigger it.
+
+[Bot1 Deck]
+Archon of Redemption
+Suntail Hawk
+Gravity Sphere
+Black Lotus
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gravity Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Archon of Redemption.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 23
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Suntail Hawk.Power = 1
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23

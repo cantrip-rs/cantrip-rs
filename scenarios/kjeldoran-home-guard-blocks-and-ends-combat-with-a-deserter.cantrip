@@ -1,0 +1,36 @@
+# Kjeldoran Home Guard blocks Bot2's Savannah Lions: "attacked or blocked" holds for a blocker (CR 603.4), so at end of combat the Guard takes
+# the -0/-1 counter (toughness 5) and Bot1 gets a Deserter. Bot2 casts Lions on turn 2 and attacks on turn 4; the Guard blocks it and survives.
+[Bot1 Deck]
+Black Lotus
+Kjeldoran Home Guard
+Plains
+Plains x4
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kjeldoran Home Guard.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Block(Kjeldoran Home Guard > Savannah Lions)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Kjeldoran Home Guard.Toughness = 5
+Bot1.Battlefield.Deserter Token.Toughness = 1
+Bot1.Life = 20

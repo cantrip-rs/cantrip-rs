@@ -1,0 +1,6 @@
+{
+  "name": "The Lost and the Damned",
+  "manaCost": "{1}{U}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a land you control enters from anywhere other than your hand or you cast a spell from anywhere other than your hand, create a 3/3 red Spawn creature token."
+}

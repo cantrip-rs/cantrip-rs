@@ -1,0 +1,30 @@
+# Traumatic Revelation: "Target opponent" in a game of three. Bot1 may not target itself; it targets Bot3, whose Memnite is discarded,
+# while Bot2 keeps its own.
+
+[Bot1 Deck]
+Black Lotus
+Traumatic Revelation
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Traumatic Revelation.Cast(Bot1)
+Bot1.Hand.Traumatic Revelation.Cast(Bot3)
+Bot1.Choose(Memnite)
+
+[Expect]
+Stack.Count = 0
+Bot3.Graveyard = Memnite
+Bot2.Hand.Count = 7
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Count = 0

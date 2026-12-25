@@ -1,0 +1,70 @@
+# Wall of One Thousand Cuts ({W}: can attack this turn as though it didn't have defender). On turn 5 Mox Jet (black) is tapped while Mox Pearl is not yet on
+# the battlefield, so its black mana is the only mana and the {W} activation is refused (Mana: short; CR 602.2b, 118.3). Mox Pearl is then cast and pays
+# {W} exactly, the black mana stays in the pool, and the Wall attacks Bot2 for 3 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Wall of One Thousand Cuts
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wall of One Thousand Cuts.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Wall of One Thousand Cuts.Activate(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Wall of One Thousand Cuts.Activate
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Wall of One Thousand Cuts > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17

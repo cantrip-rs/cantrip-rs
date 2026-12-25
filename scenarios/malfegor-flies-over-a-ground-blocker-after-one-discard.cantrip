@@ -1,0 +1,63 @@
+# Malfegor has flying (its Oracle text). Bot1 discards one Island on entry, so Bot2 sacrifices the Ornithopter it chooses and keeps its
+# Grizzly Bears. On turn 13 Malfegor attacks Bot2 and the Bears, a creature with no flying or reach, may not block it: Bot2 takes 6 and goes to 14.
+
+[Bot1 Deck]
+Swamp x2
+Mountain x4
+Malfegor
+Ornithopter x4
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Ornithopter
+Forest
+Forest
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Malfegor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ornithopter)
+[T13 Bot1.Main1]
+Bot1.Attack(Malfegor > Bot2)
+! Bot2.Block(Grizzly Bears > Malfegor)
+[T13 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Malfegor.Power = 6
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 14

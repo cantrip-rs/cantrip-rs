@@ -1,0 +1,33 @@
+# Vedalken Mastermind's {U} is refused with black and red mana only. With an Island it returns Bot1's Mox Jet, a permanent that is no
+# creature.
+
+[Bot1 Deck]
+Black Lotus
+Vedalken Mastermind
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Vedalken Mastermind.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Vedalken Mastermind.Activate(Bot1.Battlefield.Mox Jet; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Vedalken Mastermind.Activate(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Vedalken Mastermind; Mox Ruby; Island
+Bot1.Battlefield.Vedalken Mastermind.Tapped = true
+Bot1.Hand = Mox Jet; Island; Island; Island

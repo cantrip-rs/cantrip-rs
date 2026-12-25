@@ -1,0 +1,27 @@
+# Knickknack Ouphe cast with X = 0 for {G}: it enters as a 1/1 with no counters and reveals nothing.
+
+[Bot1 Deck]
+Knickknack Ouphe
+Mox Emerald
+Island x5
+Rancor
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Knickknack Ouphe.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Knickknack Ouphe.Power = 1
+Bot1.Revealed = (absent)
+Bot1.Library.Top = Rancor

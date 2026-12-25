@@ -1,0 +1,45 @@
+# Sulfuric Vortex: "that player gains no life instead" holds for the smallest gain and for the opponent too. Bot1 exiles its
+# own Memnite with Swords to Plowshares and Bot2's Memnite with another; neither controller gains the 1 life (CR 614.1a).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Sulfuric Vortex
+Memnite
+Swords to Plowshares
+Swords to Plowshares
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sulfuric Vortex.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite; Memnite
+Bot1.Life = 18
+Bot2.Life = 18

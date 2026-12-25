@@ -1,0 +1,8 @@
+{
+  "name": "Silkenfist Order",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Kor Soldier",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Whenever this creature becomes blocked, untap it."
+}

@@ -1,0 +1,40 @@
+# Timbermaw Larva (2/2, {3}{G}): "Whenever this creature attacks, it gets +1/+1 until end of turn for each Forest you control." Black Lotus's GGG and a Forest
+# pay {3}{G} on turn 1. On turn 3 a second Forest makes two Forests: the Larva attacks as 4/4 and Bot2 (no creature) takes 4 (20 to 16).
+# On turn 4 it is 2/2 again.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Timbermaw Larva
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Timbermaw Larva.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Timbermaw Larva > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Timbermaw Larva.Power = 4
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Timbermaw Larva.Power = 4
+? Bot1.Battlefield.Timbermaw Larva.Toughness = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Timbermaw Larva.Power = 2
+Bot1.Battlefield.Timbermaw Larva.Toughness = 2
+Bot2.Life = 16

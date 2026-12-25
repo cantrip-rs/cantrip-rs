@@ -1,0 +1,35 @@
+# At Bot1's end step on turn 5 it controls an untapped Island and Swamp and a Forest it tapped for mana. The Forest is
+# refused; Bot1 chooses the Swamp.
+
+[Bot1 Deck]
+Black Lotus
+Stoneshaker Shaman
+Island
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stoneshaker Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest)
+Bot1.Choose(Swamp)
+
+[Expect]
+Bot1.Battlefield = Forest; Island; Stoneshaker Shaman
+Bot1.Graveyard = Swamp; Black Lotus

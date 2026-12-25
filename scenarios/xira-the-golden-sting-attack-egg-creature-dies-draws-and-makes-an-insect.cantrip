@@ -1,0 +1,77 @@
+# Xira, the Golden Sting (2, 3/3 Flying, haste): "Whenever Xira attacks, put an egg counter on another target creature without an egg
+# counter on it. When that creature dies, if it has an egg counter on it, draw a card and create a 1/1 black Insect creature token with
+# flying." Bot1 pays {1}{B}{R}{G} on turn 1 with Plains and three Moxen. On turn 2 Bot2 casts Savannah Lions. On turn 3 Bot1 casts
+# Llanowar Elves and Xira attacks Bot2 (flying, unblocked for 3, Bot2 life 17), its trigger putting an egg counter on Bot2's Lions.
+# On turn 4 Bot2 attacks Bot1 with the egg-marked Lions, and Bot1's Elves blocks: both die (Lions takes 1 on toughness 1). The delayed
+# trigger watching the Lions fires: Bot1 draws (library 13 -> 12 on turn 3 -> 11) and makes a black Insect with flying.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Jet
+Mox Ruby
+Mox Emerald
+Xira, the Golden Sting
+Llanowar Elves
+Island x13
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x18
+
+[Actions]
+? Bot1.Library.Count = 13
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Xira, the Golden Sting.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Xira, the Golden Sting > Bot2)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Counters.Egg = 1
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Block(Llanowar Elves > Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield = Plains
+Bot1.Library.Count = 11
+Bot1.Battlefield.Insect Token.Power = 1
+Bot1.Battlefield.Insect Token.Toughness = 1
+Bot1.Battlefield.Insect Token.Colors = Black
+Bot1.Battlefield.Insect Token.Keywords = Flying
+Bot1.Battlefield.Xira, the Golden Sting.Keywords = Flying; Haste

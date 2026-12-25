@@ -1,0 +1,11 @@
+{
+  "name": "Soratami Seer",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Moonfolk Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\n{4}, Return two lands you control to their owner's hand: Discard all the cards in your hand, then draw that many cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

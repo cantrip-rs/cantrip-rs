@@ -1,13 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{targets, triggers};
+use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
-
-/// "When Dr. McCoy enters, put a +1/+1 counter on another target creature you control."
-fn counter_another(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    g.add_counters(creature, CounterKind::PlusOne, 1);
-    Ok(())
-}
 
 /// The destruction is replaced only while the creature is still being destroyed into its owner's graveyard, and only if
 /// it is another creature controlled by this source's controller with a +1/+1 counter. CR 614.6: if an earlier effect
@@ -42,7 +35,7 @@ fn remove_counters_and_heal(g: &mut dyn Game, _: &Asker, spared: &[Replaced]) ->
 }
 
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(triggers::THIS_ENTERS, counter_another, "When Dr. McCoy enters, put a +1/+1 counter on another target creature you control.")
+    abilities: &[triggered(triggers::THIS_ENTERS, effects::plus_one_counters_on_target::<1>, "When Dr. McCoy enters, put a +1/+1 counter on another target creature you control.")
         .targets(&[targets::OTHER_CREATURE_YOU_CONTROL])],
     replacements: &[replacement(
         ReplacementKind::ZoneChange,

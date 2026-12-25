@@ -1,0 +1,36 @@
+# Traveling Minister is refused on turn 1, when it came under Bot1's control (CR 302.6). On turn 3 it targets Bot2's
+# Ornithopter (0/2), which is 1/2 for the rest of the turn; Bot1 gains the 1 life (20 to 21). On turn 4 the Ornithopter is 0/2
+# again.
+
+[Bot1 Deck]
+Black Lotus
+Traveling Minister
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Traveling Minister.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Traveling Minister.Activate(Bot1.Battlefield.Memnite; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Traveling Minister.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 1
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Life = 21
+Bot2.Life = 20

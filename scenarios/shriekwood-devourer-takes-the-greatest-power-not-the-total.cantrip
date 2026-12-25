@@ -1,0 +1,47 @@
+# Shriekwood Devourer stays home while Bot1's two Memnites (1 power each) attack: one trigger, and X is 1, the greatest power among
+# them (CR 603.2c, 608.2h). Untapping both tapped Forests is refused; one untaps (CR 701.26b).
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Black Lotus
+Black Lotus
+Shriekwood Devourer
+Memnite
+Memnite
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shriekwood Devourer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot1.Battlefield.Forest#1; Bot1.Battlefield.Forest#2)
+Bot1.Choose(Bot1.Battlefield.Forest#1)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Forest#1.Tapped = false
+? Bot1.Battlefield.Forest#2.Tapped = true
+
+[Expect]
+Turn = 5
+Bot2.Life = 18

@@ -1,0 +1,32 @@
+# Aradesh, the Founder: "Whenever a creature you control attacks, if it enlisted a creature this combat, the creature
+# that attacked gains double strike until end of turn. If that creature's power is 4 or greater, draw a card." Aradesh
+# attacks and Bot1 declines to enlist Memnite: nothing triggers (CR 603.4), and Aradesh deals 1.
+
+[Bot1 Deck]
+Black Lotus
+Aradesh, the Founder
+Memnite
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aradesh, the Founder.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aradesh, the Founder > Bot2)
+Bot1.Choose()
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Life = 19

@@ -1,0 +1,41 @@
+# Animal Boneyard on Bot2's Plains (cast by Bot1 on turn 5). The granted ability belongs to the Plains, so Bot2 taps it on turn 6 and sacrifices its
+# own 1/1 Memnite: Bot2 gains 1 life, the Memnite's toughness. Bot1 gains nothing.
+
+[Bot1 Deck]
+Animal Boneyard
+Forest
+Plains x30
+
+[Bot2 Deck]
+Memnite
+Plains x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Animal Boneyard.Cast(Target: Bot2.Battlefield.Plains#1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Plains#1.Activate(Ability: You gain life; Sacrifice: Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 21
+? Bot1.Life = 20

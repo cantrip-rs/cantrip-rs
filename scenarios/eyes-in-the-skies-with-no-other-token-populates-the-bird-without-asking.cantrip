@@ -1,0 +1,37 @@
+# Eyes in the Skies with no other creature token on Bot1's side: the Bird it makes is the only creature token to copy, so populate asks
+# nothing and copies it (CR 701.36a). The refusal says Bot1 is not asked a choice when the copy is made.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Eyes in the Skies
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Eyes in the Skies.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Bird Token#2.Keywords = Flying

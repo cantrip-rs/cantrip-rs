@@ -1,0 +1,53 @@
+# Zenith Seeker: "Whenever you cycle or discard a card" (CR 702.29d, 603.2). Bot2 discards two cards to Faithless Looting on turn 4, and
+# nothing triggers. On turn 5 Bot1 cycles Bloated Toad: cycling is one event, so there is one trigger, which targets the Seeker, the only
+# creature.
+
+[Bot1 Deck]
+Island
+Island
+Black Lotus
+Zenith Seeker
+Bloated Toad
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Faithless Looting
+Island x26
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Zenith Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Island#1; Island#2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 3
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bloated Toad.Activate(Ability: Cycling)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zenith Seeker.Keywords = Flying
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Zenith Seeker.Keywords = Flying

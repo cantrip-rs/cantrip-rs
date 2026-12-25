@@ -1,0 +1,56 @@
+# Rielle, the Everwise: Cephalid Broker on turn 3 targets Bot1, which draws Giant Growth and Shock, then discards both in one
+# event. That is Bot1's first discard this turn, so Rielle draws two cards (the count of the batch, not one): hand 1 -> 3 -> 1 -> 3,
+# with Lightning Bolt still in hand. Rielle is cast on turn 3 with Island (U), Mountain (R) and Mox Jet.
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Cephalid Broker
+Mountain
+Rielle, the Everwise
+Lightning Bolt
+Giant Growth
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cephalid Broker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rielle, the Everwise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cephalid Broker.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Giant Growth; Shock)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Cephalid Broker.Tapped = true

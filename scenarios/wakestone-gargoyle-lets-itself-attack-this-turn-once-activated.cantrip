@@ -1,0 +1,59 @@
+# Wakestone Gargoyle (3/4 defender flying, {3}{W}): "{1}{W}: Creatures you control with defender can attack this turn as though they didn't
+# have defender." Cast on turn 7. On turn 9 its ability is activated in the first main phase, and the Gargoyle attacks for 3: Bot2 goes 20 to 17.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Wakestone Gargoyle
+Plains
+Wakestone Gargoyle
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Wakestone Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Wakestone Gargoyle.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wakestone Gargoyle.Keywords = Defender; Flying
+[T9 Bot1.Attackers]
+Bot1.Attack(Wakestone Gargoyle > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+
+[Expect]
+Turn = 11
+Bot2.Life = 17
+Bot1.Battlefield.Wakestone Gargoyle.Keywords = Defender; Flying

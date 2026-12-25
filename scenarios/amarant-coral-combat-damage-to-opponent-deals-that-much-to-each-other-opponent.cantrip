@@ -1,0 +1,69 @@
+# Amarant Coral: "No Mercy — Whenever Amarant Coral deals combat damage to an opponent, it deals that much damage to each other opponent."
+# Three players, global turn numbering (T1 Bot1, T2 Bot2, T3 Bot3, T4 Bot1). Bot1 casts the 5/4 trample on turn 1 with four moxen. On turn 2
+# Bot2 casts its 0/2 Ornithopter. On turn 4 Coral attacks Bot2 and the Ornithopter blocks: trample assigns 2 lethal to it and 3 over to Bot2
+# (20 to 17). The No Mercy trigger deals those 3 to the other opponent, Bot3 (20 to 17). Without trample the block would stop all damage.
+# Coral attacks each combat if able, so on turn 4 declaring no attackers is refused.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Amarant Coral
+Mountain
+Forest
+Mountain x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Amarant Coral.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Amarant Coral > Bot2)
+Bot2.Block(Ornithopter > Amarant Coral)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
+Bot2.Battlefield.Ornithopter = (absent)

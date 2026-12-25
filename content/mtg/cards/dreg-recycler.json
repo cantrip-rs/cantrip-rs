@@ -1,0 +1,8 @@
+{
+  "name": "Dreg Recycler",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Phyrexian Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}, Sacrifice an artifact or creature: Each opponent loses 1 life and you gain 1 life."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Neurok Prodigy",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nDiscard an artifact card: Return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

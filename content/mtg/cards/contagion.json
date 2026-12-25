@@ -1,0 +1,6 @@
+{
+  "name": "Contagion",
+  "manaCost": "{3}{B}{B}",
+  "type": "Instant",
+  "oracleText": "You may pay 1 life and exile a black card from your hand rather than pay this spell's mana cost.\nDistribute two -2/-1 counters among one or two target creatures."
+}

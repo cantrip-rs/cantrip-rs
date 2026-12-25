@@ -1,0 +1,45 @@
+# Reality Smasher, "counter that spell unless its controller discards a card" (CR 118.12a, 118.3): One with Nothing has emptied
+# Bot2's hand on turn 2, and the Lightning Bolt it draws on turn 4 is its only card. With nothing left to discard, the Bolt at the
+# Smasher is countered.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Black Lotus
+Sol Ring
+Reality Smasher
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Jet
+One with Nothing
+Mountain x5
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reality Smasher.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+[T4 Bot2.Main1]
+? Bot2.Hand = Lightning Bolt
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Reality Smasher)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Reality Smasher.Damage = 0
+Bot2.Graveyard = Lightning Bolt; One with Nothing; Mountain; Mountain; Mountain; Mountain; Mountain

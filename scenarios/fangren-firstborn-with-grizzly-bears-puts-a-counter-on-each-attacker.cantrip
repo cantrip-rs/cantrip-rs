@@ -1,0 +1,41 @@
+# Fangren Firstborn: with Grizzly Bears attacking too, each of the two attacking creatures gets a +1/+1 counter before damage: Fangren 5/3 and Bears 3/3 hit for 8 (Bot2 20 -> 12).
+
+[Bot1 Deck]
+Black Lotus
+Fangren Firstborn
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Fangren Firstborn.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Fangren Firstborn > Bot2; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Fangren Firstborn.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Fangren Firstborn.Power = 5
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Power = 3

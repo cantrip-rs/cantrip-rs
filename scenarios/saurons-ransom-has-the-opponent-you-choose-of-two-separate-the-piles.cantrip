@@ -1,0 +1,45 @@
+# Sauron's Ransom in a game of three: Bot1 chooses Bot3, not the next player, and Bot3 separates the top four. It puts Lightning Bolt alone face
+# down; Bot1 takes that pile and the three face-up cards go to its graveyard. Bot1 controls no creature as the Ring tempts it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Sauron's Ransom
+Island x3
+Swamp
+Lightning Bolt
+Counterspell
+Dark Ritual
+Forest
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sauron's Ransom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Bot1.Library.Lightning Bolt)
+Bot1.Modes(Face-down pile)
+
+[Expect]
+Bot3.Revealed = Counterspell; Dark Ritual; Forest
+Turn = 1
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Swamp; Lightning Bolt
+Bot1.Graveyard.Count = 4
+Bot1.RingTempted = 1
+Bot1.Emblems = The Ring

@@ -1,0 +1,55 @@
+# Brightwood Tracker's ability finds two creature cards among the top four, and Bot1 takes neither: nothing is revealed and
+# all four go to the bottom.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Brightwood Tracker
+Plains
+Island
+Island
+Grizzly Bears
+Alpine Grizzly
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Brightwood Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Brightwood Tracker.Activate
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand = Island
+Bot1.Looked = Grizzly Bears; Alpine Grizzly; Forest; Swamp
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 14
+Bot1.Library.Top = Island

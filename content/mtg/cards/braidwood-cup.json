@@ -1,0 +1,6 @@
+{
+  "name": "Braidwood Cup",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: You gain 1 life."
+}

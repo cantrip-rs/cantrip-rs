@@ -1,0 +1,28 @@
+# Marauding Dreadship is a Vehicle with haste whose enters trigger (CR 603.6a) makes an Incubator Token with two +1/+1
+# counters. Black Lotus's three red mana pays {2}{R} on turn 1, with no land needed.
+
+[Bot1 Deck]
+Black Lotus
+Marauding Dreadship
+Mountain
+Mountain
+Mountain
+Island x2
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Marauding Dreadship.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mountain; Marauding Dreadship; Incubator Token
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Marauding Dreadship.Keywords = Haste

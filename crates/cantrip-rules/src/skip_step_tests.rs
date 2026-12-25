@@ -50,7 +50,7 @@ fn turn_bound_ability_loss_expires_before_deciding_whether_untap_is_skipped(){
 fn skipped_draw_has_no_draw_trigger_priority_or_deadline_expiry_and_only_applies_to_its_player(){
     let mut g=setup();let source=put(&mut g,&DRAW,YOU);let creature=put(&mut g,&CREATURE,YOU);
     cx(&mut g).add_effect(source,creature,EffectKind::AddKeywords(Keywords::of(&[Keyword::Flying])),Duration::UntilNextStepOf{step:Step::Draw,player:Some(YOU)});
-    let waiting=AbilityRef {card:g.cards.id_of(&CREATURE),index:0};
+    let waiting=AbilityRef {card:g.cards.id_of(&CREATURE),index:AbilityRef::DELAYED};
     cantrip_api::Game::delayed_trigger(&mut cx(&mut g),DelayedWhen::Step {step:Step::Draw,on_turn_of:Some(YOU)},creature,YOU,waiting,Target::None);
     let hand=g.state.zone(Zone::hand(YOU)).len();begin(&mut g,YOU,Step::Draw);
     assert_eq!(g.state.delayed.len(),1);assert!(g.state.triggers.is_empty());

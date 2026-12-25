@@ -1,0 +1,8 @@
+{
+  "name": "Onakke Oathkeeper",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Ogre Spirit",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Creatures can't attack planeswalkers you control unless their controller pays {1} for each creature they control that's attacking a planeswalker you control.\n{4}{W}{W}, Exile this card from your graveyard: Return target planeswalker card from your graveyard to the battlefield."
+}

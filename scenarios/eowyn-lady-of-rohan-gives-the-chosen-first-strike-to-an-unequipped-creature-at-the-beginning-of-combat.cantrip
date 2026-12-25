@@ -1,0 +1,47 @@
+# Éowyn, Lady of Rohan: "At the beginning of combat on your turn, target creature gains your choice of first strike or vigilance
+# until end of turn." (CR 608.2d, 611.2a). Turn 1: Black Lotus, Mox Pearl and a Plains pay for Éowyn (2W) and Savannah Lions (W).
+# At the beginning of combat two creatures are candidates, so Bot1 targets the Lions. Lions is not equipped, so Bot1 chooses first
+# strike (the label "First strike"). Éowyn herself gets nothing: she is not the target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Éowyn, Lady of Rohan
+Savannah Lions
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Éowyn, Lady of Rohan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(First strike)
+? Bot1.Battlefield.Savannah Lions.Keywords = FirstStrike
+? Bot1.Battlefield.Éowyn, Lady of Rohan.Keywords = (absent)
+[T1 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Turn = 1

@@ -1,0 +1,40 @@
+# Cabal Interrogator with X = 3 aimed at its own controller, who holds two cards: both are revealed (CR 608.2d, as much as
+# possible), Bot1 chooses one of the two and discards it.
+[Bot1 Deck]
+Cabal Interrogator
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Shock
+Memnite
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Interrogator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Cabal Interrogator.Activate(X: 3; Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Choose(Memnite; Shock)
+? Bot1.Revealed = Memnite; Shock
+Bot1.Choose(Memnite)
+? Bot1.Hand = Shock
+? Bot1.Graveyard = Memnite; Black Lotus

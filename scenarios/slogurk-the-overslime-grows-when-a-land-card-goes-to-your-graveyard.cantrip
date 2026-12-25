@@ -1,0 +1,64 @@
+# Slogurk, the Overslime: on turn 9 Tolarian Sentinel's {U}, {T} ability discards an Island, a land card put into Bot1's graveyard, so
+# Slogurk gets a +1/+1 counter and is 4/4. Slogurk is cast turn 5 for {1}{G}{U}; the Sentinel is cast turn 7 for {3}{U}.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Forest
+Slogurk, the Overslime
+Tolarian Sentinel
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Slogurk, the Overslime.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Tolarian Sentinel.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Tolarian Sentinel.Activate(Bot1.Battlefield.Forest)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Slogurk, the Overslime.Power = 4
+
+[Expect]
+Bot1.Graveyard = Island
+Bot1.Battlefield = Island; Island; Island; Slogurk, the Overslime; Tolarian Sentinel
+Bot1.Hand.Count = 5

@@ -1,0 +1,6 @@
+{
+  "name": "Spirit of Resistance",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "As long as you control a permanent of each color, prevent all damage that would be dealt to you."
+}

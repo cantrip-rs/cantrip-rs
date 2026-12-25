@@ -1,0 +1,72 @@
+# Fearless Pup (first strike) attacks on turn 7 and Bot2's Drover Grizzly (4/2, cast on turn 6) blocks. Boasting after blockers
+# makes Pup 3/1: its first-strike 3 damage kills the 4/2 before it deals damage, so Pup survives with no damage on it
+# (CR 510.1, 702.7b, 611.2a). The pump uses Sol Ring and one Mountain.
+[Bot1 Deck]
+Sol Ring
+Fearless Pup
+Mountain x10
+
+[Bot2 Deck]
+Drover Grizzly
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Drover Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Fearless Pup > Bot2)
+[T7 Bot1.DeclareBlockers]
+Bot2.Block(Drover Grizzly > Fearless Pup)
+? Bot1.Battlefield.Fearless Pup.Power = 1
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Fearless Pup.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fearless Pup.Power = 3
+? Bot1.Battlefield.Fearless Pup.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+? Bot2.Graveyard = Drover Grizzly
+? Bot1.Battlefield.Fearless Pup.Damage = 0
+
+[Expect]
+Bot2.Graveyard = Drover Grizzly
+Bot1.Battlefield.Fearless Pup.Damage = 0
+Bot1.Battlefield.Fearless Pup.Power = 3
+Bot2.Life = 20

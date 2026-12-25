@@ -1,0 +1,50 @@
+# Martyr of Spores with X = 0: "Reveal X green cards from your hand" with X zero (CR 107.1b, 107.3a): nothing is revealed, the
+# creature is still sacrificed as a cost (CR 118.3), and Bot2's Grizzly Bears stays 2/2 (CR 608.2b, an +0/+0 pump).
+
+[Bot1 Deck]
+Forest
+Forest
+Martyr of Spores
+Martyr of Spores
+Grizzly Bears
+Grizzly Bears
+Island
+Forest x10
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Martyr of Spores.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Martyr of Spores.Activate(X: 0; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Graveyard.Count = 1
+? Bot1.Hand.Count = 5

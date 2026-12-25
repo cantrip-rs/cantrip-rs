@@ -1,0 +1,72 @@
+# Miss Highwater's last sentence is no part of "if they do" (CR 608.2c): it applies while they have a contract counter. Strionic
+# Resonator copies the trigger. Bot2 accepts for the copy and gets the counter, then declines for the original: a second ability waits
+# all the same, and as Bot2 loses on turn 7 each makes a Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Miss Highwater
+Strionic Resonator
+Sol Ring
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x30
+
+[Bot3 Deck]
+Forest x20
+
+[Life]
+Bot2: 10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Miss Highwater.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Strionic Resonator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot2)
+[T4 Bot1.CombatDamage]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Strionic Resonator.Activate(Stack.Miss Highwater)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Accept
+? Bot2.Contract = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Decline
+? Delayed.Count = 2
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Status = Lost
+Bot1.Battlefield.Memnite#1.Token = true
+Bot1.Battlefield.Memnite#2.Token = true
+Bot1.Battlefield.Memnite#3 = (absent)

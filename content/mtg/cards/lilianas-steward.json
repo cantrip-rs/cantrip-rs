@@ -1,0 +1,8 @@
+{
+  "name": "Liliana's Steward",
+  "manaCost": "{B}",
+  "type": "Creature — Zombie",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}, Sacrifice this creature: Target opponent discards a card. Activate only as a sorcery."
+}

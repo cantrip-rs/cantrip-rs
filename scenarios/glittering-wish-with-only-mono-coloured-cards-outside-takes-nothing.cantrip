@@ -1,0 +1,29 @@
+# Glittering Wish with only mono-coloured cards outside the game (Healer's Hawk white, Lightning Bolt red): no card is offered, none
+# comes into hand, and Glittering Wish is still exiled as it resolves.
+
+[Bot1 Deck]
+Glittering Wish
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot1 Sideboard]
+Healer's Hawk
+Lightning Bolt
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Glittering Wish.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Sideboard = Healer's Hawk; Lightning Bolt
+Exile = Glittering Wish
+Stack.Count = 0

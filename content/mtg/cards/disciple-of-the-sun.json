@@ -1,0 +1,11 @@
+{
+  "name": "Disciple of the Sun",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Lifelink\nWhen this creature enters, return target permanent card with mana value 3 or less from your graveyard to your hand.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

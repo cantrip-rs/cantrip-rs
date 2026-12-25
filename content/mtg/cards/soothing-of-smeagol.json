@@ -1,0 +1,6 @@
+{
+  "name": "Soothing of Sméagol",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Return target nontoken creature to its owner's hand. The Ring tempts you."
+}

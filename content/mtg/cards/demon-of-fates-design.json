@@ -1,0 +1,12 @@
+{
+  "name": "Demon of Fate's Design",
+  "manaCost": "{4}{B}{B}",
+  "type": "Enchantment Creature — Demon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying, trample\nOnce during each of your turns, you may cast an enchantment spell by paying life equal to its mana value rather than paying its mana cost.\n{2}{B}, Sacrifice another enchantment: This creature gets +X/+0 until end of turn, where X is the sacrificed enchantment's mana value.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

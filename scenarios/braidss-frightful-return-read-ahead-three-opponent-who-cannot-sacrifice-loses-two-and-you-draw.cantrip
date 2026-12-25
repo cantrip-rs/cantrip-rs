@@ -1,0 +1,58 @@
+# Braids's Frightful Return read ahead choosing chapter III (CR 702.155a-b): chapters I and II, skipped, do nothing - Bot1 keeps Llanowar
+# Elves and its Island in hand, and draws its turn-3 Plains. Chapter III: "Target opponent may sacrifice a nonland, nontoken permanent of their choice. If they don't,
+# they lose 2 life and you draw a card." Bot2 controls only a land, so it has nothing to sacrifice and is not asked: it loses 2 life, and
+# Bot1 draws the Mountain, the card after the Plains Bot1 draws on turn 3.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Jet
+Mox Pearl
+Mox Ruby
+Braids's Frightful Return
+Island
+Plains
+Mountain
+Island x10
+
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Braids's Frightful Return.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Accept
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Braids's Frightful Return
+Bot1.Hand = Island; Plains; Mountain

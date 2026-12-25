@@ -1,0 +1,57 @@
+# Trespassing Souleater ({U/P}: can't be blocked this turn). Cast on turn 1 with Black Lotus's green mana. On turn 3
+# its {U/P} is paid with Mox Sapphire's blue, so no life is lost (the Phyrexian symbol takes the blue, CR 107.4f).
+# The Ornithopter cannot block it, so the attack deals 2 (20 to 18). In turn 5 the effect is over: Trespassing
+# Souleater attacks again and the Ornithopter blocks it, so Bot2 stays at 18.
+
+[Bot1 Deck]
+Black Lotus
+Trespassing Souleater
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Trespassing Souleater.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Trespassing Souleater.Activate
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Trespassing Souleater > Bot2)
+! Bot2.Block(Ornithopter > Trespassing Souleater)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Trespassing Souleater > Bot2)
+Bot2.Block(Ornithopter > Trespassing Souleater)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18

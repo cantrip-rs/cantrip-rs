@@ -1,0 +1,49 @@
+# Woodcaller Automaton (prototyped 3/3) is returned to hand by Unsummon in response to its enters trigger. The Forest gets the
+# power and toughness the Automaton last had on the battlefield, 3/3 and not the 8/8 of the card in hand (CR 608.2h, 113.7a).
+# Played this turn, the Forest can attack at once because of haste: Bot2 goes to 17. The effect has no duration, so on turn 3 the
+# Forest is still a 3/3 creature.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Sapphire
+Woodcaller Automaton
+Unsummon
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Woodcaller Automaton.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Woodcaller Automaton)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Forest; Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Power = 3
+Bot1.Attack(Forest > Bot2)
+[T1 Bot1.EndCombat]
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Forest.Power = 3
+Bot1.Battlefield.Forest.Toughness = 3
+Bot1.Battlefield.Forest.Types = Land; Creature
+Bot1.Battlefield.Forest.Keywords = Haste

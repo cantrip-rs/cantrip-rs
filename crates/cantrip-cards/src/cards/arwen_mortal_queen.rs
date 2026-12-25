@@ -7,10 +7,13 @@ use cantrip_oracle as oracle;
 fn spend(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     cantrip_mechanics::effects::gain_indestructible_until_end_of_turn(g, item.object, creature);
-    g.add_counters(creature, CounterKind::PlusOne, 1);
-    g.add_counters(creature, CounterKind::Lifelink, 1);
-    g.add_counters(item.object, CounterKind::PlusOne, 1);
-    g.add_counters(item.object, CounterKind::Lifelink, 1);
+    // One instruction puts all four, at once (CR 603.2c).
+    g.add_counters_together(&[
+        (creature, CounterKind::PlusOne, 1),
+        (creature, CounterKind::Lifelink, 1),
+        (item.object, CounterKind::PlusOne, 1),
+        (item.object, CounterKind::Lifelink, 1),
+    ]);
     Ok(())
 }
 

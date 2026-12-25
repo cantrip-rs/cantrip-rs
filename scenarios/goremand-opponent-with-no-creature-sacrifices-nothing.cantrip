@@ -1,0 +1,52 @@
+# Goremand {4}{B}{B} 5/5 Flying Trample: "As an additional cost to cast this spell, sacrifice a creature. ... When this creature enters, each opponent sacrifices a creature."
+# Bot1 sacrifices its Ornithopter as the additional cost, but Bot2 has no creature, so nothing else is sacrificed (CR 601.2b, 701.21a).
+
+[Bot1 Deck]
+Ornithopter
+Goremand
+Swamp x20
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Goremand.Cast
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goremand.Power = 5
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Count = 5

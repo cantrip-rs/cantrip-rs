@@ -1,0 +1,11 @@
+{
+  "name": "Azor, the Lawbringer",
+  "manaCost": "{2}{W}{W}{U}{U}",
+  "type": "Legendary Creature — Sphinx",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nWhen Azor enters, each opponent can't cast instant or sorcery spells during that player's next turn.\nWhenever Azor attacks, you may pay {X}{W}{U}{U}. If you do, you gain X life and draw X cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

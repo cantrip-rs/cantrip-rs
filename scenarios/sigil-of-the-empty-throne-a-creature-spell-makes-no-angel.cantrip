@@ -1,0 +1,41 @@
+# Sigil of the Empty Throne ({3}{W}{W}): "Whenever you cast an enchantment spell, create a 4/4 white Angel creature token with
+# flying." Only enchantment spells trigger it (CR 603.2). On turn 3 Bot1 casts Ornithopter, a colourless artifact creature that
+# costs nothing, and no Angel is made: the battlefield holds seven permanents, the Sigil among them, and no Angel token.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Jet
+Mox Jet
+Sigil of the Empty Throne
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Sigil of the Empty Throne.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 7
+
+[Expect]
+Bot1.Battlefield.Angel Token = (absent)

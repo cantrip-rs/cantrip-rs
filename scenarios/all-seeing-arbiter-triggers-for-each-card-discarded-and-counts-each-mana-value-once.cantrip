@@ -1,0 +1,64 @@
+# All-Seeing Arbiter (CR 603.2c): "Whenever you discard a card" triggers for any discard, once for each card. On turn 3 Bot1
+# discards Divination to the Arbiter's own first ability. On turn 5 Careful Study discards a second Divination and a Forest:
+# two triggers. The graveyard has the mana values 3 (twice), 0 and 1 (Careful Study): X is 3 for each, and Bot2's Llanowar
+# Elves is -5/1.
+
+[Bot1 Deck]
+All-Seeing Arbiter
+Island
+Island
+Mox Sapphire
+Mox Jet
+Sol Ring
+Careful Study
+Forest
+Divination
+Divination
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.All-Seeing Arbiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 0
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination; Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = -5
+Bot2.Battlefield.Llanowar Elves.Toughness = 1

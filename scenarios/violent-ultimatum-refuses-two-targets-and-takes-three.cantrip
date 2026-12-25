@@ -1,0 +1,49 @@
+# Violent Ultimatum needs exactly three target permanents (CR 115.1): with three Memnite in play, Bot1 tries two of them and that is
+# refused; then it takes all three and destroys them. Its cost is paid as in the other scenario.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Forest
+Forest
+Violent Ultimatum
+Island x13
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Violent Ultimatum.Cast
+! Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2)
+Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2; Bot2.Battlefield.Memnite#3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite; Memnite; Memnite
+Bot1.Graveyard = Violent Ultimatum; Black Lotus
+Bot1.Life = 20

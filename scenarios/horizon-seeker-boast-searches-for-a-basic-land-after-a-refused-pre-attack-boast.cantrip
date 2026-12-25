@@ -1,0 +1,63 @@
+# Horizon Seeker's boast: "Search your library for a basic land card, reveal it, put it into your hand, then shuffle." Turn 3 pools
+# two Moxes ({1}{G}) before the attack: the boast is refused because the Seeker has not attacked. The Seeker attacks (Bot2 to 17).
+# Turn 5, after the attack, two Moxes pay {1}{G}, and the search finds the Forest from the library (the two Swamps are drawn first).
+# Taiga (a land, but not basic) and Llanowar Elves can't be found. The Forest is then played from hand on the same turn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Horizon Seeker
+Plains
+Plains
+Plains
+Swamp
+Swamp
+Forest
+Taiga
+Llanowar Elves
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Horizon Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+! Bot1.Battlefield.Horizon Seeker#1.Activate
+Bot1.Attack(Horizon Seeker#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Attack(Horizon Seeker#1 > Bot2)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Horizon Seeker#1.Activate
+! Bot1.Search(Taiga)
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Forest
+? Bot2.Life = 14
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Horizon Seeker.Power = 3
+Bot1.Battlefield.Forest.Tapped = false

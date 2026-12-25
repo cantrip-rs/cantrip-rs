@@ -1,0 +1,79 @@
+# Fool's Tome: "{2}, {T}: Draw a card. Activate only if you have no cards in hand." (CR 602.5b) On turn 3 Bot2's hand is empty, but
+# Bot1 holds the Swamp it drew, so the ability is refused; once the Swamp is played it is activated for {2} and draws.
+
+[Bot1 Deck]
+Fool's Tome
+Black Lotus
+Sol Ring
+Memnite
+Ornithopter
+Mox Pearl
+Forest
+Swamp
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Memnite x7
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Fool's Tome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+? Bot2.Hand.Count = 0
+? Bot1.Hand = Swamp
+! Bot1.Battlefield.Fool's Tome.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Fool's Tome.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Fool's Tome.Tapped = True
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Storm Crow

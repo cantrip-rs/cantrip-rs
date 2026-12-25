@@ -1,0 +1,8 @@
+{
+  "name": "Demon's Disciple",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Cleric",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "When this creature enters, each player sacrifices a creature or planeswalker of their choice."
+}

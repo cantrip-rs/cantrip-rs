@@ -1,0 +1,78 @@
+# Volrath the Fallen: "{1}{B}, Discard a creature card: Volrath gets +X/+X until end of turn, where X is the discarded card's mana
+# value." On turn 13 Bot1 discards Grizzly Bears (mana value 2) and Volrath, a 6/4, becomes 8/6; discarding the Island is refused
+# (it is not a creature card). The mana value is read as the card last existed (CR 608.2h, 202.3).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Volrath the Fallen
+Grizzly Bears
+Island
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Volrath the Fallen.Cast
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Volrath the Fallen.Activate
+! Bot1.Choose(Island)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Volrath the Fallen.Power = 8
+? Bot1.Battlefield.Volrath the Fallen.Toughness = 6
+? Bot1.Graveyard.Count = 1
+? Bot1.Hand.Count = 5

@@ -1,0 +1,52 @@
+# Shriekwood Devourer {5}{G}{G} is cast on turn 1 from Forest, three Moxes and Black Lotus (7 mana). On turn 3 both Forests are tapped
+# and the Devourer attacks Bot2 alone: "whenever you attack with one or more creatures" triggers once, and X is the greatest power among
+# those creatures, 7 (CR 603.2c, 608.2h). Up to seven lands are asked for; both tapped Forests untap (CR 701.26b). Bot2 takes 7.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Shriekwood Devourer
+Forest x12
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shriekwood Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shriekwood Devourer > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Forest#1; Bot1.Battlefield.Forest#2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Forest#1.Tapped = false
+Bot1.Battlefield.Forest#2.Tapped = false

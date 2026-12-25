@@ -1,0 +1,58 @@
+# Blight Titan's deathtouch (CR 702.2b): on turn 3 the 6-power Titan attacks, and Bot2's Wall of Stone (0/8, Defender) blocks it. Six
+# damage would not kill an 8-toughness Wall, but deathtouch makes any damage lethal (CR 702.2c), so the Wall dies. Bot2 takes nothing.
+# Bot2's Black Lotus (3 Red) and a Mountain pay {1}{R}{R} for the Wall on turn 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Blight Titan
+Island
+Island
+Island
+Island
+Memnite
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blight Titan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blight Titan > Bot2)
+Bot2.Block(Wall of Stone > Blight Titan)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Wall of Stone; Black Lotus
+Bot2.Life = 20

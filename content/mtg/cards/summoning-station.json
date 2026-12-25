@@ -1,0 +1,6 @@
+{
+  "name": "Summoning Station",
+  "manaCost": "{7}",
+  "type": "Artifact",
+  "oracleText": "{T}: Create a 2/2 colorless Pincher creature token.\nWhenever an artifact is put into a graveyard from the battlefield, you may untap this artifact."
+}

@@ -1,0 +1,64 @@
+# Warping Wurm phases out in Bot1's untap step on turn 3, before its upkeep trigger could trigger. On turn 5 it phases in: it gets a
+# +1/+1 counter, and Bot1 declines to pay, so it phases out again in the upkeep. On turn 7 it phases in a second time and keeps the
+# first counter (CR 702.26e): two counters. Bot1 pays exactly {2}{G}{U}, so it stays and attacks as a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Warping Wurm
+Sol Ring
+Forest
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Warping Wurm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Bot1.PhasedOut = Warping Wurm
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Triggers(unless you pay; put a +1/+1 counter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.PhasedOut = Warping Wurm
+[T7 Bot1.Upkeep]
+Bot1.Triggers(unless you pay; put a +1/+1 counter)
+? Bot1.Battlefield.Warping Wurm.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.PayCost
+? Bot1.Mana =
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Warping Wurm.Counters.PlusOnePlusOne = 2
+Bot1.Attack(Warping Wurm > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.PhasedOut.Count = 0

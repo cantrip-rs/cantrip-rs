@@ -1,0 +1,50 @@
+# Thickest in the Thicket: Black Lotus cast on turn 1, then on turn 3 Bot1 activates the Lotus (GGG), Mox Emerald (G) and Forest (G)
+# to pay {3}{G}{G}. Grizzly Bears (2/2, cast turn 1) is the only creature, so the enters trigger targets it and puts 2 counters on it:
+# it becomes 4/4. At the end step Bot1 controls the greatest power, so it draws two cards (Plains, Plains) and keeps the rest.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Forest
+Forest
+Grizzly Bears
+Thickest in the Thicket
+Island
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thickest in the Thicket.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Hand.Count = 5

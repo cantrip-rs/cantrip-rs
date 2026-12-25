@@ -1,0 +1,8 @@
+{
+  "name": "Bloodmist Infiltrator",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, you may sacrifice another creature. If you do, this creature can't be blocked this turn."
+}

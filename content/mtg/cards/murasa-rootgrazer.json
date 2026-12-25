@@ -1,0 +1,11 @@
+{
+  "name": "Murasa Rootgrazer",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Vigilance\n{T}: You may put a basic land card from your hand onto the battlefield.\n{T}: Return target basic land you control to its owner's hand.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

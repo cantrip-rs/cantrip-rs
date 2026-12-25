@@ -1,0 +1,52 @@
+# Oracle en-Vec: "any number" may be none. Bot2 chooses no creature, so on its next turn its Juggernaut, which attacks each
+# combat if able, can't attack, and at the end step nothing is destroyed. The turn after that it attacks.
+
+[Bot1 Deck]
+Oracle en-Vec
+Mox Pearl
+Plains
+Island x20
+
+[Bot2 Deck]
+Juggernaut
+Black Lotus
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oracle en-Vec.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Oracle en-Vec.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose()
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+? Bot2.Battlefield.Juggernaut.Tapped = false
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Juggernaut > Bot1)
+[T7 Bot1.Upkeep]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Battlefield = Mox Ruby; Juggernaut

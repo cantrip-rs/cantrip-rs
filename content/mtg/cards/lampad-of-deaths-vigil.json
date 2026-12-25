@@ -1,0 +1,8 @@
+{
+  "name": "Lampad of Death's Vigil",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment Creature — Nymph",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{1}, Sacrifice a creature: Each opponent loses 1 life and you gain 1 life."
+}

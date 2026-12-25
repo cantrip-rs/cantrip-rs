@@ -1,0 +1,42 @@
+# Thran Vigil: "Whenever one or more artifact and/or creature cards leave your graveyard during your turn" (CR 603.10a).
+# Only an artifact that is not a creature leaves Bot1's graveyard: Tormod's Crypt is cast on turn 1, then on turn 3 Bot1 casts
+# Thran Vigil, casts Ornithopter (an artifact creature, but it does not leave a graveyard) and activates the Crypt on its own
+# graveyard. The Crypt leaves alone, so the Vigil trigger puts one +1/+1 counter on the Ornithopter: 1/3.
+
+[Bot1 Deck]
+Forest
+Swamp
+Thran Vigil
+Ornithopter
+Tormod's Crypt
+Forest
+Forest x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thran Vigil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3

@@ -1,0 +1,41 @@
+# Elvish Mariner: X is the number of cards looked at. Bot1 casts Preordain ("Scry 2, then draw a card.") on turn 3 with one card in its
+# library, so it looks at one card (CR 701.22a) and may not target both of Bot2's nonland permanents, only one.
+
+[Bot1 Deck]
+Black Lotus
+Elvish Mariner
+Preordain
+Island x6
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Elvish Mariner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Preordain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Black Lotus)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Black Lotus.Tapped = false

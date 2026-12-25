@@ -1,0 +1,59 @@
+# Felidar Sovereign: "if you have 40 or more life" is read again as its upkeep trigger resolves (CR 603.4). Bot1 is at 40 when the
+# trigger goes on the stack; Bot2 answers with Lightning Bolt to Bot1's face (CR 117.1), so Bot1 is at 37 when it resolves,
+# and nothing happens. The next upkeep is Bot1's again, and the game goes on.
+
+[Life]
+Bot1: 40
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Felidar Sovereign
+Plains
+Plains
+Plains
+Island x30
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains x5
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Felidar Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 37
+? Result = InProgress
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot1.Life = 37

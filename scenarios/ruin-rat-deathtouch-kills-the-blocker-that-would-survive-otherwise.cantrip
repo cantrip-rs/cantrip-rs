@@ -1,0 +1,42 @@
+# Ruin Rat (1/1 deathtouch): Bot1 attacks with it on turn 3 and Bot2 blocks with Grizzly Bears (2/2). Deathtouch destroys the Bears even
+# though it deals only 1 damage, and the Rat dies to the Bears' 2. The Bears are then a card in an opponent's graveyard, so the Rat's
+# dies trigger exiles them. Without deathtouch the Bears would survive with 1 damage and the trigger would have nothing to exile.
+
+[Bot1 Deck]
+Black Lotus
+Ruin Rat
+Mox Jet
+Mox Pearl
+Island x20
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ruin Rat.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ruin Rat > Bot2)
+Bot2.Block(Grizzly Bears > Ruin Rat)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Graveyard = Ruin Rat; Black Lotus

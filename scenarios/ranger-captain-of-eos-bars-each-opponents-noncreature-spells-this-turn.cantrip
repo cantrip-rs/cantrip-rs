@@ -1,0 +1,63 @@
+# Ranger-Captain of Eos, sacrificed in Bot3's upkeep in a three-player game: "Your opponents can't cast noncreature
+# spells this turn." Bot2 and Bot3, each with an untapped Mountain, are refused Lightning Bolt in turn 3, while Bot3
+# plays its land and casts Memnite. Bot1 is no opponent of its own and casts its Bolt at Bot3. In turn 5 the effect
+# is over and Bot2 casts its Bolt at Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Ranger-Captain of Eos
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ranger-Captain of Eos.Cast
+Bot1.Decline
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot3.Upkeep]
+Bot1.Battlefield.Ranger-Captain of Eos.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard.Count = 2
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+! Bot3.Hand.Lightning Bolt.Cast
+! Bot2.Hand.Lightning Bolt.Cast
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot3.Main2]
+? Bot3.Life = 17
+? Bot3.Battlefield.Memnite.Power = 1
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T5 Bot2.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt

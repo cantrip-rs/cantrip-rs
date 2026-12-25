@@ -1,0 +1,46 @@
+# Lord of Change, "ward {3}": Bot2 targets it with Lightning Bolt and pays the ward exactly. Its Mountain and the two red mana left of
+# Black Lotus pay {3} (CR 702.21a, 118.12a), so the Bolt resolves and deals 3 damage to the 6/6 Lord, which survives it (CR 120.3).
+
+[Bot1 Deck]
+Lord of Change
+Mox Sapphire
+Black Lotus x2
+Island x30
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lord of Change.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Lord of Change)
+Bot2.Battlefield.Mountain.Activate
+Bot2.PayCost
+? Bot2.Mana =
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Lord of Change.Damage = 3
+Bot2.Graveyard = Lightning Bolt; Black Lotus

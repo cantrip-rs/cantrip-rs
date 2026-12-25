@@ -4,9 +4,7 @@ use cantrip_oracle as oracle;
 
 /// The Role under the caster, attached to the target; nothing when the target is no longer legal (CR 608.2b).
 fn create_role(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    tokens::create_role(g, &tokens::MONSTER_ROLE, item.controller, creature)?;
-    Ok(())
+    tokens::create_role_on_first_target(g, item, &tokens::MONSTER_ROLE)
 }
 
 /// The Adventure (CR 716.3b, 716.3d): Guard Change, "Create a Monster Role token attached to target creature you control."

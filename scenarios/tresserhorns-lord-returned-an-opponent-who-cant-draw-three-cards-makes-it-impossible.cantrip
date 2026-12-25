@@ -1,0 +1,47 @@
+# Bot2 controls Spirit of the Labyrinth, so no player can draw more than one card each turn. Bot2 can't draw three, and an
+# action that can't be done can't be chosen (CR 118.12a, 121.2b): Bot1 isn't asked, keeps its creatures and sacrifices the
+# Lord.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Tresserhorn's Lord, Returned
+Memnite
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Spirit of the Labyrinth
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Spirit of the Labyrinth.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tresserhorn's Lord, Returned.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield = Memnite; Memnite; Mox Jet; Mox Ruby; Ornithopter
+Bot1.Graveyard = Tresserhorn's Lord, Returned; Black Lotus
+Bot1.Life = 20

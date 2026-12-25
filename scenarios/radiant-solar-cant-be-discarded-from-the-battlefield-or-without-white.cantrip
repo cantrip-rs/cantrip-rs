@@ -1,0 +1,42 @@
+# Radiant Solar: its last ability works only from the hand and costs {W}. One red mana does not pay it, and the Solar on
+# the battlefield has no such ability to activate (CR 113.6).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Radiant Solar
+Radiant Solar
+Mox Ruby
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Radiant Solar#1.Activate(Mana: short)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Radiant Solar#1.Cast
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Radiant Solar.Activate
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Modes(Veils of Fear)
+Bot1.Decline
+Bot2.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Dungeon = Tomb of Annihilation: Veils of Fear

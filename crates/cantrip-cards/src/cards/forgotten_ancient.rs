@@ -2,12 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose, counters, effects, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever a player casts a spell" (CR 601.2i, 603.2): any player's spell, its controller's own and an opponent's alike. A
-/// spell cast, not a copy (CR 707.10).
-fn a_player_casts_a_spell(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
-    if matches!(event, Event::SpellCast { .. }) { Fired::PLAIN } else { None }
-}
-
 /// "You may move any number of +1/+1 counters from this creature onto other creatures." Not targeted: as the ability
 /// resolves its controller chooses how many and onto which creatures (its ruling; CR 608.2d) - any creatures but this one,
 /// whoever controls them - and choosing none is not moving any. A counter is moved by removing it from this creature and
@@ -33,7 +27,7 @@ fn move_counters_onto_other_creatures(g: &mut dyn Game, item: &StackItem) -> Res
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when(EventMask::SPELL_CAST, a_player_casts_a_spell),
+            triggers::A_PLAYER_CASTS_A_SPELL,
             effects::may_put_a_counter_on_this::<{ CounterKind::PlusOne as usize }>,
             "Whenever a player casts a spell, you may put a +1/+1 counter on this creature.",
         ),

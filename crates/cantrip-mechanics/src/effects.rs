@@ -36,6 +36,20 @@ pub fn gain_control_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     Ok(())
 }
 
+/// "Gain control of target creature. It becomes a [creature type] in addition to its other types." Two sentences, two
+/// continuous effects: the control change (layer 2, CR 613.1b) and then, at a later timestamp, the added type `TYPE`
+/// (`lands::sub(..)`; layer 4, CR 613.1d, 205.1b), read through the words of the source's text (CR 612.2). Neither has a
+/// duration (CR 611.2a), so both outlast the source. The creature, for a card that goes on to say more about it; none, and
+/// nothing done, when the target is illegal by now (CR 608.2b). Captivating Vampire and Sorin, Ravenous Neonate print it.
+pub fn gain_control_of_target_and_add_type<const TYPE: u16>(g: &mut dyn Game, item: &StackItem) -> Option<ObjectId> {
+    let creature = crate::targets::object(g, item, 0)?;
+    g.gain_control(item.object, creature, item.controller, Duration::Indefinite);
+    g.end_sentence();
+    let added = crate::lands::word(g, item.object, TYPE);
+    g.add_effect(item.object, creature, EffectKind::AddSubtype(added), Duration::Indefinite);
+    Some(creature)
+}
+
 /// "Gain control of target [permanent] for as long as you control this creature" (CR 611.2b): the ability's controller gains
 /// control of its first target for the uninterrupted `Duration::WhileSourceControlled` interval. Aladdin (artifact)
 /// and Thrull Champion (Thrull) print it.
@@ -87,6 +101,14 @@ pub fn look_at_top_put_any_lands_onto_the_battlefield_tapped_then_shuffle(g: &mu
 /// counters.
 pub fn enters_with_x_counters<const KIND: usize>(_: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     entering.counters[KIND] += entering.x as i32;
+    Ok(())
+}
+
+/// "[This] enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it" (CR 614.1c, 601.2h): all of
+/// the mana spent on the cast, the {X} part and any increase of the cost included. A permanent put onto the battlefield without
+/// being cast has spent none, so it enters with none. Gyrus, Waker of Corpses and Dyadrine, Synthesis Amalgam print it.
+pub fn enters_with_plus_one_counter_per_mana_spent(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    entering.counters[CounterKind::PlusOne as usize] += g.obj(entering.object).spent.total() as i32;
     Ok(())
 }
 
@@ -175,7 +197,8 @@ pub fn target_creature_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: 
 
 /// "Target creature gets +X/+0 until end of turn" (`P` 1, `T` 0) or "-X/-X" (both -1) (CR 107.3a, 611.2a): `P` and `T` times the X
 /// announced for the spell or ability, whichever cost was paid; nothing if the target is no longer legal as it resolves (CR 608.2b).
-/// Howl from Beyond, Slice from the Shadows, Blazing Shoal and Sickening Shoal print it.
+/// Howl from Beyond, Slice from the Shadows, Blazing Shoal and Sickening Shoal print it, and with the X a cost chose - cards revealed from
+/// a hand or exiled from a graveyard - Martyr of Spores and Painbringer; Cackling Witch pays {X}.
 pub fn target_creature_gets_x_times<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(creature) = crate::targets::object(g, item, 0) {
         let x = i32::try_from(item.x).unwrap_or(i32::MAX);
@@ -187,12 +210,7 @@ pub fn target_creature_gets_x_times<const P: i32, const T: i32>(g: &mut dyn Game
 /// "[Source] deals X damage to each creature without flying and each player" (CR 107.3a, 120.3): one event for every creature
 /// without flying on the battlefield and each player, the spell's X to each. Earthquake and Molten Disaster print it.
 pub fn x_damage_to_each_creature_without_flying_and_each_player(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let grounded = |id: &ObjectId| g.chars(*id).is(CardType::Creature) && !g.chars(*id).keywords.has(Keyword::Flying);
-    let mut hits: Vec<(ObjectId, Target, u32)> =
-        g.state().battlefield().iter().copied().filter(grounded).map(|id| (item.object, Target::Object(id), item.x)).collect();
-    hits.extend(g.state().apnap().map(|p| (item.object, Target::Player(p), item.x)));
-    g.damage_together(&hits);
-    Ok(())
+    damage_each_creature_without_flying_and_each_player(g, item, item.x)
 }
 
 /// "Target creature gets -X/-X until end of turn, where X is the number of permanent cards in your graveyard" (CR 110.4a, 608.2h):
@@ -261,6 +279,47 @@ pub fn target_creature_gets_plus_x_plus_0_for_this_power(g: &mut dyn Game, item:
     Ok(())
 }
 
+/// "This creature gets +X/+X until end of turn, where X is its power" (CR 611.2a, 608.2h): X is the power this creature has as the
+/// ability resolves, or as it last was on the battlefield if it has left (CR 113.7a); a negative power gives zero (CR 107.1b). The
+/// pump is on this creature itself, so it does nothing once the creature has left the battlefield (CR 400.7). Yew Spirit and
+/// Chameleon Colossus print it.
+pub fn this_gets_plus_x_x_for_this_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let x = crate::targets::power_or_last_known(g, item.object).max(0);
+    crate::pump(g, item.object, item.object, x, x);
+    Ok(())
+}
+
+/// "This creature gets +X/+0 until end of turn, where X is the sacrificed creature's power" or "the power of the creature tapped this
+/// way" (CR 608.2h, 611.2a): X is read once, as the ability resolves, from the one creature its cost sacrificed or tapped
+/// (`Query::cost_objects`): the power it has then, or the power it last had on the battlefield once it has left; a negative power
+/// gives zero (CR 107.1b). The pump is on the ability's own source, so it does nothing once that has left the battlefield (CR 400.7).
+/// Dina, Soul Steeper and Impelled Giant print it.
+pub fn this_gets_plus_x_plus_0_for_the_cost_creatures_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(&creature) = g.cost_objects(item).first() else { return Ok(()) };
+    let x = crate::targets::power_or_last_known(g, creature).max(0);
+    crate::pump(g, item.object, item.object, x, 0);
+    Ok(())
+}
+
+/// "This creature gets +X/+0 until end of turn, where X is the number of artifacts you control" (CR 608.2h, 611.2a): X is counted once,
+/// as the ability resolves, the creature itself included when it is an artifact. It does nothing once the creature has left the
+/// battlefield (CR 400.7). Hellkite Igniter and Aerid Konstrari (after it creates a Heartwood token) print it.
+pub fn this_gets_plus_x_plus_0_for_artifacts_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let x = crate::artifacts_you_control(g, item.controller) as i32;
+    crate::pump(g, item.object, item.object, x, 0);
+    Ok(())
+}
+
+/// "Target creature gets +X/+X until end of turn, where X is the number of creatures you control" (CR 608.2h, 611.2a): X is counted
+/// once, as the spell or ability resolves; with the target illegal nothing happens (CR 608.2b). Elder of Laurels and Frontline Rush
+/// print it.
+pub fn target_creature_gets_plus_x_x_for_creatures_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let x = crate::creatures_you_control(g, item.controller) as i32;
+    crate::pump(g, item.object, creature, x, x);
+    Ok(())
+}
+
 /// "Until end of turn, target creature gets +`P`/+`T` and gains 'When this creature dies, …'" (CR 611.2a, 613.1f): both are continuous
 /// effects of the resolving spell or ability on its first target, one instruction (CR 608.2b: nothing if it is no longer a legal
 /// target), the granted ability being the card's delayed ability `N`. Fake Your Own Death, Perigee Beckoner and Presumed Dead print it.
@@ -304,6 +363,20 @@ pub fn target_doesnt_untap_during_its_controllers_next_untap_step(g: &mut dyn Ga
     Ok(())
 }
 
+/// "Tap that creature and it doesn't untap during its controller's next untap step" (CR 701.26a, 502.3, 611.2a): the creature the
+/// trigger is about, if it is still on the battlefield (CR 400.7), tapped and held through the next untap step of whoever controls it
+/// then; one already tapped is held too. Frostwalk Bastion, Matsu-Tribe Sniper, Kashi-Tribe Warriors, Orochi Ranger, Kashi-Tribe
+/// Reaver and Matsu-Tribe Birdstalker print it. Queen of Ice and Mercurial Kite say it in two sentences, which do the same: the tap
+/// is an event of its own, and the second sentence is one more change.
+pub fn tap_that_creature_and_it_doesnt_untap(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(creature) = item.subject else { return Ok(()) };
+    if crate::targets::permanent(g, creature) {
+        g.tap(creature);
+        g.add_effect(item.object, creature, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
+    }
+    Ok(())
+}
+
 /// "Target creature gets +`P`/+`T` until end of turn. You gain `LIFE` life" (CR 611.2a, 119.3, 608.2b): both are lost if the target is no
 /// longer legal as the spell resolves, since a spell with only illegal targets does not resolve. Which creatures may be targeted is the
 /// card's own. Moment of Triumph (+2/+2, 2 life), Syphon Fuel (-6/-6, 2) and Locthwain Scorn (-3/-3, 2) print it.
@@ -318,6 +391,16 @@ pub fn target_creature_gets_and_you_gain_life<const P: i32, const T: i32, const 
 /// Killian's Confidence (+1/+1), Fleeting Distraction (-1/-0), Rebellious Strike and Sugar Rush (+3/+0) print it.
 pub fn target_creature_gets_then_draw_a_card<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     target_creature_gets::<P, T>(g, item)?;
+    g.end_sentence();
+    draw(g, item, 1)
+}
+
+/// "Target creature gets +`power`/+`toughness` and gains `keyword` until end of turn. Draw a card." (CR 611.2a, 121.1): two sentences,
+/// the creature being the ability's first target; if it is no longer a legal target as the ability resolves, the ability does not
+/// resolve and nothing, the draw included, happens (CR 608.2b). Basilica Skullbomb (+2/+2, flying) and Maze Skullbomb (+3/+3,
+/// trample) print it.
+pub fn target_creature_gets_and_gains_then_draw_a_card(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keyword: Keyword) -> Result<(), Suspend> {
+    target_creature_gets_and_gains(g, item, power, toughness, keyword)?;
     g.end_sentence();
     draw(g, item, 1)
 }
@@ -375,6 +458,16 @@ pub fn target_creature_gets_and_gains_indestructible<const P: i32, const T: i32>
 /// target as the ability resolves (CR 608.2b). The Map token, Lodestone Needle's back face and Miner's Guidewing print it.
 pub fn target_creature_explores(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(creature) = crate::targets::object(g, item, 0) {
+        crate::explore(g, creature)?;
+    }
+    Ok(())
+}
+
+/// "It explores" or "that creature explores" of the creature a trigger is about (CR 701.44a), "whenever a creature you control
+/// enters" for one: it explores even if it has left the battlefield by then (CR 701.44c). Path of Discovery and Captain Kathryn
+/// Janeway print it.
+pub fn subject_explores(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(creature) = item.subject {
         crate::explore(g, creature)?;
     }
     Ok(())
@@ -675,6 +768,28 @@ pub fn creatures_you_control_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mu
     Ok(())
 }
 
+/// "Permanents you control gain [keywords] until end of turn" (CR 109.2, 611.2c, 702): `creatures_you_control_gain_until_end_of_turn`
+/// for the permanents of every type `item`'s controller controls as it resolves, and none that enters later. Boros Charm, Ultimate
+/// Magic: Holy and Soul of New Phyrexia (indestructible), Heroic Intervention and Restoration Magic (hexproof and indestructible)
+/// print it.
+pub fn permanents_you_control_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    permanents_you_control_where_gain_set(g, item, Keywords(KEYWORDS), |_, _| true);
+    Ok(())
+}
+
+/// "All creatures gain [keywords] until end of turn" (CR 611.2, 611.2c, 702): every creature on the battlefield as it resolves,
+/// whoever controls it, and none that enters later. Kenrith, the Returned King (trample and haste) and Towering Titan (trample)
+/// print it.
+pub fn all_creatures_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures = creatures_on_the_battlefield(&*g);
+    instruction(g, |g| {
+        for id in creatures {
+            g.add_effect(item.object, id, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+        }
+    });
+    Ok(())
+}
+
 /// "Other creatures you control gain [keywords] until end of turn" (CR 611.2, 611.2c, 702): `creatures_you_control_gain` for the
 /// creatures `item`'s controller controls but its source, and no creature that enters later. Blood-Sport Champion's "if it was
 /// kicked, other creatures you control gain deathtouch until end of turn" prints it.
@@ -683,11 +798,27 @@ pub fn other_creatures_you_control_gain(g: &mut dyn Game, item: &StackItem, keyw
     creatures_you_control_where_gain(g, item, keywords, move |_, id| id != source);
 }
 
+/// "Other creatures you control gain [keywords] until end of turn" as the whole effect of an ability (CR 611.2, 611.2c, 702):
+/// `other_creatures_you_control_gain` with the keywords printed, `KEYWORDS` a `Keywords` as `u128`
+/// (`Keywords::of(&[Keyword::Deathtouch]).0`). Blood-Sport Champion (deathtouch) and Goring Ceratops (double strike) print it.
+pub fn other_creatures_you_control_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let source = item.object;
+    permanents_you_control_where_gain_set(g, item, Keywords(KEYWORDS), |g, id| id != source && g.chars(id).is(CardType::Creature));
+    Ok(())
+}
+
 /// "All creatures get +`power`/+`toughness` until end of turn" (CR 611.2, 611.2c): every creature on the battlefield as
 /// `source`'s spell or ability resolves, whoever controls it, and no creature that enters later. Toxic Deluge (-X/-X) and
 /// Withering Curse (-2/-2) print it.
 pub fn pump_all_creatures(g: &mut dyn Game, source: ObjectId, power: i32, toughness: i32) {
     pump_creatures_where(g, source, |_, _| true, power, toughness);
+}
+
+/// "All creatures get +`P`/+`T` until end of turn" as a spell's, a mode's or an ability's whole effect: `pump_all_creatures` for
+/// printed numbers. Night Incarnate and Rise of the Deathbringer (-3/-3) and Rags (-2/-2) print it.
+pub fn all_creatures_get<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    pump_all_creatures(g, item.object, P, T);
+    Ok(())
 }
 
 /// "Creatures other than [these] get +`power`/+`toughness` until end of turn" (CR 611.2, 611.2c): `pump_all_creatures`, with
@@ -820,15 +951,21 @@ pub fn put_loyalty_counter_on_each_planeswalker_you_control(g: &mut dyn Game, it
     Ok(())
 }
 
+/// The creatures `player` controls with a +1/+1 counter on them, as the ability resolves (CR 122.1, 608.2h). Armorcraft Judge and
+/// Dai Li Agents count them, Chronicler of Heroes asks for one, Inspiring Call counts them and gives those same ones
+/// indestructible.
+pub fn creatures_you_control_with_plus_one_counters(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
+    q.permanents_of(player)
+        .into_iter()
+        .filter(|&id| q.chars(id).is(CardType::Creature) && q.obj(id).counters(CounterKind::PlusOne) > 0)
+        .collect()
+}
+
 /// "Put a +1/+1 counter on each creature you control that has a +1/+1 counter on it": the creatures `item`'s controller controls
 /// as it resolves with one on them (CR 608.2h), all at once (CR 608.2, 101.4: one event). Edgar, Moonlit Sovereign and Slurrk,
 /// All-Ingesting print it.
 pub fn plus_one_counter_on_each_creature_you_control_with_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let creatures: Vec<ObjectId> = g
-        .permanents_of(item.controller)
-        .into_iter()
-        .filter(|&id| g.chars(id).is(CardType::Creature) && g.obj(id).counters(CounterKind::PlusOne) > 0)
-        .collect();
+    let creatures = creatures_you_control_with_plus_one_counters(g, item.controller);
     counters_on_each(g, &creatures, CounterKind::PlusOne, 1);
     Ok(())
 }
@@ -974,12 +1111,41 @@ pub fn plus_one_counters_on_target<const N: i32>(g: &mut dyn Game, item: &StackI
     Ok(())
 }
 
+/// "Put N [kind] counters on target [creature]" (CR 122.1, 608.2b) for a kind other than +1/+1, the first target still legal on
+/// resolution; with none chosen or none legal nothing is put on. `KIND` is `CounterKind::X as usize`. Perrie, the
+/// Pulverizer and Singer of Swift Rivers (shield), Alchemist's Assistant (lifelink), Lyna, Veil of Vengeance (shadow) and Armor
+/// Thrull (+1/+2) print it.
+pub fn put_counters_on_target<const KIND: usize, const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(object) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.add_counters(object, CounterKind::ALL[KIND], N);
+    Ok(())
+}
+
 /// "Distribute N +1/+1 counters among [one or more target creatures]" (CR 601.2d, 122.1): each target its share, fixed as
 /// the spell or ability was put on the stack, a target illegal as it resolves left out with its share (CR 608.2b; the
 /// rulings of Jade Seedstones and The Earth Crystal). Jade Seedstones, Elusive Otter's Grove's Bounty, The Earth
 /// Crystal, Quirion Beastcaller and Jugan, the Rising Star (which its controller may do) print it.
 pub fn distribute_plus_one_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::counters_divided(g, item, CounterKind::PlusOne);
+    Ok(())
+}
+
+/// "Turn target face-down creature face up" (CR 708.2, 708.7, 708.8): the controller of the spell or ability turns it up, even
+/// where the creature is an opponent's; a manifested or cloaked instant or sorcery card is revealed and stays face down (CR
+/// 701.40g, 701.58g). Nothing happens if the target is no longer legal, one already turned up included (CR 608.2b). Break Open
+/// and Expose the Culprit print it.
+pub fn turn_first_target_face_up(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.turn_face_up(permanent, item.controller);
+    Ok(())
+}
+
+/// "Target [player] skips all combat phases of their next turn" (CR 500.11, 614.10): of the next turn that player begins, however
+/// many combat phases it would have; a target no longer legal skips nothing (CR 608.2b). False Peace and Empty City Ruse print it.
+pub fn target_player_skips_combat_phases_of_next_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        g.skip_combat_phases_of_next_turn(item, player);
+    }
     Ok(())
 }
 
@@ -1026,8 +1192,14 @@ pub fn may_put_a_counter_on_this<const KIND: usize>(g: &mut dyn Game, item: &Sta
 /// still the permanent that triggered (CR 400.7), the life is gained whatever became of it. Syr Vondam, Sunstar Exemplar and
 /// Shabraz, the Skyshark print it.
 pub fn plus_one_counter_on_this_and_gain_a_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    plus_one_counter_on_this_and_gain_life::<1>(g, item)
+}
+
+/// "Put a +1/+1 counter on [this creature] and you gain `LIFE` life" (CR 122.1, 119.3): `plus_one_counter_on_this_and_gain_a_life`
+/// for any amount of life. Wildgrowth Walker (3) prints it.
+pub fn plus_one_counter_on_this_and_gain_life<const LIFE: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     plus_one_counter_on_this(g, item)?;
-    gain_life(g, item, 1)
+    gain_life(g, item, LIFE)
 }
 
 /// "Put a +1/+1 counter on [this creature] and it deals 1 damage to each opponent" (CR 122.1, 120.3): the counter goes on only while
@@ -1048,7 +1220,8 @@ pub fn x_plus_one_counters_on_this(g: &mut dyn Game, item: &StackItem) -> Result
 }
 
 /// "Put a +1/+1 counter on it", "it" the permanent the trigger is about (its subject, not a target): nothing if it is no longer
-/// on the battlefield by now, a new object (CR 400.7, 608.2b). Curse of Predation, Securitron Squadron, Miriam, Herd Whisperer and Growing Dread print it.
+/// on the battlefield by now, a new object (CR 400.7, 608.2b). Curse of Predation, Securitron Squadron, Miriam, Herd Whisperer,
+/// Growing Dread and Rite of Passage print it.
 pub fn plus_one_counter_on_that_permanent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(permanent) = item.subject.object().filter(|&p| crate::targets::permanent(g, p)) {
         g.add_counters(permanent, CounterKind::PlusOne, 1);
@@ -1205,6 +1378,23 @@ pub fn destroy_all_of_type<const TYPE: u8>(g: &mut dyn Game, _: &StackItem) -> R
     Ok(())
 }
 
+/// "Destroy all artifacts, creatures, and enchantments" (CR 701.8a): every one of them on the battlefield, whoever controls it,
+/// destroyed at once, the source too if it is one. Magus of the Disk and Nevinyrral's Disk print it.
+pub fn destroy_all_artifacts_creatures_and_enchantments(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    let doomed = |id: &ObjectId| [CardType::Artifact, CardType::Creature, CardType::Enchantment].iter().any(|&kind| g.chars(*id).is(kind));
+    let doomed: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(doomed).collect();
+    g.destroy_all(&doomed);
+    Ok(())
+}
+
+/// "Destroy all other creatures" (CR 701.8a): every creature on the battlefield except the source of the ability, whoever controls
+/// it, destroyed at once. Amalia Benavides Aguirre and Myojin of Cleansing Fire print it.
+pub fn destroy_all_other_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let doomed: Vec<ObjectId> = creatures_on_the_battlefield(g).into_iter().filter(|&id| id != item.object).collect();
+    g.destroy_all(&doomed);
+    Ok(())
+}
+
 /// "Destroy all [subtype]" as a spell's whole effect, `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): every permanent on the
 /// battlefield with the subtype as the spell resolves, whoever controls it, destroyed at once (CR 701.8a, 608.2c, 101.4), the
 /// subtype read through the words of the spell's text (CR 612.2), so a text change ("Plains" to "Islands") changes what it
@@ -1226,6 +1416,20 @@ pub fn first_target_cant_block_this_turn(g: &mut dyn Game, item: &StackItem) -> 
     Ok(())
 }
 
+/// "[This] deals `N` damage to [target]. If it's a creature, it can't block this turn." (CR 120.3, 509.1b, 611.2a): the target is
+/// judged a creature as the damage is about to be dealt. The restriction is an effect on that creature, not an ability it gains; it
+/// does not depend on the damage, and one that dies is a new object it does not follow (CR 400.7). Nothing at a target no longer
+/// legal (CR 608.2b). Duel Tactics (whose target is always a creature) and Searing Barb print it.
+pub fn damage_first_target_and_a_creature_cant_block_this_turn<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creature = crate::targets::object(g, item, 0).filter(|&id| g.chars(id).is(CardType::Creature));
+    crate::damage_target(g, item, 0, N);
+    g.end_sentence();
+    if let Some(creature) = creature {
+        g.add_effect(item.object, creature, EffectKind::CantBlock, Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
 /// "Target creature can't attack or block this turn" (CR 508.1c, 509.1b, 611.2a): the resolving object's first target, if it is
 /// still legal (CR 608.2b), gets both restrictions until end of turn, as one instruction (CR 608.2c) - effects on the creature, not
 /// abilities it gains, and a creature already declared as an attacker or blocker stays in the combat (CR 506.4a, the rulings).
@@ -1236,6 +1440,16 @@ pub fn first_target_cant_attack_or_block_this_turn(g: &mut dyn Game, item: &Stac
             g.add_effect(item.object, creature, EffectKind::CantAttack, Duration::EndOfTurn);
             g.add_effect(item.object, creature, EffectKind::CantBlock, Duration::EndOfTurn);
         });
+    }
+    Ok(())
+}
+
+/// "Target creature can't attack this turn" (CR 508.1c, 611.2a): the resolving object's first target, if it is still legal (CR
+/// 608.2b), can't attack until end of turn - an effect on the creature, not an ability it gains. A creature already declared as
+/// an attacker stays in the combat (CR 506.4a). Netter en-Dal and Martyred Rusalka print it.
+pub fn first_target_cant_attack_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        g.add_effect(item.object, creature, EffectKind::CantAttack, Duration::EndOfTurn);
     }
     Ok(())
 }
@@ -1321,6 +1535,32 @@ pub fn draw_a_card_and_gain_life<const N: i32>(g: &mut dyn Game, item: &StackIte
     gain_life(g, item, N)
 }
 
+/// "Draw a card" (CR 121.1) as the whole of an ability: one card for its controller. Ellivere of the Wild Court, Teferi's Imp, the Clue
+/// and Blood tokens (CR 111.10f, 111.10g), a blitzed creature and empower's Jace print it.
+pub fn draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    draw(g, item, 1)
+}
+
+/// "Discard a card" (CR 701.9a) as the whole of an ability: one card of its controller's choice; with an empty hand nothing is
+/// discarded. Teferi's Imp and Pale Rider of Trostad print it.
+pub fn discard_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::discard_chosen(g, item.controller, item.object, 1)?;
+    Ok(())
+}
+
+/// "This creature phases out" (CR 702.26b): the ability's source, if it is still on the battlefield (CR 400.7). Creeping Inn prints it.
+pub fn this_phases_out(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.phase_out(&[item.object]);
+    Ok(())
+}
+
+/// "Target creature phases out" (CR 702.26b, 115.1): the first target, or nothing when none was chosen or it is no longer legal
+/// (CR 608.2b). Shimmering Efreet and Talon Gates of Madara (up to one) print it.
+pub fn target_creature_phases_out(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.phase_out(&crate::targets::legal_objects(g, item));
+    Ok(())
+}
+
 /// "Draw CARDS cards and create TREASURES Treasure tokens" (CR 121.1, 111.10a, 608.2c): the draw is finished before the tokens are
 /// made, and the Treasures, made by one instruction, are created together as one event (so "whenever one or more tokens enter"
 /// triggers once, CR 603.2c). Deadly Dispute and Seize the Spoils (two cards, a Treasure), The Sackville-Bagginses and Redrock
@@ -1381,8 +1621,8 @@ pub fn draw_then_put_two_back(g: &mut dyn Game, item: &StackItem, n: u32) -> Res
 
 /// "[Player] chooses N cards from their hand and puts them on top of their library in any order" (CR 608.2d, 401.4): the cards are
 /// chosen together (as many as the hand holds, up to `n`) and put back one at a time in the order chosen, so the last chosen ends
-/// on top. Brainstorm, Brainsurge and Jace, the Mind Sculptor's 0 ability (two, through `draw_then_put_two_back`) and Stunted
-/// Growth (three, for the player it targets) print it.
+/// on top. Brainstorm, Riverwise Augur, Brainsurge and Jace, the Mind Sculptor's 0 ability (two, through
+/// `draw_then_put_two_back`) and Stunted Growth (three, for the player it targets) print it.
 pub fn put_cards_from_hand_on_top(g: &mut dyn Game, player: PlayerId, source: ObjectId, n: u32) -> Result<(), Suspend> {
     let hand = g.state().zone(Zone::hand(player)).to_vec();
     let cards = crate::choose::select(g, player, source, Purpose::PutOnTop, hand, crate::select::cards(crate::select::as_many_as_can(n)))?;
@@ -1540,13 +1780,38 @@ pub fn discard_any_number_then_draw(g: &mut dyn Game, player: PlayerId, source: 
     Ok(())
 }
 
-/// "Each player draws `N` cards" (CR 121.1, 121.2c): every player still in the game draws them, in turn order from the active
-/// player. Winter, Misanthropic Guide prints it for two.
-pub fn each_player_draws<const N: u32>(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+/// "Each player draws" `n` cards, a number read as the ability resolves (CR 121.1, 121.2c, 608.2h): every player still in the game
+/// draws them, in turn order from the active player. Folio of Fancies (X) and Otherworld Atlas (its charge counters) print it, and
+/// it is the body of `each_player_draws`.
+pub fn each_player_draws_that_many(g: &mut dyn Game, n: u32) {
     for player in g.state().apnap().collect::<Vec<_>>() {
-        g.draw(player, N);
+        g.draw(player, n);
     }
+}
+
+/// "Each player draws `N` cards" (CR 121.1, 121.2c): `each_player_draws_that_many` for a printed number. Winter, Misanthropic Guide
+/// prints it for two.
+pub fn each_player_draws<const N: u32>(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    each_player_draws_that_many(g, N);
     Ok(())
+}
+
+/// "Draw a card for each `KIND` counter on [this permanent]" (CR 121.1, 122.1): counted as the ability resolves. A source that has
+/// left the battlefield - sacrificed to pay the ability's cost, or dead - is counted as it last existed there (CR 608.2h), and one
+/// with no such counter draws nothing. Culling Dais and Barrin's Codex (sacrificed as the cost) and Marketback Walker (as it dies)
+/// print it.
+pub fn draw_for_each_counter_on_this<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let counters = g.obj(item.object).counters(CounterKind::ALL[KIND]).max(0) as u32;
+    draw(g, item, counters)
+}
+
+/// "Put a `KIND` counter on [this permanent], then draw a card for each `KIND` counter on it" (CR 122.1, 121.1, 608.2c): the counters
+/// are counted after the new one is put, so the first time draws one card. A source that has left the battlefield gets no counter
+/// and is counted as it last existed there (CR 608.2h). The One Ring (burden), Insight Engine (charge) and Mind
+/// Unbound (lore) print it.
+pub fn put_a_counter_on_this_then_draw_for_each<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    counters_on_self::<KIND, 1>(g, item)?;
+    draw_for_each_counter_on_this::<KIND>(g, item)
 }
 
 /// "Each player draws a card" (CR 121.1, 121.2c): `each_player_draws` for one. Faerie Mastermind and Geier Reach Sanitarium
@@ -1638,16 +1903,24 @@ pub fn may_discard(g: &mut dyn Game, player: PlayerId, source: ObjectId, rule: S
     Ok(!g.discard_together(&chosen).is_empty())
 }
 
+/// "Sacrifice any number of lands" (CR 701.21a, 608.2d): the controller chooses, as the effect resolves and not as a cost, any number
+/// of the lands they control, none included, and they are sacrificed together. How many were actually sacrificed, a merged permanent
+/// once (CR 731.2) and not the cards it became, for "that many" (CR 608.2c); the instruction is ended, so what follows sees them gone.
+/// Scapeshift and Genesis Device (through `sacrifice_any_number_of_lands_for_lands`) and Mana Seism print it.
+pub fn sacrifice_any_number_of_lands(g: &mut dyn Game, you: PlayerId, source: ObjectId) -> Result<u32, Suspend> {
+    let lands: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&p| g.chars(p).is(CardType::Land)).collect();
+    let chosen = crate::choose::select(g, you, source, Purpose::Sacrifice, lands, crate::select::land_cards(crate::select::ANY_NUMBER))?;
+    let sacrificed = g.sacrifice(you, &chosen).count();
+    g.end_sentence();
+    Ok(sacrificed)
+}
+
 /// "Sacrifice any number of lands, then search your library for up to that many land cards, put them onto the battlefield
 /// tapped, then shuffle" (CR 701.21a, 608.2c-d, 701.23b). The number found is the number actually sacrificed; the search and
 /// shuffle still happen when the player sacrifices none. Scapeshift and Genesis Device print it.
 pub fn sacrifice_any_number_of_lands_for_lands(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let lands: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&p| g.chars(p).is(CardType::Land)).collect();
-    let chosen = crate::choose::select(g, you, item.object, Purpose::Sacrifice, lands, crate::select::land_cards(crate::select::ANY_NUMBER))?;
-    // "That many" is the lands sacrificed, a merged permanent once (CR 731.2), not the cards they became.
-    let sacrificed = g.sacrifice(you, &chosen).count();
-    g.end_sentence();
+    let sacrificed = sacrifice_any_number_of_lands(g, you, item.object)?;
     crate::library::find_to_battlefield(g, you, item.object, crate::select::land_cards(crate::select::up_to(sacrificed)), true)?;
     Ok(())
 }
@@ -1686,10 +1959,11 @@ pub fn may_sacrifice(g: &mut dyn Game, player: PlayerId, source: ObjectId, rule:
 /// the hand holds one (CR 400.2), so with none, discarding takes nothing and is the same as neither. Nothing is asked with
 /// neither offered. Returns whether the sacrifice or the discard
 /// actually happened, for the "if you do" or reflexive "when you do" (CR 608.2c, 603.12) that follows. The options are the
-/// card's `labels`, in the order "Sacrifice ...", "Discard ...", "Neither". Chandra, Spark Hunter, Vision of Love and Kun Lun
+/// `labels` of the card whose text this is (`StackItem::ability`; a copy's source is another card, CR 707.2), in the order "Sacrifice ...", "Discard ...", "Neither". Chandra, Spark Hunter, Vision of Love and Kun Lun
 /// Warrior (an artifact, a card), Bullseye, Death Dealer (an artifact, a nonland card) and Highway Robbery (a land, a card)
 /// print it.
-pub fn may_sacrifice_or_discard(g: &mut dyn Game, player: PlayerId, source: ObjectId, sacrifice: CardType, discard: Selection) -> Result<bool, Suspend> {
+pub fn may_sacrifice_or_discard(g: &mut dyn Game, item: &StackItem, sacrifice: CardType, discard: Selection) -> Result<bool, Suspend> {
+    let (player, source) = (item.controller, item.object);
     const SACRIFICE: u8 = 0;
     const DISCARD: u8 = 1;
     const NEITHER: u8 = 2;
@@ -1710,7 +1984,7 @@ pub fn may_sacrifice_or_discard(g: &mut dyn Game, player: PlayerId, source: Obje
         return Ok(false);
     }
     options.push(NEITHER);
-    let card = g.obj(source).card;
+    let card = item.ability.card;
     let labels = options.iter().map(|&i| Label::Card(card, i)).collect();
     Ok(match options[crate::choose::one_of(g, player, source, labels)? as usize] {
         SACRIFICE => {
@@ -1729,7 +2003,7 @@ pub fn may_sacrifice_or_discard(g: &mut dyn Game, player: PlayerId, source: Obje
 /// `may_sacrifice_or_discard` for any card, then the cards are drawn only if it happened. Chandra, Spark Hunter and Kun Lun
 /// Warrior (an artifact, one card), Vision of Love (an artifact, two) and Highway Robbery (a land, two) print it.
 pub fn may_sacrifice_or_discard_to_draw(g: &mut dyn Game, item: &StackItem, sacrifice: CardType, n: u32) -> Result<(), Suspend> {
-    if may_sacrifice_or_discard(g, item.controller, item.object, sacrifice, crate::select::CARD)? {
+    if may_sacrifice_or_discard(g, item, sacrifice, crate::select::CARD)? {
         g.draw(item.controller, n);
     }
     Ok(())
@@ -1825,6 +2099,21 @@ pub fn each_player_discards_hand_then_draws_seven(g: &mut dyn Game, _: &StackIte
     Ok(())
 }
 
+/// "Put the cards in your hand on the bottom of your library in any order, then draw that many cards" (CR 401.4, 121.2a): `player`
+/// orders their whole hand (nobody else is asked, nothing is revealed: CR 400.2), the cards move together to the bottom, and "that
+/// many" is how many moved, a commander put into the command zone instead (CR 903.9b) among them (`moved_this_way`). An empty hand
+/// draws none (so does a player who left the game, whose cards left with them, CR 800.4a), and a library that had fewer cards than
+/// the hand held draws the cards just put there. Teferi's Puzzle Box (each draw step) and Mindmoil (each spell cast) print it.
+pub fn hand_to_library_bottom_then_draw(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<(), Suspend> {
+    let hand = g.state().zone(Zone::hand(player)).to_vec();
+    let order = crate::library::ask_library_order(g, player, source, &hand, DestinationKind::LibraryBottom)?;
+    let moved = moved_this_way(g, &order, |g| {
+        g.put_into_library(&order, LibraryPlace::Bottom);
+    });
+    g.draw(player, moved.len() as u32);
+    Ok(())
+}
+
 /// The discard-and-draw of the wheel for the given `players` (listed in turn order from the active player, CR 101.4): their
 /// hands go together (CR 701.9a), then each draws seven in that order (CR 121.2c). Wheel of Fortune and Reforge the Soul pass
 /// every player, Arc of Fortune those who chose it, Wheel and Deal the opponents it targeted.
@@ -1867,6 +2156,12 @@ pub fn target_player_gains<const N: i32>(g: &mut dyn Game, item: &StackItem) -> 
     target_player_gains_life(g, item, N)
 }
 
+/// "You gain X life" (CR 107.3a, 119.3): the X announced for the spell or ability, whichever cost was paid. Nourishing Shoal and
+/// Oracle of Nectars print it.
+pub fn gain_x_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    gain_life(g, item, item.x as i32)
+}
+
 /// "Target player gains X life": Alabaster Potion and Stream of Life (also prepared by Infirmary Healer).
 pub fn target_player_gains_x_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(player) = crate::targets::player(g, item, 0) {
@@ -1879,6 +2174,14 @@ pub fn target_player_gains_x_life(g: &mut dyn Game, item: &StackItem) -> Result<
 /// Onulet and Haywire Mite use this death trigger.
 pub const fn dies_gain_life<const N: i32>(text: &'static str) -> AbilityDef {
     triggered(crate::triggers::THIS_DIES, gain_life_amount::<N>, text)
+}
+
+/// "You gain life equal to its power" (CR 119.3, 608.2h, 113.7a): the power the object had as the ability resolves, or as it
+/// last was on the battlefield when it has left; a power of 0 or less gains nothing (CR 107.1b). Sunscourge Champion's enters
+/// trigger and the death triggers of Willow Geist, Bottle Golems and Conclave Mentor print it.
+pub fn gain_life_equal_to_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let life = crate::targets::power_or_last_known(g, item.object).max(0);
+    gain_life(g, item, life)
 }
 
 /// "Whenever this creature attacks, you gain N life" (CR 508.1m, 603.2, 119.3). Shopkeeper's Bane and Herald of Faith print
@@ -1913,6 +2216,29 @@ pub fn exile_target_card_and_gain_life<const N: i32>(g: &mut dyn Game, item: &St
 pub fn gain_life_for_differently_named_lands(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let n = crate::lands::differently_named_lands(g, item.controller) as i32;
     gain_life(g, item, n)
+}
+
+/// "You gain N life for each creature you control" (CR 119.3, 608.2c): counted as the ability resolves, so the creature that has
+/// the ability counts only if it is still on the battlefield. Angel of Renewal and Dwarven Priest print it.
+pub fn gain_life_per_creature_you_control<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures = crate::creatures_you_control(g, item.controller) as i32;
+    gain_life(g, item, N * creatures)
+}
+
+/// "You gain N life for each other creature you control" (CR 119.3, 608.2c): the ability's own source is not counted, on the
+/// battlefield or not. Speakeasy Server and Goldnight Redeemer print it.
+pub fn gain_life_per_other_creature_you_control<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let others = crate::creatures_you_control_except(g, item.controller, item.object) as i32;
+    gain_life(g, item, N * others)
+}
+
+/// "Target player's life total becomes N" (CR 119.5): the target gains or loses the difference, so a player who can't gain life
+/// keeps a total below N (CR 119.7), and one who can't lose life a total above it (CR 119.8). A target that is no longer legal
+/// changes nothing. Blessed Wind (20) and Magister Sphinx (10) print it.
+pub fn target_player_life_total_becomes<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = item.target(0).player() else { return Ok(()) };
+    g.set_life_total(player, N);
+    Ok(())
 }
 
 /// "You gain life equal to its toughness" (CR 119.3, 608.2h) as a triggered ability's callback: the toughness of the trigger's
@@ -1969,6 +2295,16 @@ pub fn target_creature_gets_while_source_tapped<const P: i32, const T: i32>(g: &
     Ok(())
 }
 
+/// "You gain 1 life for each attacking creature" and "you gain life equal to the number of attacking creatures" (CR 119.3, 508.1k,
+/// 608.2h): every creature attacking as the ability resolves (`attacking_creatures`), so one that has left combat since the trigger
+/// is not counted, and one that came in attacking is, though no attack was declared for it (the 2017-11-17 Path of Bravery ruling).
+/// Orim's Prayer and Path of Bravery print it.
+pub fn gain_life_for_each_attacking_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let attackers = crate::attacking_creatures(g) as i32;
+    g.gain_life(item.controller, attackers);
+    Ok(())
+}
+
 /// Gain the bounded quantity frozen by `.damage_amount()` from the matched
 /// damage events. This has no legacy `data[0]` fallback.
 pub fn gain_matched_damage_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -1994,6 +2330,16 @@ pub fn may_gain_1_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 pub fn may_gain_life(g: &mut dyn Game, item: &StackItem, ask: &'static Question, n: i32) -> Result<(), Suspend> {
     if ask_may(g, item.controller, item.object, Purpose::Ask(ask))? {
         g.gain_life(item.controller, n);
+    }
+    Ok(())
+}
+
+/// "You may gain `N` life" (CR 119.3, 608.2d) with the number printed on the card, asked of the ability's controller as it resolves
+/// and only of one who can gain life (CR 119.7). Centaur Safeguard, Goldenglow Moth, Mycoid Shepherd and Perimeter Captain print it;
+/// `may_gain_1_life` is the one of 1, with a question of its own.
+pub fn may_gain_life_amount<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if g.can_gain_life(item.controller) && ask_may(g, item.controller, item.object, Purpose::Optional)? {
+        gain_life(g, item, N)?;
     }
     Ok(())
 }
@@ -2208,11 +2554,65 @@ pub fn damage_subject_controller<const N: u32>(g: &mut dyn Game, item: &StackIte
     ping_subject_controller::<N>(g, item)
 }
 
+/// "Its controller loses N life" (CR 119.3), the controller of the permanent a trigger fired about (its subject), as it
+/// was when the ability resolves or last existed if it has left the battlefield (CR 608.2h). Contaminated Ground,
+/// Corrupted Roots and Pooling Venom print it (2).
+pub fn lose_life_subject_controller<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(subject) = item.subject.object() {
+        g.lose_life(g.controller(subject), N);
+    }
+    Ok(())
+}
+
+/// "When enchanted land becomes tapped, destroy it" (CR 608.2, 701.8a): destroys the land the trigger is about, if it is
+/// still on the battlefield. Blight, Spreading Algae and Uncontrolled Infestation print it.
+pub fn destroy_the_land_that_became_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let objects = item.subject.object().into_iter().collect::<Vec<ObjectId>>();
+    g.destroy_all(&objects);
+    Ok(())
+}
+
 /// "This source deals 1 damage to you" (CR 120.3, 608.2h): use the ability's controller.
 /// City of Brass, Serendib Efreet, Mana Vault, Callous Inspector and Chandra's emblem print it.
 pub fn source_deals_one_to_controller(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.damage(item.object, Target::Player(item.controller), 1);
+    source_deals_to_controller::<1>(g, item)
+}
+
+/// "This source deals that much damage to that source's controller", the source being the trigger's subject and the amount what the
+/// trigger matched (`.damage_amount()`): `ping_subject_controller` for the amount the event had, the controller read as the ability
+/// resolves or as the subject last existed (CR 608.2h). Justice and Tephraderm (of a spell) print it.
+pub fn that_much_damage_to_subject_controller(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(subject) = item.subject.object() {
+        let controller = g.controller(subject);
+        g.damage(item.object, Target::Player(controller), item.matched_damage_amount());
+    }
     Ok(())
+}
+
+/// "This source deals `N` damage to you" (CR 120.3, 113.7a) as a whole effect: to the ability's controller, from the source as it is
+/// or last existed on the battlefield. Sell-Sword Brute and Smoldering Efreet (2, as they die) print it.
+pub fn source_deals_to_controller<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.damage(item.object, Target::Player(item.controller), N);
+    Ok(())
+}
+
+const HAVE_IT_DEAL_DAMAGE: Question = Question::new("DealDamage", "have this creature deal the damage to the target?", "", "Deal damage", "Don't").no_default();
+
+/// "You may have it deal [`amount`] damage to [target]" (CR 603.5, 608.2d, 120.3): the target, slot 0, was chosen as the ability was
+/// put on the stack; its controller chooses whether the damage is dealt as it resolves. The source deals it as it is or last
+/// existed (CR 113.7a). Mordant Dragon (that much) and Ruination Rioter (a count of cards) print it with an amount read as the
+/// ability resolves.
+pub fn may_have_this_deal_damage_to_target(g: &mut dyn Game, item: &StackItem, amount: u32) -> Result<(), Suspend> {
+    if ask_may(g, item.controller, item.object, Purpose::Ask(&HAVE_IT_DEAL_DAMAGE))? {
+        crate::damage_target(g, item, 0, amount);
+    }
+    Ok(())
+}
+
+/// `may_have_this_deal_damage_to_target` with a printed amount, as a whole effect: "you may have it deal 1 damage to any target".
+/// Goblin Arsonist and Spark Mage print it.
+pub fn may_have_this_deal_n_damage_to_target<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    may_have_this_deal_damage_to_target(g, item, N)
 }
 
 /// At the beginning of enchanted permanent's controller's upkeep, this Aura deals N damage to that player.
@@ -2337,10 +2737,20 @@ pub fn search_for_a_basic_plains_card(g: &mut dyn Game, item: &StackItem) -> Res
     Ok(())
 }
 
+/// "As this permanent enters, choose a card name." (CR 614.12a, 201.3): any card's name, a land's too, recorded as the entering
+/// object's chosen name, for its other text to refer to (`GameState::chosen_card`). Gideon's Intervention and Runed Halo print it.
+pub fn as_this_enters_choose_a_card_name(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    enters_with_a_chosen_name(g, entering, NameKind::ANY)
+}
+
 /// "As this permanent enters, choose a nonland card name." (CR 614.12a, 201.3): recorded as the entering object's chosen name,
 /// for its other text to refer to (`GameState::chosen_card`). Kai Winn, Faithless Leader and Skyseer's Chariot print it.
 pub fn as_this_enters_choose_a_nonland_card_name(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
-    let ask = RequestKind::ChooseName { source: entering.object, looked_at: Vec::new(), suggestion: None, kind: NameKind::NONLAND };
+    enters_with_a_chosen_name(g, entering, NameKind::NONLAND)
+}
+
+fn enters_with_a_chosen_name(g: &mut dyn Game, entering: &mut Entering, kind: NameKind) -> Result<(), Suspend> {
+    let ask = RequestKind::ChooseName { source: entering.object, looked_at: Vec::new(), suggestion: None, kind };
     if let Answer::Name(name) = g.ask(entering.controller, ask)? {
         entering.chosen_card = name;
     }
@@ -2377,9 +2787,61 @@ pub fn you_win_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
+/// "You lose the game" (CR 104.3e) as an ability's whole effect. Demonic Pact, Kobayashi Maru Scenario, Glorious End, Lich and Phage the
+/// Untouchable print it.
+pub fn you_lose_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.lose_game(item.controller);
+    Ok(())
+}
+
+/// "That player loses the game" (CR 104.3e): the player the trigger is about. Vraska, Golgari Queen's emblem, Summon: Primal Odin and
+/// Phage the Untouchable print it.
+pub fn that_player_loses_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Player(player) = item.subject {
+        g.lose_game(player);
+    }
+    Ok(())
+}
+
+/// "Take an extra turn after this one" (CR 500.7) as an ability's whole effect: the controller's, taken before any extra turn created
+/// earlier. Time Walk, Time Sieve, Emrakul, the Aeons Torn and Medomai the Ageless print it.
+pub fn take_an_extra_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_extra_turns(item.controller, 1);
+    Ok(())
+}
+
+/// "Target player skips their next combat phase" (CR 500.11, 614.10) as an ability's whole effect, the player being its first target: the
+/// next one that would begin for them, this turn's if it is still to come; two such effects skip two (CR 614.10a). "Target opponent" is
+/// the slot's to say. Stonehorn Dignitary and Revenant Patriarch print it.
+pub fn target_player_skips_their_next_combat_phase(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        g.skip_next(item, player, SkippedPart::CombatPhase);
+    }
+    Ok(())
+}
+
+/// "You skip your next N turns" (CR 614.10, 614.10a) as an ability's whole effect: each skip waits for a turn of the controller's that
+/// would begin, so two of them skip two turns. Eater of Days (two) and Wormfang Manta (one) print it.
+pub fn you_skip_your_next_turns<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.skip_next_turns(item.object, item.controller, N);
+    Ok(())
+}
+
 /// "Scry N" (CR 701.22) for the ability's controller. The scry lands (Crystal Grotto, Temple of Deceit) print it.
 pub fn scry(g: &mut dyn Game, item: &StackItem, n: usize) -> Result<(), Suspend> {
     crate::scry(g, item.controller, item.object, n)
+}
+
+/// "Scry N, then reveal the top card of your library" (CR 701.22, 701.20a) for the ability's controller: the scry is done in full
+/// (CR 608.2c), then the card on top is revealed and returned for the ability to act on. An empty library reveals nothing, so
+/// the result is `None`. Putrid Cyclops (scry one), Llanowar Empath (scry two) and Sifter Wurm
+/// (scry three) print it.
+pub fn scry_then_reveal_top<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<Option<ObjectId>, Suspend> {
+    scry(g, item, N)?;
+    g.end_sentence();
+    let Some(&top) = crate::top_of_library(g, item.controller, 1).first() else { return Ok(None) };
+    g.reveal(item.controller, &[top]);
+    Ok(Some(top))
 }
 
 /// "Scry N, then draw a card" (CR 701.22, 121.1): the scry is done in full, then the card is drawn. Opt, Preordain, Omen of the Sea,
@@ -2390,10 +2852,82 @@ pub fn scry_then_draw<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Res
     draw(g, item, 1)
 }
 
+/// "Look at the top three cards of your library, then put them back in any order. You may shuffle. Draw a card." (CR 701.24,
+/// 121.1): the cards looked at are put back by the player in any order (`DistributeCards` with the whole library top as the
+/// destination), and the player may shuffle instead; the draw comes last. Ponder and Pondering Mage print it.
+pub fn look_at_top_three_then_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let player = item.controller;
+    let looked = crate::top_of_library(g, player, 3);
+    if !looked.is_empty() {
+        let ask = RequestKind::DistributeCards {
+            source: item.object,
+            cards: looked.clone(),
+            destinations: vec![Destination { kind: DestinationKind::LibraryTop, min: 0, max: u32::MAX, eligible: looked }],
+            may_shuffle: true,
+        };
+        if let Answer::Placements { placements, shuffle } = g.ask(player, ask)? {
+            if shuffle {
+                g.shuffle(player);
+            } else {
+                g.arrange_library(player, &placements[0], &[]);
+            }
+        }
+    }
+    draw(g, item, 1)
+}
+
+/// "Each player shuffles the cards from their hand into their library, then draws that many cards" (CR 608.2, 121.1): every hand
+/// goes into its owner's library at once; a player with no card in hand still shuffles (CR 701.24d), and each player draws as
+/// many cards as they shuffled into their own library (the 2007-09-16 ruling), in turn order, counting each that the shuffle
+/// moved wherever it ended up (`moved_this_way`): a commander put into the command zone instead (CR 903.9b) too. Winds of
+/// Change and Whirlpool Warrior's sacrifice ability print it.
+pub fn each_player_shuffles_hand_into_library_then_draws(g: &mut dyn Game, _item: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    shuffle_hands_into_libraries_then_draw(g, &players);
+    Ok(())
+}
+
+/// "Shuffle the cards from your hand into your library, then draw that many cards" (CR 608.2, 121.1): the same as
+/// `each_player_shuffles_hand_into_library_then_draws` for the ability's controller alone (Whirlpool Rider and Whirlpool
+/// Warrior's enters-the-battlefield ability print it), so an empty hand still shuffles and draws nothing.
+pub fn shuffle_your_hand_into_library_then_draw_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    shuffle_hands_into_libraries_then_draw(g, &[item.controller]);
+    Ok(())
+}
+
+fn shuffle_hands_into_libraries_then_draw(g: &mut dyn Game, players: &[PlayerId]) {
+    let hands: Vec<ObjectId> = players
+        .iter()
+        .flat_map(|&p| g.state().zone(Zone::hand(p)).iter().copied())
+        .filter(|&id| !g.state().obj(id).token && !g.state().obj(id).card_copy)
+        .collect();
+    let shuffled_in = moved_this_way(g, &hands, |g| {
+        g.put_into_library(&hands, LibraryPlace::ShuffledIn);
+    });
+    for &player in players {
+        if !hands.iter().any(|&id| g.state().obj(id).owner == player) {
+            g.shuffle(player);
+        }
+    }
+    g.end_sentence();
+    for &player in players {
+        let shuffled = shuffled_in.iter().filter(|&&id| g.state().obj(id).owner == player).count() as u32;
+        if g.state().in_game(player) {
+            g.draw(player, shuffled);
+        }
+    }
+}
+
 /// "Scry 2" (CR 701.22) for the ability's controller, as a function the ability takes whole. Candy Trail, Giant's Boulder,
 /// Oteclan Landmark, Planetarium of Wan Shi Tong, Simulacrum Synthesizer, Stormwing Entity and Guardian of New Benalia print it.
 pub fn scry_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     scry(g, item, 2)
+}
+
+/// "Scry 1" (CR 701.22) for the ability's controller, as a function the ability takes whole: `scry_two` with one. Sigiled
+/// Starfish ("{T}: Scry 1"), Geist of the Archives (at your upkeep) and Reaper of the Wilds (another creature dies) print it.
+pub fn scry_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    scry(g, item, 1)
 }
 
 /// "Flip a coin until you lose a flip" (CR 705.1, 705.2) for the ability's controller: the controller flips one coin after another
@@ -2404,9 +2938,22 @@ pub fn flip_coins_until_you_lose_a_flip(g: &mut dyn Game, item: &StackItem) -> R
     Ok(())
 }
 
+/// "Venture into the dungeon" (CR 701.49): the controller of the spell or ability moves on in the dungeon they are in, or enters
+/// one of their choice. Dungeon Map, Veteran Dungeoneer and Planar Ally print it.
+pub fn venture_into_the_dungeon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.venture_into_the_dungeon(item.controller)
+}
+
 /// "You become the monarch" (CR 726.1). Aragorn, King of Gondor and Court of Garenbrig print it.
 pub fn become_monarch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.become_monarch(item.controller);
+    Ok(())
+}
+
+/// "You get an experience counter" (CR 122.1) for the ability's controller: a counter on the player, so it stays when the permanent
+/// that gave it leaves. Meren of Clan Nel Toth and Katara, Waterbending Master print it.
+pub fn get_an_experience_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.give_experience(item.controller, 1);
     Ok(())
 }
 
@@ -2461,6 +3008,67 @@ pub fn each_opponent_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Resu
 pub fn each_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let players: Vec<PlayerId> = g.state().apnap().collect();
     crate::each_discards_a_card(g, &players, item.object)?;
+    Ok(())
+}
+
+/// "Each player draws a card, then discards a card" (CR 121.2c, 101.4, 701.9): everyone draws in turn order from the active player,
+/// the draws are all done, and then each chooses a card of their hand, the drawn one included, and the cards are discarded together.
+/// Lore Broker and Geier Reach Sanitarium print it.
+pub fn each_player_draws_then_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    each_player_draws_a_card(g, item)?;
+    g.end_sentence();
+    each_player_discards_a_card(g, item)
+}
+
+/// "Each player draws `DRAW` cards, then discards `DISCARD` cards at random" (CR 121.2c, 101.4, 701.9b): everyone draws in turn order
+/// from the active player, then cards of each hand are picked at random, a smaller hand going whole, and all of them are
+/// discarded together. Burning Inquiry (three and three) and Noggle Ransacker (two and one) print it.
+pub fn each_player_draws_then_discards_at_random<const DRAW: u32, const DISCARD: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    each_player_draws::<DRAW>(g, item)?;
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    let mut discarded = Vec::new();
+    for player in players {
+        discarded.extend(crate::cards_at_random_from_hand(g, player, DISCARD));
+    }
+    g.discard_at_random(&discarded, false);
+    Ok(())
+}
+
+/// "Draw N cards, then discard one of them" (CR 121.1, 701.9a): the controller draws `N` cards, the draw is done, then chooses one of
+/// the drawn cards still there (not any other card of the hand; nothing when none was drawn) and discards it.
+/// Soldevi Sage draws three and Krovikan Sorcerer draws two.
+pub fn draw_n_then_discard_one_of_them<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let before = g.history().all().len();
+    g.draw(item.controller, N);
+    let drawn: Vec<ObjectId> = g
+        .history()
+        .all()[before..]
+        .iter()
+        .filter_map(|record| match record.event {
+            Event::Drew { player: who, card, .. } if who == item.controller
+                && g.state().zone(Zone::hand(item.controller)).contains(&card) => {
+                Some(card)
+            }
+            _ => None,
+        })
+        .collect();
+    let cards = crate::choose::select(
+        g,
+        item.controller,
+        item.object,
+        Purpose::Discard,
+        drawn,
+        crate::select::Selection::new(crate::select::Count::AsManyAsCan(1)),
+    )?;
+    g.discard_together(&cards);
+    Ok(())
+}
+
+/// "Draw a card for each +1/+1 counter on it" when it leaves the battlefield (CR 603.10a, 608.2h): the +1/+1 counters it had as it
+/// last existed on the battlefield, drawn one at a time (CR 121.2). Thought Gorger and Toothy, Imaginary Friend print it.
+pub fn draw_a_card_for_each_plus_one_counter_on_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let counters = g.obj(item.object).counters(CounterKind::PlusOne);
+    g.draw(item.controller, counters as u32);
     Ok(())
 }
 
@@ -2542,6 +3150,14 @@ pub fn damage_first_target_that_much(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
+/// "When you do, [source] deals X damage to [target]" (CR 120.3, 603.12): the X of the resolving item, what was paid for it, dealt to the
+/// ability's first target by the source, as it last existed if it has left (CR 113.7a, 608.2h). Electro, Assaulting Battery (target
+/// player) and Leyline Tyrant ("that much damage to any target") print it.
+pub fn damage_first_target_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::damage_target(g, item, 0, u32::from(item.x));
+    Ok(())
+}
+
 /// "[Source] deals `N` damage to target [thing]. It deals `MORBID` damage instead if a creature died this turn" (CR 120.3, 608.2c, 700.4):
 /// whether any creature died this turn, a token or an opponent's included, is looked at as the spell or ability resolves, and the first
 /// target is dealt the one amount or the other. Which targets are allowed is the card's own. Brimstone Volley (any target, 3 or 5) and
@@ -2560,6 +3176,20 @@ pub fn damage_target_exile_if_it_would_die<const N: u32>(g: &mut dyn Game, item:
         crate::replacements::exile_if_it_would_die(g, item, 0, creature);
         crate::damage_target(g, item, 0, N);
     }
+    Ok(())
+}
+
+/// "[Source] deals `A` damage to any target and `B` damage to any other target" (CR 120.3, 608.2b): the first two targets are dealt
+/// their amounts together, each only if it is still legal as the spell resolves. Which targets are allowed is the card's own.
+/// Arc Trail and Boulder Dash (2 and 1) and Explosive Welcome (5 and 3) print it.
+pub fn damage_first_two_targets<const A: u32, const B: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let hits: Vec<(ObjectId, Target, u32)> = [A, B]
+        .into_iter()
+        .enumerate()
+        .filter(|&(slot, _)| g.target_legal(item, slot))
+        .map(|(slot, amount)| (item.object, g.state().target(item, slot), amount))
+        .collect();
+    g.damage_together(&hits);
     Ok(())
 }
 
@@ -2591,6 +3221,15 @@ pub fn this_deals_damage_equal_to_its_power_to_first_target(g: &mut dyn Game, it
     let power = g.chars(item.object).power.unwrap_or(0).max(0) as u32;
     crate::damage_target(g, item, 0, power);
     Ok(())
+}
+
+/// "Put a +1/+1 counter on [this creature], then it deals damage equal to its power to [target]" (CR 608.2c): the counter goes on first,
+/// so it counts for the damage. A creature that has left the battlefield gets no counter and deals the power it last had there (CR 113.7a,
+/// 608.2h; the Caldera Pyremaw ruling of 2025-11-17). Caldera Pyremaw and Captain Ripley Vance print it.
+pub fn plus_one_counter_on_this_then_it_deals_its_power_to_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    plus_one_counter_on_this(g, item)?;
+    g.end_sentence();
+    this_deals_damage_equal_to_its_power_to_first_target(g, item)
 }
 
 /// "[When ...], that creature deals damage equal to its power to [any target / up to one target creature]" (CR 120.3, 608.2h):
@@ -2828,6 +3467,33 @@ pub fn return_each_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<
     Ok(())
 }
 
+/// "Return this creature and [another] target creature [you control] to their owners' hands" (CR 400.3): the ability's own
+/// source and the first target, together. A source that has left stays where it is and the target still returns; with its target
+/// illegal the ability doesn't resolve (CR 608.2b); a creature may target itself. Coastal Wizard, Lady Sun, Snow Hound and
+/// Wizard Mentor print it.
+pub fn return_this_and_first_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let mut returned = vec![item.object];
+    returned.extend(crate::targets::object(g, item, 0).filter(|&id| id != item.object));
+    g.return_to_hand(&returned);
+    Ok(())
+}
+
+/// "You may return a [permanent] you control to its owner's hand" (CR 608.2d): chosen as the ability resolves, not targeted, up to
+/// one of the controller's permanents that `eligible` accepts. Whether one was returned, for the "If you do". Ambrosia
+/// Whiteheart, Aviary Mechanic, Kefnet the Mindful and Temur Sabertooth print it.
+pub fn may_return_one_you_control_to_hand(
+    g: &mut dyn Game,
+    item: &StackItem,
+    eligible: impl Fn(&dyn Query, ObjectId) -> bool,
+) -> Result<bool, Suspend> {
+    let q: &dyn Query = g;
+    let candidates: Vec<ObjectId> = q.permanents_of(item.controller).into_iter().filter(|&id| eligible(q, id)).collect();
+    let rule = crate::select::cards(crate::select::up_to(1));
+    let chosen = crate::choose::select(g, item.controller, item.object, Purpose::ReturnToHand, candidates, rule)?;
+    g.return_to_hand(&chosen);
+    Ok(!chosen.is_empty())
+}
+
 /// "Return two target cards from an opponent's graveyard to their hand. Destroy target [permanent]." (CR 608.2b, 608.2c): the
 /// cards of the first two slots go to their owner's hand together, then the permanent of the third is destroyed. Each target
 /// is judged for itself, so one that is gone stops neither of the others. Spurnmage Advocate (attacking creature) and Nullmage
@@ -3014,6 +3680,17 @@ pub fn return_what_it_became(g: &mut dyn Game, left: ObjectId, tapped: bool, cou
     Ok(g.put_all_onto_battlefield_with_counters(&cards, counters)?.into_iter().filter(|&c| g.is_on_battlefield(c)).collect())
 }
 
+/// "Return that card to the battlefield under your control" about a permanent that left the battlefield: as `return_what_it_became`,
+/// but every card enters under `controller`, whoever owns it (CR 110.2a). Adarkar Valkyrie, Kaya's Ghostform, Prince of Thralls and,
+/// with a finality counter, Meathook Massacre II print it.
+pub fn return_what_it_became_under(g: &mut dyn Game, left: ObjectId, controller: PlayerId, counters: &[(CounterKind, i32)]) -> Result<(), Suspend> {
+    let cards: Vec<(ObjectId, PlayerId, bool)> = g.found_all_after_move(left).into_iter().map(|card| (card, controller, false)).collect();
+    if !cards.is_empty() {
+        g.put_all_onto_battlefield_with_counters(&cards, counters)?;
+    }
+    Ok(())
+}
+
 /// "Return it to the battlefield tapped under its owner's control" as a "when this dies" ability's effect (CR 110.2a, 400.7,
 /// 603.10a): the card the permanent became in the graveyard, each card of a merged permanent together (CR 731.3c); a token has
 /// ceased to exist, so there is nothing to return. Pain 101, Perigee Beckoner, Vincent's Limit Break and Fake Your Own Death
@@ -3037,6 +3714,29 @@ pub fn exile_target_then_return_with_a_plus_one_counter(g: &mut dyn Game, item: 
         .collect();
     if !returning.is_empty() {
         g.put_all_onto_battlefield_with_counters(&returning, &[(CounterKind::PlusOne, 1)])?;
+    }
+    Ok(())
+}
+
+/// "You may untap this [permanent]", asked as the ability resolves (CR 608.2d, 701.26): a question the controller answers yes or
+/// no, and a yes untaps the source. Nothing is asked while it can't be untapped - already untapped, or gone. Nettle
+/// Sentinel and Merrow Levitator print it.
+pub fn may_untap_this_if_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    static QUESTION: Question = Question::new("Untap", "untap it?", "", "Untap", "Leave it tapped");
+    if g.can_untap(item.object) && ask_may(g, item.controller, item.object, Purpose::Ask(&QUESTION))? {
+        g.untap(item.object);
+    }
+    Ok(())
+}
+
+/// "That [permanent] doesn't untap during its controller's next untap step" (CR 502.3, 611.2a): as
+/// `target_doesnt_untap_during_its_controllers_next_untap_step`, for the permanent the trigger is about, if it is still on the
+/// battlefield (CR 400.7). Vorinclex, Voice of Hunger and Winter's Night print it.
+pub fn that_permanent_doesnt_untap_during_its_controllers_next_untap_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(permanent) = item.subject
+        && g.is_on_battlefield(permanent)
+    {
+        g.add_effect(item.object, permanent, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
     }
     Ok(())
 }
@@ -3065,6 +3765,16 @@ pub fn may_pay_three_to_untap_target(g: &mut dyn Game, item: &StackItem) -> Resu
             g.untap(target);
         }
         g.end_sentence();
+    }
+    Ok(())
+}
+
+/// "You may untap target [permanent]" (CR 608.2d, 701.26b): asked as the trigger resolves, and the target is untapped only on a yes.
+/// Beacon Hawk (a creature) and Dross Scorpion (an artifact) print it.
+pub fn may_untap_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    static QUESTION: Question = Question::new("Untap", "untap the target?", "", "Untap", "Leave it as it is");
+    if ask_may(g, item.controller, item.object, Purpose::Ask(&QUESTION))? {
+        untap_targets(g, item)?;
     }
     Ok(())
 }
@@ -3142,10 +3852,40 @@ pub fn may_exile_it_when_you_do(g: &mut dyn Game, item: &StackItem, card: &'stat
     Ok(())
 }
 
+/// "Untap it" or "Untap that [permanent]" (CR 701.26b): the permanent the trigger is about (`StackItem::subject`); one that has left
+/// the battlefield by now is a new object, and nothing happens (CR 400.7). Amulet of Vigor and Tiller Engine print it.
+pub fn untap_the_subject(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(permanent) = item.subject.object() {
+        g.untap(permanent);
+    }
+    Ok(())
+}
+
 /// "Untap this [permanent]" (CR 701.26): the ability's source. Basalt Monolith and Grim Monolith print it.
 pub fn untap_self(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.untap(item.object);
     Ok(())
+}
+
+const UNTAP_THIS: Question = Question::new("Untap", "untap it?", "", "Untap", "Leave it tapped");
+
+/// "You may untap this [permanent]" (CR 608.2d, 701.26b): asked of the ability's controller as it resolves, and not at all once
+/// the permanent has left (CR 400.7). Blasting Station, Grinding Station and Salvaging Station print it.
+pub fn may_untap_self(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if is_live(g, item.object) && ask_may(g, item.controller, item.object, Purpose::Ask(&UNTAP_THIS))? {
+        g.untap(item.object);
+    }
+    Ok(())
+}
+
+/// "Tap [those permanents]" for text that goes on to speak of the number "tapped this way" (CR 701.26a): taps them together
+/// and answers how many really became tapped, read from the history, so one that was tapped already or that nothing could tap is
+/// not counted. Angel's Trumpet and Monsoon print it.
+pub fn tap_and_count(g: &mut dyn Game, permanents: &[ObjectId]) -> u32 {
+    let before = g.history().head() as usize;
+    g.tap_together(permanents);
+    let tapped = |r: &&Record| matches!(r.event, Event::Tapped { permanent, .. } if permanents.contains(&permanent));
+    g.history().all()[before..].iter().filter(tapped).count() as u32
 }
 
 /// "Untap all lands you control" (CR 701.26b): every land the ability's controller controls as it resolves, with no choice.
@@ -3242,21 +3982,52 @@ pub fn tap_each_creature_opponents_control(g: &mut dyn Game, item: &StackItem) -
     Ok(())
 }
 
+/// "All creatures defending player controls" (CR 508.5, 509.1a): every creature controlled now by the player `attacker` attacks or attacked
+/// last (`Query::defending_player`: the controller of an attacked planeswalker, the protector of an attacked battle), and no other
+/// opponent's; none if it has never attacked. Torrent Elemental taps them and Jangling Automaton untaps them.
+pub fn creatures_defending_player_controls(q: &dyn Query, attacker: ObjectId) -> Vec<ObjectId> {
+    let Some(defending) = q.defending_player(attacker) else { return Vec::new() };
+    q.permanents_of(defending).into_iter().filter(|&id| q.chars(id).is(CardType::Creature)).collect()
+}
+
 /// "Tap [up to N] target [permanents]. They don't untap during their controller's next untap step." (CR 701.26a, 502.3, 611.2a,
 /// 608.2b): the targets still legal are tapped together, then each is held tapped through the next untap step of whoever controls
 /// it as that step comes, one already tapped included; with none chosen it does nothing.
+/// Frost Lynx, Frost Titan (any permanent), Stensia Innkeeper (a land) and other creatures print it as an enters ability.
 /// Tamiyo, Compleated Sage (up to one artifact or creature), Tamiyo, Field Researcher (up to two nonland permanents), Chilling
 /// Grasp, Permafrost Trap and Snow Day (up to two creatures), Ojutai's Breath and Abominable Treefolk (one creature) and Berg Strider (if snow
 /// mana was spent) print it.
 pub fn tap_and_keep_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let permanents = crate::targets::legal_objects(g, item);
-    g.tap_together(&permanents);
+    tap_these_and_keep_them_tapped(g, item, &permanents);
+    Ok(())
+}
+
+/// "Tap [these permanents]. They don't untap during their controllers' next untap steps." (CR 701.26a, 502.3, 611.2a): the
+/// permanents the card gathers are tapped together, then each is held tapped through the next untap step of whoever controls
+/// it as that step comes, one already tapped included. Breaching Leviathan (all nonblue creatures) and Dragon Turtle (itself
+/// and its target) print it; `tap_and_keep_tapped` does it to the targets.
+pub fn tap_these_and_keep_them_tapped(g: &mut dyn Game, item: &StackItem, permanents: &[ObjectId]) {
+    g.tap_together(permanents);
     g.end_sentence();
     instruction(g, |g| {
-        for &permanent in &permanents {
+        for &permanent in permanents {
             g.add_effect(item.object, permanent, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
         }
     });
+}
+
+/// "Tap all other creatures" (CR 701.26a): every creature on the battlefield but this one, whoever controls it, tapped
+/// together. Shrieking Mogg and Thundermare print it.
+pub fn tap_all_other_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures: Vec<ObjectId> = g
+        .state()
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&id| id != item.object && g.chars(id).is(CardType::Creature))
+        .collect();
+    g.tap_together(&creatures);
     Ok(())
 }
 
@@ -3276,6 +4047,29 @@ pub fn untap_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     Ok(())
 }
 
+/// "Tap target creature. It doesn't untap during its controller's untap step for as long as you control [this creature]."
+/// (CR 502.3, 611.2b): it ends the first time this creature is gone or another player controls it, and never comes back (the
+/// rulings); if it has already left or changed hands as this resolves, the target is still tapped but untaps normally. With no
+/// target chosen ("up to one") it does nothing. Ty Lee, Chi Blocker, Tidebinder Mage and Dungeon Geists print it.
+pub fn tap_target_while_you_control_source(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.tap(creature);
+    g.end_sentence();
+    g.add_effect(item.object, creature, EffectKind::DoesntUntap, Duration::WhileSourceControlled);
+    Ok(())
+}
+
+/// "You may tap target creature" (CR 608.2d, 608.2b): the target is read as the ability resolves, and only if it is still legal
+/// is its controller asked whether to tap it (a plain "you may"). Nothing is asked when no target was chosen or it is gone.
+/// Niblis of the Mist, Somnomancer and Leonin Snarecaster print it.
+pub fn may_tap_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    if ask_may_this_card(g, item, Purpose::Optional)? {
+        g.tap(creature);
+    }
+    Ok(())
+}
+
 /// "Sacrifice it. When you do, ..." (CR 701.21a, 603.12): this permanent is sacrificed, and the card's `delayed` ability number 0
 /// triggers as a reflexive ability only if it really was (it had already gone, or could not be sacrificed: nothing). Claim the
 /// Kingdom, Death to Our Enemies, Doom Reigns Supreme, Rewrite History and Villainous Syndication print it after "When the fourth
@@ -3285,6 +4079,79 @@ pub fn sacrifice_this_when_you_do(g: &mut dyn Game, item: &StackItem) -> Result<
         return Ok(());
     }
     g.reflexive_trigger(item.object, item.controller, AbilityRef::delayed(item.ability.card, 0), Target::None);
+    Ok(())
+}
+
+/// "You may tap [target creature]" (CR 603.5, 701.26a): the "may" is asked of the ability's controller as it resolves, and a yes taps
+/// the targets still legal (CR 608.2b) together. Nothing is asked when none of those is untapped, since only an untapped permanent can
+/// be tapped. Flanking Troops, Niblis of the Urn, Seasoned Marshal and Alaborn Cavalier print it with one target creature, Cho-Arrim
+/// Bruiser with up to two.
+pub fn you_may_tap_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let untapped: Vec<ObjectId> = crate::targets::legal_objects(g, item).into_iter().filter(|&id| !g.obj(id).tapped).collect();
+    if !untapped.is_empty() && ask_may(g, item.controller, item.object, Purpose::Tap)? {
+        g.tap_together(&untapped);
+    }
+    Ok(())
+}
+
+/// "This creature doesn't untap during its controller's next untap step" (CR 502.3, 611.2a): the source itself stays tapped through
+/// the next untap step of whoever controls it when that step comes, not of the player who controls it as this resolves. Nothing
+/// happens if the source has left the battlefield (CR 400.7). Lead Golem and Apes of Rath print it as an attack trigger.
+pub fn this_doesnt_untap_during_its_controllers_next_untap_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if is_live(g, item.object) {
+        g.add_effect(item.object, item.object, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
+    }
+    Ok(())
+}
+
+/// "If [...], it doesn't untap during your next untap step" (CR 502.3, 611.2a): the source stays tapped through the next untap step of the
+/// player who controls the ability, and of no one else: under another player's control it untaps in that player's
+/// (`Duration::DuringNextUntapStepOf`). Nothing happens if the source has left the battlefield (CR 400.7). Spectral Bears and Spectral
+/// Force print it as an attack trigger.
+pub fn this_doesnt_untap_during_your_next_untap_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if is_live(g, item.object) {
+        g.add_effect(item.object, item.object, EffectKind::DoesntUntap, Duration::DuringNextUntapStepOf(item.controller));
+    }
+    Ok(())
+}
+
+/// "Another target attacking creature gets +`P`/+`T` until end of turn. Untap that creature." (CR 608.2c, 611.2a, 701.26b): the
+/// target is chosen as the ability goes on the stack (`targets::ANOTHER_ATTACKING_CREATURE`); one instruction holds the pump and
+/// the sentence after it is the untap. Nothing happens if the target is no longer legal (CR 608.2b). Restless Ridgeline (+2/+0) and
+/// Bazaar Krovod (+0/+2) print it.
+pub fn another_attacking_creature_gets_and_untaps<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    instruction(g, |g| g.add_effect(item.object, creature, EffectKind::Pump(P, T), Duration::EndOfTurn));
+    g.end_sentence();
+    g.untap(creature);
+    Ok(())
+}
+
+/// "That creature doesn't untap during its controller's next untap step" (CR 502.3, 611.2a): the creature the trigger is about
+/// (`StackItem::subject`) stays tapped through the next untap step of whoever controls it then; nothing if it has left the battlefield
+/// (CR 400.7). Cleric of Chill Depths, Wall of Frost, Labyrinth Minotaur and Vertigo Spawn print it of a creature they block.
+pub fn that_creature_doesnt_untap(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = item.subject.object()
+        && is_live(g, creature)
+    {
+        g.add_effect(item.object, creature, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
+    }
+    Ok(())
+}
+
+/// "You may untap [it / that creature] and remove it from combat" (CR 506.4, 603.5, 701.26b): the creature the trigger is about
+/// (`StackItem::subject`), or the ability's source when the trigger names no other. One question for both, asked as the ability resolves
+/// and only while the creature is tapped or attacking, so that a yes does something. Gustcloak Harrier, Runner, Sentinel and Skirmisher
+/// print it about themselves, Gustcloak Savior about any creature you control that becomes blocked.
+pub fn you_may_untap_it_and_remove_it_from_combat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creature = item.subject.object().unwrap_or(item.object);
+    if !is_live(g, creature) || !(g.obj(creature).tapped || g.is_attacking(creature)) {
+        return Ok(());
+    }
+    if ask_may(g, item.controller, item.object, Purpose::Optional)? {
+        g.untap(creature);
+        g.remove_from_combat(creature);
+    }
     Ok(())
 }
 
@@ -3327,7 +4194,7 @@ pub fn may_sacrifice_another_creature_when_you_do_with_its_power(g: &mut dyn Gam
 /// Stratagem print it.
 pub fn owner_puts_into_library_second_from_top_or_on_the_bottom(g: &mut dyn Game, item: &StackItem, permanent: ObjectId) -> Result<(), Suspend> {
     let owner = g.obj(permanent).owner;
-    let card = g.obj(item.object).card;
+    let card = item.ability.card;
     let second_from_top = crate::choose::one_of(g, owner, item.object, vec![Label::Card(card, 0), Label::Card(card, 1)])? == 0;
     g.put_into_library(&[permanent], if second_from_top { LibraryPlace::FromTop(1) } else { LibraryPlace::Bottom });
     Ok(())
@@ -3338,6 +4205,21 @@ pub fn owner_puts_into_library_second_from_top_or_on_the_bottom(g: &mut dyn Game
 /// it.
 pub fn ask_may(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: Purpose) -> Result<bool, Suspend> {
     Ok(g.ask(player, RequestKind::May { source, purpose })? == Answer::Yes)
+}
+
+/// "Each player sacrifices a nontoken creature of their choice" (CR 701.21a, 101.4, 111.1): every player, the controller included,
+/// chooses in turn order among the creatures they control that are not tokens, and the creatures chosen are sacrificed together.
+/// A creature that is the ability's own source is one of them. Accursed Marauder, Chain Devil and Gaius van Baelsar print it.
+pub fn each_player_sacrifices_a_nontoken_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::each_player_sacrifices(g, item.object, 1, |q, id| q.chars(id).is(CardType::Creature) && !q.obj(id).token)?;
+    Ok(())
+}
+
+/// "Each opponent sacrifices `N` creature[s] of their choice" (CR 701.21a, 101.4): as `each_player_sacrifices_creatures`, for the
+/// opponents of the ability's controller alone (`each_opponent_sacrifices`). Dictate of Erebos, Tithing Blade, Chittering Harvester
+/// and Goremand print it of one.
+pub fn each_opponent_sacrifices_creatures<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::each_opponent_sacrifices(g, item.controller, item.object, u32::from(N), |q, id| q.chars(id).is(CardType::Creature))
 }
 
 /// One player's part of "[player] loses `life` life unless they discard a card" (CR 608.2d, 701.9, 119.3): a player with a card in
@@ -3375,6 +4257,15 @@ pub fn each_player_sacrifices_creatures<const N: u8>(g: &mut dyn Game, item: &St
     Ok(())
 }
 
+/// "That player sacrifices a [permanent] of their choice" (CR 701.21a): the player the trigger is about (`StackItem::subject`), whoever
+/// controls the ability, sacrifices one permanent they control with at least one of the card types `TYPES` (`card_types`). They
+/// choose among several, and nothing is asked with one or none. Mana Vortex (a land), Molder Slug (an artifact),
+/// Sheoldred, Whispering One (a creature) and Braids, Cabal Minion (an artifact, creature, or land) print it.
+pub fn that_player_sacrifices<const TYPES: u16>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = item.subject.player() else { return Ok(()) };
+    crate::sacrifice_chosen(g, player, item.object, 1, |chars| chars.types.0 & TYPES != 0).map(drop)
+}
+
 const PAY_TO_GAIN_LIFE: Question = Question::new("GainLife", "pay {cost} to gain 1 life?", "", "Pay {cost}", "Don't pay");
 
 /// "You may pay [cost]. If you do, you gain 1 life." (CR 608.2d, 118.12, 119.3) as the ability resolves: its controller is asked
@@ -3396,6 +4287,19 @@ const PAY_TO_RETURN_THIS_TO_HAND: Question =
 pub fn may_pay_to_return_this_to_hand(g: &mut dyn Game, item: &StackItem, cost: Cost) -> Result<(), Suspend> {
     if g.may_pay(g.item_asker(item, item.controller), item.object, cost, &PAY_TO_RETURN_THIS_TO_HAND)? {
         return_this_to_hand(g, item)?;
+    }
+    Ok(())
+}
+
+const PAY_TO_RETURN_FIRST_TARGET_TO_HAND: Question =
+    Question::new("ReturnToHand", "pay {cost} to return the target card to your hand?", "", "Pay {cost}", "Leave it");
+
+/// "You may pay [cost]. If you do, return target [card] from your graveyard to your hand." (CR 608.2d, 118.12, 400.3) as the
+/// ability resolves: its controller is asked whether to pay `cost`, and the first target returns only if they did and it is
+/// still a legal target (CR 608.2b). Veinwitch Coven and Genesis print it.
+pub fn may_pay_to_return_first_target_to_hand(g: &mut dyn Game, item: &StackItem, cost: Cost) -> Result<(), Suspend> {
+    if g.may_pay(g.item_asker(item, item.controller), item.object, cost, &PAY_TO_RETURN_FIRST_TARGET_TO_HAND)? {
+        return_first_target_to_hand(g, item)?;
     }
     Ok(())
 }
@@ -3578,6 +4482,20 @@ pub fn may_return_this_card_to_hand(g: &mut dyn Game, item: &StackItem) -> Resul
     Ok(())
 }
 
+/// "When enchanted permanent is put into a graveyard, you may return this card from your graveyard to your hand" (CR 603.6c,
+/// 400.7). The Aura's ability triggers while the Aura is still on the battlefield, so its object is the Aura as it was there.
+/// The enchanted permanent goes first; the Aura follows it into the graveyard as a state-based action, and the card returned
+/// is the object the Aura became (CR 400.7f), if it is still there and the graveyard is the ability's controller's own: an Aura
+/// another player owns went to that player's. The five Genju print it.
+pub fn may_return_this_card_from_graveyard_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let yours = Zone::graveyard(item.controller);
+    let Some(card) = g.found_all_after_move(item.object).into_iter().find(|&card| g.obj(card).zone == yours) else { return Ok(()) };
+    if ask_may(g, item.controller, card, Purpose::Ask(&RETURN_TO_HAND))? {
+        g.return_to_hand(&[card]);
+    }
+    Ok(())
+}
+
 /// "Return this card from your graveyard to the battlefield" and "Put this card from your hand onto the battlefield" (CR
 /// 400.7): the ability's own source, put onto the battlefield untapped under its controller; nothing if it is no longer the
 /// object the ability came from (the core skips a card that changed zones). Darklight Phoenix and Cauldron Familiar print
@@ -3599,6 +4517,16 @@ pub fn put_this_card_onto_battlefield_with_finality(g: &mut dyn Game, item: &Sta
 /// and Proctor of Potential print it.
 pub fn return_this_card_with_finality(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     put_this_card_onto_battlefield_with_finality(g, item)?;
+    Ok(())
+}
+
+/// "Return this card from your graveyard to the battlefield [tapped] with [N] [kind] counters on it" (CR 400.7, 122.6): the
+/// ability's own source, put onto the battlefield under its controller, tapped when `TAPPED`, with the counters already on it;
+/// nothing if it is no longer the object the ability came from (the core skips a card that changed zones). `KIND` is `CounterKind::X
+/// as usize`. Retrofitted Transmogrant (two +1/+1, tapped), Razorlash Transmogrant (one +1/+1) and Relentless X-ATM092 (a finality
+/// counter, tapped) print it.
+pub fn return_this_card_with_counters<const KIND: usize, const N: i32, const TAPPED: bool>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.put_onto_battlefield_with_counters(item.object, item.controller, TAPPED, &[(CounterKind::ALL[KIND], N)])?;
     Ok(())
 }
 
@@ -3660,6 +4588,14 @@ pub fn put_this_into_library_below<const ABOVE: usize>(g: &mut dyn Game, item: &
     Ok(())
 }
 
+/// "Put this [creature or card] on top of its owner's library" (CR 400.3, 401.4): the ability's own source, from the battlefield or
+/// a graveyard. Nothing if it is no longer the object it was by the time the ability resolves (CR 400.7). Thalakos Mistfolk ("this
+/// creature") and Champion of Stray Souls ("this card from your graveyard") print it.
+pub fn put_this_on_top_of_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.put_into_library(&[item.object], LibraryPlace::Top);
+    Ok(())
+}
+
 const MAY_RETURN_THIS_TO_HAND: Question = Question::new("ReturnThis", "return {subject} to its owner's hand?", "", "Return", "Keep");
 
 /// "You may return this [permanent] to its owner's hand" (CR 400.3, 603.5) as the ability resolves: asked only while it is still
@@ -3668,6 +4604,13 @@ pub fn may_return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(),
     if ask_may_this_card(g, item, Purpose::Ask(&MAY_RETURN_THIS_TO_HAND))? {
         return_this_to_hand(g, item)?;
     }
+    Ok(())
+}
+
+/// "Shuffle it into its owner's library" of the ability's own source: the card goes there if it is still where it was put (CR
+/// 400.7), and the library is shuffled either way (CR 701.24c). Serra Avatar and Worldspine Wurm print it.
+pub fn shuffle_this_into_its_owners_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.put_into_library(&[item.object], LibraryPlace::ShuffledIn);
     Ok(())
 }
 
@@ -3701,6 +4644,38 @@ pub fn return_spell_or_permanent_to_hand(g: &mut dyn Game, object: ObjectId) {
     }
 }
 
+/// "Any player may [do something]. If a player does, [something happens]" (CR 101.4, 608.2c-d) as the ability resolves: each player, in
+/// turn order from the active player, is asked by `offer`, which says whether they did it. `then` happens as soon as one does,
+/// so the players after them choose knowing it, and they are asked all the same (the 2007-02-01 rulings on Argothian Wurm and Brain
+/// Gorgers). `then` runs again for each later player who does, and finds nothing left to do. Brain Gorgers (a creature, or it is
+/// countered), Prowling Pangolin (two creatures, or it is sacrificed) and Argothian Wurm (a land) print it.
+pub fn any_player_may(
+    g: &mut dyn Game,
+    item: &StackItem,
+    mut offer: impl FnMut(&mut dyn Game, PlayerId) -> Result<bool, Suspend>,
+    then: fn(&mut dyn Game, &StackItem) -> Result<(), Suspend>,
+) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    for player in players {
+        if crate::players::reached(g, player) && offer(g, player)? {
+            then(g, item)?;
+        }
+    }
+    Ok(())
+}
+
+/// "Any player may sacrifice a land of their choice. If a player does, put this creature on top of its owner's library" (CR 701.21a,
+/// 608.2d, 400.3): `any_player_may`, the ability's own source going to its owner's library if it is still the object the ability came
+/// from (CR 400.7). Argothian Wurm and Shivan Wumpus print it.
+pub fn any_player_may_sacrifice_a_land_to_put_this_on_top_of_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    any_player_may(
+        g,
+        item,
+        |g, player| Ok(!may_sacrifice(g, player, item.object, crate::select::land_cards(crate::select::up_to(1)))?.is_empty()),
+        put_this_into_library_below::<0>,
+    )
+}
+
 const MAY_RETURN_TARGET_TO_HAND: Question = Question::new("ReturnToHand", "return the target to its owner's hand?", "", "Return it", "Leave it");
 
 /// "You may return target [card or permanent] to your hand / its owner's hand" (CR 608.2b, 117.3): asked as the ability resolves, and only
@@ -3709,6 +4684,22 @@ pub fn may_return_first_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Re
     let Some(card) = crate::targets::object(g, item, 0) else { return Ok(()) };
     if ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_RETURN_TARGET_TO_HAND))? {
         g.return_to_hand(&[card]);
+    }
+    Ok(())
+}
+
+/// The question of a "you may put target ... card from your graveyard on top of your library", for a card that does more once it
+/// is answered (Lagonna-Band Storyteller); `may_put_first_target_on_top_of_library` asks it for the others.
+pub const MAY_PUT_TARGET_ON_TOP: Question =
+    Question::new("MayPutTargetOnTop", "put the target card on top of your library?", "", "Put it on top", "Leave it");
+
+/// "You may put target ... card from your graveyard on top of your library" (CR 401.4, 608.2d): asked on resolution; the first
+/// target goes to the top of its owner's library only if it is still a legal target and the answer is yes. Mystic Sanctuary,
+/// Mortuary Mire, Dukhara Scavenger and Bloodwater Entity print it.
+pub fn may_put_first_target_on_top_of_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(card) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    if ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_PUT_TARGET_ON_TOP))? {
+        g.put_into_library(&[card], LibraryPlace::Top);
     }
     Ok(())
 }
@@ -4056,6 +5047,27 @@ pub fn damage_each_opponent_and_each_creature_they_control(g: &mut dyn Game, ite
     g.damage_together(&hits);
 }
 
+/// "[It] deals `n` damage to each opponent and each planeswalker they control" (CR 608.2c, 120.2): one damage event for each
+/// opponent of the resolving item's controller and each planeswalker one controls, all dealt together. Kumano Faces Kakkazan and
+/// Cavalier of Flame print it.
+pub fn damage_each_opponent_and_each_planeswalker_they_control(g: &mut dyn Game, item: &StackItem, n: u32) {
+    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
+    let walkers: Vec<ObjectId> = g
+        .state()
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&id| g.chars(id).is(CardType::Planeswalker) && opponents.contains(&g.controller(id)))
+        .collect();
+    let hits: Vec<(ObjectId, Target, u32)> = opponents
+        .iter()
+        .map(|&p| Target::Player(p))
+        .chain(walkers.into_iter().map(Target::Object))
+        .map(|target| (item.object, target, n))
+        .collect();
+    g.damage_together(&hits);
+}
+
 /// "[This spell] deals `n` damage to each non-[subtype] creature" (CR 608.2c, 120.2): one damage event for every creature on
 /// the battlefield without `subtype` as the effect is carried out, all dealt together. The caller reads the subtype through
 /// the words of the object whose text names it (`g.words(item.object).subtype(..)`, CR 612). Desolation of Smaug (non-Dragon)
@@ -4106,31 +5118,64 @@ pub fn damage_each_creature_and_planeswalker_where(g: &mut dyn Game, item: &Stac
 /// event for every creature with flying on the battlefield as the effect is carried out (CR 608.2c) and every player, in
 /// APNAP order, all dealt together (CR 120.3).
 pub fn damage_each_creature_with_flying_and_each_player(g: &mut dyn Game, item: &StackItem, n: u32) {
-    let mut hits: Vec<(ObjectId, Target, u32)> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| crate::targets::has_flying_creature(g, id))
-        .map(|id| (item.object, Target::Object(id), n))
-        .collect();
-    hits.extend(g.state().apnap().map(|player| (item.object, Target::Player(player), n)));
-    g.damage_together(&hits);
+    damage_each_creature_where_and_each_player(g, item, n, |g, id| g.chars(id).keywords.has(Keyword::Flying));
+}
+
+/// "[This] deals `N` damage to each creature with flying and each player" as a spell's or ability's whole effect:
+/// `damage_each_creature_with_flying_and_each_player` for a printed number. Cloudthresher (2) and Ifh-Bíff Efreet (1) print it.
+pub fn deals_to_each_creature_with_flying_and_each_player<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    damage_each_creature_with_flying_and_each_player(g, item, N);
+    Ok(())
 }
 
 /// "[This] deals N damage to each creature without flying": one damage event for every creature without flying on the
 /// battlefield as the effect is carried out, all dealt together (CR 608.2c, 120.3). Seismic Rupture and Shard Phoenix print it.
 pub fn damage_each_creature_without_flying<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let hits: Vec<(ObjectId, Target, u32)> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| g.chars(id).is(CardType::Creature) && !g.chars(id).keywords.has(Keyword::Flying))
-        .map(|id| (item.object, Target::Object(id), N))
-        .collect();
-    g.damage_together(&hits);
+    damage_each_creature_without_flying_n(g, item, N)
+}
+
+/// `damage_each_creature_without_flying` for an amount that is not printed: the X of Earth (Heaven) and of Martyr of Ashes.
+pub fn damage_each_creature_without_flying_n(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
+    damage_each_creature_where(g, item, n, |g, id| !g.chars(id).keywords.has(Keyword::Flying));
     Ok(())
+}
+
+/// "[This] deals `n` damage to each creature without flying and each player": Earthquake and Molten Disaster print it with X,
+/// Hammerfist Giant with 4 and Warmonger with 1.
+pub fn damage_each_creature_without_flying_and_each_player(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
+    damage_each_creature_where_and_each_player(g, item, n, |g, id| !g.chars(id).keywords.has(Keyword::Flying));
+    Ok(())
+}
+
+/// "[This] deals `n` damage to each creature with flying": the source too, if it has flying. Heaven and Silklash Spider print it
+/// with X, Tumble with 6, Scattershot Archer and Spitting Spider with 1, and Skyreaping with the devotion to green.
+pub fn damage_each_creature_with_flying(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
+    damage_each_creature_where(g, item, n, |g, id| g.chars(id).keywords.has(Keyword::Flying));
+    Ok(())
+}
+
+/// "[This creature] deals `n` damage to each other creature with flying": never the source, which has flying itself.
+/// Harbinger of the Hunt (1) and Scourge of Kher Ridges (6) print it.
+pub fn damage_each_other_creature_with_flying(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
+    damage_each_creature_where(g, item, n, |g, id| id != item.object && g.chars(id).keywords.has(Keyword::Flying));
+    Ok(())
+}
+
+/// "[This] deals `n` damage to each [such] creature", for the creatures that pass `which`: one damage event for all of them, the
+/// ones on the battlefield as the effect is carried out (CR 608.2c), dealt together (CR 120.3). Every "each creature with
+/// flying" and "each creature without flying" above is it.
+pub fn damage_each_creature_where(g: &mut dyn Game, item: &StackItem, n: u32, which: impl Fn(&dyn Game, ObjectId) -> bool) {
+    let hits: Vec<(ObjectId, Target, u32)> =
+        creatures_on_the_battlefield(g).into_iter().filter(|&id| which(g, id)).map(|id| (item.object, Target::Object(id), n)).collect();
+    g.damage_together(&hits);
+}
+
+/// `damage_each_creature_where` and each player, in APNAP order, all dealt together in the one event (CR 120.3).
+pub fn damage_each_creature_where_and_each_player(g: &mut dyn Game, item: &StackItem, n: u32, which: impl Fn(&dyn Game, ObjectId) -> bool) {
+    let mut hits: Vec<(ObjectId, Target, u32)> =
+        creatures_on_the_battlefield(g).into_iter().filter(|&id| which(g, id)).map(|id| (item.object, Target::Object(id), n)).collect();
+    hits.extend(g.state().apnap().map(|player| (item.object, Target::Player(player), n)));
+    g.damage_together(&hits);
 }
 
 /// `damage_each_creature`, answering which creatures were actually dealt damage by it (CR 120.3), for "a creature dealt
@@ -4172,6 +5217,16 @@ pub fn target_player_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem
     Ok(())
 }
 
+/// "When this creature leaves the battlefield, that player gains `N` life" (CR 119.3, 607.1): "that player" is the target of the
+/// source's enters ability (`targets::players_its_linked_ability_targeted`), whether or not that ability has resolved. Soul
+/// Scourge (3) and Laquatus's Champion (6) print it.
+pub fn that_targeted_player_gains_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let gains: Vec<Together> =
+        crate::targets::players_its_linked_ability_targeted(g, item).into_iter().map(|player| Together::Life { player, amount: N }).collect();
+    g.together(&gains);
+    Ok(())
+}
+
 /// "They can't gain life for the rest of the game" (CR 119.7, 611.2a): each of `players`, from now until the game ends, whatever becomes of
 /// the ability's source; one instruction. Screaming Nemesis and Stigma Lasher print it.
 pub fn cant_gain_life_for_the_rest_of_the_game(g: &mut dyn Game, item: &StackItem, players: &[PlayerId]) {
@@ -4210,6 +5265,14 @@ pub fn remove_all_counters(g: &mut dyn Game, permanent: ObjectId) {
     }
 }
 
+/// "Remove all [kind] counters from this [permanent]" (CR 122.1), the kind `CounterKind::ALL[KIND]`: from the source as it is now; one
+/// that has left the battlefield is a new object (CR 400.7) and nothing comes off. Energy Vortex, Force Bubble, Homarid and Tidal
+/// Influence print it.
+pub fn remove_all_counters_of_kind_from_this<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.remove_counters(item.object, CounterKind::ALL[KIND], i32::MAX);
+    Ok(())
+}
+
 /// "Target creature can't be blocked this turn" (CR 509.1b, 611.2): the ability's first target, if it is still a legal target
 /// as the ability resolves (CR 608.2b). An effect on the creature, not an ability it gains (CR 113.1a). Elvenking's Harper,
 /// Manifold Key, Eardrum Rattler and Escape Tunnel print it.
@@ -4234,6 +5297,13 @@ pub fn target_creature_gets_and_cant_be_blocked_this_turn<const P: i32, const T:
 /// same permanent (CR 611.2c, 400.7). Matterbending Mage and Snooping Page print it.
 pub fn this_cant_be_blocked_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_effect(item.object, item.object, EffectKind::CantBeBlocked, Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "This creature can't be blocked this combat" (CR 509.1b, 611.2a): an effect on the source creature that ends with this combat, so
+/// a second combat of the turn judges it anew. Yuan Shao's Infantry, Canal Courier and Ma Chao print it.
+pub fn this_cant_be_blocked_this_combat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_effect(item.object, item.object, EffectKind::CantBeBlocked, Duration::EndOfCombat);
     Ok(())
 }
 
@@ -4337,7 +5407,7 @@ pub fn this_gains_then_tap(g: &mut dyn Game, item: &StackItem, keyword: Keyword)
 }
 
 /// "This creature gains indestructible until end of turn. Tap it." (CR 702.12b): `this_gains_then_tap` for indestructible.
-/// Iron-Shield Elf and Underrealm Lich print it.
+/// Iron-Shield Elf, Soul of Windgrace and Underrealm Lich print it.
 pub fn this_gains_indestructible_then_tap(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     this_gains_then_tap(g, item, Keyword::Indestructible)
 }
@@ -4354,6 +5424,36 @@ pub fn this_gains_hexproof_then_tap(g: &mut dyn Game, item: &StackItem) -> Resul
 pub fn becomes_subtype_until_end_of_turn(g: &mut dyn Game, source: ObjectId, target: ObjectId, subtype: Subtype) {
     let subtype = g.words(source).subtype(subtype);
     g.add_effect(source, target, EffectKind::AddSubtype(subtype), Duration::EndOfTurn);
+}
+
+/// "If this permanent is an enchantment" (CR 603.4), as a triggered ability's condition: as it is now, or as it last was on the
+/// battlefield once it has left (CR 608.2h). Opal Guardian and Opal Titan print it.
+pub fn this_is_an_enchantment(q: &dyn Query, asker: &Asker) -> bool {
+    q.chars(asker.source).is(CardType::Enchantment)
+}
+
+/// "This enchantment becomes a [power]/[toughness] [creature type] creature with [keywords and protection from colors]" (CR 205.1a,
+/// 611.2a, 613.1d, 613.1f, 613.4b), with no end: creature is its only card type from then on, so it is an enchantment no longer,
+/// its supertypes and the abilities it has stay, and its color is unchanged. The creature type is read through the words of its
+/// own text (CR 612); `protection` is the colors as they are now. Nothing if it has left the battlefield (CR 400.7). Opal Guardian
+/// and Opal Titan print it.
+pub fn this_becomes_only_a_creature(g: &mut dyn Game, item: &StackItem, creature_type: Subtype, (power, toughness): (i32, i32), keywords: Keywords, protection: ColorSet) {
+    let this = item.object;
+    if !crate::targets::permanent(g, this) {
+        return;
+    }
+    let creature_type = g.words(this).subtype(creature_type);
+    instruction(g, |g| {
+        for kind in [
+            EffectKind::SetTypes(TypeSet::of(&[CardType::Creature])),
+            EffectKind::SetCreatureType(creature_type),
+            EffectKind::SetPt(power, toughness),
+            EffectKind::AddKeywords(keywords),
+            EffectKind::Protection(protection),
+        ] {
+            g.add_effect(this, this, kind, Duration::Indefinite);
+        }
+    });
 }
 
 /// "Put `COUNTERS` +1/+1 counters on target creature. It gains [keywords] until end of turn" (CR 122.1, 611.2a, 608.2c): the first
@@ -4572,6 +5672,14 @@ pub fn exile_target_players_graveyards(g: &mut dyn Game, item: &StackItem) -> Re
         .collect();
     g.exile_all(&cards);
     Ok(())
+}
+
+/// "All [color] creatures" for a one-shot effect (CR 608.2c): the creatures on the battlefield that are `color`, whoever controls
+/// them, the color read through the words of the source's text (CR 612.2). Cleanse destroys the black ones, Major Teroh
+/// exiles them, and Martyr's Cry exiles the white ones.
+pub fn creatures_on_the_battlefield_of_color(g: &dyn Game, source: ObjectId, color: Color) -> Vec<ObjectId> {
+    let color = g.words(source).color(color);
+    creatures_on_the_battlefield(g).into_iter().filter(|&id| g.chars(id).colors.has(color)).collect()
 }
 
 /// "Exile all creatures" (CR 406.2, 608.2f): every creature on the battlefield, whoever controls it, in one move, tokens too.
@@ -4899,6 +6007,18 @@ pub fn may_cast_first_target_exiling_it_paying_costs(g: &mut dyn Game, item: &St
     may_cast_first_target(g, item, None, false, ExileInstead::Spell)
 }
 
+/// "You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile
+/// it instead": a permission to cast the first target (CR 601.3), for its costs - its mana cost or an alternative cost, which this is
+/// not (the rulings on Jace: it does not give the card flashback) - with the replacement of its move to the graveyard alone: returned
+/// to a hand or put into a library, it goes there (CR 614.1a, `ExileInstead`). Jace, Telepath Unbound and Vohar, Vodalian Desecrator
+/// print it.
+pub fn may_cast_first_target_this_turn_then_exile(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(card) = crate::targets::object(g, item, 0) {
+        g.allow_play(card, item.controller, PlayGrant { expiry: Expiry::EndOfTurn, exile_instead: ExileInstead::Spell, ..PlayGrant::CAST });
+    }
+    Ok(())
+}
+
 /// "You may cast [the target card]" as the ability resolves, whatever the timing restrictions of its types (CR 608.2g): the
 /// first target is cast if its controller says yes, asked about that card by name, and it can be cast; the way is chosen for a card that has several (CR 716.3,
 /// 721.3), and a cast that cannot be paid for is given up (CR 734.1). `instead` is the cost paid in place of its own (`None`:
@@ -5014,18 +6134,24 @@ pub fn pump_self<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem)
     this_gets::<P, T>(g, item)
 }
 
-/// "Creatures you control have base power and toughness X/X until end of turn" (CR 613.4b, 611.2c, 107.3a): the creatures the
-/// controller has as it resolves each get a layer 7b setting effect with the X of the spell or ability, and no creature that
-/// enters later does; counters and pumps still count on top. Biomass Mutation and Katara, Water Tribe's Hope print it.
+/// "Creatures you control have base power and toughness X/X until end of turn" (CR 613.4b, 611.2c, 107.3a), X the one chosen for
+/// the spell or ability: `creatures_you_control_have_base_pt` with it. Biomass Mutation and Katara, Water Tribe's Hope print it.
 pub fn creatures_you_control_have_base_pt_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let x = item.x as i32;
+    creatures_you_control_have_base_pt(g, item, item.x as i32);
+    Ok(())
+}
+
+/// "Creatures you control have base power and toughness `x`/`x` until end of turn" (CR 613.4b, 611.2c): the creatures the
+/// controller has as it resolves each get a layer 7b setting effect with `x` as it is then, and no creature that enters later
+/// does; counters and pumps still count on top. Biomass Mutation sets the X paid, Jolrael, Mwonvuli Recluse the number of cards
+/// in its controller's hand.
+pub fn creatures_you_control_have_base_pt(g: &mut dyn Game, item: &StackItem, x: i32) {
     let creatures: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
     instruction(g, |g| {
         for id in creatures {
             g.add_effect(item.object, id, EffectKind::SetPt(x, x), Duration::EndOfTurn);
         }
     });
-    Ok(())
 }
 
 /// "Target creature has base power and toughness P/T until end of turn" (CR 613.4b, 611.2a): the first target,
@@ -5037,11 +6163,30 @@ pub fn set_first_target_base_pt<const P: i32, const T: i32>(g: &mut dyn Game, it
     Ok(())
 }
 
+/// "This creature has base power and toughness P/T until end of turn" (CR 613.4b, 611.2a): the ability's source gets a layer 7b
+/// setting effect until the cleanup step, so counters and +X/+X still apply on top. Risen Riptide and Stature, Young
+/// Avenger print it.
+pub fn this_base_pt_until_end_of_turn<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_effect(item.object, item.object, EffectKind::SetPt(P, T), Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "This creature has base power and toughness P/T until end of turn and gains [keywords] until end of turn" (CR 613.1f, 613.4b,
+/// 611.2a): `this_base_pt_until_end_of_turn` and the abilities in `KEYWORDS` (`Keywords::of(..).0`), one sentence and so one
+/// instruction. Battlegate Mimic, Nightsky Mimic, Shorecrasher Mimic and Woodlurker Mimic print it.
+pub fn this_base_pt_and_gains_until_end_of_turn<const P: i32, const T: i32, const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.one_instruction(&mut |g| {
+        this_base_pt_until_end_of_turn::<P, T>(g, item)?;
+        g.add_effect(item.object, item.object, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+        Ok(())
+    })
+}
+
 /// "Until end of turn, target artifact or creature becomes an artifact creature with base power and toughness P/T" (CR 205.1b,
 /// 613.1d, 613.4b, 611.2a): the first target, if still legal, gets the artifact and creature types added to what it is (a land stays
 /// a land) and a layer 7b setting effect, so counters and pumps count on top and a later setting effect overrides it by timestamp.
 /// The two parts are one instruction. Whether there was a target to do it to is returned, for a spell whose later sentences
-/// do nothing without one. Mind Transfer Protocol and Behind the Mask print it.
+/// do nothing without one. Mind Transfer Protocol, Behind the Mask and Yotia Declares War print it.
 pub fn first_target_becomes_artifact_creature_with_base_pt(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32) -> bool {
     let Some(permanent) = crate::targets::object(g, item, 0) else { return false };
     instruction(g, |g| {
@@ -5156,6 +6301,43 @@ pub fn attacking_creatures_get(g: &mut dyn Game, source: ObjectId, power: i32, t
     attacking_creatures_get_and_maybe_gain_trample(g, source, power, toughness, false);
 }
 
+/// "Attacking creatures get +`P`/+`T` until end of turn" as a spell's or ability's whole effect: `attacking_creatures_get` with
+/// the numbers printed (CR 611.2c). Army of Allah, Auron's Inspiration and Trumpet Blast (+2/+0), Duergar Mine-Captain (+1/+0),
+/// Morale, Pianna, Nomad Captain and Iroh, Firebending Instructor (+1/+1) print it.
+pub fn attacking_creatures_get_until_end_of_turn<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    attacking_creatures_get(g, item.object, P, T);
+    Ok(())
+}
+
+/// "Other attacking creatures get +`P`/+`T` until end of turn" as an ability's whole effect (CR 611.2c): the creatures attacking
+/// as it resolves but its source, whoever controls them, and none that attack or enter attacking later. Battle cry (+1/+0),
+/// Honored Crop-Captain (+1/+0) and Jelenn Sphinx (+1/+1) print it.
+pub fn other_attacking_creatures_get_until_end_of_turn<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let source = item.object;
+    pump_creatures_where(g, source, |g, id| id != source && g.is_attacking(id), P, T);
+    Ok(())
+}
+
+/// "Attacking creatures [that `wanted`] gain [keywords] until end of turn" (CR 611.2c, 702): the creatures attacking as
+/// `source`'s spell or ability resolves that `wanted` accepts, whoever controls them, in one instruction; none that attack or
+/// come to qualify later. Iron Man, Armored Avenger's "other attacking modified creatures gain flying" prints it.
+pub fn attacking_creatures_where_gain(g: &mut dyn Game, source: ObjectId, keywords: Keywords, wanted: impl Fn(&dyn Game, ObjectId) -> bool) {
+    let attackers: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.is_attacking(id) && wanted(&*g, id)).collect();
+    instruction(g, |g| {
+        for id in attackers {
+            g.add_effect(source, id, EffectKind::AddKeywords(keywords), Duration::EndOfTurn);
+        }
+    });
+}
+
+/// "Attacking creatures gain [keywords] until end of turn" as an ability's whole effect: `attacking_creatures_where_gain` for all
+/// of them, `KEYWORDS` a `Keywords` as `u128` (`Keywords::of(&[Keyword::Trample]).0`). Chieftain en-Dal (first strike), Fangren
+/// Pathcutter (trample) and Victory's Herald (flying and lifelink) print it.
+pub fn attacking_creatures_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    attacking_creatures_where_gain(g, item.object, Keywords(KEYWORDS), |_, _| true);
+    Ok(())
+}
+
 /// "Attacking creatures get +`power`/+`toughness` and gain trample until end of turn" (CR 611.2c): `attacking_creatures_get`
 /// with trample given to the same creatures in the same instruction. Stampede and Provisions Merchant print it.
 pub fn attacking_creatures_get_and_gain_trample(g: &mut dyn Game, source: ObjectId, power: i32, toughness: i32) {
@@ -5241,6 +6423,13 @@ pub fn untap_other_creatures_you_control(g: &mut dyn Game, item: &StackItem) -> 
 /// The engine handles a source that has left, placement replacements and counter restrictions.
 pub fn counters_on_self<const KIND: usize, const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_counters(item.object, CounterKind::ALL[KIND], N);
+    Ok(())
+}
+
+/// "Put that many [kind] counters on this permanent" (CR 122.1), as many as the trigger counted (`data[0]`), where KIND is
+/// CounterKind::X as usize. Simic Ascendancy and Font of Agonies print it.
+pub fn that_many_counters_on_self<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_counters(item.object, CounterKind::ALL[KIND], item.data[0] as i32);
     Ok(())
 }
 
@@ -5488,6 +6677,19 @@ pub fn each_player_discards_hand_then_draws_the_greatest(g: &mut dyn Game, _: &S
     let greatest = players.iter().map(|&p| discarded.iter().filter(|&&card| g.obj(card).owner == p).count() as u32).max().unwrap_or_default();
     for &p in &players {
         g.draw(p, greatest);
+    }
+    Ok(())
+}
+
+/// "When this creature enters, exile a land you control" (Wormfang Turtle, Wormfang Newt; CR 607.2a, 608.2d): the controller
+/// chooses one land they control as the ability resolves, and it is exiled with this creature, for its leaves ability to
+/// return (`return_exiled_to_battlefield`). With no land to choose, nothing is exiled.
+pub fn exile_a_land_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let lands: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Land)).collect();
+    let rule = crate::select::Selection::of(crate::select::exactly(1), &[crate::select::LAND]).called("land");
+    let chosen = crate::choose::select(g, item.controller, item.object, Purpose::Exile, lands, rule)?;
+    if !chosen.is_empty() {
+        g.exile_with(&chosen, g.linked(item), false);
     }
     Ok(())
 }

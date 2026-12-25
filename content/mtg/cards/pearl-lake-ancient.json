@@ -1,0 +1,12 @@
+{
+  "name": "Pearl Lake Ancient",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Leviathan",
+  "power": 6,
+  "toughness": 7,
+  "oracleText": "Flash\nThis spell can't be countered.\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nReturn three lands you control to their owner's hand: Return this creature to its owner's hand.",
+  "keywords": [
+    "Flash",
+    "CantBeCountered"
+  ]
+}

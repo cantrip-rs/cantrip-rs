@@ -1,0 +1,11 @@
+{
+  "name": "Dragon Egg",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Dragon Egg",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Defender\nWhen this creature dies, create a 2/2 red Dragon creature token with flying and \"{R}: This token gets +1/+0 until end of turn.\"",
+  "keywords": [
+    "Defender"
+  ]
+}

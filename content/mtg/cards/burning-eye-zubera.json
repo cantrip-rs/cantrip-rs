@@ -1,0 +1,8 @@
+{
+  "name": "Burning-Eye Zubera",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Zubera Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature dies, if 4 or more damage was dealt to it this turn, this creature deals 3 damage to any target."
+}

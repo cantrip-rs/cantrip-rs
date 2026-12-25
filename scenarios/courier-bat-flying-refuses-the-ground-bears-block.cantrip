@@ -1,0 +1,48 @@
+# Courier Bat (2/2 flying) attacks on turn 5 with Bot2's Grizzly Bears on the battlefield. Flying means the ground Bears cannot block:
+# the block is refused and Bot2 takes 2 (20 to 18). The Bat is cast on turn 3 with Black Lotus (BBB); no life is gained, so no trigger.
+
+[Bot1 Deck]
+Black Lotus
+Courier Bat
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Courier Bat.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Courier Bat > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Courier Bat)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Grizzly Bears.Power = 2

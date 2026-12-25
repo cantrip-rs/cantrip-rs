@@ -1,14 +1,9 @@
 use cantrip_api::*;
+use cantrip_mechanics::effects;
 use cantrip_mechanics::library;
 use cantrip_mechanics::statics::itself;
 use cantrip_mechanics::triggers::{annihilator, CAST_THIS_SPELL, PUT_INTO_A_GRAVEYARD_FROM_ANYWHERE};
 use cantrip_oracle as oracle;
-
-/// "When you cast this spell, take an extra turn after this one." Triggers from the stack (CR 603.2, 702.85a's shape).
-fn extra_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_extra_turns(item.controller, 1);
-    Ok(())
-}
 
 /// "Its owner shuffles their graveyard into their library."
 fn shuffle_graveyard_in(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -24,7 +19,7 @@ fn protection(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(CAST_THIS_SPELL, extra_turn, "When you cast this spell, take an extra turn after this one."),
+        triggered(CAST_THIS_SPELL, effects::take_an_extra_turn, "When you cast this spell, take an extra turn after this one."),
         annihilator::<6>("Annihilator 6 (Whenever this creature attacks, defending player sacrifices six permanents.)"),
         triggered(PUT_INTO_A_GRAVEYARD_FROM_ANYWHERE, shuffle_graveyard_in, "When Emrakul is put into a graveyard from anywhere, its owner shuffles their graveyard into their library."),
     ],

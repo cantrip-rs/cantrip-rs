@@ -1,0 +1,41 @@
+# Teferi's Tutelage: its enter trigger draws a card and then discards one (CR 603.6a, 121.1, 701.9). The draw is a card drawn, so the
+# "whenever you draw a card" ability triggers on it and Bot2 mills two (CR 603.2). Bot1 keeps three cards: seven, less four cast, plus one net
+# from the draw and discard. The discard takes the newest card by default, so the Bot1 graveyard holds one card.
+
+[Bot1 Deck]
+Teferi's Tutelage
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Teferi's Tutelage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Teferi's Tutelage.Colors = Blue
+Bot1.Graveyard.Count = 1
+Bot1.Hand.Count = 3

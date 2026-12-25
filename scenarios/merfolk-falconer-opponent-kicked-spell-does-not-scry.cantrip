@@ -1,0 +1,72 @@
+# Merfolk Falconer's trigger is "you cast a kicked spell" (its controller's spells only), so a kicked spell cast by Bot2 does
+# not scry for Bot1. On Bot1's turn 5, Bot2 casts Blink of an Eye kicked, bouncing its own Ornithopter, paid with Island and
+# three Moxen (Sapphire and Island supply the two U). After the pass pair no scry decision is open: the refusal checks that.
+# Bot1 keeps Blink of an Eye in hand.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Merfolk Falconer
+Island
+Blink of an Eye
+Mountain
+Plains
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Island
+Blink of an Eye
+Ornithopter
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk Falconer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Blink of an Eye.Cast(Bot2.Battlefield.Ornithopter; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Bot1.Battlefield.Merfolk Falconer.Power = 4
+Bot1.Hand = Blink of an Eye; Mountain; Plains
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 15

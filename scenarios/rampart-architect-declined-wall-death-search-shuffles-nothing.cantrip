@@ -1,0 +1,49 @@
+# Rampart Architect, the same board as the search scenario: Bot2's Aloe Alchemist (3/2, trample) attacks on turn 6 and Bot1's Wall blocks and dies. The
+# dies trigger is "may": Bot1 declines. No basic land enters the battlefield, the library is not searched and not shuffled.
+
+[Bot1 Deck]
+Gleemox x4
+Rampart Architect
+Plains x2
+Mountain
+Island
+Mountain
+Island
+Plains x2
+
+[Bot2 Deck]
+Forest x2
+Aloe Alchemist
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Rampart Architect.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Aloe Alchemist.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Aloe Alchemist > Bot1)
+Bot1.Block(Wall Token > Bot2.Battlefield.Aloe Alchemist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Count = 5
+Bot1.Shuffles = 0

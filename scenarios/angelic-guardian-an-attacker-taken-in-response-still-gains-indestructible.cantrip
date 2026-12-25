@@ -1,0 +1,44 @@
+# Angelic Guardian: "they gain indestructible" names the creatures that attacked, whoever controls them as the ability resolves
+# (CR 611.2c). With the trigger on the stack Bot2 takes Bot1's attacking Memnite with Ray of Command; Memnite leaves combat (CR
+# 506.4) and still gains indestructible. Only the Guardian deals damage: 20 - 5 = 15.
+
+[Bot1 Deck]
+Black Lotus x2
+Angelic Guardian
+Memnite
+Plains x21
+
+[Bot2 Deck]
+Black Lotus
+Island
+Ray of Command
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angelic Guardian.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Angelic Guardian > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = Haste
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Haste; Indestructible
+? Bot1.Battlefield.Angelic Guardian.Keywords = Flying; Indestructible
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

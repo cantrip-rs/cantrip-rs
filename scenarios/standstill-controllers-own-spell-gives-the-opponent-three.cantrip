@@ -1,0 +1,59 @@
+# Standstill: "When a player casts a spell". Its controller's own spell counts too: Bot1 casts Lightning Bolt at Bot2 on turn 5, so Bot1
+# sacrifices Standstill, Bot2 (the opponent of the caster) draws three cards (7 to 10), and the Bolt then deals 3 (CR 603.2, 701.21a).
+# Bot1's graveyard holds the Bolt and Standstill, so the expectation is a count.
+# Bot2 keeps its hand at seven by playing a land on turns 2 and 4.
+
+[Bot1 Deck]
+Island
+Island
+Standstill
+Mountain
+Lightning Bolt
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Island
+Mountain x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Standstill.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Hand.Count = 10
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 10
+Bot2.Life = 17
+Bot1.Graveyard.Count = 2
+Stack.Count = 0

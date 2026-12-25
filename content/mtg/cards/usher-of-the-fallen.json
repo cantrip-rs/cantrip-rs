@@ -1,0 +1,8 @@
+{
+  "name": "Usher of the Fallen",
+  "manaCost": "{W}",
+  "type": "Creature — Spirit Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Boast — {1}{W}: Create a 1/1 white Human Warrior creature token. (Activate only if this creature attacked this turn and only once each turn.)"
+}

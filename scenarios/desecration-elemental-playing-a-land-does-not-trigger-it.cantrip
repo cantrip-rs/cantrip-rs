@@ -1,0 +1,33 @@
+# Bot2 plays an Island, which is not a spell, so no player casts a spell and Desecration Elemental stays on the battlefield as an 8/8.
+[Bot1 Deck]
+Black Lotus
+Desecration Elemental
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Desecration Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Desecration Elemental.Power = 8
+Bot1.Battlefield = Desecration Elemental; Swamp

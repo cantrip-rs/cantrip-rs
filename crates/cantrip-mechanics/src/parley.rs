@@ -33,8 +33,8 @@ pub fn reveal_top_cards(g: &mut dyn Game) -> Vec<ObjectId> {
 }
 
 /// `reveal_top_cards`, and the number of nonland cards revealed this way: a player with no library reveals none. Rousing of
-/// Souls, Selvala's Charge, Selvala's Enforcer, Selvala, Explorer Returned, Cutthroat Negotiator, Woodvine Elemental and
-/// Innocuous Researcher print it.
+/// Souls, Selvala's Charge, Selvala's Enforcer, Selvala, Explorer Returned, Cutthroat Negotiator, Storm Fleet Negotiator,
+/// Woodvine Elemental and Innocuous Researcher print it.
 pub fn reveal_counting_nonland(g: &mut dyn Game) -> u32 {
     let revealed = reveal_top_cards(g);
     count_u32(revealed.into_iter().filter(|&card| !g.chars(card).is(CardType::Land)).count())

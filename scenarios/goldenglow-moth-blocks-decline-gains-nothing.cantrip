@@ -1,0 +1,35 @@
+# Goldenglow Moth blocks Bot2's Memnite but Bot1 declines the "may": no life is gained (stays 20), and the Moth still blocks.
+
+[Bot1 Deck]
+Plains
+Goldenglow Moth
+Plains x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Goldenglow Moth.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Goldenglow Moth > Memnite)
+Bot1.Decline
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

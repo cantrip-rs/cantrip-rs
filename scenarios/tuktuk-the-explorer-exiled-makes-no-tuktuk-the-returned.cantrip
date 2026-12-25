@@ -1,0 +1,33 @@
+# Swords to Plowshares exiles Tuktuk the Explorer: it doesn't die (CR 700.4), so no token is made, and Bot1 gains 1 life for its
+# power.
+
+[Bot1 Deck]
+Black Lotus
+Tuktuk the Explorer
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tuktuk the Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Tuktuk the Explorer)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Tuktuk the Explorer
+Bot1.Battlefield =
+Bot1.Life = 21

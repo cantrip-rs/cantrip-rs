@@ -1,0 +1,6 @@
+{
+  "name": "Mindmoil",
+  "manaCost": "{4}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast a spell, put the cards in your hand on the bottom of your library in any order, then draw that many cards."
+}

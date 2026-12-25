@@ -1,0 +1,72 @@
+# Combine Chrysalis: "Creature tokens you control have flying." Bot1's Goblin tokens fly, Bot2's don't. "{2}{G}{U}, {T},
+# Sacrifice a token: ...
+# Activate only as a sorcery": refused in Bot1's upkeep and with Ornithopter on the stack; Ornithopter itself, no token,
+# can't be sacrificed.
+# A Goblin token can, and one 4/4 Beast comes.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Combine Chrysalis
+Dragon Fodder
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Combine Chrysalis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#1.Keywords = Flying
+? Bot1.Battlefield.Goblin Token#2.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Token#1.Keywords = (absent)
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Combine Chrysalis.Activate(Sacrifice: Goblin Token)
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Combine Chrysalis.Activate(Sacrifice: Goblin Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Combine Chrysalis.Activate
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.Beast Token.Power = 4
+Bot1.Battlefield.Beast Token.Subtypes = Beast
+Bot1.Battlefield.Beast Token#2 = (absent)
+Bot2.Battlefield.Goblin Token#2.Keywords = (absent)

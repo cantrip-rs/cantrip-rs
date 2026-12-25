@@ -1,0 +1,59 @@
+# Bard, Heir of Girion: Bard attacks alone and draws one card (CR 603.2). Bard's own power is not raised by its static (it says
+# "other creatures"), so it deals 4. Memnite stays home as a 2/2, pumped by Bard, which the expectation checks. Bard has vigilance
+# (its JSON keywords), so it is still untapped after attacking (CR 702.20b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Bard, Heir of Girion
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bard, Heir of Girion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bard, Heir of Girion > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Bard, Heir of Girion.Tapped = false

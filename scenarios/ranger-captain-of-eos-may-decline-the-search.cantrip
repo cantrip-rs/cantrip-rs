@@ -1,0 +1,26 @@
+# Ranger-Captain of Eos: "you may search your library". Bot1 declines, so its hand stays the five Islands and its
+# library keeps all eleven cards.
+
+[Bot1 Deck]
+Black Lotus
+Ranger-Captain of Eos
+Island x5
+Sol Ring
+Grizzly Bears
+Elvish Mystic
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ranger-Captain of Eos.Cast
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Count = 11

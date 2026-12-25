@@ -1,0 +1,38 @@
+# Ajani's Aid: "library and/or graveyard". Bot1 searches only its graveyard, where no card has the name, and the library is not shuffled ("If you
+# search your library this way"): its top card stays Savannah Lions, though a shuffle here would turn the library over.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani's Aid
+Island
+Island
+Island
+Island
+Savannah Lions
+Island x10
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Aid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Top = Savannah Lions
+Bot1.Graveyard = Black Lotus

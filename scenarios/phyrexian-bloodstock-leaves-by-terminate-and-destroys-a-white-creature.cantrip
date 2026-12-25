@@ -1,0 +1,54 @@
+# Phyrexian Bloodstock ({4}{B}, 3/3): "When this creature leaves the battlefield, destroy target white creature. It can't be regenerated."
+# Bot1 casts it on turn 1 (Black Lotus, Mox Jet and Mox Ruby) and Terminates it on turn 3. Bot2 has two Savannah Lions (white) and
+# Mox Jet (a noncreature artifact, refused). Bot1 targets one Savannah Lions, which is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Phyrexian Bloodstock
+Mox Jet
+Mox Ruby
+Terminate
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Savannah Lions
+Savannah Lions
+Mox Jet
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Phyrexian Bloodstock.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Terminate.Cast(Bot1.Battlefield.Phyrexian Bloodstock)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Terminate; Phyrexian Bloodstock; Black Lotus
+Bot2.Graveyard = Savannah Lions; Black Lotus
+Bot2.Battlefield = Savannah Lions; Mox Jet

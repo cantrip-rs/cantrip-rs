@@ -1,0 +1,8 @@
+{
+  "name": "Soldevi Sage",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}, Sacrifice two lands: Draw three cards, then discard one of them."
+}

@@ -1,0 +1,63 @@
+# Mongrel Pack (4/1) attacks and is blocked by Grizzly Bears (2/2): both die in the combat damage step, so the Pack's
+# "dies during combat" trigger makes four 1/1 green Dog tokens for Bot1 (CR 506.1, 700.4, 111.1). Bot2's Bears also die.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Black Lotus
+Plains
+Mongrel Pack
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mongrel Pack.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mongrel Pack > Bot2)
+Bot2.Block(Grizzly Bears > Mongrel Pack)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Mongrel Pack; Black Lotus
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Battlefield.Dog Token#1.Token = true
+Bot1.Battlefield.Dog Token#1.Power = 1
+Bot1.Battlefield.Dog Token#1.Toughness = 1
+Bot1.Battlefield.Dog Token#1.Colors = Green
+Bot1.Battlefield.Dog Token#1.Types = Creature
+Bot1.Battlefield.Dog Token#4.Token = true
+Bot1.Battlefield.Dog Token#5 = (absent)
+Bot1.Battlefield.Dog Token#4.Power = 1
+Bot1.Battlefield.Dog Token#4.Toughness = 1
+Bot1.Battlefield.Dog Token#4.Subtypes = Dog

@@ -1,0 +1,51 @@
+# Shuri, the Black Panther: with two artifacts in play, "three or more artifacts" is false when the attack trigger resolves (CR
+# 608.2c), so nothing is drawn. Turn 1 Bot1 casts Mox Emerald, Mox Pearl and Shuri, and keeps Mox Ruby in hand, so two artifacts
+# are in play. On turn 3 Shuri attacks alone: Bot1 keeps its five cards, and lifelink takes Bot1 to 22 and Bot2 to 18.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Shuri, the Black Panther
+Sol Ring
+Ornithopter
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shuri, the Black Panther.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shuri, the Black Panther > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Hand.Count = 5
+Bot1.Hand = Mox Ruby; Sol Ring; Ornithopter; Memnite; Island

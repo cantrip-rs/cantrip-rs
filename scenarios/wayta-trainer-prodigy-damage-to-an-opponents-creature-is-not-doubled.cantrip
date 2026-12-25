@@ -1,0 +1,55 @@
+# Wayta, Trainer Prodigy: on turn 3 Strax, Sontaran Nurse is blocked by Bot2's Ornithopter (0/2) and deals 5 to it. That
+# causes a trigger of Bot1's Strax, but the creature dealt damage is Bot2's: it triggers once and Strax gets one counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Strax, Sontaran Nurse
+Wayta, Trainer Prodigy
+Forest x12
+
+[Bot2 Deck]
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Strax, Sontaran Nurse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wayta, Trainer Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Wayta, Trainer Prodigy.Toughness = 5
+Bot1.Attack(Strax, Sontaran Nurse > Bot2)
+Bot2.Block(Ornithopter > Strax, Sontaran Nurse)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot1.Battlefield.Strax, Sontaran Nurse.Counters.PlusOnePlusOne = 1

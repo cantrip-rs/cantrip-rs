@@ -1,0 +1,33 @@
+# Siren Stormtamer has flying (CR 702.9b): Bot2's Memnite may not block it. Bot1 casts the Stormtamer on turn 1 with its only Island; on turn 3
+# it attacks, the Memnite block is refused, and the 1-power Stormtamer deals 1 damage to Bot2 (20 to 19).
+
+[Bot1 Deck]
+Island
+Siren Stormtamer
+Island x16
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Siren Stormtamer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Siren Stormtamer > Bot2)
+! Bot2.Block(Memnite > Siren Stormtamer)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Siren Stormtamer.Power = 1

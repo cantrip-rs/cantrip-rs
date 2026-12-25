@@ -1,0 +1,31 @@
+# Soul of Migration's evoke cost {3}{W} asks for one white mana (CR 107.4a, 601.2h, 702.74a). Bot1's untapped sources make
+# four mana, enough in all, but none of it white, so the cost can't be paid.
+
+[Bot1 Deck]
+Soul of Migration
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Soul of Migration.Cast(Ability: Evoke; Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Soul of Migration = (absent)
+Bot1.Hand.Soul of Migration.Colors = White
+Stack.Count = 0

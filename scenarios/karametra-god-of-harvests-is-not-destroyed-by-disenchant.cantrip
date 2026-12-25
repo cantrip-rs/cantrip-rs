@@ -1,0 +1,35 @@
+# Indestructible (CR 702.12b): Bot2's Disenchant may target Karametra, an enchantment, but does not destroy it.
+
+[Bot1 Deck]
+Gleemox x5
+Karametra, God of Harvests
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Karametra, God of Harvests.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Karametra, God of Harvests)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+
+[Expect]
+Bot1.Battlefield.Karametra, God of Harvests.Types = Enchantment
+Bot2.Graveyard = Disenchant
+Bot1.Graveyard.Count = 0

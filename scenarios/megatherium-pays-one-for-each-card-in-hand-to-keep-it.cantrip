@@ -1,0 +1,31 @@
+# Megatherium's entry trigger counts the three Islands in hand as it resolves and Bot1 pays {3} from a second Black Lotus's
+# blue, so the 4/4 stays. The first Lotus pays {2}{G} (CR 608.2c, 118.12).
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Megatherium
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Megatherium.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.PayCost
+
+[Expect]
+Bot1.Battlefield.Megatherium.Power = 4
+Bot1.Graveyard = Black Lotus; Black Lotus
+Bot1.Hand = Island; Island; Island

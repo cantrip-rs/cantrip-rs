@@ -1,0 +1,49 @@
+# Thrashing Wumpus's ability ({B}) has no {T}, so it is activated on the turn the Wumpus is cast; {U}{U}{U} pays no {B}. It
+# deals 1 damage to each creature and each player: Bot1's own Memnite dies and the Wumpus is dealt 1 as well.
+
+[Bot1 Deck]
+Thrashing Wumpus
+Black Lotus x3
+Mox Jet
+Swamp
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thrashing Wumpus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Thrashing Wumpus.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Thrashing Wumpus.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Thrashing Wumpus
+Bot1.Battlefield.Thrashing Wumpus.Damage = 1
+Bot1.Life = 19
+Bot2.Life = 19

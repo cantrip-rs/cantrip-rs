@@ -1,0 +1,61 @@
+# Malik {2}{R}{W}{B} 4/3: "you and target opponent each secretly choose a creature that player controls. Then those choices
+# are revealed, and that player sacrifices those creatures." Bot3's only creature is a Grizzly Bears: there is nothing
+# else for either to choose, nobody is asked, and it is sacrificed. Bot3 keeps its Mox Emerald and its Forest.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Memnite
+Malik, Grim Manipulator
+Swamp x24
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Forest.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Grizzly Bears.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Malik, Grim Manipulator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot3.Battlefield = Forest; Mox Emerald
+Bot3.Graveyard = Grizzly Bears
+Bot1.Battlefield.Count = 8

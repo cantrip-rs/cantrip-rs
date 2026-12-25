@@ -49,7 +49,7 @@ fn cx(game: &mut Game) -> Cx<'_> {
 /// How many times each of two permanents' abilities is waiting to be put on the stack after a life total changed.
 fn triggers_after_a_life_change(game: &mut Game, holder: ObjectId, bear: ObjectId) -> (usize, usize) {
     game.state.triggers.clear();
-    cx(game).emit(Event::LifeChange { player: YOU, delta: -1 });
+    cx(game).emit(Event::LifeChange { player: YOU, delta: -1, paid: 0 });
     let of = |id| game.state.triggers.iter().filter(|t| t.source == id).count();
     (of(holder), of(bear))
 }

@@ -1,0 +1,42 @@
+# Inspired Sphinx: "Flying. When this creature enters, draw cards equal to the number of opponents you have." Three players, so Bot1
+# has two opponents and draws two. Seven mana: two Black Lotus (blue) and Mox Sapphire pay {5}{U}{U}. Bot2 and Bot3 draw nothing. Bot1 also draws on its first turn (three players, CR 103.8a), so it ends at 6: 7 + 1 - 4 + 2.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Inspired Sphinx
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Inspired Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand.Count = 6

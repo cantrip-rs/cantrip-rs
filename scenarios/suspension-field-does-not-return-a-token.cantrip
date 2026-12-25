@@ -1,0 +1,48 @@
+# Suspension Field exiles the 3/3 Ape token Bot2 got from Pongify on its own Ornithopter. A token in exile ceases to exist (CR 111.7, 111.8), so
+# when Disenchant destroys the enchantment on turn 5 it does not come back.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Suspension Field
+Disenchant
+Plains x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Pongify
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Pongify.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Island; Ape Token
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Suspension Field.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield = Island
+? Exile.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Suspension Field)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Disenchant; Suspension Field
+Bot2.Battlefield = Island

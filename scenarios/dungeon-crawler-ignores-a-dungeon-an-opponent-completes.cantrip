@@ -1,0 +1,51 @@
+# "Whenever you complete a dungeon": Bot2's Caves of Chaos Adventurer takes the initiative on turn 2 and Bot2 goes through the Undercity on
+# its upkeeps, completing it on turn 10. Bot1's Dungeon Crawler in the graveyard does not trigger, and stays there (the two Islands are
+# discarded for hand size).
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Island x40
+Dungeon Crawler
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Caves of Chaos Adventurer
+Plains x40
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Dungeon Crawler)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Caves of Chaos Adventurer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Plains)
+[T4 Bot2.Upkeep]
+Bot2.Modes(Forge)
+[T6 Bot2.Upkeep]
+Bot2.Modes(Trap!)
+Bot2.Target(Bot1)
+[T8 Bot2.Main1]
+? Bot2.Dungeon = Undercity: Archives
+[T10 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.DungeonsCompleted = 1
+? Stack.Count = 0
+[T10 Bot2.Main1]
+
+[Expect]
+Turn = 10
+Bot1.Graveyard = Island; Island; Entomb; Dungeon Crawler

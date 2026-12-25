@@ -1,0 +1,47 @@
+# Razorfin Abolisher's ability needs a creature with a counter on it: on turn 7 the only other creature is a Memnite with no counters,
+# so the ability is not offered and the battlefield is unchanged.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Memnite
+Razorfin Abolisher
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Razorfin Abolisher.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Razorfin Abolisher.Activate
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Memnite; Razorfin Abolisher

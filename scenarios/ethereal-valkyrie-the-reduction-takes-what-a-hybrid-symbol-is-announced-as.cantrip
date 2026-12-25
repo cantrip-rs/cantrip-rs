@@ -1,0 +1,46 @@
+# "Its foretell cost is its mana cost reduced by {2}": Flame Javelin's {2/R}{2/R}{2/R} has no generic mana until a symbol of it is
+# announced as {2} (CR 601.2b), and the reduction then takes that {2} (CR 118.7a, 601.2f), so the foretold Javelin costs {R}{R}. One
+# red mana is not enough.
+
+[Bot1 Deck]
+Ethereal Valkyrie
+Black Lotus
+Black Lotus
+Flame Javelin
+Mox Ruby
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ethereal Valkyrie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Flame Javelin)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Flame Javelin.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Flame Javelin.Cast(Bot2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot2.Life = 16

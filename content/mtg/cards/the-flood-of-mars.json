@@ -1,0 +1,11 @@
+{
+  "name": "The Flood of Mars",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Alien Zombie Horror",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nWater Always Wins — Whenever this creature attacks, put a flood counter on another target creature or land. If it's a creature, it becomes a copy of this creature. If it's a land, it becomes an Island in addition to its other types.",
+  "keywords": [
+    "Islandwalk"
+  ]
+}

@@ -1,0 +1,58 @@
+# Maestros Ascendancy: its permission is for its controller's own turn only, so on turn 4 (Bot2's turn) Bot1 cannot cast the
+# Bolt from the graveyard even with a Mountain untapped to pay, while the same cast works on turn 5 (CR 604.1, 601.3).
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Jet
+Lightning Bolt
+Maestros Ascendancy
+Black Lotus
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Maestros Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: cast an instant or sorcery spell from your graveyard)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: cast an instant or sorcery spell from your graveyard)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt
+Bot2.Life = 14
+Bot1.Battlefield = Maestros Ascendancy; Mountain; Mox Jet; Mox Sapphire

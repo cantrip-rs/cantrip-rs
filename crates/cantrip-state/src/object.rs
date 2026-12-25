@@ -302,6 +302,8 @@ pub enum Kept {
     /// Two ordered subtype choices made by one text as it entered (CR 607.2d).
     SubtypePair([Subtype; 2]),
     Color(Color),
+    /// A subtype chosen as an ability resolved (CR 607.2d), not as the permanent entered (`Choices::subtype`).
+    Subtype(Subtype),
     Number(u32),
     Object(ObjectId),
     Player(PlayerId),
@@ -508,7 +510,8 @@ impl Choices {
 
     /// The creature or land type chosen, to `by`.
     pub fn subtype(&self, by: Linked) -> Option<Subtype> {
-        self.entered_to(by)?.subtype
+        self.entered_to(by).and_then(|c| c.subtype)
+            .or_else(|| self.kept_to(by, |k| match k { Kept::Subtype(subtype) => Some(subtype), _ => None }))
     }
 
     /// Two ordered subtypes chosen by the linked text (CR 607.2d).
@@ -1152,7 +1155,8 @@ pub struct Copiable {
     /// (CR 707.9d).
     pub colors: Option<ColorSet>,
     /// "Except it's 4/4" (CR 707.9b, 707.9d): its power and toughness, whatever the copied card has or defines, when
-    /// `stated` has `STATED_PT` (`pt`), and 0/0 otherwise.
+    /// `stated` has `STATED_PT` (`pt`), and 0/0 otherwise. With `STATED_SOURCE`, no exception but the object its text names
+    /// (`source_named`), which values with a stated power and toughness never need: the ability that reads it is left behind.
     pub stated_pt: (i32, i32),
     /// "Except its name is X" (CR 707.9b): its name, whatever the copied card is called.
     pub name: Option<&'static str>,
@@ -1287,6 +1291,8 @@ impl Copiable {
     /// (`over_both_faces`). Said of them, never worked out from the card they name: an object may be a copy of one of its own
     /// faces (a Delver of Secrets Mirrorweave made a copy of another), and both its faces are then that face (CR 707.8a).
     pub const STATED_COPY_EFFECT: u16 = 1 << 12;
+    /// `stated_pt` holds the object the text names (`naming_source`), and no power and toughness.
+    pub const STATED_SOURCE: u16 = 1 << 13;
     /// The bits that are no exception.
     const STATED_FACES: u16 = Copiable::STATED_BACK_UP | Copiable::STATED_OWN_FACES | Copiable::STATED_FACES_OF | Copiable::STATED_COPY_EFFECT;
 
@@ -1378,6 +1384,23 @@ impl Copiable {
     pub fn named(mut self, name: &'static str) -> Copiable {
         self.name = Some(name);
         self
+    }
+
+    /// These values, of a token whose text gives it its power and toughness by the source of the ability that makes it, named
+    /// there by its card's name: "the number of slime counters on Gutter Grime" is on `object`, the Gutter Grime that made the
+    /// Ooze, and on no other (`source_named`). Copiable, as the text is, so a copy of that Ooze reads the same Gutter Grime
+    /// (CR 201.5a). With a power and toughness already stated the ability is not there to read it (CR 707.9d): no change.
+    pub fn naming_source(mut self, object: ObjectId) -> Copiable {
+        if self.pt().is_none() {
+            self.stated |= Copiable::STATED_SOURCE;
+            self.stated_pt = (object.0 as i32, 0);
+        }
+        self
+    }
+
+    /// The object whose name these values' power- and toughness-defining text says (`naming_source`), if it says one.
+    pub fn source_named(&self) -> Option<ObjectId> {
+        (self.stated & Copiable::STATED_SOURCE != 0).then_some(ObjectId(self.stated_pt.0 as u32))
     }
 
     /// Whether any exception is stated: a copy with none is the card itself.
@@ -1568,7 +1591,7 @@ impl Copiable {
 
     /// "Except it's [power]/[toughness]."
     pub fn sized(mut self, power: i32, toughness: i32) -> Copiable {
-        self.stated |= Copiable::STATED_PT;
+        self.stated = self.stated & !Copiable::STATED_SOURCE | Copiable::STATED_PT;
         self.stated_pt = (power, toughness);
         self.exclude_cdas(CdaExclusions::PT)
     }
@@ -1702,8 +1725,8 @@ pub struct StackItem {
     pub serial: u32,
     /// For a spell cast with gift promised (CR 702.174): the opponent it was promised to.
     pub gift: Option<PlayerId>,
-    /// For a spell or activated ability with a target slot "of an opponent's choice" (`TargetSpec::opponent_chooses`): the
-    /// opponent who chose those targets, the one its controller decided on where there were more (CR 601.7a, 602.3a). Its
+    /// For a spell or ability with a target slot "of an opponent's choice" (`TargetSpec::opponent_chooses`): the
+    /// opponent who chose those targets, the one its controller decided on where there were more (CR 601.7a, 602.3a, 603.3d). Its
     /// filter asks about them as `Query::slot_opponent`, as the targets are chosen and as they are judged again: Preacher's
     /// "target creature of an opponent's choice they control". A copy has the same (CR 707.10).
     pub opponent_choosing: Option<PlayerId>,
@@ -1997,6 +2020,12 @@ pub enum EffectKind {
     /// nothing, and may block another or none. An attacker named is the object it is: one that left combat and came back is a
     /// new object it never names (CR 400.7). An effect, not an ability, as `MustBlock` is.
     MustBlockAttacker(ObjectId),
+    /// "Can't block [this creature] this turn" (CR 509.1b): the affected creature may not block this attacker, and only that
+    /// one, in each declaration of blockers while the effect lasts; it may block any other, and others may block that one. The
+    /// attacker named is the object it is, as `MustBlockAttacker`'s: one that left the battlefield and came back is a new
+    /// object it never names (CR 400.7). An effect, not an ability, so it holds whatever abilities either has lost since (CR
+    /// 113.1a, 611.2c, 613.1f). Duct Crawler, Shrewd Hatchling.
+    CantBlockAttacker(ObjectId),
     /// "Blocks each attacking creature this turn if able" (CR 509.1c, Blaze of Glory): a requirement for each attacker it may
     /// block, in each declaration of blockers while the effect lasts - a creature that can block more than one obeys more of
     /// them the more it blocks, and must obey as many as it can. An effect, not an ability, as `MustBlock` is.
@@ -2026,10 +2055,18 @@ pub enum EffectKind {
     /// "It can't be sacrificed" (CR 101.2, 701.21a) for as long as the effect lasts (Slicer, Hired Muscle's "this turn"): as
     /// `Keyword::CantBeSacrificed`, but an effect, not an ability, so a permanent that loses its abilities is still under it.
     CantBeSacrificed,
+    /// "[It] can't phase out" (CR 101.2, 702.26) for as long as the effect lasts: phasing does not phase it out in its
+    /// controller's untap step, and no effect does (Ertai's Familiar). A resolved effect, not an ability of the permanent.
+    CantPhaseOut,
     /// "It can't become untapped" (CR 101.2, 701.26b) for as long as the effect lasts: it stays tapped in the untap step and
     /// when an effect would untap it, and a stun counter on it stays (CR 122.1d). As `CardDef::cant_become_untapped`, but a
     /// resolved effect of an ability on the permanent it names, so it is no ability of that permanent (CR 613.1f).
     CantBecomeUntapped,
+    /// "It can't phase in" (CR 101.2, 702.26a) for as long as the effect lasts: a permanent that phased out stays phased out, and
+    /// what phased out indirectly with it stays with it. A resolved effect on the permanent it names, where
+    /// `CardDef::phase_in_bans` is a static ability. An effect can't begin on a permanent already phased out (CR 702.26e), so it is
+    /// made just before the permanent phases out, in the same instruction (The Phasing of Zhalfir).
+    CantPhaseIn,
     /// "It doesn't untap during its controller's next untap step" (CR 502.3, 611.2c) for as long as the effect lasts: the
     /// permanent stays tapped in the untap step of the player who controls it then - with
     /// `Duration::DuringItsControllersNextUntapStep`, whoever that is by then (the Frost Titan and Tamiyo, the Moon Sage
@@ -2063,6 +2100,11 @@ pub enum EffectKind {
     /// The effect's controller has protection from everything (CR 702.16j): nothing can target them, whoever controls it,
     /// and damage from any source is prevented. About the player, not its `affected` object, which is only the source.
     PlayerProtectionFromEverything,
+    /// The effect's controller has protection from this player (CR 702.16k): nothing that player controls can target or
+    /// enchant them, and damage from their sources is prevented. About the player, not its `affected` object, which is only
+    /// the source. A permanent's static ability gives it by `CardDef::player_protection`; a permanent's own protection is
+    /// `ProtectionFromPlayer`.
+    PlayerProtectionFromPlayer(PlayerId),
     /// "You don't lose unspent [type] mana as steps and phases end" (CR 106.4, 500.5) for as long as the effect lasts: the
     /// effect's controller's mana of that type, restricted or not, stays in their pool as `CardDef::mana_kept` keeps it for a
     /// permanent's static ability (`static_rules::mana_kept`). About the player, not its `affected` object, which is only the
@@ -2080,6 +2122,13 @@ pub enum EffectKind {
     /// the player and reach a planeswalker that does not exist yet, and only the core checks timing. The other cards that
     /// grant this (Teferi, Master of Time; The Wandering Emperor; the Teferi emblems) are statics: `CardDef.instant_activation`.
     InstantLoyalty(Option<Subtype>),
+    /// "You may activate the loyalty abilities of planeswalkers you control twice this turn rather than only once" (CR 606.3,
+    /// 611.2c; Urza Assembles the Titans): the effect's controller may activate loyalty abilities of each planeswalker they
+    /// control twice a turn, and of a permanent that is none, whatever its abilities, once. Twice is the whole number, so two
+    /// such effects still allow only two. A rule about the player, so it reaches
+    /// planeswalkers that arrive later and outlives its `affected` object, which is only the source. What an effect allows one
+    /// permanent "an additional time" (`Game::allow_extra_loyalty_activations`) is counted on top.
+    LoyaltyTwice,
     /// The effect's controller has this maximum hand size, `None` for none (CR 402.2), for as long as it lasts: Spirit Water
     /// Revival's "no maximum hand size for the rest of the game" (`Duration::Indefinite`). It is ordered by its timestamp with
     /// the permanents' `PlayRule::MaximumHandSize` (CR 613.11). About the player, so it outlives its `affected` object, which
@@ -2115,6 +2164,10 @@ pub enum EffectKind {
     /// object, which is only the source. A static ability with the same words (Drannith Magistrate) is a
     /// `CardDef::cast_rules` entry, which is told the zone, and whose it is, too.
     CantCastSpellsFrom(PlayerId, CastZones),
+    /// "[That player] can't activate abilities" (CR 101.2, 602.5): no activated ability of any object, mana abilities among
+    /// them. A special action is no activated ability (CR 116.2) and stays allowed. About the player, so it outlives its
+    /// `affected` object, which is only the source. Sen Triplets.
+    PlayerCantActivate(PlayerId),
     /// The creature can attack as though it didn't have defender (CR 702.3b, 609.4) for as long as the effect lasts.
     CanAttackDespiteDefender,
     /// A rule a resolving spell or ability gives an open set of objects (CR 611.2c) for as long as the effect lasts: the
@@ -2126,8 +2179,10 @@ pub enum EffectKind {
     /// Falter's "creatures without flying can't block this turn", Goblin Diplomats' "each creature attacks this turn if
     /// able", Exhaustion's "creatures and lands target opponent controls don't untap during their next untap step". `about`
     /// is what its words named as it resolved, which the set is asked with: the player or object ("target opponent"), or
-    /// `Target::None`. About no object, so it outlives its `affected` object, which is only the source.
-    LastingRule { card: CardId, index: u8, about: Target },
+    /// `Target::None`; `value` the number they fixed as it resolved, 0 where they fixed none, which the set reads as
+    /// `Query::replacement_value` (Droning Bureaucrats' "each creature with mana value X", CR 107.3m). About no object, so it
+    /// outlives its `affected` object, which is only the source.
+    LastingRule { card: CardId, index: u8, about: Target, value: u32 },
     /// A replacement of the declaration of blockers (CR 614.1a, 509.1) a resolving spell or ability made, for as long as the
     /// effect lasts: the `index`th of the `blockers_instead` of `card`, the card whose spell or ability made it, carries out
     /// what each defending player does instead of declaring blockers, in each declare blockers step while it lasts.
@@ -2193,6 +2248,10 @@ pub enum EffectKind {
     /// land card is no spell (CR 305.9). About the player, and outlives its `affected` object, which is only the source
     /// (Forgotten Cellar's "when you unlock this door, you may cast spells from your graveyard this turn").
     CastFromGraveyard,
+    /// "You may play lands and cast spells from that player's hand" (CR 305.1, 601.3) for the effect's controller: every card
+    /// in the named player's hand while the effect lasts, one that arrives later among them, for its ordinary costs and at the
+    /// times the rules allow. About players, so it outlives its `affected` object, which is only the source. Sen Triplets.
+    PlayFromHandOf(PlayerId),
     /// A play rule the effect's controller has of their own until the effect ends (CR 611.2a, 305.1, 601.3, 401.2): an
     /// `AbilityDef::PlayRule` of the source card's `delayed` list, read as one a permanent they control prints. About the
     /// player, so it outlives its `affected` object, which is only the source, and no "loses all abilities" takes it.
@@ -2237,11 +2296,21 @@ pub enum EffectKind {
     /// apart as it is paid. It is for one spell: the first spell whose payment could not have been made without it uses it up.
     /// About the player, so it reaches spells cast later and outlives its `affected` object, which is only the source.
     ManaCostRuleForOneSpell { card: CardId, index: u8 },
+    /// "[This player] skips their next [untap step / combat phase]" (CR 500.11, 614.10): a replacement effect of the next one
+    /// that would begin, this turn's included, used up by the one it skips. Two of them skip two (CR 614.10a), and one that
+    /// something else already skips leaves it waiting. About the player, so it outlives its `affected` object, which is only
+    /// the source.
+    SkipNext { player: PlayerId, part: SkippedPart },
     /// "[This player] skips their next turn" (CR 500.11, 614.10): a replacement effect of the beginning of that player's
     /// next turn, used up by the turn it skips. "Skips their next N turns" is N of them, each waiting for the first turn
     /// the ones before it have not skipped (CR 614.10a). About the player, so it outlives its `affected` object, which is
     /// only the source.
     SkipNextTurn(PlayerId),
+    /// "[This player] skips all combat phases" of a turn (CR 500.11, 614.10), the one its duration names: a replacement
+    /// effect of the beginning of each combat phase of that player's while it applies, additional ones included (CR 500.8),
+    /// which none of them uses up. About the player, so it outlives its `affected` object, which is only the source. False
+    /// Peace, Empty City Ruse.
+    SkipCombatPhases(PlayerId),
     /// "[The effect's controller] controls [player] during that player's next turn" (CR 724.1), or "during their next combat
     /// phase" (`ControlWindow`), waiting for it: the next turn or combat phase `player` actually takes, so a skipped one
     /// leaves it waiting (724.1b, Secret of Bloodbending's ruling). As it begins every such effect on the player for it is
@@ -2353,24 +2422,30 @@ impl EffectKind {
                 | EffectKind::PlayerHexproofFrom(_)
                 | EffectKind::CantActivatePowerUp
                 | EffectKind::PlayerProtectionFromEverything
+                | EffectKind::PlayerProtectionFromPlayer(_)
                 | EffectKind::ManaKept(_)
                 | EffectKind::CastAsThoughFlash(_)
                 | EffectKind::InstantLoyalty(_)
+                | EffectKind::LoyaltyTwice
                 | EffectKind::MaximumHandSize(_)
                 | EffectKind::ExtraLandPlays(_)
                 | EffectKind::CantGainLife(_)
                 | EffectKind::LifeTotalCantChange(_)
                 | EffectKind::CantBecomeMonarch(_)
                 | EffectKind::CantCastSpellsFrom(..)
+                | EffectKind::PlayerCantActivate(_)
                 | EffectKind::ReplacementRule { .. }
                 | EffectKind::CreaturesAssignDamageByToughness
                 | EffectKind::PlayFromGraveyard
                 | EffectKind::CastFromGraveyard
+                | EffectKind::PlayFromHandOf(_)
                 | EffectKind::PlayerPlayRule(_)
                 | EffectKind::PlayerSpecialAction { .. }
                 | EffectKind::NextSpellCantBeCountered
                 | EffectKind::ManaCostRuleForOneSpell { .. }
+                | EffectKind::SkipNext { .. }
                 | EffectKind::SkipNextTurn(_)
+                | EffectKind::SkipCombatPhases(_)
                 | EffectKind::ControlNext { window: ControlWindow::Turn { .. } | ControlWindow::CombatPhase, .. }
                 | EffectKind::ControlsPlayer(_)
                 | EffectKind::LandManaOnly { .. }
@@ -2396,7 +2471,9 @@ impl EffectKind {
     /// every other effect.
     pub const fn replacement_value(self) -> u32 {
         match self {
-            EffectKind::Replacement { value, .. } | EffectKind::ReplacementRule { value, .. } | EffectKind::SpellCostChange { value, .. } => value,
+            EffectKind::Replacement { value, .. } | EffectKind::ReplacementRule { value, .. } | EffectKind::SpellCostChange { value, .. } | EffectKind::LastingRule { value, .. } => {
+                value
+            }
             _ => 0,
         }
     }
@@ -2426,6 +2503,15 @@ pub enum Shield {
     /// once that event has been dealt; later damage is dealt normally. Damage it prevents none of (damage that can't be
     /// prevented, CR 615.12; damage another effect has prevented in full first, CR 616.1f) does not use it up (CR 609.7b).
     NextTime,
+}
+
+/// The part of a turn a player is made to skip the next one of (`EffectKind::SkipNext`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum SkippedPart {
+    /// "Skip your next untap step": the whole step, phasing and the day/night check with it (CR 502).
+    UntapStep,
+    /// "Skips their next combat phase": one combat phase, of the ordinary one and any additional ones the next to begin.
+    CombatPhase,
 }
 
 /// What a waiting player-control effect (`EffectKind::ControlNext`) controls the player for, once it begins (CR 724.1).
@@ -2476,6 +2562,12 @@ pub enum Duration {
     /// who has left the game would have begun it and the effect ends then (CR 800.4k, 800.4m). Evil's Thrall's "gain control of
     /// that creature until the end of your next turn".
     EndOfNextTurnOf(PlayerId),
+    /// "During [this player]'s next turn" (CR 611.2a): the effect applies to nothing until this player's next turn begins -
+    /// the turn it was made in is never that turn, and a skipped turn never begins (CR 614.10a) - and then to that whole turn:
+    /// it becomes `EndOfTurn` as the turn begins. For a player who has left the game it ends as the turn would have begun
+    /// (CR 800.4m). Only a reader that passes over an effect still waiting makes it wait, so only an effect such a reader
+    /// reads may last so: a rule `static_rules::lasting_rules_on` reads (Taunt), and `EffectKind::SkipCombatPhases`.
+    DuringNextTurnOf(PlayerId),
     /// "During that turn" (CR 500.7, 611.2a): an effect made before an extra turn that is about that turn only, the one with this
     /// id (`ExtraTurn::id`, `Turn::extra`), and about the whole of it, its cleanup step's priority included. It applies to nothing
     /// before that turn, nor in any other extra turn or the turn it was made in, and ends as the next turn begins - or as it would
@@ -2788,6 +2880,11 @@ pub enum PlayCondition {
     /// came back is another object, and counters put on it do not count. Asked of this turn's history, so the counter
     /// being removed or the object leaving later that turn does not undo it.
     PutCounterOnThisTurn(ObjectId, CounterKind),
+    /// This object was declared as an attacker by the permitted player this turn (CR 508.1): Goblin Researcher's "during any
+    /// turn you attacked with this creature". The object is the one that existed then (CR 400.7). Asked of this turn's
+    /// history, so the creature dying or changing controllers later that turn does not undo it, and an attack another player
+    /// declared with it is not the permitted player's.
+    AttackedWithThis(ObjectId),
     /// It is the permitted player's own turn (CR 500.1): Hama, the Bloodbender's "you may cast the exiled card during your turn".
     DuringYourTurn,
     /// The permitted player has cast a spell this turn (CR 601.2i): the "as long as you've cast another spell this turn" of the
@@ -2841,10 +2938,11 @@ pub enum Playable {
     /// is a resolved effect, so it goes on when `by` leaves the battlefield (CR 611.2a). A `by` that leaves and comes back is
     /// a new object (CR 400.7), whose cards it never covers (Raphael, Most Attitude's ruling). `one` is "a card": the
     /// permission is used up by the first card played by it (Raphael, Most Attitude; Lobelia, Defender of Bag End's "you
-    /// may play a card exiled with Lobelia without paying its mana cost"); without it, "cards" (Kayla's Music Box, Urianger
-    /// Augurelt). A card copy in exile is not exiled with anything. `PlayGrant::enters_tapped` is not read for it: no
-    /// printed permission of this kind says so.
-    ExiledWith { by: Linked, one: bool },
+    /// may play a card exiled with Lobelia without paying its mana cost"); without it, "cards" (Urianger
+    /// Augurelt). `owned` is "cards you own": only those the player with the permission owns (Kayla's Music Box). A card copy
+    /// in exile is not exiled with anything. `PlayGrant::enters_tapped` is not read for it: no printed permission of this kind
+    /// says so.
+    ExiledWith { by: Linked, one: bool, owned: bool },
 }
 
 impl Playable {
@@ -2857,7 +2955,7 @@ impl Playable {
     }
 }
 
-/// A value chosen as a spell or ability resolved (CR 607.2d): a card name (CR 201.3), a color or a number. A permanent's
+/// A value chosen as a spell or ability resolved (CR 607.2d): a card name (CR 201.3), a color, a number or a subtype. A permanent's
 /// resolving ability remembers it on the permanent with the ability that chose it (`Game::remember_chosen`, kept as a
 /// `Kept`), for that permanent's linked abilities; a delayed triggered ability the same resolution creates carries the one
 /// that resolution chose with it (`Delayed::chosen`, `Game::delayed_trigger_carrying`), being no ability of the permanent
@@ -2869,9 +2967,15 @@ pub enum ChosenValue {
     Color(Color),
     Number(u32),
     Name(CardId),
+    Subtype(Subtype),
 }
 
 impl ChosenValue {
+    /// The subtype it is, if it is one.
+    pub fn subtype(self) -> Option<Subtype> {
+        match self { ChosenValue::Subtype(subtype) => Some(subtype), _ => None }
+    }
+
     /// The card name it is, if it is one.
     pub fn card(self) -> Option<CardId> {
         match self { ChosenValue::Name(card) => Some(card), _ => None }
@@ -3186,6 +3290,8 @@ pub struct LastKnown {
     pub toughness: Option<i32>,
     /// Its base power as it last had it (`Chars::base_power`).
     pub base_power: Option<i32>,
+    /// Its base toughness as it last had it (`Chars::base_toughness`).
+    pub base_toughness: Option<i32>,
     pub keywords: Keywords,
     /// Its total toxic value as it last had it (CR 702.164b).
     pub toxic: u16,
@@ -3199,6 +3305,8 @@ pub struct LastKnown {
     pub protection_creatures_without: SubtypeSet,
     /// Its protection from a mana value at least this, as it last had it (`Chars::protection_mana_value`).
     pub protection_mana_value: Option<u32>,
+    /// Its protection from a name, as it last had it (`Chars::protection_name`).
+    pub protection_name: Option<&'static str>,
     pub spell: bool,
     pub protection_colored_spells: bool,
     /// Its protection from multicolored as it last had it (`Chars::protection_multicolored`).
@@ -3225,6 +3333,11 @@ pub struct LastKnown {
     /// Whether any player was goading it (CR 701.15a) as it left the battlefield or phased out (CR 608.2h): "whenever a goaded
     /// creature dies" asks this (CR 603.10a, `Query::was_goaded`).
     pub goaded: bool,
+    /// The types of mana it could produce (CR 106.7: the colors, and whether colorless) as it left the battlefield or phased out,
+    /// judged on the board just before the event that took it (CR 608.2h). Recorded only where an ability may still ask it
+    /// (`cantrip_rules`' `mana::yields::producible_as_it_leaves`), since nearly no game has one: None is "not recorded", never "no
+    /// mana", and `Query::producible_types` says what it then does.
+    pub producible: Option<(ColorSet, bool)>,
     /// It was a blocking creature (CR 509.1g) as it last was on the battlefield, even if every creature it blocked had left
     /// combat: `blocked_creatures` is empty then, so "whenever a blocking creature dies" asks this (`Query::was_blocking`).
     pub blocking: bool,
@@ -3290,6 +3403,8 @@ pub struct Player {
     /// Rad counters (CR 122.1i, 729.1): gained, and removed by the rules' own triggered ability at the beginning of the
     /// player's precombat main phase or by an effect (`take_off`).
     rad: u32,
+    /// Contract counters (CR 122.1): Miss Highwater's, which her ability asks about.
+    contract: u32,
     /// The city's blessing (CR 702.131): had for the rest of the game once gained.
     pub citys_blessing: bool,
     /// An enduring story (CR 702.195b): had for the rest of the game once gained.
@@ -3552,11 +3667,14 @@ pub enum ManaRestriction {
     /// cast from exile, its ruling: not only the cards its own ability exiled).
     SpellsFrom(ZoneKind),
     /// "This mana can't be spent to cast spells from your [zone]" (CR 106.6, 601.2a): everything but casting a spell from
-    /// a zone of this kind - an ability, or a spell cast from anywhere else. Only the kind of zone is read: "your hand" is
-    /// the hand, as no card in the engine lets a player cast from another player's hand (Sen Triplets would, and would need
-    /// the hand's owner compared with the payer). From your hand: Heartwood Crafter (its prepare spell's copy is cast from
-    /// exile, CR 723.3).
+    /// the payer's own zone of this kind - an ability, or a spell cast from anywhere else, another player's zone of the kind
+    /// included (CR 109.5, 400.3: Sen Triplets lets its controller cast from an opponent's hand, which is not "your hand").
+    /// From your hand: Heartwood Crafter (its prepare spell's copy is cast from exile, CR 723.3), Vhal, Candlekeep Researcher.
     NotSpellsFrom(ZoneKind),
+    /// "Spend this mana only to cast a spell from anywhere other than your [zone]" (CR 106.6, 601.2a): only on casting a spell,
+    /// one `NotSpellsFrom` of the zone allows - never on an ability, a special action or a cost paid as something resolves.
+    /// From anywhere other than your hand: Mm'menon, the Right Hand.
+    SpellsNotFrom(ZoneKind),
     /// "Spend this mana only to [do this] or [do that]" (CR 106.6): mana that may be spent on whatever any one of these
     /// restrictions allows - a union of restrictions that each stand on their own. Each is one of `NAMED` without an effect
     /// of its own, and the union is one of `ANY_OF` (`is_known`), the wire naming it by its parts. Artifact spells or any
@@ -3742,14 +3860,15 @@ pub enum ManaPayment {
     /// stack (CR 202.3), and `x` whether its mana cost has {X} in it (CR 107.3); for the advice whether a card could be
     /// cast, its mana value with X at 0, which `x` says could be raised.
     /// `from` is the kind of zone it is cast from (CR 601.2a): where the card is, for the advice; where it was, once on
-    /// the stack (`Obj::cast_from`).
+    /// the stack (`Obj::cast_from`). `own_card`: whether the payer owns the spell, and with it whether the hand, library or
+    /// graveyard it is cast from is theirs (CR 109.5, 400.3: a card in one of those is in its owner's).
     /// `commander`: whether the spell is the payer's own commander (CR 903.3, 903.3d) - its card was designated a commander and
     /// the payer owns it.
     /// `card`: the card cast, as the object it was before it was put on the stack (CR 601.2a, 400.7) - the card where it is,
     /// for the advice - which mana limited to one card (`ManaRestriction::Card`) asks; on the stack it is worked out only
     /// where some such mana is at hand, and is `ObjectId::NONE` otherwise.
     /// `face_down`: whether it is a face-down spell (CR 708.4), as it is cast by morph or disguise (CR 702.37c, 702.168b).
-    Spell { types: TypeSet, subtypes: SubtypeSet, colors: ColorSet, legendary: bool, mana_value: u32, x: bool, from: ZoneKind, commander: bool, card: ObjectId, face_down: bool, x_cost: bool },
+    Spell { types: TypeSet, subtypes: SubtypeSet, colors: ColorSet, legendary: bool, mana_value: u32, x: bool, from: ZoneKind, own_card: bool, commander: bool, card: ObjectId, face_down: bool, x_cost: bool },
     /// Activating an ability whose source has these card types, subtypes and colors as it is activated (CR 602.2b, 605.3a):
     /// all always filled, from the source's characteristics. `on_battlefield`: whether the source is a permanent (CR
     /// 109.2), not a card in a hand, a graveyard or exile.
@@ -3843,6 +3962,7 @@ impl ManaRestriction {
         ManaRestriction::SpellsOrAbilities(TypeSet::of(&[CardType::Artifact]), AbilitiesOf::Sources);
     pub const SPELLS_FROM_EXILE: ManaRestriction = ManaRestriction::SpellsFrom(ZoneKind::Exile);
     pub const NOT_SPELLS_FROM_HAND: ManaRestriction = ManaRestriction::NotSpellsFrom(ZoneKind::Hand);
+    pub const SPELLS_NOT_FROM_HAND: ManaRestriction = ManaRestriction::SpellsNotFrom(ZoneKind::Hand);
     /// "Spend this mana only to cast an artifact spell or to activate an ability" (Purple Dragon Punks): an ability of any
     /// source, and artifact spells - not a nonartifact spell, nor "unless ... pays".
     pub const ARTIFACT_SPELLS_OR_ANY_ABILITY: ManaRestriction =
@@ -3888,7 +4008,7 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 32] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 33] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::NotNonartifactSpells, "NotNonartifactSpells"),
@@ -3914,6 +4034,7 @@ impl ManaRestriction {
         (ManaRestriction::CREATURE_ABILITIES, "CreatureAbilities"),
         (ManaRestriction::SPELLS_FROM_EXILE, "SpellsFromExile"),
         (ManaRestriction::NOT_SPELLS_FROM_HAND, "NotSpellsFromHand"),
+        (ManaRestriction::SPELLS_NOT_FROM_HAND, "SpellsNotFromHand"),
         (ManaRestriction::ABILITIES_OF_ARTIFACTS, "AbilitiesOfArtifacts"),
         (ManaRestriction::CREATURE_SPELLS_OR_ABILITIES_OF_CREATURES, "CreatureSpellsOrAbilitiesOfCreatures"),
         (ManaRestriction::CREATURE_SPELLS_OR_ABILITIES, "CreatureSpellsOrAbilities"),
@@ -3944,7 +4065,8 @@ impl ManaRestriction {
             (ManaRestriction::Abilities(a, x), ManaRestriction::Abilities(b, y))
             | (ManaRestriction::SpellsOrAbilities(a, x), ManaRestriction::SpellsOrAbilities(b, y)) => a.0 == b.0 && x as u8 == y as u8,
             (ManaRestriction::SpellsFrom(a), ManaRestriction::SpellsFrom(b))
-            | (ManaRestriction::NotSpellsFrom(a), ManaRestriction::NotSpellsFrom(b)) => a as u8 == b as u8,
+            | (ManaRestriction::NotSpellsFrom(a), ManaRestriction::NotSpellsFrom(b))
+            | (ManaRestriction::SpellsNotFrom(a), ManaRestriction::SpellsNotFrom(b)) => a as u8 == b as u8,
             (ManaRestriction::Card(a), ManaRestriction::Card(b)) => a.0 == b.0,
             (ManaRestriction::AnyOf(a), ManaRestriction::AnyOf(b)) => {
                 if a.len() != b.len() {
@@ -4065,8 +4187,9 @@ impl ManaRestriction {
             (ManaRestriction::NotNonartifactSpells, ManaPayment::Spell { types, .. }) => types.has(CardType::Artifact),
             (ManaRestriction::NotNonartifactSpells, _) => true,
             (ManaRestriction::SpellsFrom(zone), ManaPayment::Spell { from, .. }) => from == zone,
-            // "Can't be spent to cast spells from your hand": everything but casting a spell from the hand.
-            (ManaRestriction::NotSpellsFrom(zone), ManaPayment::Spell { from, .. }) => from != zone,
+            // "Can't be spent to cast spells from your hand": everything but casting a spell from the payer's own hand; "only to
+            // cast a spell from anywhere other than your hand": such a spell alone.
+            (ManaRestriction::NotSpellsFrom(zone) | ManaRestriction::SpellsNotFrom(zone), ManaPayment::Spell { from, own_card, .. }) => !(from == zone && own_card),
             (ManaRestriction::NotSpellsFrom(_), _) => true,
             (ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable, _) => true,
             (ManaRestriction::LegendaryUncounterable | ManaRestriction::LegendarySpells, ManaPayment::Spell { legendary, .. }) => legendary,
@@ -4305,6 +4428,11 @@ impl Player {
         self.rad
     }
 
+    /// Contract counters (CR 122.1).
+    pub fn contract(&self) -> u32 {
+        self.contract
+    }
+
     /// Pays `n` energy (CR 107.14): energy counters taken off. A player pays only energy they have (CR 118.3, 107.14), which
     /// every caller has checked. Not putting counters.
     pub fn pay_energy(&mut self, n: u32) {
@@ -4314,26 +4442,28 @@ impl Player {
     /// Takes counters off the player, each kind's number at most what they have: only `cantrip_rules::counters` calls this,
     /// which works out how many come off (`counters::remove_from_player`).
     #[doc(hidden)]
-    pub fn take_off(&mut self, poison: u32, energy: u32, experience: u32, rad: u32) {
+    pub fn take_off(&mut self, poison: u32, energy: u32, experience: u32, rad: u32, contract: u32) {
         self.poison -= poison;
         self.energy -= energy;
         self.experience -= experience;
         self.rad -= rad;
+        self.contract -= contract;
     }
 
     /// Takes every counter off the player: a normal form, for comparing positions (`cantrip_rules::loops`).
     pub fn clear_counters(&mut self) {
-        (self.poison, self.energy, self.experience, self.rad) = (0, 0, 0, 0);
+        (self.poison, self.energy, self.experience, self.rad, self.contract) = (0, 0, 0, 0, 0);
     }
 
     /// The write of the put path for a player's counters: only `cantrip_rules::counters` calls this (see
     /// `Obj::put_path_add`).
     #[doc(hidden)]
-    pub fn put_path_add(&mut self, poison: u32, energy: u32, experience: u32, rad: u32) {
+    pub fn put_path_add(&mut self, poison: u32, energy: u32, experience: u32, rad: u32, contract: u32) {
         self.poison += poison;
         self.energy += energy;
         self.experience += experience;
         self.rad += rad;
+        self.contract += contract;
     }
 
     /// Spends `n` mana of one kind from the pool, the ordinary mana of that kind before the mana that lasts.
@@ -4387,6 +4517,12 @@ pub struct Turn {
     /// Additional end steps still to come this turn ("there is an additional end step after this step"): each follows the
     /// end step under way, as an end step alone, with no cleanup step between them (Y'shtola Rhul's ruling).
     pub extra_end_steps: u32,
+    /// Additional upkeep steps still to come this turn ("you get an additional upkeep step after this step", CR 500.9): each
+    /// follows the step under way, before the step that would have.
+    pub extra_upkeep_steps: u32,
+    /// The step the additional upkeep step under way was added after: once the last of them ends, the turn goes on as though
+    /// that step had just ended. None in any other step.
+    pub upkeep_added_after: Option<Step>,
     /// The player whose turn in the ordinary rotation was taken last, while extra turns are being taken (CR 500.7: an
     /// extra turn is taken between turns and does not move the rotation); none while no extra turn has been taken.
     pub rotation: Option<PlayerId>,
@@ -4753,7 +4889,7 @@ mod tests {
             legendary: false,
             mana_value: 2,
             x: false,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander: false,
             card: ObjectId::NONE,
             face_down: false,
@@ -4784,7 +4920,7 @@ mod tests {
             legendary: false,
             mana_value: 1,
             x,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander: false,
             card: ObjectId::NONE,
             face_down: false,
@@ -4850,7 +4986,7 @@ mod tests {
             legendary: false,
             mana_value,
             x,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander: false,
             card: ObjectId::NONE,
             face_down: false,
@@ -4884,7 +5020,7 @@ mod tests {
             legendary,
             mana_value: 2,
             x: false,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander: false,
             card: ObjectId::NONE,
             face_down: false,
@@ -4925,7 +5061,7 @@ mod tests {
             legendary: false,
             mana_value: 3,
             x: false,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander: false,
             card: ObjectId::NONE,
             face_down: false,
@@ -4962,7 +5098,7 @@ mod tests {
             legendary: false,
             mana_value: 4,
             x: false,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander,
             card: ObjectId::NONE,
             face_down: false,
@@ -4998,7 +5134,7 @@ mod tests {
             legendary: false,
             mana_value: 1,
             x: false,
-            from: ZoneKind::Exile,
+            from: ZoneKind::Exile, own_card: true,
             commander: false,
             card,
             face_down: false,
@@ -5036,7 +5172,7 @@ mod tests {
             legendary: false,
             mana_value: 2,
             x: false,
-            from: ZoneKind::Hand,
+            from: ZoneKind::Hand, own_card: true,
             commander: false,
             card: ObjectId::NONE,
             face_down: false,
@@ -5056,7 +5192,7 @@ mod tests {
     fn equipment_spells_or_equip_abilities() {
         let restriction = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Equipment).or_equip_abilities());
         let artifact = TypeSet::of(&[CardType::Artifact]);
-        let spell = |subtypes| ManaPayment::Spell { types: artifact, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        let spell = |subtypes| ManaPayment::Spell { types: artifact, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
         let ability = |subtypes, equip| ManaPayment::Ability { source: artifact, subtypes, colors: ColorSet::NONE, on_battlefield: true, equip, class_level: false, x_cost: false };
         let equipment = SubtypeSet::of(&[Subtype::Equipment]);
         assert!(restriction.may_pay(&spell(equipment)));
@@ -5077,7 +5213,7 @@ mod tests {
     fn room_spells_and_unlocking_doors() {
         let restriction = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors());
         let enchantment = TypeSet::of(&[CardType::Enchantment]);
-        let spell = |subtypes| ManaPayment::Spell { types: enchantment, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 3, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        let spell = |subtypes| ManaPayment::Spell { types: enchantment, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 3, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
         let room = SubtypeSet::of(&[Subtype::Room]);
         assert!(restriction.may_pay(&spell(room)));
         assert!(!restriction.may_pay(&spell(SubtypeSet::NONE)), "an enchantment that is no Room");
@@ -5096,7 +5232,7 @@ mod tests {
     #[test]
     fn instant_or_sorcery_spells_and_class_levels() {
         let restriction = ManaRestriction::INSTANT_OR_SORCERY_SPELLS_OR_CLASS_LEVELS;
-        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
         let enchantment = TypeSet::of(&[CardType::Enchantment]);
         let ability = |class_level| ManaPayment::Ability { source: enchantment, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level, x_cost: false };
         for paid in [spell(TypeSet::of(&[CardType::Instant])), spell(TypeSet::of(&[CardType::Sorcery])), ability(true)] {
@@ -5121,7 +5257,7 @@ mod tests {
         let creature = TypeSet::of(&[CardType::Creature]);
         let eldrazi = SubtypeSet::of(&[Subtype::Eldrazi]);
         let green = ColorSet::of(Color::Green);
-        let spell = |subtypes, colors| ManaPayment::Spell { types: creature, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        let spell = |subtypes, colors| ManaPayment::Spell { types: creature, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
         let ability = |subtypes, colors, on_battlefield| ManaPayment::Ability { source: creature, subtypes, colors, on_battlefield, equip: false, class_level: false, x_cost: false };
         assert!(restriction.may_pay(&spell(eldrazi, ColorSet::NONE)), "a colorless Eldrazi spell");
         assert!(!restriction.may_pay(&spell(eldrazi, green)), "a colored Eldrazi spell");
@@ -5153,7 +5289,7 @@ mod tests {
         let restriction = ManaRestriction::COLORLESS_SPELLS;
         let artifact = TypeSet::of(&[CardType::Artifact]);
         let creature = TypeSet::of(&[CardType::Creature]);
-        let spell = |types, subtypes, colors, face_down| ManaPayment::Spell { types, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down, x_cost: false };
+        let spell = |types, subtypes, colors, face_down| ManaPayment::Spell { types, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down, x_cost: false };
         let none = ColorSet::NONE;
         assert!(restriction.may_pay(&spell(artifact, SubtypeSet::NONE, none, false)), "a colorless artifact spell");
         assert!(restriction.may_pay(&spell(creature, SubtypeSet::of(&[Subtype::Eldrazi]), none, false)), "a colorless Eldrazi spell");
@@ -5191,7 +5327,7 @@ mod tests {
             legendary,
             mana_value: 3,
             x: x_cost,
-            from,
+            from, own_card: true,
             commander,
             card: ObjectId::NONE,
             face_down,
@@ -5237,6 +5373,24 @@ mod tests {
         assert_ne!(restriction, ManaRestriction::ARTIFACT_SPELLS);
     }
 
+    /// "Can't be spent to cast spells from your hand" (Heartwood Crafter) and "only to cast a spell from anywhere other than your
+    /// hand" (Mm'menon, the Right Hand; CR 106.6): both refuse a spell cast from the payer's own hand and allow one cast from
+    /// another player's (CR 109.5, 400.3: Sen Triplets) or from any other zone; only the first pays for what is no spell.
+    #[test]
+    fn your_hand_is_the_payers_own_and_only_one_of_the_two_pays_for_abilities() {
+        let spell = |from, own_card| ManaPayment::Spell { types: TypeSet::of(&[CardType::Artifact]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        let ability = ManaPayment::Ability { source: TypeSet::of(&[CardType::Artifact]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, x_cost: false };
+        for (restriction, not_spells) in [(ManaRestriction::NOT_SPELLS_FROM_HAND, true), (ManaRestriction::SPELLS_NOT_FROM_HAND, false)] {
+            assert!(!restriction.may_pay(&spell(ZoneKind::Hand, true)));
+            assert!(restriction.may_pay(&spell(ZoneKind::Hand, false)));
+            assert!(restriction.may_pay(&spell(ZoneKind::Library, true)) && restriction.may_pay(&spell(ZoneKind::Exile, true)));
+            for other in [ability, ManaPayment::OTHER, ManaPayment::UnlockDoor] {
+                assert_eq!(restriction.may_pay(&other), not_spells, "{other:?}");
+            }
+            assert_eq!(ManaRestriction::parse([restriction.name().as_str()].into_iter()), Some(restriction));
+        }
+    }
+
     /// "Abilities of [type]s" are a permanent's only (CR 109.2), "abilities of [type] sources" a source's in any zone (CR
     /// 109.2c): a creature card's cycling in the hand is paid by Gwenna's mana, not by Castle Garenbrig's (its ruling), nor
     /// Soldevi Machinist's by an artifact card's unearth, nor Smokebraider's by an Elemental card's.
@@ -5246,7 +5400,7 @@ mod tests {
         let artifact = TypeSet::of(&[CardType::Artifact]);
         let elemental = || SubtypeSet::of(&[Subtype::Elemental]);
         let ability = |source, subtypes, on_battlefield| ManaPayment::Ability { source, subtypes, colors: ColorSet::NONE, on_battlefield, equip: false, class_level: false, x_cost: false };
-        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
         let castle = ManaRestriction::CREATURE_SPELLS_OR_ABILITIES_OF_CREATURES;
         assert!(castle.may_pay(&spell(creature)));
         assert!(!castle.may_pay(&spell(artifact)));
@@ -5316,6 +5470,12 @@ mod copiable_tests {
         assert_eq!(again.nonlegendary().legendary_stated(), Some(false));
         // A stated power and toughness, and the faces of a double-faced object (no exception, CR 707.8a), read back.
         assert_eq!((plain.pt(), plain.sized(4, -1).pt()), (None, Some((4, -1))));
+        // The object a text names has their place: a stated power and toughness leaves the ability that reads it behind.
+        let ooze = plain.naming_source(ObjectId(u32::MAX - 1));
+        assert!(ooze.has_exceptions() && ooze.pt().is_none() && plain.source_named().is_none());
+        assert_eq!(ooze.source_named(), Some(ObjectId(u32::MAX - 1)));
+        assert_eq!((ooze.sized(4, -1).pt(), ooze.sized(4, -1).source_named()), (Some((4, -1)), None));
+        assert_eq!(plain.sized(4, -1).naming_source(ObjectId(3)), plain.sized(4, -1));
         let faces = plain.from_faces(Some(CardId(7)), true);
         assert!(!faces.has_exceptions() && faces.back_up() && !faces.is_own_faces());
         assert_eq!((faces.faces(), faces.from_faces(None, true).faces()), (Some(CardId(7)), None));

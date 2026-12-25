@@ -1,0 +1,54 @@
+# Emperor's Vanguard (4/3): "Whenever this creature deals combat damage to a player, it explores." (CR 510.2, 603.2) The Vanguard is cast on turn 1
+# with four Moxen and attacks on turn 3 unblocked for 4. Bot1 draws an Island on turn 3 (the filler), so the Plains under it is the top card:
+# a land, it goes into the hand, the Vanguard gets no counter and stays 4/3, and Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Emperor's Vanguard
+Island
+Island
+Island
+Plains
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Emperor's Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Emperor's Vanguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Emperor's Vanguard.Power = 4
+Bot1.Battlefield.Emperor's Vanguard.Toughness = 3
+Bot1.Battlefield.Emperor's Vanguard.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand = Island; Island; Island; Plains
+Bot1.Revealed = Plains
+Bot1.Library.Count = 11
+Stack.Count = 0

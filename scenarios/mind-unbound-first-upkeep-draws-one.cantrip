@@ -1,0 +1,50 @@
+# Mind Unbound, "At the beginning of your upkeep, put a lore counter on this enchantment, then draw a card for each lore counter on it."
+# Bot1 casts it on turn 1 with two Mox Sapphires, Mox Pearl, Mox Jet and Black Lotus (blue for the two UU). On Bot1's first upkeep (turn 3)
+# the counter goes on first, so exactly one card is drawn; the turn-3 draw step adds one more.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Mind Unbound
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mind Unbound.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Mox Pearl; Mox Jet; Mind Unbound

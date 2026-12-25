@@ -1,0 +1,49 @@
+# "{3}: This creature gets +X/+0 until end of turn, where X is its power" (CR 608.2h): Feral Animist (2/1) is pumped twice on
+# Bot1's turn 11. The first activation's X is 2 (power 4 after it), the second's is 4 (power 8). Toughness stays 1, and the
+# pumps are over on the next turn (CR 514.2).
+
+[Bot1 Deck]
+Feral Animist
+Mountain
+Forest x5
+Island x10
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Feral Animist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Feral Animist.Power = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Feral Animist.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Feral Animist.Power = 4
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Feral Animist.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Feral Animist.Power = 8
+? Bot1.Battlefield.Feral Animist.Toughness = 1
+[T13 Bot1.Main1]
+? Bot1.Battlefield.Feral Animist.Power = 2

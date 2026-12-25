@@ -25,10 +25,16 @@ fn creatures_and_lands_of(q: &dyn Query, _: &Asker, about: Target, id: ObjectId)
     (q.chars(id).is(CardType::Creature) || q.chars(id).is(CardType::Land)) && about.player() == Some(q.controller(id))
 }
 
+/// "Each creature with power X", the X the rule's words fixed.
+fn of_the_power_named(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Creature) && q.chars(id).power == Some(q.replacement_value() as i32)
+}
+
 const CANT_BLOCK: u8 = 0;
 const MUST_ATTACK: u8 = 1;
 const DOESNT_UNTAP: u8 = 2;
 const CANT_BE_BLOCKED: u8 = 3;
+const POWER_X_CANT_BLOCK: u8 = 4;
 
 static RULES: CardDef = CardDef {
     name: "Lasting Rule Test Rules",
@@ -42,6 +48,7 @@ static RULES: CardDef = CardDef {
             applies: creatures_and_lands_of,
         },
         LastingRule { text: "Creatures without flying can't be blocked this turn.", rule: LastingRuleKind::CantBeBlocked, applies: without_flying },
+        LastingRule { text: "Each creature with power X can't block this turn.", rule: LastingRuleKind::CantBlock, applies: of_the_power_named },
     ],
     ..CardDef::BLANK
 };
@@ -68,10 +75,15 @@ fn permanent(g: &mut Game, def: &'static CardDef, controller: PlayerId) -> Objec
 
 /// The `index`th rule of `RULES` from P0's spell, which is gone to the graveyard already: its source has left (CR 611.2a).
 fn rule(g: &mut Game, index: u8, about: Target, duration: Duration) {
+    rule_with_value(g, index, about, 0, duration);
+}
+
+/// `rule` with the number its words fixed (`Game::add_lasting_rule_with_value`).
+fn rule_with_value(g: &mut Game, index: u8, about: Target, value: u32, duration: Duration) {
     let spell = g.state.push_obj(Obj::new(g.cards.id_of(&RULES), P0, Zone::graveyard(P0)));
     g.state.zone_push(Zone::graveyard(P0), spell);
     let timestamp = g.state.timestamp();
-    let kind = EffectKind::LastingRule { card: g.cards.id_of(&RULES), index, about };
+    let kind = EffectKind::LastingRule { card: g.cards.id_of(&RULES), index, about, value };
     g.state.effect_push(ContinuousEffect { source: spell, controller: P0, timestamp, affected: spell, kind, duration, words: Words::NONE });
 }
 
@@ -254,4 +266,19 @@ fn doesnt_untap_during_a_players_next_untap_step_holds_in_that_players_alone() {
     assert_eq!(lasting(&g), 1);
     untap_step_of(&mut g, P1);
     assert_eq!(lasting(&g), 0);
+}
+
+/// CR 107.3m, 608.2h, 611.2c: a rule whose words fixed an X keeps the number, each such effect its own, and asks each creature
+/// as the rule is read.
+#[test]
+fn a_rule_about_an_open_set_keeps_the_x_its_words_fixed() {
+    for (values, barred) in [(&[2][..], true), (&[3], false), (&[3, 2], true), (&[0, 1], false)] {
+        let mut g = game();
+        let bear = permanent(&mut g, &BEAR, P1);
+        for &value in values {
+            rule_with_value(&mut g, POWER_X_CANT_BLOCK, Target::None, value, Duration::EndOfTurn);
+        }
+        let taken_in = g.state.effects.iter().any(|e| g.lasting_rule_applies(e, bear));
+        assert_eq!(taken_in, barred, "{values:?}");
+    }
 }

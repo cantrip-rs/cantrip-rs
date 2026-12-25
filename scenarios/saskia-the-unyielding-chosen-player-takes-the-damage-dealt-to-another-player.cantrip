@@ -1,0 +1,47 @@
+# Saskia the Unyielding: "it deals that much damage to the chosen player" (CR 614.12a, 120.3). Of three players Bot1 chooses Bot3, and
+# Saskia (3/4 haste) attacks Bot2 on turn 1: Bot2 is dealt 3 (20 to 17) and so is Bot3. On turn 4 Memnite attacks Bot2: "a creature you
+# control", not only Saskia, so 1 to Bot2 (16) and 1 to Bot3 (16).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Memnite
+Saskia the Unyielding
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Saskia the Unyielding.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Saskia the Unyielding > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+? Bot3.Life = 17
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot3.Life = 16

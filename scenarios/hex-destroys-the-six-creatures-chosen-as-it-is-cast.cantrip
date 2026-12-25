@@ -1,0 +1,53 @@
+# Hex with exactly six target creatures (CR 115.1, 701.8a): three Memnite and three Ornithopter, all Bot2's, are chosen as the
+# spell is cast and all destroyed together as it resolves. Its mana is Black Lotus (three black), two Mox Jets (two black)
+# and an Island for the generic {1}, which makes {4}{B}{B}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Hex
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Ornithopter
+Ornithopter
+Ornithopter
+Island x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hex.Cast
+Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2; Bot2.Battlefield.Memnite#3; Bot2.Battlefield.Ornithopter#1; Bot2.Battlefield.Ornithopter#2; Bot2.Battlefield.Ornithopter#3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 6
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Hex; Black Lotus
+Bot1.Life = 20

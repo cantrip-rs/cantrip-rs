@@ -1,0 +1,6 @@
+{
+  "name": "Sundering Growth",
+  "manaCost": "{G/W}{G/W}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment, then populate. (Create a token that's a copy of a creature token you control.)"
+}

@@ -1,0 +1,48 @@
+# Tyrant of Discord: a permanent that can't be sacrificed may be chosen; it isn't sacrificed, and the process ends (the ruling).
+# Bot2's Garland, Royal Kidnapper has taken Bot1's Memnite, which can't be sacrificed. The die picks it, the first of Bot2's three
+# permanents, so Bot2 keeps them all.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Black Lotus
+Gleemox
+Tyrant of Discord
+Island x15
+
+[Bot2 Deck]
+Mox Jet
+Black Lotus
+Garland, Royal Kidnapper
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Garland, Royal Kidnapper.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Power = 3
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Tyrant of Discord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Mox Jet.Tapped = true
+Bot2.Battlefield.Garland, Royal Kidnapper.Power = 3

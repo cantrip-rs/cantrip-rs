@@ -1,0 +1,12 @@
+{
+  "name": "Territorial Hellkite",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "Flying, haste\nAt the beginning of combat on your turn, choose an opponent at random that this creature didn't attack during your last combat. This creature attacks that player this combat if able. If you can't choose an opponent this way, tap this creature.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Gelectrode",
+  "manaCost": "{1}{U}{R}",
+  "type": "Creature — Weird",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "{T}: This creature deals 1 damage to any target.\nWhenever you cast an instant or sorcery spell, you may untap this creature."
+}

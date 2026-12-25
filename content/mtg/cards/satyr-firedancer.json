@@ -1,0 +1,8 @@
+{
+  "name": "Satyr Firedancer",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment Creature — Satyr",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever an instant or sorcery spell you control deals damage to an opponent, this creature deals that much damage to target creature that player controls."
+}

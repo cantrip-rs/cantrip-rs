@@ -1,0 +1,65 @@
+# Ghired attacks while Bot1 controls its Rhino and two Goblin Tokens, so populate asks which to copy (CR 701.36a); Ghired himself is no
+# token and is refused. The Goblin's copy enters tapped and attacking (CR 508.4) and deals 1 beside Ghired's 2. The first Goblin and the
+# Rhino stay untapped.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ghired, Conclave Exile
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Ghired, Conclave Exile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ghired, Conclave Exile > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ghired, Conclave Exile)
+Bot1.Choose(Goblin Token#1)
+? Bot1.Battlefield.Goblin Token#3.Tapped = true
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Goblin Token#3.Tapped = true
+Bot1.Battlefield.Goblin Token#1.Tapped = false
+Bot1.Battlefield.Rhino Token.Tapped = false

@@ -1,0 +1,25 @@
+# Death's Shadow {B}, 13/13: "This creature gets -X/-X, where X is your life total." At 20 life X is 20, so it is -7/-7 the moment it
+# resolves and state-based actions put it in the graveyard (CR 704.5f). Bot1 starts at the default 20 life.
+
+[Bot1 Deck]
+Swamp
+Death's Shadow
+Swamp x18
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Death's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Life = 20
+Bot1.Graveyard = Death's Shadow
+Bot1.Battlefield.Death's Shadow = (absent)

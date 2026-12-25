@@ -5,9 +5,7 @@ use cantrip_oracle as oracle;
 /// "Up to one target creature they control": controlled by the very opponent the first slot chose (CR 115.1, 601.2c),
 /// not merely by some opponent.
 fn creature_they_control(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    let Target::Object(id) = t else { return false };
-    let Some(Target::Player(opponent)) = q.chosen_targets().first().copied() else { return false };
-    targets::permanent(q, id) && q.chars(id).is(CardType::Creature) && q.controller(id) == opponent
+    matches!(t, Target::Object(id) if targets::controlled_by_the_first_target_player(q, id) && q.chars(id).is(CardType::Creature))
 }
 
 /// They reveal their hand (CR 701.20). "You may exile a nonland card from their hand or the chosen creature" is one

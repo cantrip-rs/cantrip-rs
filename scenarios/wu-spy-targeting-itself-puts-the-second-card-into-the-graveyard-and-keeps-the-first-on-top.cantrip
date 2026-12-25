@@ -1,0 +1,44 @@
+# Wu Spy's enters trigger targets Bot1, its own controller: the top two cards of Bot1's library are Lightning Bolt then Grizzly Bears (Bot1's
+# turn-3 draw took a Forest). Bot1 puts the Bolt into its own graveyard and the Bears stay on top (CR 701.20a, 115.1, 400.3).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Plains
+Wu Spy
+Forest
+Forest
+Forest
+Forest
+Lightning Bolt
+Grizzly Bears
+
+[Bot2 Deck]
+Forest x7
+Lightning Bolt
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wu Spy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Lightning Bolt)
+
+[Expect]
+Result = InProgress
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Top = Grizzly Bears
+Bot1.Library.Count = 1

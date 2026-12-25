@@ -1,0 +1,53 @@
+# Nivix Cyclops (1/4 Defender), "Whenever you cast an instant or sorcery spell, this creature gets +3/+0 until end of turn and can
+# attack this turn as though it didn't have defender." On turn 3 nothing has been cast: Nivix may not attack, while Memnite (the
+# positive control, which makes the declaration happen) does (Bot2 20 -> 19). On turn 5 Bot1 casts Shock at Bot2: the trigger goes
+# on the stack above Shock and resolves first, so Nivix is a 4/4 that may attack with Memnite; Shock (2), Nivix (4) and Memnite (1)
+# take Bot2 19 -> 12.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Nivix Cyclops
+Shock
+Memnite
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nivix Cyclops.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Attack(Nivix Cyclops > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Nivix Cyclops.Power = 4
+? Bot1.Battlefield.Nivix Cyclops.Toughness = 4
+Bot1.Attack(Nivix Cyclops; Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 12
+
+[Expect]
+Bot2.Life = 12

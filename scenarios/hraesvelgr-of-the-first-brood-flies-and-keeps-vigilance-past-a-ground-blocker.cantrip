@@ -1,0 +1,54 @@
+# Hraesvelgr of the First Brood has flying and vigilance. On turn 5 it attacks Bot2 with Memnite (a ground creature) available: Memnite may
+# not block a flier, so Bot2 takes 5 (20 -> 15). Vigilance (CR 702.20b) means Hraesvelgr does not tap to attack, so it is untapped after combat.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island
+Hraesvelgr of the First Brood
+Mountain
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hraesvelgr of the First Brood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Hraesvelgr of the First Brood)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Hraesvelgr of the First Brood > Bot2)
+! Bot2.Block(Memnite > Hraesvelgr of the First Brood)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+? Bot1.Battlefield.Hraesvelgr of the First Brood.Tapped = false
+
+[Expect]
+Bot2.Life = 15

@@ -1,0 +1,42 @@
+# Emberstrike Duo (1/1, {1}{B/R}): "Whenever you cast a red spell, this creature gains first strike until end of turn." Turn 3: Mountain
+# and Swamp pay for the Duo. Turn 5: Capital Guard ({1}{R}, red) is cast with Mountain and Forest; the Duo has first strike and stays 1/1.
+
+[Bot1 Deck]
+Mountain
+Swamp
+Emberstrike Duo
+Capital Guard
+Forest
+Mountain
+Swamp
+Forest x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Emberstrike Duo.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Emberstrike Duo.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Capital Guard.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Emberstrike Duo.Power = 1
+? Bot1.Battlefield.Emberstrike Duo.Keywords = FirstStrike
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot1.Battlefield.Emberstrike Duo.Keywords = FirstStrike

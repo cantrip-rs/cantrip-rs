@@ -1,0 +1,58 @@
+# Bot2, at 10 life, signs on turn 4 and Bot3 on turn 7. The hit on turn 10 makes Bot2 lose the game: only what Bot1 is owed for
+# Bot2 triggers, one token copy of Memnite, and Bot3's contract still waits.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Miss Highwater
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x30
+
+[Bot3 Deck]
+Forest x20
+
+[Life]
+Bot2: 10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Miss Highwater.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot2)
+[T4 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Accept
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot3)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Accept
+? Bot3.Contract = 1
+? Delayed.Count = 2
+[T10 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot2)
+[T10 Bot1.CombatDamage]
+? Bot2.Status = Lost
+Bot1.Pass
+Bot3.Pass
+[T10 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Miss Highwater; Memnite
+Delayed.Count = 1
+Stack.Count = 0

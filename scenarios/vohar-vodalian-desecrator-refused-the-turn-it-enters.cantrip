@@ -1,0 +1,36 @@
+# Vohar, Vodalian Desecrator: its {T} loot is refused on the turn Bot1 casts it, because it has not been under control since the turn
+# began. Both players keep 20 life.
+
+[Bot1 Deck]
+Island
+Swamp
+Vohar, Vodalian Desecrator
+Island
+Swamp
+Lightning Bolt
+Mountain
+Island
+Swamp
+Mountain
+Island x5
+Lightning Bolt x2
+Swamp x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vohar, Vodalian Desecrator.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Vohar, Vodalian Desecrator.Activate(Cost: short)
+
+? Bot2.Life = 20
+? Bot1.Life = 20

@@ -1,0 +1,11 @@
+{
+  "name": "Halana, Kessig Ranger",
+  "manaCost": "{3}{G}",
+  "type": "Legendary Creature — Human Archer Ranger",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Reach\nWhenever another creature you control enters, you may pay {2}. When you do, that creature deals damage equal to its power to target creature.\nPartner (You can have two commanders if both have partner.)",
+  "keywords": [
+    "Reach"
+  ]
+}

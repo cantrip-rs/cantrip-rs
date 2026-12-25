@@ -1,0 +1,64 @@
+# Merchant's Dockhand on turn 3 with X of 3: Memnite, Memnite and Mox Jet (cast that turn, drawn from the top) are the untapped
+# artifacts tapped for it, while Mox Emerald and Mox Sapphire pay the {3}{U} with Plains and Island. The top three cards are
+# Mountain, Swamp and Forest. Bot1 takes Forest into hand; Swamp and Mountain go to the bottom of the library in the order Bot1
+# chooses (CR 401.4), Swamp first. Looking reveals nothing.
+
+[Bot1 Deck]
+Plains
+Merchant's Dockhand
+Memnite
+Memnite
+Mox Emerald
+Mox Sapphire
+Island
+Mox Jet
+Mountain
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Merchant's Dockhand.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Merchant's Dockhand.Activate(X: 3)
+Bot1.Choose(Memnite; Memnite; Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Arrange(Swamp; Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest
+Bot1.Looked = Mountain; Swamp; Forest
+Bot1.Revealed = (absent)
+Bot1.Library.Top = Island
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Swamp; Mountain
+Bot1.Library.Count = 22
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Merchant's Dockhand.Tapped = true

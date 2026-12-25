@@ -5,10 +5,9 @@ use cantrip_oracle as oracle;
 /// "Put a +1/+1 counter on that creature and a plan counter on this enchantment" (CR 122.6): each goes only on the very object that
 /// connived or triggered, if it is still on the battlefield (CR 400.7), and one of them being gone stops nothing for the other.
 fn grow_and_plan(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Target::Object(creature) = item.subject {
-        g.add_counters(creature, CounterKind::PlusOne, 1);
-    }
-    g.add_counters(item.object, CounterKind::Plan, 1);
+    let mut counters = vec![(item.object, CounterKind::Plan, 1)];
+    counters.extend(item.subject.object().map(|creature| (creature, CounterKind::PlusOne, 1)));
+    g.add_counters_together(&counters);
     Ok(())
 }
 

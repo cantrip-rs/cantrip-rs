@@ -1,0 +1,33 @@
+# Radiant Solar: "whenever this creature or another nontoken creature you control enters". A token copy of it made by
+# Electroduplicate is itself "this creature" as it enters, so its own ability ventures; the first Radiant Solar's ability
+# doesn't trigger for a token. That is one venture, to the Goblin Lair.
+
+[Bot1 Deck]
+Black Lotus x3
+Radiant Solar
+Electroduplicate
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar.Cast
+Bot1.Modes(Lost Mine of Phandelver)
+Bot1.Arrange(Island | )
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Electroduplicate.Cast(Bot1.Battlefield.Radiant Solar)
+Bot1.Modes(Goblin Lair)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Radiant Solar#2.Token = true
+Bot1.Dungeon = Lost Mine of Phandelver: Goblin Lair

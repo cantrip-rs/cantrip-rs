@@ -1,0 +1,6 @@
+{
+  "name": "Last One Standing",
+  "manaCost": "{1}{B}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose a creature at random, then destroy the rest."
+}

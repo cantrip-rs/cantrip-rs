@@ -1,0 +1,47 @@
+# Hellkite Igniter's X is the number of artifacts you control as the ability resolves (CR 608.2h). Bot1 has Memnite and a Black
+# Lotus when it is activated, and sacrifices the Lotus for mana in response: +1/+0, so it is 6/5. Bot2's Memnite does not count.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Hellkite Igniter
+Memnite
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hellkite Igniter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hellkite Igniter.Activate
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hellkite Igniter.Power = 6
+? Bot1.Battlefield.Hellkite Igniter.Toughness = 5

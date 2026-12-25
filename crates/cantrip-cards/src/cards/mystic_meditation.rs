@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     g.draw(you, 3);
-    discard_two_unless_discarding(g, &[you], item.object, |chars| chars.is(CardType::Creature))?;
+    discard_two_unless_discarding(g, item, &[you], |chars| chars.is(CardType::Creature))?;
     Ok(())
 }
 

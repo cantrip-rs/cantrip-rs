@@ -1,0 +1,48 @@
+# Rootwater Mystic's "{1}{U}: Look at the top card of target player's library" (CR 608.2b): on turn 3 Bot1 pays {1}{U} from Island and
+# Plains and looks at Bot2's top card, Forest. Looking reveals nothing, and Forest stays on top of Bot2's library. Bot2 draws on its
+# turn 2 from the seven-card opening hand and an eighth card before Forest.
+
+[Bot1 Deck]
+Island
+Rootwater Mystic
+Plains
+Mountain
+Swamp
+Forest
+Mox Sapphire
+Mountain
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Mountain
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rootwater Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Rootwater Mystic.Activate(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Looked = Forest
+Bot1.Revealed = (absent)
+Bot2.Library.Top = Forest
+Bot2.Library.Count = 22
+Bot1.Battlefield.Rootwater Mystic.Tapped = false

@@ -1,0 +1,46 @@
+# Waterfront Bouncer's ability is refused on turn 3 without blue mana, and again with an Island but an empty hand. On turn 5 the Plains just
+# drawn is discarded and Bot1's own Memnite returns.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Waterfront Bouncer
+Memnite
+Ornithopter
+Mox Ruby
+Plains
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Waterfront Bouncer.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Waterfront Bouncer.Activate(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Island.Play
+? Bot1.Hand =
+! Bot1.Battlefield.Waterfront Bouncer.Activate(Bot1.Battlefield.Memnite; Cost: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Waterfront Bouncer.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Island.Activate
+Bot1.Choose(Plains)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand = Memnite
+Bot1.Graveyard = Plains; Black Lotus

@@ -1,0 +1,43 @@
+# Horrid Shadowspinner {1}{U}{B} 2/3: "Whenever this creature attacks, you may draw cards equal to its power. If you do, discard that
+# many cards." (CR 603.2, 121.3, 701.9). Turn 1: Island, Mox Sapphire and Mox Jet pay for it. Turn 3: it attacks unblocked, Bot1 accepts
+# and draws two (hand 4 -> 6) then discards two (hand 6 -> 4, library 12 -> 10). Bot2 takes 2 (life 18).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Horrid Shadowspinner
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Horrid Shadowspinner.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Horrid Shadowspinner > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 10
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield.Horrid Shadowspinner.Keywords = Lifelink

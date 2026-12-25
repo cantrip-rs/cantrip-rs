@@ -1,0 +1,6 @@
+{
+  "name": "Horses of the Bruinen",
+  "manaCost": "{3}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return up to two target creatures to their owners' hands. Scry 1. The Ring tempts you."
+}

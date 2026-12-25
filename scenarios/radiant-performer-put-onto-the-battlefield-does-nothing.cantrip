@@ -1,0 +1,39 @@
+# Bot1 puts Radiant Performer onto the battlefield with Sneak Attack while its Lightning Bolt is on the stack. It was not cast
+# from hand: nothing triggers.
+
+[Bot1 Deck]
+Black Lotus x2
+Lightning Bolt
+Sneak Attack
+Radiant Performer
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sneak Attack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Sneak Attack.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Radiant Performer)
+? Bot1.Battlefield.Radiant Performer.Power = 2
+? Stack = Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Life = 20
+Bot2.Life = 20

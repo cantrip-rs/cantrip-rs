@@ -1,0 +1,37 @@
+# Rampart Architect ({3}{G}, 3/4): "Whenever this creature enters or attacks, create a 1/3 white Wall creature token with defender."
+# Bot1 casts it on turn 1 with four Gleemox (green for the {G}, the other three for generic). Entering makes one Wall token: white,
+# power 1, toughness 3, Defender. The board is the four Gleemox, the Architect and the Wall: six permanents.
+
+[Bot1 Deck]
+Gleemox x4
+Rampart Architect
+Plains x2
+Mountain
+Island
+Mountain
+Island
+Plains x2
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Rampart Architect.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wall Token.Power = 1
+Bot1.Battlefield.Wall Token.Toughness = 3
+Bot1.Battlefield.Wall Token.Colors = White
+Bot1.Battlefield.Wall Token.Keywords = Defender
+Bot1.Battlefield.Count = 6
+Bot1.Shuffles = 0

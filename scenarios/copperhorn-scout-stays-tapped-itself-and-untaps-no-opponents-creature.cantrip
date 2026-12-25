@@ -1,0 +1,41 @@
+# Copperhorn Scout attacks alone: "each other creature you control" untaps Bot1's Llanowar Elves, tapped for mana, but not the Scout, nor
+# Bot2's Elvish Mystic, tapped on Bot2's turn (CR 701.26b).
+
+[Bot1 Deck]
+Copperhorn Scout
+Mox Emerald
+Forest
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Copperhorn Scout.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Elvish Mystic.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Copperhorn Scout > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Copperhorn Scout.Tapped = true
+? Bot2.Battlefield.Elvish Mystic.Tapped = true
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19

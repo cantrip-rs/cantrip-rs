@@ -1,0 +1,41 @@
+# Blood Operative is the top card of the library. Bot1 pays 2 life for Doom Whisperer's surveil 2 and puts the Operative into
+# the graveyard. "Whenever you surveil" triggers once the surveil is complete (CR 701.25d), and by then the card is in the
+# graveyard: Bot1 pays 3 life and returns it to hand. 20 - 2 - 3 = 15.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Doom Whisperer
+Plains
+Plains
+Plains
+Blood Operative
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doom Whisperer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Doom Whisperer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Blood Operative)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[Expect]
+Bot1.Life = 15
+Bot1.Hand = Blood Operative; Plains; Plains; Plains
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Top = Mountain
+Bot1.Library.Count = 16

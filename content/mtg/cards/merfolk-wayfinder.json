@@ -1,0 +1,11 @@
+{
+  "name": "Merfolk Wayfinder",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk Scout",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, reveal the top three cards of your library. Put all Island cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+  "keywords": [
+    "Flying"
+  ]
+}

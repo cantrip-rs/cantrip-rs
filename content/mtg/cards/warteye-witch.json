@@ -1,0 +1,8 @@
+{
+  "name": "Warteye Witch",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Goblin Shaman",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature or another creature you control dies, scry 1."
+}

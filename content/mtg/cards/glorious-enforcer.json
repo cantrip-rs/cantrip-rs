@@ -1,0 +1,12 @@
+{
+  "name": "Glorious Enforcer",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, lifelink\nAt the beginning of each combat, if you have more life than an opponent, this creature gains double strike until end of turn.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}

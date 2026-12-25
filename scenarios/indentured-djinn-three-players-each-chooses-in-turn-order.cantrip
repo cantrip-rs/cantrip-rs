@@ -1,0 +1,32 @@
+# Indentured Djinn: three players. Each other player may draw up to three, in turn order: Bot2 answers two, then Bot3 answers zero.
+# Bot1 draws on its first turn (three players, CR 103.8a): 7 + 1 - 2 = 6. Bot2 has seven plus two; Bot3 keeps its seven.
+
+[Bot1 Deck]
+Black Lotus
+Indentured Djinn
+Island x5
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Indentured Djinn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Number(2)
+Bot3.Number(0)
+
+[Expect]
+Bot2.Hand.Count = 9
+Bot1.Hand.Count = 6
+Bot3.Hand.Count = 7

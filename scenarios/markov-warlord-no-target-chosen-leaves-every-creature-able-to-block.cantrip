@@ -1,0 +1,64 @@
+# Markov Warlord {5}{R} (CR 603.3d, 509.1b): "up to two target creatures can't block this turn" with no target chosen. The trigger
+# has no targets, so nothing is restricted: Bot2's Memnite may block Warlord. Bot1 chooses zero targets (Target() takes none), then
+# Memnite blocks Warlord, dies to 4 damage, and deals 1 to Warlord; no damage reaches Bot2.
+
+[Bot1 Deck]
+Markov Warlord
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Gleemox
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Markov Warlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Markov Warlord > Bot2)
+Bot2.Block(Memnite > Markov Warlord)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Markov Warlord.Damage = 1

@@ -1,0 +1,11 @@
+{
+  "name": "Siren Stormtamer",
+  "manaCost": "{U}",
+  "type": "Creature — Siren Pirate Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{U}, Sacrifice this creature: Counter target spell or ability that targets you or a creature you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

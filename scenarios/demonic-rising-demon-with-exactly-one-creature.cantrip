@@ -1,0 +1,43 @@
+# Demonic Rising ({3}{B}{B}): "At the beginning of your end step, if you control exactly one creature, create a 5/5 black Demon
+# creature token with flying." Bot1 pays five from Moxen, casts Demonic Rising and then Ornithopter (a creature that costs nothing).
+# At turn 1's end step Bot1 controls exactly one creature, so the Demon is made (CR 603.4). The Demon is a 5/5 with flying.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Pearl
+Demonic Rising
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Demonic Rising.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 8
+
+[Expect]
+Bot1.Battlefield.Demon Token.Token = true
+Bot1.Battlefield.Demon Token.Power = 5
+Bot1.Battlefield.Demon Token.Toughness = 5
+Bot1.Battlefield.Demon Token.Keywords = Flying

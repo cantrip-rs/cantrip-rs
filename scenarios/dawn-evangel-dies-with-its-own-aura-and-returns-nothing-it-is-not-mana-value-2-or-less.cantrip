@@ -1,0 +1,50 @@
+# Bot1 enchants its own Dawn Evangel (mana value 3) with Pacifism and Lightning Bolt kills it. Dawn Evangel sees a creature
+# with an Aura you controlled attached die, but its target is a creature card of mana value 2 or less in your graveyard, and the
+# only creature card there is Dawn Evangel itself (mana value 3). So no target exists and nothing returns: Bot1 keeps the Island.
+# Three Lotuses pay for everything (white, white, red).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dawn Evangel
+Pacifism
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Dawn Evangel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Dawn Evangel)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dawn Evangel)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Count = 0
+Bot1.Hand = Island; Island
+Bot1.Graveyard.Count = 6

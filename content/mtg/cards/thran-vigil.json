@@ -1,0 +1,6 @@
+{
+  "name": "Thran Vigil",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever one or more artifact and/or creature cards leave your graveyard during your turn, put a +1/+1 counter on target creature you control."
+}

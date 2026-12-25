@@ -1,0 +1,11 @@
+{
+  "name": "Mourning Thrull",
+  "manaCost": "{1}{W/B}",
+  "type": "Creature — Thrull",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "({W/B} can be paid with either {W} or {B}.)\nFlying\nWhenever this creature deals damage, you gain that much life.",
+  "keywords": [
+    "Flying"
+  ]
+}

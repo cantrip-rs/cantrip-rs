@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, destroy_target, targets, tokens};
+use cantrip_mechanics::{choose, destroy_target, effects, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// +2: You may sacrifice another permanent. If you do, you gain 1 life and draw a card. The permanent is chosen as the
@@ -28,17 +28,10 @@ fn emblem(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 // --- The emblem ---------------------------------------------------------------------------------------------------
 
-fn that_player_loses(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Target::Player(p) = item.subject {
-        g.lose_game(p);
-    }
-    Ok(())
-}
-
 pub static EMBLEM: CardDef = CardDef {
     name: "Vraska, Golgari Queen emblem",
     has_cost: false,
-    abilities: &[triggered(when_asked(EventMask::DAMAGE, cantrip_mechanics::triggers::creature_you_control_deals_combat_damage_to_player), that_player_loses, "Whenever a creature you control deals combat damage to a player, that player loses the game.")],
+    abilities: &[triggered(when_asked(EventMask::DAMAGE, cantrip_mechanics::triggers::creature_you_control_deals_combat_damage_to_player), effects::that_player_loses_the_game, "Whenever a creature you control deals combat damage to a player, that player loses the game.")],
     text: "Whenever a creature you control deals combat damage to a player, that player loses the game.",
     ..CardDef::BLANK
 };

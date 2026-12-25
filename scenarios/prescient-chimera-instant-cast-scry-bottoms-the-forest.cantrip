@@ -1,0 +1,61 @@
+# Prescient Chimera {3}{U}{U}, 3/4 flying: "Whenever you cast an instant or sorcery spell, scry 1." Bot1 casts Lightning Bolt on
+# turn 5 (Mox Ruby pays R). Bolt has no scry or draw of its own, so only the Prescient trigger can touch the library. The trigger
+# goes on the stack above Bolt and looks at the Forest: Bot1 puts it on the bottom (CR 701.22a), so the Swamp is the new top.
+# Library is 24 - 7 - 2 draws = 15 (Bolt draws nothing).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Prescient Chimera
+Island
+Lightning Bolt
+Mountain
+Plains
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Prescient Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Arrange( | Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Prescient Chimera.Power = 3
+Bot1.Battlefield.Prescient Chimera.Toughness = 4
+Bot1.Graveyard = Lightning Bolt
+Bot1.Hand = Mountain; Plains
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 15
+Bot2.Life = 17
+Bot1.Battlefield.Prescient Chimera.Keywords = Flying

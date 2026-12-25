@@ -1,0 +1,38 @@
+# Voidmage Husher's trigger counters only an activated ability (CR 605.3b), so with just Bot2's Ornithopter spell on the stack it has no
+# legal target (CR 115.1): the trigger is removed and the Ornithopter resolves onto Bot2's battlefield.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Voidmage Husher
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Voidmage Husher.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Types = Artifact; Creature
+Bot1.Battlefield.Voidmage Husher.Types = Creature

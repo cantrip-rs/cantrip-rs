@@ -1,0 +1,45 @@
+# Midnight Tilling mills four cards that its owner arranges, then goes to the graveyard on top of them. Alms exiles the newest card first (Tilling),
+# then the arranged top of the mill (Hill Giant), so the rest keep the order the owner gave them (CR 404.2, 404.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Alms
+Midnight Tilling
+Island
+Island
+Savannah Lions
+Hill Giant
+Shock
+Grizzly Bears
+Wind Drake
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Alms.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Midnight Tilling.Cast
+Bot1.Pass
+Bot1.Arrange(Hill Giant; Shock; Grizzly Bears; Wind Drake)
+Bot1.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Alms.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Battlefield.Alms.Activate(Bot1.Battlefield.Savannah Lions)
+
+[Expect]
+Bot1.Graveyard = Shock; Grizzly Bears; Wind Drake
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Savannah Lions.Power = 2

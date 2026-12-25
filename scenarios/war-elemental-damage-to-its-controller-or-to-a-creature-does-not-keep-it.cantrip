@@ -1,0 +1,39 @@
+# War Elemental: only damage dealt to an opponent, a player, counts. Bot1 deals 3 to itself and 3 to Bot2's Memnite with Lightning
+# Bolts before casting the Elemental, which is sacrificed (CR 102.2, 701.21a).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+War Elemental
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.War Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.War Elemental = (absent)
+Bot1.Life = 17
+Bot2.Graveyard = Memnite

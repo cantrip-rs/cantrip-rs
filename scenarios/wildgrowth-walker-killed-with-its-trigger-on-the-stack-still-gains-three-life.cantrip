@@ -1,0 +1,52 @@
+# Wildgrowth Walker leaves the battlefield while its triggered ability is on the stack: no counter goes on anything, but Bot1 still gains 3 life
+# (the ruling). Enter the Unknown makes Memnite explore the Swamp, and Bot2 answers the Walker's trigger with a Lightning Bolt.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Memnite
+Wildgrowth Walker
+Enter the Unknown
+Island
+Island
+Island
+Swamp
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wildgrowth Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Enter the Unknown.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wildgrowth Walker)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 23
+Bot1.Graveyard = Wildgrowth Walker; Enter the Unknown
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0

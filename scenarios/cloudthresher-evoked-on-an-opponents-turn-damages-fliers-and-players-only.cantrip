@@ -1,0 +1,75 @@
+# Cloudthresher has flash: Bot1 evokes it for {2}{G}{G} with exactly four mana in Bot2's turn (CR 702.8a, 702.74a). Its
+# trigger deals 2 damage to each creature with flying and each player at once: Bot1's own Birds of Paradise (0/1) dies,
+# Bot2's Serra Angel (4/4) is marked with 2, and both players lose 2 life. The Llanowar Elves (1/1), which does not fly, has
+# no damage. The sacrifice trigger resolves last.
+
+[Bot1 Deck]
+Cloudthresher
+Black Lotus
+Mox Emerald
+Mox Emerald
+Birds of Paradise
+Llanowar Elves
+Forest
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Serra Angel
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cloudthresher.Cast(Ability: Evoke)
+? Bot1.Mana =
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(sacrifice; damage)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+? Bot2.Life = 18
+? Bot2.Battlefield.Serra Angel.Damage = 2
+? Bot1.Battlefield.Llanowar Elves.Damage = 0
+? Bot1.Battlefield.Birds of Paradise = (absent)
+? Bot1.Battlefield.Cloudthresher.Damage = 0
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+
+[Expect]
+Bot1.Graveyard = Cloudthresher; Birds of Paradise; Black Lotus
+Bot1.Battlefield = Forest; Llanowar Elves; Mox Emerald; Mox Emerald
+Bot1.Life = 18
+Bot2.Life = 18

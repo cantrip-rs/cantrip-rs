@@ -1,0 +1,43 @@
+# Windreader Sphinx: "Whenever a creature with flying attacks, you may draw a card" is about any player's creature. Bot2
+# attacks with Ornithopter (flying) and Memnite: one trigger, whose controller, Bot1, draws (library 13 -> 12 on turn 3
+# -> 11).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Windreader Sphinx
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Windreader Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1; Memnite > Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Library.Count = 11
+Bot1.Life = 19

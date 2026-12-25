@@ -1,0 +1,59 @@
+# Braids's Frightful Return read ahead choosing chapter I: Bot1 sacrifices Llanowar Elves and Bot2 discards an Island. On Bot1's
+# turn 5 the Saga gets its second lore counter as the precombat main phase begins (CR 715.3c): chapter II, "Return target creature card from your
+# graveyard to your hand," takes the Elves back, its only target. The Saga is not sacrificed until chapter III.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Jet
+Mox Pearl
+Mox Ruby
+Braids's Frightful Return
+Island
+Plains
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Braids's Frightful Return.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+Bot2.Choose(Island)
+[T5 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Plains; Mountain; Llanowar Elves
+Bot1.Battlefield.Braids's Frightful Return.Counters.Lore = 2
+Bot2.Graveyard = Island

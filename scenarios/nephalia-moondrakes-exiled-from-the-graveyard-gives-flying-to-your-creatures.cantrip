@@ -1,0 +1,66 @@
+# Nephalia Moondrakes: "{4}{U}{U}, Exile this card from your graveyard: Creatures you control gain flying until end of turn."
+# Discarded to Ghost Tactician on turn 11, when the mana left is too little and it is refused; on turn 13 it is paid and exiled,
+# and Ghost Tactician flies until the turn ends.
+[Bot1 Deck]
+Plains
+Plains
+Island
+Island
+Ghost Tactician
+Nephalia Moondrakes
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Ghost Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Ghost Tactician.Activate
+Bot1.Choose(Nephalia Moondrakes)
+! Bot1.Graveyard.Nephalia Moondrakes.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Nephalia Moondrakes.Power = 5
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Graveyard.Nephalia Moondrakes.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghost Tactician.Keywords = Flying
+? Bot1.Battlefield.Ghost Tactician.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Ghost Tactician.Keywords = (absent)
+Exile.Count = 1

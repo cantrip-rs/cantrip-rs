@@ -1,0 +1,31 @@
+# Plant Elemental's entry trigger: the sacrifice offers only Forests, so the second Black Lotus in play is refused and the
+# Forest is the one sacrificed (CR 608.2c, 701.21a, 118.12). The first Lotus pays {1}{G} with green mana left in the pool.
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Plant Elemental
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plant Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+! Bot1.Choose(Black Lotus)
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Plant Elemental.Power = 3
+Bot1.Graveyard = Forest; Black Lotus
+Bot1.Hand = Island; Island; Island

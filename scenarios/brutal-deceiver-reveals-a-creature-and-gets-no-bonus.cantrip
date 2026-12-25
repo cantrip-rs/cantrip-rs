@@ -1,0 +1,44 @@
+# Brutal Deceiver's {2} ability on turn 3 reveals Grizzly Bears, a creature card, which is not a land card, so the Deceiver gets nothing.
+# Grizzly Bears stays on top of the library.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Brutal Deceiver
+Mountain
+Plains
+Forest
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Brutal Deceiver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Brutal Deceiver.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Brutal Deceiver.Power = 2
+Bot1.Battlefield.Brutal Deceiver.Keywords = (absent)
+Bot1.Library.Top = Grizzly Bears
+Bot1.Revealed = Grizzly Bears

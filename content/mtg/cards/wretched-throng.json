@@ -1,0 +1,8 @@
+{
+  "name": "Wretched Throng",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Zombie Horror",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature dies, you may search your library for a card named Wretched Throng, reveal it, put it into your hand, then shuffle."
+}

@@ -1,0 +1,46 @@
+# Spectral Bears attacks on turn 3 and its trigger names "your next untap step", Bot1's (CR 502.3, 611.2a). Bot2 takes the tapped Bears
+# with Control Magic on turn 4: it untaps in Bot2's untap step on turn 6.
+
+[Bot1 Deck]
+Spectral Bears
+Mox Emerald
+Forest
+Forest x20
+
+[Bot2 Deck]
+Control Magic
+Mox Sapphire
+Mox Sapphire
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Spectral Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spectral Bears > Bot2)
+? Stack.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Spectral Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Spectral Bears.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Spectral Bears.Tapped = false
+
+[Expect]
+Turn = 6
+Bot2.Life = 17

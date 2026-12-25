@@ -1,0 +1,40 @@
+# Soul of Windgrace: "you may" (CR 608.2d). The Forest in Bot1's graveyard could be put onto the battlefield as the Soul
+# enters; Bot1 declines and it stays where it is.
+
+[Bot1 Deck]
+Soul of Windgrace
+Black Lotus
+Mox Ruby
+Mox Emerald
+Faithless Looting
+Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Soul of Windgrace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Ruby; Soul of Windgrace
+Bot1.Graveyard = Black Lotus; Faithless Looting; Grizzly Bears; Forest

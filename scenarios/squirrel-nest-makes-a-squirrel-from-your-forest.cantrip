@@ -1,0 +1,43 @@
+# Squirrel Nest on Bot1's first Forest (turn 5, three Forests for {1}{G}{G}). On turn 7 Bot1 taps that Forest as the granted ability's
+# cost and makes a 1/1 green Squirrel token.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Squirrel Nest
+Forest
+Forest
+Forest
+Forest x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Squirrel Nest.Cast(Bot1.Battlefield.Forest#1)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Squirrel Nest.AttachedTo = Forest
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate(Ability: Create a 1/1 green Squirrel)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Squirrel Token.Power = 1
+? Bot1.Battlefield.Squirrel Token.Toughness = 1

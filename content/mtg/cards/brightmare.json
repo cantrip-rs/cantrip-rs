@@ -1,0 +1,8 @@
+{
+  "name": "Brightmare",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Unicorn",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, tap up to one target creature. You gain life equal to that creature's power."
+}

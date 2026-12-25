@@ -1,0 +1,11 @@
+{
+  "name": "Markov Warlord",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Vampire Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nWhen this creature enters, up to two target creatures can't block this turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

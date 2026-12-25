@@ -1,0 +1,8 @@
+{
+  "name": "Tuskeri Firewalker",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Berserker",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Boast — {1}: Exile the top card of your library. You may play that card this turn. (Activate only if this creature attacked this turn and only once each turn.)"
+}

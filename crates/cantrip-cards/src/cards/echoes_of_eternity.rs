@@ -19,16 +19,9 @@ fn colorless_spell_or_another_colorless_permanent_you_control(
     triggering.controller == asker.controller && (spell || permanent) && q.chars(triggering.source).colors.is_empty()
 }
 
-/// "Whenever you cast a colorless spell" (CR 603.2, 105.2c), about the spell cast, so the copy is of that spell.
-fn you_cast_a_colorless_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    triggers::colorless_spell_you_cast(q, me, event)?;
-    let Event::SpellCast { spell, .. } = event else { return None };
-    Fired::about(Target::Object(*spell))
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when_asked(EventMask::SPELL_CAST, you_cast_a_colorless_spell),
+        when_asked(EventMask::SPELL_CAST, triggers::colorless_spell_you_cast_about),
         copy::copy_the_cast_spell,
         "Whenever you cast a colorless spell, copy it. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)",
     )],

@@ -1,0 +1,44 @@
+# Lavaclaw Reaches is animated on turn 9 and its {X} pump (X = 1, paid by the last Mountain) gives it 3 power that turn. At the
+# cleanup step the animation and the granted pump end: on turn 11 it is only a Land, and the pump is no longer offered on it.
+
+[Bot1 Deck]
+Lavaclaw Reaches
+Swamp
+Mountain
+Swamp
+Mountain
+Swamp
+Mountain
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lavaclaw Reaches.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Lavaclaw Reaches.Activate(Ability: {1}{B}{R})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lavaclaw Reaches.Activate(Ability: #3; X: 1)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lavaclaw Reaches.Power = 3
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Lavaclaw Reaches.Types = Land
+! Bot1.Battlefield.Lavaclaw Reaches.Activate(Ability: #3; X: 1)
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Lavaclaw Reaches.Types = Land

@@ -1,0 +1,75 @@
+# Urza read ahead choosing chapter III (CR 715.3b). Turn 3: Comet, Stellar Pup is cast with Plains, Sol Ring and Mox Ruby. Turn 5:
+# Urza (cast with five mana) enters with three lore counters, so only chapter III triggers. Bot1 may activate
+# each planeswalker twice this turn, Comet among them. The dice are [1] then [3]: the first is [+2] and two
+# Squirrels; the second is [-1] and returns nothing, because no card with mana value 2 or less is in the graveyard. A third activation
+# is refused. Urza is sacrificed after chapter III (CR 715.4). Loyalty 5 + 2 - 1 = 6.
+
+[Dice]
+1; 3
+
+[Bot1 Deck]
+Plains
+Plains
+Sol Ring
+Mox Jet
+Mox Ruby
+Comet, Stellar Pup
+Urza Assembles the Titans
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Comet, Stellar Pup.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Urza Assembles the Titans.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Comet, Stellar Pup.Activate
+Bot1.Pass
+Bot1.Battlefield.Comet, Stellar Pup.Activate
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+! Bot1.Battlefield.Comet, Stellar Pup.Activate
+
+[Expect]
+Bot1.Battlefield.Comet, Stellar Pup.Counters.Loyalty = 6
+Bot1.Battlefield.Squirrel Token#1.Power = 1
+Bot1.Graveyard = Urza Assembles the Titans

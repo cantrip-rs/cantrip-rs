@@ -1,0 +1,23 @@
+# Dread Statuary's {4} animation is refused on turn 5, when two Plains and the Statuary itself make only three mana. It stays a
+# land.
+
+[Bot1 Deck]
+Dread Statuary
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dread Statuary.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Dread Statuary.Activate(Ability: {4}; Mana: short)
+? Bot1.Battlefield.Dread Statuary.Types = Land
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Dread Statuary.Types = Land
+Bot2.Life = 20

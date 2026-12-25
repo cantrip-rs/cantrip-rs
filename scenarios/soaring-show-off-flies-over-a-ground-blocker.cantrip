@@ -1,0 +1,39 @@
+# Soaring Show-Off: "Flying." Black Lotus pays {2}{U} on turn 1; each player draws on entering. Bot2 casts Grizzly Bears on turn 2 with its
+# own Lotus. On turn 3 the Show-Off attacks for 2 and Bears cannot block it: Bot2 goes to 18.
+
+[Bot1 Deck]
+Black Lotus
+Soaring Show-Off
+Island x5
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Soaring Show-Off.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soaring Show-Off > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Grizzly Bears#1 > Soaring Show-Off)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Count = 1

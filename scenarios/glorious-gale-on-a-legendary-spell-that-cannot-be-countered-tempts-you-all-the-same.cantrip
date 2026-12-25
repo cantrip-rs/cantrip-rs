@@ -1,0 +1,40 @@
+# Glorious Gale on Bot2's Toski, Bearer of Secrets, a legendary spell that can't be countered: Toski resolves, and the Ring tempts Bot1 all
+# the same, as the card asks only whether the spell was legendary (CR 101.2, 608.2c). Bot1 controls no creature to choose.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Glorious Gale
+Island x13
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Toski, Bearer of Secrets
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Toski, Bearer of Secrets.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glorious Gale.Cast(Toski, Bearer of Secrets)
+Bot1.Pass
+Bot2.Pass
+? Bot1.RingTempted = 1
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Battlefield = Forest; Toski, Bearer of Secrets
+Bot1.Emblems = The Ring

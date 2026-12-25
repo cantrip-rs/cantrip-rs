@@ -1,0 +1,61 @@
+# Angelic Sell-Sword: "if its power is 6 or greater" is checked again as the ability resolves (CR 603.4). Two
+# Mercenaries raise it to 6 before the attack, so the ability triggers; Disfigure in response makes it 4 and no card is
+# drawn (library 13 -> 12 on turn 3 -> 11 on turn 5). It deals 4: Bot2 20 -> 16.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Angelic Sell-Sword
+Llanowar Elves
+Disfigure
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Angelic Sell-Sword.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mercenary Token#1.Activate(Bot1.Battlefield.Angelic Sell-Sword)
+Bot1.Battlefield.Mercenary Token#2.Activate(Bot1.Battlefield.Angelic Sell-Sword)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Angelic Sell-Sword > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Angelic Sell-Sword)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 11
+Bot2.Life = 16

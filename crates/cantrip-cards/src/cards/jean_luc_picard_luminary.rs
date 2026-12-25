@@ -22,12 +22,10 @@ fn spacecraft_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 /// 608.2b): one counter on the creature, two on the Spacecraft, each instruction skipped when its target was not chosen or is
 /// no longer legal as the ability resolves.
 fn a_counter_and_two_charge_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(creature) = targets::object(g, item, 0) {
-        g.add_counters(creature, CounterKind::PlusOne, 1);
-    }
-    if let Some(spacecraft) = targets::object(g, item, 1) {
-        g.add_counters(spacecraft, CounterKind::Charge, 2);
-    }
+    let creature = targets::object(g, item, 0).map(|creature| (creature, CounterKind::PlusOne, 1));
+    let spacecraft = targets::object(g, item, 1).map(|spacecraft| (spacecraft, CounterKind::Charge, 2));
+    let counters: Vec<_> = creature.into_iter().chain(spacecraft).collect();
+    g.add_counters_together(&counters);
     Ok(())
 }
 

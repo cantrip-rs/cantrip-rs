@@ -1,0 +1,36 @@
+# Genestealer Locus (3/3, four moxes on turn 1): when it attacks Bot2 it gets +0/+1 (toughness 4 this turn) and deals its 3 (Bot2 20 -> 17).
+# On turn 4 it is 3/3 again.
+
+[Bot1 Deck]
+Genestealer Locus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Genestealer Locus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Genestealer Locus)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Genestealer Locus.Toughness = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Genestealer Locus.Power = 3
+Bot1.Battlefield.Genestealer Locus.Toughness = 3
+Bot2.Life = 17

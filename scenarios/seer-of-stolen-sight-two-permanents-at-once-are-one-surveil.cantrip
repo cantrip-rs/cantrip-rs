@@ -1,0 +1,50 @@
+# Seer of Stolen Sight {2}{B}, 2/3: "Whenever one or more artifacts and/or creatures you control are put into a graveyard from
+# the battlefield, surveil 1." Pyroclasm kills Bot1's Ornithopter, an artifact and a creature at once, and its Llanowar Elves
+# together: the ability triggers once (CR 603.2c). The surveil puts the Mountain into the graveyard, and the Swamp under it is
+# not looked at.
+[Bot1 Deck]
+Black Lotus
+Seer of Stolen Sight
+Ornithopter
+Mox Emerald
+Llanowar Elves
+Mox Ruby
+Pyroclasm
+Forest
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Seer of Stolen Sight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Seer of Stolen Sight.Toughness = 3
+Bot1.Graveyard.Count = 5
+Bot1.Surveilled = 1 requested, 1 looked
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 15

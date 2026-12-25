@@ -1,0 +1,58 @@
+# Rootwire Amalgam prototyped for {1}{G} is a 2/3. Turn 1: Forest G and Mox Jet B pay it. Turn 3: Forest G, Mox Emerald G, Ruby R, Sapphire U,
+# Jet B pay {3}{G}{G} to sacrifice it at sorcery speed: a 6/6 colourless Golem with haste (X = 3 x its power 2).
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Rootwire Amalgam
+Island
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rootwire Amalgam.Cast(Ability: Prototype)
+? Stack.Rootwire Amalgam.ManaValue = 2
+? Stack.Rootwire Amalgam.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rootwire Amalgam.Power = 2
+? Bot1.Battlefield.Rootwire Amalgam.Toughness = 3
+? Bot1.Battlefield.Rootwire Amalgam.Colors = Green
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Rootwire Amalgam.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Golem Token; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Golem Token.Power = 6
+Bot1.Battlefield.Golem Token.Toughness = 6
+Bot1.Battlefield.Golem Token.Keywords = Haste
+Bot1.Battlefield.Golem Token.Colors = (absent)

@@ -1,0 +1,32 @@
+# Infernal Plunge cannot be cast without a creature to sacrifice (CR 118.8): on turn 3 Bot1 has a Mountain's {R} in the pool and no
+# creature at all, so the cast is refused for the additional cost while the mana to pay the {R} is there. The pool is not emptied,
+# and the spell is still in hand.
+
+[Bot1 Deck]
+Mountain
+Infernal Plunge
+Mountain
+Island
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Infernal Plunge.Cast(Cost: short)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Infernal Plunge; Island; Mountain; Mountain; Mountain; Mountain
+Bot1.Graveyard.Count = 0

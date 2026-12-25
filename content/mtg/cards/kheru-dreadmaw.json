@@ -1,0 +1,11 @@
+{
+  "name": "Kheru Dreadmaw",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Zombie Crocodile",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Defender\n{1}{G}, Sacrifice another creature: You gain life equal to the sacrificed creature's toughness.",
+  "keywords": [
+    "Defender"
+  ]
+}

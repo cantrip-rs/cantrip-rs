@@ -1,0 +1,11 @@
+{
+  "name": "Resolute Archangel",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, if your life total is less than your starting life total, it becomes equal to your starting life total.",
+  "keywords": [
+    "Flying"
+  ]
+}

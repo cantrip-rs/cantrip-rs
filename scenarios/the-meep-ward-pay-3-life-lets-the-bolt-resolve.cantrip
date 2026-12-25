@@ -1,0 +1,40 @@
+# The Meep: "Ward—Pay 3 life." (CR 702.21a). Bot2's Lightning Bolt targets The Meep on turn 6 and Bot2 pays 3 life, so the ward
+# trigger does not counter the Bolt: it resolves and deals 3 to The Meep (0/4), which survives. Bot2 goes 20 -> 17. Its graveyard
+# holds the Bolt and the Island it discarded on turn 4, as in the decline scenario. A ward of 2 or 4 life would leave Bot2 at 18 or 16.
+
+[Bot1 Deck]
+Swamp x4
+The Meep
+Plains x30
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.The Meep.Cast
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.The Meep)
+Bot2.Pay
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.The Meep.Toughness = 4
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield.The Meep.Toughness = 4
+Bot2.Life = 17
+Bot2.Graveyard.Count = 2

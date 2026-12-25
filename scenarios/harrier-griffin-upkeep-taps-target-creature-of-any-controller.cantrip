@@ -1,0 +1,60 @@
+# Harrier Griffin: Bot1 casts it on turn 5 for six mana (Mox Pearl, Mox Sapphire, two Plains, Island, and Sol Ring). It
+# flies. At Bot1's turn-7 upkeep its trigger targets Bot2's Llanowar Elves (a creature Bot2 controls) and taps it. A land is
+# refused as the target, and at Bot2's turn-6 upkeep the Griffin's trigger does not happen ("your upkeep" only).
+[Bot1 Deck]
+Harrier Griffin
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Plains
+Plains
+Island
+Island x20
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Harrier Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Harrier Griffin.Keywords = Flying
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Harrier Griffin.Tapped = false
+? Bot2.Battlefield.Llanowar Elves.Tapped = false
+[T7 Bot1.Upkeep]
+! Bot1.Target(Bot1.Battlefield.Plains#1)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Harrier Griffin.Tapped = false

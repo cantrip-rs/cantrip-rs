@@ -1,0 +1,34 @@
+# Village Bell-Ringer: when it enters, untap all creatures you control. Bot1's Ornithopter attacks on turn 3 and is tapped; Bell-Ringer,
+# cast in the second main phase of the same turn, untaps it.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Village Bell-Ringer
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Village Bell-Ringer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Village Bell-Ringer.Keywords = Flash
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = false

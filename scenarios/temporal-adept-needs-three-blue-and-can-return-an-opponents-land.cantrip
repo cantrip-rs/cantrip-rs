@@ -1,0 +1,40 @@
+# Temporal Adept's {U}{U}{U} is refused with two blue and one black mana. On turn 5, with a second Island, it returns Bot2's Island:
+# the target is any permanent.
+
+[Bot1 Deck]
+Black Lotus
+Temporal Adept
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Temporal Adept.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Temporal Adept.Activate(Bot2.Battlefield.Island; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Temporal Adept.Activate(Bot2.Battlefield.Island)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Mox Jet.Tapped = false

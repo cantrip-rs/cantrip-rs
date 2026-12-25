@@ -1,0 +1,55 @@
+# Nascent Metamorph (1/1, {1}{U}) blocks Bot2's Memnite (1/1) on turn 4. Its block trigger targets Bot2, the only opponent. Bot2's
+# library holds Ornithopter (0/2) as its first creature card, below two Islands drawn on turns 2 and 4, so the reveal finds it.
+# Metamorph becomes a copy of Ornithopter before damage: 0/2 with Ornithopter's name. Memnite's 1 damage does not kill it, and
+# Bot2 takes nothing, staying at 20.
+
+[Bot1 Deck]
+Island
+Island
+Nascent Metamorph
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island
+Island
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Nascent Metamorph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+Bot1.Block(Nascent Metamorph > Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Battlefield.Ornithopter.Toughness = 2

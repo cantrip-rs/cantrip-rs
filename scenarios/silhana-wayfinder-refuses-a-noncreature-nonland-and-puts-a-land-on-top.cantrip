@@ -1,0 +1,35 @@
+# Silhana Wayfinder: Mox Ruby is neither a creature nor a land, so Bot1 is refused it; then Bot1 puts the Island on top.
+
+[Bot1 Deck]
+Silhana Wayfinder
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Mox Ruby
+Mountain
+Grizzly Bears
+Island
+Forest
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Silhana Wayfinder.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Mox Ruby)
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Library.Top = Island
+Bot1.Library.Count = 7

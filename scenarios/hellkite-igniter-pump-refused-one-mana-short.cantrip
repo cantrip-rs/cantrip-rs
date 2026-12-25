@@ -1,0 +1,58 @@
+# "{1}{R}: This creature gets +X/+0 ..." (CR 602.2b): on turn 17 Bot1 taps eight of its nine Mountains for mana that empties when
+# the main phase ends, leaving one untapped Mountain: one mana short of {1}{R}, so the ability is refused and Hellkite Igniter stays 5/5.
+
+[Bot1 Deck]
+Hellkite Igniter
+Memnite x2
+Mountain x12
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hellkite Igniter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hellkite Igniter.Power = 5
+[T17 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Hellkite Igniter.Activate(Cost: short)
+? Bot1.Battlefield.Hellkite Igniter.Power = 5

@@ -1,0 +1,6 @@
+{
+  "name": "Ajani's Mantra",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, you may gain 1 life."
+}

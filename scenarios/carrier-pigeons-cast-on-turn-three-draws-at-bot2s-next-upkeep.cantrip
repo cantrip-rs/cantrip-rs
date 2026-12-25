@@ -1,0 +1,44 @@
+# Carrier Pigeons: "When this creature enters, draw a card at the beginning of the next turn's upkeep." Bot1 casts the Pigeons on its
+# turn 3, so the next turn's upkeep is Bot2's turn 4: the delayed draw waits for that upkeep and gives Bot1 Shock there (CR 603.7b, 121.1).
+# Bot1's own turn-3 draw is the Lightning Bolt; the Pigeons draw is not made on entering.
+
+[Bot1 Deck]
+Carrier Pigeons
+Black Lotus
+Mox Pearl
+Plains
+Plains
+Plains
+Plains
+Lightning Bolt
+Shock
+Forest x10
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Carrier Pigeons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Pearl; Carrier Pigeons
+Bot1.Hand = Plains; Plains; Plains; Lightning Bolt; Shock

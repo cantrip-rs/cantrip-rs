@@ -1,0 +1,52 @@
+# Scuttling Butler (4/1, colourless {3}): "if you control two or more multicolored permanents" (CR 603.4, 105.2b). Savannah Lions ({W}) and
+# Grizzly Bears ({1}{G}) are each one colour, so Bot1 controls two coloured permanents and no multicolored one: the intervening "if" is
+# false and the Butler (cast on turn 5) attacks on turn 7 with no double strike: 4 damage, Bot2 from 20 to 16. (Mox Pearl is colourless,
+# CR 105.2c, so it could not be used for this check.)
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Forest
+Grizzly Bears
+Scuttling Butler
+Plains
+Forest
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scuttling Butler.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Attackers]
+Bot1.Attack(Scuttling Butler > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot2.Life = 16

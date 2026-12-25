@@ -1,0 +1,52 @@
+# Ob Nixilis, Unshackled: "that player sacrifices a creature of their choice". Bot2 controls two creatures (Ornithopter and Memnite,
+# both cost nothing), then searches its own library with Evolving Wilds. Bot2 chooses Memnite, so only Memnite is sacrificed and
+# Bot2 loses 10 life. Ornithopter stays, and Ob gets one +1/+1 counter for the Memnite dying.
+
+[Bot1 Deck]
+Gleemox x6
+Ob Nixilis, Unshackled
+Evolving Wilds
+Forest x8
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Evolving Wilds
+Forest x10
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Ob Nixilis, Unshackled.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Evolving Wilds.Play
+Bot2.Battlefield.Evolving Wilds.Activate
+Bot2.Search(Forest)
+Bot2.Choose(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 10
+Bot2.Battlefield = Forest; Ornithopter
+Bot1.Battlefield.Ob Nixilis, Unshackled.Power = 5
+Bot1.Life = 20

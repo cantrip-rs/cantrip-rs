@@ -1,0 +1,48 @@
+# Biblioplex Assistant: up to one target, and Bot1 chooses none: the Lightning Bolt stays in the graveyard. On turn 3, Bot1
+# pays {4} with Black Lotus and Island and chooses no target (Target()), so nothing moves (library 12, graveyard holds Lotus and Bolt).
+
+[Bot1 Deck]
+Mountain
+Island
+Lightning Bolt
+Black Lotus
+Biblioplex Assistant
+Grizzly Bears
+Ornithopter
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Biblioplex Assistant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Ornithopter; Forest
+Bot1.Graveyard.Count = 2
+Bot1.Library.Count = 12
+Bot1.Battlefield.Biblioplex Assistant.Power = 2
+Bot1.Battlefield.Biblioplex Assistant.Toughness = 1
+Bot2.Life = 17
+Bot2.Graveyard.Count = 1

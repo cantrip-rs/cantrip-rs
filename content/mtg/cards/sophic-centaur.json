@@ -1,0 +1,8 @@
+{
+  "name": "Sophic Centaur",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Centaur Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{G}{G}, {T}, Discard a card: You gain 2 life for each card in your hand."
+}

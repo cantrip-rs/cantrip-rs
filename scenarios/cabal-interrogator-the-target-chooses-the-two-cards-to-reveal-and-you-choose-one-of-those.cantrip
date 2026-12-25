@@ -1,0 +1,48 @@
+# Cabal Interrogator: "{X}{B}, {T}: Target player reveals X cards from their hand and you choose one of them. That player
+# discards that card." (CR 107.3a, 608.2d, 701.9a, 701.20a). The cast is refused with white and blue mana only, and so is X = 2
+# with three moxen that are not black; Mox Jet pays for both exactly. Bot2 chooses the two cards it reveals; Bot1 may take only
+# a card that was revealed.
+[Bot1 Deck]
+Cabal Interrogator
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Mox Ruby
+Plains x2
+Mox Jet
+Plains x12
+
+[Bot2 Deck]
+Shock
+Unsummon
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Cabal Interrogator.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Interrogator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cabal Interrogator.Activate(X: 2; Bot2; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Cabal Interrogator.Activate(X: 2; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot2.Choose(Shock; Unsummon)
+? Bot2.Revealed = Shock; Unsummon
+! Bot1.Choose(Memnite)
+Bot1.Choose(Unsummon)
+? Bot2.Graveyard = Unsummon
+? Bot2.Hand.Count = 6

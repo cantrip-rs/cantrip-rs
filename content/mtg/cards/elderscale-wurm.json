@@ -1,0 +1,11 @@
+{
+  "name": "Elderscale Wurm",
+  "manaCost": "{4}{G}{G}{G}",
+  "type": "Creature — Wurm",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample\nWhen this creature enters, if your life total is less than 7, your life total becomes 7.\nAs long as you have 7 or more life, damage that would reduce your life total to less than 7 reduces it to 7 instead.",
+  "keywords": [
+    "Trample"
+  ]
+}

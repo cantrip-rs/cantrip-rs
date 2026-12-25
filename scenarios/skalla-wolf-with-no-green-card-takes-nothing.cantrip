@@ -1,0 +1,41 @@
+# Skalla Wolf: none of the top five is green (Memnite and Mox Ruby are colourless), so nothing is taken and all five go to the bottom.
+
+[Bot1 Deck]
+Skalla Wolf
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island
+Serra Angel
+Island
+Mox Ruby
+Hill Giant
+Memnite
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Skalla Wolf.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Serra Angel; Island; Mox Ruby; Hill Giant; Memnite)
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 8

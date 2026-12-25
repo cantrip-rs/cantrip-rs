@@ -1,0 +1,68 @@
+# Ethereal Valkyrie: "Whenever this creature enters or attacks". Hill Giant is foretold as it enters on turn 1. It attacks
+# on turn 3 over Bot2's Memnite, which can't block a flyer: Bot1 draws again and Grizzly Bears is foretold; Bot2 takes 4. On
+# turn 5 the Bears cost {G}, for "reduced by {2}" takes only the generic mana of {1}{G} (CR 118.7a): {R} can't pay for them,
+# {G} does.
+
+[Bot1 Deck]
+Ethereal Valkyrie
+Black Lotus
+Black Lotus
+Hill Giant
+Grizzly Bears
+Mox Ruby
+Mox Emerald
+Swamp
+Plains
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ethereal Valkyrie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ethereal Valkyrie > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Exile.Count = 2
+! Bot2.Block(Memnite > Ethereal Valkyrie)
+[T3 Bot1.Main2]
+! Bot1.Exile.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Grizzly Bears.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Grizzly Bears.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Exile.Count = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2

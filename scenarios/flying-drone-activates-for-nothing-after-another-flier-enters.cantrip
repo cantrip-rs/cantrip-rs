@@ -1,0 +1,49 @@
+# Flying Drone: on turn 3 both of Bot1's mana sources pay for Coral Merfolk, a creature without flying, and the ability can't be paid for.
+# Wind Drake then enters under Bot1's control, the ability costs {1}{U} less, and only the tap is left to pay.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Flying Drone
+Coral Merfolk
+Black Lotus
+Wind Drake
+Swamp
+Swamp
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flying Drone.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Flying Drone.Activate(Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wind Drake.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Flying Drone.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+
+[Expect]
+Bot1.Graveyard = Shock; Black Lotus
+Bot1.Hand = Swamp; Swamp
+Bot1.Battlefield.Flying Drone.Tapped = true
+Bot1.Battlefield.Flying Drone.Keywords = Flying; Vigilance

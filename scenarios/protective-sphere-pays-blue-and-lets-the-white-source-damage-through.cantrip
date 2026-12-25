@@ -1,0 +1,55 @@
+# Protective Sphere paid with blue: the mana spent on the activation is blue ({1} from the untapped Island), which shares no color with Bot2's white
+# Savannah Lions, so no source is chosen and nothing is prevented. Bot1 pays 1 life to activate, then takes the Lions' 2 damage: 20 - 1 - 2 = 17.
+
+[Bot1 Deck]
+Protective Sphere
+Plains
+Plains
+Plains
+Island x16
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Protective Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Protective Sphere.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 17

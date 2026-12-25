@@ -1,0 +1,79 @@
+# Decimator Beetle: "remove a -1/-1 counter from target creature you control and put a -1/-1 counter on up to one target creature
+# defending player controls." Turn 3: Ornithopter's counter goes and Phyrexian Walker gets one; Bot1's own Beetle is refused as the
+# second target. Turn 5: Ornithopter has no counter to lose and Memnite still gets one and dies. Turn 7: no
+# second target is chosen, and one of the three counters on Exemplar of Strength goes.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Decimator Beetle
+Ornithopter
+Black Lotus
+Exemplar of Strength
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Decimator Beetle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.Decimator Beetle.Counters.MinusOneMinusOne = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Decimator Beetle > Bot2)
+Bot1.Target(Ornithopter)
+! Bot1.Target(Decimator Beetle)
+Bot1.Target(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = (absent)
+? Bot2.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Decimator Beetle > Bot2)
+Bot1.Target(Ornithopter)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exemplar of Strength.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Exemplar of Strength)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Exemplar of Strength.Counters.MinusOneMinusOne = 3
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Decimator Beetle > Bot2)
+Bot1.Target(Exemplar of Strength)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Exemplar of Strength.Counters.MinusOneMinusOne = 2
+Bot2.Life = 8
+Bot2.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Phyrexian Walker.Toughness = 2
+Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Decimator Beetle.Counters.MinusOneMinusOne = (absent)

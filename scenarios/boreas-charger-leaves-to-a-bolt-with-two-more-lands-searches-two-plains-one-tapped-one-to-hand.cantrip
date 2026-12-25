@@ -1,0 +1,54 @@
+# Boreas Charger leaves the battlefield when Lightning Bolt kills it. Bot2 controls two lands (Mountains) and Bot1
+# none: the opponent with more lands is Bot2 and the difference is two, so Bot1 searches for two Plains. One goes onto the
+# battlefield tapped and the other into hand, and the library is shuffled once.
+
+[Bot1 Deck]
+Black Lotus
+Boreas Charger
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boreas Charger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Boreas Charger)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Search(Plains; Plains)
+Bot1.Choose(Plains)
+
+[Expect]
+Bot1.Battlefield = Plains
+Bot1.Battlefield.Count = 1
+Bot1.Hand.Count = 7
+Bot1.Library.Count = 17
+Bot1.Shuffles = 1
+Bot1.Graveyard = Boreas Charger; Black Lotus
+Bot2.Life = 20
+Bot1.Revealed = Plains; Plains

@@ -1,0 +1,48 @@
+# Angel of Destiny stays home and Memnite attacks Bot2 alone (CR 508.1): the end-step trigger's "each player this creature attacked this
+# turn" names nobody, so the game does not end. Bot1 starts at 35 (starting life 20, so 15 above); Memnite's 1 combat damage gains Bot1 1
+# (-> 36, still 15 or more above) through the Angel's own damage trigger, and Bot2 goes 20 -> 19 -> 20 from damage and that gain.
+# The game stays in progress.
+
+[Life]
+Bot1: 35
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Angel of Destiny
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Life = 36
+Bot2.Life = 20

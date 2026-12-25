@@ -1,0 +1,51 @@
+# Shipwreck Singer's "{1}{B}, {T}: Attacking creatures get -1/-1 until end of turn." Turn 1: Bot1 casts four moxes, Heckling Fiends (2/2) and
+# the Singer. Turn 3: Bot1 attacks with Heckling Fiends and pays {1}{B} (a Mox Jet and a Mox Sapphire) for the -1/-1, so the Fiends
+# is a 1/1 and Bot2 (no creatures) takes 1, going 20 to 19. A -2/-1 would leave a 0/1 that deals no damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire x2
+Mox Jet x2
+Heckling Fiends
+Shipwreck Singer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Heckling Fiends.Cast
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Shipwreck Singer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Heckling Fiends > Bot2)
+Bot1.Battlefield.Shipwreck Singer.Activate(Ability: {1}{B})
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Heckling Fiends.Toughness = 1

@@ -1,0 +1,36 @@
+# Organ Grinder: "{T}, Exile three cards from your graveyard: Target player loses 3 life." The target may be Bot1 itself. Turn 1 Bot1 sacrifices three
+# Black Lotuses for mana (they go to the graveyard) and casts Organ Grinder with the black mana. On turn 3 it taps, exiles the three Lotuses and
+# targets Bot1: Bot1 loses 3 (20 to 17). Bot2 stays at 20. Exile.Count = 3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Organ Grinder
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Organ Grinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Organ Grinder.Activate(Bot1)
+Bot1.Choose(Black Lotus; Black Lotus; Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Bot2.Life = 20
+? Exile.Count = 3
+? Bot1.Graveyard.Count = 0

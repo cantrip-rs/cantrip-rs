@@ -1,0 +1,45 @@
+# Sentinel of the Eternal Watch (4/6 vigilance) is cast on turn 5 from Black Lotus and three Plains. On turn 7 it attacks Bot2 and does not
+# tap, because vigilance (CR 702.20b). Bot2's Memnite was tapped by the Sentinel's combat trigger on turn 6, so nothing blocks: Bot2 goes
+# 20 -> 16.
+
+[Bot1 Deck]
+Black Lotus
+Sentinel of the Eternal Watch
+Plains x6
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Sentinel of the Eternal Watch.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Attack(Sentinel of the Eternal Watch > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sentinel of the Eternal Watch.Tapped = false
+Bot2.Life = 16

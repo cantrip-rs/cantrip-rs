@@ -1,0 +1,57 @@
+# Spikeshot Elder, a 1/1, pays {1}{R}{R} (CR 602.2) to deal 1 damage to Bot2. On Bot2's turn Bot1 has three untapped Sapphires and no red source (both Rubies are tapped), so the activation is refused for want of red; on Bot1's turn two Rubies and a Sapphire pay exactly, leaving the pool empty.
+[Bot1 Deck]
+Spikeshot Elder
+Mox Ruby x2
+Mox Sapphire x3
+Mountain x20
+
+[Bot2 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Spikeshot Elder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Spikeshot Elder.Activate(Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Spikeshot Elder.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Spikeshot Elder.Power = 1
+Bot1.Battlefield.Spikeshot Elder.Toughness = 1
+Bot1.Battlefield.Spikeshot Elder.Damage = 0

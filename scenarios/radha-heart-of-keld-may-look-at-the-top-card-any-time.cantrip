@@ -1,0 +1,46 @@
+# Radha, Heart of Keld: "You may look at the top card of your library any time." On turn 5 Bot1 has drawn nine cards, so the tenth, an
+# Island, is on top; as Radha resolves Bot1 may look at it.
+
+[Bot1 Deck]
+Forest
+Mountain
+Forest
+Mountain
+Radha, Heart of Keld
+Forest
+Mountain
+Forest
+Mountain
+Island
+Mountain
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Radha, Heart of Keld.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Island
+? Bot1.MayLookAtLibraryTop = true

@@ -1,0 +1,53 @@
+# Cunning Survivor's trigger also fires on a plain discard (CR 701.9a): Bot1 holds eight cards at the cleanup step of turn 9, and
+# discards an Island to hand size (CR 514.1). The discard is a discard by Cunning Survivor's controller, so one trigger goes on the
+# stack (CR 603.2). Bot1 casts Cunning Survivor on turn 1 with Mox Sapphire and an Island, and keeps the other cards in hand.
+
+[Bot1 Deck]
+Cunning Survivor
+Mox Sapphire
+Island
+Island
+Full Throttle
+Full Throttle
+Full Throttle
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cunning Survivor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Discard(Island)
+? Step = Cleanup
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Hand.Count = 7

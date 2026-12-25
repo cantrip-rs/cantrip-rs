@@ -1,0 +1,46 @@
+# Chulane's {3} is refused with two Moxen. With a third, Bot2's Memnite is refused as the target and Bot1's Memnite returns to
+# Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Chulane, Teller of Tales
+Memnite
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chulane, Teller of Tales.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Chulane, Teller of Tales.Activate(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Chulane, Teller of Tales.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Chulane, Teller of Tales.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Battlefield.Chulane, Teller of Tales.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Ruby; Chulane, Teller of Tales
+Bot1.Hand.Memnite.Power = 1
+Bot2.Battlefield = Island; Memnite

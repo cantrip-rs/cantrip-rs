@@ -1,0 +1,55 @@
+# Merfolk Pupil, "{1}{U}, Exile this card from your graveyard: Draw a card, then discard a card." Turn 1 Bot1 casts the Pupil with Mox
+# Sapphire and an Island; its trigger draws and discards Giant Growth. On turn 3 Shock (Mountain) kills the 1/1 Pupil (CR 704.5g). From the
+# graveyard it pays {1}{U} with Mox Sapphire and an Island and is exiled as the cost (CR 602.2, 118.8). Draw an Island, then discard
+# Lightning Bolt (CR 121.1, 701.9a). Bot1 keeps Forest and two Islands.
+
+[Bot1 Deck]
+Merfolk Pupil
+Island
+Mox Sapphire
+Island
+Shock
+Forest
+Mountain
+Giant Growth
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk Pupil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Giant Growth)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Merfolk Pupil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Merfolk Pupil.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Bot1.Battlefield = Island; Mountain; Mox Sapphire
+Bot1.Graveyard.Count = 3
+Bot1.Hand = Forest; Island; Island
+Bot1.Life = 20

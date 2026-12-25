@@ -1,0 +1,6 @@
+{
+  "name": "Oketra's Monument",
+  "manaCost": "{3}",
+  "type": "Legendary Artifact",
+  "oracleText": "White creature spells you cast cost {1} less to cast.\nWhenever you cast a creature spell, create a 1/1 white Warrior creature token with vigilance."
+}

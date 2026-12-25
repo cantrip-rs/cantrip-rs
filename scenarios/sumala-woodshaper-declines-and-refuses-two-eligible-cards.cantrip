@@ -1,0 +1,40 @@
+# Sumala Woodshaper: of the top four, Memnite, Savannah Lions and Pacifism are eligible and Forest is not. Taking two is refused,
+# since it takes one at most. Bot1 can decline: all four go to the bottom and the card left on top is Mountain.
+
+[Bot1 Deck]
+Sumala Woodshaper
+Black Lotus
+Mox Pearl
+Island
+Island
+Island
+Island
+Memnite
+Savannah Lions
+Pacifism
+Forest
+Mountain
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Sumala Woodshaper.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange(Memnite; Savannah Lions | Pacifism; Forest)
+Bot1.Arrange( | Memnite; Savannah Lions; Pacifism; Forest)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 7
+Bot1.Library.Top = Mountain

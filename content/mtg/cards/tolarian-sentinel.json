@@ -1,0 +1,11 @@
+{
+  "name": "Tolarian Sentinel",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Spellshaper",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\n{U}, {T}, Discard a card: Return target permanent you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

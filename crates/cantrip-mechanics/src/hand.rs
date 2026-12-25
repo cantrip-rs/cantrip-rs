@@ -93,6 +93,28 @@ pub fn exile_chosen_nonland_from_revealed_hand(g: &mut dyn Game, item: &StackIte
     exile_chosen_from_revealed_hand_of_kind(g, item, player, "nonland", |q, c| !q.chars(c).is(CardType::Land))
 }
 
+/// "Target opponent reveals their hand. You choose a nonland card from that player's graveyard or hand and exile it. You may cast
+/// that card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell" (CR
+/// 701.20a, 701.13a, 609.4b): the item's controller chooses one nonland card among the revealed hand and the graveyard, if there is
+/// one, and may cast the card it becomes in exile (CR 400.7) for its own costs and timing. Mana of any color pays colored costs only,
+/// so {C} still needs colorless mana (CR 107.4c). An exile replaced to another zone gives no permission. Covetous Urge and Psychic
+/// Intrusion print it.
+pub fn exile_nonland_from_revealed_hand_or_graveyard_may_cast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(opponent) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let hand = g.state().zone(Zone::hand(opponent)).to_vec();
+    if !hand.is_empty() {
+        g.reveal(opponent, &hand);
+    }
+    g.end_sentence();
+    let shown: Vec<ObjectId> = hand.into_iter().chain(g.state().graveyard_cards(opponent)).collect();
+    let rule = Selection::of(crate::select::as_many_as_can(1), &[crate::select::NONLAND]).called("nonland");
+    let chosen = crate::choose::select(g, item.controller, item.object, Purpose::Exile, shown, rule)?;
+    for card in g.exile_all(&chosen) {
+        g.allow_play(card, item.controller, PlayGrant { any_color: true, ..PlayGrant::CAST });
+    }
+    Ok(())
+}
+
 /// "[Target opponent] reveals their hand. You choose a nonland card from it. That player discards that card." (CR 701.9a): the
 /// hand is revealed, and when no nonland card is there to take there is no choice to make, so none is asked (CR 608.2d), as for any
 /// `choose_from_revealed_hand`. Grief, Humiliate and
@@ -142,6 +164,34 @@ pub fn target_opponent_discards_chosen_nonland_permanent(g: &mut dyn Game, item:
     Ok(())
 }
 
+/// "[Player] reveals `count` cards from their hand and you choose one of them. That player discards that card." (CR 608.2d, 701.9a,
+/// 701.20a): the player whose hand it is chooses which cards to reveal, the whole hand when it holds no more than `count`; then the
+/// ability's controller chooses one of the cards revealed, and it is discarded, still revealed. A `count` of zero or an empty hand
+/// reveals nothing, and nothing is asked. Cabal Interrogator (X cards), Klaw, Sonic Subjugator and Acquisitions Expert print it.
+pub fn reveals_some_you_choose_one_to_discard(g: &mut dyn Game, item: &StackItem, player: PlayerId, count: u32) -> Result<(), Suspend> {
+    let hand = g.state().zone(Zone::hand(player)).to_vec();
+    if hand.is_empty() || count == 0 {
+        return Ok(());
+    }
+    let rule = crate::select::cards(crate::select::as_many_as_can(count));
+    let revealed = choose::select(g, player, item.object, Purpose::Reveal, hand, rule)?;
+    g.reveal(player, &revealed);
+    let chosen = choose::select(g, item.controller, item.object, Purpose::TakeFromHand, revealed, crate::select::CARD)?;
+    g.discard_revealed(&chosen);
+    Ok(())
+}
+
+/// "Look at [player]'s hand and choose [cards] from it. That player discards [those cards]." (CR 608.2d, 701.9a, 701.20e): only the
+/// ability's controller sees the hand, `rule` says how many cards they choose, and those are discarded together. Thrull Surgeon (a
+/// card), Mind Warp (X cards) and Discordant Dirge (up to X cards) print it.
+pub fn look_at_hand_and_discard_chosen(g: &mut dyn Game, item: &StackItem, player: PlayerId, rule: Selection) -> Result<(), Suspend> {
+    let hand = g.state().zone(Zone::hand(player)).to_vec();
+    g.look_at(item.controller, &hand);
+    let chosen = choose::select(g, item.controller, item.object, Purpose::TakeFromHand, hand, rule)?;
+    g.discard_together(&chosen);
+    Ok(())
+}
+
 /// "Look at target player's hand": Glasses of Urza and Gitaxian Probe.
 /// The ability's controller alone sees the target's current hand.
 pub fn look_at_target_players_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -162,6 +212,20 @@ pub fn look_and_may_choose(
 ) -> Result<Option<ObjectId>, Suspend> {
     let hand = g.state().zone(Zone::hand(player)).to_vec();
     Ok(choose::select(g, item.controller, item.object, purpose, hand, rule)?.first().copied())
+}
+
+/// "[Player] reveals their hand. You may choose a [kind of] card from it. If you do, that player discards that card." (CR 701.20a,
+/// 608.2d, 701.9a), and whether a card was chosen, for the "if you don't" that follows. The choice is made in view of the whole
+/// hand, so it is asked even when `rule` allows none of its cards; an empty hand asks nothing. Binding Negotiation, Reckoner
+/// Shakedown and Traumatic Revelation print it.
+pub fn reveal_and_may_choose_discard(g: &mut dyn Game, item: &StackItem, player: PlayerId, rule: Selection) -> Result<bool, Suspend> {
+    let hand = g.state().zone(Zone::hand(player)).to_vec();
+    if !hand.is_empty() {
+        g.reveal(player, &hand);
+    }
+    let Some(card) = look_and_may_choose(g, item, player, Purpose::TakeFromHand, rule)? else { return Ok(false) };
+    g.discard_revealed(&[card]);
+    Ok(true)
 }
 
 /// "Exile [that card]. For as long as that card remains exiled, its owner may play it. A spell cast this way costs {2} more to
@@ -416,6 +480,18 @@ pub fn discarded_chars(q: &dyn Query, card: ObjectId) -> Option<Chars> {
     discard_of(q, card).and_then(|e| discarded_card(q, e)).and_then(|(_, chars)| chars)
 }
 
+/// "The discarded card" of an activated ability whose cost discards one (CR 602.2b, 608.2h): the cards discarded for `part` of what this
+/// activation cost, each the object its discard put where it went, with what it is there (`discarded_chars`). A card whose
+/// characteristics are undefined is left out, as it is no card of any type or mana value (CR 701.9c). Lands' Edge (a land card), Moria
+/// Scavenger (a creature card) and Hisoka, Minamo Sensei (its mana value) print it.
+pub fn cards_discarded_to_pay(q: &dyn Query, item: &StackItem, part: CostPart) -> Vec<(ObjectId, Chars)> {
+    q.history()
+        .ability_cost_objects(item.serial, part)
+        .filter_map(|paid| q.obj(paid).became)
+        .filter_map(|card| discarded_chars(q, card).map(|chars| (card, chars)))
+        .collect()
+}
+
 /// "[You may] exile a [kind of] card from your hand" as an ability resolves, the card exiled with the ability's source so the
 /// abilities linked to this one find it (CR 607.2a, `exiled_with`): `rule` says the kind and how many - up to one for "you may",
 /// exactly one for "exile a card". The choice is over the whole hand, asked whenever it holds a card, so being asked tells the
@@ -446,7 +522,7 @@ pub fn discarded_nonland_card(q: &dyn Query, card: ObjectId) -> bool {
 /// "Reveal any number of [`color`] cards in your hand" (CR 701.20a), and how many were revealed: none, some or all, chosen as the
 /// spell resolves (CR 608.2d). The color is read through the words of the spell's text (CR 612.2). The choice is over the whole
 /// hand, so being asked tells the other players nothing of what is in it (CR 400.2). Scent of Ivy and Scent of Nightshade print
-/// it, as do Scent of Brine, Scent of Cinder and Scent of Jasmine.
+/// it, as do Jasmine Seer, Scent of Brine, Scent of Cinder and Scent of Jasmine.
 pub fn reveal_any_number_of_color(g: &mut dyn Game, item: &StackItem, color: Color) -> Result<i32, Suspend> {
     let color = g.words(item.object).color(color);
     let called = match color {
@@ -461,4 +537,16 @@ pub fn reveal_any_number_of_color(g: &mut dyn Game, item: &StackItem, color: Col
     let revealed = choose::select(g, item.controller, item.object, Purpose::Reveal, hand, rule)?;
     g.reveal(item.controller, &revealed);
     Ok(revealed.len() as i32)
+}
+
+/// "Reveal any number of [`color`] cards in your hand. Target creature gets +X/+X until end of turn, where X is the number of cards
+/// revealed this way" (`each` 1) or "-X/-X" (`each` -1) (CR 608.2c, 611.2a): `reveal_any_number_of_color`, then the pump; with the
+/// target illegal nothing is revealed (CR 608.2b). Ivy Seer and Scent of Ivy print the first, Nightshade Seer and Scent of
+/// Nightshade the second.
+pub fn reveal_any_number_of_color_and_target_creature_gets(g: &mut dyn Game, item: &StackItem, color: Color, each: i32) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let x = reveal_any_number_of_color(g, item, color)? * each;
+    g.end_sentence();
+    crate::pump(g, item.object, creature, x, x);
+    Ok(())
 }

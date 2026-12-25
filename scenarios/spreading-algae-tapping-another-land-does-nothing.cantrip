@@ -1,0 +1,40 @@
+# Spreading Algae: "Enchant Swamp" (CR 303.4a) and "When enchanted land becomes tapped, destroy it" (CR 603.2, 701.8a).
+# On turn 5 Bot1 taps its Forest, which is not enchanted: no trigger goes on the stack. Tapping the enchanted Swamp then destroys
+# it, and the Aura's return trigger puts Spreading Algae back in Bot1's hand (7 cards: 6 after the turn-5 draw, plus the Aura).
+
+[Bot1 Deck]
+Spreading Algae
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Spreading Algae.Cast(Bot1.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+? Stack.Count = 0
+Bot1.Battlefield.Swamp.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Swamp = (absent)
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Graveyard.Count = 1
+? Bot1.Hand.Count = 7
+
+[Expect]
+Bot1.Graveyard = Swamp

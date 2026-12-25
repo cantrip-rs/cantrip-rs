@@ -1,0 +1,69 @@
+# Soul of New Phyrexia: "{5}: Permanents you control gain indestructible until end of turn." Refused on turn 11, when all six
+# Plains paid for the Soul; on turn 13 the Soul and Ornithopter#1 are indestructible, and Ornithopter#2, cast after the ability
+# resolved, is not. On turn 15 neither is.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Soul of New Phyrexia
+Ornithopter
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Hand.Soul of New Phyrexia.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Soul of New Phyrexia.Activate(Mana: short)
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Soul of New Phyrexia.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soul of New Phyrexia.Keywords = Indestructible; Trample
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Indestructible
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#1.Keywords = Flying; Indestructible
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+[T15 Bot1.Main1]
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Soul of New Phyrexia.Keywords = Trample
+Bot1.Battlefield.Ornithopter#1.Keywords = Flying
+Bot1.Battlefield.Ornithopter#2.Keywords = Flying

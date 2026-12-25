@@ -1,0 +1,48 @@
+# Contagion's two -2/-1 counters are shared one each between Bot1's Aegis Turtle and Bot2's Ornithopter (CR 601.2d, 122.1). Paid
+# for in mana: Black Lotus (three black) and two Mox Jets (two more) make exactly {3}{B}{B}, so the pool is empty afterwards. No
+# black card is in hand, so the alternative cost is not offered and no life is paid.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Aegis Turtle
+Island
+Island
+Contagion
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Contagion.Cast
+Bot1.Divide(Aegis Turtle: 1; Ornithopter: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Aegis Turtle.Power = -2
+Bot1.Battlefield.Aegis Turtle.Toughness = 4
+Bot2.Battlefield.Ornithopter.Power = -2
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot1.Life = 20
+Bot1.Graveyard = Contagion; Black Lotus

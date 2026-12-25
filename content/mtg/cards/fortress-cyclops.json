@@ -1,0 +1,8 @@
+{
+  "name": "Fortress Cyclops",
+  "manaCost": "{3}{R}{W}",
+  "type": "Creature — Cyclops Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, it gets +3/+0 until end of turn.\nWhenever this creature blocks, it gets +0/+3 until end of turn."
+}

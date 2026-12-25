@@ -1,0 +1,39 @@
+# Wurm's Tooth ({2}): "Whenever a player casts a green spell, you may gain 1 life." Bot2 casts Llanowar Elves ({G}) on turn 2 with a Forest.
+# The trigger goes on the stack above the Elves; Bot1 accepts the "may" and gains 1 (20 -> 21). Bot2, the caster, stays at 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Wurm's Tooth
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wurm's Tooth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

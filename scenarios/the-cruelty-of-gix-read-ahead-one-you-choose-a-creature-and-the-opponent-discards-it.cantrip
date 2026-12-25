@@ -1,0 +1,59 @@
+# The Cruelty of Gix read ahead choosing chapter I: Bot1 casts it for five mana, and Bot2's hand is revealed. Bot1 chooses Border
+# Guard, the only creature card in it, and Bot2 discards it (CR 701.9a); Shock, no creature
+# or planeswalker card, can't be chosen and stays in hand.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+The Cruelty of Gix
+Island x10
+
+[Bot2 Deck]
+Mountain
+Shock
+Border Guard
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Cruelty of Gix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Shock)
+Bot1.Choose(Border Guard)
+
+[Expect]
+Bot2.Graveyard = Border Guard
+Bot2.Hand.Count = 6
+Bot1.Life = 20

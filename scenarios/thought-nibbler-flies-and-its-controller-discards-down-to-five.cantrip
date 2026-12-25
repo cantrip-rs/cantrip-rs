@@ -1,0 +1,37 @@
+# Thought Nibbler: "Your maximum hand size is reduced by two" (CR 402.2): seven less two, so Bot1 discards down to 5 in its own
+# cleanup step (CR 514.1) of turn 3, and Bot2, who holds seven cards, discards none. "Flying" (CR 702.9b): Bot2's untapped
+# Memnite cannot block it, and it deals 1. {U} is paid exactly.
+
+[Bot1 Deck]
+Island
+Thought Nibbler
+Island x5
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Nibbler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thought Nibbler > Bot2)
+! Bot2.Block(Memnite > Thought Nibbler)
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 1

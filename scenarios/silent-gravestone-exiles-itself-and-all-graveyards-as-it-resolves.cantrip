@@ -1,0 +1,55 @@
+# Silent Gravestone: "{4}, {T}: Exile this artifact and all cards from all graveyards. Draw a card." (CR 602.2a, 608.2c) {3} is too
+# little. Exiling the Gravestone is no cost: it stays, tapped, until the ability resolves, and is exiled with the cards of both
+# graveyards; Bot1 draws.
+
+[Bot1 Deck]
+Silent Gravestone
+Black Lotus
+Sol Ring
+Forest
+Mox Pearl
+Plains
+Memnite
+Swamp
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Silent Gravestone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Silent Gravestone.Activate(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Silent Gravestone.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Silent Gravestone.Tapped = True
+? Bot1.Graveyard = Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Black Lotus; Grizzly Bears; Silent Gravestone
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Silent Gravestone = (absent)
+Bot1.Hand = Memnite; Plains; Storm Crow; Swamp

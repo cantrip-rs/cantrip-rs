@@ -1,0 +1,11 @@
+{
+  "name": "Neurok Invisimancer",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature can't be blocked.\nWhen this creature enters, target creature can't be blocked this turn.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}

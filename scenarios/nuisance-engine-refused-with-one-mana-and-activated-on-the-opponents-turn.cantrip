@@ -1,0 +1,42 @@
+# Nuisance Engine: an activated ability with no sorcery-speed limit (CR 602.5). On turn 1 Bot1 casts the Engine with three Moxen, leaving
+# one Mox: the {2} cost is refused with one mana (the pool and the untapped sources hold only one). On turn 4 (Bot2's turn) Bot1 pays {2}
+# from two untapped Moxen: the Pest token comes at instant speed, and the Engine is tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Nuisance Engine
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nuisance Engine.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Nuisance Engine.Activate(Mana: short)
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nuisance Engine.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Nuisance Engine.Tapped = true
+Bot1.Battlefield.Pest Token.Power = 0
+Bot1.Battlefield.Pest Token.Toughness = 1
+Bot1.Battlefield.Pest Token.Types = Artifact; Creature
+Bot1.Battlefield.Pest Token.Colors = (absent)
+Bot1.Battlefield.Pest Token.Subtypes = Pest
+Bot1.Battlefield.Count = 6

@@ -1,0 +1,27 @@
+# Thundersong Trumpeter has no haste, so its {T} ability is refused on the turn it enters: the Trumpeter is still untapped and one Mox Ruby's
+# {R} is left in the pool.
+
+[Bot1 Deck]
+Mox Ruby x2
+Mox Pearl
+Thundersong Trumpeter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thundersong Trumpeter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Thundersong Trumpeter.Activate(Ability: {T}; Bot1.Battlefield.Thundersong Trumpeter; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Thundersong Trumpeter.Tapped = false

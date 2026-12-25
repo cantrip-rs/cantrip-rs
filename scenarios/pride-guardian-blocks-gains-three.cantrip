@@ -1,0 +1,34 @@
+# Pride Guardian (0/3 defender) blocks Bot2's Memnite, so Bot1 gains 3 life (20 -> 23). The block trigger does not depend on damage: Bot1 takes no damage from the blocked Memnite, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Plains
+Pride Guardian
+Plains x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pride Guardian.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Pride Guardian > Memnite)
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20

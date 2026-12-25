@@ -1,0 +1,8 @@
+{
+  "name": "Stone Haven Pilgrim",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, if you control an artifact or enchantment, this creature gets +1/+1 and gains lifelink until end of turn."
+}

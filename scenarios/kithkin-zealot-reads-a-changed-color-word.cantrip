@@ -1,0 +1,62 @@
+# Kithkin Zealot names two colors, and Sleight of Mind changes a color word in its text (CR 612.2). Bot1 changes "black" to
+# "green" in the creature spell, and the permanent keeps that text (CR 400.7a): Bot2's green Llanowar Elves and red Raging
+# Goblin are counted and its black Asphodel Wanderers are not. Bot1 gains 2 (20 -> 22); the words as printed would count 4
+# creatures: the Goblin and the three Wanderers.
+
+[Variant]
+Bot2: hand 8
+
+[Bot1 Deck]
+Kithkin Zealot
+Sleight of Mind
+Mox Pearl
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Llanowar Elves
+Raging Goblin
+Asphodel Wanderer
+Asphodel Wanderer
+Asphodel Wanderer
+Mox Emerald
+Mox Ruby
+Black Lotus
+Swamp x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Asphodel Wanderer.Cast
+Bot2.Hand.Asphodel Wanderer.Cast
+Bot2.Hand.Asphodel Wanderer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kithkin Zealot.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Kithkin Zealot)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Count = 7
+Bot1.Life = 22

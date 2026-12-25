@@ -1,0 +1,6 @@
+{
+  "name": "Wurm's Tooth",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever a player casts a green spell, you may gain 1 life."
+}

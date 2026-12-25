@@ -1,0 +1,45 @@
+# Klaw, Master of Sound, "Whenever you play a card from exile": Isochron Scepter's copy of Lightning Helix is cast from exile, but it is
+# no card (CR 108.2, 707.12), so nothing triggers and Klaw keeps deathtouch alone.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Isochron Scepter
+Lightning Helix
+Black Lotus
+Klaw, Master of Sound
+Mox Emerald
+Mox Pearl
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Choose(Lightning Helix)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Klaw, Master of Sound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Lightning Helix)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Klaw, Master of Sound.Keywords = Deathtouch
+[Expect]
+Turn = 3

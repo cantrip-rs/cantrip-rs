@@ -1,0 +1,8 @@
+{
+  "name": "Vedalken Mastermind",
+  "manaCost": "{U}{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{U}, {T}: Return target permanent you control to its owner's hand."
+}

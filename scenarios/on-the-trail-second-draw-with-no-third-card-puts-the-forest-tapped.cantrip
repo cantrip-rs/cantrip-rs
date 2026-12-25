@@ -1,0 +1,51 @@
+# On the Trail: "Whenever you draw your second card each turn, you may put a land card from your hand onto the battlefield tapped" (CR 121.2,
+# 603.2). On Bot1's turn 3 the draw step is its first card, and Think Twice (draws one card) cast in its main phase is its second and last
+# card of the turn: the trigger asks and Bot1 chooses the Forest, which enters tapped. No third card is drawn, so a third-card trigger asks nothing.
+
+[Bot1 Deck]
+On the Trail
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Think Twice
+Forest
+Giant Growth x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.On the Trail.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Think Twice.Cast
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = On the Trail; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Forest
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Hand.Count = 2

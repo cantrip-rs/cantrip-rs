@@ -1,0 +1,35 @@
+# Overgrown Pest: none of the top five is a land or double-faced, so nothing is taken and the library keeps its eight cards.
+
+[Bot1 Deck]
+Overgrown Pest
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Serra Angel
+Memnite
+Lightning Bolt
+Hill Giant
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Overgrown Pest.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 8

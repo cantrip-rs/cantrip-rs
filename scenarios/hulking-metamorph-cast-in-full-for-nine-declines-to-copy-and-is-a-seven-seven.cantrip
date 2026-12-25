@@ -1,0 +1,53 @@
+# Hulking Metamorph cast in full for {9} is 7/7. Black Lotus UUU, Mox Jet, Sapphire, Ruby, Emerald and Mana Crypt CC give exactly nine.
+# Declining the copy leaves it as its own 7/7.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mana Crypt
+Black Lotus
+Hulking Metamorph
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Hulking Metamorph.Cast
+? Stack.Hulking Metamorph.ManaValue = 9
+? Stack.Hulking Metamorph.Prototyped = (absent)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Hulking Metamorph.Power = 7
+Bot1.Battlefield.Hulking Metamorph.Toughness = 7
+Bot1.Battlefield.Hulking Metamorph.Colors = (absent)

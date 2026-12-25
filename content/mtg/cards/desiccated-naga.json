@@ -1,0 +1,8 @@
+{
+  "name": "Desiccated Naga",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Snake",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{3}{B}: Target opponent loses 2 life and you gain 2 life. Activate only if you control a Liliana planeswalker."
+}

@@ -1,0 +1,64 @@
+# {U}{U}: This creature phases out. Rainbow Efreet ({3}{U}) is cast on turn 9 with four of the five Islands, which leaves one Island
+# untapped. One blue mana is short of {U}{U} (CR 602.2b, 107.4), so the ability is refused (Mana: short). A {U} cost would be payable
+# and the Efreet would phase out. It stays phased in.
+
+[Bot1 Deck]
+Rainbow Efreet
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Rainbow Efreet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Island; Island; Island; Island; Island; Rainbow Efreet
+! Bot1.Battlefield.Rainbow Efreet.Activate(Mana: short)
+? Bot1.PhasedOut.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+? Bot1.PhasedOut.Count = 0
+
+[Expect]
+Turn = 10
+ActivePlayer = Bot2
+Bot1.PhasedOut.Count = 0

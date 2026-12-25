@@ -1,0 +1,30 @@
+# "A player" is any player: Bot2 sacrifices its own Black Lotus for mana, and Carmen, controlled by Bot1, gets a +1/+1
+# counter and Bot1 gains 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Carmen, Cruel Skymarcher
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Carmen, Cruel Skymarcher.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Carmen, Cruel Skymarcher.Power = 3
+Bot1.Battlefield.Carmen, Cruel Skymarcher.Toughness = 3
+Bot1.Life = 21
+Bot2.Life = 20

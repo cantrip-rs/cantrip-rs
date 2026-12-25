@@ -1,0 +1,8 @@
+{
+  "name": "Erithizon",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, put a +1/+1 counter on target creature of defending player's choice."
+}

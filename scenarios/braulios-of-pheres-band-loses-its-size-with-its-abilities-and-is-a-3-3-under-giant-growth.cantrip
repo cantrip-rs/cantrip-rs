@@ -1,0 +1,58 @@
+# Braulios of Pheres Band, a */* from its lands (CR 604.3). With its characteristic-defining ability gone (Enchanted River's Grasp,
+# "Enchanted creature loses all abilities"), its power and toughness are each 0, and effects that modify them still apply on top
+# (CR 613.4c). On turn 3 Bot1 has Plains and Forest (Braulios is 2/2), Giant Growth makes it 5/5, then the Grasp takes its
+# abilities away: 0/0 plus +3/+3 is a 3/3, which lives. Its power and toughness are both checked, so a 0 in either slot is caught.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Plains
+Braulios of Pheres Band
+Giant Growth
+Enchanted River's Grasp
+Forest
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Braulios of Pheres Band.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Braulios of Pheres Band)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Braulios of Pheres Band.Power = 5
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Enchanted River's Grasp.Cast(Braulios of Pheres Band)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Braulios of Pheres Band.Power = 3
+Bot1.Battlefield.Braulios of Pheres Band.Toughness = 3

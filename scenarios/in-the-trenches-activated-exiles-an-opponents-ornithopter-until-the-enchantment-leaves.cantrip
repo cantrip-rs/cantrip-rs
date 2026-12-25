@@ -1,0 +1,66 @@
+# In the Trenches: "{5}{W}: Exile target nonland permanent you don't control until this enchantment leaves the battlefield. Activate only as a
+# sorcery and only once." Turn 1 Bot1 casts the enchantment with Plains, Mox Pearl and Mox Sapphire. On turn 3 Bot1 has six mana (two Plains and
+# four Moxen) and is refused its own Mox, its own Plains and Bot2's Island, then exiles Bot2's Ornithopter. On turn 5 Disenchant destroys the
+# enchantment and the Ornithopter returns to Bot2.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+In the Trenches
+Disenchant
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.In the Trenches.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.In the Trenches.Activate(Bot1.Battlefield.Mox Ruby)
+! Bot1.Battlefield.In the Trenches.Activate(Bot1.Battlefield.Plains#1)
+! Bot1.Battlefield.In the Trenches.Activate(Bot2.Battlefield.Island)
+Bot1.Battlefield.In the Trenches.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Disenchant.Cast(In the Trenches)
+
+[Expect]
+Turn = 5
+Exile.Count = 0
+Stack.Count = 0
+Bot1.Graveyard = Disenchant; In the Trenches
+Bot2.Battlefield = Island; Ornithopter

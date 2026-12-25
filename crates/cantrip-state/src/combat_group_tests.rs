@@ -105,8 +105,8 @@ fn combat_group_blocks_count_distinct_creatures_and_match_every_completion() {
                     groups: groups(flags),
                     required: IDS
                         .iter()
-                        .map(|&b| RequiredBlock { blocker: Some(b), attacker: None })
-                        .chain([RequiredBlock { blocker: Some(IDS[0]), attacker: Some(attackers[1]) }])
+                        .map(|&b| RequiredBlock { blocker: Some(b), attacker: None, exactly_one: false })
+                        .chain([RequiredBlock { blocker: Some(IDS[0]), attacker: Some(attackers[1]), exactly_one: false }])
                         .collect(),
                     capacities: if multi { vec![(IDS[0], 2)] } else { vec![] },
                     limits: vec![(attackers[0], 2, 3)],

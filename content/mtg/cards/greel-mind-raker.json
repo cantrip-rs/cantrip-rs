@@ -1,0 +1,8 @@
+{
+  "name": "Greel, Mind Raker",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — Horror Spellshaper",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{X}{B}, {T}, Discard two cards: Target player discards X cards at random."
+}

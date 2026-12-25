@@ -1,0 +1,6 @@
+{
+  "name": "Phyrexian Vault",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}, Sacrifice a creature: Draw a card."
+}

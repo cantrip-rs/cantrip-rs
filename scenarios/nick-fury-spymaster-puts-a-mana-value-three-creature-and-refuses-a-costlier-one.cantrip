@@ -1,0 +1,49 @@
+# Nick Fury, Spymaster attacks alone on turn 3: the draw is Lightning Bolt (the turn-3 draw step) and an Island (the attack trigger), and the put refuses Alania's Pathmaker (mana value 4, a
+# creature card) and takes Agent of Horizons (mana value 3, 3/2, the limit "or less"). Nick 4 + Agent 3: Bot2 20 - 7 = 13.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains
+Nick Fury, Spymaster
+Agent of Horizons
+Alania's Pathmaker
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Nick Fury, Spymaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nick Fury, Spymaster > Bot2)
+! Bot1.Choose(Alania's Pathmaker)
+Bot1.Choose(Agent of Horizons)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Agent of Horizons.Tapped = true
+Bot1.Hand = Alania's Pathmaker; Lightning Bolt; Island

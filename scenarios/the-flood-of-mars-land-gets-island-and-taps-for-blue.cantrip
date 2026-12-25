@@ -1,0 +1,63 @@
+# The Flood of Mars attacks on turn 3 and its trigger targets Bot1's own Mountain (a land, CR 115.1). The flood counter is put on
+# it, and it becomes an Island in addition to its other types (CR 305.7): it is still a Mountain, and now taps for blue as well
+# as red. It is not a creature, so it does not become a copy. Bot2's Forest is a legal target too; Bot2's Forest stays a Forest.
+# The Flood itself and a Mox are refused as targets ("another", and not a creature or land).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Ruby
+The Flood of Mars
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Island x5
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Flood of Mars.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Flood of Mars > Bot2)
+! Bot1.Target(Mox Jet)
+! Bot1.Target(Bot1.Battlefield.The Flood of Mars)
+Bot1.Target(Bot1.Battlefield.Mountain)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain.Subtypes = Island; Mountain
+Bot1.Battlefield.Mountain.Activate(Ability: {U})
+? Bot1.Mana = {U}
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mountain.Types = Land
+Bot1.Battlefield.Mountain.Subtypes = Island; Mountain
+Bot1.Battlefield.Mountain.Counters.Flood = 1
+Bot1.Battlefield.The Flood of Mars.Power = 3
+Bot2.Battlefield.Forest.Subtypes = Forest
+Bot2.Battlefield.Forest.Counters.Flood = (absent)
+Bot2.Life = 17

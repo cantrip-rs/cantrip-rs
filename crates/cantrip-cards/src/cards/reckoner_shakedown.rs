@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, select, targets};
+use cantrip_mechanics::{hand, select, targets};
 use cantrip_oracle as oracle;
 
 /// Target opponent reveals their hand. You may choose a nonland card from it; if you do, that player discards it. If you
@@ -7,14 +7,7 @@ use cantrip_oracle as oracle;
 /// control, chosen as the spell resolves (CR 608.2d): a lone one is taken without asking.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(opponent) = item.target(0).player() else { return Ok(()) };
-    let hand = g.state().zone(Zone::hand(opponent)).to_vec();
-    let mut chosen: Vec<ObjectId> = Vec::new();
-    if !hand.is_empty() {
-        g.reveal(opponent, &hand);
-        chosen = choose::select(g, item.controller, item.object, Purpose::Discard, hand, select::NONLAND_CARD)?;
-    }
-    if !chosen.is_empty() {
-        g.discard_revealed(&chosen);
+    if hand::reveal_and_may_choose_discard(g, item, opponent, select::NONLAND_CARD)? {
         return Ok(());
     }
     let candidates: Vec<ObjectId> = g

@@ -1,0 +1,63 @@
+# Diviner's Lockbox: "{1}, {T}: Choose a card name, then reveal the top card of your library. If that card has the chosen name,
+# sacrifice this artifact and draw three cards. Activate only as a sorcery." (CR 201.4, 701.20a, 602.5d) On turn 1 Bot1 names Storm
+# Crow, second in the library: Mountain is revealed and stays on top. In the upkeep of turn 3 the ability is refused; in the main
+# phase the right name draws three.
+
+[Bot1 Deck]
+Diviner's Lockbox
+Black Lotus
+Sol Ring
+Mox Pearl
+Forest
+Swamp
+Plains
+Mountain
+Storm Crow
+Grizzly Bears
+Watchwolf
+Eager Cadet
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Diviner's Lockbox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Diviner's Lockbox.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Diviner's Lockbox.Tapped = True
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Storm Crow)
+? Bot1.Revealed = Mountain
+? Bot1.Library.Top = Mountain
+? Bot1.Hand = Forest; Plains; Swamp
+? Bot1.Battlefield.Diviner's Lockbox.Tapped = True
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Diviner's Lockbox.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Diviner's Lockbox.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Storm Crow)
+
+[Expect]
+Bot1.Revealed = Mountain; Storm Crow
+Bot1.Hand = Forest; Grizzly Bears; Mountain; Plains; Storm Crow; Swamp; Watchwolf
+Bot1.Graveyard = Diviner's Lockbox; Black Lotus
+Bot1.Library.Top = Eager Cadet

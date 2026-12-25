@@ -1,0 +1,49 @@
+# Jolene, the Plunder Queen (2/2, {2}{R}{G}): "Whenever a player attacks one or more of your opponents, that attacking player
+# creates a Treasure token." Bot1 pays {2}{R}{G} with four Moxen exactly (Ruby, Emerald, Jet, Pearl). Turn 4 Bot1 attacks Bot3,
+# an opponent, so the trigger makes one Treasure for Bot1; Jolene's replacement adds one more ("those tokens plus an additional
+# Treasure token"), so Bot1 has two. Bot2 and Bot3 make none. Nobody has a creature to block.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Jolene, the Plunder Queen
+Island x2
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jolene, the Plunder Queen.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.Main1]
+Bot1.Attack(Jolene, the Plunder Queen > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Emerald; Mox Jet; Mox Pearl; Jolene, the Plunder Queen; Treasure Token; Treasure Token
+Bot1.Battlefield.Jolene, the Plunder Queen.Tapped = true

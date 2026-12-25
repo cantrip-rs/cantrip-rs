@@ -1,0 +1,8 @@
+{
+  "name": "Keldon Berserker",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Soldier Berserker",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, if you control no untapped lands, it gets +3/+0 until end of turn."
+}

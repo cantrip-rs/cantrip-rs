@@ -1,0 +1,6 @@
+{
+  "name": "Saproling Infestation",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a player kicks a spell, you create a 1/1 green Saproling creature token."
+}

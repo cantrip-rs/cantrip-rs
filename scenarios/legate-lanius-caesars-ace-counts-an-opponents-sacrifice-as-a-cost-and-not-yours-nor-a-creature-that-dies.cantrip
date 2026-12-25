@@ -1,0 +1,70 @@
+# "Whenever an opponent sacrifices a creature, put a +1/+1 counter on Legate Lanius." Bot1's own sacrifice (Village Rites)
+# puts no counter on Lanius, nor does Bot1's Lightning Bolt killing Bot2's Memnite, which dies without being sacrificed.
+# Bot2 sacrificing Ornithopter to pay for its Village Rites puts one, while the Rites are still on the stack: 3/3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Legate Lanius, Caesar's Ace
+Memnite
+Village Rites
+Lightning Bolt
+Mountain x24
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Jet
+Village Rites
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Legate Lanius, Caesar's Ace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Village Rites.Cast
+Bot1.Choose(Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+? Stack.Count = 0
+? Bot1.Battlefield.Legate Lanius, Caesar's Ace.Power = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Village Rites.Cast
+Bot2.Choose(Ornithopter)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Legate Lanius, Caesar's Ace.Power = 3
+Bot1.Battlefield.Legate Lanius, Caesar's Ace.Toughness = 3

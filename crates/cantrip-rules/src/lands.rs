@@ -7,7 +7,7 @@ use crate::cast::as_cast::QueryAsFace;
 use crate::cast::ways::outside_reached;
 use crate::layers::{self, live};
 use crate::permissions::{
-    exile_casts_of, Given, granted_ways_of, land_rules, LandRules, own_zone_casts, permission_stands, usable_cost,
+    exile_casts_of, Given, granted_ways_of, hand_play, land_rules, LandRules, own_zone_casts, permission_stands, usable_cost,
 };
 
 /// The land plays `player` may make now (CR 305.1, 305.2), each by what lets the land be played from where it is: the rules
@@ -23,8 +23,11 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
     // Playing a land puts it onto the battlefield (CR 305.1): one a static ability keeps from entering from where it is
     // can't be played (CR 101.2), judged as the card it is there - a modal double-faced card by its front face. And a static
     // ability may forbid the play itself, whatever allows it (CR 101.2, `LandPlayRule`). One look at the battlefield finds both.
+    // So may a resolved rule about the player (`LastingRuleKind::CantBePlayedAsLand`: Pardic Miner).
     let bans = crate::static_rules::land_play_bans(cx);
-    let forbidden = |id: ObjectId, face: CardId| !bans.is_empty() && crate::static_rules::land_play_forbidden(cx, &bans, player, id, face);
+    let forbidden = |id: ObjectId, face: CardId| {
+        (!bans.is_empty() && crate::static_rules::land_play_forbidden(cx, &bans, player, id, face)) || crate::static_rules::land_play_barred(cx, player, id, face)
+    };
     // A land card is played as itself; a modal double-faced card whose back face is a land may be played as that
     // (CR 712.9), from wherever a land could be played. A card a resolved rule says this player can't play isn't, as either
     // (CR 101.2, 701.18b: Firestorm Phoenix). `given`: the permission that says which cards it lets be played, asked of each
@@ -55,6 +58,12 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
     }
     for &id in cx.s().zone(Zone::hand(player)) {
         offer(id, None, options);
+    }
+    // From another player's hand, by an effect that lets this player (Sen Triplets).
+    for (owner, by) in hand_play(cx, player) {
+        for &id in cx.s().zone(Zone::hand(owner)) {
+            offer(id, Some(by), options);
+        }
     }
     for &by in &graveyard {
         for &id in cx.s().zone(Zone::graveyard(player)) {
@@ -186,7 +195,7 @@ pub fn land_ways_during_resolution(cx: &Cx, card: ObjectId, player: PlayerId) ->
         return Vec::new();
     }
     // One a static ability keeps from entering can't be played (CR 305.1, 101.2), nor one a static ability forbids to be
-    // played (`LandPlayRule`), nor one a resolved rule says can't be played (Firestorm Phoenix's): the effect is a permission
+    // played (`LandPlayRule`), nor one a resolved rule says can't be played (Firestorm Phoenix's, Pardic Miner's): the effect is a permission
     // to play it, and a restriction takes precedence (CR 101.2).
     if crate::static_rules::play_forbidden(cx, cx.cards(), card, player) {
         return Vec::new();
@@ -195,7 +204,9 @@ pub fn land_ways_during_resolution(cx: &Cx, card: ObjectId, player: PlayerId) ->
     if !bans.is_empty() && crate::static_rules::enter_banned(cx, &bans, card) {
         return Vec::new();
     }
-    let forbidden = |face: CardId| !bans.is_empty() && crate::static_rules::land_play_forbidden(cx, &bans, player, card, face);
+    let forbidden = |face: CardId| {
+        (!bans.is_empty() && crate::static_rules::land_play_forbidden(cx, &bans, player, card, face)) || crate::static_rules::land_play_barred(cx, player, card, face)
+    };
     let def = cx.card(obj.card);
     let mut ways = Vec::new();
     if def.is(CardType::Land) && !forbidden(obj.card) {

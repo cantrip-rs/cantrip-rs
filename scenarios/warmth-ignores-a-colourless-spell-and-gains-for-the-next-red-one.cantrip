@@ -1,0 +1,47 @@
+# Warmth: only a red spell counts (CR 105.2a, 105.2c). Bot2's colourless Mox Pearl on turn 2 gains Bot1 nothing: 20 stays. Bot2's Lightning Bolt on
+# turn 4 is red: +2 -3, 19.
+
+[Bot1 Deck]
+Mox Pearl
+Warmth
+Plains
+Plains
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mountain
+Lightning Bolt
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Warmth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19

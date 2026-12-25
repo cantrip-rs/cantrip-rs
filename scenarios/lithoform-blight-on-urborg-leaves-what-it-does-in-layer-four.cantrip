@@ -1,0 +1,21 @@
+# Lithoform Blight on Urborg, Tomb of Yawgmoth. "Loses all land types and abilities" sets no basic land type, so CR 305.7 does not apply:
+# Urborg's ability is lost in layer 6, after it made each land a Swamp in layer 4 (CR 613.6). Bot2's Island is a Swamp too.
+
+[Bot1 Deck]
+Urborg, Tomb of Yawgmoth
+Black Lotus
+Lithoform Blight
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Urborg, Tomb of Yawgmoth.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lithoform Blight.Cast(Bot1.Battlefield.Urborg, Tomb of Yawgmoth)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Lithoform Blight.AttachedTo = Urborg, Tomb of Yawgmoth
+? Bot2.Battlefield.Island.Subtypes = Island; Swamp

@@ -898,9 +898,10 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     // Cast from where the card is (CR 601.2a). The payer's own commander (CR 903.3, 903.3d): the card was designated a commander
     // and the payer owns it.
     let from = cx.s().obj(card).zone.kind();
-    let commander = cx.s().obj(card).commander && cx.s().obj(card).owner == player;
+    let own_card = cx.s().obj(card).owner == player;
+    let commander = cx.s().obj(card).commander && own_card;
     if !a.reads_subtypes_or_colors() {
-        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, commander, card, face_down, x_cost };
+        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, own_card, commander, card, face_down, x_cost };
     }
     let mut subtypes = def.subtypes;
     // Those of the spell it would be on the stack, where they could be other than the card's where it is (`SpellsAsCast`):
@@ -933,7 +934,7 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     if def.keywords.has(Keyword::Changeling) && (def.types.has(CardType::Creature) || def.types.has(CardType::Kindred)) {
         subtypes = Subtype::CREATURE_TYPES.into_iter().fold(subtypes, SubtypeSet::with);
     }
-    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, commander, card, face_down, x_cost }
+    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, own_card, commander, card, face_down, x_cost }
 }
 
 /// The mana value the spell `def` (the card `card`) has with X announced as `x`, or as the least it may be (CR 202.3e): the

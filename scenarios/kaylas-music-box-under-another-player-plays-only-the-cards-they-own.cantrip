@@ -1,0 +1,60 @@
+# Kayla's Music Box: "you may play cards YOU OWN exiled with Kayla's Music Box" (CR 108.3, 607.2a). On turn 1 Bot1 exiles its Ornithopter with it. Bot2 takes
+# the Box with Steal Artifact on turn 2 and exiles its own Memnite on turn 4. On turn 6 Bot2 uses the second ability: Bot1's Ornithopter, which would
+# cost {0}, is refused, and Bot2's own Memnite is cast.
+
+[Bot1 Deck]
+Black Lotus
+Kayla's Music Box
+Mox Pearl
+Island
+Island
+Island
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Steal Artifact
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kayla's Music Box.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Kayla's Music Box.Activate(Ability: #1)
+[T2 Bot2.Main1]
+? Exile.FaceDown = Ornithopter
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Steal Artifact.Cast(Bot1.Battlefield.Kayla's Music Box)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Kayla's Music Box.Activate(Ability: #1)
+[T6 Bot2.Main1]
+? Exile.Count = 2
+Bot2.Battlefield.Kayla's Music Box.Activate(Ability: #2)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Exile.Ornithopter.Cast
+Bot2.Exile.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Exile.FaceDown = Ornithopter
+Bot2.Battlefield.Memnite.Power = 1

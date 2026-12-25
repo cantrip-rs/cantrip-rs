@@ -424,12 +424,20 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts Officer tokens its controller controls, and the synthetic boards hold none; a scenario of the card shows the +1/+0 for itself as an Officer token",
     ),
     (
+        "Anya, Merciless Angel",
+        "its effect counts the opponents whose life total is less than half their starting life total, and the synthetic boards sit at starting life; its scenarios show +3/+3 for each opponent at 8 life, none at exactly half, and indestructible while one is below half",
+    ),
+    (
         "Grand Nagus Zek",
         "its effect counts Treasures its controller controls, and the synthetic boards hold none; a scenario of the card shows the +1/+1 for each",
     ),
     (
         "Agatha's Soul Cauldron",
         "its effect gives the abilities of the creature cards exiled with it (`Obj::exiled`), a link no synthetic state makes; it reads them through the view and writes abilities only",
+    ),
+    (
+        "Evershrike",
+        "its effect counts the Auras attached to it, and the synthetic boards hold no attachments; its scenario shows Pacifism attached to it and +2/+2 for that one Aura",
     ),
     (
         "Territory Forge",
@@ -476,6 +484,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect grants the activated abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show the abilities of one and of several exiled artifacts",
     ),
     (
+        "Evin, Waterdeep Opportunist",
+        "its effect counts the Treasures its controller controls, and the synthetic boards hold none; its scenarios show the +2/+0 for each, with one and with two of them",
+    ),
+    (
         "Outcaster Greenblade",
         "its effect counts the Deserts its controller controls, and the synthetic boards hold none; its scenarios show +1/+1 for a Desert it controls, and none for an opponent's Desert or a land that is no Desert",
     ),
@@ -506,6 +518,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Hold the Gates",
         "its toughness effect counts the Gates its controller controls, and the synthetic boards hold none; its scenarios show +0/+1 for each Gate it controls, none for an opponent's, and vigilance with no Gate",
+    ),
+    (
+        "Gatherer of Graces",
+        "its effect counts the Auras attached to it, whoever controls them, and the synthetic boards hold no attachments; its scenarios show +1/+1 for each Aura attached to it and the loss of one when an Aura is sacrificed",
     ),
     (
         "Knowledge Is Power",

@@ -1,0 +1,50 @@
+# Gemini Engine is destroyed by Shatter with its attack trigger on the stack: Twin has the power and toughness the Engine last had on
+# the battlefield (3/4, CR 608.2h), attacks alone and deals 3, and is sacrificed at end of combat.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Gemini Engine
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gemini Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Gemini Engine > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Gemini Engine)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Gemini Engine = (absent)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Twin > Bot2
+? Bot1.Battlefield.Twin.Power = 3
+? Bot1.Battlefield.Twin.Toughness = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet

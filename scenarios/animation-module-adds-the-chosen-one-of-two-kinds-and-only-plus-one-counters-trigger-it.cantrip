@@ -1,0 +1,73 @@
+# Animation Module with a permanent that has two kinds of counter. Jefferies Tube puts two charge counters on
+# Chronomaton: they are no +1/+1
+# counters, so nothing triggers. Chronomaton's own +1/+1 counter triggers it, and Bot1 doesn't pay. Then the {3} ability
+# asks for a kind, and
+# Bot1 chooses charge: a third one, again without a trigger.
+
+[Bot1 Deck]
+Animation Module
+Chronomaton
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Jefferies Tube
+Mox Emerald
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Animation Module.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Chronomaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Jefferies Tube.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Jefferies Tube.Activate(Chronomaton; Ability: Put two)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chronomaton.Counters.Charge = 2
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Chronomaton.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Animation Module.Activate(Chronomaton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(charge)
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Chronomaton.Counters.Charge = 3
+Bot1.Battlefield.Chronomaton.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Servo Token = (absent)

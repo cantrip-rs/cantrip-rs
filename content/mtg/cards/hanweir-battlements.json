@@ -1,0 +1,19 @@
+{
+  "name": "Hanweir Battlements",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{R}, {T}: Target creature gains haste until end of turn.\n{3}{R}{R}, {T}: If you both own and control this land and a creature named Hanweir Garrison, exile them, then meld them into Hanweir, the Writhing Township.",
+  "meld": {
+    "with": "Hanweir Garrison",
+    "into": {
+      "name": "Hanweir, the Writhing Township",
+      "type": "Legendary Creature — Eldrazi Ooze",
+      "power": 7,
+      "toughness": 4,
+      "oracleText": "Trample, haste\nWhenever Hanweir attacks, create two 3/2 colorless Eldrazi Horror creature tokens that are tapped and attacking.",
+      "keywords": [
+        "Trample",
+        "Haste"
+      ]
+    }
+  }
+}

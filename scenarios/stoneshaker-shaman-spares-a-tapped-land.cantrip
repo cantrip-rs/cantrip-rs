@@ -1,0 +1,34 @@
+# Bot1's only land is an Island that it taps for mana on turn 1, so at the beginning of Bot1's end step there is no untapped land. Stoneshaker
+# Shaman's trigger sacrifices nothing, and the tapped Island stays on the battlefield beside the Shaman.
+
+[Bot1 Deck]
+Black Lotus
+Stoneshaker Shaman
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stoneshaker Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Island; Stoneshaker Shaman

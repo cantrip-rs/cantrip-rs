@@ -1,0 +1,52 @@
+# Safehold Duo (2/4, {3}{G/W}): "Whenever you cast a white spell, this creature gains vigilance until end of turn." Turn 7: Plains,
+# Forest, Mountain and Island pay for the Duo. Turn 9: Ageless Guardian ({1}{W}, white) is cast with Plains and Island; the Duo has
+# vigilance and stays 2/4.
+
+[Bot1 Deck]
+Plains
+Forest
+Mountain
+Island
+Safehold Duo
+Llanowar Elves
+Ageless Guardian
+Forest x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Safehold Duo.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Safehold Duo.Keywords = (absent)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ageless Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Safehold Duo.Power = 2
+? Bot1.Battlefield.Safehold Duo.Keywords = Vigilance
+
+[Expect]
+Result = InProgress
+Turn = 9
+Bot1.Battlefield.Safehold Duo.Keywords = Vigilance

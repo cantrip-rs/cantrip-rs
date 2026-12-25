@@ -1,0 +1,48 @@
+# Trufflesnout ({2}{G}, 2/2) is refused with two Forests (Mana: short), then cast for exactly {2}{G} from three Forests. Its enters trigger's first mode puts a +1/+1 counter on this creature (CR 603.3c, 122.1), so it is a 3/3 and Bot1 stays at 20.
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Trufflesnout
+Forest x16
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Trufflesnout.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Trufflesnout.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Trufflesnout.Power = 3
+Bot1.Battlefield.Trufflesnout.Toughness = 3

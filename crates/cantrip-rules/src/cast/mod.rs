@@ -329,21 +329,8 @@ pub(crate) fn cast(
     if give_way_spell_effects(cx, by.by, player, card, spell) {
         cx.state_changed();
     }
-    // A way a resolved ability gave for one card is used up by the cast (CR 611.2a), one effect of the source's at a time, and
-    // only one that gave it to the caster.
-    if let Some(g) = by.by
-        && let Some(k) = g.ability.as_lasting_way()
-    {
-        let used = cx.s().effects.iter().position(|e| {
-            matches!(e.kind, EffectKind::LastingWay { card, index, player: p, once: true, .. } if card == g.ability.card && usize::from(index) == k && p == player)
-                && e.source == g.object
-        });
-        if let Some(at) = used {
-            let keep: Vec<bool> = (0..cx.s().effects.len()).map(|i| i != at).collect();
-            cx.st().effects_keep(&keep);
-            cx.state_changed();
-        }
-    }
+    // A way a resolved ability gave for one card is used up by the cast (CR 611.2a).
+    crate::permissions::use_up_lasting_way(cx, by.by, player);
     // A permission for the card is used up by the cast (CR 400.7: the card is a new object).
     if !cx.s().permissions.is_empty() {
         cx.st().permissions_retain(|p| p.what != Playable::Card(card));

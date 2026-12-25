@@ -1,0 +1,11 @@
+{
+  "name": "Goldnight Redeemer",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, you gain 2 life for each other creature you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

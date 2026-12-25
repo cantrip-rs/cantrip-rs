@@ -1,0 +1,8 @@
+{
+  "name": "Dread Rider",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Spirit Knight",
+  "power": 3,
+  "toughness": 7,
+  "oracleText": "{1}{B}, {T}, Exile a creature card from your graveyard: Target opponent loses 3 life."
+}

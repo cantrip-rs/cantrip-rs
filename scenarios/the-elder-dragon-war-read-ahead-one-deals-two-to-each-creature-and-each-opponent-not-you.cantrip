@@ -1,0 +1,64 @@
+# The Elder Dragon War (read ahead, CR 702.155) choosing chapter I: "This Saga deals 2 damage to each creature and each opponent"
+# (CR 120.2, 120.3). Bot1's Border Guard (1/4) takes 2 and lives; Bot2's Llanowar Elves dies; Bot2 goes to 18 and Bot1 stays at 20,
+# because the damage is to each opponent, not each player. Bot1 chose 1, so the Saga is not sacrificed until chapter III.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Border Guard
+Mountain
+The Elder Dragon War
+Island
+Plains
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Border Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Elder Dragon War.Cast
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Number(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Border Guard.Damage = 2
+Bot1.Battlefield.The Elder Dragon War.Counters.Lore = 1

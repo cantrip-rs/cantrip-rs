@@ -1,0 +1,41 @@
+# Ghitu Fire-Eater's ability has {T} in its cost, so it is refused on the turn it is cast (summoning sick, CR 302.6, 602.5a). On turn 3 it is sacrificed to deal its power, 2, to Bot2 itself, a player target (CR 115.1), so Bot2 goes from 20 to 18.
+[Bot1 Deck]
+Ghitu Fire-Eater
+Mox Ruby x3
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Ghitu Fire-Eater.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ghitu Fire-Eater.Activate(Bot2; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ghitu Fire-Eater.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Ghitu Fire-Eater = (absent)
+Bot1.Graveyard = Ghitu Fire-Eater

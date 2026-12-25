@@ -1,0 +1,41 @@
+# Sumala Woodshaper: of the top four, Savannah Lions is the creature Bot1 takes (Memnite is a creature too, and goes to the bottom).
+# Forest and Mountain are not creatures or enchantments. The library goes from six cards to five; its top card is an Island.
+
+[Bot1 Deck]
+Sumala Woodshaper
+Black Lotus
+Mox Pearl
+Island
+Island
+Island
+Island
+Memnite
+Forest
+Mountain
+Savannah Lions
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Sumala Woodshaper.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Savannah Lions | Memnite; Forest; Mountain)
+
+[Expect]
+Bot1.Hand.Savannah Lions.Power = 2
+Bot1.Hand.Count = 5
+Bot1.Revealed = Savannah Lions
+Bot1.Library = Island; Island; Mountain; Memnite; Forest
+Bot1.Library.Count = 5
+Bot1.Library.Top = Island

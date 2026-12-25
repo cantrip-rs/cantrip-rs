@@ -34,6 +34,23 @@ pub(crate) fn use_up_permission(cx: &mut Cx, card: ObjectId, player: PlayerId, b
     });
 }
 
+/// Uses up the way a resolved spell or ability gave `player` to play one card (`EffectKind::LastingWay { once: true }`), once a
+/// card has been played or cast `by` it (CR 611.2a): one effect of the source's at a time, and only one that gave it to
+/// `player`.
+pub(crate) fn use_up_lasting_way(cx: &mut Cx, by: Option<Grant>, player: PlayerId) {
+    let Some(by) = by else { return };
+    let Some(k) = by.ability.as_lasting_way() else { return };
+    let used = cx.s().effects.iter().position(|e| {
+        matches!(e.kind, EffectKind::LastingWay { card, index, player: p, once: true, .. } if card == by.ability.card && usize::from(index) == k && p == player)
+            && e.source == by.object
+    });
+    if let Some(at) = used {
+        let keep: Vec<bool> = (0..cx.s().effects.len()).map(|i| i != at).collect();
+        cx.st().effects_keep(&keep);
+        cx.state_changed();
+    }
+}
+
 /// Whether a permission lets `player` play its card now, as far as its own terms say (CR 601.3, 305.1): not on the turn it
 /// was given if it is for a later turn (CR 702.185a), only while its condition holds (CR 611.2), and only while a "for as
 /// long as you control" duration does (CR 611.2b; one that lapsed mid-resolution has not been dropped yet).
@@ -56,6 +73,7 @@ fn play_condition_holds(cx: &Cx, player: PlayerId, when: PlayCondition) -> bool 
             .history()
             .select(EventQuery::kind(EventMask::COUNTERS).object(object).this_turn())
             .any(|r| matches!(r.event, Event::CountersPut { object: o, kind: k, by, .. } if o == object && k == kind && by == player)),
+        PlayCondition::AttackedWithThis(object) => cx.history().attacked_with(player).any(|a| a.attacker == object),
         // "During your turn" (CR 500.1): the player is the turn's active player, asked as the card would be cast.
         PlayCondition::DuringYourTurn => cx.s().turn.active == player,
         // Asked before the card itself is cast (CR 601.2i), so a spell cast is another spell.
@@ -73,6 +91,20 @@ pub(crate) fn graveyard_play(cx: &Cx, player: PlayerId, spells: bool) -> Vec<Gra
         .iter()
         .filter(|e| e.controller == player && (e.kind == EffectKind::PlayFromGraveyard || spells && e.kind == EffectKind::CastFromGraveyard))
         .map(|e| Grant { object: e.source, ability: AbilityRef::spell(cx.s().obj(e.source).card) })
+        .collect()
+}
+
+/// The players whose hands an effect lets `player` play lands and cast spells from now (`EffectKind::PlayFromHandOf`: Sen
+/// Triplets), each with the `Grant` a play or cast by it is made by, as `graveyard_play`'s.
+pub(crate) fn hand_play(cx: &Cx, player: PlayerId) -> Vec<(PlayerId, Grant)> {
+    cx.s()
+        .effects
+        .iter()
+        .filter(|e| e.controller == player)
+        .filter_map(|e| match e.kind {
+            EffectKind::PlayFromHandOf(owner) => Some((owner, Grant { object: e.source, ability: AbilityRef::spell(cx.s().obj(e.source).card) })),
+            _ => None,
+        })
         .collect()
 }
 
@@ -245,7 +277,7 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
         PlayRule::LibraryTop | PlayRule::LibraryTopLands => {
             rules.top_lands.push(Grant { object: source, ability });
         }
-        PlayRule::HandRevealed(_) | PlayRule::LibraryTopSpells(..) | PlayRule::MaximumHandSize(_) | PlayRule::MaximumHandSizeOf(..) | PlayRule::MaximumHandSizeIncreased(_) | PlayRule::LookAtLibraryTop | PlayRule::LibraryTopPlot | PlayRule::LookAtFaceDown(_) | PlayRule::RevealLibraryTop | PlayRule::PlayersRevealLibraryTop | PlayRule::While(..) => {}
+        PlayRule::HandRevealed(_) | PlayRule::LibraryTopSpells(..) | PlayRule::MaximumHandSize(_) | PlayRule::MaximumHandSizeOf(..) | PlayRule::MaximumHandSizeIncreased(_) | PlayRule::MaximumHandSizeReducedOf(..) | PlayRule::LookAtLibraryTop | PlayRule::LibraryTopPlot | PlayRule::LookAtFaceDown(_) | PlayRule::RevealLibraryTop | PlayRule::PlayersRevealLibraryTop | PlayRule::While(..) => {}
     });
     // "Each player may play an additional land on each of their turns" (CR 305.2): another player's permanent says so of
     // this one too. Whose turn it is is not asked here: nobody plays a land on another player's turn (CR 305.3).
@@ -271,11 +303,13 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
 /// `player`'s maximum hand size (CR 402.2), `None` when they have no maximum: seven unless an effect says otherwise - a
 /// permanent they control, an emblem they have (CR 114.4), a permanent anyone controls that names them (Cursed Rack's
 /// chosen player), or an effect a resolved spell made. They apply in timestamp order (CR 613.11, 613.7): one that sets the
-/// maximum replaces what the earlier ones left, one that increases it (Trusted Advisor) adds to it, and no maximum stays none.
+/// maximum replaces what the earlier ones left, one that increases it (Trusted Advisor) adds to it,
+/// one that reduces it (Thought Devourer) takes from it, and no maximum stays none. Less than zero at the end is a maximum of
+/// zero (CR 107.1b), but only there: a later increase first makes up what the reductions took beyond zero.
 pub fn maximum_hand_size(cx: &Cx, player: PlayerId) -> Option<u32> {
     enum Says {
         Is(Option<u32>),
-        IncreasedBy(u32),
+        ChangedBy(i64),
     }
     let mut effects: Vec<(u32, Says)> = Vec::new();
     for e in &cx.s().effects {
@@ -290,7 +324,14 @@ pub fn maximum_hand_size(cx: &Cx, player: PlayerId) -> Option<u32> {
         each_play_rule_named(cx, cx.cards(), controller, true, |source, ability, rule| {
             let says = match *rule {
                 PlayRule::MaximumHandSize(maximum) if controller == player => Says::Is(maximum),
-                PlayRule::MaximumHandSizeIncreased(by) if controller == player => Says::IncreasedBy(by),
+                PlayRule::MaximumHandSizeIncreased(by) if controller == player => Says::ChangedBy(i64::from(by)),
+                PlayRule::MaximumHandSizeReducedOf(applies, by) => {
+                    let asker = play_rule_asker(cx, cx.cards(), controller, Grant { object: source, ability });
+                    if !applies(cx, &asker, player) {
+                        return;
+                    }
+                    Says::ChangedBy(-i64::from(by))
+                }
                 PlayRule::MaximumHandSizeOf(applies, maximum) => {
                     let asker = play_rule_asker(cx, cx.cards(), controller, Grant { object: source, ability });
                     if !applies(cx, &asker, player) {
@@ -306,10 +347,12 @@ pub fn maximum_hand_size(cx: &Cx, player: PlayerId) -> Option<u32> {
     // A stable sort: of two with one timestamp, the one found later applies later.
     effects.sort_by_key(|&(timestamp, _)| timestamp);
     // Before any of them, the player's own: seven, or what a variant set (CR 402.2, 902.5b).
-    effects.iter().fold(Some(cx.s().player(player).maximum_hand_size), |maximum, (_, says)| match says {
-        Says::Is(set) => *set,
-        Says::IncreasedBy(by) => maximum.map(|m| m.saturating_add(*by)),
-    })
+    let own = Some(i64::from(cx.s().player(player).maximum_hand_size));
+    let maximum = effects.iter().fold(own, |maximum, (_, says)| match says {
+        Says::Is(set) => set.map(i64::from),
+        Says::ChangedBy(by) => maximum.map(|m| m + by),
+    })?;
+    Some(maximum.clamp(0, i64::from(u32::MAX)) as u32)
 }
 
 /// Whether `player` may look at the top card of their library any time (CR 401.2): a permanent they control says so (Bolas's
@@ -1047,4 +1090,30 @@ pub(crate) fn flash_permissions(cx: &Cx, q: &dyn Query, granters: &[crate::stati
     let mut by: Vec<ObjectId> = static_rules::flash_type_grants(cx, player).filter(|&(_, t)| types.0 & t.0 != 0).map(|(source, _)| source).collect();
     by.extend(granters.iter().filter(|&&granter| static_rules::grants_flash(q, &[granter], player, spell)).map(|t| t.id));
     by
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::given_words_tests::{cx, game_with, put, BEAR, YOU};
+
+    /// CR 508.1a, 611.2: "during any turn you attacked with this creature" is asked of the turn's attack declarations: by
+    /// the permitted player, with that very object. Another creature's attack, or this one's under another player, opens
+    /// nothing.
+    #[test]
+    fn a_permission_for_a_turn_you_attacked_with_a_creature_looks_for_that_attack() {
+        for (declared, own, holds) in [(None, true, false), (Some(YOU), true, true), (Some(YOU), false, false), (Some(PlayerId(1)), true, false)] {
+            let mut game = game_with(&[]);
+            let this = put(&mut game, &BEAR);
+            let other = put(&mut game, &BEAR);
+            if let Some(active) = declared {
+                let attacker = if own { this } else { other };
+                let (serial, turn) = (game.log.len() as u32, game.state.turn.number);
+                let event = Event::Attacks { attacker, defender: Target::Player(PlayerId(1)), known: 0, defending: PlayerId(1) };
+                game.log.push(history::Record { serial, turn, step: Step::DeclareAttackers, active, cause: Cause::Turn, event });
+            }
+            let held = play_condition_holds(&cx(&mut game), YOU, PlayCondition::AttackedWithThis(this));
+            assert_eq!(held, holds, "declared by {declared:?}, with this creature: {own}");
+        }
+    }
 }

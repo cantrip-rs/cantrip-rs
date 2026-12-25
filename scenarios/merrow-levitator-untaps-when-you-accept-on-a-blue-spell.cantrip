@@ -1,0 +1,43 @@
+# Merrow Levitator: "{T}: Target creature gains flying until end of turn." and "Whenever you cast a blue spell, you may untap this
+# creature." Turn 1 Bot1 plays an Island, casts Black Lotus and taps it for blue to cast Levitator (cost {3}{U}). On turn 3 Levitator
+# taps to give itself flying, then Bot1 casts Wind Dancer (blue, {1}{U}); accepting "you may untap" untaps Levitator as the trigger
+# resolves (CR 603.3, 608.2d). Bot2 does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Merrow Levitator
+Wind Dancer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Merrow Levitator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Merrow Levitator.Activate(Bot1.Battlefield.Merrow Levitator)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merrow Levitator.Tapped = true
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Wind Dancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merrow Levitator.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Merrow Levitator.Tapped = false
+Bot1.Battlefield.Wind Dancer.Tapped = false

@@ -1,0 +1,52 @@
+# Tilonalli's Skinshifter (0/1 haste) attacks alone on turn 5, with Memnite staying home. Its attack trigger needs another target
+# attacking creature, so none is legal and nothing is put on the stack (no Target line): it stays 0/1, deals no combat damage,
+# and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Memnite
+Tilonalli's Skinshifter
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Tilonalli's Skinshifter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Tilonalli's Skinshifter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tilonalli's Skinshifter.Power = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Tilonalli's Skinshifter.Power = 0

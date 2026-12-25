@@ -1,0 +1,30 @@
+# "Activate only as a sorcery": with the whole cost in the pool on Bot2's turn the ability is refused.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Jet
+Entomb
+Swamp x2
+Tocasia, Dig Site Mentor
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Tocasia, Dig Site Mentor)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Graveyard.Tocasia, Dig Site Mentor.Activate
+
+[Expect]
+Bot1.Mana = {W}{W}{W}{U}{U}{U}{G}{G}{G}

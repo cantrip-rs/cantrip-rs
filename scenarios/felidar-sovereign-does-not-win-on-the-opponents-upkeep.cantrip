@@ -1,0 +1,46 @@
+# Felidar Sovereign's trigger is "your upkeep" (CR 503.1a): Bot1 at 40 life does not win on Bot2's upkeep on turn 4, and the game
+# goes on to Bot1's turn 5.
+
+[Life]
+Bot1: 40
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Felidar Sovereign
+Plains
+Plains
+Plains
+Island x30
+
+[Bot2 Deck]
+Mountain
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Felidar Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+? Result = InProgress
+
+[Expect]
+Result = InProgress
+Turn = 4
+Bot1.Life = 40

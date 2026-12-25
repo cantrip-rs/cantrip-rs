@@ -17,16 +17,10 @@ fn pay_and_exile_to_transform(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     Ok(())
 }
 
-/// Time Compression: "When this creature transforms into Ultimecia, Omnipotent, take an extra turn after this one." (CR 500.7)
-fn take_an_extra_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_extra_turns(item.controller, 1);
-    Ok(())
-}
-
 pub static BACK: CardDef = CardDef {
     abilities: &[triggered(
         THIS_TRANSFORMS,
-        take_an_extra_turn,
+        effects::take_an_extra_turn,
         "Time Compression \u{2014} When this creature transforms into Ultimecia, Omnipotent, take an extra turn after this one.",
     )],
     ..oracle::ULTIMECIA_OMNIPOTENT

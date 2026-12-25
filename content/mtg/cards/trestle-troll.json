@@ -1,0 +1,12 @@
+{
+  "name": "Trestle Troll",
+  "manaCost": "{1}{B}{G}",
+  "type": "Creature — Troll",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Defender\nReach (This creature can block creatures with flying.)\n{1}{B}{G}: Regenerate this creature.",
+  "keywords": [
+    "Defender",
+    "Reach"
+  ]
+}

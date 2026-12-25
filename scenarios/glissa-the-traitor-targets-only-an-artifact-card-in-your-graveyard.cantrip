@@ -1,0 +1,52 @@
+# "Target artifact card from your graveyard": when Bot2's Memnite dies, Grizzly Bears (no artifact) in Bot1's graveyard and Memnite, an
+# artifact card in Bot2's, are refused. Mox Emerald is chosen over the two Black Lotuses.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Glissa, the Traitor
+Black Lotus
+Entomb
+Entomb
+Mox Ruby
+Lightning Bolt x18
+Grizzly Bears
+Mox Emerald
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Glissa, the Traitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Mox Emerald)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Hand = Mox Emerald
+Bot2.Graveyard = Memnite

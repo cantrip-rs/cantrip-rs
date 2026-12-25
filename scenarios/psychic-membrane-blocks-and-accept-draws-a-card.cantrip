@@ -1,0 +1,61 @@
+# Psychic Membrane {2}{U} 0/3 Wall, defender: "Whenever this creature blocks, you may draw a card." (CR 509.1a, 603.2)
+# Turn 1: Island (U) + Mox Sapphire + Mox Ruby pay {2}{U}. Bot2 casts Memnite on turn 2 and attacks with it on turn 4.
+# Bot1 blocks with Psychic Membrane and accepts the draw (hand 4 -> 5). Memnite deals 1 to the 0/3 wall; Bot1 takes no damage.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Psychic Membrane
+Island
+Island
+Island
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Psychic Membrane.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Psychic Membrane > Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Life = 20
+Bot1.Battlefield.Psychic Membrane.Toughness = 3

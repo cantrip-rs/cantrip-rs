@@ -1,0 +1,52 @@
+# Riverfall Mimic: "a spell that's both blue and red" — Shock ({R}) is red only, so on turn 3 Mimic stays a 2/1 that can attack
+# and can still be blocked: Bot2's Ornithopter blocks it (Ornithopter 0/2 takes 2 and dies; Mimic takes nothing, Bot2 stays at 20).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Riverfall Mimic
+Shock
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Riverfall Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Riverfall Mimic.Power = 2
+Bot1.Attack(Riverfall Mimic > Bot2)
+Bot2.Block(Ornithopter#1 > Riverfall Mimic)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

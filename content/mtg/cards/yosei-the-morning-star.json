@@ -1,0 +1,11 @@
+{
+  "name": "Yosei, the Morning Star",
+  "manaCost": "{4}{W}{W}",
+  "type": "Legendary Creature — Dragon Spirit",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen Yosei dies, target player skips their next untap step. Tap up to five target permanents that player controls.",
+  "keywords": [
+    "Flying"
+  ]
+}

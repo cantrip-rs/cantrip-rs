@@ -1,0 +1,43 @@
+# Sensational Spider-Man (2 players), no creature defending the attack: Bot2 has no creature, so the attack trigger has no legal
+# target and is removed (CR 603.3d). Nothing is tapped or stunned, no counter is removed, and nothing is drawn beyond the turn-3 draw.
+# Bot1 library 10 -> 9 (T3 draw only), hand 4.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Sensational Spider-Man
+Island x13
+
+[Bot2 Deck]
+Plains
+Island x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sensational Spider-Man.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sensational Spider-Man > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 9
+Bot1.Hand.Count = 4

@@ -1,0 +1,50 @@
+# Martyr of Frost's X is 2 (two blue cards revealed, CR 107.3f); Bot2 pays {2} with its Island and Mox Jet when asked (CR 118.12), so its
+# Ornithopter is not countered and resolves onto its battlefield, and Martyr is sacrificed as a cost.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Martyr of Frost
+Voidmage Husher
+Mystic Snake
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Jet
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Martyr of Frost.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Martyr of Frost.Activate(Stack.Ornithopter; X: 2)
+Bot1.Choose(Voidmage Husher; Mystic Snake)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.PayCost
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Types = Artifact; Creature
+Bot1.Battlefield.Martyr of Frost = (absent)

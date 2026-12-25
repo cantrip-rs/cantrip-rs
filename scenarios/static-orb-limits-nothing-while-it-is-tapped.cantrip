@@ -1,0 +1,46 @@
+# Static Orb limits untapping only "as long as this artifact is untapped". On Bot2's turn 4 Bot1 taps it with Pacification Array, so at Bot1's
+# turn-5 untap step, begun with the Orb tapped (CR 502.3, 611.3a), all six of Bot1's tapped permanents untap, the Orb among them.
+[Bot1 Deck]
+Static Orb
+Pacification Array
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Static Orb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pacification Array.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Pacification Array.Activate(Bot1.Battlefield.Static Orb)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Static Orb.Tapped = true
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+[T5 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Static Orb.Tapped = false
+Bot1.Battlefield.Pacification Array.Tapped = false
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = false

@@ -1,0 +1,51 @@
+# Juntu Stakes: "Creatures with power 1 or less don't untap during their controllers' untap steps" (CR 502.3). Bot1's own Ornithopter
+# (power 0) attacks on turn 3 and is still tapped on turn 5, while Bot1's Mox Sapphire, an artifact but no creature, untaps. Bot2's Memnite
+# and Spectral Sailor (power 1) and Savannah Lions (power 2) attack on turn 4; on turn 6 only the Lions have untapped.
+[Bot1 Deck]
+Mox Sapphire
+Juntu Stakes
+Ornithopter
+Island x20
+[Bot2 Deck]
+Memnite
+Spectral Sailor
+Savannah Lions
+Mox Pearl
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Juntu Stakes.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Spectral Sailor > Bot1; Savannah Lions > Bot1)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+[T6 Bot2.Main1]
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Spectral Sailor.Tapped = true
+Bot2.Battlefield.Savannah Lions.Tapped = false

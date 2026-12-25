@@ -1,0 +1,31 @@
+# Merchant of Venom: Bot1 has no other creature when the Merchant enters, so its enters trigger makes Bot1 sacrifice the Merchant itself.
+# Bot2 has none and sacrifices nothing. The Merchant is in the graveyard, so no counter is placed on it.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Merchant of Venom
+Swamp
+Swamp
+Swamp
+Swamp x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Merchant of Venom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Merchant of Venom; Black Lotus

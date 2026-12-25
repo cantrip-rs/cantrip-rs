@@ -1,0 +1,51 @@
+# Guild Thief without its {3}{U} ability. Cast on turn 1 with two moxes, and attacks on turn 3 as a 1/1. The Ornithopter (0/2) blocks, so no combat damage
+# reaches Bot2 and the trigger doesn't happen: the Thief stays a 1/1 and Bot2 stays on 20.
+
+[Bot1 Deck]
+Black Lotus
+Guild Thief
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Guild Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Guild Thief > Bot2)
+Bot2.Block(Ornithopter > Guild Thief)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Guild Thief.Power = 1

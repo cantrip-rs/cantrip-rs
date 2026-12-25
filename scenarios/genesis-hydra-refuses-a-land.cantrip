@@ -1,0 +1,39 @@
+# Genesis Hydra's choice takes a nonland permanent only, so Bot1 cannot put the Forest it reveals onto the battlefield and declines. The rest is
+# shuffled back, so the library keeps all six cards.
+
+[Bot1 Deck]
+Genesis Hydra
+Black Lotus
+Mox Sapphire
+Island
+Island
+Island
+Island
+Forest
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Genesis Hydra.Cast(X: 2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+! Bot1.Choose(Forest)
+Bot1.Choose()
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Forest = (absent)
+Bot1.Battlefield.Genesis Hydra.Power = 2
+Bot1.Library.Count = 6

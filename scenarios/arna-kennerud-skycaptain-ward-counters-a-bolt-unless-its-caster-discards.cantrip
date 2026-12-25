@@ -1,0 +1,44 @@
+# Arna Kennerüd, Skycaptain has ward - discard a card (CR 702.21a). Bot2's first Lightning Bolt at her is countered, Bot2 keeping its
+# hand; for the second Bot2 discards an Island, and the Bolt deals 3 to the 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Arna Kennerüd, Skycaptain
+Island x18
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island
+Plains x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Arna Kennerüd, Skycaptain.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Arna Kennerüd, Skycaptain)
+Bot2.Decline
+? Bot2.Graveyard = Lightning Bolt
+? Bot1.Battlefield.Arna Kennerüd, Skycaptain.Damage = 0
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Arna Kennerüd, Skycaptain)
+Bot2.Accept
+Bot2.Choose(Island)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 3
+Bot1.Battlefield.Arna Kennerüd, Skycaptain.Damage = 3

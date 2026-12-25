@@ -1,0 +1,51 @@
+# Gustcloak Savior blocks Bot2's attacking Delighted Halfling: the Halfling becomes blocked, but Bot2 controls it, so no "you may" is offered to Bot1 and no player takes combat damage (CR 509.3c, 603.2).
+[Bot1 Deck]
+Gustcloak Savior
+Mox Pearl
+Mox Pearl
+Plains
+Plains x20
+[Bot2 Deck]
+Delighted Halfling
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Delighted Halfling.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Gustcloak Savior.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Delighted Halfling > Bot1)
+[T6 Bot2.DeclareBlockers]
+Bot1.Block(Gustcloak Savior > Delighted Halfling)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T7 Bot1.Main1]
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

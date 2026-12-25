@@ -1,0 +1,40 @@
+# Angelic Sell-Sword {4}{W} 4/4: "Whenever this creature or another nontoken creature you control enters, create a 1/1 red
+# Mercenary creature token ..." (CR 603.6a). Turn 1: four Moxen and Plains pay for it (W from Mox Pearl or Plains, four generic
+# from the rest). Its own enter trigger makes one Mercenary token. Bot1 is first player in a 2-player game, so no draw on turn 1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Island
+Angelic Sell-Sword
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Angelic Sell-Sword.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Angelic Sell-Sword.Power = 4
+Bot1.Battlefield.Mercenary Token.Power = 1
+Bot1.Battlefield.Mercenary Token.Toughness = 1
+Bot1.Library.Count = 13

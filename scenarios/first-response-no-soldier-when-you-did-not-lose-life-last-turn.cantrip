@@ -1,0 +1,30 @@
+# First Response: the upkeep trigger has an "if" (CR 603.4): "if you lost life last turn". No one damages Bot1, so at Bot1's turn-5 upkeep
+# the previous turn had no loss of life for Bot1, and the trigger's condition is false: no Soldier is created.
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Jet x2
+First Response
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.First Response.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield.Count = 5
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Soldier Token = (absent)

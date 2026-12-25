@@ -1,0 +1,59 @@
+# Loxodon Lifechanter: "{5}{W}: This creature gets +X/+X until end of turn, where X is your life total." Bot1 declines the enter
+# "may", so life stays 20; on turn 9 the {5}{W} activation (six mana: Black Lotus WWW and three Plains) gives the Lifechanter
+# +20/+20 (4 + 20 = 24 power, 6 + 20 = 26 toughness). The second Black Lotus is cast on turn 7 and used on turn 9.
+
+[Bot1 Deck]
+Loxodon Lifechanter
+Black Lotus
+Black Lotus
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Loxodon Lifechanter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Loxodon Lifechanter.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Loxodon Lifechanter.Power = 24
+? Bot1.Battlefield.Loxodon Lifechanter.Toughness = 26
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Loxodon Lifechanter.Power = 24
+Bot1.Battlefield.Loxodon Lifechanter.Toughness = 26

@@ -1,0 +1,28 @@
+# Zombie Ogre: a Black Lotus was sacrificed this turn, but no creature died, so nothing triggers at Bot1's end step (CR
+# 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Zombie Ogre
+Mox Ruby
+Shock
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Ogre.Cast
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Dungeon = (absent)
+Bot1.Battlefield.Zombie Ogre.Toughness = 5

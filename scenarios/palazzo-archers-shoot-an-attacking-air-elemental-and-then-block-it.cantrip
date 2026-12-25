@@ -1,0 +1,49 @@
+# Palazzo Archers (2/3, reach): Bot2's Air Elemental (4/4, flying) attacks and takes 2. Reach lets the Archers block it (CR
+# 702.17b), and their 2 combat damage makes four: both die.
+
+[Bot1 Deck]
+Black Lotus
+Palazzo Archers
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Air Elemental
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Palazzo Archers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Air Elemental.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Air Elemental > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Air Elemental.Damage = 2
+Bot1.Block(Palazzo Archers > Air Elemental)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Air Elemental; Black Lotus
+Bot1.Graveyard = Palazzo Archers; Black Lotus

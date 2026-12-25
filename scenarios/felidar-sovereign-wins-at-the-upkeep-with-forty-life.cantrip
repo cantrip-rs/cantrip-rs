@@ -1,0 +1,49 @@
+# Felidar Sovereign: "At the beginning of your upkeep, if you have 40 or more life, you win the game" (CR 603.4, 104.2b). Bot1
+# starts at exactly 40, which is the least that wins. Turn 3: Black Lotus, Mox Pearl and two Plains pay for Felidar. Turn 5 is
+# Bot1's upkeep, where the trigger goes on the stack and Bot1 wins when it resolves.
+
+[Life]
+Bot1: 40
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Felidar Sovereign
+Plains
+Plains
+Plains
+Island x30
+
+[Bot2 Deck]
+Mountain
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Felidar Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Felidar Sovereign.Power = 4
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won
+Turn = 5

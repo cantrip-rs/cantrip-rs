@@ -1,0 +1,45 @@
+# Ark of Blight: {3}, {T}, Sacrifice this artifact: Destroy target land. Bot1 casts the Ark for {2} on turn 3, then on turn 5
+# taps its three Plains for exactly {3}; the Ark is sacrificed and Bot2's Island is destroyed. A permanent that is not a
+# land, the artifact creature Memnite, is refused beside it (CR 115.1, 602.2, 701.8a).
+[Bot1 Deck]
+Plains
+Ark of Blight
+Plains x30
+
+[Bot2 Deck]
+Island
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ark of Blight.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Ark of Blight.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Ark of Blight.Activate(Bot2.Battlefield.Island)
+? Bot1.Mana =
+? Bot1.Graveyard = Ark of Blight
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Island
+Bot1.Graveyard = Ark of Blight

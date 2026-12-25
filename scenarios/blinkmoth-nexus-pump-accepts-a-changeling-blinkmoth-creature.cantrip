@@ -1,0 +1,30 @@
+# Blinkmoth Nexus's pump ({1}, {T}) accepts a Blinkmoth creature that is not an artifact: Bot1's Changeling Outcast is every creature
+# type (so it is a Blinkmoth) and is a creature but not an artifact. On turn 5 the pump resolves on the Outcast (1/1 becomes 2/2),
+# so the target filter must not require the artifact type.
+
+[Bot1 Deck]
+Blinkmoth Nexus
+Changeling Outcast
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blinkmoth Nexus.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Changeling Outcast.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Blinkmoth Nexus.Activate(Bot1.Battlefield.Changeling Outcast; Ability: #3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+? Bot1.Battlefield.Changeling Outcast.Power = 2
+? Bot1.Battlefield.Changeling Outcast.Toughness = 2

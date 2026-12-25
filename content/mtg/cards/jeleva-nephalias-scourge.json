@@ -1,0 +1,11 @@
+{
+  "name": "Jeleva, Nephalia's Scourge",
+  "manaCost": "{1}{U}{B}{R}",
+  "type": "Legendary Creature — Vampire Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen Jeleva enters, each player exiles the top X cards of their library, where X is the amount of mana spent to cast Jeleva.\nWhenever Jeleva attacks, you may cast an instant or sorcery spell from among cards exiled with Jeleva without paying its mana cost.",
+  "keywords": [
+    "Flying"
+  ]
+}

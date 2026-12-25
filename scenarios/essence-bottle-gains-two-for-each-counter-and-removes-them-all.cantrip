@@ -1,0 +1,72 @@
+# Essence Bottle ({2}): "{3}, {T}: Put an elixir counter on this artifact." and "{T}, Remove all elixir counters from this artifact: You gain 2
+# life for each elixir counter removed this way." Bot1 puts a counter on turns 3 and 5 for exactly {3}, after two mana are refused on turn 1. On turn 7 it
+# removes both as a cost, before the ability resolves, and gains 4 (20 -> 24). Bot2's Bottle keeps its own counter.
+
+[Bot1 Deck]
+Essence Bottle
+Mox Jet
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Essence Bottle
+Mox Jet
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Essence Bottle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Essence Bottle.Activate(Ability: #1; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Essence Bottle.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Essence Bottle.Activate(Ability: #1)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Essence Bottle.Counters.Elixir = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Essence Bottle.Activate(Ability: #1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Essence Bottle.Counters.Elixir = 1
+! Bot1.Battlefield.Essence Bottle.Activate(Ability: #2; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Essence Bottle.Activate(Ability: #1)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Essence Bottle.Counters.Elixir = 2
+Bot1.Battlefield.Essence Bottle.Activate(Ability: #2)
+? Stack.Count = 1
+? Bot1.Battlefield.Essence Bottle.Counters.Elixir = (absent)
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Essence Bottle.Tapped = true
+Bot2.Battlefield.Essence Bottle.Counters.Elixir = 1

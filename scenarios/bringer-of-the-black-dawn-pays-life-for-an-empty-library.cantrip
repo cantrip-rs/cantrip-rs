@@ -1,0 +1,35 @@
+# The Bringer's payment is a "may" about the 2 life alone (CR 118.12): on turn 5 Bot1's library is empty, and Bot1 may still pay
+# 2 life, find nothing, and shuffle (CR 701.23a).
+
+[Bot1 Deck]
+Gleemox x5
+Bringer of the Black Dawn
+Island x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Bringer of the Black Dawn.Cast(Ability: {W}{U}{B}{R}{G})
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T5 Bot1.Upkeep]
+? Bot1.Library.Count = 0
+Bot1.Accept
+? Bot1.Life = 18
+? Bot1.Shuffles = 1
+
+[Expect]
+Turn = 5
+Bot1.Life = 18
+Bot1.Shuffles = 1

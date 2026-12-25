@@ -1,0 +1,43 @@
+# Drelnoch: "Whenever this creature becomes blocked" triggers once, however many creatures block it (CR 509.3c). Two
+# Memnites block it: one trigger, two cards (library 13 -> 12 on turn 3 -> 10).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Drelnoch
+Island x16
+
+[Bot2 Deck]
+Memnite x2
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Drelnoch.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Drelnoch > Bot2)
+Bot2.Block(Memnite#1 > Drelnoch; Memnite#2 > Drelnoch)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 10
+Bot2.Life = 20

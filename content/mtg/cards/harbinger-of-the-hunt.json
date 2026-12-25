@@ -1,0 +1,11 @@
+{
+  "name": "Harbinger of the Hunt",
+  "manaCost": "{3}{R}{G}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Flying\n{2}{R}: This creature deals 1 damage to each creature without flying.\n{2}{G}: This creature deals 1 damage to each other creature with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

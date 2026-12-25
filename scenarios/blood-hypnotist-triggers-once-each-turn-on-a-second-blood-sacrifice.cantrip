@@ -1,0 +1,74 @@
+# Blood Hypnotist: "This ability triggers only once each turn." Bot1 sacrifices two Blood tokens in one turn, each by its own cost
+# ({1}, {T}, discard a card, sacrifice it). The first sacrifice triggers and Bot2's Ornithopter cannot block; the second leaves only its draw
+# ability on the stack, so no second trigger (and no second target) is asked for.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Voldaren Epicure
+Voldaren Epicure
+Blood Hypnotist
+Mountain
+Mountain
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Voldaren Epicure.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Voldaren Epicure.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blood Hypnotist.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Blood Token#1.Activate
+Bot1.Choose(Island)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Blood Token.Activate
+Bot1.Choose(Island)
+! Bot1.Target
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Voldaren Epicure#1 > Bot2)
+! Bot2.Block(Ornithopter#1 > Voldaren Epicure#1)
+Bot2.Block(Memnite > Voldaren Epicure#1)
+
+[Expect]
+Bot2.Life = 18

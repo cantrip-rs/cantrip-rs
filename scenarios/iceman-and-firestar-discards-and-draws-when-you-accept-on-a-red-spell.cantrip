@@ -1,0 +1,38 @@
+# Iceman and Firestar: "Whenever you cast a red spell, you may discard a card. If you do, draw a card." Turn 1 Bot1 plays a Mountain,
+# casts Black Lotus and taps it for red to cast Iceman. On turn 3 Bot1 casts Shock ({R}) at Bot2 (20 to 18); the trigger goes on the
+# stack above it and Bot1 chooses a Mountain to discard, then draws one (CR 603.3, 701.9, 121.1). Bot1's hand stays at three cards.
+
+[Bot1 Deck]
+Black Lotus
+Iceman and Firestar
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Iceman and Firestar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 3

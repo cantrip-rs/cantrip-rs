@@ -1,0 +1,48 @@
+# Lightning Coils: when Bot1's nontoken Savannah Lions dies to its own Lightning Bolt on turn 3, the Coils' "whenever a nontoken creature
+# you control dies" trigger puts one charge counter on the Coils (CR 603.10a, 122.1). Bot2 takes nothing: the Bolt targets Bot1's Lions.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Lightning Coils
+Savannah Lions
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lightning Coils.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Coils.Counters.Charge = 1
+? Bot1.Battlefield.Savannah Lions = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Lightning Coils.Counters.Charge = 1
+Bot1.Battlefield.Savannah Lions = (absent)
+Bot1.Graveyard.Count = 2

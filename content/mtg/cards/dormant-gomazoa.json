@@ -1,0 +1,11 @@
+{
+  "name": "Dormant Gomazoa",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Jellyfish",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nThis creature enters tapped.\nThis creature doesn't untap during your untap step.\nWhenever you become the target of a spell, you may untap this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

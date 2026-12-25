@@ -1,0 +1,8 @@
+{
+  "name": "Brindle Shoat",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Boar",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, create a 3/3 green Boar creature token."
+}

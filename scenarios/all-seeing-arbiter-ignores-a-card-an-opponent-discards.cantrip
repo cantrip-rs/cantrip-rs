@@ -1,0 +1,53 @@
+# All-Seeing Arbiter: "Whenever you discard a card" is not an opponent's discard. Bot2 casts Careful Study on turn 4 and
+# discards two cards: nothing triggers.
+
+[Bot1 Deck]
+All-Seeing Arbiter
+Island
+Island
+Mox Sapphire
+Mox Jet
+Sol Ring
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Careful Study
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.All-Seeing Arbiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island; Island)
+? Stack.Count = 0
+? Bot2.Graveyard.Count = 3
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Graveyard.Count = 3
+Bot2.Battlefield.Ornithopter.Power = 0

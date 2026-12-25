@@ -1,0 +1,46 @@
+# Sardian Avenger (CR 603.10a): the trigger is for an artifact an opponent controls, and only that. Bot2 casts Llanowar Elves (a green
+# creature, not an artifact) on turn 2. Lightning Bolt kills the Elves on turn 5: Sardian deals no damage, and Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Sardian Avenger
+Mountain
+Mountain
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Sardian Avenger.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Llanowar Elves = (absent)

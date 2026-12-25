@@ -1,0 +1,51 @@
+# Duskworker: "{3}: This creature gets +1/+0 until end of turn." (CR 611.2a). On turn 3 it attacks unblocked: three mana make it 3/2 and Bot2 goes to 17, and the one Mox left
+# cannot pay {3} again. It never became blocked, so it has no shield: on turn 4 it is 2/2 again and Bot2's Shock destroys it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Duskworker
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Duskworker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Duskworker > Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Duskworker.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Duskworker.Power = 3
+? Bot1.Battlefield.Duskworker.Toughness = 2
+! Bot1.Battlefield.Duskworker.Activate(Mana: short)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Duskworker.Power = 2
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Duskworker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot1.Graveyard = Duskworker

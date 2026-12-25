@@ -1,0 +1,36 @@
+# Bot1 bounces Megatherium with Unsummon in response to its entry trigger. The trigger still counts the hand as it
+# resolves (Megatherium, Island, Island = 3) and Bot1 pays {3}, so nothing is sacrificed and the Megatherium is in hand
+# (CR 608.2c, 113.7a, 118.12). The Island's blue pays Unsummon; the second Lotus's blue pays {3}.
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Megatherium
+Unsummon
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Megatherium.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Megatherium)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.PayCost
+
+[Expect]
+Bot1.Battlefield.Megatherium = (absent)
+Bot1.Hand = Megatherium; Island; Island
+Bot1.Graveyard = Black Lotus; Unsummon; Black Lotus

@@ -16,19 +16,9 @@ fn incubate_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 /// "Create a 2/2 blue Drake creature token with flying."
 fn hatch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &DRAKE, 1)?;
+    tokens::create(g, item.controller, &tokens::DRAKE, 1)?;
     Ok(())
 }
-
-/// The 2/2 blue Drake creature token with flying that Drake Hatcher makes.
-static DRAKE: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Blue)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(2),
-    keywords: Keywords::of(&[Keyword::Flying]),
-    ..token!(Drake)
-};
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
@@ -39,4 +29,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::DRAKE_HATCHER
 };
 
-pub static EXTRA: &[&CardDef] = &[&DRAKE];
+pub static EXTRA: &[&CardDef] = &[&tokens::DRAKE];

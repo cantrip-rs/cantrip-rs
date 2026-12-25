@@ -1,0 +1,55 @@
+# "Sacrifice Boromir: Creatures you control gain indestructible until end of turn. The Ring tempts you." Bot1 sacrifices Boromir with
+# Ornithopter and Memnite on the battlefield: both gain indestructible, Bot2's Ornithopter does not, and Bot1 chooses its Ornithopter as its
+# Ring-bearer. Suntail Hawk, cast later in the turn, does not gain it (CR 611.2c). On Bot2's turn it has worn off.
+
+[Bot1 Deck]
+Black Lotus
+Boromir, Warden of the Tower
+Memnite
+Ornithopter
+Mox Pearl
+Suntail Hawk
+Plains x10
+
+[Bot2 Deck]
+Plains
+Ornithopter
+Plains x14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boromir, Warden of the Tower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Boromir, Warden of the Tower.Activate
+? Bot1.Battlefield.Boromir, Warden of the Tower = (absent)
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Ornithopter)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Indestructible
+? Bot1.Battlefield.Suntail Hawk.Keywords = Flying
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Ornithopter.RingBearer = true
+Bot1.Graveyard = Boromir, Warden of the Tower; Black Lotus
+Bot1.RingTempted = 1
+Bot1.Emblems = The Ring

@@ -1,0 +1,73 @@
+# Forgehammer Centurion: each Black Lotus Bot1 sacrifices is an artifact put into the graveyard and gives an oil counter; Bot2's Lotus
+# gives none. Turn 3: with one counter nothing is offered. Turn 5: with three, Bot1 declines and keeps them. Turn 7: Bot1 removes two
+# and Phyrexian Walker can't block this turn, while Memnite can. Turn 9: the Walker blocks again.
+
+[Bot1 Deck]
+Black Lotus
+Forgehammer Centurion
+Black Lotus
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Phyrexian Walker
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Forgehammer Centurion.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Battlefield.Forgehammer Centurion.Counters.Oil = (absent)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Forgehammer Centurion.Counters.Oil = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Forgehammer Centurion.Counters.Oil = 1
+Bot1.Attack(Forgehammer Centurion > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Forgehammer Centurion.Counters.Oil = 3
+Bot1.Attack(Forgehammer Centurion > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Forgehammer Centurion.Counters.Oil = 3
+? Bot2.Life = 14
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Forgehammer Centurion > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forgehammer Centurion.Counters.Oil = 1
+! Bot2.Block(Phyrexian Walker > Forgehammer Centurion)
+Bot2.Block(Memnite > Forgehammer Centurion)
+[T7 Bot1.Main2]
+? Bot2.Graveyard = Memnite; Black Lotus
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Forgehammer Centurion > Bot2)
+Bot2.Block(Phyrexian Walker > Forgehammer Centurion)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield.Phyrexian Walker = (absent)
+Bot1.Battlefield.Forgehammer Centurion.Counters.Oil = 1

@@ -1,0 +1,30 @@
+# Obstinate Baloth: "When this creature enters, you gain 4 life." Black Lotus pays for it on turn 1 with a Forest, and Bot1 goes from 20 to 24.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Obstinate Baloth
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Obstinate Baloth.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Obstinate Baloth.Power = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 24
+Bot2.Life = 20

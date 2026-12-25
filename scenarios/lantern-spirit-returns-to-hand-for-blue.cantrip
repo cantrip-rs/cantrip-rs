@@ -1,0 +1,36 @@
+# Lantern Spirit ({U}: Return this creature to its owner's hand; CR 602.1). With only Mox Jet untapped the ability is refused; then
+# the {U} from a Mox Sapphire returns the Spirit to Bot1's hand, and Bot1 can cast it again.
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Sapphire
+Lantern Spirit
+Plains x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lantern Spirit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lantern Spirit.Power = 2
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Lantern Spirit.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Lantern Spirit.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[Expect]
+Bot1.Hand.Lantern Spirit.Power = 2
+Bot1.Battlefield.Lantern Spirit = (absent)
+Bot1.Life = 20

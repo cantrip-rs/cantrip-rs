@@ -1,0 +1,27 @@
+# Overgrowth: "Whenever enchanted land is tapped for mana, its controller adds an additional {G}{G}" (CR 605.1b, 605.4a). Black Lotus
+# pays {2}{G} on turn 1; on turn 3 the enchanted Forest adds {G} and, at once, {G}{G}: three green in the pool.
+
+[Bot1 Deck]
+Overgrowth
+Black Lotus
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Overgrowth.Cast(Bot1.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+? Bot1.Mana = {G}{G}{G}
+
+[Expect]
+Bot1.Battlefield.Overgrowth.AttachedTo = Forest

@@ -1,0 +1,54 @@
+# Celestial Convergence asks whether "there are no omen counters", not whether there are no counters. On turn 5 Nesting Grounds moves a
+# mining counter from Gemstone Mine onto it. When the seventh omen counter comes off in turn 15's upkeep the mining counter is still
+# there, and the player with the highest life total wins all the same (CR 104.2b): Bot1 (20) over Bot2 (17).
+
+[Bot1 Deck]
+Celestial Convergence
+Black Lotus
+Mox Pearl
+Mountain
+Lightning Bolt
+Gemstone Mine
+Nesting Grounds
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Celestial Convergence.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gemstone Mine.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Nesting Grounds.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: {1})
+Bot1.Target(Gemstone Mine)
+Bot1.Target(Celestial Convergence)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Celestial Convergence.Counters.Mining = 1
+? Bot1.Battlefield.Celestial Convergence.Counters.Omen = 5
+[T13 Bot1.Main1]
+? Bot1.Battlefield.Celestial Convergence.Counters.Omen = 1
+? Result = InProgress
+[T15 Bot1.Upkeep]
+
+[Expect]
+Result = Bot1 won
+Turn = 15
+Step = Upkeep
+Bot1.Life = 20
+Bot2.Life = 17

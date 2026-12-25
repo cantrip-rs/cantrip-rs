@@ -1,0 +1,8 @@
+{
+  "name": "Winter Soldier, Bucky Barnes",
+  "manaCost": "{W}",
+  "type": "Legendary Creature — Human Soldier Hero",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Winter Soldier enters tapped."
+}

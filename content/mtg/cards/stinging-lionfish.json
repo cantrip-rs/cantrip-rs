@@ -1,0 +1,8 @@
+{
+  "name": "Stinging Lionfish",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment Creature — Fish",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you cast your first spell during each opponent's turn, you may tap or untap target nonland permanent."
+}

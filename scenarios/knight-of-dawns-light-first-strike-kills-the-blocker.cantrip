@@ -1,0 +1,46 @@
+# Knight of Dawn's Light (2/2 first strike) attacks and Bot2's Grizzly Bears (2/2) block. The Knight deals its 2 first-strike damage first (CR 510.4),
+# so the Bears die before dealing damage and the Knight survives with Damage 0. No life changes: the Knight has no life trigger.
+
+[Bot1 Deck]
+Knight of Dawn's Light
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Knight of Dawn's Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Knight of Dawn's Light)
+Bot2.Block(Grizzly Bears > Knight of Dawn's Light)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Knight of Dawn's Light.Damage = 0
+Bot2.Battlefield.Grizzly Bears = (absent)

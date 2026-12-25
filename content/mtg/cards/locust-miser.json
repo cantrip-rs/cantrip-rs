@@ -1,0 +1,8 @@
+{
+  "name": "Locust Miser",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Rat Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Each opponent's maximum hand size is reduced by two."
+}

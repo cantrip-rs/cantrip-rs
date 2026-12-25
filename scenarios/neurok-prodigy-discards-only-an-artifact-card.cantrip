@@ -1,0 +1,29 @@
+# Neurok Prodigy's cost is "Discard an artifact card": with an Island, Memnite and Ornithopter in hand, the Island is refused and
+# Memnite is discarded.
+
+[Bot1 Deck]
+Black Lotus
+Neurok Prodigy
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Neurok Prodigy.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Neurok Prodigy.Activate
+! Bot1.Choose(Island)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield =
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Hand.Neurok Prodigy.Power = 2

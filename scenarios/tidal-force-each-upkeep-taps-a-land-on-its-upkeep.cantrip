@@ -1,0 +1,58 @@
+# Tidal Force's trigger, "At the beginning of each upkeep, you may tap or untap target permanent" (CR 503.1): on turn 4, Bot2's upkeep,
+# Bot1 (the controller) targets Bot2's Island, a land, and chooses Tap, so the land is tapped in that upkeep. A land is a permanent (CR 110.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Tidal Force
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tidal Force.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+[T4 Bot2.Upkeep]
+Bot1.Target(Bot2.Battlefield.Island)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(Tap)
+? Stack.Count = 0
+? Bot2.Battlefield.Island.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Island.Tapped = true

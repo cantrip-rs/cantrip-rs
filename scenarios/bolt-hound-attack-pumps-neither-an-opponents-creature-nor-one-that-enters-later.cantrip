@@ -1,0 +1,34 @@
+# Bolt Hound: "other creatures you control get +1/+0 until end of turn" (CR 611.2c). It attacks on turn 3: Bot1's Memnite is
+# 2/1, but Bot2's Memnite stays 1/1, and the Ornithopter Bot1 casts after combat, once the ability has resolved, keeps power 0.
+# 20 - 2 = 18.
+
+[Bot1 Deck]
+Black Lotus
+Bolt Hound
+Memnite
+Ornithopter
+Mountain x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bolt Hound.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Bolt Hound > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Life = 18

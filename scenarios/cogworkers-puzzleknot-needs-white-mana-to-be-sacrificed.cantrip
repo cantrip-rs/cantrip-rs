@@ -1,0 +1,30 @@
+# Cogworker's Puzzleknot: "{1}{W}, Sacrifice this artifact". On turn 3 Bot1 has two mana sources, Mox Jet and Mox Ruby,
+# and neither makes
+# white: the ability is refused, and the Puzzleknot stays.
+
+[Bot1 Deck]
+Cogworker's Puzzleknot
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cogworker's Puzzleknot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cogworker's Puzzleknot.Activate(Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Cogworker's Puzzleknot.Tapped = false
+Bot1.Battlefield.Servo Token#2 = (absent)

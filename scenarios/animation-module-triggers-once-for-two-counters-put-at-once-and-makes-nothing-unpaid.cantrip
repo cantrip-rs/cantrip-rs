@@ -1,0 +1,50 @@
+# Animation Module: "Whenever one or more +1/+1 counters are put on a permanent you control". Cave of Temptation puts
+# two on Grizzly Bears at
+# once: one trigger, not two. All of Bot1's mana was spent on the Cave, so the {1} can't be paid and there is no Servo.
+
+[Bot1 Deck]
+Animation Module
+Cave of Temptation
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cave of Temptation.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Animation Module.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Cave of Temptation.Activate(Grizzly Bears; Ability: {4})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Servo Token = (absent)
+Bot1.Battlefield.Count = 6

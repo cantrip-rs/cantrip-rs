@@ -1,0 +1,56 @@
+# Monkey Cage: "When a creature enters" is any creature, a token too. Bot1's own Cogworker's Puzzleknot makes a Servo
+# token, whose mana value is 0 (CR 202.3a), so the Cage is sacrificed and no Monkey is made. The Puzzleknot, no
+# creature, did not trigger it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Monkey Cage
+Mox Jet
+Mox Pearl
+Cogworker's Puzzleknot
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Monkey Cage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cogworker's Puzzleknot.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Monkey Cage.Tapped = false
+? Bot1.Battlefield.Servo Token = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Monkey Cage; Black Lotus
+Bot1.Battlefield.Count = 6

@@ -1,0 +1,46 @@
+# Gustcloak Harrier attacks and Bot2's Birds of Paradise (flying 0/1) blocks it: Bot1 accepts the "you may", so it untaps, leaves combat and deals no damage (CR 509.3c, 506.4, 701.26b).
+[Bot1 Deck]
+Gustcloak Harrier
+Mox Pearl
+Mox Pearl
+Plains
+Plains x20
+[Bot2 Deck]
+Birds of Paradise
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Birds of Paradise.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Gustcloak Harrier.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gustcloak Harrier > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Birds of Paradise > Gustcloak Harrier)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Gustcloak Harrier.Tapped = false
+[T6 Bot2.Main1]
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Gustcloak Harrier.Tapped = false

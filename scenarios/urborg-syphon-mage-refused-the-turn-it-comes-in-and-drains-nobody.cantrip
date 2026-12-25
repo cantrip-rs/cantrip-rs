@@ -1,0 +1,39 @@
+# Urborg Syphon-Mage: "{2}{B}, {T}, Discard a card: Each other player loses 2 life. You gain life equal to the life lost this way."
+# Cast on turn 1 it is summoning sick, so its {T} ability is refused (CR 302.6, 602.5a) and nothing is lost by Bot2 or Bot3. Bot1 stays at 20,
+# and Syphon-Mage stays untapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Urborg Syphon-Mage
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Urborg Syphon-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Urborg Syphon-Mage.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+? Bot2.Life = 20
+? Bot3.Life = 20
+? Bot1.Life = 20
+? Bot1.Battlefield.Urborg Syphon-Mage.Tapped = false

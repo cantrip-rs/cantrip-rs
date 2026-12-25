@@ -1,0 +1,76 @@
+# Yuan Shao's Infantry {3}{R} (CR 509.1b, 500.8): "attacks alone, this creature can't be blocked this combat" ends with its combat.
+# Turn 5: Infantry attacks alone (Bot2's Ornithopter refused), then Overpowering Attack, cast in Main 2, adds a combat (CR 500.8).
+# In the added combat Infantry attacks with Memnite, so the trigger does not fire and Ornithopter may block it. Under the real rule
+# the block is legal: Infantry deals 2 to Ornithopter (dies), Memnite deals 1 (20 -> 18 -> 17). An EndOfTurn duration would still refuse it.
+
+[Bot1 Deck]
+Yuan Shao's Infantry
+Black Lotus
+Mox Ruby
+Mox Pearl
+Overpowering Attack
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yuan Shao's Infantry.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Yuan Shao's Infantry > Bot2)
+! Bot2.Block(Ornithopter > Yuan Shao's Infantry)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Overpowering Attack.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Attack(Yuan Shao's Infantry > Bot2; Memnite > Bot2)
+Bot2.Block(Ornithopter > Yuan Shao's Infantry)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter = (absent)

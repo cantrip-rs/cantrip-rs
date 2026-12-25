@@ -1,0 +1,60 @@
+# "Whenever Mirri attacks, each opponent can't block with more than one creature this combat." (CR 509.1b), in a game of three. In turn 4
+# Mirri attacks Bot2 and Memnite attacks Bot3: neither may block with both its creatures, each blocks with one. Waves of Aggression
+# untaps the attackers and adds a combat phase, where Memnite alone attacks Bot2, who blocks it with two creatures.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mirri, Weatherlight Duelist
+Memnite
+Black Lotus x2
+Waves of Aggression
+Island x13
+
+[Bot2 Deck]
+Ornithopter x2
+Phyrexian Walker
+Island x17
+
+[Bot3 Deck]
+Ornithopter
+Phyrexian Walker
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mirri, Weatherlight Duelist.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Mirri, Weatherlight Duelist > Bot2; Memnite > Bot3)
+? Turn = 4
+! Bot2.Block(Ornithopter > Mirri, Weatherlight Duelist; Phyrexian Walker > Mirri, Weatherlight Duelist)
+Bot2.Block(Phyrexian Walker > Mirri, Weatherlight Duelist)
+! Bot3.Block(Ornithopter > Memnite; Phyrexian Walker > Memnite)
+Bot3.Block(Ornithopter > Memnite)
+[T4 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Waves of Aggression.Cast
+Bot1.Attack(Memnite > Bot2)
+? Turn = 4
+Bot2.Block(Ornithopter#1 > Memnite; Ornithopter#2 > Memnite)
+? Combat.Blocks.Count = 2
+[T4 Bot1.End]
+
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 20

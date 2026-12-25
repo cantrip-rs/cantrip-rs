@@ -1,0 +1,49 @@
+# Genesis Chamber: "if this artifact is untapped". Bot1's Pestermite enters, and its enters trigger taps the Chamber before the
+# Chamber's trigger for Pestermite resolves. The intervening "if" is checked again on resolution (CR 603.4, 608.2h), and the Chamber
+# is tapped then, so Bot1 gets no Myr. Bot1 untaps only on turn 3, so on turn 2 the Chamber is still tapped when Bot2's Grizzly
+# Bears enters: no trigger, and Bot2 gets no Myr either.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Genesis Chamber
+Black Lotus
+Pestermite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Genesis Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Pestermite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Genesis Chamber)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Genesis Chamber.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Genesis Chamber.Tapped = true
+Bot1.Battlefield.Count = 4
+Bot2.Battlefield.Count = 1

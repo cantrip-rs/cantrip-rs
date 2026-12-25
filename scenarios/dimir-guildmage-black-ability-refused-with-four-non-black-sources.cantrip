@@ -1,0 +1,58 @@
+# Dimir Guildmage ({U/B}{U/B} 2/2): cast turn 1 with Mox Jet and Mox Sapphire. Then Mox Pearl, Mox Ruby, Mox Emerald and Plains stay untapped:
+# four non-black sources. "{3}{B}, Target player discards" is refused for want of black, though the four mana are enough in number.
+
+[Bot1 Deck]
+Dimir Guildmage
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dimir Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Dimir Guildmage.Activate(Ability: {3}{B}; Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 0

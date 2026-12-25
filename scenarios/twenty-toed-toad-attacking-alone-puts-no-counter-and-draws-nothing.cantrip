@@ -1,0 +1,45 @@
+# Twenty-Toed Toad attacks alone on turn 5: "attack with two or more creatures" does not trigger, so there is no counter and no
+# draw, and Toad deals its 3 (Bot2 to 17). The turn-5 draw is the only card Bot1 draws, so the hand holds 4 cards.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Sol Ring
+Twenty-Toed Toad
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Twenty-Toed Toad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Twenty-Toed Toad > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Twenty-Toed Toad.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Twenty-Toed Toad.Power = 3
+Bot1.Hand.Count = 4

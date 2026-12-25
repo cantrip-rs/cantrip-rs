@@ -18,6 +18,8 @@ mod x_rules;
 #[cfg(test)]
 mod computed_x_tests;
 #[cfg(test)]
+mod loyalty_twice_tests;
+#[cfg(test)]
 mod ability_acquisition_identity_tests;
 #[cfg(test)]
 mod expend_tests;
@@ -189,6 +191,8 @@ mod extra_turn_history_tests;
 #[cfg(test)]
 mod turn_skip_tests;
 #[cfg(test)]
+mod combat_skip_tests;
+#[cfg(test)]
 mod additional_phase_tests;
 #[cfg(test)]
 mod surge_freerunning_tests;
@@ -206,6 +210,8 @@ mod rule_sources_tests;
 mod can_gain_life_tests;
 #[cfg(test)]
 mod life_together_tests;
+#[cfg(test)]
+mod skip_next_tests;
 #[cfg(test)]
 mod damage_life_results_tests;
 #[cfg(test)]
@@ -1602,6 +1608,7 @@ impl Game {
                     power: c.power,
                     toughness: c.toughness,
                     base_power: c.base_power,
+                    base_toughness: c.base_toughness,
                     keywords: c.keywords,
                     toxic: c.toxic,
                     protection: c.protection_colors(),
@@ -1611,6 +1618,7 @@ impl Game {
                     protection_subtypes: c.protection_subtypes,
                     protection_creatures_without: c.protection_creatures_without,
                     protection_mana_value: c.protection_mana_value,
+                    protection_name: c.protection_name,
                     spell: c.spell,
                     protection_colored_spells: c.protection_colored_spells,
                     protection_multicolored: c.protection_multicolored,
@@ -1623,6 +1631,7 @@ impl Game {
                     modified: false,
                     suspected: false,
                     goaded: false,
+                    producible: None,
                     blocking: false,
                     blocked_creatures: Default::default(),
                     blocking_creatures: Default::default(),
@@ -1689,15 +1698,18 @@ impl Game {
     /// Whether a resolved rule about an open set applies to `id` now (CR 611.2c): the same callback as the rules ask,
     /// through the words captured when the effect began. Projections and diagnostic dumps must not ask it through the
     /// source's later text. Island Sanctuary's attack exception and Falter's blocking restriction use this interface. A rule
-    /// about spells (`LastingRuleKind::about_spells`) takes in only a spell on the stack, the only object the rules ask it of.
+    /// about spells (`LastingRuleKind::about_spells`) takes in only a spell on the stack, the only object the rules ask it of;
+    /// one about what a player may cast or play (`LastingRuleKind::about_plays`) takes in none.
     pub fn lasting_rule_applies(&self, effect: &ContinuousEffect, id: ObjectId) -> bool {
-        let EffectKind::LastingRule { card, index, about } = effect.kind else { return false };
+        let EffectKind::LastingRule { card, index, about, .. } = effect.kind else { return false };
         self.cards.get(card).lasting_rules.get(index as usize).is_some_and(|rule| {
-            if rule.rule.about_spells() && !self.state.obj(id).zone.is(ZoneKind::Stack) {
+            if rule.rule.about_plays() || (rule.rule.about_spells() && !self.state.obj(id).zone.is(ZoneKind::Stack)) {
                 return false;
             }
             let reads = cast::as_cast::WithWords::effect(self, effect);
-            (rule.applies)(&reads, &static_rules::lasting_asker(self, effect, RuleList::LastingRules, card, usize::from(index)), about, id)
+            // One about a player's next turn takes in nothing before that turn begins.
+            !matches!(effect.duration, Duration::DuringNextTurnOf(_))
+                && (rule.applies)(&reads, &static_rules::lasting_asker(self, effect, RuleList::LastingRules, card, usize::from(index)), about, id)
         })
     }
 
@@ -1735,6 +1747,12 @@ impl Game {
     /// from each of your opponents"), as the protection of `Chars::PLAYER`: none where they give none.
     pub fn player_static_protection(&self, player: PlayerId) -> Option<Chars> {
         layers::player_static_protection(self.cards, &self.state, &self.log, player)
+    }
+
+    /// The names the static abilities on the battlefield give `player` protection from right now (CR 702.16a, 201.2a: "You have
+    /// protection from the chosen card name"), each once.
+    pub fn player_protection_names(&self, player: PlayerId) -> Vec<&'static str> {
+        layers::player_protection_names(self.cards, &self.state, &self.log, player)
     }
 
     /// Whether `player` can't lose life right now (CR 119.8): a static ability on the battlefield says so.
@@ -4106,6 +4124,7 @@ impl cantrip_api::Game for Cx<'_> {
             ChosenValue::Color(color) => cantrip_state::Kept::Color(color),
             ChosenValue::Number(number) => cantrip_state::Kept::Number(number),
             ChosenValue::Name(name) => cantrip_state::Kept::Name(name),
+            ChosenValue::Subtype(subtype) => cantrip_state::Kept::Subtype(subtype),
         };
         ops::remember_chosen(self, by, value);
     }
@@ -4189,6 +4208,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::put_onto_battlefield_attached(self, object, controller, host).map_err(|_| Suspend)
     }
 
+    fn put_onto_battlefield_attached_to_player(&mut self, object: ObjectId, controller: PlayerId, player: PlayerId) -> Result<Option<ObjectId>, Suspend> {
+        ops::put_onto_battlefield_attached_to_player(self, object, controller, player).map_err(|_| Suspend)
+    }
+
     fn put_all_onto_battlefield_attached(&mut self, objects: &[(ObjectId, PlayerId, ObjectId)]) -> Result<Vec<Option<ObjectId>>, Suspend> {
         ops::put_all_onto_battlefield_attached(self, objects).map_err(|_| Suspend)
     }
@@ -4268,6 +4291,14 @@ impl cantrip_api::Game for Cx<'_> {
         ops::create_token_copies_tapped(self, values, controller, count, tapped).map_err(|_| Suspend)
     }
 
+    fn create_token_copies_attached(&mut self, copies: &[(Copiable, PlayerId, ObjectId)]) -> Result<Vec<ObjectId>, Suspend> {
+        ops::create_token_copies_attached(self, copies).map_err(|_| Suspend)
+    }
+
+    fn create_token_copies_with_counters(&mut self, values: Copiable, controller: PlayerId, count: u32, counters: &[(CounterKind, i32)]) -> Result<Vec<ObjectId>, Suspend> {
+        ops::create_token_copies_with_counters(self, values, controller, count, counters).map_err(|_| Suspend)
+    }
+
     fn create_token_copies_attacking(&mut self, values: Copiable, controller: PlayerId, count: u32, tapped: bool, defender: Option<Target>) -> Result<Vec<ObjectId>, Suspend> {
         ops::create_token_copies_attacking(self, values, controller, count, tapped, defender).map_err(|_| Suspend)
     }
@@ -4316,6 +4347,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::meld(self, first, second, controller).map_err(|_| Suspend)
     }
 
+    fn meld_attacking(&mut self, first: ObjectId, second: ObjectId, controller: PlayerId, defender: Target) -> Result<Option<ObjectId>, Suspend> {
+        ops::meld_attacking(self, first, second, controller, defender).map_err(|_| Suspend)
+    }
+
     fn transform(&mut self, permanent: ObjectId) -> Result<(), Suspend> {
         ops::transform(self, permanent, None).map_err(|_| Suspend)
     }
@@ -4354,6 +4389,14 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn copy_ability(&mut self, ability: Target, copier: PlayerId, new_targets: bool) -> Result<Option<u32>, Suspend> {
         ops::copy_ability(self, ability, copier, new_targets).map_err(|_| Suspend)
+    }
+
+    fn other_things_it_could_target(&self, of: Target) -> Vec<Target> {
+        ops::other_things_it_could_target(self, of)
+    }
+
+    fn copy_targeting(&mut self, of: Target, copier: PlayerId, to: Target) -> Result<(), Suspend> {
+        ops::copy_targeting(self, of, copier, to).map_err(|_| Suspend)
     }
 
     fn delayed_trigger_about(&mut self, when: DelayedWhen, source: ObjectId, controller: PlayerId, ability: AbilityRef, objects: &[ObjectId]) {
@@ -4494,6 +4537,10 @@ impl cantrip_api::Game for Cx<'_> {
         self.g.state.update_turn(|t| t.extra_end_steps = t.extra_end_steps + 1);
     }
 
+    fn add_upkeep_step(&mut self) {
+        self.g.state.update_turn(|t| t.extra_upkeep_steps += 1);
+    }
+
     fn end_the_turn(&mut self) -> Result<(), Suspend> {
         turn::end_the_turn(self).map_err(|_| Suspend)
     }
@@ -4506,8 +4553,18 @@ impl cantrip_api::Game for Cx<'_> {
         ops::lose_game(self, player);
     }
 
+    fn lose_game_together(&mut self, players: &[PlayerId]) {
+        ops::lose_game_together(self, players);
+    }
+
     fn draw_game(&mut self) {
         ops::draw_game(self);
+    }
+
+    fn give_contract(&mut self, player: PlayerId, amount: u32) {
+        // As experience (CR 122.6, 608.2).
+        let by = self.doer();
+        counters::put_on_player(self, player, counters::PlayerCounts { contract: amount, ..Default::default() }, by);
     }
 
     fn give_experience(&mut self, player: PlayerId, amount: u32) {
@@ -5184,7 +5241,11 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn allow_play_exiled_with(&mut self, by: Linked, player: PlayerId, grant: PlayGrant, one: bool) {
-        self.permit(Playable::ExiledWith { by, one }, by.object, player, grant);
+        self.permit(Playable::ExiledWith { by, one, owned: false }, by.object, player, grant);
+    }
+
+    fn allow_play_own_exiled_with(&mut self, by: Linked, player: PlayerId, grant: PlayGrant) {
+        self.permit(Playable::ExiledWith { by, one: false, owned: true }, by.object, player, grant);
     }
 
     fn could_cast_transformed_during_resolution(&mut self, card: ObjectId) -> bool {
@@ -5213,6 +5274,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn venture(&mut self, player: PlayerId) -> Result<(), Suspend> {
         designations::venture(self, player).map_err(|_| Suspend)
+    }
+
+    fn venture_into_the_dungeon(&mut self, player: PlayerId) -> Result<(), Suspend> {
+        designations::venture_into_the_dungeon(self, player).map_err(|_| Suspend)
     }
 
     fn increase_speed(&mut self, player: PlayerId, amount: u8) {
@@ -5554,6 +5619,8 @@ mod keyword_family_tests;
 
 #[cfg(test)]
 mod combat_group_tests;
+#[cfg(test)]
+mod another_players_hand_tests;
 
 #[cfg(test)]
 mod combat_delayed_tests;

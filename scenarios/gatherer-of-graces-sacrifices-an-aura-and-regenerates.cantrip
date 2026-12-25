@@ -1,0 +1,66 @@
+# Gatherer of Graces: "+1/+1 for each Aura attached to it" and "Sacrifice an Aura: Regenerate this creature." (CR 613.4c, 701.19a). Bestial Bloodline (+2/+2) is cast on it on turn 1,
+# so it is 4/5. On turn 4 Bot2's Lightning Bolt (3) targets it. In response Bot1 sacrifices the Aura: the Gatherer becomes 1/2 with no damage, and the regeneration shield
+# resolves before the Bolt. The Bolt then destroys it once, and the shield replaces that destruction: it is tapped, undamaged, and Power 1. Bot1 stays at 20.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Emerald
+Gatherer of Graces
+Bestial Bloodline
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Gatherer of Graces.Cast
+Bot1.Hand.Bestial Bloodline.Cast(Bot1.Battlefield.Gatherer of Graces)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+? Bot1.Battlefield.Gatherer of Graces.Power = 4
+? Bot1.Battlefield.Gatherer of Graces.Toughness = 5
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gatherer of Graces)
+Bot1.Battlefield.Gatherer of Graces.Activate
+Bot1.Choose(Bestial Bloodline)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Gatherer of Graces.Tapped = true
+Bot1.Battlefield.Gatherer of Graces.Damage = 0
+Bot1.Battlefield.Gatherer of Graces.Power = 1
+Bot1.Graveyard = Bestial Bloodline

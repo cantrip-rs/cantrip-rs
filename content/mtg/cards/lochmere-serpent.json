@@ -1,0 +1,11 @@
+{
+  "name": "Lochmere Serpent",
+  "manaCost": "{4}{U}{B}",
+  "type": "Creature — Serpent",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Flash\n{U}, Sacrifice an Island: This creature can't be blocked this turn.\n{B}, Sacrifice a Swamp: You gain 1 life and draw a card.\n{U}{B}: Exile five target cards from an opponent's graveyard. Return this card from your graveyard to your hand. Activate only as a sorcery.",
+  "keywords": [
+    "Flash"
+  ]
+}

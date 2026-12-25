@@ -1,0 +1,43 @@
+# Shadow Guildmage's {U}, {T} ability puts Memnite (a 0-cost artifact creature Bot1 controls) on top of its owner's library. Memnite is
+# drawn again on turn 5, not turn 3, because the turn-3 draw happened before the ability (CR 400.3).
+
+[Bot1 Deck]
+Mox Jet
+Shadow Guildmage
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadow Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Shadow Guildmage.Activate(Bot2.Battlefield.Memnite; Ability: #1)
+Bot1.Battlefield.Shadow Guildmage.Activate(Bot1.Battlefield.Memnite; Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Memnite = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Hand.Memnite.Power = 1

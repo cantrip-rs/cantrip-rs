@@ -1,0 +1,40 @@
+# Frost Titan: "Whenever this creature ... attacks, tap target permanent". Attacking on turn 3 it taps Bot2's Ornithopter, which
+# is still tapped after the untap step of turn 4 (CR 502.3) and untaps on turn 6. Bot2 takes 6.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Show and Tell
+Frost Titan
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Frost Titan)
+Bot2.Choose(Ornithopter)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Frost Titan > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Life = 14
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false

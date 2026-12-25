@@ -1,0 +1,57 @@
+# Bot1 pays {2}{R} twice: Bloodthirsty Adversary gets two counters, both Lightning Bolts are exiled and both copies cast. Black
+# Lotus is no instant or sorcery. With haste it attacks as a 4/4.
+
+[Bot1 Deck]
+Black Lotus x4
+Lightning Bolt x2
+Bloodthirsty Adversary
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bloodthirsty Adversary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R}{R}
+Bot1.PayCost(Times: 2)
+? Bot1.Mana = {R}{R}
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt#1; Bot1.Graveyard.Lightning Bolt#2)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 4
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 8
+? Bot1.Battlefield.Bloodthirsty Adversary.Counters.PlusOnePlusOne = 2
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodthirsty Adversary > Bot2)
+[T1 Bot1.CombatDamage]
+
+[Expect]
+Bot2.Life = 4
+Exile = Lightning Bolt; Lightning Bolt
+Bot1.Battlefield.Bloodthirsty Adversary.Power = 4

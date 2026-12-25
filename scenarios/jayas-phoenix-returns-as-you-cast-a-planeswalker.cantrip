@@ -1,0 +1,52 @@
+# Jaya's Phoenix is in Bot1's graveyard. Bot2's planeswalker and Bot1's Memnite do nothing for it. Bot1's Ajani triggers it, and
+# it returns before Ajani resolves.
+
+[Bot1 Deck]
+Black Lotus x2
+Entomb
+Memnite
+Ajani, Caller of the Pride
+Mountain x2
+Island
+Jaya's Phoenix
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Ajani, Caller of the Pride
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Jaya's Phoenix)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ajani, Caller of the Pride.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Caller of the Pride.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Jaya's Phoenix.Power = 3
+? Stack = Ajani, Caller of the Pride
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Jaya's Phoenix; Ajani, Caller of the Pride
+Bot1.Graveyard = Black Lotus; Entomb; Black Lotus

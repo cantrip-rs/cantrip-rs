@@ -1,0 +1,49 @@
+# Hangarback Walker with X=2 is a 2/2 with two +1/+1 counters. Bot2's Disfigure gives it -2/-2 on turn 2: its toughness is 0, so it dies (a
+# -1/-1 or -2/-2 kill). Its death trigger still counts the +1/+1 counters it had on the battlefield (CR 608.2h, 122.1): two 1/1 colorless
+# Thopters with flying.
+
+[Bot1 Deck]
+Hangarback Walker
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Disfigure
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hangarback Walker.Cast(X: 2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Hangarback Walker)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Hangarback Walker
+Bot2.Graveyard = Disfigure
+Bot1.Battlefield.Thopter Token#1.Token = true
+Bot1.Battlefield.Thopter Token#2.Token = true
+Bot1.Battlefield.Thopter Token#3 = (absent)
+Stack.Count = 0

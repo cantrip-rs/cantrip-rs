@@ -1,0 +1,51 @@
+# Gustcloak Savior: Bot1's two Memnites attack; two of Bot2's Memnites block the first and one blocks the second. Each attacker became
+# blocked once (CR 509.3c), so two abilities trigger. Bot1 accepts one, whose Memnite untaps and leaves combat (CR 506.4), and declines
+# the other, whose Memnite stays tapped and trades with its blocker.
+
+[Bot1 Deck]
+Gustcloak Savior
+Mox Pearl
+Mox Pearl
+Black Lotus
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gustcloak Savior.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot2.Block(Memnite#1 > Memnite#1; Memnite#2 > Memnite#1; Memnite#3 > Memnite#2)
+Bot1.Triggers(Gustcloak Savior; Gustcloak Savior)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Life = 20

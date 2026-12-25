@@ -1,0 +1,27 @@
+# "If an enchantment was put into your graveyard from the battlefield this turn" (CR 603.4): the only permanent put there is a sacrificed
+# Black Lotus, an artifact, so nothing triggers at the end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Island x20
+Kami of Transience
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Kami of Transience)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Black Lotus; Entomb; Kami of Transience

@@ -11,6 +11,9 @@ use cantrip_state::{Frame, FrameKind};
 
 const ME: PlayerId = PlayerId(0);
 
+/// {2/R}: a monocolored hybrid symbol, which is generic mana once it is announced as {2} (CR 107.4e, 601.2b).
+static TWOBRID_PROBE: CardDef = CardDef { name: "Route Twobrid Probe", cost: ManaCost { twobrid: [0, 0, 0, 1, 0], ..ManaCost::ZERO }, ..PROBE_SPELL };
+
 static PROBE_SPELL: CardDef = CardDef {
     name: "Route Probe",
     oracle: true,
@@ -633,7 +636,7 @@ fn table() -> &'static CardTable {
     static TABLE: OnceLock<CardTable> = OnceLock::new();
     TABLE.get_or_init(|| {
         CardTable::new([
-            &PROBE_SPELL,
+            &PROBE_SPELL, &TWOBRID_PROBE,
             &BENDER_SPELL,
             &RED_BEAR,
             &RED_BENDER_SPELL,
@@ -1847,7 +1850,7 @@ fn every_way_a_permanent_gives_is_a_cast_of_its_own_with_its_own_terms() {
 static FUSED_PLAIN_HALF: CardDef = CardDef { name: "Route Fused Plain Half", ..PROBE_SPELL };
 static FUSED_X_HALF: CardDef = CardDef { name: "Route Fused X Half", cost: ManaCost { x: 1, ..ManaCost::ZERO }, ..PROBE_SPELL };
 static FUSED_MODAL_HALF: CardDef = CardDef { name: "Route Fused Modal Half", modal: Some(&FUSED_MODES), ..PROBE_SPELL };
-static FUSED_MODES: ModalDef = ModalDef { modes: &[], min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0 };
+static FUSED_MODES: ModalDef = ModalDef { modes: &[], min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0, at_random: false };
 static FUSE_WITH_X: CardDef =
     CardDef { name: "Route Fuse With X", oracle: true, split: Some((&FUSED_X_HALF, &FUSED_PLAIN_HALF)), fuse: true, ..CardDef::BLANK };
 static FUSE_WITH_MODES: CardDef =
@@ -2332,6 +2335,11 @@ fn a_foretell_cost_of_the_mana_cost_reduced_is_worked_out_from_the_face_cast() {
         ("Route Probe", 0, 1, 1),
         ("Route Probe", 0, 2, 0),
         ("Route Probe", 0, 3, 0),
+        // Announced as {2} (CR 601.2b, 118.7a): what the reduction then takes off.
+        ("Route Twobrid Probe", 0, 0, 2),
+        ("Route Twobrid Probe", 0, 1, 1),
+        ("Route Twobrid Probe", 0, 2, 0),
+        ("Route Twobrid Probe", 0, 3, 0),
         ("Route Adventure Probe", 0, 1, 1),
         ("Route Adventure Probe", WAY_ADVENTURE, 0, 1),
         ("Route Adventure Probe", WAY_ADVENTURE, 1, 0),

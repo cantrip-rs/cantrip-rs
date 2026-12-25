@@ -1,0 +1,82 @@
+# Neyith of the Dire Hunt: Bot1 has the mana but declines to pay at the beginning of combat. Memnite stays 1/1 and Bot2 may
+# leave it unblocked: Bot2 takes 1, no creature became blocked and Bot1 draws nothing. On Bot2's turn 4 Neyith asks nothing,
+# and Bot2's creature becoming blocked by Memnite draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Neyith of the Dire Hunt
+Mox Jet
+Mox Pearl
+Mox Ruby
+Memnite
+Forest x12
+
+[Bot2 Deck]
+Hill Giant
+Black Lotus
+Mountain
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Neyith of the Dire Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Decline
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Hand.Count = 1
+[T4 Bot2.BeginCombat]
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Neyith of the Dire Hunt > Hill Giant)
+? Combat.Blocks = Neyith of the Dire Hunt > Hill Giant
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Neyith of the Dire Hunt; Black Lotus
+Bot2.Graveyard = Hill Giant; Black Lotus

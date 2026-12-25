@@ -1,0 +1,11 @@
+{
+  "name": "Cackling Imp",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Imp",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{T}: Target player loses 1 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

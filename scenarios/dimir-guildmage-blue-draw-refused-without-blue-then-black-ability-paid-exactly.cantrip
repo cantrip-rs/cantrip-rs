@@ -1,0 +1,57 @@
+# Dimir Guildmage ({U/B}{U/B} 2/2): cast with Mox Jet and Swamp (two black for the hybrid). On turn 3 there is no blue: the {3}{U} draw is refused.
+# Mox Jet, Swamp, Mox Pearl and Mox Ruby then pay {3}{B} exactly; Bot2 discards an Island and the pool is empty.
+
+[Bot1 Deck]
+Dimir Guildmage
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dimir Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Dimir Guildmage.Activate(Ability: {3}{U}; Bot1; Mana: short)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Dimir Guildmage.Activate(Ability: {3}{B}; Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Bot2.Graveyard.Count = 1
+? Bot2.Hand.Count = 6

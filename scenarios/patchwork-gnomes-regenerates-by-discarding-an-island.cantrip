@@ -1,0 +1,46 @@
+# Patchwork Gnomes: "Discard a card: Regenerate this creature." (CR 701.19a, 118.3). Gnomes cast on turn 1 with three Moxen; on turn 2 Bot2's Shock kills the 2/1,
+# and Bot1 discards an Island to regenerate it: the Gnomes survive tapped with no damage.
+[Bot1 Deck]
+Patchwork Gnomes
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Shock
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Patchwork Gnomes.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Patchwork Gnomes)
+Bot1.Battlefield.Patchwork Gnomes.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 2
+Bot1.Battlefield.Patchwork Gnomes.Tapped = true
+Bot1.Battlefield.Patchwork Gnomes.Damage = 0
+Bot1.Graveyard = Island

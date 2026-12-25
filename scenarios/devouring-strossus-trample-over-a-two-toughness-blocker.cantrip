@@ -1,0 +1,82 @@
+# Devouring Strossus: "Trample" (CR 702.19b): Memnite is sacrificed to the upkeep trigger on turn 9 and the 9/9 Strossus attacks. Bot2's Ornithopter (0/2, flying) blocks;
+# the Strossus assigns 2 damage to it and the other 7 go over to Bot2, which drops from 20 to 13.
+[Bot1 Deck]
+Devouring Strossus
+Memnite
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Swamp
+Swamp
+Island x20
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Devouring Strossus.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Choose(Memnite)
+[T9 Bot1.Main1]
+Bot1.Attack(Devouring Strossus > Bot2)
+Bot2.Block(Ornithopter > Devouring Strossus)
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 9
+Bot2.Life = 13
+Bot2.Graveyard = Ornithopter

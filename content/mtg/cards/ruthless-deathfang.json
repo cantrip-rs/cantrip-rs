@@ -1,0 +1,11 @@
+{
+  "name": "Ruthless Deathfang",
+  "manaCost": "{4}{U}{B}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you sacrifice a creature, target opponent sacrifices a creature of their choice.",
+  "keywords": [
+    "Flying"
+  ]
+}

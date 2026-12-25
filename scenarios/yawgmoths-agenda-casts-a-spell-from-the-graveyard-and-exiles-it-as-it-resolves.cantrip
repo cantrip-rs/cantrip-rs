@@ -1,0 +1,47 @@
+# Yawgmoth's Agenda: its controller casts Lightning Bolt from the graveyard, which resolves and would be put into the
+# graveyard, so it is exiled instead (CR 601.2a, 614.1a). Lightning Bolt went to the graveyard on turn 1 before the
+# Agenda was out; Black Lotus was sacrificed to cast the Agenda, so it is in the graveyard too. Bot1 pays {R} from the
+# Mountain on turn 5 (CR 604, 118.9).
+
+[Bot1 Deck]
+Mountain
+Swamp
+Swamp
+Lightning Bolt
+Yawgmoth's Agenda
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Yawgmoth's Agenda.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: cast spells from your graveyard)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Exile = Lightning Bolt
+Bot1.Battlefield = Yawgmoth's Agenda; Mountain; Swamp; Swamp

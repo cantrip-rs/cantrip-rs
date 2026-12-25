@@ -1,0 +1,6 @@
+{
+  "name": "Arcane Spyglass",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}, Sacrifice a land: Draw a card and put a charge counter on this artifact.\nRemove three charge counters from this artifact: Draw a card."
+}

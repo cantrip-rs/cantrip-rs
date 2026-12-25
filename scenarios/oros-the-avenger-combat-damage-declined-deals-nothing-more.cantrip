@@ -1,0 +1,76 @@
+# Oros, the Avenger (6/6 flying): same setup as the paid scenario, but Bot1 declines the {2}{W} payment. Oros's combat damage still lands on
+# Bot2 (20 to 14). Grizzly Bears (2/2) cannot block the flyer, and Bristlepack Sentry (3/3) takes nothing: both stay on the battlefield undamaged.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Plains
+Mox Jet
+Swamp
+Mox Pearl
+Oros, the Avenger
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Bristlepack Sentry
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Bristlepack Sentry.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oros, the Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Oros, the Avenger > Bot2)
+! Bot2.Block(Grizzly Bears > Oros, the Avenger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Battlefield.Bristlepack Sentry.Damage = 0

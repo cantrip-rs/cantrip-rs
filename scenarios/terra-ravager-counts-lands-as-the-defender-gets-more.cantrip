@@ -1,0 +1,62 @@
+# Terra Ravager {2}{R}{R}, 0/4: "Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of lands defending
+# player controls." Bot2 plays its Forest on turn 2 and turn 4, so it has two lands on Bot1's turn 5 (its Mox Ruby is not a land); Bot1 has
+# three lands by then, which is not counted. X = 2: the Ravager is 2/4 and Bot2 takes 2 damage (19 -> 17) on top of turn 3's 1.
+
+[Bot1 Deck]
+Terra Ravager
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mountain
+Mox Jet
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Terra Ravager.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Terra Ravager > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Terra Ravager > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Terra Ravager.Power = 2
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield.Terra Ravager.Power = 2
+Bot2.Life = 17

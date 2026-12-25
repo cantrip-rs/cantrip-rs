@@ -1,0 +1,35 @@
+# Flesh Reaver: "Whenever this creature deals damage to a creature or opponent, this creature deals that much damage to you."
+# Bot1 casts the 4/4 on turn 1 with a Mox Jet and a Mox Ruby, then on turn 3 attacks Bot2 with no blockers. Bot2 goes from 20 to 16,
+# and the trigger deals the 4 that was dealt back to Bot1 (20 to 16).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Flesh Reaver
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flesh Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Flesh Reaver > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 16

@@ -1,0 +1,34 @@
+# Gert and Old Lace, Runaways: the discard is a "may", and the search only follows a discard. Bot1 declines, so Grizzly Bears
+# stays in hand, nothing is searched for, and the library is not shuffled.
+
+[Bot1 Deck]
+Gert and Old Lace, Runaways
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Grizzly Bears
+Island
+Island
+Forest x3
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gert and Old Lace, Runaways.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Island; Island
+Bot1.Library.Count = 3
+Bot1.Shuffles = 0

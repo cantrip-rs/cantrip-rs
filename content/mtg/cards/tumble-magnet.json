@@ -1,0 +1,6 @@
+{
+  "name": "Tumble Magnet",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters with three charge counters on it.\n{T}, Remove a charge counter from this artifact: Tap target artifact or creature."
+}

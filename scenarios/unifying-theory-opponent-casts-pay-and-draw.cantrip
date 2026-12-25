@@ -1,0 +1,51 @@
+# Unifying Theory: "Whenever a player casts a spell, that player may pay {2}. If the player does, they draw a card."
+# Bot1 casts Unifying Theory on turn 3 (two Islands, {1}{U}). On turn 4 Bot2 casts Mox Pearl: the trigger goes on the stack above it,
+# and Bot2, the caster, pays {2} from two Forests and draws (7 cards in hand). Bot1, the controller, is not asked (CR 603.2, 118.12a).
+
+[Bot1 Deck]
+Island
+Island
+Unifying Theory
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unifying Theory.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+! Bot2.PayCost
+Bot2.Battlefield.Forest.Activate
+Bot2.PayCost
+? Bot2.Hand.Count = 7
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Life = 20
+Bot1.Hand.Count = 5
+Stack.Count = 0

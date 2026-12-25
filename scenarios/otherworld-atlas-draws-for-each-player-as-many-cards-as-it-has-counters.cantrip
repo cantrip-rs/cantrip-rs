@@ -1,0 +1,73 @@
+# Otherworld Atlas: "{T}: Put a charge counter on this artifact." and "{T}: Each player draws a card for each charge counter on this
+# artifact." (CR 118.3, 121.2) Tapped for a counter on turns 1 and 4 it can't be tapped again for the other ability. On turn 7 its
+# two counters make Bot1, Bot2 and Bot3 draw two each; the counters stay.
+
+[Bot1 Deck]
+Otherworld Atlas
+Black Lotus
+Sol Ring
+Forest
+Swamp
+Plains
+Memnite
+Mountain
+Storm Crow
+Ornithopter
+Grizzly Bears
+Watchwolf
+Eager Cadet
+Island x9
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Otherworld Atlas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Otherworld Atlas.Activate(Ability: Put a charge counter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Otherworld Atlas.Counters.Charge = 1
+! Bot1.Battlefield.Otherworld Atlas.Activate(Ability: Each player draws; Cost: short)
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Otherworld Atlas.Activate(Ability: Put a charge counter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+? Bot1.Hand = Mountain; Ornithopter; Plains; Storm Crow
+Bot1.Battlefield.Otherworld Atlas.Activate(Ability: Each player draws)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Mountain; Ornithopter; Plains; Storm Crow; Watchwolf
+Bot2.Hand.Count = 9
+Bot3.Hand.Count = 9
+Bot1.Battlefield.Otherworld Atlas.Counters.Charge = 2
+Bot1.Battlefield.Otherworld Atlas.Tapped = True

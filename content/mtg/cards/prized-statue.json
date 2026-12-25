@@ -1,0 +1,6 @@
+{
+  "name": "Prized Statue",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters or is put into a graveyard from the battlefield, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

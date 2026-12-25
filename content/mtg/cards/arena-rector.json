@@ -1,0 +1,8 @@
+{
+  "name": "Arena Rector",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature dies, you may exile it. If you do, search your library for a planeswalker card, put it onto the battlefield, then shuffle."
+}

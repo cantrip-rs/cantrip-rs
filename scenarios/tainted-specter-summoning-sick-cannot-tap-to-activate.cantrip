@@ -1,0 +1,45 @@
+# Tainted Specter cast on turn one has {T} in its ability's cost, so it is summoning sick: the activation is refused as short of its
+# tap, though Mox Jet and the lands would pay the mana. The positive control is the neighbouring scenarios, which activate the same
+# Specter on turn three; here nothing is discarded and no damage is dealt.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Tainted Specter
+Swamp
+Mox Jet
+Plains
+Plains
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tainted Specter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tainted Specter.Activate(Bot2; Cost: short)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Swamp; Mox Jet; Tainted Specter
+Bot1.Hand = Swamp; Plains; Plains
+Bot1.Graveyard = Black Lotus
+Bot1.Life = 20
+Bot2.Life = 20

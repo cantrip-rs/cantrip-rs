@@ -1,0 +1,11 @@
+{
+  "name": "Centaur Vinecrasher",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Plant Centaur",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Trample\nThis creature enters with a number of +1/+1 counters on it equal to the number of land cards in all graveyards.\nWhenever a land card is put into a graveyard from anywhere, you may pay {G}{G}. If you do, return this card from your graveyard to your hand.",
+  "keywords": [
+    "Trample"
+  ]
+}

@@ -1,0 +1,54 @@
+# Cradle Clearcutter cast in full for {6} is a colorless 3/6. Black Lotus (GGG), Mana Crypt (CC) and Mox Jet (B) pay the six exactly.
+# On turn 3 its tap adds three green (its power); three Llanowar Elves each cost {G}, so the third one leaves the pool empty.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Jet
+Cradle Clearcutter
+Llanowar Elves
+Llanowar Elves
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cradle Clearcutter.Cast
+? Stack.Cradle Clearcutter.ManaValue = 6
+? Stack.Cradle Clearcutter.Prototyped = (absent)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cradle Clearcutter.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cradle Clearcutter.Power = 3
+Bot1.Battlefield.Cradle Clearcutter.Toughness = 6
+Bot1.Battlefield.Cradle Clearcutter.Colors = (absent)
+Bot1.Battlefield.Cradle Clearcutter.ManaValue = 6
+Bot1.Battlefield.Cradle Clearcutter.Prototyped = (absent)

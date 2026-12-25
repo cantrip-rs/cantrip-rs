@@ -1,0 +1,43 @@
+# Sacred Guide's ability reveals the whole library when no card in it is white (CR 701.20): nothing goes to Bot1's hand, and
+# "all other cards revealed this way" is all eight cards, which go to exile. The positive control is the neighbouring scenario that
+# finds Savannah Lions below the cards it exiles.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Sacred Guide
+Plains
+Plains
+Plains
+Plains
+Island
+Forest
+Bog Rats
+Island
+Forest
+Bog Rats
+Island
+Forest
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sacred Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sacred Guide.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand = Plains; Plains; Plains; Plains
+Bot1.Battlefield = Plains
+Bot1.Graveyard = Sacred Guide; Black Lotus
+Exile.Count = 8
+Bot1.Library.Count = 0

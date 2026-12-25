@@ -1,0 +1,8 @@
+{
+  "name": "Duskana, the Rage Mother",
+  "manaCost": "{2}{R}{G}{W}",
+  "type": "Legendary Creature — Bear",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "When Duskana enters, draw a card for each creature you control with base power and toughness 2/2.\nWhenever a creature you control with base power and toughness 2/2 attacks, it gets +3/+3 until end of turn."
+}

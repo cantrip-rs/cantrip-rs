@@ -1,0 +1,49 @@
+# Magical Hack changes Swamp to Island in Crypt Ghast's text (CR 612.2): "Whenever you tap an Island for mana, add an
+# additional {B}". The Island then gives {U}{B}, and the Swamp only its own {B}.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Crypt Ghast
+Mox Sapphire
+Magical Hack
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crypt Ghast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Crypt Ghast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{B}
+Bot1.Battlefield.Swamp.Activate
+
+[Expect]
+Bot1.Mana = {U}{B}{B}

@@ -1,0 +1,26 @@
+# Traumatic Revelation: Bot2's hand holds a Memnite, but Bot1 chooses none of it ("Bot1.Choose()"), so "if you don't" applies: Bot1 incubates
+# 3 and gets an Incubator Token with three +1/+1 counters. Bot2 keeps all seven cards.
+
+[Bot1 Deck]
+Black Lotus
+Traumatic Revelation
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Traumatic Revelation.Cast(Bot2)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Incubator Token
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 3
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0

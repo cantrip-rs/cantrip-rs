@@ -1,0 +1,40 @@
+# Selenia, Dark Angel ({3}{W}{B}, 3/3 flying; Pay 2 life: Return Selenia to its owner's hand): cast on turn 1 with Black Lotus (3 blue),
+# Mox Pearl (W) and Mox Jet (B). Paying 2 life is the whole cost, so no mana is spent and the life total goes from 20 to 18 (CR 118.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Selenia, Dark Angel
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Selenia, Dark Angel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Selenia, Dark Angel.Power = 3
+Bot1.Battlefield.Selenia, Dark Angel.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Selenia, Dark Angel = (absent)
+Bot1.Hand.Selenia, Dark Angel.Power = 3

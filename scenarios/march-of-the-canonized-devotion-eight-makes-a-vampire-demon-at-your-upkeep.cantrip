@@ -1,0 +1,74 @@
+# March of the Canonized: "At the beginning of your upkeep, if your devotion to white and black is seven or greater, create a 4/3 white
+# and black Vampire Demon creature token with flying." Four Marches, each {X}{W}{W} with X = 1, put eight white pips on the battlefield
+# (CR 700.5); each March also makes one 1/1 lifelink Vampire (its ETB). The intervening "if" is checked again on resolution (CR 603.4).
+# Bot1 casts one March on each of turns 1, 3, 5 and 7 and the four Mox Pearls pay for it. At turn 9's upkeep the devotion is eight, so a
+# 4/3 flyer appears.
+
+[Bot1 Deck]
+Mox Pearl x4
+March of the Canonized x2
+Plains x1
+March of the Canonized x1
+Plains x1
+March of the Canonized x1
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.March of the Canonized.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.March of the Canonized.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.March of the Canonized.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 10
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.March of the Canonized.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 12
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 13
+? Bot1.Battlefield.Vampire Demon Token.Power = 4
+? Bot1.Battlefield.Vampire Demon Token.Toughness = 3
+? Bot1.Battlefield.Vampire Demon Token.Keywords = Flying
+

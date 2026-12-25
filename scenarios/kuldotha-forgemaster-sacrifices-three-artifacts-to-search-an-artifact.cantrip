@@ -1,0 +1,63 @@
+# Kuldotha Forgemaster: {T}, sacrifice three artifacts - three Ornithopters (artifacts, cast for no mana) are sacrificed, and Sol Ring (an artifact card) is searched and put onto the battlefield.
+# Kuldotha is cast on turn 9 with five Forests and activated on turn 11.
+
+[Bot1 Deck]
+Forest
+Ornithopter
+Ornithopter
+Ornithopter
+Kuldotha Forgemaster
+Forest
+Forest
+Forest x12
+Sol Ring
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Kuldotha Forgemaster.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Kuldotha Forgemaster.Activate(Ability: Search your library)
+Bot1.Choose(Ornithopter; Ornithopter; Ornithopter)
+Bot1.Search(Sol Ring)
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Sol Ring.Tapped = false

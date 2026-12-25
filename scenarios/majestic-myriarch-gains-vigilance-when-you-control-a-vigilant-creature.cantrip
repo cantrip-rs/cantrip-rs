@@ -1,0 +1,52 @@
+# Majestic Myriarch gains Vigilance at the beginning of combat if you control a creature with it, here La Forge, Perceptive Engineer (CR
+# 608.2h). Turn 3: Black Lotus (green) and two Forests pay for the Myriarch. Turn 5: La Forge, Perceptive Engineer is cast, and the
+# ability at the beginning of Bot1's combat (one trigger for the twelve keywords) gives the Myriarch Vigilance until end of turn, and no
+# other.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Majestic Myriarch
+Forest
+La Forge, Perceptive Engineer
+Forest
+Mox Sapphire
+Forest x13
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Majestic Myriarch.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.La Forge, Perceptive Engineer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Majestic Myriarch.Power = 4
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Majestic Myriarch.Keywords = Vigilance
+
+[Expect]
+Bot1.Battlefield.Majestic Myriarch.Power = 4
+Bot1.Battlefield.Majestic Myriarch.Toughness = 4
+Stack.Count = 0

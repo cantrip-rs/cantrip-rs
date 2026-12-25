@@ -1,0 +1,57 @@
+# Gideon's Intervention naming Gutter Skulk: damage from a source with the chosen name that would be dealt to a permanent its controller controls is
+# prevented. Bot2 casts Gutter Skulk (2/2) on turn 4, before the name is chosen on turn 5. On turn 6 the Skulk attacks Bot1 and Bot1's Savannah Lions
+# (2/1) block it: the Skulk's 2 damage to the Lions is prevented, so the Lions survive, and the Lions' 2 damage kills the Skulk.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains
+Gideon's Intervention
+Mox Pearl
+Mox Pearl
+Island x16
+[Bot2 Deck]
+Swamp
+Gutter Skulk
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gideon's Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Gutter Skulk)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Gutter Skulk > Bot1)
+Bot1.Block(Savannah Lions > Gutter Skulk)
+[T7 Bot1.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot2.Graveyard = Gutter Skulk

@@ -1,0 +1,38 @@
+# Now for Wrath, Now for Ruin! with no creature to put a counter on (CR 122.1, 701.54; ruling: the Ring can tempt you even if you
+# control no creature): nothing gets a counter, nothing is asked, and Bot1 still gets The Ring emblem.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Now for Wrath, Now for Ruin!
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Now for Wrath, Now for Ruin!.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Emblems = The Ring

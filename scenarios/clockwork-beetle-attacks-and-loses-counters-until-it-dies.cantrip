@@ -1,0 +1,33 @@
+# Two +1/+1 counters: each attack unblocked removes one at end of combat (CR 603.7, 122.1). With none left after the second
+# attack it is 0/0 and dies as a state-based action (CR 704.5f).
+[Bot1 Deck]
+Mox Pearl
+Clockwork Beetle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clockwork Beetle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clockwork Beetle.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Clockwork Beetle.Power = 2
+? Bot1.Battlefield.Clockwork Beetle.Toughness = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Clockwork Beetle > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Clockwork Beetle.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Clockwork Beetle.Power = 1
+? Bot1.Battlefield.Clockwork Beetle.Toughness = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Clockwork Beetle > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Clockwork Beetle
+Bot2.Life = 17

@@ -1,0 +1,11 @@
+{
+  "name": "Wayward Soul",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\n{U}: Put this creature on top of its owner's library.",
+  "keywords": [
+    "Flying"
+  ]
+}

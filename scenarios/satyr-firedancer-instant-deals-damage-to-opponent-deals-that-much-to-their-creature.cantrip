@@ -1,0 +1,45 @@
+# Satyr Firedancer: "Whenever an instant or sorcery spell you control deals damage to an opponent, this creature deals that much damage to
+# target creature that player controls." Bot1 casts the 1/1 on turn 3 with two Mountains. On turn 5 its controller casts Lightning Bolt at
+# Bot2 (20 to 17). Bot2's only creature is the 0/2 Ornithopter, so the trigger hits it for 3 and it dies (absent from the battlefield).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Satyr Firedancer
+Lightning Bolt
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Satyr Firedancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter = (absent)

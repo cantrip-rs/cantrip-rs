@@ -1,0 +1,11 @@
+{
+  "name": "Whirlwind, Killer Cyclone",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Mutant Villain",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Haste\nWhenever one or more creatures you control that entered this turn attack a player, target creature that player controls can't block this turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

@@ -1,0 +1,31 @@
+# Augur of Skulls costs {1}{B}, and so does its regeneration. With Mox Pearl (white) and Mox Emerald (green) untapped the cast
+# is refused: two mana, none of it black. Swamp and Mox Jet then pay for it exactly, and with the Pearl and the Emerald still
+# untapped the regeneration is refused for the same reason.
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Emerald
+Augur of Skulls
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Augur of Skulls.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Augur of Skulls.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Augur of Skulls.Activate(Ability: Regenerate; Mana: short)
+? Bot1.Battlefield.Augur of Skulls.Tapped = false
+? Stack.Count = 0

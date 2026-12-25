@@ -1,0 +1,88 @@
+# Strax, Sontaran Nurse ({3}{R}{G}, 5/5): "Grenades! — {2}, {T}, Sacrifice an artifact: Choose a player at random. When you
+# do, Strax fights another target creature that player controls." The die shows 2: Bot2. Only then does Bot1 choose the
+# target, and only among Bot2's creatures (its own Memnite is refused): Hill Giant dies and deals 3. "Whenever Strax deals
+# damage to a creature, put a +1/+1 counter on Strax": 6/6.
+
+[Dice]
+2
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Strax, Sontaran Nurse
+Memnite
+Mox Jet
+Mox Pearl
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Strax, Sontaran Nurse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Strax, Sontaran Nurse.Activate
+Bot1.Choose(Mox Jet)
+? Bot1.Graveyard = Mox Jet; Black Lotus
+? Bot1.Battlefield.Strax, Sontaran Nurse.Tapped = true
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+? Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Hill Giant; Black Lotus
+? Bot1.Battlefield.Strax, Sontaran Nurse.Counters.PlusOnePlusOne = (absent)
+? Stack = Strax, Sontaran Nurse
+Bot1.Pass
+Bot2.Pass
+? Step = Main1
+
+[Expect]
+Bot1.Battlefield.Strax, Sontaran Nurse.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Strax, Sontaran Nurse.Damage = 3
+Bot1.Battlefield.Strax, Sontaran Nurse.Power = 6

@@ -1,0 +1,54 @@
+# Carmen, Cruel Skymarcher: the Black Lotus sacrificed for mana in Bot1's turn 3 is in its graveyard with mana value 0, at most Carmen's power 2,
+# so Carmen's attack returns it to the battlefield as the one legal target (CR 115.1d, 508.1m); Carmen hits Bot2 for 2 in the air.
+
+[Bot1 Deck]
+Plains
+Swamp
+Black Lotus
+Black Lotus
+Carmen, Cruel Skymarcher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Carmen, Cruel Skymarcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Carmen, Cruel Skymarcher > Bot2)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard =
+Bot1.Battlefield = Black Lotus; Black Lotus; Carmen, Cruel Skymarcher; Plains; Swamp

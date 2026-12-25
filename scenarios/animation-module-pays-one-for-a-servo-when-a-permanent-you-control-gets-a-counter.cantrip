@@ -1,0 +1,50 @@
+# Animation Module: its trigger is a may-pay {1} (CR 608.2d, 118.12). Chronomaton's {1},{T} puts a +1/+1 counter on itself, a permanent Bot1 controls, so the trigger asks; Bot1 pays from a Plains and gets a 1/1 Servo.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Animation Module
+Chronomaton
+Plains
+Plains x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Animation Module.Cast
+Bot1.Hand.Chronomaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Chronomaton.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.PayCost
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Chronomaton.Power = 2
+Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Battlefield.Servo Token.Toughness = 1
+Bot1.Battlefield.Servo Token.Colors = (absent)
+Bot1.Battlefield.Servo Token.Types = Artifact; Creature
+Bot1.Battlefield.Servo Token.Subtypes = Servo

@@ -1,0 +1,57 @@
+# Kefnet the Mindful is indestructible: Bot2's Murder on turn 2 leaves it on the battlefield. On turn 3 the {U} of "{3}{U}" can't be
+# paid with the Monolith's and Sol Ring's five colorless mana. With an Island it can: the card is drawn and Bot1 returns no land.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sol Ring
+Basalt Monolith
+Kefnet the Mindful
+Island
+Mox Ruby
+Forest
+Hill Giant
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Basalt Monolith.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kefnet the Mindful.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Kefnet the Mindful)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Murder; Black Lotus
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Kefnet the Mindful.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Basalt Monolith.Activate(Ability: Add)
+Bot1.Battlefield.Kefnet the Mindful.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Turn = 3
+Bot1.Hand = Forest; Hill Giant
+Bot1.Battlefield = Basalt Monolith; Island; Kefnet the Mindful; Mox Jet; Mox Ruby; Sol Ring

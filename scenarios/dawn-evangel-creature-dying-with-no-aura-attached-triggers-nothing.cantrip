@@ -1,0 +1,38 @@
+# Dawn Evangel is on the battlefield and an unenchanted Ornithopter dies to Lightning Bolt. No Aura was attached to it, so nothing
+# returns: the Ornithopter stays in the graveyard, Lightning Bolt and the spent Lotuses are there too, and the hand has only Islands.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dawn Evangel
+Ornithopter
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Dawn Evangel.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield = Dawn Evangel
+Bot1.Graveyard.Count = 4

@@ -1,0 +1,47 @@
+# Spawnwrithe: "Trample. Whenever this creature deals combat damage to a player, create a token that's a copy of this creature."
+# Bot1 casts Spawnwrithe on turn 5 with three Forests and attacks on turn 7. Bot2 has no creature, so all 2 combat damage reaches
+# Bot2 (20 to 18) and the trigger makes a token copy of Spawnwrithe: Bot1 controls the card and its 2/2 token.
+
+[Bot1 Deck]
+Spawnwrithe
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Spawnwrithe.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Spawnwrithe > Bot2)
+[T7 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Spawnwrithe; Spawnwrithe

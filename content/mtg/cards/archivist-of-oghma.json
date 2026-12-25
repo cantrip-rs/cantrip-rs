@@ -1,0 +1,11 @@
+{
+  "name": "Archivist of Oghma",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Halfling Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nWhenever an opponent searches their library, you gain 1 life and draw a card.",
+  "keywords": [
+    "Flash"
+  ]
+}

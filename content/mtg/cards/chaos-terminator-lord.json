@@ -1,0 +1,8 @@
+{
+  "name": "Chaos Terminator Lord",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Astartes Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Lord of Chaos — At the beginning of combat on your turn, another target creature you control gains double strike until end of turn."
+}

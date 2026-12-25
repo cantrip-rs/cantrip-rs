@@ -1,0 +1,69 @@
+# Markov Warlord {5}{R} (CR 702.10, 603.1, 509.1b): "When this creature enters, up to two target creatures can't block this turn."
+# Cast on turn 3 off six mana sources (Mox Ruby pays the {R}). Its enter trigger takes Bot2's Memnite and Ornithopter. Warlord has
+# haste, so it attacks the turn it comes in: neither targeted creature may block it (both block attempts are refused), so Bot2 takes 4.
+# Refused: a third target (Bot1's own Warlord), and a player (targets are creatures).
+
+[Bot1 Deck]
+Markov Warlord
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Gleemox
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Markov Warlord.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter; Bot1.Battlefield.Markov Warlord)
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Markov Warlord.SummoningSick = false
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Markov Warlord > Bot2)
+! Bot2.Block(Memnite > Markov Warlord)
+! Bot2.Block(Ornithopter > Markov Warlord)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot2.Battlefield.Count = 2
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield = Memnite; Ornithopter

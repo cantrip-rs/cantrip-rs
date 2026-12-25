@@ -1,0 +1,8 @@
+{
+  "name": "Protean Hulk",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "When this creature dies, search your library for any number of creature cards with total mana value 6 or less, put them onto the battlefield, then shuffle."
+}

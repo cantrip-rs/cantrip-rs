@@ -1,0 +1,34 @@
+# "Up to two basic land cards": Taiga is refused, not being basic, and Bot1 takes one Swamp, which is revealed (CR 701.20a).
+
+[Bot1 Deck]
+Gleemox x3
+Yavimaya Elder
+Murder
+Island x5
+Taiga
+Swamp x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Yavimaya Elder.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T5 Bot1.Main1]
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Yavimaya Elder)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Accept
+! Bot1.Search(Taiga)
+Bot1.Search(Swamp)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Swamp
+Bot1.Revealed = Swamp
+Bot1.Shuffles = 1

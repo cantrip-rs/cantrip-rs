@@ -1,0 +1,60 @@
+# Jetting Glasskite has flying (CR 702.9b): Bot2's Memnite may not block it. Bot1 has six mana on turn 5 (Islands, Mountain, Mox Sapphire, Mox Jet,
+# Mox Pearl; {4}{U}{U}) and casts it; on turn 7 it attacks, the Memnite block is refused, and its 4 power goes through (20 to 16).
+
+[Bot1 Deck]
+Island
+Island
+Mountain
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Jetting Glasskite
+Island x14
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Jetting Glasskite.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Jetting Glasskite > Bot2)
+! Bot2.Block(Memnite > Jetting Glasskite)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Jetting Glasskite.Power = 4

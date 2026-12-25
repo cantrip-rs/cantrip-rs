@@ -1,0 +1,46 @@
+# Archon of Redemption: the "may" on the trigger for another flier is optional. Bot1 accepts the Archon's own trigger (20 to 23), then declines
+# the trigger for Pegasus Courser (power 1), so the life total stays at 23.
+
+[Bot1 Deck]
+Black Lotus
+Archon of Redemption
+Pegasus Courser
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Archon of Redemption.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pegasus Courser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Life = 23
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Pegasus Courser.Power = 1

@@ -1,0 +1,50 @@
+# Aven Courier: Decimator Beetle carries a -1/-1 counter, so the only kind on Bot1's permanents is that one. Courier attacks and targets the Beetle, which already has one, so nothing is added: the Beetle keeps one -1/-1 counter and Courier (1/1 flying) deals 1 (Bot2 20 -> 19).
+
+[Bot1 Deck]
+Black Lotus
+Decimator Beetle
+Aven Courier
+Forest
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Decimator Beetle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Aven Courier.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Aven Courier > Bot2)
+Bot1.Target(Bot1.Battlefield.Decimator Beetle)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Decimator Beetle.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Aven Courier.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Aven Courier.Power = 1

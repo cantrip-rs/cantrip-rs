@@ -1,0 +1,45 @@
+# Yawgmoth's Agenda: "You may play lands ... from your graveyard" (CR 305.1) and "If a card would be put into your graveyard from anywhere, exile
+# it instead" (CR 614.1a). Evolving Wilds, sacrificed on turn 1 before the Agenda was out, is played from the graveyard on turn 5; sacrificed
+# again, it is exiled. A second land from the graveyard or hand is refused that turn.
+
+[Bot1 Deck]
+Evolving Wilds
+Swamp
+Mox Jet
+Black Lotus
+Yawgmoth's Agenda
+Swamp
+Island
+Island x10
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Yawgmoth's Agenda.Cast
+[T5 Bot1.Main1]
+Bot1.Graveyard.Evolving Wilds.Play
+! Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+
+[Expect]
+Exile = Evolving Wilds
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Swamp; Swamp; Mox Jet; Yawgmoth's Agenda; Island

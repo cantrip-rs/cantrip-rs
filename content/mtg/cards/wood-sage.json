@@ -1,0 +1,8 @@
+{
+  "name": "Wood Sage",
+  "manaCost": "{G}{U}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Choose a creature card name. Reveal the top four cards of your library and put all of them with that name into your hand. Put the rest into your graveyard."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Statecraft",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "Prevent all combat damage that would be dealt to and dealt by creatures you control."
+}

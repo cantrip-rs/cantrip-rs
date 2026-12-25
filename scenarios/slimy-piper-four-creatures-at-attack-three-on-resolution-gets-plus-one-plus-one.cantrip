@@ -1,0 +1,50 @@
+# Slimy Piper counts creatures as its ability resolves (CR 608.2h). Piper and three Memnites are four creatures as it attacks; Bot2's Lightning
+# Bolt kills one Memnite in response, so three are left and Piper gets +1/+1 without indestructible: 3/2, and Bot2 takes 3 (20 to 17).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Slimy Piper
+Memnite
+Memnite
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Slimy Piper.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Slimy Piper > Bot2)
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Slimy Piper.Keywords = (absent)
+Bot2.Life = 17
+Bot1.Battlefield.Slimy Piper.Power = 3
+Bot1.Battlefield.Slimy Piper.Toughness = 2
+Bot1.Graveyard = Memnite; Black Lotus

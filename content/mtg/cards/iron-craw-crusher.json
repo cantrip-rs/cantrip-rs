@@ -1,0 +1,13 @@
+{
+  "name": "Iron-Craw Crusher",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Wurm",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Prototype {2}{G}{G} — 2/5 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\nWhenever this creature attacks, target attacking creature gets +X/+0 until end of turn, where X is this creature's power.",
+  "prototype": {
+    "manaCost": "{2}{G}{G}",
+    "power": 2,
+    "toughness": 5
+  }
+}

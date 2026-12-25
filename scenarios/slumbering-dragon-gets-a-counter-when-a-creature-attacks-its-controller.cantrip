@@ -1,0 +1,35 @@
+# Slumbering Dragon: Bot2's Memnite attacks Bot1, the Dragon's controller, so the Dragon gets a +1/+1 counter (it is 4/4). Bot1 takes 1 from the Memnite (Bot1 20 -> 19); the Dragon does not block because it cannot yet.
+
+[Bot1 Deck]
+Mountain
+Slumbering Dragon
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Slumbering Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Slumbering Dragon.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Slumbering Dragon.Power = 4

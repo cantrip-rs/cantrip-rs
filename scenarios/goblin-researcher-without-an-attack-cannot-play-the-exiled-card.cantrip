@@ -1,0 +1,39 @@
+# Goblin Researcher: the exiled card may be played only during a turn you attacked with the creature. Bot1 does not attack on turn 3,
+# so the Island exiled on entering cannot be played (a refusal); the land drop is still open.
+
+[Bot1 Deck]
+Goblin Researcher
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Island x11
+
+[Bot2 Deck]
+Island x7
+Mountain
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Researcher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Exile.Island.Play
+[T3 Bot1.Main2]
+! Bot1.Exile.Island.Play
+
+[Expect]
+Exile = Island
+Bot2.Life = 20

@@ -1,0 +1,51 @@
+# Goblin Fireleaper pumped once with {1}{R} (+1/+0 until end of turn, 2/1) is killed by Bot2's Lightning Bolt in the same turn, cast while the pump lasts; its death trigger deals its last power, 2, to Bot2's 0/2 Ornithopter, which dies (CR 603.10a, 608.2h).
+[Bot1 Deck]
+Goblin Fireleaper
+Mox Ruby x2
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Goblin Fireleaper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Goblin Fireleaper.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Fireleaper.Power = 2
+? Bot1.Battlefield.Goblin Fireleaper.Toughness = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Fireleaper)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Goblin Fireleaper

@@ -1,0 +1,54 @@
+# Needle Spires animated on turn 9 (same mana as the unblocked scenario) attacks into Bot2's Grizzly Bears. The Spires' first-strike
+# damage kills the 2/2 Bears before they deal damage, so the Spires take nothing and stay on the battlefield.
+
+[Bot1 Deck]
+Needle Spires
+Mountain
+Plains
+Mountain
+Plains
+Mountain
+Plains
+Mountain x14
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Forest x18
+
+[Actions]
+Bot1.Hand.Needle Spires.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Needle Spires.Activate(Ability: {2}{R}{W})
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Needle Spires > Bot2)
+Bot2.Block(Grizzly Bears > Needle Spires)
+[T9 Bot1.Main2]
+? Bot2.Graveyard = Grizzly Bears; Forest
+? Bot1.Battlefield.Needle Spires.Toughness = 1
+
+[Expect]
+Turn = 9
+Bot2.Graveyard = Grizzly Bears; Forest
+Bot1.Battlefield.Needle Spires.Toughness = 1

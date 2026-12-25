@@ -1,0 +1,65 @@
+# Shadowed Caravel's trigger is "a creature YOU control explores": Bot2's Tomb Robber exploring on Bot2's turn 2 puts no counter on Bot1's
+# Caravel. Turn 1 Bot1 casts the Caravel with two moxen. On turn 2 Bot2 plays an Island (the turn's draw is the filler Island),
+# casts Tomb Robber with three moxen, pays {1} and discards an Island; the explore reveals an Island, a land, which goes to hand
+# with no counter on Robber either. The Caravel is untouched.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Shadowed Caravel
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Tomb Robber
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shadowed Caravel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Tomb Robber.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Tomb Robber.Activate
+Bot2.Choose(Island)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Shadowed Caravel.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Tomb Robber.Counters.PlusOnePlusOne = (absent)
+Bot2.Hand.Count = 3

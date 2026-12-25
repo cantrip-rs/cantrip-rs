@@ -1,0 +1,30 @@
+# Ainok Guide: "When this creature enters, choose one" (CR 700.2). Its counter mode puts a +1/+1 counter on itself (2/2) and searches
+# nothing, so the library is not shuffled. Cast on turn 1 with Mox Emerald (G) and Island (generic).
+
+[Bot1 Deck]
+Mox Emerald
+Ainok Guide
+Island x6
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ainok Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put a +1/+1 counter)
+
+[Expect]
+Bot1.Battlefield = Ainok Guide; Island; Mox Emerald
+Bot1.Battlefield.Ainok Guide.Power = 2
+Bot1.Battlefield.Ainok Guide.Toughness = 2
+Bot1.Battlefield.Ainok Guide.Counters.PlusOnePlusOne = 1
+Bot1.Library.Count = 12
+Bot1.Shuffles = 0

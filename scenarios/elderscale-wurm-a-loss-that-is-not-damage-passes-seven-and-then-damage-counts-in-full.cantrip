@@ -1,0 +1,46 @@
+# Elderscale Wurm replaces damage only. At 8 life Bot1 loses 2 to Bot2's Sign in Blood, which is no damage: 6. Below 7 the
+# Wurm's "as long as you have 7 or more life" no longer holds, so Lightning Bolt takes Bot1 to 3.
+
+[Life]
+Bot1: 8
+
+[Bot1 Deck]
+Elderscale Wurm
+Black Lotus
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Sign in Blood
+Lightning Bolt
+Mox Ruby
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elderscale Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Sign in Blood.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 6
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 3

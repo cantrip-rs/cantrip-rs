@@ -1,0 +1,51 @@
+# Roaring Slagwurm attacks: its trigger taps every artifact, including Bot2's Ornithopter (so it cannot block) and Bot1's own Mox Pearl (CR 701.26a). Slagwurm (6/4) deals 6.
+[Bot1 Deck]
+Roaring Slagwurm
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Plains
+Plains x20
+[Bot2 Deck]
+Ornithopter
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Roaring Slagwurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Roaring Slagwurm > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Mox Pearl#1.Tapped = true
+[T6 Bot2.Main1]
+[Expect]
+Bot2.Life = 14

@@ -1,0 +1,35 @@
+# Cursecatcher's sacrifice counters Bot2's Lightning Bolt unless its controller pays {1} (CR 118.12). Bot2 keeps one Mox spare after
+# the Bolt and pays it, so the Bolt resolves for 3; Cursecatcher is sacrificed either way.
+
+[Bot1 Deck]
+Island
+Cursecatcher
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cursecatcher.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Cursecatcher.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.PayCost
+? Bot2.Mana =
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Cursecatcher
+Bot2.Graveyard = Lightning Bolt

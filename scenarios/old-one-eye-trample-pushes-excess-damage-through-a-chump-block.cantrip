@@ -1,0 +1,43 @@
+# Old One Eye (6/6, trample) is cast on turn 1 for {5}{G} with two Black Lotus. On turn 3 it attacks and Bot2's 1/1 Llanowar Elves
+# blocks: 1 damage is lethal to the Elves and the other 5 trample over to Bot2 (20 to 15). Without trample nothing gets through.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Old One Eye
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Old One Eye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Old One Eye > Bot2)
+Bot2.Block(Llanowar Elves > Old One Eye)
+[T3 Bot1.CombatDamage]
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 15
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Old One Eye.Keywords = Trample

@@ -9,7 +9,7 @@ use cantrip_oracle as oracle;
 fn enters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     g.draw(you, 2);
-    discard_two_unless_discarding(g, &[you], item.object, |chars| {
+    discard_two_unless_discarding(g, item, &[you], |chars| {
         chars.is(CardType::Instant) || chars.is(CardType::Sorcery) || (chars.is(CardType::Creature) && chars.has(Keyword::Flying))
     })?;
     Ok(())

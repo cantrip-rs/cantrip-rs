@@ -1,0 +1,74 @@
+# Encampment Keeper: "{7}{W}, {T}, Sacrifice this creature: Creatures you control get +2/+2 until end of turn." On turn 1 Mana
+# Crypt x2, Mox Ruby and Black Lotus have eight mana in the pool, {W}{W}{W} among it, but the Keeper came under Bot1's control
+# this turn, so it cannot pay {T} (CR 302.6) and is refused. On turn 3 the same eight sources, with a second Lotus, pay {7}{W}
+# exactly: Memnite is 3/3, Bot2's Memnite is not pumped, and the Keeper is in the graveyard as its cost.
+
+[Bot1 Deck]
+Encampment Keeper
+Mox Pearl
+Black Lotus
+Mana Crypt x2
+Mox Ruby
+Memnite
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Encampment Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}{R}{C}{C}{C}{C}
+! Bot1.Battlefield.Encampment Keeper.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Encampment Keeper.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Encampment Keeper; Black Lotus; Black Lotus
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

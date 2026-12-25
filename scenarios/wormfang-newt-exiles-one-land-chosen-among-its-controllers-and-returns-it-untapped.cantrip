@@ -1,0 +1,51 @@
+# Wormfang Newt: "exile a land you control" is a choice of exactly one land as the ability resolves (CR 608.2d): Bot2's Swamp, two
+# lands and none are refused. Bot1 exiles the tapped Mountain, not the Island. When Bot2 kills the Newt with Terror the Mountain
+# comes back as a new object, untapped (CR 400.7).
+
+[Bot1 Deck]
+Mountain
+Island
+Wormfang Newt
+Island x20
+
+[Bot2 Deck]
+Swamp
+Swamp
+Terror
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wormfang Newt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Swamp)
+! Bot1.Choose(Island; Mountain)
+! Bot1.Choose()
+Bot1.Choose(Mountain)
+? Exile = Mountain
+? Bot1.Battlefield = Island; Wormfang Newt
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Wormfang Newt)
+Bot2.Pass
+Bot1.Pass
+? Exile = Mountain
+Bot2.Pass
+Bot1.Pass
+? Exile.Count = 0
+? Bot1.Battlefield = Island; Mountain
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Mountain.Tapped = false

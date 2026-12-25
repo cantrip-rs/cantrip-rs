@@ -1,0 +1,40 @@
+# Glarewielder evoked for {1}{R} (CR 702.74a, 118.9): Mox Ruby (red) and Mox Jet pay exactly two. Its enters trigger is "up to
+# two target creatures can't block this turn" (CR 601.2c): Bot1 chooses none, Count: 0, which a one-target minimum would refuse.
+# Bot1's Llanowar Elves and Glarewielder itself are candidates, so the choice is real. The evoke trigger sacrifices Glarewielder.
+
+[Bot1 Deck]
+Glarewielder
+Mox Ruby
+Mox Jet
+Mox Emerald
+Llanowar Elves
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Glarewielder.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Triggers(can't block; sacrifice)
+Bot1.Target(Count: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Glarewielder
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mox Emerald; Llanowar Elves
+Stack.Count = 0

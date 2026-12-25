@@ -21,7 +21,14 @@ fn counted(state: &GameState, id: ObjectId) -> bool {
 /// "Your devotion to [color]" (CR 700.5): the mana symbols of `color` among the mana costs of permanents `player`
 /// controls, counted now.
 pub fn devotion(q: &dyn Query, player: PlayerId, color: Color) -> u32 {
-    q.permanents_of(player).into_iter().filter(|&id| counted(q.state(), id)).map(|id| symbols_of(q, id, color)).sum()
+    devotion_to_colors(q, player, ColorSet::of(color))
+}
+
+/// "Your devotion to [color 1] and [color 2]" (CR 700.5): the mana symbols that are any of `colors` among the mana costs of
+/// permanents `player` controls, counted now; a hybrid symbol of two of them ({W/B}) is one symbol and counts once. March of the
+/// Canonized prints it, and `devotion` is it for one color.
+pub fn devotion_to_colors(q: &dyn Query, player: PlayerId, colors: ColorSet) -> u32 {
+    q.permanents_of(player).into_iter().filter(|&id| counted(q.state(), id)).map(|id| q.mana_cost(id).symbols_among(colors)).sum()
 }
 
 /// "Your devotion to [color]" or "to [color 1] and [color 2]" (CR 700.5) read by a static ability while the layers are applied:

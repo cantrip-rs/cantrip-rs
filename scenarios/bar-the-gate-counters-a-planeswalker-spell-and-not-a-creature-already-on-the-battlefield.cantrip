@@ -1,0 +1,32 @@
+# Bar the Gate: Memnite on the battlefield is no spell and is refused; Liliana of the Veil, a planeswalker spell, is
+# countered.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Liliana of the Veil
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Bar the Gate
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot2.Hand.Bar the Gate.Cast(Bot1.Battlefield.Memnite)
+Bot2.Hand.Bar the Gate.Cast(Stack.Liliana of the Veil)
+Bot2.Modes(Tomb of Annihilation)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Liliana of the Veil; Black Lotus
+Bot2.Dungeon = Tomb of Annihilation: Trapped Entry

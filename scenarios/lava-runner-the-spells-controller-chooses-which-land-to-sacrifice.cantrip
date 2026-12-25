@@ -1,0 +1,43 @@
+# Lava Runner attacks the turn it is cast (haste). On turn 4 Bot2 targets it with Lightning Bolt, controlling a tapped
+# Mountain, an Island and a Black Lotus. The Lotus is no land and is refused; Bot2 chooses the Island, and the Bolt then
+# resolves.
+
+[Bot1 Deck]
+Black Lotus
+Lava Runner
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Island
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lava Runner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Lava Runner > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Lava Runner)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Black Lotus)
+Bot2.Choose(Island)
+? Bot1.Battlefield = Lava Runner
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Black Lotus; Mountain
+Bot2.Graveyard = Lightning Bolt; Island
+Bot1.Graveyard = Lava Runner; Black Lotus

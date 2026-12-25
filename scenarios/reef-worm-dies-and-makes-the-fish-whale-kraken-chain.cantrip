@@ -1,0 +1,88 @@
+# Reef Worm {3}{U} (0/1): "When this creature dies, create a 3/3 blue Fish creature token with 'When this token dies, create a 6/6 blue Whale
+# ... When this token dies, create a 9/9 blue Kraken'." Bot1 casts Reef Worm on turn 1 with four moxen. Bot2 kills the Worm on turn 2 (Fish
+# 3/3 to Bot1), kills the Fish on turn 4 (Whale 6/6), then needs two Bolts on turn 6 to kill the Whale (Kraken 9/9). Each token's death
+# trigger is checked by the next expectation (CR 111.1, 111.4).
+
+[Bot1 Deck]
+Reef Worm
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reef Worm.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Reef Worm)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fish Token.Colors = Blue
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Fish Token)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Whale Token.Colors = Blue
+? Bot1.Battlefield.Whale Token.Power = 6
+? Bot1.Battlefield.Whale Token.Toughness = 6
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Whale Token)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Whale Token)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Reef Worm
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt; Lightning Bolt; Lightning Bolt
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Kraken Token
+Bot1.Battlefield.Kraken Token.Token = true
+Bot1.Battlefield.Kraken Token.Power = 9
+Bot1.Battlefield.Kraken Token.Toughness = 9
+Bot1.Battlefield.Kraken Token.Colors = Blue
+Bot1.Battlefield.Kraken Token.Subtypes = Kraken
+Bot2.Battlefield = Mountain; Mountain; Mountain
+Stack.Count = 0

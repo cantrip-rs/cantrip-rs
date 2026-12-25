@@ -1,0 +1,6 @@
+{
+  "name": "Feral Appetite",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Attacking Pests you control get +1/+0 and have deathtouch.\n{1}{G}: Exile target card from a graveyard. If a creature card is exiled this way, create a 1/1 black and green Pest creature token with \"When this token dies, you gain 1 life.\""
+}

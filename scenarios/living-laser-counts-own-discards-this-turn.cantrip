@@ -1,0 +1,65 @@
+# Living Laser attacks on turn 3, the turn Bot1 discards two cards with Faithless Looting. Two discards this turn: two tokens,
+# copies of Living Laser that are tapped and attacking (CR 508.4, 707.2). The tokens were never declared attackers, so their
+# "whenever attacks" does not trigger, and no more tokens appear. They are exiled at the beginning of the end step.
+# Bot1's Mountain is played on turn 3 for the sixth mana: {R} for Faithless Looting and {4}{R} for Living Laser.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Living Laser
+Faithless Looting
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Island)
+Bot1.Hand.Living Laser.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Living Laser > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 8
+Bot1.Life = 20
+Exile =
+Bot1.Battlefield.Living Laser.Tapped = true

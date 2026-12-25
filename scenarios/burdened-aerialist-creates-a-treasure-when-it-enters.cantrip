@@ -1,0 +1,34 @@
+# Burdened Aerialist: "When this creature enters, create a Treasure token." Turn 3: Black Lotus (blue) pays for the Aerialist, and its
+# enter trigger makes a Treasure. Nothing has been sacrificed yet, so the Aerialist has no flying and its 3/1 body is unchanged.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Burdened Aerialist
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Burdened Aerialist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burdened Aerialist.Keywords = (absent)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Burdened Aerialist; Treasure Token
+Bot1.Battlefield.Burdened Aerialist.Power = 3
+Bot1.Battlefield.Burdened Aerialist.Toughness = 1
+Stack.Count = 0

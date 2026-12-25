@@ -1,0 +1,39 @@
+# Forbidding Watchtower enters tapped on turn 1 and is untapped on turn 3. On turn 5 two Plains pay {1}{W}, and the Watchtower
+# attacks as a 1/5 white Soldier with no keyword: Bot2 takes 1. On turn 7 it is a land again.
+
+[Bot1 Deck]
+Forbidding Watchtower
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forbidding Watchtower.Play
+? Bot1.Battlefield.Forbidding Watchtower.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Forbidding Watchtower.Tapped = False
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forbidding Watchtower.Activate(Ability: {1}{W})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Forbidding Watchtower.Types = Land; Creature
+? Bot1.Battlefield.Forbidding Watchtower.Subtypes = Soldier
+? Bot1.Battlefield.Forbidding Watchtower.Colors = White
+? Bot1.Battlefield.Forbidding Watchtower.Power = 1
+? Bot1.Battlefield.Forbidding Watchtower.Toughness = 5
+Bot1.Attack(Forbidding Watchtower > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Forbidding Watchtower.Types = Land
+
+[Expect]
+Turn = 7
+Bot2.Life = 19
+Bot1.Battlefield.Forbidding Watchtower.Types = Land

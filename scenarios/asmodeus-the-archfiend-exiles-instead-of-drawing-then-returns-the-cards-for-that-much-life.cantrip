@@ -1,0 +1,54 @@
+# Asmodeus the Archfiend: "Draw seven cards" exiles the top seven cards of Bot1's library face down instead, the hand
+# unchanged. {B} then returns those seven to the hand and Bot1 loses 7 life. Bot2 draws for its turn as usual: Binding Contract
+# is only about "you". Bot1's own draw on turn three is one card exiled.
+
+[Bot1 Deck]
+Asmodeus the Archfiend
+Black Lotus x4
+Swamp x2
+Island x7
+Forest x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Asmodeus the Archfiend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Asmodeus the Archfiend.Activate(Ability: Draw seven)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Exile.Count = 7
+? Bot1.Library.Count = 9
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Asmodeus the Archfiend.Activate(Ability: Return all)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+? Bot1.Hand.Count = 9
+? Bot1.Life = 13
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 8
+[T3 Bot1.Main1]
+? Exile.Count = 1
+
+[Expect]
+Bot1.Life = 13
+Bot1.Library.Count = 8
+Bot2.Life = 20

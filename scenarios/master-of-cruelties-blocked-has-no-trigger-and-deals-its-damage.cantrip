@@ -1,0 +1,43 @@
+# Memnite and Hill Giant block Master of Cruelties, so nothing triggers and Bot2 keeps its 20 life. It assigns its 1 damage as usual: first
+# strike and deathtouch kill the Hill Giant before it deals damage, and the Master lives with 1 damage from Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Master of Cruelties
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Master of Cruelties.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Master of Cruelties > Bot2)
+Bot2.Block(Memnite > Master of Cruelties; Hill Giant > Master of Cruelties)
+Bot1.AssignDamage(Master of Cruelties > Hill Giant: 1)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Battlefield.Master of Cruelties.Damage = 1

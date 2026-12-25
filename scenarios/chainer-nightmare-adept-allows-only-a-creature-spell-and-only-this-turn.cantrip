@@ -1,0 +1,53 @@
+# Chainer, Nightmare Adept: "a creature spell from your graveyard this turn" (CR 601.3, 611.2a). On turn 9 Bot1 discards Mox Pearl to the
+# ability and can't cast it from the graveyard: it is not a creature card. Memnite, discarded to Faithless Looting, could be cast but is
+# not. On turn 11 the permission is over and Memnite is refused.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Island
+Island
+Chainer, Nightmare Adept
+Memnite
+Mox Pearl
+Faithless Looting
+Island x20
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chainer, Nightmare Adept.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Chainer, Nightmare Adept.Keywords = (absent)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Chainer, Nightmare Adept.Activate
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Memnite; Island)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Mox Pearl.Cast
+[T11 Bot1.Main1]
+! Bot1.Graveyard.Memnite.Cast
+
+[Expect]
+Turn = 11
+Bot1.Graveyard = Faithless Looting; Island; Memnite; Mox Pearl

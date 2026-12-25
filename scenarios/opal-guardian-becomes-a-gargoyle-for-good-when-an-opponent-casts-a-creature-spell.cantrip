@@ -1,0 +1,69 @@
+# Opal Guardian: Bot1's own Savannah Lions and Bot2's Mox Ruby, no creature spell, leave it an enchantment. Bot2's Hill Giant makes it a
+# 3/4 Gargoyle creature with flying and protection from red, before the Giant itself resolves, and no enchantment any more: Bot2's Disenchant
+# can't target it, nor can its Lightning Bolt. On turn 3 the red ground creature can't block it, and on turn 5 it still is a creature.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Opal Guardian
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Mox Pearl
+Mox Pearl
+Hill Giant
+Disenchant
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Opal Guardian.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+? Bot1.Battlefield.Opal Guardian.Types = Enchantment
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Hill Giant.ManaValue = 4
+? Bot1.Battlefield.Opal Guardian.Types = Creature
+? Bot1.Battlefield.Opal Guardian.Subtypes = Gargoyle
+? Bot1.Battlefield.Opal Guardian.Power = 3
+? Bot1.Battlefield.Opal Guardian.Toughness = 4
+? Bot1.Battlefield.Opal Guardian.Keywords = Flying
+? Bot1.Battlefield.Opal Guardian.ProtectionFrom = Red
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+! Bot2.Hand.Disenchant.Cast(Opal Guardian)
+Bot2.Battlefield.Mox Ruby#2.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Opal Guardian)
+Bot2.Hand.Lightning Bolt.Cast(Bot1; Spend: R)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Opal Guardian > Bot2)
+! Bot2.Block(Hill Giant > Opal Guardian)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Opal Guardian.Types = Creature
+Bot1.Battlefield.Opal Guardian.Power = 3
+Bot1.Life = 17

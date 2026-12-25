@@ -1,0 +1,8 @@
+{
+  "name": "Netter en-Dal",
+  "manaCost": "{W}",
+  "type": "Creature — Human Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, {T}, Discard a card: Target creature can't attack this turn."
+}

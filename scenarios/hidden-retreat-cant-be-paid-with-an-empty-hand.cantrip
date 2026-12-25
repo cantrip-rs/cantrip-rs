@@ -1,0 +1,57 @@
+# Hidden Retreat: with no card in hand the cost can't be paid (CR 118.3) for Bot2's Lightning Bolt, so Bot1 goes to 17. The Island drawn on turn
+# 3 pays it for Bot2's Shock, and it is the only card there is, so it goes back without a question.
+
+[Bot1 Deck]
+Black Lotus
+Hidden Retreat
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hidden Retreat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+! Bot1.Battlefield.Hidden Retreat.Activate(Stack.Lightning Bolt; Cost: short)
+Bot1.Pass
+? Bot1.Life = 17
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Hidden Retreat.Activate(Stack.Shock)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+? Bot1.Hand.Count = 0
+
+[Expect]
+Bot1.Life = 17
+Bot1.Library.Top = Island
+Bot1.Library.Count = 20

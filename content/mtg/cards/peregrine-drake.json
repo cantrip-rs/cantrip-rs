@@ -1,0 +1,11 @@
+{
+  "name": "Peregrine Drake",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Drake",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, untap up to five lands.",
+  "keywords": [
+    "Flying"
+  ]
+}

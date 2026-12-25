@@ -1,0 +1,38 @@
+# Black Lotus is sacrificed as part of paying for Havoc Jester, before the Jester is on the battlefield: nothing sees the sacrifice,
+# so no damage is dealt (Bot2 stays at 20). Mox Ruby, Mox Jet and the Lotus's three red make exactly {4}{R}, leaving the pool empty.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Havoc Jester
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Havoc Jester.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Havoc Jester.Power = 5

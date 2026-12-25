@@ -1,0 +1,53 @@
+# Legolas, Counter of Kills: two scries before either trigger resolves. On turn 5 Legolas attacks (tapped). Opt's scry triggers Legolas;
+# before it resolves, a second Opt is cast and its scry triggers Legolas too. The second trigger resolves first and Bot1 accepts the
+# untap (the turn's use). The first trigger then resolves with Legolas untapped, so its "if Legolas is tapped" is no longer true and it
+# asks nothing (CR 603.4, 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Legolas, Counter of Kills
+Island
+Island
+Island
+Opt
+Opt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Legolas, Counter of Kills.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Legolas, Counter of Kills > Bot2)
+[Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Legolas, Counter of Kills.Tapped = false
+Bot1.Battlefield.Legolas, Counter of Kills.Power = 2

@@ -1,0 +1,39 @@
+# Fire Nation Occupation: "a 2/2 red Soldier creature token with firebending 1". The Soldier made on turn 1 attacks on turn 3, and its
+# firebending adds {R} (CR 702.189a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Fire Nation Occupation
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Fire Nation Occupation.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soldier Token > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R} lasting {R}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Soldier Token.Token = true
+Bot1.Battlefield.Soldier Token.Power = 2
+Bot1.Battlefield.Soldier Token.Toughness = 2
+Bot1.Battlefield.Soldier Token.Colors = Red
+Bot1.Battlefield.Soldier Token.Subtypes = Soldier

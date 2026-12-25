@@ -1,0 +1,39 @@
+# Flowering Field on your Plains: "{T}: Prevent the next 1 damage that would be dealt to any target this turn." Bot1 shields Bot2
+# on its own turn 3, then casts Lightning Bolt at Bot2 the same turn: 3 damage less the 1 shield is 2, so Bot2 goes 20 to 18.
+# Bot1 is not the shielded target here, so Bot1 stays at 20. CR 615.7, 602.2.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mountain
+Lightning Bolt
+Flowering Field
+Plains x18
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Flowering Field.Cast(Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate(Ability: Prevent; Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Plains.Tapped = true

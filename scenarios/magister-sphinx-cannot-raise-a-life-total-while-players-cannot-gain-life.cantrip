@@ -1,0 +1,49 @@
+# Magister Sphinx: "target player's life total becomes 10" would be a gain of 5 for Bot1, at 5 life. Under Leyline of
+# Punishment ("Players can't gain life") Bot1 stays at 5 (CR 119.7).
+
+[Life]
+Bot1: 5
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Magister Sphinx
+Leyline of Punishment
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Decline
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Leyline of Punishment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Magister Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 5
+Bot2.Life = 20

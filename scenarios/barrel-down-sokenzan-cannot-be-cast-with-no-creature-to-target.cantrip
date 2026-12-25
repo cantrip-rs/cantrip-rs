@@ -1,0 +1,35 @@
+# Barrel Down Sokenzan ({2}{R}): "deals damage to target creature" needs a target. No creature is on the battlefield on turn 3 (Bot2
+# has only lands, Bot1 has only Sol Ring), and Bot1 has enough mana for the cost, so the cast is refused for want of a target alone
+# (CR 601.2c, 115.1). The optional-target break would allow it.
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Barrel Down Sokenzan
+Mountain
+Island
+Island
+Island
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Barrel Down Sokenzan.Cast
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard.Count = 0

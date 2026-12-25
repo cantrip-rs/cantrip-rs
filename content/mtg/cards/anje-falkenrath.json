@@ -1,0 +1,11 @@
+{
+  "name": "Anje Falkenrath",
+  "manaCost": "{1}{B}{R}",
+  "type": "Legendary Creature — Vampire",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Haste\n{T}, Discard a card: Draw a card.\nWhenever you discard a card, if it has madness, untap Anje Falkenrath.",
+  "keywords": [
+    "Haste"
+  ]
+}

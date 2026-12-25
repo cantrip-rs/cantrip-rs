@@ -1,0 +1,34 @@
+# Fangren Firstborn: attacking alone, it is the only attacking creature, so it puts a +1/+1 counter on itself and hits for 5 (Bot2 20 -> 15).
+
+[Bot1 Deck]
+Black Lotus
+Fangren Firstborn
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Fangren Firstborn.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fangren Firstborn > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Fangren Firstborn.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Fangren Firstborn.Power = 5

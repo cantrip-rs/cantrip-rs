@@ -1,0 +1,8 @@
+{
+  "name": "Dina, Soul Steeper",
+  "manaCost": "{B}{G}",
+  "type": "Legendary Creature — Dryad Druid",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you gain life, each opponent loses 1 life.\n{1}, Sacrifice another creature: Dina gets +X/+0 until end of turn, where X is the sacrificed creature's power."
+}

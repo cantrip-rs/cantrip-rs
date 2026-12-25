@@ -1,0 +1,37 @@
+# Fblthp, the Lost: "or was cast from your library, draw two cards instead." Bot1 casts it off the top of its library with
+# Bolas's Citadel, paying 2 life, and draws two cards.
+
+[Bot1 Deck]
+Bolas's Citadel
+Black Lotus
+Black Lotus
+Shock x4
+Fblthp, the Lost
+Mountain
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bolas's Citadel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Library.Fblthp, the Lost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand = Mountain; Plains; Shock; Shock; Shock; Shock

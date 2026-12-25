@@ -144,7 +144,7 @@ fn creature_other_than_those_chosen_filter(q: &dyn Query, asker: &Asker, t: Targ
 }
 
 /// "Other target creature" after an earlier target of the same spell or ability (CR 115.1, 115.3): a creature, but not one already
-/// chosen for it. The Super Hero Civil War (III) and Mabel's Mettle print it.
+/// chosen for it. The Super Hero Civil War (III), Mabel's Mettle and Fate Transfer print it.
 pub const CREATURE_OTHER_THAN_THOSE_CHOSEN: TargetSpec = target(creature_other_than_those_chosen_filter);
 
 /// "Target Wall creature" (CR 115.1, 205.3m): any controller's Wall creature on the battlefield.
@@ -251,6 +251,16 @@ fn creature_with_toughness_four_or_greater_filter(q: &dyn Query, asker: &Asker, 
 /// "Target creature with toughness 4 or greater" (CR 115.1) as the layers give the toughness now, so a counter or an
 /// effect moves a creature in and out of range. Valorous Stance, Surgical Precision and Destroy Evil print it.
 pub const CREATURE_WITH_TOUGHNESS_4_OR_GREATER: TargetSpec = target(creature_with_toughness_four_or_greater_filter);
+
+/// "Creature with a -1/-1 counter on it" (CR 122.1) as a target filter: a creature on the battlefield, whoever controls it, that
+/// has one or more now, so one that has lost its counters is an illegal target (CR 608.2b).
+pub fn creature_with_a_minus_one_counter_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.obj(id).counters(CounterKind::MinusOne) > 0)
+}
+/// "Target creature with a -1/-1 counter on it" (CR 115.1, 122.1). Crumbling Ashes prints it, and Dust (of Grind // Dust)
+/// exiles any number of them.
+pub const CREATURE_WITH_A_MINUS_ONE_COUNTER: TargetSpec = target(creature_with_a_minus_one_counter_filter);
+
 fn creature_with_power_four_or_greater_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).power.is_some_and(|v| v >= 4))
 }
@@ -450,8 +460,8 @@ fn creature_you_control_attacking_alone_filter(q: &dyn Query, asker: &Asker, t: 
 /// "Target creature you control that's attacking alone" (CR 115.1, 506.5). Crowd of True Believers prints it.
 pub const CREATURE_YOU_CONTROL_ATTACKING_ALONE: TargetSpec = target(creature_you_control_attacking_alone_filter);
 /// "Another target creature you control", "other target creature you control" (CR 115.1, 109.5): a creature on the battlefield
-/// under your control other than the source. Dour Port Mage, Giver of Runes, Oliphaunt, Flock Impostor and the reconfigure
-/// ability print it; a slot of up to one is `up_to_one(other_creature_you_control_filter)`.
+/// under your control other than the source. Dour Port Mage, Giver of Runes, Oliphaunt, Flock Impostor, Ellivere of the Wild
+/// Court and the reconfigure ability print it; a slot of up to one is `up_to_one(other_creature_you_control_filter)`.
 pub fn other_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_you_control_filter(q, asker, t) && t != Target::Object(asker.source)
 }
@@ -610,6 +620,13 @@ pub fn your_ability_from_a_source_of_types<const TYPES: u16>(q: &dyn Query, aske
 pub fn activated_ability_from_an_artifact_source(q: &dyn Query, _: &Asker, t: Target) -> bool {
     let Target::Ability(serial) = t else { return false };
     q.state().stack.iter().any(|i| i.serial == serial && i.kind == StackKind::Activated && q.chars(i.object).is(CardType::Artifact))
+}
+
+/// "Target activated ability" (CR 115.1, 602.2a, 113.3b): an activated ability on the stack, whoever controls it or whatever its
+/// source is. A mana ability never is there (CR 605.3b), and a triggered ability is not activated. "Counter target activated
+/// ability" is printed by Rimewind Cryomancer and Voidmage Husher, and by Azorius Guildmage's second ability.
+pub fn activated_ability_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Ability(serial) if q.state().stack.iter().any(|i| i.serial == serial && i.kind == StackKind::Activated))
 }
 
 /// "Target noncreature artifact you control" (CR 115.1, 110.4): an artifact on the battlefield that is not also a creature, as the
@@ -776,11 +793,24 @@ fn creature_the_slots_opponent_controls(q: &dyn Query, _: &Asker, t: Target) -> 
     matches!(t, Target::Object(id) if controlled_by_slot_opponent(q, id) && q.chars(id).is(CardType::Creature))
 }
 
+/// "Target creature of an opponent's choice they control" (CR 115.1, 601.7a, 602.3a): the opponent who chooses the target chooses a
+/// creature they control, and the target is judged as theirs again as it resolves. Preacher, Evangelize and Magus of the Arena print it.
+pub const CREATURE_OF_AN_OPPONENTS_CHOICE_THEY_CONTROL: TargetSpec = target(creature_the_slots_opponent_controls).of_an_opponents_choice();
+
 /// "For each opponent, ... up to one target creature that player controls" (CR 601.2c, 115.1, 115.1d): a slot for each
 /// opponent, in seat order, of a creature that opponent controls, none chosen allowed. A card words its own prompt with
-/// `.labelled(..)`. Tri-Sentinel, Act of Vengeance, Hapatra, the Desert Frost and In the Darkness Bind Them print it.
+/// `.labelled(..)`. Tri-Sentinel, Act of Vengeance, Hapatra, the Desert Frost, Juvenile Mist Dragon and In the Darkness Bind
+/// Them print it.
 pub const UP_TO_ONE_CREATURE_OF_EACH_OPPONENT: TargetSpec =
     target(creature_the_slots_opponent_controls).between(0, TargetSpec::EACH_OPPONENT);
+
+/// "... that player controls" in a slot after a "target player" one (CR 115.1, 601.2c): a permanent on the battlefield controlled by the
+/// player the ability's first slot chose, and not merely by some player. Judged against that choice again as the ability resolves
+/// (CR 608.2b), even if the player has become an illegal target since. A slot's filter adds the kind of permanent. Yosei, the Morning
+/// Star and Cloak and Dagger, Entwined print it.
+pub fn controlled_by_the_first_target_player(q: &dyn Query, id: ObjectId) -> bool {
+    permanent(q, id) && q.chosen_targets().first() == Some(&Target::Player(q.controller(id)))
+}
 
 /// "With mana value X" in a target filter (CR 107.3a, 202.3): `id`'s mana value is the X announced for the spell or ability
 /// whose target is judged (`Query::announced_x`): its own X, as it is announced, as it is judged again on resolution
@@ -799,6 +829,14 @@ pub fn mana_value_is_x_or_less(q: &dyn Query, id: ObjectId) -> bool {
     q.announced_x().is_none_or(|x| q.mana_value(id) <= x)
 }
 
+/// The stack item of a spell an ability asks about: on the stack, or as it last was there once it has left it (CR 608.2h).
+/// Its X, its targets and how it was paid for are read from it, so a spell countered before the ability resolves still
+/// answers. Casualty (`casualty::x`), Old Stickfingers and Geometer's Arthropod read an X from it, Spinerock Tyrant the targets.
+pub fn spell_or_last_known(q: &dyn Query, spell: ObjectId) -> Option<&StackItem> {
+    let state = q.state();
+    state.stack.iter().find(|i| i.kind == StackKind::Spell && i.object == spell).or_else(|| state.left_stack(spell))
+}
+
 /// "A spell that targets only a single [thing]" (CR 115.1, 601.2c): the spell's stack item (on the stack, or as it last was when
 /// it has left it, CR 608.2h) and the one object that every target it was announced with is, however many times it is chosen. A
 /// player or a second object among the targets, or no target at all, disqualifies it (`None`); an optional target not chosen,
@@ -807,7 +845,7 @@ pub fn mana_value_is_x_or_less(q: &dyn Query, id: ObjectId) -> bool {
 /// Pyrohammer, Precursor Golem and the other "targets only a single ..." cards print it.
 pub fn spell_targeting_only_one_object<'a>(q: &'a dyn Query, spell: ObjectId) -> Option<(&'a StackItem, ObjectId)> {
     let state = q.state();
-    let item = state.stack.iter().find(|i| i.kind == StackKind::Spell && i.object == spell).or_else(|| state.left_stack(spell))?;
+    let item = spell_or_last_known(q, spell)?;
     let mut chosen = state.targets(item).iter().filter(|&&target| target != Target::None);
     let first = chosen.next()?.object()?;
     if chosen.any(|t| t.object() != Some(first)) {
@@ -871,6 +909,43 @@ pub fn is_enchanted(q: &dyn Query, id: ObjectId) -> bool {
     q.state().battlefield().iter().any(|&a| q.state().obj(a).attached_to == Some(id) && q.chars(a).has_subtype(Subtype::Aura))
 }
 
+/// "That player" of an ability linked to another one of the same object that targets a player ("when this creature enters, target
+/// player loses 3 life" - "when this creature leaves the battlefield, that player gains 3 life"): the player that ability
+/// targets, whether it has resolved, is still on the stack, or did nothing (Laquatus's Champion's ruling), and the new one if its
+/// target was changed (CR 115.7). Each player once, where the first ability triggered or was copied more than once (as CR 607.3 has it for exiled cards).
+/// Asked of the event history: a target of an ability of the source, that ability being printed with this one's text - an ability
+/// something else gave the source, on the stack or resolved, is not the linked one.
+pub fn players_its_linked_ability_targeted(q: &dyn Query, item: &StackItem) -> Vec<PlayerId> {
+    let mut targeted: Vec<(u32, PlayerId)> = Vec::new();
+    for r in q.history().select(EventQuery::kind(EventMask::BECAME_TARGET).object(item.object)) {
+        let Event::BecameTarget { target: Target::Player(player), by, ability: true, serial, .. } = r.event else { continue };
+        if by != item.object {
+            continue;
+        }
+        match targeted.iter_mut().find(|(s, _)| *s == serial) {
+            Some(slot) => slot.1 = player,
+            None => targeted.push((serial, player)),
+        }
+    }
+    let another_text = |serial: u32| {
+        let on_the_stack = q.state().stack.iter().find(|i| i.serial == serial).map(|i| i.ability);
+        let resolved = || {
+            q.history().select(EventQuery::kind(EventMask::RESOLVED).object(item.object)).find_map(|r| match r.event {
+                Event::Resolved { ability, serial: s, .. } if s == serial => Some(ability),
+                _ => None,
+            })
+        };
+        on_the_stack.or_else(resolved).is_some_and(|ability| ability.card != item.ability.card)
+    };
+    let mut players = Vec::new();
+    for (serial, player) in targeted {
+        if !players.contains(&player) && !another_text(serial) {
+            players.push(player);
+        }
+    }
+    players
+}
+
 /// The objects a spell targeted as it was cast, in the order it chose them (CR 601.2c), wherever they are now: "those
 /// permanents" of a trigger on the cast (Dack Fayden's emblem, "gain control of those permanents"; Storm, Windrider, "those
 /// creatures gain flying") are what the spell targeted when the ability triggered. A later change of targets (CR 115.7) is
@@ -917,6 +992,25 @@ pub fn objects_targeted_as_cast(q: &dyn Query, spell: ObjectId) -> Vec<ObjectId>
 /// (CR 110.1): what Dack Fayden's emblem gains control of.
 pub fn permanents_targeted_as_cast(q: &dyn Query, spell: ObjectId) -> Vec<ObjectId> {
     objects_targeted_as_cast(q, spell).into_iter().filter(|&id| permanent(q, id)).collect()
+}
+
+/// "Target spell or ability that targets [something]" (CR 115.1, 115.9b): whether `t` names a spell, or an activated or triggered
+/// ability, on the stack with at least one target that passes `test`. The targets are read as they are now, so the filter built
+/// on it answers for the spell or ability again as the ability resolves (CR 608.2b). Diplomatic Escort and Siren Stormtamer
+/// print it.
+pub fn spell_or_ability_with_a_target(q: &dyn Query, t: Target, test: impl Fn(Target) -> bool) -> bool {
+    let named = |i: &StackItem| match t {
+        Target::Object(id) => i.kind == StackKind::Spell && i.object == id,
+        Target::Ability(serial) => i.kind != StackKind::Spell && i.serial == serial,
+        _ => false,
+    };
+    q.state().stack.iter().any(|i| named(i) && q.state().targets(i).iter().any(|&target| test(target)))
+}
+
+/// "Target spell that targets [something]": `spell_or_ability_with_a_target` of a spell alone. Cerulean Drake, Vigilant Martyr
+/// and the two Hydromorphs (`SPELL_THAT_TARGETS_A_CREATURE_YOU_CONTROL`) print it.
+pub fn spell_with_a_target(q: &dyn Query, t: Target, test: impl Fn(Target) -> bool) -> bool {
+    matches!(t, Target::Object(_)) && spell_or_ability_with_a_target(q, t, test)
 }
 
 /// Whether this spell currently targets a permanent `player` controls (CR 115.1, 608.2b).
@@ -994,6 +1088,13 @@ pub const CREATURE_WITHOUT_FLYING_ATTACKING_YOU: TargetSpec = target(creature_wi
 /// "Target creature with flying" (CR 115.1, 702.9), read from its computed characteristics. Bow of Nylea, Pawpatch
 /// Formation, Glorious Decay, Warg Tactics, Konstrari Charm and Storm Elemental print it.
 pub const CREATURE_WITH_FLYING: TargetSpec = target(creature_with_flying_filter);
+
+fn creature_with_flying_an_opponent_controls_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_with_flying_filter(q, asker, t) && (CREATURE_AN_OPPONENT_CONTROLS.filter)(q, asker, t)
+}
+/// "Target creature with flying an opponent controls" (CR 115.1, 702.9): flying as the layers give it now. Chainweb Aracnir and
+/// Sharpshooter Elf print it.
+pub const CREATURE_WITH_FLYING_AN_OPPONENT_CONTROLS: TargetSpec = target(creature_with_flying_an_opponent_controls_filter);
 
 /// The filter of `ARTIFACT_ENCHANTMENT_OR_CREATURE_WITH_FLYING`, for a slot that is "up to one" of them.
 pub fn artifact_enchantment_or_creature_with_flying_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -1151,9 +1252,26 @@ fn artifact_or_creature_spell_filter(q: &dyn Query, asker: &Asker, t: Target) ->
 /// creature is one spell, not two). Spectral Interference and Voracious Greatshark print it.
 pub const ARTIFACT_OR_CREATURE_SPELL: TargetSpec = target(artifact_or_creature_spell_filter);
 
+fn spell_that_targets_a_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    spell_with_a_target(q, t, |target| creature_filter(q, asker, target) && matches!(target, Target::Object(id) if q.controller(id) == asker.controller))
+}
+
+/// "Target spell that targets a creature you control" (CR 115.1): a spell on the stack with at least one target that is, on the
+/// battlefield, a creature the ability's controller controls (CR 608.2b: asked again as the spell resolves). Hydromorph Guardian and
+/// Hydromorph Gull print it. A creature that has left the battlefield is no target (CR 400.7).
+pub const SPELL_THAT_TARGETS_A_CREATURE_YOU_CONTROL: TargetSpec = target(spell_that_targets_a_creature_you_control_filter);
+
 fn noncreature_spell_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     spell_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).is(CardType::Creature))
 }
+
+fn creature_or_planeswalker_spell_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    spell_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).is(CardType::Creature) || q.chars(id).is(CardType::Planeswalker))
+}
+
+/// "Target creature or planeswalker spell" (CR 115.1a): a spell on the stack with either card type. Bar the Gate prints it, and
+/// Subtlety as "creature spell or planeswalker spell".
+pub const CREATURE_OR_PLANESWALKER_SPELL: TargetSpec = target(creature_or_planeswalker_spell_filter);
 
 fn artifact_or_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && q.controller(id) == asker.controller && {
@@ -1201,6 +1319,13 @@ pub const ARTIFACT_YOU_CONTROL: TargetSpec = target(artifact_you_control_filter)
 /// "Target artifact an opponent controls" (CR 115.1). Burn, Burn, Tree and Fern, Fall of the First Civilization, Hyperion
 /// Blacksmith, Sawblade Slinger and Shrapnel Slinger print it.
 pub const ARTIFACT_AN_OPPONENT_CONTROLS: TargetSpec = target(artifact_an_opponent_controls_filter);
+
+fn artifact_you_dont_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    artifact_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) != asker.controller)
+}
+/// "Target artifact you don't control" (CR 109.5): any other player's artifact, a teammate's included. Touchstone and Vandalblast
+/// print it.
+pub const ARTIFACT_YOU_DONT_CONTROL: TargetSpec = target(artifact_you_dont_control_filter);
 
 fn enchantment_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && q.chars(id).is(CardType::Enchantment))
@@ -1520,7 +1645,7 @@ pub fn creature_of_subtype_you_control<const SUBTYPE: u16>(q: &dyn Query, asker:
 /// "Target [creature type]" (CR 115.1, 109.5, 205.3m): a permanent on the battlefield under any player's control that has the creature
 /// type `SUBTYPE` as the layers made it, a changeling included. The type is read through the words of the card that asks (CR 612.2).
 /// Aquatic Incursion's and Daughter of the Deep's "target Merfolk can't be blocked this turn" and River Heralds' Boon's "up to one
-/// target Merfolk" print it.
+/// target Merfolk" print it, and "Enchant [land type]" is it on an Aura (CR 702.5a): Spreading Algae and Genju of the Cedars.
 pub fn permanent_of_subtype<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && q.chars(id).has_subtype(crate::lands::word(q, asker.source, SUBTYPE)))
 }
@@ -1682,6 +1807,27 @@ pub const UP_TO_TWO_CARDS_FROM_A_SINGLE_GRAVEYARD: &[TargetSpec] = &[
     ANOTHER_CARD_IN_THE_SAME_GRAVEYARD.optional().labelled("Second card to exile, from the same graveyard"),
 ];
 
+fn in_one_graveyard(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let first = choice.selected.first().map(|&c| q.obj(c).zone);
+    Verdict {
+        complete: choice.selected.iter().all(|&c| Some(q.obj(c).zone) == first),
+        addable: Bits::of(choice.candidates.len(), |i| first.is_none_or(|z| q.obj(choice.candidates[i]).zone == z)),
+    }
+}
+
+fn largest_in_one_graveyard(q: &dyn Query, choice: &Choice, _: u32) -> Vec<ObjectId> {
+    choice
+        .candidates
+        .iter()
+        .map(|&a| choice.candidates.iter().copied().filter(|&b| q.obj(b).zone == q.obj(a).zone).collect::<Vec<_>>())
+        .max_by_key(Vec::len)
+        .unwrap_or_default()
+}
+
+/// "[Cards] from a single graveyard" (CR 404.1, 115.1c) as a slot's `together` rule: every card chosen lies in the same
+/// player's graveyard. Digsite Conservator (up to four) and Lochmere Serpent (five) print it.
+pub const IN_A_SINGLE_GRAVEYARD: Part = select::set_part(&(in_one_graveyard as SelectFn), &(largest_in_one_graveyard as cantrip_api::select::LargestFn), 0, "in a single graveyard");
+
 /// "Target card from a graveyard". Emperor of Bones, Ghost Vacuum, Keen-Eyed Curator and Lion Sash print it.
 pub const CARD_IN_A_GRAVEYARD: TargetSpec = target(card_in_a_graveyard_filter);
 /// "Target card from an opponent's graveyard" (CR 115.1, 404.1): a card in the graveyard of a player other than the ability's
@@ -1773,6 +1919,15 @@ pub fn artifact_or_enchantment_that_player_controls(q: &dyn Query, _: &Asker, t:
     let c = q.chars(id);
     c.is(CardType::Artifact) || c.is(CardType::Enchantment)
 }
+
+fn artifact_that_player_controls_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    (ARTIFACT.filter)(q, asker, t) && matches!(t, Target::Object(id) if controlled_by_that_player(q, id))
+}
+
+/// "Target artifact that player controls" of "Whenever ... deal combat damage to a player, ..." (CR 115.1, 603.3d): an artifact
+/// under the control of the trigger's subject (`controlled_by_that_player`), the player dealt the damage. Dreadmaw's Ire and
+/// Schema Thief print it.
+pub const ARTIFACT_THAT_PLAYER_CONTROLS: TargetSpec = target(artifact_that_player_controls_filter);
 
 /// "Target creature or planeswalker that's [color A] or [color B]" (CR 115.1, 105.2): a creature or planeswalker that is
 /// either color, or both. The color words are those of the targeting spell's own text (CR 612); `A` and `B` are `Color`s as
@@ -1894,6 +2049,21 @@ fn artifact_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> b
 
 pub const ARTIFACT_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(artifact_card_in_your_graveyard);
 
+/// "Target artifact or creature card from your graveyard" (CR 115.1, 404.1): a card of either type. Restoration Gearsmith,
+/// Interceptor Mechan and Dukhara Scavenger print it.
+pub const ARTIFACT_OR_CREATURE_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(artifact_or_creature_card_in_your_graveyard);
+
+fn artifact_or_creature_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard(q, asker, t, &[CardType::Artifact, CardType::Creature])
+}
+
+/// "Target instant card from your graveyard" (CR 115.1, 404.1): Torrential Gearhulk and Scrivener print it.
+pub const INSTANT_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(instant_card_in_your_graveyard);
+
+fn instant_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard(q, asker, t, &[CardType::Instant])
+}
+
 fn enchantment_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     card_in_your_graveyard(q, asker, t, &[CardType::Enchantment])
 }
@@ -1977,6 +2147,14 @@ pub fn subtype_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target, s
         && matches!(t, Target::Object(id) if subtypes.iter().any(|&s| q.chars(id).has_subtype(words.subtype(s))))
 }
 
+/// "Target artifact card with mana value 1 or less from your graveyard" (CR 115.1, 202.3): Auriok Salvagers and Leonin Squire
+/// print it.
+pub const ARTIFACT_CARD_WITH_MANA_VALUE_1_OR_LESS_IN_YOUR_GRAVEYARD: TargetSpec = target(artifact_card_with_mana_value_1_or_less_in_your_graveyard);
+
+fn artifact_card_with_mana_value_1_or_less_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Artifact], 1)
+}
+
 fn creature_card_with_mana_value_3_or_less_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Creature], 3)
 }
@@ -1992,6 +2170,19 @@ fn creature_card_with_mana_value_2_or_less_in_your_graveyard_filter(q: &dyn Quer
 /// "Target creature card with mana value 2 or less from your graveyard" (CR 115.1, 202.3). Extraction Specialist, Driver of
 /// the Dead, Timely Hordemate, Ojutai's Command and Silverquill Command print it.
 pub const CREATURE_CARD_WITH_MANA_VALUE_2_OR_LESS_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_card_with_mana_value_2_or_less_in_your_graveyard_filter);
+
+/// "Target creature card with power `N` or less from your graveyard" (CR 115.1, 208.1): a creature card in the asker's own
+/// graveyard whose power, as it is there, is at most `N` (a characteristic-defining ability's included, as Tarmogoyf's). Reveillark
+/// and Smile at Death ask for it at 2, Vesperlark at 1.
+pub fn creature_card_with_power_at_most_in_your_graveyard<const N: i32>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard(q, asker, t, &[CardType::Creature]) && matches!(t, Target::Object(id) if q.chars(id).power.is_some_and(|p| p <= N))
+}
+
+/// "Target creature card with power 2 or less from your graveyard". Reveillark and Smile at Death print it.
+pub const CREATURE_CARD_WITH_POWER_2_OR_LESS_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_card_with_power_at_most_in_your_graveyard::<2>);
+
+/// "Target creature card with power 1 or less from your graveyard". Vesperlark prints it.
+pub const CREATURE_CARD_WITH_POWER_1_OR_LESS_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_card_with_power_at_most_in_your_graveyard::<1>);
 
 fn instant_or_sorcery_card_with_mana_value_3_or_less_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Instant, CardType::Sorcery], 3)
@@ -2256,6 +2447,11 @@ pub mod filters {
     /// A nontoken artifact. Thopter Foundry sacrifices one.
     pub fn nontoken_artifact(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
         super::is_nontoken_artifact(q, id)
+    }
+    /// "A nonland, nontoken permanent" (CR 110.5, 205.2a, 111.1): one that is not a land as the layers have it and is not a token.
+    /// Rakdos, Patron of Chaos sacrifices two and Braids's Frightful Return one.
+    pub fn nonland_nontoken_permanent(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
+        !q.chars(id).is(CardType::Land) && !q.obj(id).token
     }
     /// A Treasure (CR 111.10a): Magda, Brazen Outlaw's and Magda, the Hoardmaster's "Sacrifice five/three Treasures".
     pub fn treasure(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {

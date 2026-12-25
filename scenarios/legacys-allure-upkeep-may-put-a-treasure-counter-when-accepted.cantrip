@@ -1,0 +1,27 @@
+# Legacy's Allure's upkeep ability is a "may" (CR 603.5): Bot1 accepts it at their next upkeep, so the enchantment gets one
+# treasure counter. Bot1 casts the Allure on turn 3 with two Islands; on turn 5 the trigger resolves and Bot1 accepts.
+
+[Bot1 Deck]
+Island x2
+Legacy's Allure
+Island x24
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Legacy's Allure.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Legacy's Allure.Counters.Treasure = 1

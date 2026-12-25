@@ -1,0 +1,43 @@
+# Inscribed Tablet: "If you didn't put a card into your hand this way, draw a card." (CR 121.1) The top five hold no land; the
+# Forest that is sixth is not revealed. The five go to the bottom first, so the Forest is the card drawn.
+
+[Bot1 Deck]
+Inscribed Tablet
+Mox Pearl
+Mox Ruby
+Memnite
+Swamp
+Plains
+Mountain
+Storm Crow
+Ornithopter
+Watchwolf
+Eager Cadet
+Grizzly Bears
+Forest
+Savannah Lions
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Inscribed Tablet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Inscribed Tablet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Revealed = Eager Cadet; Grizzly Bears; Ornithopter; Storm Crow; Watchwolf
+Bot1.Hand = Forest; Memnite; Mountain; Plains; Swamp
+Bot1.Library.Count = 6
+Bot1.Library.Top = Savannah Lions

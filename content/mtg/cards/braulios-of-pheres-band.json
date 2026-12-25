@@ -1,0 +1,8 @@
+{
+  "name": "Braulios of Pheres Band",
+  "manaCost": "{3}{G}{G}",
+  "type": "Legendary Creature — Centaur Scout",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Braulios's power and toughness are each equal to the number of lands you control.\nWhenever Braulios attacks, draw a card, then you may put a land card from your hand onto the battlefield."
+}

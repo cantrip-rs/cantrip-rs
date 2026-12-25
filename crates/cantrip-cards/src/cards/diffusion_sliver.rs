@@ -1,5 +1,5 @@
-use cantrip_api::intrinsic;
 use cantrip_api::*;
+use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
 
 /// "Whenever a Sliver creature you control becomes the target of a spell or ability an opponent controls" (CR 115.1, 603.2c): each
@@ -23,20 +23,10 @@ fn sliver_creature_you_control_targeted_by_an_opponent(q: &dyn Query, me: &Asker
     }
 }
 
-/// "counter that spell or ability unless its controller pays {2}" (CR 118.12a, 701.6a): the pay question and the counter are
-/// ward's (`ward_counter`), so a spell or an ability is countered the same way ward counters it.
-fn counter_unless_its_controller_pays_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let payer = PlayerId(item.data[0] as u8);
-    if !g.may_pay_worded(g.item_asker(item, payer), intrinsic::ward_targeted_by(item), cost("{2}"), intrinsic::countered_unless_paid(item.subject))? {
-        intrinsic::ward_counter(g, item);
-    }
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when_asked(EventMask::BECAME_TARGET, sliver_creature_you_control_targeted_by_an_opponent),
-        counter_unless_its_controller_pays_two,
+        triggers::counter_that_spell_or_ability_unless_its_controller_pays::<2>,
         "Whenever a Sliver creature you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {2}.",
     )],
     ..oracle::DIFFUSION_SLIVER

@@ -1,0 +1,36 @@
+# Rebound (CR 115.9c): "targets only a player" asks for one target, a player. Bot2's Lightning Bolt targets Bot1's
+# Memnite, a creature, so Rebound is refused while the Bolt is on the stack, though Bot1 has Island and Mox Sapphire untapped to
+# pay for it. The Bolt then kills the Memnite and Bot1 keeps its life total.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Rebound
+Memnite
+Island x18
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Mountain.Activate
+! Bot1.Hand.Rebound.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Lightning Bolt

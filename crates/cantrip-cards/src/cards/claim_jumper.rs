@@ -1,14 +1,11 @@
 use cantrip_api::*;
 use cantrip_mechanics::an_opponent_controls_more_lands;
 use cantrip_mechanics::library::{ask_may_search, search};
-use cantrip_mechanics::select::{self, Selection};
+use cantrip_mechanics::select::PLAINS_CARD;
 use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_oracle as oracle;
 
 const ASK: Question = Question::new("SearchLibrary", "search your library for a Plains card?", "It enters tapped; if you search at all, you shuffle afterwards", "Search", "Don't search");
-
-/// "A Plains card" (CR 205.3i, 305.6): a land card with the subtype Plains, basic or not, read through this card's own words.
-const PLAINS_CARD: Selection = Selection::of(select::up_to(1), &[select::subtype_card(Subtype::Plains)]).called("Plains");
 
 /// One pass of the process: "you may search your library for a Plains card and put it onto the battlefield tapped"
 /// (CR 701.23). Whether a search was made, so the caller can shuffle: a declined or forbidden search is no search.

@@ -1,0 +1,61 @@
+# Smelt-Ward Minotaur's trigger on turn 5 (Sleight of Hand, a sorcery) stops Ornithopter #1 from blocking that turn only. On turn 7
+# Ornithopter #1 blocks the Minotaur and dies to its 2 damage, so Bot2 has no creature left and stays at 20.
+
+[Bot1 Deck]
+Smelt-Ward Minotaur
+Mox Ruby
+Sleight of Hand
+Opt
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smelt-Ward Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sleight of Hand.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Island)
+Bot1.Attack(Smelt-Ward Minotaur > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter#1 > Smelt-Ward Minotaur)
+Bot2.Block(Ornithopter#2 > Smelt-Ward Minotaur)
+[Bot1.End]
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Smelt-Ward Minotaur > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter#1 > Smelt-Ward Minotaur)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Count = 0

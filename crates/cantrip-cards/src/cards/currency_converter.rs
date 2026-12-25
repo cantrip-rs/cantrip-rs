@@ -1,13 +1,15 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, tokens};
+use cantrip_mechanics::{choose, madness, tokens};
 use cantrip_oracle as oracle;
 
 const ASK: Question = Question::new("Exile", "exile the discarded card from your graveyard?", "", "Exile it", "Leave it");
 
 /// "You may exile that card from your graveyard": exiled with this artifact (CR 607.2a), where its other ability
-/// finds it. A card that has left the graveyard since is not the card any more (CR 400.7).
+/// finds it. A card that has left the graveyard since is not the card any more (CR 400.7), and one its madness ability has put
+/// into the graveyard uncast is still the discarded card (CR 400.7k).
 fn exile_discarded(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(card) = item.subject else { return Ok(()) };
+    let Target::Object(discarded) = item.subject else { return Ok(()) };
+    let card = madness::discarded_card_now(g, discarded);
     if !is_live(g, card) || !g.obj(card).zone.is(ZoneKind::Graveyard) {
         return Ok(());
     }

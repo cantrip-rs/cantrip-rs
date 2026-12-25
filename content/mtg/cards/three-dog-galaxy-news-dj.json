@@ -1,0 +1,8 @@
+{
+  "name": "Three Dog, Galaxy News DJ",
+  "manaCost": "{1}{R}{W}",
+  "type": "Legendary Creature — Human Bard",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "Whenever you attack, you may pay {2} and sacrifice an Aura attached to Three Dog. When you sacrifice an Aura this way, for each other attacking creature you control, create a token that's a copy of that Aura attached to that creature."
+}

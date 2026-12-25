@@ -31,7 +31,7 @@ use crate::targets::{
 pub(crate) fn activated(cx: &Cx, ability: AbilityRef) -> Option<&'static ActivatedDef> {
     match cx.cards().ability(ability) {
         AbilityDef::Activated(a) => Some(a),
-        AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
+        AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
     }
 }
 
@@ -450,22 +450,27 @@ pub(crate) fn activation_available<'a>(cx: &Cx, player: PlayerId, id: ObjectId, 
 }
 
 /// Whether a loyalty ability of `id` may be activated now (CR 606.3): none has been this turn, or effects have allowed
-/// more than have been. Counted in the history, where the activations and the allowances are both recorded.
+/// more than have been: twice rather than once for its controller's planeswalkers (`static_rules::loyalty_twice`), and the
+/// additional times allowed this permanent. Those and the activations are counted in the history, where both are recorded.
 fn loyalty_available(cx: &Cx, id: ObjectId) -> bool {
+    let mut additional = 0usize;
     if cx.s().obj(id).loyalty_turn != cx.s().turn.number {
         return true;
     }
-    let (mut allowed, mut used) = (1usize, 0usize);
+    let (mut allowed, mut used) = (if crate::static_rules::loyalty_twice(cx, cx.s().obj(id).controller, id) { 2 } else { 1 }, 0usize);
     for r in cx.history().select(EventQuery::kind(EventMask::ABILITY_ACTIVATED).object(id).this_turn()) {
         if let Event::AbilityActivated { ability, .. } = r.event {
             if ability.index == EXTRA_LOYALTY_ALLOWED {
                 allowed += 1;
+                additional += 1;
             } else if matches!(cx.cards().ability(ability), AbilityDef::Activated(d) if d.cost.is_loyalty()) {
                 used += 1;
             }
         }
     }
-    used < allowed
+    // What a static ability allows (`LimitedAbilities::Loyalty`: "twice each turn rather than only once") is asked of the
+    // battlefield, and only once the others are used up; the additional times of resolved abilities are added to it.
+    used < allowed || used < static_rules::loyalty_activations_allowed(cx, id) as usize + additional
 }
 
 /// The words of the text the `index`th ability of `source` (numbered as its options are) is (CR 612.1): the granting text's

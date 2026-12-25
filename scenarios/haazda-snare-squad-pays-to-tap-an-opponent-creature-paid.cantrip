@@ -1,0 +1,40 @@
+# Haazda Snare Squad attacks: the target (Bot2's Elvish Mystic) is chosen on the stack; paying {W} on resolution makes the Mystic tapped (CR 118.3, 603.5). Haazda deals 1 either way.
+[Bot1 Deck]
+Haazda Snare Squad
+Mox Pearl
+Mox Pearl
+Plains
+Plains
+Plains
+Plains
+Plains x20
+[Bot2 Deck]
+Elvish Mystic
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Haazda Snare Squad.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Haazda Snare Squad > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.PayCost
+? Bot2.Battlefield.Elvish Mystic.Tapped = true
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 19

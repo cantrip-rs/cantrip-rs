@@ -1,0 +1,8 @@
+{
+  "name": "Flame Elemental",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{R}, {T}, Sacrifice this creature: It deals damage equal to its power to target creature."
+}

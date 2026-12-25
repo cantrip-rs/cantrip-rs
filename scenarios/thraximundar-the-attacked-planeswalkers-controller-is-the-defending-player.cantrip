@@ -1,0 +1,61 @@
+# Three players: Thraximundar attacks Bot3's Chandra, so Bot3 is the defending player (CR 508.5) and chooses a creature:
+# Memnite, keeping Ornithopter. Bot2 keeps its Memnite. The 7/7 Thraximundar then deals Chandra lethal damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Thraximundar
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Black Lotus
+Chandra, Torch of Defiance
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Hand.Chandra, Torch of Defiance.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thraximundar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Thraximundar > Bot3.Battlefield.Chandra, Torch of Defiance)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+[T4 Bot1.Main2]
+
+[Expect]
+Bot3.Battlefield = Ornithopter
+Bot3.Graveyard = Chandra, Torch of Defiance; Memnite; Black Lotus; Black Lotus
+Bot3.Life = 20
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Thraximundar.Counters.PlusOnePlusOne = 1

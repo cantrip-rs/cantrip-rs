@@ -1,0 +1,41 @@
+# Jasmine Seer: "any number" includes none (CR 107.1c). Bot1 holds three white cards, reveals none of them and gains no life.
+
+[Bot1 Deck]
+Black Lotus
+Jasmine Seer
+Island
+Mox Sapphire
+Mox Sapphire
+Savannah Lions
+Plains
+White Knight
+Grizzly Bears
+Healing Salve
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jasmine Seer.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Jasmine Seer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Revealed = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Jasmine Seer.Tapped = true

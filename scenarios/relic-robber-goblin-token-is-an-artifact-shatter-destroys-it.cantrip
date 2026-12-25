@@ -1,0 +1,53 @@
+# Relic Robber: the Goblin Construct token is an artifact creature. Turn 7: Relic Robber hits Bot2 and the token is Bot2's. Turn 9: Bot1 casts
+# Shatter ("Destroy target artifact.") on it, and the token is destroyed. If the token were not an artifact, Shatter could not target it.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Relic Robber
+Shatter
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Relic Robber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Relic Robber > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Goblin Construct Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Goblin Construct Token = (absent)

@@ -1,0 +1,46 @@
+# Ochre Jelly cast with X = 2 is a 2/2 with two +1/+1 counters. Shock kills it on turn 1. It had two or more counters, so at the
+# beginning of the next end step (this turn's) a token copy enters with half of them rounded down: one counter, a 1/1 (CR 603.7).
+# The token's X is 0, so its only counters are the half-count ones.
+
+[Bot1 Deck]
+Forest
+Ochre Jelly
+Shock
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ochre Jelly.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Ochre Jelly)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ochre Jelly; Shock
+Bot1.Battlefield.Ochre Jelly.Token = true
+Bot1.Battlefield.Ochre Jelly.Power = 1
+Bot1.Battlefield.Ochre Jelly.Counters.PlusOnePlusOne = 1
+Bot2.Life = 20

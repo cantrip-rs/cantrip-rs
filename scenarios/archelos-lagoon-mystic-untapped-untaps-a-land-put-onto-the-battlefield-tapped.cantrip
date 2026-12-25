@@ -1,0 +1,38 @@
+# Archelos, Lagoon Mystic: "As long as Archelos is untapped, other permanents enter untapped". Arboreal Grazer's ability puts a
+# land card onto the battlefield tapped; that is part of the instruction and no replacement effect, so Archelos alone replaces
+# it and the land enters untapped (CR 614.1d).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Island
+Archelos, Lagoon Mystic
+Arboreal Grazer
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Archelos, Lagoon Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arboreal Grazer.Cast
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Arboreal Grazer.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false

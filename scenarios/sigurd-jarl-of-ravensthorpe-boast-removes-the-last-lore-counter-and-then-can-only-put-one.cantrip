@@ -1,0 +1,79 @@
+# Sigurd boasting twice beside Birgi, God of Storytelling. The first boast removes the only lore counter from Kumano Faces Kakkazan: no
+# chapter triggers, Birgi gets no +1/+1 counter, and the Saga stays. The second finds no lore counter to remove, an option
+# that can't be chosen (CR 608.2d): nothing is asked, a counter goes on, chapter I deals its 1 damage again (CR 715.2b) and Sigurd
+# triggers for Birgi. A third boast is refused.
+
+[Bot1 Deck]
+Gleemox x4
+Sigurd, Jarl of Ravensthorpe
+Birgi, God of Storytelling
+Kumano Faces Kakkazan
+Gleemox
+Gleemox
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sigurd, Jarl of Ravensthorpe.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Birgi, God of Storytelling.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Kumano Faces Kakkazan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Kumano Faces Kakkazan; Sigurd, Jarl of Ravensthorpe)
+Bot1.Target(Bot1.Battlefield.Birgi, God of Storytelling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Birgi, God of Storytelling.Power = 4
+Bot1.Attack(Sigurd, Jarl of Ravensthorpe > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sigurd, Jarl of Ravensthorpe.Activate(Bot1.Battlefield.Kumano Faces Kakkazan)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Remove a lore counter from it)
+? Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = (absent)
+? Stack.Count = 0
+Bot1.Battlefield.Sigurd, Jarl of Ravensthorpe.Activate(Bot1.Battlefield.Kumano Faces Kakkazan)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = 1
+Bot1.Triggers(Kumano Faces Kakkazan; Sigurd, Jarl of Ravensthorpe)
+? Turn = 5
+Bot1.Target(Bot1.Battlefield.Birgi, God of Storytelling)
+? Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sigurd, Jarl of Ravensthorpe.Activate
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Birgi, God of Storytelling.Power = 5
+Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = 1

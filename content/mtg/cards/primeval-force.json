@@ -1,0 +1,8 @@
+{
+  "name": "Primeval Force",
+  "manaCost": "{2}{G}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "When this creature enters, sacrifice it unless you sacrifice three Forests."
+}

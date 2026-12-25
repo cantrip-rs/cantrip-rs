@@ -1,0 +1,50 @@
+# Hans Eriksson: Bot2 returns Hans to hand with the fight on the stack. A creature that is gone doesn't fight (CR 701.14b),
+# so Hill Giant is undamaged; it is still attacking and deals its 3 to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Hans Eriksson
+Mountain
+Mountain
+Mountain
+Mountain
+Forest
+Hill Giant
+Forest x12
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hans Eriksson.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hans Eriksson > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack = Hans Eriksson
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Hans Eriksson)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Hill Giant.Damage = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Hans Eriksson.Power = 1

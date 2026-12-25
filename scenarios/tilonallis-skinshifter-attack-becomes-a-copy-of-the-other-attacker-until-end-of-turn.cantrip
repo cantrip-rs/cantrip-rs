@@ -1,0 +1,56 @@
+# Tilonalli's Skinshifter (0/1 haste, {2}{R}): cast on turn 5 with three Mountains (haste lets it attack). Memnite (1/1) attacks
+# with it, so the attack trigger has one legal target and is chosen by the engine. Skinshifter becomes a copy of Memnite, so
+# its power is 1 in combat and Bot2 goes 20 -> 18. On turn 7 it is back to 0/1 at the end of the turn it was made to copy.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Memnite
+Tilonalli's Skinshifter
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Tilonalli's Skinshifter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tilonalli's Skinshifter.Power = 0
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2; Tilonalli's Skinshifter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Power = 1
+? Bot1.Battlefield.Memnite#2.Toughness = 1
+[T5 Bot1.Main2]
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Tilonalli's Skinshifter.Power = 0
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Tilonalli's Skinshifter.Toughness = 1

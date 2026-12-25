@@ -1,0 +1,55 @@
+# "Up to one target" may be none (CR 115.1d). Bot1 casts Lightning Bolt on turn 3, so Renegade Bull is 1/5 until end of turn. It
+# attacks with the Bolt in the graveyard, and Bot1 chooses no target: the Bolt stays there and nothing may be cast. Bot2 takes
+# three from the Bolt and one from the Bull (16). On turn 4 the Bull is 0/5 again.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Renegade Bull
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Renegade Bull.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Renegade Bull.Power = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Renegade Bull > Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Renegade Bull.Power = 0
+Bot1.Battlefield.Renegade Bull.Toughness = 5
+Bot1.Graveyard = Lightning Bolt
+Exile =
+Bot2.Life = 16

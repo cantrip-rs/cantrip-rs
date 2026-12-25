@@ -1,0 +1,45 @@
+# Plaxmanta: "creatures you control gain shroud until end of turn" (CR 611.2a, 702.18a) and "sacrifice it unless {G} was spent
+# to cast it" (CR 601.2h, 701.21a). Bot1 first casts Llanowar Elves with a green Gleemox, then casts Plaxmanta with one green and
+# one blue Gleemox ({1}{U}), so green is spent and Plaxmanta stays. Both Plaxmanta and the Elves have shroud this turn.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Llanowar Elves
+Plaxmanta
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Plaxmanta.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Plaxmanta.Power = 2
+Bot1.Battlefield.Plaxmanta.Keywords = Flash; Shroud
+Bot1.Battlefield.Llanowar Elves.Keywords = Shroud
+Bot1.Graveyard.Count = 0

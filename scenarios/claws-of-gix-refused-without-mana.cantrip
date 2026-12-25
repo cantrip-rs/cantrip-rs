@@ -1,0 +1,32 @@
+# Claws of Gix: "{1}" is a cost, so with no untapped mana the activation is refused (Mana: short). Bot1 casts the Claws on turn 1 and tries to
+# activate it with nothing to pay {1}; the refusal leaves life at 20. Bot1 then casts Mox Sapphire, pays {1} with it, and gains 1 (-> 21).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Claws of Gix
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Claws of Gix.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Claws of Gix.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Claws of Gix.Activate(Sacrifice: Mox Jet)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

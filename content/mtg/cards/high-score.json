@@ -1,0 +1,6 @@
+{
+  "name": "High Score",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.\nAt the beginning of your end step, draw a card if you control a creature with the greatest power among creatures on the battlefield."
+}

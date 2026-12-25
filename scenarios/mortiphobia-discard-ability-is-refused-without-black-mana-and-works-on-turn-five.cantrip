@@ -1,0 +1,58 @@
+# Mortiphobia's two abilities cost {1}{B} (CR 602.2b): on turn 3 Bot1 taps its Swamp and Mox Jet in the first main phase, so when that phase
+# ends the pool is empty and Mox Pearl (white) and Mox Ruby (red) are the only mana left, two mana with no black. Both abilities are refused
+# for want of black mana, which a {1}{R} cost would not need. On turn 5, with every source untapped again, the discard ability is paid and
+# exiles Bot2's Lightning Bolt. Bot2's Bolt goes to Bot1's face on turn 2.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mortiphobia
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mortiphobia.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Mortiphobia.Activate(Ability: Discard; Bot2.Graveyard.Lightning Bolt; Mana: short)
+! Bot1.Battlefield.Mortiphobia.Activate(Ability: Sacrifice; Bot2.Graveyard.Lightning Bolt; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mortiphobia.Activate(Ability: Discard; Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Lightning Bolt
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard.Count = 1

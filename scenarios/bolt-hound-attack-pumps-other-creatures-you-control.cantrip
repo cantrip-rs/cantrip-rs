@@ -1,0 +1,41 @@
+# Bolt Hound: "Whenever this creature attacks, other creatures you control get +1/+0 until end of turn." (CR 611.2c.)
+# Black Lotus gives RRR on turn 1 for Bolt Hound (haste). Memnite and Ornithopter cost nothing and stay home. Bolt Hound attacks
+# alone: the trigger makes Memnite 2/1 and Ornithopter 1/2, but not Bolt Hound (still 2/2). Nothing blocks: 2 damage (20 - 2 = 18).
+# On turn 2 the pumps are gone (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Bolt Hound
+Memnite
+Ornithopter
+Mountain x15
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bolt Hound.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+? Bot1.Battlefield.Bolt Hound.Keywords = Haste
+Bot1.Attack(Bolt Hound > Bot2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Bolt Hound.Power = 2
+? Bot1.Battlefield.Bolt Hound.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot2.Life = 18
+Bot1.Battlefield.Bolt Hound.Power = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2

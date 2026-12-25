@@ -1,0 +1,11 @@
+{
+  "name": "Gnarlroot Pallbearer",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Treefolk Druid",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nWhen this creature enters, target creature gets +X/+X until end of turn, where X is the number of creature cards in your graveyard.",
+  "keywords": [
+    "Trample"
+  ]
+}

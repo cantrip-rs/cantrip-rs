@@ -1,0 +1,8 @@
+{
+  "name": "Stitched Mangler",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Zombie Horror",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "This creature enters tapped.\nWhen this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step."
+}

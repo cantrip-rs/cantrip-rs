@@ -1,0 +1,53 @@
+# Sanctuary Raptor attacks as 4/1 first strike (three Flayer Husk Germs). Bot2's Wind Drake (2/2 flying) blocks: the first-strike 4 damage kills the
+# Drake before it deals damage, so the Raptor (toughness 1) survives and Bot2 takes nothing (20). Without first strike the Drake's 2 damage would
+# kill the Raptor.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Flayer Husk
+Flayer Husk
+Flayer Husk
+Sanctuary Raptor
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Wind Drake
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Flayer Husk.Cast
+Bot1.Hand.Flayer Husk.Cast
+Bot1.Hand.Flayer Husk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sanctuary Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Sanctuary Raptor > Bot2)
+Bot2.Block(Wind Drake > Sanctuary Raptor)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Sanctuary Raptor.Power = 4
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Sanctuary Raptor.Toughness = 1

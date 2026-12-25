@@ -1,0 +1,52 @@
+# Sigardian Zealot (CR 608.2d): "choose any number of creatures with different powers." Turn 1 and turn 3 Bot1 casts two Memnites (1/1, the same power);
+# on turn 7 at the beginning of combat choosing both is refused, and Bot1 chooses no creature. Sigardian Zealot stays 3/3 and attacks, so Bot2 goes
+# from 20 to 17, and the Memnites stay 1/1.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Sol Ring
+Sigardian Zealot
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Sigardian Zealot.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite; Memnite)
+Bot1.Choose()
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Sigardian Zealot > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Sigardian Zealot.Power = 3

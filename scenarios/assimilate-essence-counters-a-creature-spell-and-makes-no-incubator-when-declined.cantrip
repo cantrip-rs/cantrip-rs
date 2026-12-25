@@ -1,0 +1,48 @@
+# Assimilate Essence counters Bot2's Memnite when Bot2 declines to pay {4}, though it has the mana (Mox Jet, Mox Ruby, Mox Pearl and an Island).
+# The Memnite is countered (Bot2's graveyard), and Bot1 - the Essence's controller - gets no Incubator, since nothing was paid.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Assimilate Essence
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Assimilate Essence.Cast(Memnite)
+Bot1.Pass
+Bot2.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Assimilate Essence
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Count = 5

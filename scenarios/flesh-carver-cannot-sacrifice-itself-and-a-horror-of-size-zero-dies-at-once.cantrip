@@ -1,0 +1,43 @@
+# "Sacrifice another creature": Flesh Carver can't pay with itself. Disfigure then makes it 0/0, so X is 0 (CR 608.2h) and the 0/0
+# Horror is put into the graveyard at once (CR 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Flesh Carver
+Mox Jet
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Disfigure
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Flesh Carver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+! Bot1.Battlefield.Flesh Carver.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Flesh Carver)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Jet
+Bot1.Graveyard = Flesh Carver; Black Lotus

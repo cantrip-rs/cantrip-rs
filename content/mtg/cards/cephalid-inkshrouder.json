@@ -1,0 +1,8 @@
+{
+  "name": "Cephalid Inkshrouder",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Octopus",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Discard a card: This creature gains shroud until end of turn and can't be blocked this turn. (A creature with shroud can't be the target of spells or abilities.)"
+}

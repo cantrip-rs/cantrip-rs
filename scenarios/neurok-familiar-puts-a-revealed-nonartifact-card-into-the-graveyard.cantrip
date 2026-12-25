@@ -1,0 +1,35 @@
+# Neurok Familiar's enters trigger: the revealed top card is a Lightning Bolt, not an artifact card, so it goes into Bot1's graveyard
+# and not into hand (CR 701.20a, 400.3). The Forest below it stays in the library.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Neurok Familiar
+Plains
+Island
+Mountain
+Swamp
+Lightning Bolt
+Forest
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Neurok Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Neurok Familiar
+Bot1.Hand = Island; Mountain; Plains; Swamp
+Bot1.Graveyard = Lightning Bolt
+Bot1.Revealed = Lightning Bolt
+Bot1.Library.Count = 1

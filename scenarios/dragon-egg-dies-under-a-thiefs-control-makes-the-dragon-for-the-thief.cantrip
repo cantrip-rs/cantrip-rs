@@ -1,0 +1,69 @@
+# Dragon Egg's death trigger: Bot2 takes Bot1's Dragon Egg with Control Magic on turn 2 (its mana: Island, Mox Sapphire, Mox Ruby, Mox Jet).
+# Bot1 burns it on turn 3 with its own Lightning Bolt. The 2/2 red Dragon token (flying) goes to the player who controlled the Egg as it died,
+# Bot2 (CR 603.10a); Bot1 gets none. Control Magic goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Dragon Egg
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Control Magic
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Egg.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Control Magic.Cast(Target: Dragon Egg)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Control Magic; Dragon Egg; Island; Mox Jet; Mox Ruby; Mox Sapphire
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Dragon Egg)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Dragon Egg; Lightning Bolt
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mountain
+Bot2.Graveyard = Control Magic
+Bot2.Battlefield = Dragon Token; Island; Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Battlefield.Dragon Token.Token = true
+Bot2.Battlefield.Dragon Token.Power = 2
+Bot2.Battlefield.Dragon Token.Toughness = 2
+Bot2.Battlefield.Dragon Token.Colors = Red
+Bot2.Battlefield.Dragon Token.Subtypes = Dragon
+Bot2.Battlefield.Dragon Token.Keywords = Flying
+Stack.Count = 0

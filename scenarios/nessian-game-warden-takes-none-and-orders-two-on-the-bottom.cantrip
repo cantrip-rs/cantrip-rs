@@ -1,0 +1,45 @@
+# Nessian Game Warden cast on turn 3 with two Forests in play: X is 2, so it looks at the top two cards, Grizzly Bears and Serra Angel. Bot1 takes
+# neither, and both go to the bottom in the order Bot1 chose (Serra Angel above Grizzly Bears). The library goes from four to four.
+# Taking both is refused, since it takes one at most, and the declined pair goes to the bottom in the order chosen.
+# The chosen order is the reverse of the one a random bottom gives here, so putting them in random order would fail.
+
+[Bot1 Deck]
+Nessian Game Warden
+Black Lotus
+Forest
+Forest
+Island
+Island
+Island
+Island
+Grizzly Bears
+Serra Angel
+Memnite
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Nessian Game Warden.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange(Grizzly Bears; Serra Angel | )
+Bot1.Arrange( | Serra Angel; Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Nessian Game Warden.Power = 4
+Bot1.Battlefield.Nessian Game Warden.Toughness = 5
+Bot1.Hand.Count = 4
+Bot1.Library = Memnite; Island; Serra Angel; Grizzly Bears

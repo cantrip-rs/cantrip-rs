@@ -1,0 +1,42 @@
+# War Machine, James Rhodes' "up to one target creature": choosing none taps nothing, so the defending Elvish Mystic stays untapped; War Machine still flies in for 3 (CR 115.1).
+[Bot1 Deck]
+War Machine, James Rhodes
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Plains
+Plains x20
+[Bot2 Deck]
+Elvish Mystic
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.War Machine, James Rhodes.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(War Machine, James Rhodes > Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Tapped = false
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 17

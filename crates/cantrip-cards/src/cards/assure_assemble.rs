@@ -13,25 +13,8 @@ pub static ASSURE: CardDef = CardDef {
     ..oracle::ASSURE
 };
 
-/// The 2/2 green and white Elf Knight creature token with vigilance Assemble makes (CR 111.1, 702.20a).
-static ELF_KNIGHT: CardDef = CardDef {
-    colors: Some(ColorSet(ColorSet::of(Color::Green).0 | ColorSet::of(Color::White).0)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(2),
-    keywords: Keywords::of(&[Keyword::Vigilance]),
-    ..token!(Elf Knight)
-};
-
-/// "Create three 2/2 green and white Elf Knight creature tokens with vigilance." (CR 111.1): three Elf Knights under the controller
-/// of the resolving spell.
-fn create_three_elf_knights(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &ELF_KNIGHT, 3)?;
-    Ok(())
-}
-
-pub static ASSEMBLE: CardDef = CardDef { spell: spell(&[], create_three_elf_knights), ..oracle::ASSEMBLE };
+pub static ASSEMBLE: CardDef = CardDef { spell: spell(&[], tokens::create_elf_knights::<3>), ..oracle::ASSEMBLE };
 
 pub static CARD: CardDef = CardDef { split: Some((&ASSURE, &ASSEMBLE)), ..oracle::ASSURE_ASSEMBLE };
 
-pub static EXTRA: &[&CardDef] = &[&ASSURE, &ASSEMBLE, &ELF_KNIGHT];
+pub static EXTRA: &[&CardDef] = &[&ASSURE, &ASSEMBLE, &tokens::ELF_KNIGHT];

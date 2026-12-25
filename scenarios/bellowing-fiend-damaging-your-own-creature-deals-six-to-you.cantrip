@@ -1,0 +1,46 @@
+# Bellowing Fiend: "deals 3 damage to that creature's controller and 3 damage to you" (CR 120.2). Bot1's Tracker makes Bot1's Fiend deal
+# damage to it ("That creature deals damage equal to its power to this creature"), so the creature dealt damage is Bot1's own: Bot1 is dealt
+# 3 and 3 (20 to 14), and Bot2 nothing. No combat is needed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Bellowing Fiend
+Tracker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bellowing Fiend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Tracker.Activate(Bellowing Fiend)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 14
+Bot2.Life = 20
+Bot1.Battlefield.Bellowing Fiend.Damage = 2

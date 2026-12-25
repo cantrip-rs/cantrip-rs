@@ -1,0 +1,22 @@
+{
+  "name": "Graf Rats",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Rat",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "At the beginning of combat on your turn, if you both own and control this creature and a creature named Midnight Scavengers, exile them, then meld them into Chittering Host.",
+  "meld": {
+    "with": "Midnight Scavengers",
+    "into": {
+      "name": "Chittering Host",
+      "type": "Creature — Eldrazi Horror",
+      "power": 5,
+      "toughness": 6,
+      "oracleText": "Haste\nMenace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, other creatures you control get +1/+0 and gain menace until end of turn.",
+      "keywords": [
+        "Haste",
+        "Menace"
+      ]
+    }
+  }
+}

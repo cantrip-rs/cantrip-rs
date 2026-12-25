@@ -1,0 +1,8 @@
+{
+  "name": "Shu Farmer",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: You gain 1 life. Activate only during your turn, before attackers are declared."
+}

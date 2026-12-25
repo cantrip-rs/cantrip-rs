@@ -1,0 +1,60 @@
+# Roving Keep's {7} ability paid with exactly seven mana on turn 3: two Black Lotuses (6) and the Island played that turn (1). Turn 1 casts the Keep with two Lotuses and
+# Mox Sapphire (exactly 7). No other mana is in play on turn 3, so a cost of {8} is refused. It becomes 7/7 with trample and attacks; Bot2 has no creature, 20 to 13.
+
+[Bot1 Deck]
+Black Lotus x4
+Roving Keep
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Roving Keep.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Roving Keep.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Roving Keep.Power = 7
+? Bot1.Battlefield.Roving Keep.Toughness = 7
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Roving Keep > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13

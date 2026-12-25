@@ -1,0 +1,47 @@
+# Fortress Cyclops (3/3): "Whenever this creature attacks, it gets +3/+0 until end of turn." Same mana as its other scenario, but Bot2 has no creature:
+# on turn 5 Cyclops attacks and is 6/3 and Bot2 takes 6 (20 to 14).
+# On turn 6 it is 3/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Mountain
+Fortress Cyclops
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fortress Cyclops.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Fortress Cyclops > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot1.Battlefield.Fortress Cyclops.Power = 6
+? Bot1.Battlefield.Fortress Cyclops.Toughness = 3
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Fortress Cyclops.Power = 6
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Fortress Cyclops.Power = 3
+Bot1.Battlefield.Fortress Cyclops.Toughness = 3
+Bot2.Life = 14

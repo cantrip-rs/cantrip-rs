@@ -1,0 +1,47 @@
+# Initiate's Companion (CR 510.2): the trigger needs combat damage to a player. Bot2's Ornithopter (0/2) blocks the Companion, so the
+# Companion deals its damage to the blocker, not to Bot2. No trigger happens, so Forest#1 stays tapped and Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest
+Forest
+Initiate's Companion
+Forest
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Initiate's Companion.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Initiate's Companion > Bot2)
+Bot2.Block(Ornithopter > Initiate's Companion)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Battlefield.Forest#1.Tapped = true
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Forest#1.Tapped = true

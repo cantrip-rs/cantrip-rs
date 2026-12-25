@@ -644,7 +644,174 @@ pub fn classes(game: &Game, options: &[ActionOption], cost: &ManaCost, follow: &
     best.into_iter().map(|w| (w.left.clone(), w.kept, w.kept_mask)).collect()
 }
 
-/// The mana ability to activate next towards `owed`.
+/// The mana an activation of `option` costs now, any cost changes counted (CR 601.2f by way of 602.2b): zero for most mana
+/// abilities.
+fn activation_mana(game: &Game, option: &ActionOption) -> ManaCost {
+    let (Some(def), Some(source)) = (producing_def(game, option), option.source) else { return ManaCost::default() };
+    if option.index >= PLAYER_SPECIAL_ACTION {
+        return def.cost.mana;
+    }
+    activation_costs(&Advice::new(game), game.state.obj(source).controller, source, option.index, &[Target::None], option.paid_by)
+        .first()
+        .map_or(def.cost.mana, |&(c, _)| c)
+}
+
+/// The mana of `pool` left once each of `symbols` has taken a unit that pays it, where there is one, and how many symbols
+/// found none.
+fn beyond(pool: &[u32; 6], symbols: &[Vec<Mana>]) -> ([u32; 6], u32) {
+    let (mut left, mut short) = (*pool, 0);
+    // The symbols fewest kinds pay first, so that a hybrid symbol takes no unit a plain one needs.
+    let mut order: Vec<&Vec<Mana>> = symbols.iter().collect();
+    order.sort_by_key(|kinds| kinds.len());
+    for kinds in order {
+        match kinds.iter().find(|&&m| left[m as usize] > 0) {
+            Some(&m) => left[m as usize] -= 1,
+            None => short += 1,
+        }
+    }
+    (left, short)
+}
+
+/// How much of `cost` the mana of `pool` does not pay, in units of mana.
+fn short_of(pool: &[u32; 6], cost: &ManaCost) -> u32 {
+    let paid = |(symbols, generic): &(Vec<Vec<Mana>>, u32)| {
+        let (left, short) = beyond(pool, symbols);
+        short + generic.saturating_sub(left.iter().sum())
+    };
+    owed_shapes(cost).iter().map(paid).min().unwrap_or(0)
+}
+
+/// Which kind of mana `player` pays the mana cost of a mana ability with first, lowest first: what the spell or ability on
+/// the stack it is activated for has no symbol for (its printed mana cost: the question asks only for the mana ability's
+/// own), then what the mana ability (`def`) does not add itself, then colorless.
+fn spend_order(game: &Game, player: PlayerId, pool: &[u32; 6], def: Option<&ActivatedDef>) -> impl Fn(Mana) -> (bool, bool, bool, usize) + use<> {
+    let paid_for = game.state.stack.last().filter(|item| item.controller == player).map(|item| match item.kind {
+        StackKind::Spell => game.cards.get(game.state.obj(item.object).card).cost,
+        _ => game.activated_ability(item.ability).map_or_else(ManaCost::default, |d| d.cost.mana),
+    });
+    let spare = paid_for.map_or(*pool, |cost| beyond(pool, &owed_symbols(&cost).0).0);
+    let adds = def.map_or([0; 6], |d| d.adds.0);
+    move |m| (spare[m as usize] == 0, adds[m as usize] > 0, m != Mana::C, m as usize)
+}
+
+/// What paying `cost`, the mana ability `def`'s, leaves of `pool` when the units go as `spend_order` says, as `pay` spends
+/// them, and what of the cost it leaves owed.
+fn spent_on(game: &Game, player: PlayerId, pool: &[u32; 6], cost: &ManaCost, def: Option<&ActivatedDef>) -> ([u32; 6], Vec<Vec<Mana>>, u32) {
+    let (mut left, (mut symbols, mut generic)) = (*pool, owed_symbols(cost));
+    while generic > 0 || !symbols.is_empty() {
+        let order = spend_order(game, player, &left, def);
+        let pays = |m: Mana| left[m as usize] > 0 && (generic > 0 || symbols.iter().any(|s| s.contains(&m)));
+        let Some(m) = Mana::ALL.into_iter().filter(|&m| pays(m)).min_by_key(|&m| order(m)) else { break };
+        left[m as usize] -= 1;
+        match symbols.iter().position(|s| s.contains(&m)) {
+            Some(at) => _ = symbols.remove(at),
+            None => generic -= 1,
+        }
+    }
+    (left, symbols, generic)
+}
+
+/// What to do about a mana ability `choose_tap` picked.
+enum Fed {
+    /// Activate it.
+    Ready,
+    /// Activate this one first, for mana to pay its cost with.
+    First(Action),
+    /// It gets the payment no further.
+    Never,
+}
+
+/// Whether activating the mana ability `action` takes leaves less of `total` unpaid than there is now.
+///
+/// One that costs mana and not a tap ("{1}: Add {W}") may be activated again as soon as it has resolved (CR 605.3c), and
+/// its cost is paid from the pool. Paid with the {W} it made before, it adds {W} for {W}: the payment stands where it stood,
+/// and the same choice would come again without end. So mana the payment has no use for is made first, for it to spend, and
+/// where nothing can make any it is not activated. Every one that is activated then leaves less to pay, so the payment
+/// ends. A mana ability that costs no mana is always ready.
+fn fed(game: &Game, options: &[ActionOption], total: &ManaCost, action: &Action) -> Fed {
+    let same = |o: &&ActionOption| o.kind == action.kind && o.source == action.source && o.index == action.index;
+    let Some(option) = options.iter().filter(same).find(|o| o.mana == action.mana).or_else(|| options.iter().find(same)) else {
+        return Fed::Ready;
+    };
+    let cost = activation_mana(game, option);
+    let Some(source) = option.source.filter(|_| !cost.is_zero()) else { return Fed::Ready };
+    let player = game.pending().map_or(game.state.obj(source).controller, |r| r.player);
+    let pool = game.state.player(player).pool.0;
+    // Nothing in the pool to lose: what pays for it is found as it is paid for.
+    if pool.iter().all(|&n| n == 0) {
+        return Fed::Ready;
+    }
+    let def = producing_def(game, option);
+    let left = spent_on(game, player, &pool, &cost, def).0;
+    let mut makes: Vec<[u32; 6]> = Vec::new();
+    let fixed = def.map_or([0; 6], |d| d.adds.0);
+    let one = |m: Mana, n: u32| {
+        let mut made = fixed;
+        made[m as usize] += n;
+        made
+    };
+    let any = def.map_or(1, |d| u32::from(d.adds_any).max(1));
+    if let Some(c) = action.color {
+        makes.push(one(Mana::ALL[c as usize], any));
+    } else if fixed.iter().any(|&n| n > 0) {
+        makes.push(fixed);
+    } else if let Some(judged) = judge(game, option, total, options) {
+        // What it adds is chosen, or worked out, as it resolves: any of the kinds it could be.
+        makes.extend(judged.pool);
+        makes.extend(judged.kinds.iter().filter(|_| judged.pool.is_none()).map(|&m| one(m, judged.amount)));
+    }
+    let now = short_of(&pool, total);
+    let helps = makes.iter().any(|made| short_of(&std::array::from_fn(|m| left[m] + made[m]), total) < now);
+    if helps {
+        return Fed::Ready;
+    }
+    // What its cost still needs beside the mana the payment has no use for.
+    let (symbols, generic) = owed_symbols(total);
+    let mut spare = beyond(&pool, &symbols).0;
+    let mut used = generic;
+    let takes = |m: Mana| pays(&cost, m);
+    for m in Mana::ALL.into_iter().filter(|&m| !takes(m)).chain(Mana::ALL.into_iter().filter(|&m| takes(m))) {
+        let n = used.min(spare[m as usize]);
+        spare[m as usize] -= n;
+        used -= n;
+    }
+    let (_, symbols, generic) = spent_on(game, player, &spare, &cost, def);
+    let feeds = |m: Mana| generic > 0 || symbols.iter().any(|s| s.contains(&m));
+    options
+        .iter()
+        .filter(|o| o.source != Some(source))
+        .filter_map(|o| Some((o, judge(game, o, &cost, options)?)))
+        .filter_map(|(o, j)| {
+            // Mana the ability does not make itself, where there is a choice.
+            let m = j.kinds.iter().copied().filter(|&m| feeds(m)).min_by_key(|&m| (fixed[m as usize] > 0, m as usize))?;
+            Some((keep_score(game, o, &j.kinds), action_for(o, &j.action, m), o))
+        })
+        .filter(|(.., o)| activation_mana(game, o).is_zero())
+        .min_by_key(|(key, ..)| *key)
+        .map_or(Fed::Never, |(_, action, _)| Fed::First(action))
+}
+
+/// The mana ability to activate next towards `owed`, what the pool leaves of `total`: the one `choose_tap` picks, with what
+/// it takes to pay for it first (`fed`). `None` if none gets the payment further.
+fn tap(game: &Game, options: &[ActionOption], total: &ManaCost, owed: &ManaCost) -> Option<Action> {
+    let mut action = choose_tap(game, options, owed)?;
+    let mut rest: Vec<ActionOption> = Vec::new();
+    loop {
+        match fed(game, options, total, &action) {
+            Fed::Ready => return Some(action),
+            Fed::First(first) => return Some(first),
+            Fed::Never => {
+                if rest.is_empty() {
+                    rest = options.to_vec();
+                }
+                rest.retain(|o| (o.source, o.index) != (action.source, action.index));
+                action = choose_tap(game, &rest, owed)?;
+            }
+        }
+    }
+}
+
+/// The mana ability that adds mana `owed`, whatever it costs to activate (`tap` sees to that).
 ///
 /// The ways to pay all that is owed are found first (`payments`) and grouped by what each leaves untapped: two ways that
 /// leave sources of the same kinds and amounts open are one class (`Way`). The way taken keeps open, first, the sources the
@@ -655,7 +822,7 @@ pub fn classes(game: &Game, options: &[ActionOption], cost: &ManaCost, follow: &
 /// symbol it pays (colored ones before the generic part): so the generic part is never paid with the only source of a
 /// color still owed, and a dual land is not spent on a color a basic land adds. With no way found (more than 16 sources,
 /// or a cost the matching can't see), the first ability in `keep_score` order that adds anything owed.
-fn tap(game: &Game, options: &[ActionOption], owed: &ManaCost) -> Option<Action> {
+fn choose_tap(game: &Game, options: &[ActionOption], owed: &ManaCost) -> Option<Action> {
     if CLASSIC.with(|c| c.get()) {
         return tap_classic(game, options, owed);
     }
@@ -762,7 +929,7 @@ fn keep_score_classic(game: &Game, option: &ActionOption, kinds: &[Mana], need: 
     (u8::from(costly), u8::from(creature), kinds.len(), needed)
 }
 
-/// `tap` before it was told the plan: the colored symbols matched to sources in `keep_score_classic` order, the first of
+/// `choose_tap` before it was told the plan: the colored symbols matched to sources in `keep_score_classic` order, the first of
 /// them tapped; with only generic mana owed, the first source in that order.
 fn tap_classic(game: &Game, options: &[ActionOption], owed: &ManaCost) -> Option<Action> {
     let player = options.iter().find_map(|o| o.source).map(|s| game.state.obj(s).controller);
@@ -806,13 +973,16 @@ pub fn with_classic<T>(classic: bool, run: impl FnOnce() -> T) -> T {
 /// the engine can't work out, a sacrifice whose land sets the mana) is still an answer, and may be the only one. `None` if
 /// no step is accepted.
 pub fn step(game: &Game, request: &Request) -> Option<Answer> {
-    let (RequestKind::PayCosts { remaining: owed, options, .. } | RequestKind::UnlessPays { remaining: owed, options, .. }) =
+    let (RequestKind::PayCosts { total, remaining: owed, options, .. } | RequestKind::UnlessPays { total, remaining: owed, options, .. }) =
         &request.kind
     else {
         return None;
     };
     const COLORS: [Color; 5] = [Color::White, Color::Blue, Color::Black, Color::Red, Color::Green];
-    options.iter().filter(|o| crate::atomic::is_mana_ability(game, o)).find_map(|o| {
+    // One that costs mana and gets the payment no further would be taken again without end (`fed`): only after the others.
+    let mut abilities: Vec<&ActionOption> = options.iter().filter(|o| crate::atomic::is_mana_ability(game, o)).collect();
+    abilities.sort_by_cached_key(|o| matches!(fed(game, options, total, &Action::of(o)), Fed::Never));
+    abilities.into_iter().find_map(|o| {
         let mut colors: Vec<Option<Color>> = COLORS.iter().filter(|&&c| o.color_choices.has(c)).map(|&c| Some(c)).collect();
         colors.sort_by_key(|c| c.is_none_or(|c| !pays(owed, Mana::ALL[c as usize])));
         if colors.is_empty() {
@@ -860,29 +1030,52 @@ fn combinations(n: usize, k: usize) -> Vec<Vec<usize>> {
     }
 }
 
-/// What the AI player pays a payment with: for `PayCosts` (announcing `x` where it is being announced), `auto_pay`,
-/// then a mana ability that adds mana still owed; for `UnlessPays`, X raised or lowered to `x`, then paying once the
+/// The unit of the pool the mana ability under way (`Frame::mana_abilities`, innermost) is paid with next, where there is a
+/// choice: the one the payment it is activated for has the least use for (`spend_order`), one with a restriction (CR 106.6)
+/// first of a kind. `None` for any other payment, and where snow mana is owed, which `auto_pay` spends.
+fn spend_for_mana(game: &Game, request: &Request) -> Option<Answer> {
+    let RequestKind::PayCosts { source, remaining, options, announcing: false, .. } = &request.kind else { return None };
+    let (_, _, ability) = game.state.agenda.last()?.mana_abilities.last().filter(|(player, of, _)| *player == request.player && of == source)?;
+    if remaining.snow > 0 {
+        return None;
+    }
+    let order = spend_order(game, request.player, &game.state.player(request.player).pool.0, game.activated_ability(ability.ability));
+    options
+        .iter()
+        .filter(|o| o.kind == ActionKind::AssignMana)
+        .filter_map(|o| Some((o, o.mana.filter(|&m| pays(remaining, o.spend_as.unwrap_or(m)))?)))
+        .min_by_key(|&(o, m)| (order(m), o.restriction.is_none()))
+        .map(|(o, _)| Answer::Act(Action::of(o)))
+}
+
+/// What the AI player pays a payment with: for `PayCosts` (announcing `x` where it is being announced), the mana the rest of
+/// the payment needs least where it is a mana ability's cost (`spend_for_mana`), `auto_pay` for any other,
+/// then a mana ability that gets the payment further (`tap`); for `UnlessPays`, X raised or lowered to `x`, then paying once the
 /// pool covers it, a mana ability while it does not. `None` where it cannot pay: the caller cancels or declines.
 pub fn pay(game: &Game, request: &Request, x: Option<u32>) -> Option<Answer> {
     match &request.kind {
-        RequestKind::PayCosts { mana_abilities: true, remaining, options, .. } => {
+        RequestKind::PayCosts { mana_abilities: true, total, remaining, options, .. } => {
             // This window closes separately from spending. Make useful mana only while the pool falls short; if
             // none is available, close it so non-mana methods such as convoke can still pay the cost.
-            if !remaining.is_zero() && let Some(action) = tap(game, options, remaining) {
+            if !remaining.is_zero() && let Some(action) = tap(game, options, total, remaining) {
                 return Some(Answer::Act(action));
             }
             options.iter().find(|o| o.kind == ActionKind::ConfirmCasting).map(|o| Answer::Act(Action::of(o)))
         }
         RequestKind::PayCosts {
-            remaining, options, ..
+            total, remaining, options, ..
         } => {
             let mut plan = PayPlan::new(x, VecDeque::new());
+            if let Some(answer) = spend_for_mana(game, request) {
+                return Some(answer);
+            }
             if let Ok(Some(answer)) = auto_pay(game, request, &mut plan) {
                 return Some(answer);
             }
-            tap(game, options, remaining).map(Answer::Act)
+            tap(game, options, total, remaining).map(Answer::Act)
         }
         RequestKind::UnlessPays {
+            total,
             remaining,
             options,
             x: now,
@@ -911,7 +1104,7 @@ pub fn pay(game: &Game, request: &Request, x: Option<u32>) -> Option<Answer> {
                     return Some(a);
                 }
             }
-            tap(game, options, remaining)
+            tap(game, options, total, remaining)
                 .map(Answer::Act)
                 .or_else(|| offers(ActionKind::PayCost))
         }

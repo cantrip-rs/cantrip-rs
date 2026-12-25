@@ -1,0 +1,46 @@
+# Flying (CR 702.9b): Bot2's Memnite may not block Sphinx Ambassador. A search for just "a card" must find one (CR 701.23d), so
+# finding none is refused; Bot1 finds an Island, Bot2 names a card, and Bot1 is asked even about the Island, so that the question
+# gives nothing away. It stays in the library.
+
+[Bot1 Deck]
+Gleemox x7
+Sphinx Ambassador
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Sphinx Ambassador.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Sphinx Ambassador > Bot2)
+! Bot2.Block(Memnite > Sphinx Ambassador)
+! Bot1.Search()
+Bot1.Search(Island)
+Bot2.Name(Memnite)
+Bot1.Accept
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Count = 8
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
+Bot1.Revealed = (absent)

@@ -1,0 +1,47 @@
+# Shimmering Efreet phases in on turn 5 and its trigger may target any creature, Bot2's Ornithopter here, but not Bot1's Sol Ring.
+# The Ornithopter, a flyer that could block it, phases out, and the Efreet attacks for 2. The Ornithopter phases in as Bot2's
+# next turn begins (CR 502.1).
+
+[Bot1 Deck]
+Black Lotus
+Shimmering Efreet
+Sol Ring
+Island x18
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shimmering Efreet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+! Bot1.Target(Bot1.Battlefield.Sol Ring)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Bot2.PhasedOut.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Ornithopter
+[T5 Bot1.Main1]
+Bot1.Attack(Shimmering Efreet > Bot2)
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Life = 18
+Bot2.Battlefield = Ornithopter
+Bot2.PhasedOut.Count = 0

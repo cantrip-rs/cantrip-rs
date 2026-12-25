@@ -1,0 +1,47 @@
+# Voidmage Husher's "whenever you cast a spell, you may return this creature to its owner's hand" (CR 603.1, 603.5): Bot1 flashes the Husher
+# in on turn 3 with no activated ability to counter, so its enters trigger has no target and is removed. Bot1 then casts Ornithopter, and
+# the cast trigger asks Bot1 whether to return the Husher; Bot1 accepts, so it goes to hand and the Ornithopter resolves.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Voidmage Husher
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Voidmage Husher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Voidmage Husher = (absent)
+Bot1.Battlefield.Ornithopter.Types = Artifact; Creature

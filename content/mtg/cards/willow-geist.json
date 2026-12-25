@@ -1,0 +1,11 @@
+{
+  "name": "Willow Geist",
+  "manaCost": "{G}",
+  "type": "Creature — Treefolk Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Trample\nWhenever one or more cards leave your graveyard, put a +1/+1 counter on this creature.\nWhen this creature dies, you gain life equal to its power.",
+  "keywords": [
+    "Trample"
+  ]
+}

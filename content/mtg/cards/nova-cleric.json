@@ -1,0 +1,8 @@
+{
+  "name": "Nova Cleric",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{2}{W}, {T}, Sacrifice this creature: Destroy all enchantments."
+}

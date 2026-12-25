@@ -1,0 +1,43 @@
+# Zulaport Cutthroat (each opponent loses 1 life and Bot1 gains 1 life whenever a creature Bot1 controls dies) counts the deaths:
+# Tuktuk the Explorer's is the only one. A second Tuktuk the Returned would be put into the graveyard by the legend rule (CR 704.5j) and
+# would drain Bot2 again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tuktuk the Explorer
+Zulaport Cutthroat
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tuktuk the Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zulaport Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tuktuk the Explorer)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Tuktuk the Returned; Zulaport Cutthroat
+Bot1.Life = 21
+Bot2.Life = 19
+Stack.Count = 0

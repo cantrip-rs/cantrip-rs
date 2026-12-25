@@ -1,0 +1,11 @@
+{
+  "name": "Eccentric Apprentice",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Tiefling Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, venture into the dungeon. (Enter the first room or advance to the next room.)\nAt the beginning of combat on your turn, if you've completed a dungeon, up to one target creature becomes a Bird with base power and toughness 1/1 and flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

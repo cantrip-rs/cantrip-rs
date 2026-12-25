@@ -1,0 +1,53 @@
+# Spikeshot Goblin, a 1/2, pays {R} and taps to deal 1 damage to Bot2's Hill Giant (3/3): the Giant has 1 damage and lives, and the Goblin is tapped (CR 120.3, 608.2h).
+[Bot1 Deck]
+Spikeshot Goblin
+Mox Ruby x3
+Mountain x20
+
+[Bot2 Deck]
+Hill Giant
+Black Lotus
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Spikeshot Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Spikeshot Goblin.Activate(Bot2.Battlefield.Hill Giant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Damage = 1
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Spikeshot Goblin.Tapped = true
+Bot1.Battlefield.Spikeshot Goblin.Damage = 0

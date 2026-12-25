@@ -1,0 +1,51 @@
+# Invigorating Boon: "Whenever a player cycles a card, you may put a +1/+1 counter on target creature." Turn 1: Bot1 casts Ornithopter (0/2).
+# Turn 3: Bot1 casts Invigorating Boon with two Forests. Turn 4: Bot2 cycles its Pest Control for {2}; Bot1 accepts, so Ornithopter is 1/3.
+
+[Bot1 Deck]
+Forest
+Ornithopter
+Invigorating Boon
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island
+Island
+Pest Control
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Invigorating Boon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Pest Control.Activate(Ability: Cycling)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Stack.Count = 0

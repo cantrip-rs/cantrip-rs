@@ -1,0 +1,8 @@
+{
+  "name": "Noggle Ransacker",
+  "manaCost": "{2}{U/R}",
+  "type": "Creature — Noggle Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, each player draws two cards, then discards a card at random."
+}

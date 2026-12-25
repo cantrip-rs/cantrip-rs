@@ -1,0 +1,51 @@
+# A player who attacks only a planeswalker you control isn't attacking you (CR 508.3e; the ruling). Bot2 attacks Bot1's Wrenn and Six:
+# Bot1's "whenever a player attacks you" does not trigger, and the other ability does. The attacking player chooses, so Bot2
+# gives its Ornithopter +2/+0, and Wrenn and Six goes from 3 loyalty to 1.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Sapphire
+Mirkwood Trapper
+Mox Emerald
+Mox Ruby
+Wrenn and Six
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mirkwood Trapper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wrenn and Six.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1.Battlefield.Wrenn and Six; Phyrexian Walker > Bot1.Battlefield.Wrenn and Six)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Ornithopter)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Phyrexian Walker.Power = 0
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 1

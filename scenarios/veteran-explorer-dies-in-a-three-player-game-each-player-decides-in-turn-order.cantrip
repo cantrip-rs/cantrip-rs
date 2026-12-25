@@ -1,0 +1,80 @@
+# Veteran Explorer in a three-player game: "each player may search their library for up to two basic land cards". Explorer and
+# Bot2's Memnite die in combat on turn 4. The players are asked in turn order from the active player (CR 101.4): Bot1 accepts
+# and finds two Forests, with three Islands refused as more than two; Bot2 declines, and neither searches nor shuffles; Bot3
+# accepts and takes only one Island. Bot1 and Bot3 shuffle.
+
+[Bot1 Deck]
+Forest
+Veteran Explorer
+Forest
+Forest
+Island
+Island
+Island
+Forest x4
+Tundra
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island
+Plains
+Plains
+Plains
+Island x2
+Plains x10
+
+[Bot3 Deck]
+Island
+Forest
+Plains
+Forest
+Forest
+Plains
+Forest
+Island x3
+Forest x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Veteran Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Veteran Explorer > Bot2)
+Bot2.Block(Memnite > Veteran Explorer)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand = Forest; Forest; Forest; Forest; Island; Island; Island
+Bot1.Accept
+! Bot1.Search(Island; Island; Island)
+Bot1.Search(Forest; Forest)
+Bot2.Decline
+Bot3.Accept
+Bot3.Search(Island)
+
+[Expect]
+Bot1.Graveyard = Veteran Explorer
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Forest; Forest; Forest
+Bot3.Battlefield = Island
+Bot1.Battlefield.Forest#2.Tapped = false
+Bot1.Battlefield.Forest#3.Tapped = false
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot3.Shuffles = 1

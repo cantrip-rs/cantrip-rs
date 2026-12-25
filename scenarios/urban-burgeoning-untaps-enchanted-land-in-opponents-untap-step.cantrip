@@ -1,0 +1,25 @@
+# Urban Burgeoning: "Enchanted land has 'Untap this land during each other player's untap step'" (CR 502.3, 611.3a).
+# Bot1 taps its only Forest for {G} to cast the Aura on turn 1, so the Forest is tapped. Bot2's untap step (turn 2) untaps it,
+# and Bot1 can tap it again on Bot2's turn.
+
+[Bot1 Deck]
+Urban Burgeoning
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Urban Burgeoning.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Urban Burgeoning.AttachedTo = Forest
+Bot1.Battlefield.Forest.Tapped = true

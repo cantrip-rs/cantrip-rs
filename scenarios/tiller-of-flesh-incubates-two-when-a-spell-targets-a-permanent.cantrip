@@ -1,0 +1,45 @@
+# Tiller of Flesh's trigger is "you cast a spell that targets one or more permanents" (CR 603.2): Bot1's Swords to Plowshares
+# targets Bot2's Memnite, so the trigger fires and incubate 2 makes an Incubator with two +1/+1 counters (CR 701.53a).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Tiller of Flesh
+Swords to Plowshares
+Ancestral Recall
+Plains
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tiller of Flesh.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2

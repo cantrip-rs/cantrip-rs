@@ -1,0 +1,67 @@
+# Lochmere Serpent ({U}, Sacrifice an Island: can't be blocked this turn). Cast on turn 1 for {4}{U}{B} with two
+# Black Lotus, Mox Jet and an Island played. Mox Sapphire stays untapped, and on turn 3 it pays {U} and the Island is
+# sacrificed. The Ornithopter (0/2 flier) is refused, so the 7/7 hits for 7 (20 to 13). In turn 5 the effect is over:
+# Lochmere Serpent attacks again and the Ornithopter blocks it, so Bot2 stays at 13.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Lochmere Serpent
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Lochmere Serpent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Lochmere Serpent.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lochmere Serpent > Bot2)
+! Bot2.Block(Ornithopter > Lochmere Serpent)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Lochmere Serpent > Bot2)
+Bot2.Block(Ornithopter > Lochmere Serpent)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 13

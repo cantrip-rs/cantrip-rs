@@ -1,0 +1,64 @@
+# Legolas, Counter of Kills: "you may untap it. Do this only once each turn" (CR 603.4, 701.22, 701.26b). On turn 5 Legolas attacks and is tapped;
+# Opt's scry untaps it and Bot1 accepts (the turn's one use, recorded as it untaps). Fan Bearer ("{2}, {T}: Tap target creature") taps
+# it again on the same turn, and a second Opt's scry is not offered the untap: the use was already recorded, so the trigger does not
+# happen at all.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Legolas, Counter of Kills
+Island
+Plains
+Opt
+Opt
+Fan Bearer
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Legolas, Counter of Kills.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Fan Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Attack(Legolas, Counter of Kills > Bot2)
+[Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Fan Bearer.Activate(Bot1.Battlefield.Legolas, Counter of Kills)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+? Stack.Count = 0
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Legolas, Counter of Kills.Tapped = true
+Bot1.Battlefield.Legolas, Counter of Kills.Power = 2
+Bot1.Battlefield.Fan Bearer.Tapped = true

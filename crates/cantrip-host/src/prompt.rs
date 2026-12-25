@@ -144,9 +144,11 @@ fn cost_view(mana: &ManaCost, parts: &[Cost]) -> OptionCostView {
         snow: wire(mana.snow),
         ..OptionCostView::default()
     };
-    // {2/W}: the least it may be paid with is one mana of its color (CR 107.4e).
-    for (color, &n) in Color::ALL.iter().zip(&mana.twobrid) {
-        for _ in 0..n {
+    // {2/W}: the least it may be paid with is one mana of its color (CR 107.4e). One a reduction of the cost still reaches as
+    // {2} (`ManaCost::less`) may be paid with that much less of any mana, so it is said as generic mana, the least they take.
+    v.generic += wire(mana.twobrids_reduced() - (u32::from(mana.less) / 2).min(mana.twobrids_reduced()));
+    for ((color, &n), &reduced) in Color::ALL.iter().zip(&mana.twobrid).zip(&mana.less_on) {
+        for _ in u32::from(reduced)..n {
             v.colored.push(color_view(*color));
         }
     }
@@ -962,6 +964,7 @@ fn cost_words(cost: Option<ManaCost>) -> String {
 fn miracle_cost_words(game: &Game, miracle: MiracleOf) -> String {
     let words = |face: CardId| match miracle_cost_and_x_less(game, miracle, face) {
         Some((cost, x_less)) if x_less > 0 => format!("{cost} (X less {x_less})"),
+        Some((cost, _)) if cost.less > 0 => format!("{cost} (what is paid as {{2}} less {})", cost.less),
         cost => cost_words(cost.map(|(c, _)| c)),
     };
     match game.cards.get(miracle.card).split {

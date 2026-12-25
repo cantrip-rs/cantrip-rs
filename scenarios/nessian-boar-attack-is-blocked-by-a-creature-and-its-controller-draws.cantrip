@@ -1,0 +1,59 @@
+# Nessian Boar (10/6): "All creatures able to block this creature do so." and "Whenever this creature becomes blocked by a creature, that
+# creature's controller draws a card." Bot1 casts the Boar on turn 3 for {3}{G}{G}: a Forest and four Moxen (Emerald for the second G).
+# On turn 5 it attacks Bot2, whose Savannah Lions is the only creature able to block it: declining the block is refused, and Lions blocks.
+# The trigger resolves before damage, so Bot2 (the blocker's controller) draws one; Bot1 draws only its own turn draws. Lions dies to 10
+# damage. Libraries: Bot1 13 after the opening hand, 12 on turn 3, 11 on turn 5; Bot2 15 after the opening hand, 14 on turn 2, 13 on
+# turn 4, 12 after the trigger.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Nessian Boar
+Island x14
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nessian Boar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+? Bot2.Library.Count = 13
+Bot1.Attack(Nessian Boar > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Savannah Lions > Nessian Boar)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 12
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Pearl; Mox Sapphire; Mox Jet; Nessian Boar
+Bot1.Battlefield.Nessian Boar.Damage = 2
+Bot2.Graveyard = Savannah Lions
+Bot2.Life = 20
+Bot1.Library.Count = 11
+Bot2.Library.Count = 12

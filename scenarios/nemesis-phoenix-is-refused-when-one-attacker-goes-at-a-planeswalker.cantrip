@@ -1,0 +1,41 @@
+# A creature attacking a planeswalker is not attacking its controller (CR 508.6): with one Ornithopter at Bot2's Liliana of the Veil and one
+# at Bot3, Bot1 is attacking one opponent and the return is refused with {R}{R}{R} in the pool.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Entomb
+Ornithopter x2
+Mountain x3
+Nemesis Phoenix
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Nemesis Phoenix)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter#1 > Liliana of the Veil; Ornithopter#2 > Bot3)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Mana = {R}{R}{R}
+! Bot1.Graveyard.Nemesis Phoenix.Activate
+
+[Expect]
+Bot1.Mana = {R}{R}{R}

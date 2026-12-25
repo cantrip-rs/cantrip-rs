@@ -18,17 +18,10 @@ fn create_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Take an extra turn after this one" (CR 500.7): the extra turn is the controller's, and comes before any created earlier
-/// (the most recently created is taken first).
-fn extra_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_extra_turns(item.controller, 1);
-    Ok(())
-}
-
 pub static BACK: CardDef = CardDef {
     abilities: &[
         triggered(YOU_CAST_A_SPELL, create_spirit, "Whenever you cast a spell, create a 1/1 colorless Spirit creature token with \"This token can't block or be blocked by non-Spirit creatures.\""),
-        ability(cost("{20}"), extra_turn, "Exhaust \u{2014} Waterbend {20}: Take an extra turn after this one. (Activate each exhaust ability only once.)")
+        ability(cost("{20}"), effects::take_an_extra_turn, "Exhaust \u{2014} Waterbend {20}: Take an extra turn after this one. (Activate each exhaust ability only once.)")
             .waterbend()
             .exhaust(),
     ],

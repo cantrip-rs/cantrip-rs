@@ -1,0 +1,6 @@
+{
+  "name": "Culling Scales",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your upkeep, destroy target nonland permanent with the lowest mana value. (If two or more permanents are tied for lowest, target any one of them.)"
+}

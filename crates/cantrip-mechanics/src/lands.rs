@@ -19,6 +19,10 @@ pub fn is_basic_land_card(q: &dyn Query, card: ObjectId) -> bool {
     chars.is(CardType::Land) && chars.supertypes.basic
 }
 
+/// The basic land types (CR 305.6), in the order they are printed: "each basic land type", "a basic land type" (Sundering Titan, Mind Bend,
+/// Boseiju, Who Endures). The words name no one type, so a text change does not touch them (CR 612.2).
+pub const BASIC_LAND_TYPES: [Subtype; 5] = [Subtype::Plains, Subtype::Island, Subtype::Swamp, Subtype::Mountain, Subtype::Forest];
+
 /// A subtype as the number the generic land templates take: `sub(Subtype::Island)`.
 pub const fn sub(subtype: Subtype) -> u16 {
     subtype as u16
@@ -349,6 +353,25 @@ pub fn may_fetch_basic(g: &mut dyn Game, player: PlayerId, source: ObjectId, tap
     search_basic_land_to_battlefield(g, player, source, tapped)
 }
 
+const FETCH_PLAINS_TAPPED: Question = Question::new(
+    "SearchLibrary",
+    "search your library for a Plains card?",
+    "Put it onto the battlefield tapped, then shuffle",
+    "Search",
+    "Don't search",
+);
+
+/// "You may search your library for a Plains card, put it onto the battlefield tapped, then shuffle" (CR 701.23): asked first, and
+/// declining skips the search and the shuffle. Whether the player searched. Flagstones of Trokair, Cartographer's Hawk and Deep Gnome
+/// Terramancer print it.
+pub fn may_search_for_a_plains_tapped(g: &mut dyn Game, item: &StackItem) -> Result<bool, Suspend> {
+    let searches = ask_may_search(g, item.controller, item.object, &FETCH_PLAINS_TAPPED)?;
+    if searches {
+        find_to_battlefield(g, item.controller, item.object, select::PLAINS_CARD, true)?;
+    }
+    Ok(searches)
+}
+
 /// "Search your library for a basic land card, put it onto the battlefield [tapped], then shuffle" (CR 701.23): the search
 /// of a Ghost Quarter, a Prismatic Vista and a Lander token (Biotech Specialist), the player finding one or none.
 pub fn search_basic_land_to_battlefield(g: &mut dyn Game, player: PlayerId, source: ObjectId, tapped: bool) -> Result<(), Suspend> {
@@ -438,6 +461,15 @@ pub fn may_search_basic_land_to_hand(g: &mut dyn Game, player: PlayerId, source:
         return Ok(());
     }
     search_basic_land_to_hand(g, player, source)
+}
+
+/// "You may search your library for up to [`count`] basic land cards, reveal them, put them into your hand, then shuffle" (CR 701.23):
+/// `ask` first, and declining skips the search and the shuffle. Land Tax and Yavimaya Elder print it.
+pub fn may_search_basic_lands_to_hand(g: &mut dyn Game, item: &StackItem, count: u32, ask: &'static Question) -> Result<(), Suspend> {
+    if ask_may_search(g, item.controller, item.object, ask)? {
+        find_to_hand(g, item.controller, item.object, select::basic_land_cards(select::up_to(count)), true)?;
+    }
+    Ok(())
 }
 
 /// "When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then
@@ -783,6 +815,39 @@ pub fn becomes_creature_with_ability_until_end_of_turn(
         ability,
     };
     crate::animate(g, item.object, item.object, &animation, Duration::EndOfTurn);
+}
+
+/// The Genju Auras' animation (CR 613.1d, 613.4b): "{2}: Enchanted Forest becomes a P/T [colors] [subtype] creature with
+/// [keywords] until end of turn. It's still a land." The Aura is the source of the effect, and the land it is attached to
+/// is the permanent animated, the last one it was attached to if the Aura has left (CR 608.2h). The colors and the creature
+/// type are words of the Aura's text (CR 612.2): the caller passes the printed ones, and `None` where the text names no color
+/// and the land keeps its own (Genju of the Realm). `ability` is the granted ability, as in
+/// `becomes_creature_with_ability_until_end_of_turn`. The five Genju print it.
+pub fn enchanted_land_becomes_creature_until_end_of_turn(
+    g: &mut dyn Game,
+    item: &StackItem,
+    (power, toughness): (i32, i32),
+    colors: Option<ColorSet>,
+    subtype: Subtype,
+    keywords: Keywords,
+    ability: Option<AbilityRef>,
+) {
+    let Some(land) = g.obj(item.object).attached_to else {
+        return;
+    };
+    let words = g.words(item.object);
+    let animation = crate::Animation {
+        power,
+        toughness,
+        colors: colors.map(|colors| words.colors(colors)),
+        types: TypeSet::NONE,
+        subtypes: &[words.subtype(subtype)],
+        all_creature_types: false,
+        replaces_creature_types: false,
+        keywords,
+        ability,
+    };
+    crate::animate(g, item.object, land, &animation, Duration::EndOfTurn);
 }
 
 /// What "[player] may search their library for a basic land card, put it onto the battlefield, then shuffle" asks.

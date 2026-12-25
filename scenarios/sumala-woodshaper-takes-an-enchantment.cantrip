@@ -1,0 +1,39 @@
+# Sumala Woodshaper: of the top four, Pacifism is the enchantment Bot1 takes; Forest, Mountain and an Island go to the bottom in random order.
+# The library goes from six cards to five.
+
+[Bot1 Deck]
+Sumala Woodshaper
+Black Lotus
+Mox Pearl
+Island
+Island
+Island
+Island
+Pacifism
+Forest
+Mountain
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Sumala Woodshaper.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Pacifism | Forest; Mountain; Island)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Revealed = Pacifism
+Bot1.Library = Island; Island; Island; Forest; Mountain
+Bot1.Library.Count = 5

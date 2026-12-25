@@ -1,0 +1,51 @@
+# Final-Word Phantom: "Flying" (CR 702.9). It flashes in at the end of Bot2's turn 2 (CR 513.1, its flash rule for an opponent's end
+# step) and attacks on turn 3. Bot2's Llanowar Elves has no flying or reach, so it cannot block (CR 702.9b): the block is refused,
+# and the Phantom's 1 damage takes Bot2 from 20 to 19.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Island
+Final-Word Phantom
+Mountain x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Final-Word Phantom.Cast
+? Turn = 2
+? Step = End
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Final-Word Phantom > Bot2)
+! Bot2.Block(Llanowar Elves > Final-Word Phantom)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19

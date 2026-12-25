@@ -1,0 +1,28 @@
+# Jokulmorder (12/12 trample; enters tapped; "When this creature enters, sacrifice it unless you sacrifice five lands."): Bot1 casts it on
+# turn 1 for seven mana (two Black Lotus, one Island), with one land on the battlefield. Bot1 cannot sacrifice five lands, so the
+# creature is sacrificed and no choice is offered (CR 608.2c, 701.21a, 118.3).
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Jokulmorder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jokulmorder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Jokulmorder.Power = 12
+Bot1.Battlefield.Jokulmorder = (absent)

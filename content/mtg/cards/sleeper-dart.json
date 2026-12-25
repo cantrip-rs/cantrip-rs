@@ -1,0 +1,6 @@
+{
+  "name": "Sleeper Dart",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, draw a card.\n{T}, Sacrifice this artifact: Target creature doesn't untap during its controller's next untap step."
+}

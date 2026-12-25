@@ -1,0 +1,8 @@
+{
+  "name": "Dreadhound",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Demon Dog",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "When this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)\nWhenever a creature dies or a creature card is put into a graveyard from a library, each opponent loses 1 life."
+}

@@ -1,0 +1,61 @@
+# Reckless Blaze {3}{R}{R}: Bot1's two Memnites and Bot2's Memnite each take 5 damage and die. Only the creatures Bot1 controlled count, so
+# two abilities go on the stack (they are no mana abilities, CR 605.1b) and each adds {R}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Memnite
+Reckless Blaze
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Reckless Blaze.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Reckless Blaze; Reckless Blaze)
+? Stack.Count = 2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}{R}
+
+[Expect]
+Bot1.Graveyard = Memnite; Memnite; Reckless Blaze; Black Lotus
+Bot2.Graveyard = Memnite

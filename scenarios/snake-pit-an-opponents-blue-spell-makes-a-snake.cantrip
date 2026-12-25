@@ -1,0 +1,40 @@
+# Snake Pit: the blue half of "a blue or black spell". On turn 2 Bot2 casts Opt, a blue spell: the trigger goes on the stack above it,
+# and Bot1 accepts as it resolves, so a 1/1 green Snake arrives for Bot1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Snake Pit
+Forest x10
+
+[Bot2 Deck]
+Opt
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Snake Pit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island |)
+? Stack.Count = 0
+? Bot1.Battlefield.Snake Token.Power = 1
+? Bot1.Battlefield.Snake Token.Colors = Green

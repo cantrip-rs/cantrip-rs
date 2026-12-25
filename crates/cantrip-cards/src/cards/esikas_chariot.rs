@@ -1,20 +1,11 @@
 use cantrip_api::*;
 use cantrip_mechanics::targets;
-use cantrip_mechanics::{crew::crew, triggers::THIS_ENTERS};
+use cantrip_mechanics::{crew::crew, tokens::{self, CAT_GREEN}, triggers::THIS_ENTERS};
 use cantrip_oracle as oracle;
-
-/// The 2/2 green Cat creature token.
-pub static CAT: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Green)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(2),
-    ..token!(Cat)
-};
 
 /// "Create two 2/2 green Cat creature tokens", together.
 fn two_cats(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    cantrip_mechanics::tokens::create(g, item.controller, &CAT, 2)?;
+    tokens::create(g, item.controller, &CAT_GREEN, 2)?;
     Ok(())
 }
 
@@ -28,4 +19,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::ESIKAS_CHARIOT
 };
 
-pub static EXTRA: &[&CardDef] = &[&CAT];
+pub static EXTRA: &[&CardDef] = &[&CAT_GREEN];

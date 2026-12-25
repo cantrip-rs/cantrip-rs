@@ -1,0 +1,41 @@
+# Cait, Cage Brawler: on Bot1's own turn she survives a Shock that deals her lethal damage. On Bot2's turn she is not indestructible and
+# another Shock destroys her (CR 702.12b, 704.5g).
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Ruby
+Cait, Cage Brawler
+Shock
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cait, Cage Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Cait, Cage Brawler)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Shock
+? Bot1.Battlefield.Cait, Cage Brawler.Keywords = Indestructible
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Cait, Cage Brawler)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Cait, Cage Brawler = (absent)
+Bot1.Graveyard = Cait, Cage Brawler; Shock

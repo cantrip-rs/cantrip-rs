@@ -1,0 +1,68 @@
+# At the beginning of your end step, this creature phases out. Crystal Golem is cast on turn 7 with four Plains ({4}, CR 601.2f).
+# Its end-step trigger goes on the stack in Bot1's end step (CR 513.1) and phases it out (CR 702.26b). It is treated as not
+# existing through Bot2's turn 8, where Bot2's own end step does not trigger it, and it phases in before Bot1 untaps during
+# turn 9 (CR 502.1, 702.26b).
+
+[Bot1 Deck]
+Crystal Golem
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Crystal Golem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crystal Golem.Power = 3
+[T7 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.PhasedOut = Crystal Golem
+[T8 Bot2.Main1]
+? Bot1.PhasedOut = Crystal Golem
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.End]
+? Stack.Count = 0
+[T9 Bot1.Upkeep]
+? Bot1.PhasedOut.Count = 0
+
+[Expect]
+Turn = 9
+ActivePlayer = Bot1
+Bot1.PhasedOut.Count = 0

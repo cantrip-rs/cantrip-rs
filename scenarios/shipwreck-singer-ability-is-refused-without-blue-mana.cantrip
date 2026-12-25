@@ -1,0 +1,45 @@
+# Shipwreck Singer's "{1}{U}: Target creature an opponent controls attacks this turn if able." Turn 1: Bot1 casts two Mox Sapphires and two
+# Mox Jets, then the Singer ({U}{B}). Turn 3 Bot1 taps both Mox Sapphires for nothing, so they stay tapped through Bot2's turn 4. In Bot2's
+# upkeep only Mox Jets (black) are untapped, so {1}{U} cannot be paid and the activation is refused. A {1}{B} cost would be payable.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Mox Jet x2
+Shipwreck Singer
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Shipwreck Singer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack()
+[T3 Bot1.Main2]
+[T4 Bot2.Upkeep]
+! Bot1.Battlefield.Shipwreck Singer.Activate(Ability: {1}{U}; Cost: short; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Shipwreck Singer.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = false

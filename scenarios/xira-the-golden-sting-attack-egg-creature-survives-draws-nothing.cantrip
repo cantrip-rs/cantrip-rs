@@ -1,0 +1,62 @@
+# Xira, the Golden Sting (2): the same first three turns as xira-the-golden-sting-attack-egg-creature-dies-draws-and-makes-an-insect.cantrip:
+# Xira hits Bot2 for 3 (life 17) and its trigger puts an egg counter on Bot2's Savannah Lions. On turn 4 Bot2 does not attack, so the
+# egg-marked creature never dies: no card is drawn and no Insect is made. Bot1 draws only on turn 3 (library 13 -> 12).
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Jet
+Mox Ruby
+Mox Emerald
+Xira, the Golden Sting
+Llanowar Elves
+Island x13
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x18
+
+[Actions]
+? Bot1.Library.Count = 13
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Xira, the Golden Sting.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Xira, the Golden Sting > Bot2)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot1.Library.Count = 12

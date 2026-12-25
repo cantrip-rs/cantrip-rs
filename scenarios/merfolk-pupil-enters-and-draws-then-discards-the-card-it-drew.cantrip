@@ -1,0 +1,38 @@
+# Merfolk Pupil, "When this creature enters, draw a card, then discard a card." Turn 1 Bot1 casts the Pupil with Mox Sapphire and
+# the Island (the second Island stays in hand). The enters trigger draws Giant Growth (8th card) and Bot1 discards it (CR 603.2, 121.1,
+# 701.9a). The Pupil stays on the battlefield.
+
+[Bot1 Deck]
+Merfolk Pupil
+Island
+Mox Sapphire
+Island
+Shock
+Forest
+Mountain
+Giant Growth
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk Pupil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Giant Growth)
+
+[Expect]
+Bot1.Battlefield = Island; Merfolk Pupil; Mox Sapphire
+Bot1.Graveyard = Giant Growth
+Bot1.Hand = Forest; Island; Mountain; Shock
+Bot1.Life = 20

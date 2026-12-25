@@ -1,0 +1,38 @@
+# A Forest or Plains card need not be basic (CR 305.6): Tundra is found for the first Memnite, an Island is refused, and two
+# cards are one too many. It is not revealed.
+
+[Bot1 Deck]
+Gleemox x5
+Karametra, God of Harvests
+Memnite
+Island
+Memnite
+Tundra
+Plains
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Karametra, God of Harvests.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Memnite.Cast
+Bot1.Accept
+! Bot1.Search(Island)
+! Bot1.Search(Plains; Tundra)
+Bot1.Search(Tundra)
+
+[Expect]
+Bot1.Battlefield.Tundra.Tapped = true
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1

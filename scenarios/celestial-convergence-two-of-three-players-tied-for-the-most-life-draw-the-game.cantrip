@@ -1,0 +1,48 @@
+# Celestial Convergence, three players: "If two or more players are tied for highest life total, the game is a draw." Bot3's Lightning
+# Bolt takes Bot1 to 17, and Bot2 and Bot3 are tied at 20 when the seventh omen counter comes off in turn 22's upkeep. The tie is for the
+# highest total though not everyone shares in it, so the game is a draw (CR 104.4c).
+
+[Bot1 Deck]
+Celestial Convergence
+Black Lotus
+Mox Pearl
+Plains x25
+
+[Bot2 Deck]
+Island x25
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Celestial Convergence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+[T19 Bot1.Main1]
+? Bot1.Battlefield.Celestial Convergence.Counters.Omen = 1
+? Result = InProgress
+[T22 Bot1.Upkeep]
+
+[Expect]
+Result = Draw
+DrawReason = Effect
+Turn = 22
+Step = Upkeep
+Bot1.Life = 17
+Bot2.Life = 20
+Bot3.Life = 20

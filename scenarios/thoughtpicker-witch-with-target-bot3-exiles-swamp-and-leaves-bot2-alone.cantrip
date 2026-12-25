@@ -1,0 +1,70 @@
+# Thoughtpicker Witch's "target opponent" in a three-player game: the Witch's controller may not target itself (Bot1), and when
+# Bot3 is the target, Swamp and Mountain are the top two cards of Bot3's library. Bot1 exiles Swamp, Mountain stays on top of Bot3's
+# library, and Bot2, the other opponent, loses nothing: Forest is still on top of Bot2's library.
+
+[Bot1 Deck]
+Swamp
+Thoughtpicker Witch
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Mountain
+Plains x20
+
+[Bot3 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Swamp
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thoughtpicker Witch.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Thoughtpicker Witch.Activate(Target: Bot1)
+Bot1.Battlefield.Thoughtpicker Witch.Activate(Target: Bot3)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Swamp)
+
+[Expect]
+Bot1.Looked = Swamp; Mountain
+Bot1.Revealed = (absent)
+Exile = Swamp
+Bot3.Library.Top = Mountain
+Bot3.Library.Count = 21
+Exile.Count = 1
+Bot2.Library.Top = Forest
+Bot2.Library.Count = 22

@@ -1,0 +1,45 @@
+# First Response: "At the beginning of each upkeep, if you lost life last turn, create a 1/1 white Soldier creature token." Bot2's Memnite
+# attacks Bot1 on turn 4 (Bot1 takes 1). At Bot1's turn-5 upkeep the previous turn had a loss of life for Bot1, so a Soldier is made
+# (CR 119.3, 500.6). At turn 7's upkeep the previous turn (6, Bot2's) had none for Bot1, so no second Soldier.
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Jet x2
+First Response
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.First Response.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+[T7 Bot1.Upkeep]
+? Bot1.Battlefield.Count = 6
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Battlefield.Soldier Token.Colors = White

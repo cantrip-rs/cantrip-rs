@@ -1,0 +1,36 @@
+# Deconstruct ("Destroy target artifact. Add {G}{G}{G}."): on turn 3 Bot1 pays {2}{G} with Black Lotus's three green, targets Bot2's
+# Ornithopter (an artifact creature), which is destroyed (CR 701.8a). The spell then adds exactly {G}{G}{G} (CR 106.4).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Deconstruct
+Island
+Forest x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deconstruct.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}{G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Deconstruct; Black Lotus

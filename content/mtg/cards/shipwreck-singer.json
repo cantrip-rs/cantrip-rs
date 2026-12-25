@@ -1,0 +1,11 @@
+{
+  "name": "Shipwreck Singer",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Siren",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\n{1}{U}: Target creature an opponent controls attacks this turn if able.\n{1}{B}, {T}: Attacking creatures get -1/-1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

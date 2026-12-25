@@ -1,0 +1,11 @@
+{
+  "name": "Phyrexian Dreadnought",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Phyrexian Dreadnought",
+  "power": 12,
+  "toughness": 12,
+  "oracleText": "Trample\nWhen this creature enters, sacrifice it unless you sacrifice any number of creatures with total power 12 or greater.",
+  "keywords": [
+    "Trample"
+  ]
+}

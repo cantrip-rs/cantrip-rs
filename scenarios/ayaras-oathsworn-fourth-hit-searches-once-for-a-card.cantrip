@@ -1,0 +1,78 @@
+# Ayara's Oathsworn hits four times (turns 3, 5, 7 and 9) for 2, 3, 4 and 5. Each hit below four counters adds one; the fourth
+# leaves exactly four, so Bot1 searches the library for a card (here an Island) and puts it into hand (CR 603.4, 701.23a).
+# Bot1 plays an Island each turn so the hand stays within seven at cleanup (CR 514.1). Bot2 takes 14 and ends at 6.
+
+[Bot1 Deck]
+Black Lotus
+Ayara's Oathsworn
+Swamp
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ayara's Oathsworn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Battlefield = Ayara's Oathsworn; Island; Island; Island; Island; Swamp
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot2.Battlefield = Mountain; Mountain; Mountain; Mountain
+Bot2.Life = 6
+Exile.Count = 0

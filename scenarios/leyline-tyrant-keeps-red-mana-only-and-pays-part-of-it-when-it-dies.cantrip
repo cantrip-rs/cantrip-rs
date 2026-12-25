@@ -1,0 +1,63 @@
+# Leyline Tyrant: "You don't lose unspent red mana" (CR 500.5) and "you may pay any amount of {R}. When you do, it deals that much damage to
+# any target" (CR 603.12). Turn 1: three {R} and a {G} are added; the {G} empties with the phase, the red stays into turn 3. Bot2's own red
+# mana empties. Terminate then kills the Tyrant ({B}{R}). Of {R}{R}{R} Bot1 pays two and has the Tyrant deal 2 to Bot2 (20
+# to 18). The {R} left is lost as that phase ends, the Tyrant gone.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Jet
+Leyline Tyrant
+Terminate
+Island x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Leyline Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {R}{R}{R}{G}
+[T1 Bot1.BeginCombat]
+? Bot1.Mana = {R}{R}{R}
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+? Bot2.Mana = {R}
+[T2 Bot2.BeginCombat]
+? Bot2.Mana =
+[T3 Bot1.Main1]
+? Bot1.Mana = {R}{R}{R}
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Terminate.Cast(Leyline Tyrant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(Times: 2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+? Bot1.Mana = {R}
+[T3 Bot1.BeginCombat]
+
+[Expect]
+Bot1.Mana =
+Bot1.Life = 20
+Bot2.Life = 18

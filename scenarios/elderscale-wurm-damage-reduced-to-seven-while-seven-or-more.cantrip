@@ -1,0 +1,63 @@
+# Elderscale Wurm: "As long as you have 7 or more life, damage that would reduce your life total to less than 7 reduces it to 7
+# instead" (CR 120.4c, 614.1a). Bot1 is at 8 when the Wurm enters (no ETB: 8 is not less than 7), and Bot2's Lightning Helix deals
+# 3 damage to Bot1: 8 would go to 5, so the damage's loss is lowered to 1 and Bot1 stays at 7. The damage is still dealt; Bot2 gains
+# the full 3 from its own Helix (20 -> 23). Bot2 plays a Mountain on each of its turns so its hand stays at 7 (no cleanup discard).
+
+[Life]
+Bot1: 8
+
+[Bot1 Deck]
+Elderscale Wurm
+Black Lotus
+Forest x5
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mox Pearl
+Lightning Helix
+Island
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elderscale Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 8
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 7
+Bot2.Life = 23

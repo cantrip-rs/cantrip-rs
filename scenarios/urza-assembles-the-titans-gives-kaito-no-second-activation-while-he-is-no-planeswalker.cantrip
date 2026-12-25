@@ -1,0 +1,47 @@
+# "You may activate the loyalty abilities of planeswalkers you control twice this turn rather than only once" (Urza Assembles the
+# Titans) is about planeswalkers. On its controller's turn Kaito, Bane of Nightmares is a Ninja creature "that's not a
+# planeswalker", so its loyalty abilities are activated once a turn, as any permanent's (CR 606.3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Kaito, Bane of Nightmares
+Urza Assembles the Titans
+Mox Pearl
+Mox Sapphire
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaito, Bane of Nightmares.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Urza Assembles the Titans.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kaito, Bane of Nightmares.Types = Creature
+Bot1.Battlefield.Kaito, Bane of Nightmares.Activate(Ability: You get an emblem)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kaito, Bane of Nightmares.Activate(Ability: You get an emblem)
+
+[Expect]
+Bot1.Battlefield.Kaito, Bane of Nightmares.Counters.Loyalty = 5

@@ -1,0 +1,78 @@
+# Chance Encounter wins the game at its controller's upkeep once it has ten luck counters: ten flips won by Fiery Gambit (CR 603.4, 104.2a).
+[Bot1 Deck]
+Chance Encounter
+Mox Ruby
+Black Lotus
+Mountain
+Fiery Gambit
+Mox Pearl
+Mountain
+Mountain x30
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mountain x20
+
+[Dice]
+1; 1; 1; 1; 1; 1; 1; 1; 1; 1; 2
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Chance Encounter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fiery Gambit.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chance Encounter.Counters.Luck = 10
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Status = Lost

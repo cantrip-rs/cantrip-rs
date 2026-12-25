@@ -34,7 +34,7 @@ fn return_an_enchantment_or_unlock_a_door(g: &mut dyn Game, item: &StackItem) ->
         [] => return Ok(()),
         [only] => *only,
         _ => {
-            let card = g.obj(item.object).card;
+            let card = g.card_id(&CARD);
             options[choose::one_of(g, you, item.object, options.iter().map(|&option| Label::Card(card, option)).collect())? as usize]
         }
     };

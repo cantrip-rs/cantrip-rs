@@ -1,0 +1,38 @@
+# Ephemeron's ability is "Discard a card" alone (no {T}, no mana), so Bot1 can return it the turn it is cast. Its {4}{U}{U}
+# cost is paid with Black Lotus's three blue and three Moxen; the discarded card is the spare Island.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ephemeron
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ephemeron.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ephemeron.Power = 4
+Bot1.Battlefield.Ephemeron.Activate
+Bot1.Choose(Island)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot1.Hand = Ephemeron
+Bot1.Battlefield.Ephemeron = (absent)

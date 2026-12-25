@@ -1,0 +1,60 @@
+# Descent into Madness: "At the beginning of your upkeep, put a despair counter on this enchantment, then each player exiles X permanents they
+# control and/or cards from their hand, where X is the number of despair counters on this enchantment." The counter goes on first, so the
+# first upkeep (turn 5) has X = 1: Bot1 chooses one, then Bot2 chooses one, and both are exiled at once. The second upkeep (turn 7) has
+# X = 2, so each player chooses two. Bot1 is the active player and chooses first (CR 101.4).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Sol Ring
+Mox Jet
+Descent into Madness
+Forest
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Descent into Madness.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Descent into Madness.Counters.Despair = 1
+! Bot1.Choose(Sol Ring; Mox Jet)
+Bot1.Choose(Sol Ring)
+Bot2.Choose(Island#1)
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Descent into Madness.Counters.Despair = 2
+Bot1.Choose(Mox Jet; Swamp#1)
+Bot2.Choose(Island#1; Island#2)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Descent into Madness.Counters.Despair = 2
+Exile.Count = 6

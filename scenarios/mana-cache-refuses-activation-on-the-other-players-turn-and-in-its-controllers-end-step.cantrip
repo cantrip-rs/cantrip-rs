@@ -1,0 +1,36 @@
+# Mana Cache's ability is refused outside "their turn before the end step" (CR 602.2, 602.5b). Turn 1: Bot1 has one counter
+# after its end-step trigger, and the activation is refused in that end step even though Bot1 controls it and it has a counter.
+# Turn 2: Bot1's activation is refused on Bot2's turn. Turn 3: the same activation by Bot1 in its own main phase is allowed,
+# which shows the counter and the refusals were about timing, not about a missing counter.
+
+[Bot1 Deck]
+Black Lotus
+Mana Cache
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mana Cache.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mana Cache.Counters.Charge = 1
+! Bot1.Battlefield.Mana Cache.Activate
+[T2 Bot2.Main1]
+! Bot1.Battlefield.Mana Cache.Activate
+? Bot1.Battlefield.Mana Cache.Counters.Charge = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mana Cache.Activate
+? Bot1.Battlefield.Mana Cache.Counters.Charge = (absent)
+
+[Expect]
+Bot1.Battlefield.Mana Cache.Counters.Charge = (absent)

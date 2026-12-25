@@ -1,0 +1,42 @@
+# Chase Stein, Runaway, cast on turn 1, taps on turn 3 and discards an Island: the top card, Mox Jet, is exiled and may be cast for
+# no mana the same turn.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Chase Stein, Runaway
+Island
+Island
+Island
+Island
+Island
+Mox Jet
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chase Stein, Runaway.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chase Stein, Runaway.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Library.Top = Island

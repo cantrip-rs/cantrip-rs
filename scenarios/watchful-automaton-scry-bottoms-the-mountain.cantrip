@@ -1,0 +1,47 @@
+# Watchful Automaton's {2}{U} scry 1 with the Mountain put on the bottom (CR 701.22a): the Plains, the next card, is the new top.
+# Turn 3 pays {2}{U} with Island (U) and Sol Ring as in the other scenario.
+
+[Bot1 Deck]
+Watchful Automaton
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sol Ring
+Island
+Island
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Watchful Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Watchful Automaton.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+
+[Expect]
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 22

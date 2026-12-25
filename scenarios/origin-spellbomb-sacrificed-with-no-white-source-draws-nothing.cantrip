@@ -1,0 +1,34 @@
+# Origin Spellbomb: "When this artifact is put into a graveyard from the battlefield, you may pay {W}. If you do, draw a
+# card." Bot1 has only
+# Islands: it sacrifices the Spellbomb and gets the Myr, but can't pay {W} and draws nothing: library 21 - 7 (opening
+# hand) - 1 (turn 3) = 13.
+
+[Bot1 Deck]
+Origin Spellbomb
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Origin Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Origin Spellbomb.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Myr Token.Tapped = false
+Bot1.Graveyard = Origin Spellbomb
+Bot1.Library.Count = 13

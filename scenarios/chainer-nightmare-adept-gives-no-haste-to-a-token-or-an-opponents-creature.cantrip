@@ -1,0 +1,57 @@
+# Chainer, Nightmare Adept: "Whenever a nontoken creature you control enters" (CR 603.2, 109.5). Bot2's Memnite, cast on turn 8, is not a
+# creature Bot1 controls, and the two Goblins of Bot1's Dragon Fodder on turn 9 are tokens, so nothing triggers and none of them has
+# haste.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Island
+Island
+Chainer, Nightmare Adept
+Dragon Fodder
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x26
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chainer, Nightmare Adept.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Chainer, Nightmare Adept.Keywords = (absent)
+[T8 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.BeginCombat]
+? Stack.Count = 0
+? Bot1.Battlefield.Goblin Token#1.Keywords = (absent)
+? Bot1.Battlefield.Goblin Token#2.Keywords = (absent)
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Goblin Token#2.Power = 1

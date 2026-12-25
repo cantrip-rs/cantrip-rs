@@ -1,0 +1,45 @@
+# Any permanent of any player counts: Bot2's Black Lotus, sacrificed for mana, gives the Merchant a second counter beside
+# the one for Bot1's Ornithopter. On turn 3 one creature can't block it, two can (CR 702.111b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Merchant of Venom
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Merchant of Venom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Merchant of Venom > Bot2)
+! Bot2.Block(Memnite > Merchant of Venom)
+Bot2.Block(Memnite > Merchant of Venom; Ornithopter > Merchant of Venom)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Merchant of Venom.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Merchant of Venom.Damage = 1
+Bot2.Life = 20

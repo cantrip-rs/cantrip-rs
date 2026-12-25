@@ -1,0 +1,51 @@
+# Patient Rebuilding: at Bot1's upkeep Bot2 mills three cards, then Bot1 draws one card for each land put into Bot2's graveyard. Bot2 draws
+# its own cards on turns 2 and 4, so the mill takes library cards three to five: Island, Lightning Bolt, Island. Two lands reached the
+# graveyard, so Bot1 draws two (CR 701.17a, 121.1).
+
+[Bot1 Deck]
+Black Lotus
+Patient Rebuilding
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x2
+Island
+Lightning Bolt
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Patient Rebuilding.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 7
+
+[Expect]
+Turn = 5
+Bot2.Graveyard.Count = 3
+Bot2.Life = 20

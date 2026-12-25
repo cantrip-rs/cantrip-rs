@@ -1,0 +1,46 @@
+# Horrid Shadowspinner: "Whenever this creature attacks, you may draw cards equal to its power. If you do, discard that
+# many cards." The power is read as the ability resolves (CR 608.2h). Turn to Frog in response makes it a 1/1 without
+# abilities; the ability on the stack stays (CR 113.7a). Bot1 draws one (library 12 -> 11) and discards one: the
+# graveyard holds Black Lotus, Turn to Frog and that card. 1 damage, and no lifelink.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Horrid Shadowspinner
+Turn to Frog
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Horrid Shadowspinner.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Horrid Shadowspinner > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Turn to Frog.Cast(Bot1.Battlefield.Horrid Shadowspinner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 3
+Bot1.Hand.Count = 3
+Bot2.Life = 19
+Bot1.Life = 20

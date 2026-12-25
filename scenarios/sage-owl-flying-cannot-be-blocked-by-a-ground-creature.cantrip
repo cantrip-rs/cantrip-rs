@@ -1,0 +1,54 @@
+# Sage Owl has flying, so Bot2's ground Grizzly Bears cannot block it on T3 (CR 702.9b); the Owl's one damage goes through.
+[Bot1 Deck]
+Sage Owl
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island
+Mountain
+Forest
+Plains
+Swamp
+Island
+Island
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Sage Owl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Swamp; Plains; Forest; Mountain)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sage Owl > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Sage Owl)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

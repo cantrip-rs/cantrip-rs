@@ -1,0 +1,37 @@
+# In a duel Mirri's attack lets Bot2 block with Memnite or with Elite Vanguard (2/1), not with both. The Vanguard blocks and dies to Mirri's
+# first strike before it deals damage.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mirri, Weatherlight Duelist
+Island x17
+
+[Bot2 Deck]
+Mox Pearl
+Elite Vanguard
+Memnite
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mirri, Weatherlight Duelist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Mirri, Weatherlight Duelist > Bot2)
+! Bot2.Block(Elite Vanguard > Mirri, Weatherlight Duelist; Memnite > Mirri, Weatherlight Duelist)
+Bot2.Block(Elite Vanguard > Mirri, Weatherlight Duelist)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Elite Vanguard
+Bot1.Battlefield.Mirri, Weatherlight Duelist.Damage = 0

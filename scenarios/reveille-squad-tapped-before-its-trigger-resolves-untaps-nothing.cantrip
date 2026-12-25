@@ -1,0 +1,52 @@
+# Bot2's Memnite attacks Bot1 while Reveille Squad is untapped, so the ability triggers; Bot2 taps the Squad with Twiddle in response. The "if"
+# is asked again as the ability resolves (CR 603.4) and is false: Bot1 is not asked and its tapped Memnite and Squad stay tapped.
+
+[Bot1 Deck]
+Reveille Squad
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Twiddle
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Reveille Squad.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 1
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Twiddle.Cast(Bot1.Battlefield.Reveille Squad)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Tap)
+? Bot1.Battlefield.Reveille Squad.Tapped = true
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Reveille Squad.Tapped = true
+
+[Expect]
+Turn = 4
+Bot1.Life = 19

@@ -1,0 +1,41 @@
+# Viridian Emissary: the search is "may" (CR 701.23). Bot1 casts it on turn 1 (Mox Sapphire and a Forest) and Bot2's Lightning
+# Bolt kills it on turn 2. Bot1 declines: no land enters the battlefield, the library keeps its four cards, and it is not
+# shuffled.
+
+[Bot1 Deck]
+Mox Sapphire
+Viridian Emissary
+Forest
+Plains x4
+Mountain
+Forest
+Island x2
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x6
+Island x9
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Viridian Emissary.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Viridian Emissary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Library.Count = 4
+Bot1.Hand.Count = 4
+Bot1.Shuffles = 0

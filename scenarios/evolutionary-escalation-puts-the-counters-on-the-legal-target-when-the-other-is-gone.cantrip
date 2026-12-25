@@ -1,0 +1,51 @@
+# Evolutionary Escalation with both targets chosen: Bot2 answers the trigger by bolting its own Memnite, the opponent's target. That
+# target is illegal as the ability resolves, so it gets nothing, and Bot1's own Memnite still gets its three counters (CR 608.2b).
+[Bot1 Deck]
+Forest
+Mox Pearl
+Memnite
+Memnite
+Evolutionary Escalation
+Island x30
+
+[Bot2 Deck]
+Mountain
+Memnite
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Evolutionary Escalation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Memnite#1.Power = 4
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Graveyard.Count = 2

@@ -8,11 +8,7 @@ use cantrip_oracle as oracle;
 /// amasses.
 fn draw_then_amass_if_discarded_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::draw(g, item, 1)?;
-    let creature = g
-        .history()
-        .ability_cost_objects(item.serial, CostPart(1))
-        .filter_map(|card| g.obj(card).became)
-        .any(|card| hand::discarded_chars(g, card).is_some_and(|chars| chars.is(CardType::Creature)));
+    let creature = hand::cards_discarded_to_pay(g, item, CostPart(1)).iter().any(|(_, chars)| chars.is(CardType::Creature));
     if creature {
         amass_orcs::<1>(g, item)?;
     }

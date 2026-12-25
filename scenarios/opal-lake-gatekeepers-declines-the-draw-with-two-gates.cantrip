@@ -1,0 +1,31 @@
+# Opal Lake Gatekeepers: "When this creature enters, if you control two or more Gates, you may draw a card." Same board as the accept case
+# (Azorius Guildgate on turn 1, Dimir Guildgate on turn 3), and Bot1 declines. Nothing is drawn.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Azorius Guildgate
+Opal Lake Gatekeepers
+Island x3
+Dimir Guildgate
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Azorius Guildgate.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Dimir Guildgate.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opal Lake Gatekeepers.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Hand.Count = 3

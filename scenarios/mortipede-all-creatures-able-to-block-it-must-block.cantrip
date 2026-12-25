@@ -1,0 +1,52 @@
+# Mortipede, a 4/1: "{2}{G}: All creatures able to block this creature this turn do so." (CR 509.1c). On turn 3 Bot1 pays {2}{G}
+# (Mox Emerald for the green) and attacks with Mortipede. Bot2's Ornithopter and Phyrexian Walker can both block it, so declining is
+# refused, a block by the Ornithopter alone is refused (the Walker is able to block too), and both must block. Both have no power,
+# so Mortipede survives and Bot2 takes nothing.
+
+[Bot1 Deck]
+Mox Jet x2
+Mox Emerald x2
+Mortipede
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Mortipede.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mortipede.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mortipede > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Count: 0)
+! Bot2.Block(Ornithopter > Mortipede)
+Bot2.Block(Ornithopter > Mortipede; Phyrexian Walker > Mortipede)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Mortipede.Toughness = 1

@@ -1,0 +1,39 @@
+# Seal of Primordium's ability destroys an enchantment as well as an artifact: Bot1's own Seal of Cleansing (an enchantment) is destroyed, and the sacrificed Seal of Primordium is in the graveyard too (CR 701.8, 602.2).
+[Bot1 Deck]
+Seal of Primordium
+Seal of Cleansing
+Mox Emerald
+Forest
+Plains
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Seal of Primordium.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Seal of Cleansing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Forest; Mox Emerald; Plains; Seal of Cleansing; Seal of Primordium
+Bot1.Battlefield.Seal of Primordium.Activate(Bot1.Battlefield.Seal of Cleansing)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Seal of Cleansing; Seal of Primordium

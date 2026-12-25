@@ -1,0 +1,56 @@
+# Three players: when Boreas Charger is exiled by Swords to Plowshares on turn 6, Bot1 controls no land, Bot2 one and Bot3 two.
+# Bot1 may choose either opponent, as both control more lands, and the number is the chosen one's difference (CR 608.2d): Bot3,
+# for two. An Island is refused; Tundra and Savannah are Plains cards though not basic (CR 305.6). Tundra enters tapped,
+# Savannah goes to hand, and both are revealed.
+
+[Bot1 Deck]
+Gleemox x4
+Boreas Charger
+Swords to Plowshares
+Island
+Island x2
+Tundra
+Savannah
+Plains x3
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Exploration
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Boreas Charger.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Exploration.Cast
+Bot3.Hand.Forest.Play
+Bot3.Hand.Forest.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Boreas Charger)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.ChoosePlayer(Bot3)
+! Bot1.Search(Island)
+! Bot1.Search(Tundra; Savannah; Plains)
+Bot1.Search(Tundra; Savannah)
+Bot1.Choose(Tundra)
+
+[Expect]
+Bot1.Battlefield.Tundra.Tapped = true
+Bot1.Hand = Island; Island; Island; Savannah
+Bot1.Revealed = Savannah; Tundra
+Bot1.Shuffles = 1
+Exile = Boreas Charger

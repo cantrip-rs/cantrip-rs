@@ -1,0 +1,6 @@
+{
+  "name": "Plow Through Reito",
+  "manaCost": "{1}{W}",
+  "type": "Instant — Arcane",
+  "oracleText": "Sweep — Return any number of Plains you control to their owner's hand. Target creature gets +1/+1 until end of turn for each Plains returned this way."
+}

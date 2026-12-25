@@ -1,0 +1,62 @@
+# Mana Web, "Whenever a land an opponent controls is tapped for mana": Bot1's own Island and Bot2's Mox Jet, no land, trigger nothing. On turn 8
+# Bot2 taps Underground Sea for {U}. The trigger uses the stack (CR 605.1b), and it asks what the Sea could produce by any of its abilities
+# (CR 106.7): blue or black, so both Island and Swamp are tapped, Swamp though no {B} was made. Mountain shares no type and stays untapped,
+# as do Mox Jet, no land, and Bot1's lands.
+[Bot1 Deck]
+Mana Web
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Underground Sea
+Island
+Swamp
+Mountain
+Mox Jet
+Memnite x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Web.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Underground Sea.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+? Bot2.Mana = {B}
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Underground Sea.Activate(Ability: {U})
+? Stack.Count = 1
+? Bot2.Battlefield.Island.Tapped = false
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {U}
+
+[Expect]
+Bot2.Battlefield.Island.Tapped = true
+Bot2.Battlefield.Swamp.Tapped = true
+Bot2.Battlefield.Mountain.Tapped = false
+Bot2.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Island#1.Tapped = false
+Bot1.Battlefield.Island#2.Tapped = false

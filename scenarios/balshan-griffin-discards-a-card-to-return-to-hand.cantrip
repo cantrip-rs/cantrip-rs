@@ -1,0 +1,47 @@
+# Balshan Griffin ({1}{U}, Discard a card: Return this creature to its owner's hand): with a Mox Pearl and a Mox Ruby, two mana but
+# none of it blue, it is refused. With a Mox Sapphire Bot1 pays {1}{U}, discards an Island, and the Griffin is back in its owner's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Balshan Griffin
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Balshan Griffin.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Balshan Griffin.Power = 3
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Balshan Griffin.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Balshan Griffin.Activate
+Bot1.Choose(Island)
+? Bot1.Graveyard.Count = 2
+? Bot1.Battlefield.Balshan Griffin.Power = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Hand.Balshan Griffin.Power = 3
+Bot1.Battlefield.Balshan Griffin = (absent)

@@ -1,0 +1,60 @@
+# Thalia, Heretic Cathar: "First strike" (CR 702.7). Thalia is 3/2. Grizzly Bears (2/2) is cast on turn 4 and enters tapped under Thalia
+# (the opponent's creature), untaps on turn 6 and attacks. Thalia blocks: first-strike damage (3) kills the Bears before they deal
+# damage (CR 510.4), so Thalia takes nothing. Without first strike the Bears would deal 2 and kill Thalia.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Plains
+Thalia, Heretic Cathar
+Plains x10
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thalia, Heretic Cathar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Thalia, Heretic Cathar > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Thalia, Heretic Cathar.Power = 3
+Bot1.Life = 20

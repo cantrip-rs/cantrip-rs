@@ -1,21 +1,11 @@
 use cantrip_api::select::part;
 use cantrip_api::*;
 use cantrip_mechanics::select::{up_to, Part, Selection};
-use cantrip_mechanics::{lands, library};
+use cantrip_mechanics::{lands, library, mana};
 use cantrip_oracle as oracle;
 
-/// A mana ability printed on the card (CR 605.1a, 605.1b): an activated one, or a triggered
-/// one (Gauntlet of Might's).
-fn has_a_mana_ability(q: &dyn Query, card: ObjectId) -> bool {
-    q.chars(card).abilities().any(|a| match q.card_table().ability(a) {
-        AbilityDef::Activated(d) => d.is_mana_ability(),
-        AbilityDef::Triggered(t) => t.mana_ability,
-        _ => false,
-    })
-}
-
 fn artifact_with_a_mana_ability_or_basic_land(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
-    Verdict::each(choice, |card| lands::is_basic_land_card(q, card) || (q.chars(card).is(CardType::Artifact) && has_a_mana_ability(q, card)))
+    Verdict::each(choice, |card| lands::is_basic_land_card(q, card) || (q.chars(card).is(CardType::Artifact) && mana::has_a_mana_ability(q.card_table(), &q.chars(card))))
 }
 
 /// "An artifact card with a mana ability or a basic land card" (CR 205.2a, 205.4): the two kinds together, a basic land card

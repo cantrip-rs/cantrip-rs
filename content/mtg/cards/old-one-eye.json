@@ -1,0 +1,11 @@
+{
+  "name": "Old One Eye",
+  "manaCost": "{5}{G}",
+  "type": "Legendary Creature — Tyranid",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nOther creatures you control have trample.\nWhen Old One Eye enters, create a 5/5 green Tyranid creature token.\nFast Healing — At the beginning of your first main phase, you may discard two cards. If you do, return this card from your graveyard to your hand.",
+  "keywords": [
+    "Trample"
+  ]
+}

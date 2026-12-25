@@ -1,0 +1,114 @@
+# Akki Battle Squad (6/6 for {5}{R}). "Whenever one or more modified creatures you control attack, untap all modified creatures you
+# control. After this phase, there is an additional combat phase. This ability triggers only once each turn." Bot1 gets a modified
+# creature by putting a +1/+1 counter on Savannah Lions with Pileated Provisioner (turn 9), so Lions is the only modified creature.
+# On turn 11 Bot1 casts Akki (six lands) and attacks with Lions alone: the trigger fires, untaps Lions, and adds a combat phase.
+# Lions (3/2 with the counter) deals 3 in each combat (20 to 17 to 14). Its second attack in the added combat must be legal, which
+# shows it was untapped; the trigger does not fire again that turn, so the stack is empty after that attack. Lions is the only legal
+# target of the Provisioner's trigger, so no target is asked for.
+
+[Bot1 Deck]
+Plains
+Plains
+Savannah Lions
+Mountain
+Mountain
+Mountain
+Mountain
+Akki Battle Squad
+Pileated Provisioner
+Plains
+Mountain
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Pileated Provisioner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Akki Battle Squad.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 1
+Bot1.Attack(Savannah Lions > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Attack(Savannah Lions > Bot2)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Turn = 11
+Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Savannah Lions.Tapped = true
+Bot1.Battlefield.Akki Battle Squad.Power = 6

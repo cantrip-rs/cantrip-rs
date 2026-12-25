@@ -1,0 +1,47 @@
+# With no land to sacrifice, Aura Fracture's ability cannot be activated even with a creature to sacrifice (CR 602.2b, 601.2h): Bot2's Seal of Cleansing stays.
+[Bot1 Deck]
+Aura Fracture
+Mox Pearl
+Mox Jet
+Mox Ruby
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Seal of Cleansing
+Mox Pearl
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Seal of Cleansing.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aura Fracture.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Aura Fracture.Activate(Bot2.Battlefield.Seal of Cleansing; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Plains; Mox Pearl; Seal of Cleansing
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Ornithopter; Aura Fracture

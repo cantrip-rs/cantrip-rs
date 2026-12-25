@@ -1,0 +1,75 @@
+# Ognis, the Dragon's Lash: each attack by a creature with haste that Bot1 controls makes a tapped Treasure, Ognis's own on turn 4 and
+# again on turn 7. Bot2's Raging Goblin has haste too, but it is not Bot1's: its attack on turn 5 makes none.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Ognis, the Dragon's Lash
+Mountain
+Island
+Island
+Mountain x6
+Island x8
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ognis, the Dragon's Lash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Attack(Ognis, the Dragon's Lash > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Treasure Token.Tapped = true
+[T5 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Attack(Raging Goblin > Bot3)
+? Stack.Count = 0
+[T5 Bot2.Main2]
+? Bot1.Battlefield = Mox Ruby; Mox Jet; Mountain; Mountain; Ognis, the Dragon's Lash; Treasure Token
+[T7 Bot1.Main1]
+Bot1.Attack(Ognis, the Dragon's Lash > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mountain; Mountain; Ognis, the Dragon's Lash; Treasure Token; Treasure Token
+Bot1.Battlefield.Ognis, the Dragon's Lash.Tapped = true

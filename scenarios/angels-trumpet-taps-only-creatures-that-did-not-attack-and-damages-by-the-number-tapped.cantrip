@@ -1,0 +1,59 @@
+# Angel's Trumpet: at each player's end step, that player's untapped creatures that didn't attack this turn are tapped, and it deals that
+# player damage equal to the number tapped this way (CR 508.1, 701.26a). Turn 1: Bot1's Memnite (20 to 19). Turn 2: Bot2's Memnite, Elves
+# and Ornithopter (20 to 17), Bot1's creature not touched again. Turn 3: Bot1's Memnite attacks, stays untapped for vigilance (CR 702.20b)
+# and is not tapped at the end step (Bot2 to 16, Bot1 still 19). Turn 4: Bot2's Elves, tapped for mana already, are not counted and only
+# Memnite and Ornithopter are (16 to 14).
+[Bot1 Deck]
+Angel's Trumpet
+Memnite
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Angel's Trumpet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Life = 19
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Life = 17
+? Bot1.Life = 19
+? Bot2.Battlefield.Memnite.Tapped = true
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+? Bot2.Life = 16
+? Bot1.Life = 19
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Llanowar Elves.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 14

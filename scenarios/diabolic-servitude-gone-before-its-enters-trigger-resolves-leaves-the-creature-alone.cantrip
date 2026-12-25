@@ -1,0 +1,53 @@
+# Diabolic Servitude is destroyed by Bot2's Disenchant with its enters trigger on the stack. "When this enchantment leaves the battlefield"
+# resolves first and has no creature to exile; then the enters trigger returns Grizzly Bears, which stay (CR 603.6c, 607.2c, 608.2b).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Entomb
+Black Lotus
+Diabolic Servitude
+Swamp
+Swamp
+Island x8
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diabolic Servitude.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Diabolic Servitude)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+? Bot1.Battlefield.Grizzly Bears = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Swamp; Mox Jet; Grizzly Bears
+Bot1.Graveyard = Diabolic Servitude; Black Lotus; Entomb

@@ -1,0 +1,12 @@
+{
+  "name": "Time Reaper",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Alien Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, haste\nConsume Anomaly — Whenever this creature deals combat damage to a player, put target face-up card they own in exile on the bottom of their library. If you do, you gain 3 life.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

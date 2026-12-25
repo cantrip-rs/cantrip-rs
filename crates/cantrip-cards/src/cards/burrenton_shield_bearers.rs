@@ -1,0 +1,13 @@
+use cantrip_api::*;
+use cantrip_mechanics::{effects, targets, triggers};
+use cantrip_oracle as oracle;
+
+pub static CARD: CardDef = CardDef {
+    abilities: &[triggered(
+        triggers::THIS_ATTACKS,
+        effects::target_creature_gets::<0, 3>,
+        "Whenever this creature attacks, target creature gets +0/+3 until end of turn.",
+    )
+    .targets(&[targets::CREATURE])],
+    ..oracle::BURRENTON_SHIELD_BEARERS
+};

@@ -1,0 +1,31 @@
+# The Tarrasque put onto the battlefield by Show and Tell was not cast, so it has neither haste (summoning sick) nor ward: Bot2's Lightning Bolt on turn 2 resolves and deals 3.
+[Bot1 Deck]
+Show and Tell
+The Tarrasque
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(The Tarrasque)
+Bot2.Choose()
+? Bot1.Battlefield.The Tarrasque.SummoningSick = true
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.The Tarrasque)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.The Tarrasque.Damage = 3

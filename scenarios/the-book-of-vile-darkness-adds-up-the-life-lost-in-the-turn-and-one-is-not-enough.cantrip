@@ -1,0 +1,36 @@
+# The Book of Vile Darkness: "if you lost 2 or more life this turn". Underground River's 1 damage is 1 life lost in turn
+# 1: no Zombie. In turn 3
+# two Rivers deal 1 each: 2 life lost together, and one Zombie.
+
+[Bot1 Deck]
+Black Lotus
+The Book of Vile Darkness
+Underground River
+Underground River
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Book of Vile Darkness.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Underground River.Play
+Bot1.Battlefield.Underground River.Activate(Ability: {U} or {B}; Color: Blue)
+? Bot1.Life = 19
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Zombie Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Underground River.Play
+Bot1.Battlefield.Underground River#1.Activate(Ability: {U} or {B}; Color: Blue)
+Bot1.Battlefield.Underground River#2.Activate(Ability: {U} or {B}; Color: Blue)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Life = 17
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token#2 = (absent)

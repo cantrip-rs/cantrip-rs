@@ -1,0 +1,52 @@
+# Descendant of Soramaro, cast on turn 1 off four Moxen, has three cards in hand on turn 3 after the draw (Plains, Island, and the
+# drawn Island). Its ability looks at the top three (Forest, Swamp, Mountain), puts them back as Mountain, Swamp, Forest, and
+# leaves the Islands below them. Looking reveals nothing, and the pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Descendant of Soramaro
+Plains
+Island
+Island
+Forest
+Swamp
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Descendant of Soramaro.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Descendant of Soramaro.Activate
+? Bot1.Mana =
+Bot1.Arrange(Mountain; Swamp; Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Island; Island
+Bot1.Library = Mountain; Swamp; Forest; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island
+Bot1.Revealed = (absent)
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Mox Jet; Mox Ruby; Descendant of Soramaro
+Bot1.Looked = Forest; Swamp; Mountain

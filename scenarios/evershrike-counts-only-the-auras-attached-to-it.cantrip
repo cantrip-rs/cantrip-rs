@@ -1,0 +1,49 @@
+# Evershrike has Unholy Strength (+2/+1) and Bonesplitter (+2/+0) attached, and another Unholy Strength is on Ornithopter. Only the Aura on
+# Evershrike gives +2/+2: the Equipment and the other creature's Aura do not. 2/2 becomes 8/5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Entomb
+Unholy Strength x2
+Ornithopter
+Bonesplitter
+Evershrike
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Evershrike)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Evershrike.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Unholy Strength)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Evershrike)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bonesplitter.AttachedTo = Evershrike
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+
+[Expect]
+Bot1.Battlefield.Evershrike.Power = 8
+Bot1.Battlefield.Evershrike.Toughness = 5

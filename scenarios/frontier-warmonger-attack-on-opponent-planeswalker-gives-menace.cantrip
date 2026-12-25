@@ -1,0 +1,45 @@
+# Frontier Warmonger: "... attack one of your opponents or a planeswalker they control ..." (CR 508.1b). Bot2 casts Liliana of the Veil
+# (loyalty 3) on turn 2 with Swamp, Mox Jet and Mox Ruby, as in the Adeline scenario. On turn 3 Memnite attacks Liliana: the
+# planeswalker is controlled by an opponent, so Memnite gains menace, and Liliana's loyalty drops to 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Frontier Warmonger
+Memnite
+Plains x21
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Liliana of the Veil
+Swamp x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Frontier Warmonger.Cast
+Bot1.Hand.Memnite.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = Menace
+? Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+
+[Expect]
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2

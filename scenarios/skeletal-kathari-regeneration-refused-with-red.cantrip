@@ -1,0 +1,49 @@
+# Skeletal Kathari: "{B}, Sacrifice a creature: Regenerate this creature." (CR 701.19a). Four Mox Jets and a Mox Ruby pay for the Kathari on turn 1. On turn 3
+# the Jets are tapped for nothing and the Ruby stays untapped, so on turn 4 only a red mana is open. It cannot pay {B}: the regeneration is refused and Shock kills it.
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Ruby
+Skeletal Kathari
+Memnite
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skeletal Kathari.Cast
+Bot1.Hand.Memnite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Skeletal Kathari)
+! Bot1.Battlefield.Skeletal Kathari.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Skeletal Kathari = (absent)
+Bot1.Graveyard = Skeletal Kathari
+Bot1.Battlefield.Memnite.Power = 1

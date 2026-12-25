@@ -1,0 +1,58 @@
+# Possibility Storm: the library is still searched when the spell has left the stack before the trigger resolves (CR 608.2h, the ruling). Bot2 casts
+# Lightning Bolt; Bot1's Mausoleum Wanderer counters it with the trigger waiting, as Bot2 can't pay {1}. Bot2 then exiles Grizzly Bears and a
+# second Lightning Bolt, casts that Bolt free at Bot1, and the Bears go to the bottom. The countered Bolt stays in the graveyard.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Island
+Mausoleum Wanderer
+Black Lotus
+Black Lotus
+Possibility Storm
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x6
+Grizzly Bears
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mausoleum Wanderer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Possibility Storm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mausoleum Wanderer.Activate(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Bot2.Graveyard = Lightning Bolt
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot2.Library.Count = 21
+Exile.Count = 0

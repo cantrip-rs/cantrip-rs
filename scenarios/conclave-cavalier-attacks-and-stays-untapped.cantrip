@@ -1,0 +1,33 @@
+# Conclave Cavalier (4/4, {G}{G}{W}{W}) has vigilance (CR 702.20): cast on turn 1 with Black Lotus (GGG), Mox Pearl (W) and a Plains (W),
+# it attacks Bot2 on turn 3 for 4 and stays untapped. Bot2 has no creature to block.
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Plains
+Conclave Cavalier
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Conclave Cavalier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Conclave Cavalier > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Conclave Cavalier.Tapped = false

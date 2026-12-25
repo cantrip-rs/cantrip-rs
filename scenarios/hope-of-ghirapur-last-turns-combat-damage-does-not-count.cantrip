@@ -1,0 +1,32 @@
+# Hope of Ghirapur's target is a "player who was dealt combat damage by Hope of Ghirapur this turn". It hits Bot2 in
+# turn 3 and is kept. In turn 5's first main phase Bot2 is refused as its target, as that damage was dealt two turns
+# ago; after it hits again Bot2 is allowed.
+
+[Bot1 Deck]
+Mox Sapphire
+Hope of Ghirapur
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hope of Ghirapur.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hope of Ghirapur > Bot2)
+[T5 Bot1.Main1]
+? Bot2.Life = 19
+! Bot1.Battlefield.Hope of Ghirapur.Activate(Bot2)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hope of Ghirapur > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Hope of Ghirapur.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Graveyard = Hope of Ghirapur

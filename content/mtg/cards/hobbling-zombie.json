@@ -1,0 +1,11 @@
+{
+  "name": "Hobbling Zombie",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nWhen this creature dies, create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

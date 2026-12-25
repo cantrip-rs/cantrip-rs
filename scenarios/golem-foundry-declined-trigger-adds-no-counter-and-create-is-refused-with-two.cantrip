@@ -1,0 +1,56 @@
+# Golem Foundry: the "you may" trigger can be declined: Sol Ring cast on turn 3 with Decline adds no counter, Mox Sapphire and Mox Pearl add
+# two counters, and Create is refused with two counters (it needs three). No Golem comes to Bot1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Golem Foundry
+Mox Sapphire
+Mox Pearl
+Sol Ring
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Golem Foundry.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Golem Foundry.Counters.Charge = 2
+! Bot1.Battlefield.Golem Foundry.Activate(Ability: Create; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Golem Foundry.Counters.Charge = 2
+Bot1.Battlefield.Golem Token = (absent)
+Bot2.Battlefield.Count = 0

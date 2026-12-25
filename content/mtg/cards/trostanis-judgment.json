@@ -1,0 +1,6 @@
+{
+  "name": "Trostani's Judgment",
+  "manaCost": "{5}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target creature, then populate. (Create a token that's a copy of a creature token you control.)"
+}

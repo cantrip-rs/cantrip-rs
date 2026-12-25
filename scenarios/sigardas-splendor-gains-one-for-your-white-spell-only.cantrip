@@ -1,0 +1,58 @@
+# Sigarda's Splendor: "Whenever you cast a white spell, you gain 1 life." Its own cast is no trigger, as it is not on the
+# battlefield yet. Bot1's colourless Memnite and red Lightning Bolt gain nothing, Bot2's white Savannah Lions gains nothing,
+# and Bot1's own Savannah Lions gains 1 before it resolves: 20 -> 21.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Sigarda's Splendor
+Plains
+Savannah Lions
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sigarda's Splendor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+
+[Expect]
+Bot1.Life = 21

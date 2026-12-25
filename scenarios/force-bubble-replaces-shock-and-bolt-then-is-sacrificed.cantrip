@@ -1,0 +1,56 @@
+# Force Bubble replaces the 2 damage from Shock and the 3 from Lightning Bolt dealt to Bot1 with depletion counters (CR 614.1a): five in all
+# in one turn. Four or more is a state trigger, so the enchantment is sacrificed (CR 603.8), and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Mox Pearl x4
+Force Bubble
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby x2
+Shock
+Lightning Bolt
+Mountain x13
+Mountain x3
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Force Bubble.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Force Bubble.Counters.Depletion = 2
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Count = 4
+Bot2.Life = 20

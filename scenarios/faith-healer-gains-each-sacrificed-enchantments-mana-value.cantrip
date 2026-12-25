@@ -1,0 +1,55 @@
+# Faith Healer: "Sacrifice an enchantment: You gain life equal to the sacrificed enchantment's mana value." On turn 3 it is
+# refused with no enchantment on Bot1's side. With Pacifism (mana value 2, on Bot2's Memnite) and Glorious Anthem (mana value
+# 3) in play, a Plains and the Healer itself are refused as the sacrifice; the Anthem gives 3 life (20 to 23), then Pacifism 2
+# (25).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Faith Healer
+Pacifism
+Glorious Anthem
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Faith Healer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Faith Healer.Activate(Cost: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Faith Healer.Activate
+! Bot1.Choose(Plains#1)
+! Bot1.Choose(Faith Healer)
+Bot1.Choose(Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Battlefield.Faith Healer.Activate(Sacrifice: Pacifism)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot1.Battlefield = Faith Healer; Plains; Plains

@@ -1,0 +1,56 @@
+# Karmic Justice: only a permanent that is destroyed counts (CR 701.8b). Bot2's Anguished Unmaking exiles Bot1's Mox Jet and its Boomerang returns
+# Bot1's Mox Pearl to hand; neither is a destruction, so nothing triggers. One more pass after each shows that no trigger waits for its target.
+
+[Bot1 Deck]
+Black Lotus
+Karmic Justice
+Mox Jet
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Anguished Unmaking
+Boomerang
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Karmic Justice.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Anguished Unmaking.Cast(Bot1.Battlefield.Mox Jet)
+Bot2.Pass
+Bot1.Pass
+? Exile = Mox Jet
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main2]
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Mox Pearl)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Karmic Justice
+Bot2.Battlefield = Plains; Mox Pearl; Mox Jet; Mox Sapphire; Mox Sapphire

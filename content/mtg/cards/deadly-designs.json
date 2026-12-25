@@ -1,0 +1,6 @@
+{
+  "name": "Deadly Designs",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "{2}: Put a plot counter on this enchantment. Any player may activate this ability.\nWhen there are five or more plot counters on this enchantment, sacrifice it. If you do, destroy up to two target creatures."
+}

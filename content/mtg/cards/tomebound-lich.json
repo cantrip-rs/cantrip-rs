@@ -1,0 +1,12 @@
+{
+  "name": "Tomebound Lich",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nWhenever this creature enters or deals combat damage to a player, draw a card, then discard a card.",
+  "keywords": [
+    "Deathtouch",
+    "Lifelink"
+  ]
+}

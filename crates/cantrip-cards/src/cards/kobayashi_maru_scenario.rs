@@ -12,12 +12,6 @@ fn transport(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Abandon Ship — You lose the game" (CR 104.3a).
-fn abandon_ship(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.lose_game(item.controller);
-    Ok(())
-}
-
 /// "Choose one that hasn't been chosen" (CR 700.2, 700.2b): the modes this Scenario has chosen before, whoever chose them and
 /// whatever became of those abilities, are read from the event history (`history::mode_not_chosen_before`). Hail's target is
 /// optional, so it is always a mode that can be chosen - with no legal target, no target question is asked (CR 115.1d) -
@@ -31,7 +25,7 @@ static SCENARIO: ModalDef = modes(&[
     .targets(&[HAIL_TARGET]),
     mode(|g, item| effects::draw(g, item, 2), "Sensors — Draw two cards."),
     mode(transport, "Transport — Create two 1/1 red Officer creature tokens."),
-    mode(abandon_ship, "Abandon Ship — You lose the game."),
+    mode(effects::you_lose_the_game, "Abandon Ship — You lose the game."),
 ])
 .allowed(history::mode_not_chosen_before);
 

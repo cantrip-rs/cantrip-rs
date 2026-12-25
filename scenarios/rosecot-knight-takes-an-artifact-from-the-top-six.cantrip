@@ -1,0 +1,49 @@
+# Rosecot Knight: of the top six, Mox Ruby is the one artifact, and Bot1 takes it. The other five go to the bottom, so the library
+# goes from eleven cards to ten, and the Knight gets no counter (it is 3/4, its printed size).
+
+[Bot1 Deck]
+Rosecot Knight
+Black Lotus
+Mox Sapphire
+Mox Jet
+Plains
+Island
+Island
+Grizzly Bears
+Mox Ruby
+Hill Giant
+Serra Angel
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Rosecot Knight.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Mox Ruby | Grizzly Bears; Hill Giant; Serra Angel; Forest; Island)
+
+[Expect]
+Bot1.Battlefield.Rosecot Knight.Power = 3
+Bot1.Battlefield.Rosecot Knight.Toughness = 4
+Bot1.Hand.Count = 4
+Bot1.Revealed = Mox Ruby
+Bot1.Library.Count = 10
+Bot1.Library.Top = Island

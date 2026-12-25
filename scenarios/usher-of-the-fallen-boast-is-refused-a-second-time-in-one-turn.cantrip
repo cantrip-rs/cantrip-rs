@@ -1,0 +1,48 @@
+# Usher of the Fallen's boast is once each turn: after the attack Mox Pearl and Plains pay for one token, and the second boast
+# with the other Pearl and Plains is refused (the mana is enough). One Human Warrior token exists and Bot2 takes Usher's 2 (18).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Usher of the Fallen
+Usher of the Fallen
+Usher of the Fallen
+Plains
+Plains
+Usher of the Fallen
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Usher of the Fallen.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Usher of the Fallen#1 > Bot2)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Usher of the Fallen#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Battlefield.Usher of the Fallen#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Warrior Token.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Human Warrior Token.Power = 1

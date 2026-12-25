@@ -1,0 +1,33 @@
+# Thunderscape Master: "{B}{B}, {T}: Target player loses 2 life and you gain 2 life." The drain taps the Master as its cost. Turn 1 Bot1 casts
+# the Master with Black Lotus (red) and a Mountain. On turn 3 Bot1 pays {B}{B} with Mox Jet and a Swamp and drains Bot2: Bot2 drops to 18 and Bot1
+# gains 2 (22). The Master is tapped afterwards, which the drain's {T} requires.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mox Jet
+Thunderscape Master
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thunderscape Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Thunderscape Master.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
+? Bot1.Battlefield.Thunderscape Master.Tapped = true

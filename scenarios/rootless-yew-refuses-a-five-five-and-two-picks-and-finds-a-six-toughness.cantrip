@@ -1,0 +1,53 @@
+# Rootless Yew: "power or toughness 6 or greater". Baneslayer Angel is 5/5, so neither stat qualifies and it is refused; Bot1 may
+# not take two cards (up to one); Drownyard Amalgam (power 3, toughness 6) qualifies on toughness alone and is found.
+
+[Bot1 Deck]
+Rootless Yew
+Black Lotus
+Murder
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+Baneslayer Angel
+Drownyard Amalgam
+Craw Wurm
+Forest x4
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rootless Yew.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Rootless Yew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Baneslayer Angel)
+! Bot1.Search(Craw Wurm; Drownyard Amalgam)
+Bot1.Search(Drownyard Amalgam)
+
+[Expect]
+Bot1.Hand = Drownyard Amalgam
+Bot1.Library.Count = 6
+Bot1.Revealed = Drownyard Amalgam
+Bot1.Shuffles = 1

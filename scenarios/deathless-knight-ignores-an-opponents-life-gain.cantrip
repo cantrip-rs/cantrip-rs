@@ -1,0 +1,39 @@
+# Bot2 gains 2 life from Radiant Fountain on turn 2 and nothing triggers. Bot1 then gains 2 from Zuran Orb on the same turn: Bot1's first
+# gain of the turn, whatever Bot2 gained, so the Knight returns to hand.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Zuran Orb
+Island x20
+Deathless Knight
+
+[Bot2 Deck]
+Radiant Fountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Deathless Knight)
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Radiant Fountain.Play
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 22
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Island; Entomb
+Bot1.Hand.Count = 4

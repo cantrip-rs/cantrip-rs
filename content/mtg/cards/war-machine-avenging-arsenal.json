@@ -1,0 +1,11 @@
+{
+  "name": "War Machine, Avenging Arsenal",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Artifact Creature — Human Hero",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever War Machine attacks, attacking modified creatures you control gain double strike until end of turn. (Equipment, Auras you control, and counters are modifications.)",
+  "keywords": [
+    "Flying"
+  ]
+}

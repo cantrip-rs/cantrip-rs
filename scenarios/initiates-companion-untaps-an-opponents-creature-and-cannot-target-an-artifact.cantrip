@@ -1,0 +1,38 @@
+# Initiate's Companion (CR 603.3d, 115.1): "untap target creature or land", whoever controls it, and nothing else. Bot2's Ornithopter attacks
+# on turn 4. On turn 5 the Companion deals 3 to Bot2, its trigger can't target Mox Jet, an artifact that is neither, and untaps Bot2's
+# Ornithopter; the Companion stays tapped.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Initiate's Companion
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Initiate's Companion.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Attack(Initiate's Companion > Bot2)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Initiate's Companion.Tapped = true

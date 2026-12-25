@@ -1,0 +1,52 @@
+# Bazaar Krovod: "another target attacking creature" refuses the Krovod itself and Bot1's Memnite, which doesn't attack; two attacking
+# Ornithopters are legal (CR 115.1). The one chosen untaps and is 0/4 until end of turn (CR 611.2a); the other stays tapped at 0/2.
+
+[Bot1 Deck]
+Bazaar Krovod
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Ornithopter
+Ornithopter
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bazaar Krovod.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bazaar Krovod > Bot2; Ornithopter#1 > Bot2; Ornithopter#2 > Bot2)
+! Bot1.Target(Bazaar Krovod)
+! Bot1.Target(Memnite)
+Bot1.Target(Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#1.Tapped = false
+? Bot1.Battlefield.Ornithopter#1.Toughness = 4
+? Bot1.Battlefield.Ornithopter#2.Tapped = true
+? Bot1.Battlefield.Ornithopter#2.Toughness = 2
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter#1.Toughness = 2
+
+[Expect]
+Turn = 6
+Bot2.Life = 18

@@ -1,0 +1,47 @@
+# Dungeon of the Mad Mage: Yawning Portal (1 life), Dungeon Level (scry 1), Goblin Bazaar (a Treasure), Lost Level (scry
+# 2) and Runestone Caverns: the top two cards are exiled, and Bot1 plays the Mountain and casts the Memnite, for its
+# cost, from exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Radiant Solar x5
+Island
+Mountain
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Dungeon of the Mad Mage)
+? Bot1.Life = 23
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Arrange( | Island)
+? Bot1.Life = 26
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Goblin Bazaar)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Arrange(Mountain; Memnite | )
+Bot1.Battlefield.Treasure Token.Activate(Color: White)
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Modes(Runestone Caverns)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Mountain
+Bot1.Exile.Mountain.Play
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mountain; Memnite
+Exile.Count = 0
+Bot1.Dungeon = Dungeon of the Mad Mage: Runestone Caverns
+Bot1.Life = 36

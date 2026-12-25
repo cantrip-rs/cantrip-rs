@@ -1,0 +1,61 @@
+# Leafdrake Roost on Bot2's Forest (turn 9). The granted ability belongs to the Forest, so its controller, Bot2, makes the Drake on
+# its turn 10, tapping its Forest and paying {G}{U} from its Island and second Forest. Bot1, who cast the Aura, makes nothing.
+
+[Bot1 Deck]
+Forest
+Island
+Island
+Island
+Forest
+Leafdrake Roost
+Island x30
+
+[Bot2 Deck]
+Forest
+Island
+Island
+Island
+Forest
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Leafdrake Roost.Cast(Target: Bot2.Battlefield.Forest)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Forest.AttachedTo = (absent)
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate(Ability: Create a 2/2 green and blue Drake)
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Drake Token.Power = 2
+? Bot2.Battlefield.Drake Token.Keywords = Flying

@@ -1,0 +1,33 @@
+# Sacred Prey costs {G}: an Island's blue mana is refused, and the Forest's exact green pays for it with nothing left floating (CR 202.2, 601.2h).
+
+[Bot1 Deck]
+Island
+Forest
+Sacred Prey
+Forest x17
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Sacred Prey.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sacred Prey.Cast
+? Bot1.Mana =
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Sacred Prey.Power = 1
+Bot1.Battlefield.Sacred Prey.Types = Creature

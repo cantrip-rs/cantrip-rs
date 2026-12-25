@@ -1,0 +1,50 @@
+# Chamber of Manipulation on Bot1's Island (turn 7, four Islands for {2}{U}{U}). On turn 9 Bot1 taps the enchanted Island, discards a Plains
+# (the discard is part of the cost, CR 602.2b), and gains control of Bot2's Memnite until end of turn (CR 701.12, 613.1b).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Chamber of Manipulation
+Plains
+Plains
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Chamber of Manipulation.Cast(Bot1.Battlefield.Island#1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chamber of Manipulation.AttachedTo = Island
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate(Ability: Gain control; Target: Bot2.Battlefield.Memnite)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1

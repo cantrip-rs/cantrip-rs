@@ -1,0 +1,61 @@
+# Narset, Enlightened Exile (3/4, {1}{U}{R}{W}) is cast on turn 3. Her attack trigger targets a noncreature nonland card with mana
+# value less than her power (3): Bot1's Lightning Bolt (mana value 1), cast on turn 1, is in the graveyard. The Bolt is exiled and
+# copied, and Bot1 casts the copy free at Bot2 (3 damage). Bot2 is at 17 after the first Bolt. Casting the copy is a noncreature spell
+# cast, so Narset's prowess (granted to Bot1's creatures) gives her +1/+1 and she deals 4 unblocked: 17 - 3 (copy) - 4 (Narset) = 10.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Lightning Bolt
+Narset, Enlightened Exile
+Island
+Swamp
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Narset, Enlightened Exile.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Narset, Enlightened Exile > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Exile = Lightning Bolt
+Bot1.Graveyard =

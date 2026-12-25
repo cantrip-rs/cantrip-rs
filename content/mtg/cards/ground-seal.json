@@ -1,0 +1,6 @@
+{
+  "name": "Ground Seal",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, draw a card.\nCards in graveyards can't be the targets of spells or abilities."
+}

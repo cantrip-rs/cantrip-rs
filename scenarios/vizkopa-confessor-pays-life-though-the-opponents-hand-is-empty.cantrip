@@ -1,0 +1,67 @@
+# Vizkopa Confessor: "pay any amount of life" does not look at the hand. Bot2 has emptied its hand on turn 2 (seven Mox
+# Emeralds and the Island drawn). Turn 3 Bot1 pays 8 life (20 to 12): there is no card to reveal and none to choose, no question
+# is asked, and nothing is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Vizkopa Confessor
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald x7
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+? Bot2.Hand.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vizkopa Confessor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(8)
+? Stack.Count = 0
+? Bot1.Life = 12
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Life = 12
+Bot2.Life = 20
+Exile = 
+Stack.Count = 0

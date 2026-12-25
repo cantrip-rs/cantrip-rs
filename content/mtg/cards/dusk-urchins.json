@@ -1,0 +1,8 @@
+{
+  "name": "Dusk Urchins",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Ouphe",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks or blocks, put a -1/-1 counter on it.\nWhen this creature dies, draw a card for each -1/-1 counter on it."
+}

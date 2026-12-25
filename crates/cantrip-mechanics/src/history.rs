@@ -60,6 +60,14 @@ pub fn you_cast_it_from_your_hand(q: &dyn Query, id: ObjectId, player: PlayerId)
     cast_of(q, id).is_some_and(|cast| cast.player == player && from_your_hand(q, &cast, player))
 }
 
+/// "When this creature enters, if you cast it from your hand, ..." (CR 603.4, 601.2a, 109.5) as a triggered ability's `condition`, asked as
+/// it triggers and again as it resolves: `you_cast_it_from_your_hand` of the ability's source and controller. One put onto the
+/// battlefield without being cast or cast from the command zone does nothing; a Clone cast from your hand as a copy of it was cast so,
+/// and its copy of the ability does it (Wakening Sun's Avatar's rulings). Wakening Sun's Avatar and Radiant Performer print it.
+pub fn if_you_cast_it_from_your_hand(q: &dyn Query, asker: &Asker) -> bool {
+    you_cast_it_from_your_hand(q, asker.source, asker.controller)
+}
+
 /// "If you've cast two or more spells this turn" (CR 601.2i): whether `player` has cast at least two spells this turn, whichever
 /// zone they were cast from and however they ended up (a countered spell, or one still on the stack, was cast; a copy is not, CR
 /// 707.10). A permanent spell that has since entered counts, so a creature that was itself the second spell cast sees that. Loan
@@ -67,6 +75,19 @@ pub fn you_cast_it_from_your_hand(q: &dyn Query, id: ObjectId, player: PlayerId)
 /// Master as it enters and Illvoi Infiltrator of a block.
 pub fn cast_two_or_more_spells_this_turn(history: History<'_>, player: PlayerId) -> bool {
     history.casts_by(player).nth(1).is_some()
+}
+
+/// "You've cast a noncreature spell this turn" (CR 601.2i): whether `player` has cast one this turn, by the types it was cast with,
+/// however it ended up (a countered spell, or one still on the stack, was cast; a copy is not, CR 707.10). Traxos, Academy Guardian
+/// asks it of a cost, Starfleet Spanner Jockey of an attack and Sword Coast Serpent of a static ability.
+pub fn cast_a_noncreature_spell_this_turn(history: History<'_>, player: PlayerId) -> bool {
+    history.casts_by(player).any(|cast| !cast.is(CardType::Creature))
+}
+
+/// "If you've cast a noncreature spell this turn" and "Activate only if you've cast a noncreature spell this turn" as an ability's
+/// condition (`cast_a_noncreature_spell_this_turn`). Franklin Richards, Ascendant and Seeker of Insight print them.
+pub fn you_cast_a_noncreature_spell_this_turn(q: &dyn Query, asker: &Asker) -> bool {
+    cast_a_noncreature_spell_this_turn(q.history(), asker.controller)
 }
 
 /// "[It] attacked during your last turn" (CR 508.1, 500.1): `object` was declared as an attacker during `player`'s last turn
@@ -103,11 +124,19 @@ pub fn attacked_you_during_their_last_turn(q: &dyn Query, player: PlayerId, you:
     last_turn_of(q, player).iter().any(|r| matches!(r.event, Event::Attacks { defender: Target::Player(p), .. } if p == you))
 }
 
-/// The `Cast` record of the spell `id`, or of the spell the permanent `id` became (CR 400.7, 608.3): the latest one. A copy of a
-/// spell was not cast (CR 707.10) and has none, and a permanent put onto the battlefield was never a spell.
+/// Whether `id` is the spell `spell`, or the permanent that spell became as it resolved (CR 608.3). The card a countered
+/// spell became where it went is another object (CR 400.7), which was not cast: asked as that card is put onto the battlefield, the
+/// spell is not its.
+fn is_spell_or_its_permanent(q: &dyn Query, spell: ObjectId, id: ObjectId) -> bool {
+    const CARD_ZONES: [ZoneKind; 5] = [ZoneKind::Graveyard, ZoneKind::Exile, ZoneKind::Hand, ZoneKind::Library, ZoneKind::Command];
+    spell == id || q.obj(spell).became == Some(id) && !CARD_ZONES.iter().any(|&zone| q.obj(id).zone.is(zone))
+}
+
+/// The `Cast` record of the spell `id`, or of the spell the permanent `id` became (`is_spell_or_its_permanent`): the latest one. A
+/// copy of a spell was not cast (CR 707.10) and has none, and a permanent put onto the battlefield was never a spell.
 pub fn cast_of(q: &dyn Query, id: ObjectId) -> Option<Cast> {
     q.history().all().iter().rev().find_map(|r| match &r.event {
-        Event::Cast(c) if c.spell == id || q.obj(c.spell).became == Some(id) => Some(*c),
+        Event::Cast(c) if is_spell_or_its_permanent(q, c.spell, id) => Some(*c),
         _ => None,
     })
 }
@@ -123,7 +152,7 @@ pub fn cast_of(q: &dyn Query, id: ObjectId) -> Option<Cast> {
 pub fn cast_paid_for<'a>(q: &'a dyn Query, id: ObjectId) -> Option<(Cast, &'a Record)> {
     let mut spell = id;
     loop {
-        let is_it = |s: ObjectId| s == spell || q.obj(s).became == Some(spell);
+        let is_it = |s: ObjectId| is_spell_or_its_permanent(q, s, spell);
         let found = q.history().all().iter().rev().find_map(|r| match &r.event {
             Event::Cast(c) if is_it(c.spell) => Some(Ok((*c, r))),
             Event::Copied { copy, original, .. } if is_it(*copy) => Some(Err(*original)),
@@ -177,6 +206,13 @@ pub fn dealt_damage_this_turn(history: History<'_>, source: ObjectId) -> bool {
 /// left and came back has been dealt none (CR 400.7). Faller's Faithful and Sold Out print it.
 pub fn was_dealt_damage_this_turn(history: History<'_>, object: ObjectId) -> bool {
     history.damage_dealt().any(|d| d.target == Target::Object(object) && d.amount > 0)
+}
+
+/// "[The] damage dealt to it this turn" (CR 120.2): how much damage in all `object` was dealt this turn, combat or not and whoever
+/// dealt it, as each event dealt it after prevention and replacement. The object is the one that was dealt it (CR 400.7).
+/// Tangled Colony makes that many tokens and Burning-Eye Zubera asks it against 4.
+pub fn damage_dealt_to_this_turn(history: History<'_>, object: ObjectId) -> u32 {
+    history.damage_dealt().filter(|d| d.target == Target::Object(object)).map(|d| d.amount).sum()
 }
 
 /// "[It] was dealt damage by `source` this turn" (CR 120.2): `source` dealt `object` damage this turn, combat or not. Damage that
@@ -248,6 +284,14 @@ pub fn cast_from_graveyard_as_it_entered<'a>(history: History<'a>, permanent: Ob
         .and_then(|spell| cast_from_graveyard(history, spell))
 }
 
+/// Whether `player` played `card`, the object it was before (CR 400.7): the object it became is a spell that player cast, or,
+/// with `EventMask::LAND_PLAYED` in `how`, a land they played (CR 701.18b). A card that left its zone any other way was not
+/// played, whatever became of it. Grinning Totem's "if you haven't played it" and Planeswalker's Mischief's "if you haven't cast
+/// it" ask it of the card they exiled.
+pub fn played_card(q: &dyn Query, card: ObjectId, player: PlayerId, how: EventMask) -> bool {
+    q.obj(card).became.is_some_and(|new| q.history().any(EventQuery::kind(how).player(player).object(new)))
+}
+
 /// The zone a land was played from (CR 305.1, 400.7), `land` the object `Event::LandPlayed` names: what the play moved it out of,
 /// whatever zone it reached (a replacement may have sent it elsewhere than the battlefield, CR 614.1) and wherever it has gone
 /// since. None for a land that wasn't played. Whose hand or graveyard it was is the zone's player (CR 400.3). Ghost-Spider ("from
@@ -275,6 +319,12 @@ pub fn opponent_dealt_noncombat_damage_this_turn(history: History<'_>, state: &G
         matches!(r.event, Event::Damage { target: Target::Player(p), amount, kind, .. }
             if !kind.is_combat() && amount > 0 && state.opponents_ever(player).any(|opponent| opponent == p))
     })
+}
+
+/// The damage `player` was dealt this turn (CR 120.2), by all sources together, combat damage and other; damage that was prevented
+/// was not dealt (CR 615.1). Knollspine Dragon draws that many cards and Spinerock Knoll asks for seven or more.
+pub fn damage_dealt_to_player_this_turn(history: History<'_>, player: PlayerId) -> u32 {
+    history.damage_dealt().filter(|d| d.target == Target::Player(player)).map(|d| d.amount).sum()
 }
 
 /// Whether a draw `player` is about to make (or is making, from a trigger on it) is the first card they draw in their
@@ -579,6 +629,22 @@ pub fn creatures_blocked_by_this_turn(q: &dyn Query, blocker: ObjectId) -> Vec<O
     blocked
 }
 
+/// "Creatures that blocked [`attacker`] this turn" (CR 509.1g): each creature this turn's blocks made block it, once however often,
+/// that is still the object it was (CR 400.7) and still a creature on the battlefield. Asked of the history, so a blocker that has
+/// since been removed from combat still counts. Joven's Ferrets and Venomous Breath print it.
+pub fn creatures_that_blocked_this_turn(q: &dyn Query, attacker: ObjectId) -> Vec<ObjectId> {
+    let mut blockers: Vec<ObjectId> = Vec::new();
+    for record in q.history().select(EventQuery::kind(EventMask::BLOCKS).object(attacker).this_turn()) {
+        if let Event::Blocks { blocker, attacker: a, .. } = record.event {
+            if a == attacker && !blockers.contains(&blocker) {
+                blockers.push(blocker);
+            }
+        }
+    }
+    blockers.retain(|&id| q.state().battlefield().contains(&id) && q.chars(id).is(CardType::Creature));
+    blockers
+}
+
 /// Whether `permanent` entered the battlefield this turn (CR 400.7: it is the object that move made). Asked of a history
 /// so that a static ability's condition reads it too (`LayerQuery::history`): Shardmage's Rescue's "as long as this Aura
 /// entered this turn", The Wandering Emperor's, power-up's cost.
@@ -651,6 +717,13 @@ pub fn creatures_died_this_turn_that(q: &dyn Query, under: Option<PlayerId>, mat
 /// trigger event happens and again as the ability resolves. Osai Vultures, Scorpion, Seething Striker and Slumbering Cerberus print it.
 pub fn a_creature_died_this_turn(q: &dyn Query, _: &Asker) -> bool {
     creatures_died_this_turn(q, None) > 0
+}
+
+/// "If a creature died under your control this turn" as a condition (CR 603.4, 700.4): one the ability's controller controlled as it
+/// died, whoever owned it, a token or the ability's own source included; asked of the history as the trigger event happens and again
+/// as the ability resolves. Barrensteppe Siege, Essenceknit Scholar, Faramir, Field Commander and Sméagol, Helpful Guide print it.
+pub fn a_creature_died_under_your_control_this_turn(q: &dyn Query, asker: &Asker) -> bool {
+    creatures_died_this_turn(q, Some(asker.controller)) > 0
 }
 
 /// "If N or more creatures died this turn" (CR 603.4, 700.4) as a condition: any creature's, a token's included, asked of the history as the
@@ -852,6 +925,14 @@ pub fn completed_a_dungeon(q: &dyn Query, player: PlayerId) -> bool {
     q.history().any(EventQuery::kind(EventMask::DUNGEON_COMPLETED).player(player))
 }
 
+/// "If you've completed [that dungeon]" (CR 309.7), the dungeon by its name: whether `player` has completed it this game, another
+/// one not counting. Acererak the Archlich asks it of Tomb of Annihilation.
+pub fn completed_the_dungeon(q: &dyn Query, player: PlayerId, name: &str) -> bool {
+    q.history()
+        .select(EventQuery::kind(EventMask::DUNGEON_COMPLETED).player(player))
+        .any(|r| matches!(r.event, Event::DungeonCompleted { dungeon, .. } if q.card(dungeon).name == name))
+}
+
 /// The first noncreature spell a player casts this turn (CR 603.2), including spells cast before
 /// a permanent entered. Plan for All Outcomes and The Queen of Dale ask this same history question.
 pub fn first_noncreature_spell_this_turn(q: &dyn Query, spell: ObjectId, player: PlayerId) -> bool {
@@ -991,6 +1072,18 @@ pub fn this_combat(q: &dyn Query) -> &[Record] {
 /// Midnight's Light's "if Tolsimir attacked this combat" ask it.
 pub fn attacked_this_combat(q: &dyn Query, object: ObjectId) -> bool {
     this_combat(q).iter().any(|r| matches!(r.event, Event::Attacks { attacker, .. } if attacker == object))
+}
+
+/// "If this creature attacked or blocked this combat" (CR 603.4) as an intervening "if" (`AbilityDef::condition`): it was declared
+/// as an attacker or as a blocker in this combat phase (`this_combat`), whether or not it is still in combat; a creature put
+/// onto the battlefield attacking or blocking was never declared (CR 508.4, 509.4). Clockwork Avian, Clockwork Beast and
+/// Kjeldoran Home Guard print it.
+pub fn attacked_or_blocked_this_combat(q: &dyn Query, me: &Asker) -> bool {
+    this_combat(q).iter().any(|r| match r.event {
+        Event::Attacks { attacker, .. } => attacker == me.source,
+        Event::Blocks { blocker, declared: true, .. } => blocker == me.source,
+        _ => false,
+    })
 }
 
 /// "If it's the first combat phase of the turn" (CR 603.4, 500.8) as an intervening "if" (`AbilityDef::condition`): the turn's

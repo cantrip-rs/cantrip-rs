@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 /// the hands together (CR 701.9a).
 fn enters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
-    discard_two_unless_discarding(g, &opponents, item.object, |chars| !chars.is(CardType::Land))?;
+    discard_two_unless_discarding(g, item, &opponents, |chars| !chars.is(CardType::Land))?;
     Ok(())
 }
 

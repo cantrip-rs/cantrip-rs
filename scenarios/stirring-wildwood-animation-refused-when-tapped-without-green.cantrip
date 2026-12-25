@@ -1,0 +1,42 @@
+# Stirring Wildwood's {1}{G}{W} animation is refused on turn 13 once the Wildwood is tapped from attacking and Bot1 has only Plains
+# left untapped: there is no green source, so the {G} pip is short. A {1}{W}{W} cost (a white-for-green swap) would be payable with
+# those three Plains, so the refusal shows the green pip is really needed.
+
+[Bot1 Deck]
+Stirring Wildwood
+Forest
+Plains x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Stirring Wildwood.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Stirring Wildwood.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.DeclareAttackers]
+Bot1.Attack(Stirring Wildwood > Bot2)
+[T13 Bot1.Main2]
+! Bot1.Battlefield.Stirring Wildwood.Activate(Ability: #2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 13
+Bot2.Life = 17

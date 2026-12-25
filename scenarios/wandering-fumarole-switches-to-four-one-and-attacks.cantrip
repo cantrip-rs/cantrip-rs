@@ -1,0 +1,64 @@
+# Wandering Fumarole enters tapped on turn 1. On turn 9 Island, Mountain, Island and Mountain pay {2}{U}{R} and it is a 1/4
+# blue-and-red Elemental. Its {0} ability switches power and toughness: it becomes 4/1 and attacks, so Bot2 takes 4 (20 to 16).
+# On turn 11 it is only a land; animated again it is a 1/4, for the switch ended with turn 9 too.
+
+[Bot1 Deck]
+Wandering Fumarole
+Island
+Mountain
+Island
+Mountain
+Island
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Wandering Fumarole.Play
+? Bot1.Battlefield.Wandering Fumarole.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Wandering Fumarole.Activate(Ability: {2}{U}{R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Wandering Fumarole.Types = Land; Creature
+? Bot1.Battlefield.Wandering Fumarole.Subtypes = Elemental
+? Bot1.Battlefield.Wandering Fumarole.Colors = Blue; Red
+? Bot1.Battlefield.Wandering Fumarole.Power = 1
+? Bot1.Battlefield.Wandering Fumarole.Toughness = 4
+Bot1.Battlefield.Wandering Fumarole.Activate(Ability: {0})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wandering Fumarole.Power = 4
+? Bot1.Battlefield.Wandering Fumarole.Toughness = 1
+Bot1.Attack(Wandering Fumarole > Bot2)
+[T9 Bot1.Main2]
+? Bot2.Life = 16
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Wandering Fumarole.Types = Land
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Wandering Fumarole.Activate(Ability: {2}{U}{R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wandering Fumarole.Power = 1
+? Bot1.Battlefield.Wandering Fumarole.Toughness = 4
+
+[Expect]
+Turn = 11
+Bot2.Life = 16

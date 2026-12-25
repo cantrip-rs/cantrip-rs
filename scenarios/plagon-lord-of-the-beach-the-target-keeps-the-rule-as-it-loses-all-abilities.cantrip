@@ -1,0 +1,42 @@
+# "Target creature you control assigns combat damage equal to its toughness rather than its power this turn" gives the creature no
+# ability (CR 510.1a, 611.2a), so when Dress Down afterwards takes every creature's abilities, Phyrexian Walker (0/3) still deals 3.
+
+[Bot1 Deck]
+Plagon, Lord of the Beach
+Phyrexian Walker
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Island
+Dress Down
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Plagon, Lord of the Beach.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plagon, Lord of the Beach.Activate(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

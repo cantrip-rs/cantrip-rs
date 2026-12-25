@@ -1,0 +1,34 @@
+# Zuko, Seeking Honor: "Whenever you cast a noncreature spell, Zuko gains first strike until end of turn" (CR 603.2, 611.2a).
+# Zuko is cast with Black Lotus on turn 1. Mox Jet costs nothing and is a noncreature spell, so the trigger goes on the stack above
+# it and gives Zuko first strike. Turn 3 shows it has gone (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Zuko, Seeking Honor
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zuko, Seeking Honor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Zuko, Seeking Honor.Keywords = FirstStrike
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Zuko, Seeking Honor.Keywords = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Zuko, Seeking Honor.Keywords = (absent)

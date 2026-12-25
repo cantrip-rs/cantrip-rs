@@ -1,0 +1,42 @@
+# Goblin Fireleaper with no pump is 1/1 when Bot2's Lightning Bolt kills it, and its death trigger deals 1 damage to Bot2's 0/2 Ornithopter, which survives with 1 damage (CR 603.10a, 608.2h).
+[Bot1 Deck]
+Goblin Fireleaper
+Mox Ruby x2
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Goblin Fireleaper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Fireleaper)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Goblin Fireleaper
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Graveyard = Goblin Fireleaper

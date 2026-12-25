@@ -1,0 +1,46 @@
+# Unsettled Mariner has changeling (CR 702.73a), so it is an Elf. Imperious Perfect gives each other Elf you control +1/+1 (CR 613.1f). Bot1 casts the
+# Mariner on turn 1 with Mox Pearl and Mox Sapphire, then the Perfect on turn 3 with Forest, Forest and Mox Jet; the Mariner is a 3/3 (base 2/2).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Unsettled Mariner
+Imperious Perfect
+Forest x16
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsettled Mariner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Imperious Perfect.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Unsettled Mariner.Power = 3
+Bot1.Battlefield.Unsettled Mariner.Toughness = 3
+Bot1.Battlefield.Imperious Perfect.Power = 2

@@ -1,0 +1,82 @@
+# Mizzix of the Izmagnus: "Instant and sorcery spells you cast cost {1} less to cast for each experience counter you have." (CR 601.2f,
+# 118.7a). Two players. Bot1 casts Mizzix on turn 7 and a Lightning Bolt on turn 9, which gives it one experience counter. On turn 11 Bot1
+# casts two more Lightning Bolts (mana value 1, not above its 1 experience, so no counter), leaving two Islands untapped. Divination costs
+# {2}{U}, which is three mana; with one experience counter it costs {1}{U}, two mana, so it is cast from those two Islands.
+
+[Bot1 Deck]
+Mizzix of the Izmagnus
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Mountain
+Mountain
+Lightning Bolt
+Divination
+Island x20
+[Bot2 Deck]
+Island x26
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mizzix of the Izmagnus.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Experience = 1
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Experience = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Divination.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Divination; Lightning Bolt; Lightning Bolt; Lightning Bolt
+
+[Expect]
+Turn = 11
+Bot1.Life = 20
+Bot2.Life = 11

@@ -1,0 +1,47 @@
+# Orochi Ranger (CR 510.2, 603.2, 701.26a): the blocking Grizzly Bears takes Orochi Ranger's combat damage and dies, so when the trigger
+# resolves ("tap that creature and it doesn't untap") its target is gone and nothing is tapped: the Bears is in the graveyard. The 2 damage
+# back from the Bears kills Orochi Ranger (toughness 1), so it is in Bot1's graveyard too.
+
+[Bot1 Deck]
+Forest x3
+Orochi Ranger
+Island x20
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Orochi Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Orochi Ranger > Bot2)
+Bot2.Block(Grizzly Bears > Orochi Ranger)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Graveyard = Grizzly Bears
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Orochi Ranger

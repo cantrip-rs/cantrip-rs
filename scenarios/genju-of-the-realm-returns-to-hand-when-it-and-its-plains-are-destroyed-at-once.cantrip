@@ -1,0 +1,53 @@
+# Genju of the Realm and the Plains it made a creature are destroyed by one Nevinyrral's Disk, at the same time. The trigger looks back in time
+# (CR 603.10a), so the Aura still sees its land put into a graveyard, and it is returned from the graveyard it went to with the land.
+
+[Bot1 Deck]
+Plains
+Genju of the Realm
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Nevinyrral's Disk
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Genju of the Realm.Cast(Bot1.Battlefield.Plains)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Nevinyrral's Disk.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Genju of the Realm.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Power = 8
+Bot1.Pass
+Bot2.Battlefield.Nevinyrral's Disk.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Count = 0
+? Bot1.Graveyard = Mox Emerald; Mox Ruby; Mox Jet; Mox Sapphire; Plains
+? Bot1.Hand.Genju of the Realm.Colors = Black; Blue; Green; Red; White

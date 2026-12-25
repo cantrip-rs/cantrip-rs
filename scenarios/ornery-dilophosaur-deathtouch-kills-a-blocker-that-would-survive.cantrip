@@ -1,0 +1,48 @@
+# Ornery Dilophosaur (2/2 deathtouch) attacks as 4/4 with Eel-Hounds (power 4) on board. Bot2's Sustainer of the Realm blocks: as a blocker it is
+# 2/5, so 4 damage would not kill it without deathtouch. Deathtouch kills it. The Sustainer's 2 damage does not kill the 4/4 Dilophosaur.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Ornery Dilophosaur
+Eel-Hounds
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Plains
+Sustainer of the Realm
+Plains x21
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ornery Dilophosaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Sustainer of the Realm.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Eel-Hounds.Cast
+Bot1.Attack(Ornery Dilophosaur > Bot2)
+Bot2.Block(Sustainer of the Realm > Ornery Dilophosaur)
+[T3 Bot1.Main2]
+? Bot2.Graveyard.Count = 2
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Ornery Dilophosaur.Power = 4
+Bot1.Battlefield.Ornery Dilophosaur.Toughness = 4

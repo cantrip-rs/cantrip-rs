@@ -1,0 +1,8 @@
+{
+  "name": "Traveling Minister",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Target creature gets +1/+0 until end of turn. You gain 1 life. Activate only as a sorcery."
+}

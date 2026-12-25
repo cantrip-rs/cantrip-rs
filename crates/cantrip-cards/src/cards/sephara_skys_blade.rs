@@ -9,13 +9,6 @@ fn untapped_flier_you_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> boo
     untapped_creature_you_control(q, asker, id) && q.chars(id).keywords.has(Keyword::Flying)
 }
 
-/// "Other creatures you control with flying" (CR 613.1f, layer 6): flying as the entries applied so far leave the creature,
-/// so a creature given flying in layer 6 is given indestructible after it (CR 613.8a dependency) and one that loses flying
-/// is not; Sephara's own flying never makes itself indestructible.
-fn other_fliers_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    statics::other_creatures_you_control(q, source, affected, so_far) && so_far.keywords.has(Keyword::Flying)
-}
-
 /// Flying and lifelink are core keywords read from its characteristics.
 pub static CARD: CardDef = CardDef {
     // "You may pay {W} and tap four untapped creatures you control with flying rather than pay this spell's mana cost" (CR
@@ -27,7 +20,7 @@ pub static CARD: CardDef = CardDef {
     )],
     statics: &[static_ability(
         Layer::Ability,
-        other_fliers_you_control,
+        statics::other_creatures_you_control_with_flying,
         statics::have_indestructible,
         "Other creatures you control with flying have indestructible.",
     )],

@@ -1,0 +1,50 @@
+# Artificial Evolution changes "Citizen" to "Elf" in Civil Servant's text (CR 612.1): its trigger now asks for an untapped Elf, so Bot1 taps
+# Llanowar Elves, and Delighted Halfling, a Citizen, is refused.
+
+[Bot1 Deck]
+Civil Servant
+Mox Emerald
+Mox Pearl
+Forest
+Delighted Halfling
+Llanowar Elves
+Artificial Evolution
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Civil Servant.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Delighted Halfling.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Civil Servant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Citizen)
+Bot1.Modes(Elf)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Civil Servant > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Delighted Halfling)
+Bot1.Choose(Llanowar Elves)
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+? Bot1.Battlefield.Delighted Halfling.Tapped = false
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 23
+Bot2.Life = 17

@@ -1,0 +1,42 @@
+# Necrodominance on Bot1's battlefield: Lightning Bolt cast by Bot1 would go to Bot1's graveyard on resolving, so it is exiled
+# instead (CR 614.1a). Black Lotus, sacrificed before Necrodominance was out, is the card that stays in Bot1's graveyard; Bot2 takes three.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Necrodominance
+Mountain
+Lightning Bolt
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necrodominance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+
+[Expect]
+Bot2.Life = 17
+Exile = Lightning Bolt
+Bot1.Graveyard = Black Lotus

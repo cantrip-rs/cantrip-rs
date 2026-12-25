@@ -799,6 +799,7 @@ pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subt
         mana_value: cx.mana_value(spell),
         x: cx.mana_cost(spell).x > 0,
         from: cx.s().obj(spell).cast_from.unwrap_or(ZoneKind::Stack),
+        own_card: cx.s().obj(spell).owner == payer,
         commander: cx.s().obj(spell).commander && cx.s().obj(spell).owner == payer,
         card: cast_card(cx, payer, spell),
         face_down: cx.s().obj(spell).face_down,
@@ -1682,9 +1683,7 @@ pub(crate) fn symbols_paid_with_life(cost: &ManaCost, rules: &static_rules::Symb
         let n = cost.twobrid[c];
         return (0..=n).rev().any(|k| {
             let mut next = *cost;
-            next.twobrid[c] = 0;
-            next.symbols[Color::ALL[c].mana() as usize] += k;
-            next.add_generic(2 * (n - k));
+            next.announce_twobrids(c, k, n - k);
             symbols_paid_with_life(&next, rules, budget, f)
         });
     }
@@ -1732,13 +1731,12 @@ pub(crate) fn pool_announcements_pay(owed: &ManaCost, life_room: i32, any: AnyMa
         // `other` of them paid the other way: with 2 life, or with {2}.
         (0..=n).any(|other| {
             let mut next = rest;
-            next.symbols[mana] += n - other;
             let room = if phyrexian {
                 next.phyrexian[color] = 0;
+                next.symbols[mana] += n - other;
                 life_room - 2 * other as i32
             } else {
-                next.twobrid[color] = 0;
-                next.add_generic(2 * other);
+                next.announce_twobrids(color, n - other, other);
                 life_room
             };
             room >= 0 && go(next, room, any, at + 1, pays)

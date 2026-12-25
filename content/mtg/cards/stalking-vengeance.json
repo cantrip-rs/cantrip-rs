@@ -1,0 +1,11 @@
+{
+  "name": "Stalking Vengeance",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Avatar",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Haste\nWhenever another creature you control dies, it deals damage equal to its power to target player or planeswalker.",
+  "keywords": [
+    "Haste"
+  ]
+}

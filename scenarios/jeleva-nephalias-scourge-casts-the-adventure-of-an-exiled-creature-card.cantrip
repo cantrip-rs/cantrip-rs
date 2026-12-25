@@ -1,0 +1,40 @@
+# Jeleva, Nephalia's Scourge: "you may cast an instant or sorcery spell from among cards exiled with Jeleva". The spell is what must be
+# an instant or sorcery (CR 601.3e, 716.3a): Brazen Borrower, a creature card exiled with her, may be cast as Petty Theft, an instant,
+# which returns Bot2's Memnite to its owner's hand.
+
+[Bot1 Deck]
+Jeleva, Nephalia's Scourge
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Forest
+Forest
+Brazen Borrower
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jeleva, Nephalia's Scourge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Exile.Count = 8
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jeleva, Nephalia's Scourge > Bot2)
+Bot1.Choose(Brazen Borrower)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Count = 0
+
+[Expect]
+Turn = 3

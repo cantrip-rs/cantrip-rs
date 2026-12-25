@@ -1,0 +1,45 @@
+# Baldin, Century Herdmaster: "During your turn, each creature assigns combat damage equal to its toughness rather than its power." Baldin is
+# 0/7, so on turn 3, its own turn, it deals 7 (not 0) to an unblocked Bot2: 20 - 7 = 13. Its attack trigger picks no target,
+# so the pump is zero and Baldin stays 0/7 with power 0.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Plains
+Baldin, Century Herdmaster
+Grizzly Bears
+Memnite
+Plains x25
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Baldin, Century Herdmaster.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Baldin, Century Herdmaster.Toughness = 7
+Bot1.Attack(Baldin, Century Herdmaster > Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Baldin, Century Herdmaster.Power = 0
+? Bot1.Battlefield.Baldin, Century Herdmaster.Toughness = 7
+
+[Expect]
+Bot2.Life = 13

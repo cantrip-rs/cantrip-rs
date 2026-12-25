@@ -1,0 +1,64 @@
+# Phage the Untouchable is put onto the battlefield from Bot1's hand by Sneak Attack, not cast, so its enters trigger's "if you didn't
+# cast it from your hand" holds (CR 603.4): the trigger resolves and Bot1 loses the game (CR 104.3e).
+# Sneak Attack costs {3}{R}; Bot1 plays a Mountain on each of turns 1, 3, 5, 7 and 9, so on turn 9 it has five Mountains: four pay
+# for Sneak Attack and one pays its {R} ability.
+
+[Bot1 Deck]
+Mountain
+Sneak Attack
+Phage the Untouchable
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Sneak Attack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Sneak Attack.Activate
+Bot1.Choose(Phage the Untouchable)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot2 won

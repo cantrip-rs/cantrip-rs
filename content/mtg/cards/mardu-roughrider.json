@@ -1,0 +1,8 @@
+{
+  "name": "Mardu Roughrider",
+  "manaCost": "{2}{R}{W}{B}",
+  "type": "Creature — Orc Warrior",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, target creature can't block this turn."
+}

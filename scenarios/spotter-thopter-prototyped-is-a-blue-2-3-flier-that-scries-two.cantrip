@@ -1,0 +1,54 @@
+# Spotter Thopter prototyped (CR 719.3b): Prototype {3}{U} costs four mana. With Mox Sapphire, Mox Jet and Mana Crypt (four) it is
+# offered; before Mox Jet is cast there are three mana (Crypt and Sapphire) and it is refused. The permanent is a blue 2/3 flier with
+# mana value 4. Its enters trigger scries X, where X is its power, so X = 2: the top two cards, Mountain and Plains, are looked at, and the
+# Arrange names both; the Mountain is then kept on top and the Plains on the bottom, so the Mountain is the card drawn on turn 3.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Sapphire
+Mox Jet
+Spotter Thopter
+Island x3
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+! Bot1.Hand.Spotter Thopter.Cast(Ability: Prototype; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spotter Thopter.Cast(Ability: Prototype)
+? Stack.Spotter Thopter.ManaValue = 4
+? Stack.Spotter Thopter.Prototyped = true
+Bot1.Pass
+Bot1.Arrange(Mountain | Plains)
+Bot2.Pass
+? Bot1.Battlefield.Spotter Thopter.Power = 2
+? Bot1.Battlefield.Spotter Thopter.Toughness = 3
+? Bot1.Battlefield.Spotter Thopter.Colors = Blue
+? Bot1.Battlefield.Spotter Thopter.ManaValue = 4
+? Bot1.Battlefield.Spotter Thopter.Prototyped = true
+? Bot1.Battlefield.Spotter Thopter.Keywords = Flying
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Island; Island; Mountain
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Sapphire; Mox Jet; Spotter Thopter
+Bot1.Battlefield.Spotter Thopter.Power = 2
+Bot1.Battlefield.Spotter Thopter.Toughness = 3
+Bot1.Battlefield.Spotter Thopter.Colors = Blue
+Bot1.Battlefield.Spotter Thopter.ManaValue = 4
+Bot1.Battlefield.Spotter Thopter.Prototyped = true
+Bot1.Battlefield.Spotter Thopter.Keywords = Flying
+Bot1.Hand = Island; Island; Island; Mountain
+Bot1.Library.Count = 21

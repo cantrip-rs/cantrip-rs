@@ -12,18 +12,12 @@ fn earthbend_then_fight(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
-/// "Up to one target creature you control fights target creature an opponent controls" (CR 701.14a-b): neither fights without both targets still legal as it resolves.
-fn fights(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    fight::targets_fight(g, item, 0, 1);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     spell: spell(&[earthbend::TARGET], earthbend_then_fight),
     delayed: &[
         earthbend::RETURN,
         delayed_trigger(
-            fights,
+            fight::first_target_fights_second,
             "When you do, up to one target creature you control fights target creature an opponent controls.",
         )
         .targets(&[targets::CREATURE_YOU_CONTROL.optional(), targets::CREATURE_AN_OPPONENT_CONTROLS]),

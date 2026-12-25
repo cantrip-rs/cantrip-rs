@@ -1,0 +1,50 @@
+# Charmbreaker Devils (CR 400.7, 603.2c): "return an instant or sorcery card at random from your graveyard to your hand." Turn 1 puts a Lightning
+# Bolt and then a Shock in Bot1's graveyard, two candidates, before Charmbreaker Devils is cast. The [Dice] face 1 is the first candidate in
+# graveyard order, the Bolt, so turn 3's upkeep returns the Bolt and the Shock stays in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Lightning Bolt
+Shock
+Charmbreaker Devils
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Charmbreaker Devils.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 5
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot1.Hand = Lightning Bolt
+Bot1.Graveyard.Count = 4

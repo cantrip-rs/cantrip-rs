@@ -1,0 +1,43 @@
+# Bot1 answers the Hawk's trigger with Murder on the Hawk. It cannot be returned to hand, so "if you do" fails (CR 608.2c): Bot1
+# is not asked, and searches nothing.
+
+[Bot1 Deck]
+Gleemox x5
+Cartographer's Hawk
+Murder
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Cartographer's Hawk.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Cartographer's Hawk > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Cartographer's Hawk)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Murder; Cartographer's Hawk
+Bot1.Searches = 0
+Bot1.Shuffles = 0

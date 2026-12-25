@@ -1,0 +1,5 @@
+{
+  "name": "Shambling Vent",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {W} or {B}.\n{1}{W}{B}: Until end of turn, this land becomes a 2/3 white and black Elemental creature with lifelink. It's still a land."
+}

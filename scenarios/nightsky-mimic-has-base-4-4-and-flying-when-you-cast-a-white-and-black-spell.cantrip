@@ -1,0 +1,52 @@
+# Nightsky Mimic (2/1, {1}{W/B}): "Whenever you cast a spell that's both white and black, this creature has base power and
+# toughness 4/4 until end of turn and gains flying until end of turn" (CR 603.2, 611.2a, 613.4b, 702.9b). Turn 3: Plains and Swamp
+# pay for the Mimic. Turn 5: Black Lotus (colourless) is cast first and the Mimic stays 2/1; then Black Widow, Double Agent
+# (white and black, {1}{W}{B}) is cast and the Mimic is 4/4 with flying. Turn 7 it is back to 2/1 without flying.
+
+[Bot1 Deck]
+Plains
+Swamp
+Nightsky Mimic
+Black Lotus
+Black Widow, Double Agent
+Plains
+Swamp
+Plains x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nightsky Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nightsky Mimic.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nightsky Mimic.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Widow, Double Agent.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nightsky Mimic.Power = 4
+? Bot1.Battlefield.Nightsky Mimic.Toughness = 4
+? Bot1.Battlefield.Nightsky Mimic.Keywords = Flying
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Nightsky Mimic.Power = 2
+? Bot1.Battlefield.Nightsky Mimic.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot1.Battlefield.Nightsky Mimic.Power = 2

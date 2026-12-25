@@ -1,0 +1,8 @@
+{
+  "name": "Krark-Clan Ogre",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Ogre",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{R}, Sacrifice an artifact: Target creature can't block this turn."
+}

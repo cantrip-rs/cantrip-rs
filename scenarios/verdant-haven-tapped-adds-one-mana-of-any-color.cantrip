@@ -1,0 +1,29 @@
+# Verdant Haven: "Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color" (CR 605.1b).
+# The extra mana is a triggered mana ability, so no stack. Bot1 chooses red for the extra mana.
+
+[Bot1 Deck]
+Verdant Haven
+Black Lotus
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Verdant Haven.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Colors(Red)
+? Bot1.Mana = {R}{G}
+
+[Expect]
+Bot1.Battlefield.Verdant Haven.AttachedTo = Forest

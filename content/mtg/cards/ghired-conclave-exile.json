@@ -1,0 +1,8 @@
+{
+  "name": "Ghired, Conclave Exile",
+  "manaCost": "{2}{R}{G}{W}",
+  "type": "Legendary Creature — Human Shaman",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "When Ghired enters, create a 4/4 green Rhino creature token with trample.\nWhenever Ghired attacks, populate. The token enters tapped and attacking. (To populate, create a token that's a copy of a creature token you control.)"
+}

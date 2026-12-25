@@ -164,6 +164,17 @@ def shared_definitions():
     return set(providers.values())
 
 
+def dungeons():
+    """The card files that define a dungeon (CR 309): `dungeon: &[..]`, the arrows of its rooms."""
+    found = set()
+    for name in os.listdir(new_card.CARDS):
+        if name.endswith(".rs"):
+            with open(os.path.join(new_card.CARDS, name), encoding="utf-8") as f:
+                if "    dungeon: &[" in f.read():
+                    found.add(name[:-3])
+    return found
+
+
 def played(card):
     """The card files it takes to play this card's scenarios: their decks' cards, the files those name, and the definitions
     any of them may reach."""
@@ -177,10 +188,12 @@ def played(card):
     while todo:
         with open(os.path.join(new_card.CARDS, todo.pop() + ".rs"), encoding="utf-8") as f:
             text = f.read()
-        # The initiative ventures into the Undercity (CR 727.2), a dungeon no deck names: without its file the venture does nothing.
-        if "undercity" not in stems and re.search(r"take_the_initiative|venture", text) and exists("undercity"):
-            stems.add("undercity")
-            todo.append("undercity")
+        # A venture enters a dungeon no deck names (CR 309.2a): without the dungeons' files it does nothing, and with some of them
+        # it offers fewer than the game does.
+        if re.search(r"take_the_initiative|venture", text):
+            for stem in dungeons() - stems:
+                stems.add(stem)
+                todo.append(stem)
         for stem in re.findall(r"\b(?:super|crate)::(?:r#)?(\w+)::", text):
             if stem not in stems and exists(stem):
                 stems.add(stem)

@@ -1,0 +1,37 @@
+# Compost, "Whenever a black card is put into an opponent's graveyard from anywhere, you may draw a card." Bot2's Lightning Bolt is red:
+# it goes to Bot2's graveyard, but no trigger is offered, so "Bot1.Accept" must not be offered after it resolves (CR 603.1, 105.2).
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Compost
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Compost.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Graveyard.Count = 1

@@ -1,0 +1,8 @@
+{
+  "name": "Torgaar, Famine Incarnate",
+  "manaCost": "{6}{B}{B}",
+  "type": "Legendary Creature — Avatar",
+  "power": 7,
+  "toughness": 6,
+  "oracleText": "As an additional cost to cast this spell, you may sacrifice any number of creatures. This spell costs {2} less to cast for each creature sacrificed this way.\nWhen Torgaar enters, up to one target player's life total becomes half their starting life total, rounded down."
+}

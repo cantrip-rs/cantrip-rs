@@ -1,0 +1,8 @@
+{
+  "name": "Captain Ripley Vance",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Human Pirate",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever you cast your third spell each turn, put a +1/+1 counter on Captain Ripley Vance, then it deals damage equal to its power to any target."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Seeker of Insight",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Draw a card, then discard a card. Activate only if you've cast a noncreature spell this turn."
+}

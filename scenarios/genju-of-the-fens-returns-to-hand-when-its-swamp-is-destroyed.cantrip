@@ -1,0 +1,45 @@
+# Genju of the Fens on Bot1's own Swamp (turn 5). On turn 6 Bot2's Stone Rain destroys that Swamp; the Aura goes to the graveyard and
+# its trigger lets Bot1 return it to hand (CR 603.6c). Bot1's hand before the return is five cards, so six after it.
+
+[Bot1 Deck]
+Swamp
+Island
+Mountain
+Genju of the Fens
+Black Lotus
+Island x30
+
+[Bot2 Deck]
+Stone Rain
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Genju of the Fens.Cast(Bot1.Battlefield.Swamp)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Stone Rain.Cast(Target: Bot1.Battlefield.Swamp)
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+? Bot1.Graveyard = Swamp

@@ -1,0 +1,57 @@
+# Amulet of Unmaking {5}: "{5}, {T}, Exile this artifact: Exile target artifact, creature, or land. Activate only as a sorcery." Three Moxes and two Islands
+# pay for the Amulet on turn 3; on turn 5 three Moxes and two Islands pay exactly {5}, the Amulet exiles itself, and Bot2's Memnite is exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Amulet of Unmaking
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Amulet of Unmaking.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Amulet of Unmaking.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile = Amulet of Unmaking; Memnite
+
+[Expect]
+Exile = Amulet of Unmaking; Memnite
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Count = 6

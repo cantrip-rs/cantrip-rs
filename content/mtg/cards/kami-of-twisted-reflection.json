@@ -1,0 +1,8 @@
+{
+  "name": "Kami of Twisted Reflection",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sacrifice this creature: Return target creature you control to its owner's hand."
+}

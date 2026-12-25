@@ -1,0 +1,24 @@
+# Ghitu Encampment enters tapped on turn 1, untaps on turn 3, and taps for {R} as an ordinary land.
+
+[Bot1 Deck]
+Ghitu Encampment
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ghitu Encampment.Play
+? Bot1.Battlefield.Ghitu Encampment.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ghitu Encampment.Activate(Ability: {T})
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Ghitu Encampment.Types = Land
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Mana = 
+Bot1.Battlefield.Ghitu Encampment.Types = Land
+Bot2.Life = 20

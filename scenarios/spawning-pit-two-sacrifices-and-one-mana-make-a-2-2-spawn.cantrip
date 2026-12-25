@@ -1,0 +1,55 @@
+# Spawning Pit: "{1}, Remove two charge counters from this artifact: Create a 2/2 colorless Spawn artifact creature token." On turn 3 Bot1
+# sacrifices the turn-1 Llanowar Elves (one counter, put on as the sacrifice resolves), casts the second Elves with a Forest, sacrifices it
+# (a second counter), then pays {1} from Mox Ruby and removes both counters: exactly one 2/2 colorless Spawn artifact creature token comes to
+# Bot1, and the Pit has no counters left.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Spawning Pit
+Llanowar Elves
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spawning Pit.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Spawning Pit.Activate(Ability: Sacrifice; Sacrifice: Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Spawning Pit.Activate(Ability: Sacrifice; Sacrifice: Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Spawning Pit.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Spawn Token.Power = 2
+Bot1.Battlefield.Spawn Token.Toughness = 2
+Bot1.Battlefield.Spawn Token.Types = Artifact; Creature
+Bot1.Battlefield.Spawn Token.Colors = (absent)
+Bot1.Battlefield.Spawn Token.Subtypes = Spawn
+Bot1.Battlefield.Spawning Pit.Counters.Charge = (absent)
+Bot1.Graveyard = Llanowar Elves; Llanowar Elves
+Bot2.Battlefield.Count = 0

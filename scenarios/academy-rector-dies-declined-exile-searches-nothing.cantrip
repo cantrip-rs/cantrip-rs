@@ -1,0 +1,50 @@
+# Academy Rector's trigger says "you may exile it. If you do, ..." (CR 118.12): Bot1 declines, so the Rector stays in the graveyard,
+# nothing is searched, and the library is not shuffled.
+
+[Bot1 Deck]
+Academy Rector
+Murder
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Ajani's Welcome
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Academy Rector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Academy Rector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Swamp
+Exile.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Library.Count = 11
+Bot1.Shuffles = 0

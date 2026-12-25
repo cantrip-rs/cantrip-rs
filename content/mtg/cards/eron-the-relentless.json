@@ -1,0 +1,11 @@
+{
+  "name": "Eron the Relentless",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 5,
+  "toughness": 2,
+  "oracleText": "Haste\n{R}{R}{R}: Regenerate Eron.",
+  "keywords": [
+    "Haste"
+  ]
+}

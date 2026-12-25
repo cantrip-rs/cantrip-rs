@@ -1,0 +1,96 @@
+# Arna Kennerüd has a +1/+1 counter (Bond Beetle), an Aura (Holy Strength, +1/+2) and an Equipment (Bonesplitter, +2/+0) of Bot1's
+# on it, so it is modified (CR 700.9). It attacks on turn 5: the counter is doubled (1 to 2), then each nontoken permanent attached
+# to it is copied, attached to it. Power 4 + 2 + 2 x 1 + 2 x 2 = 12: Bot2 goes from 100 (a [Life] line) to 88, and Bot1 to 32
+# (lifelink). On turn 7 it attacks again: two counters become four, and only the card Holy Strength and the card Bonesplitter are
+# copied again, not the tokens. Power 4 + 4 + 3 x 1 + 3 x 2 = 17, toughness 4 + 4 + 3 x 2 = 14: Bot2 is at 71 and Bot1 at 49.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Arna Kennerüd, Skycaptain
+Holy Strength
+Bond Beetle
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Island x20
+Forest x10
+
+[Life]
+Bot2: 100
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arna Kennerüd, Skycaptain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Arna Kennerüd, Skycaptain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bond Beetle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Arna Kennerüd, Skycaptain)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Arna Kennerüd, Skycaptain)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Arna Kennerüd, Skycaptain > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 88
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Arna Kennerüd, Skycaptain > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Arna Kennerüd, Skycaptain.Power = 17
+Bot1.Battlefield.Arna Kennerüd, Skycaptain.Toughness = 14
+Bot1.Battlefield.Arna Kennerüd, Skycaptain.Counters.PlusOnePlusOne = 4
+Bot2.Life = 71
+Bot1.Life = 49

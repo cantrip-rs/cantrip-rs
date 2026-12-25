@@ -1,0 +1,8 @@
+{
+  "name": "Death's Shadow",
+  "manaCost": "{B}",
+  "type": "Creature — Avatar",
+  "power": 13,
+  "toughness": 13,
+  "oracleText": "This creature gets -X/-X, where X is your life total."
+}

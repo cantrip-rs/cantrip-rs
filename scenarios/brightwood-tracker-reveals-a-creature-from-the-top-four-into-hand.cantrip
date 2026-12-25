@@ -1,0 +1,60 @@
+# Brightwood Tracker, cast on turn 1 off four Moxen, has six mana on turn 3 (four Moxen, Plains, and the Island played that turn)
+# for its {5}{G}. The top four are Grizzly Bears, Alpine Grizzly, Forest and Swamp. Bot1 reveals Alpine Grizzly and puts it into
+# hand; the other three go to the bottom in a random order, which is not asserted, only that they are there and Library holds 13.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Brightwood Tracker
+Plains
+Island
+Island
+Grizzly Bears
+Alpine Grizzly
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Brightwood Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Brightwood Tracker.Activate
+Bot1.Choose(Alpine Grizzly)
+! Bot1.Arrange
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Alpine Grizzly
+Bot1.Looked = Grizzly Bears; Alpine Grizzly; Forest; Swamp
+Bot1.Library.Count = 13
+Bot1.Library.Top = Island
+Bot1.Battlefield.Brightwood Tracker.Tapped = true
+Bot1.Revealed = Alpine Grizzly

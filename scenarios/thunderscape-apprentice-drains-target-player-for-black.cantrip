@@ -1,0 +1,25 @@
+# Thunderscape Apprentice: "{B}, {T}: Target player loses 1 life." Turn 1 Bot1 casts the Apprentice ({R}) with a Mountain. On turn 3 Bot1 plays
+# a Swamp and pays {B} to tap it and target Bot2: Bot2 loses 1 (20 to 19).
+
+[Bot1 Deck]
+Mountain
+Thunderscape Apprentice
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thunderscape Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Thunderscape Apprentice.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Life = 20

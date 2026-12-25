@@ -1,0 +1,8 @@
+{
+  "name": "Dark-Dweller Oracle",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}, Sacrifice a creature: Exile the top card of your library. You may play that card this turn. (You still pay its costs. You can play a land this way only if you have an available land play remaining.)"
+}

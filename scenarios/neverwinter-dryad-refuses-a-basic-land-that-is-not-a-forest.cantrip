@@ -1,0 +1,28 @@
+# Neverwinter Dryad: its search is for a basic Forest card only - an Island, a basic land that is not a Forest, is not offered and the Forest is found.
+
+[Bot1 Deck]
+Forest
+Neverwinter Dryad
+Forest x12
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Neverwinter Dryad.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Neverwinter Dryad.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Search(Island)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Graveyard = Neverwinter Dryad

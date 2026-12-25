@@ -1,0 +1,11 @@
+{
+  "name": "Bolt Hound",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Elemental Dog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nWhenever this creature attacks, other creatures you control get +1/+0 until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

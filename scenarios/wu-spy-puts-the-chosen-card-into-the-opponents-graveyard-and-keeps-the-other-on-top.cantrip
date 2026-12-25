@@ -1,0 +1,53 @@
+# Wu Spy's enters trigger targets Bot2: Bot1, the controller, looks at Bot2's top two cards, Grizzly Bears then Island. Bot1 is refused
+# putting both into Bot2's graveyard and putting neither, then puts the Bears into Bot2's graveyard; the Island stays on top of Bot2's
+# library, which is not shuffled (CR 701.20a, 115.1, 400.3). The Spy costs {1}{U}, paid by Mox Sapphire and Island.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Plains
+Wu Spy
+Forest
+Forest
+Forest
+Forest
+Lightning Bolt
+Grizzly Bears
+
+[Bot2 Deck]
+Forest x7
+Lightning Bolt
+Grizzly Bears
+Island
+Plains
+Swamp
+Mountain
+Forest x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wu Spy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange( | Grizzly Bears; Island)
+! Bot1.Arrange(Island; Grizzly Bears | )
+! Bot1.Arrange(Shuffle)
+Bot1.Arrange(Island | Grizzly Bears)
+
+[Expect]
+Result = InProgress
+Bot2.Graveyard = Grizzly Bears
+Bot2.Library.Top = Island
+Bot2.Library.Count = 18
+Bot1.Looked = Grizzly Bears; Island

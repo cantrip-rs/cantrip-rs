@@ -1,0 +1,11 @@
+{
+  "name": "Skittering Cicada",
+  "manaCost": "{3}",
+  "type": "Creature — Insect",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nYou may cast colorless spells as though they had flash.\nWhenever you cast a colorless spell, until end of turn, this creature gains trample and gets +X/+X, where X is that spell's mana value.",
+  "keywords": [
+    "Flash"
+  ]
+}

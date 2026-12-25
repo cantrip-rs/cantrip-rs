@@ -1,0 +1,48 @@
+# Bot2 answers Splendid Agony by bolting its own Ornithopter (Lightning Bolt, 3 damage) so the Ornithopter is gone before
+# Agony resolves. Agony's counter for that target is lost (CR 608.2b); the Aegis Turtle still gets its counter and is -1/4.
+
+[Bot1 Deck]
+Black Lotus
+Aegis Turtle
+Splendid Agony
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Ornithopter
+Mountain x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Splendid Agony.Cast
+Bot1.Divide(Aegis Turtle: 1; Ornithopter: 1)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter; Lightning Bolt
+Bot1.Battlefield.Aegis Turtle.Power = -1
+Bot1.Battlefield.Aegis Turtle.Toughness = 4
+Bot1.Life = 20

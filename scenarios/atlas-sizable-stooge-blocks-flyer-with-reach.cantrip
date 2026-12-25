@@ -1,0 +1,48 @@
+# Atlas (Reach) blocks Bot2's Ornithopter, a flyer. Only Reach lets a non-flyer block it. Atlas's block trigger gains Bot1 1 life (20 -> 21); Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Plains
+Atlas, Sizable Stooge
+Forest x15
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Atlas, Sizable Stooge.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Atlas, Sizable Stooge.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Atlas, Sizable Stooge > Ornithopter)
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

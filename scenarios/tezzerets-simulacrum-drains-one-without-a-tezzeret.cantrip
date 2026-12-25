@@ -1,0 +1,32 @@
+# Tezzeret's Simulacrum: "{T}: Target opponent loses 1 life. If you control a Tezzeret planeswalker, that player loses 3 life instead."
+# Bot1 controls no Tezzeret planeswalker. Turn 1 Bot1 casts the Simulacrum ({3}) with Mox Jet, Mox Pearl and a Swamp; on turn 3 it taps
+# to make Bot2 lose 1 (20 to 19); Bot1, no opponent, is no target.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Tezzeret's Simulacrum
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tezzeret's Simulacrum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tezzeret's Simulacrum.Activate(Bot1)
+Bot1.Battlefield.Tezzeret's Simulacrum.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Life = 20

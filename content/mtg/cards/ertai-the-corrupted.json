@@ -1,0 +1,8 @@
+{
+  "name": "Ertai, the Corrupted",
+  "manaCost": "{2}{W}{U}{B}",
+  "type": "Legendary Creature — Phyrexian Human Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "{U}, {T}, Sacrifice a creature or enchantment: Counter target spell."
+}

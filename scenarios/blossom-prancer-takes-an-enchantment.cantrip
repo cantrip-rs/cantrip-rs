@@ -1,0 +1,46 @@
+# Blossom Prancer: of the top five, Pacifism is an enchantment and Bot1 takes it, so Bot1 gains no life. The other four go to the bottom
+# in the order Bot1 chose; the library goes from ten cards to nine.
+
+[Bot1 Deck]
+Blossom Prancer
+Black Lotus
+Mox Sapphire
+Mox Jet
+Forest
+Island
+Island
+Pacifism
+Island
+Mountain
+Forest
+Hill Giant
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Blossom Prancer.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Pacifism | Island; Mountain; Forest; Hill Giant)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 9
+Bot1.Revealed = Pacifism

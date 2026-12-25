@@ -1,0 +1,58 @@
+# Matsu-Tribe Sniper (CR 120.2, 120.3, 603.2): the trigger is for damage the Sniper itself deals. Bot1's Grizzly Bears (not the Sniper) is blocked
+# by Bot2's 0/4 Steel Wall on turn 7 and deals 2 damage to it. The Sniper's trigger does not fire, so the Steel Wall is not tapped and is
+# untapped in Bot2's turn-8 untap step.
+
+[Bot1 Deck]
+Forest x3
+Matsu-Tribe Sniper
+Grizzly Bears
+Island x20
+[Bot2 Deck]
+Steel Wall
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Matsu-Tribe Sniper.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Steel Wall > Grizzly Bears)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Steel Wall.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Steel Wall.Tapped = false
+Bot2.Life = 20

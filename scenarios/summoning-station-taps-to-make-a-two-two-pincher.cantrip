@@ -1,0 +1,46 @@
+# Summoning Station: "{T}: Create a 2/2 colorless Pincher creature token." (CR 602.2, 111.1). Bot1 casts the Station on turn 1 for
+# seven mana: Black Lotus (three) and four Moxen. On turn 3 the Station taps, and a 2/2 colorless Pincher token comes under Bot1's control;
+# the Station is tapped, and the token is not.
+
+[Bot1 Deck]
+Black Lotus
+Summoning Station
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Summoning Station.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Summoning Station.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Summoning Station.Tapped = true
+Bot1.Battlefield.Pincher Token.Power = 2
+Bot1.Battlefield.Pincher Token.Toughness = 2
+Bot1.Battlefield.Pincher Token.Tapped = false
+Bot1.Battlefield.Pincher Token.Colors = (absent)
+Bot1.Battlefield.Pincher Token.Types = Creature
+Bot1.Battlefield.Pincher Token.Subtypes = Pincher

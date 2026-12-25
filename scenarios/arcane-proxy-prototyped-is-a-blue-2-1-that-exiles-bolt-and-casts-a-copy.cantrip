@@ -1,0 +1,50 @@
+# Arcane Proxy prototyped for {1}{U}{U} is a blue 2/1. Lightning Bolt goes to the graveyard first (Mountain R).
+# Black Lotus UUU pays the prototype cost exactly. The enters trigger exiles Bolt (MV 1 <= power 2) and a free copy hits Bot2.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Black Lotus
+Arcane Proxy
+Island
+Island
+Island
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Proxy.Cast(Ability: Prototype)
+? Stack.Arcane Proxy.ManaValue = 3
+? Stack.Arcane Proxy.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 14
+Exile = Lightning Bolt
+Bot1.Battlefield = Mountain; Arcane Proxy
+Bot1.Battlefield.Arcane Proxy.Power = 2
+Bot1.Battlefield.Arcane Proxy.Toughness = 1
+Bot1.Battlefield.Arcane Proxy.Colors = Blue
+Bot1.Battlefield.Arcane Proxy.ManaValue = 3

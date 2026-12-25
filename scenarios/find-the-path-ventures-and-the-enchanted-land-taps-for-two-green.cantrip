@@ -1,0 +1,33 @@
+# Find the Path on Bot1's Island: it enters and Bot1 ventures; the land then has "{T}: Add {G}{G}." as well as its own
+# {T} ability. Memnite, no land, is refused.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Memnite
+Find the Path
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Find the Path.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Find the Path.Cast(Bot1.Battlefield.Island)
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate(Ability: Add {G}{G})
+? Bot1.Mana = {G}{G}
+! Bot1.Battlefield.Island.Activate(Ability: Add {G}{G})
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate(Ability: Add {U})
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot1.Battlefield.Find the Path.AttachedTo = Island

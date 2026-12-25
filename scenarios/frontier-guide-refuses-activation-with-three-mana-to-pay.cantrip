@@ -1,0 +1,41 @@
+# Frontier Guide: {3}{G}, {T} - cast on turn 3 with two Forests, then on turn 7 three Forests are untapped: three mana, short of
+# {3}{G}. The ability is refused (Mana: short); the Guide stays and nothing comes onto the battlefield (Count 4: three Forests and the Guide).
+
+[Bot1 Deck]
+Forest
+Forest
+Frontier Guide
+Forest x12
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Frontier Guide.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Frontier Guide.Activate(Ability: Search your library; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 0

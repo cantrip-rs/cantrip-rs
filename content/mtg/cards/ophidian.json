@@ -1,0 +1,8 @@
+{
+  "name": "Ophidian",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Snake",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks and isn't blocked, you may draw a card. If you do, this creature assigns no combat damage this turn."
+}

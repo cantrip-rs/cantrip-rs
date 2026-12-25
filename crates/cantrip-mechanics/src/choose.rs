@@ -257,6 +257,15 @@ fn ask_player(g: &mut dyn Game, chooser: PlayerId, ask: RequestKind) -> Result<O
     }
 }
 
+/// "As this creature enters, choose a player" (CR 614.12a): its controller chooses among every player still in the game, themselves
+/// included, before anyone receives priority; remembered as the permanent's chosen player (`Entering::chosen_player`). `verb` says what
+/// the choice does, as hint text. True-Name Nemesis and Saskia the Unyielding print it.
+pub fn a_player_as_enters(g: &mut dyn Game, entering: &mut Entering, verb: &'static str) -> Result<(), Suspend> {
+    let candidates = g.state().apnap().collect();
+    entering.chosen_player = player(g, entering.controller, entering.object, candidates, verb, 0)?;
+    Ok(())
+}
+
 /// "As this permanent enters, choose an opponent" (CR 614.12a, 608.2d): asked of the entering permanent's controller and
 /// remembered as the permanent's chosen player (`Entering::chosen_player`), for the damage dealt to that player at the beginning
 /// of their upkeep. Black Vise and The Rack print it.
@@ -528,6 +537,43 @@ pub fn cast_up_to_free(g: &mut dyn Game, player: PlayerId, source: ObjectId, car
         }
     }
     Ok(())
+}
+
+/// "You may cast any number of spells with total mana value `total` or less from among [these cards] without paying their mana
+/// costs" (CR 608.2g, 118.9): `cast_any_number_free`, each spell within what the ones cast before it left of the total. A spell counts
+/// for the mana value of the face it is cast as (CR 709.3a, 716.3a), an X in it being 0 (CR 107.3b), and a card is offered while one
+/// of its faces fits. A cast given up (CR 734.1) counts for nothing, and the player may choose again. `terms` says what is cast (the
+/// card, or a copy of it, CR 707.12), and `purpose` words the question, told what is left. Rod of Absorption (the cards) and
+/// Uldaros Theorix (copies) print it.
+pub fn cast_any_number_free_within(
+    g: &mut dyn Game,
+    player: PlayerId,
+    source: ObjectId,
+    cards: Vec<ObjectId>,
+    total: u32,
+    terms: CastTerms,
+    purpose: impl Fn(u32) -> Purpose,
+) -> Result<(), Suspend> {
+    let (mut found, mut left) = (cards, total);
+    loop {
+        let fitting = |g: &mut dyn Game, c: ObjectId| -> Vec<CastWay> {
+            g.cast_ways_during_resolution_by(c, player).into_iter().filter(|w| w.mana_value <= left).collect()
+        };
+        let mut castable: Vec<ObjectId> = Vec::new();
+        for &c in &found {
+            if !fitting(&mut *g, c).is_empty() {
+                castable.push(c);
+            }
+        }
+        let Some(&card) = cards_from(g, player, source, purpose(left), found.clone(), castable, 1, true)?.first() else { return Ok(()) };
+        // The face is chosen before the spell is put onto the stack (CR 709.3), asked only when there is a choice.
+        let ways = fitting(&mut *g, card);
+        let Some(way) = cast_way(g, player, card, ways)? else { return Ok(()) };
+        if g.cast_during_resolution_as(card, CastTerms { instead: Some(ManaCost::ZERO), way: Some(way.way), caster: Some(player), ..terms })? {
+            found.retain(|&c| c != card);
+            left -= way.mana_value;
+        }
+    }
 }
 
 /// "You may cast up to `most` spells that `fits` from among [these cards]" as an effect resolves (CR 608.2g): the controller is

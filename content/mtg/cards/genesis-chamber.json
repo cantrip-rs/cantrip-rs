@@ -1,0 +1,6 @@
+{
+  "name": "Genesis Chamber",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever a nontoken creature enters, if this artifact is untapped, that creature's controller creates a 1/1 colorless Myr artifact creature token."
+}

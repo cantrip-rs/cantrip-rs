@@ -1,0 +1,8 @@
+{
+  "name": "Leonin Squire",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Cat Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, return target artifact card with mana value 1 or less from your graveyard to your hand."
+}

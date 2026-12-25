@@ -1,0 +1,58 @@
+# Tapestry of the Ages: "{2}, {T}: Draw a card. Activate only if you've cast a noncreature spell this turn." (CR 602.5b) On turn 3
+# Bot1 has cast only Memnite, a creature spell, the Tapestry itself having been cast on turn 1: refused. On turn 4 Bot2 has cast a
+# noncreature spell, Bot1 none: refused. On turn 5 Bot1 casts Mox Pearl and activates it for {2}.
+
+[Bot1 Deck]
+Tapestry of the Ages
+Black Lotus
+Sol Ring
+Memnite
+Mox Pearl
+Forest
+Swamp
+Plains
+Mountain
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Tapestry of the Ages.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tapestry of the Ages.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tapestry of the Ages.Activate
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Tapestry of the Ages.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Tapestry of the Ages.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Tapestry of the Ages.Tapped = True
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Mountain; Plains; Storm Crow; Swamp

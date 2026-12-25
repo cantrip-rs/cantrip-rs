@@ -1,0 +1,36 @@
+# The Incubator Token made by Converter Beast has five +1/+1 counters, so paying {2} transforms it into a 5/5 Phyrexian
+# Token (CR 701.53b, 111.10i): the counters stay on the token. Turn 3 Mox Pearl and an Island pay the {2}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Forest
+Converter Beast
+Island x3
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Converter Beast.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Incubator Token.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Token.Power = 5
+Bot1.Battlefield.Phyrexian Token.Toughness = 5
+Bot1.Battlefield.Phyrexian Token.Subtypes = Phyrexian
+Bot1.Battlefield.Phyrexian Token.Counters.PlusOnePlusOne = 5

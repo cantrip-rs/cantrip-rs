@@ -1,0 +1,35 @@
+# Slimy Piper (2/1): "Whenever this creature attacks, it gets +1/+1 until end of turn. If you control four or more creatures, it gets +2/+2 and
+# gains indestructible until end of turn instead." Piper and two Memnites are three creatures: it attacks as 3/2 and Bot2 takes 3 (20 to 17).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Slimy Piper
+Memnite
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Slimy Piper.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Slimy Piper > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Slimy Piper.Power = 3
+Bot1.Battlefield.Slimy Piper.Toughness = 2

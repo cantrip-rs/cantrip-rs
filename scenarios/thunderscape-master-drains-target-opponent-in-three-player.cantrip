@@ -1,0 +1,37 @@
+# Thunderscape Master in a game of three: Bot1 targets Bot3 with {B}{B}, {T}: Bot3 loses 2 (20 to 18) and Bot1 gains 2 (20 to 22). Bot2, not
+# chosen, stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mox Jet
+Thunderscape Master
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thunderscape Master.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Thunderscape Master.Activate(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 18
+? Bot2.Life = 20
+? Bot1.Life = 22

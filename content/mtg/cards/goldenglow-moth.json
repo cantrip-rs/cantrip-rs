@@ -1,0 +1,11 @@
+{
+  "name": "Goldenglow Moth",
+  "manaCost": "{W}",
+  "type": "Creature — Insect",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature blocks, you may gain 4 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

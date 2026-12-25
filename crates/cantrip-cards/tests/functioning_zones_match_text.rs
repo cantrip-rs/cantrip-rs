@@ -51,7 +51,8 @@ fn starts_with_a_spells_haunt(text: &str) -> bool {
 ///   and the like for a hand and exile, a suspended card being an exiled one (CR 113.6b, 113.6m, 702.62b) - unless the condition itself puts the
 ///   card into that zone
 ///   ("when this creature dies, return this card from your graveyard": CR 113.6m's exception, a leaves-the-battlefield
-///   ability that functions on the battlefield);
+///   ability that functions on the battlefield; the same for an Aura and the object it enchants leaving, "when enchanted
+///   Forest is put into a graveyard, you may return this card from your graveyard to your hand");
 /// - otherwise on the battlefield (CR 113.6).
 fn said_zones(text: &str, name: &str) -> ZoneKinds {
     // Haunt on an instant or sorcery triggers on the card's own move from the stack into a graveyard (CR 702.55a, 113.6k).
@@ -60,6 +61,7 @@ fn said_zones(text: &str, name: &str) -> ZoneKinds {
     }
     let text = without_reminders(&without_quotes(&text.to_ascii_lowercase().replace('\u{2014}', "-")));
     let name = name.to_ascii_lowercase();
+    let text = text.split(&format!(". {ABOUT_THE_CHOSEN_CREATURE}")).next().unwrap_or_default().to_string();
     if starts_with_cast_keyword(&text) {
         return ON_THE_STACK;
     }
@@ -92,6 +94,15 @@ const WHERE_A_DISCARD_ENDS: ZoneKinds =
 fn itself(condition: &str, at: usize, name: &str) -> bool {
     let subject = condition[..at].trim_start_matches("whenever ").trim_start_matches("when ").trim();
     subject.starts_with("this ") || (!subject.is_empty() && name.starts_with(subject))
+}
+
+/// Whether `condition` says that the object an Aura enchants leaves the battlefield ("when enchanted Forest is put into a
+/// graveyard", "when enchanted creature dies"): CR 113.6m's other exception, as the Aura follows it into the graveyard only as
+/// a state-based action (CR 704.5m) and the ability has triggered from the battlefield by then (CR 603.6c, 400.7f).
+fn enchanted_object_leaves(condition: &str) -> bool {
+    let subject = condition.trim_start_matches("whenever ").trim_start_matches("when ");
+    subject.starts_with("enchanted ")
+        && [" dies", " is put into a graveyard", " leaves the battlefield"].iter().any(|leaves| subject.ends_with(leaves))
 }
 
 /// The zones one trigger condition functions in (`said_zones`); `text` is the whole ability's.
@@ -153,10 +164,14 @@ fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
             put_into = put_into.with(zone);
         }
     }
+    if enchanted_object_leaves(condition) {
+        put_into = put_into.with(ZoneKind::Graveyard);
+    }
     let mut zones = ZoneKinds::NONE;
     for (words, zone) in [("your graveyard", ZoneKind::Graveyard), ("your hand", ZoneKind::Hand), ("exile", ZoneKind::Exile)] {
         if !put_into.contains(zone)
             && (text.contains(&format!("this card from {words}")) || text.contains(&format!("this card is in {words}"))
+                || text.contains(&format!("this creature is in {words}"))
                 || zone == ZoneKind::Exile
                     && ["if this card is exiled", "if this card is suspended", "from this card while it's exiled"].iter().any(|w| text.contains(w)))
         {
@@ -194,6 +209,7 @@ fn the_reader_reads_the_printed_forms() {
         ("When Emrakul is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.", "Emrakul, the Aeons Torn", IN_A_GRAVEYARD),
         ("When this card is put into your graveyard from your library, create a 2/2 black Zombie creature token.", "Test", IN_A_GRAVEYARD),
         ("When this creature is put into a graveyard from the battlefield, you gain 2 life.", "Test", ON_THE_BATTLEFIELD),
+        ("At the beginning of your upkeep, if this creature is in your graveyard, you may pay {2}{G}. If you do, return target creature card from your graveyard to your hand.", "Genesis", IN_A_GRAVEYARD),
         ("Whenever another card is put into a graveyard from anywhere, exile it.", "Planar Void", ON_THE_BATTLEFIELD),
         ("Whenever you cast a spell, if it's the second creature spell you cast this turn, you may return this card from your graveyard to the battlefield.", "Vengevine", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if this card is in your graveyard, you may pay 1 life. If you do, return it to your hand.", "Master of Death", IN_A_GRAVEYARD),
@@ -202,8 +218,15 @@ fn the_reader_reads_the_printed_forms() {
         ("At the beginning of your upkeep, if your commander is in your graveyard or on the battlefield, you gain 1 life.", "Test", ON_THE_BATTLEFIELD),
         // CR 113.6m's exception: the condition puts the card into the graveyard, so it functions where it triggers from.
         ("When this creature dies, return this card from your graveyard to the battlefield.", "Test", ON_THE_BATTLEFIELD),
+        // CR 113.6m's exception for an Aura: the object it enchants leaves the battlefield. Another object's leaving is none.
+        ("When enchanted Forest is put into a graveyard, you may return this card from your graveyard to your hand.", "Genju of the Cedars", ON_THE_BATTLEFIELD),
+        ("When enchanted creature dies, return this card from your graveyard to your hand.", "Test", ON_THE_BATTLEFIELD),
+        ("Whenever enchanted creature attacks, return this card from your graveyard to your hand.", "Test", IN_A_GRAVEYARD),
+        ("When a Forest is put into a graveyard, you may return this card from your graveyard to your hand.", "Test", IN_A_GRAVEYARD),
         ("When Test dies, return this card from your graveyard to your hand.", "Test", ON_THE_BATTLEFIELD),
         ("Whenever another creature dies, return this card from your graveyard to the battlefield.", "Test", IN_A_GRAVEYARD),
+        // A delayed trigger's return from exile is not the ability's own (CR 603.7).
+        ("Armour of Shrieking Souls \u{2014} When Lucius the Eternal dies, exile it and choose target creature an opponent controls. When that creature leaves the battlefield, return this card from exile to the battlefield under its owner's control.", "Lucius the Eternal", ON_THE_BATTLEFIELD),
         // CR 702.29c: from whatever zone the card winds up in.
         ("When you cycle this card, draw a card.", "Test", WHERE_A_DISCARD_ENDS),
         ("When you cycle or discard this card, you gain 1 life.", "Test", WHERE_A_DISCARD_ENDS),
@@ -324,10 +347,15 @@ fn a_card_name_is_not_a_cast_keyword() {
     }
 }
 
+/// How a delayed trigger begins that watches the creature the sentence before it chose (CR 603.7; Lucius the Eternal). What it does
+/// ("return this card from exile") says nothing about where the ability that creates it functions.
+const ABOUT_THE_CHOSEN_CREATURE: &str = "when that creature leaves the battlefield, ";
+
 /// The triggered abilities of an Oracle text: each line and quoted ability, its reminder text left out, cut into sentences, a
 /// sentence that starts with "when", "whenever" or "at" (after an ability word's dash) beginning one and the sentences after
 /// it in the same part continuing it ("If you do, return this card from your graveyard ..."). A delayed trigger an ability
-/// creates ("at the beginning of the next end step") is no ability of its card and functions from no zone (CR 603.7).
+/// creates ("at the beginning of the next end step", "when that creature leaves the battlefield") is no ability of its card and
+/// functions from no zone (CR 603.7).
 fn oracle_abilities(text: &str) -> Vec<String> {
     // Reminder text is not an ability (CR 207.2): a Role's "(... When this token is put into a graveyard, ...)" describes the
     // token's own ability, not one of the card that makes it.
@@ -338,12 +366,15 @@ fn oracle_abilities(text: &str) -> Vec<String> {
         for sentence in part.split(". ") {
             let s = sentence.trim();
             let s = match s.find(" - ") {
-                Some(at) if s[..at].split(' ').count() <= 3 => s[at + 3..].trim(),
+                Some(at) if s[..at].split(' ').count() <= 4 => s[at + 3..].trim(),
                 _ => s,
             };
             if s.starts_with("when ") || s.starts_with("whenever ") || s.starts_with("at ") {
+                let about_what_was_chosen = current.is_some() && s.starts_with(ABOUT_THE_CHOSEN_CREATURE);
                 abilities.extend(current.take());
-                let delayed = s.starts_with("at the beginning of the next") || s.starts_with("at the beginning of your next");
+                let delayed = about_what_was_chosen
+                    || s.starts_with("at the beginning of the next")
+                    || s.starts_with("at the beginning of your next");
                 current = (!delayed).then(|| s.to_string());
             } else if let Some(ability) = current.as_mut() {
                 ability.push_str(". ");
@@ -353,6 +384,15 @@ fn oracle_abilities(text: &str) -> Vec<String> {
         abilities.extend(current);
     }
     abilities
+}
+
+#[test]
+fn a_delayed_trigger_an_ability_creates_is_no_ability_of_the_card() {
+    let text = "Armour of Shrieking Souls \u{2014} When Lucius the Eternal dies, exile it and choose target creature an opponent controls. When that creature leaves the battlefield, return this card from exile to the battlefield under its owner's control.";
+    assert_eq!(oracle_abilities(text), vec!["when lucius the eternal dies, exile it and choose target creature an opponent controls".to_string()]);
+    // On its own it is no delayed trigger of the line.
+    let text = "When that creature leaves the battlefield, return this card from exile to the battlefield.";
+    assert_eq!(oracle_abilities(text).len(), 1);
 }
 
 #[test]

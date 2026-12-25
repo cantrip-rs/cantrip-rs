@@ -1,0 +1,6 @@
+{
+  "name": "Tin Street Market",
+  "manaCost": "{4}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}, Discard a card: Draw a card.\""
+}

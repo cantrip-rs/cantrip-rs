@@ -1,0 +1,8 @@
+{
+  "name": "Embereth Skyblazer",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Knight",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "During your turn, this creature has flying.\nWhenever this creature attacks, you may pay {2}{R}. If you do, creatures you control get +X/+0 until end of turn, where X is the number of opponents you have."
+}

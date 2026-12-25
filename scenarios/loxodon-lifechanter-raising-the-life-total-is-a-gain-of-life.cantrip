@@ -1,0 +1,53 @@
+# Loxodon Lifechanter: "you may have your life total become the total toughness of creatures you control" (CR 119.5: you gain
+# or lose the difference). At 3 life Bot1 controls the Lifechanter (toughness 6) and Ajani's Pridemate (toughness 2): the
+# total becomes 8, Bot2's Giant Spider not counted. Raising it is one gain of life, so the Pridemate gets one +1/+1 counter.
+
+[Life]
+Bot1: 3
+
+[Bot1 Deck]
+Loxodon Lifechanter
+Ajani's Pridemate
+Black Lotus
+Black Lotus
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Giant Spider
+Black Lotus
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Giant Spider.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Pridemate.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Loxodon Lifechanter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 8
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 8
+Bot2.Battlefield = Giant Spider; Forest
+Bot1.Battlefield.Ajani's Pridemate.Power = 3

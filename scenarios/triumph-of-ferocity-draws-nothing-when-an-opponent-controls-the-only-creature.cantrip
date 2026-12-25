@@ -1,0 +1,46 @@
+# Triumph of Ferocity cast on turn 1 with Black Lotus (GGG) and Bot1 controls no creature. Bot2's Llanowar Elves (1/1) is the only
+# creature, so at Bot1's upkeep on turn 3 no card is drawn; only the draw step draws (Plains).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Triumph of Ferocity
+Island
+Island
+Island
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Triumph of Ferocity.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Battlefield.Llanowar Elves.Power = 1

@@ -1,0 +1,16 @@
+{
+  "name": "Steel Seraph",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Angel",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Prototype {1}{W}{W} — 3/3 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\nFlying\nAt the beginning of combat on your turn, target creature you control gains your choice of flying, vigilance, or lifelink until end of turn.",
+  "keywords": [
+    "Flying"
+  ],
+  "prototype": {
+    "manaCost": "{1}{W}{W}",
+    "power": 3,
+    "toughness": 3
+  }
+}

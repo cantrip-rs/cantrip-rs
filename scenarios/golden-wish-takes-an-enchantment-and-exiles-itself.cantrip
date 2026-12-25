@@ -1,0 +1,33 @@
+# Golden Wish: "an artifact or enchantment card" (CR 205.2a). Black Lotus (white), Mox Pearl and Mox Emerald pay for it. Ghostly Flame
+# is an enchantment, so it is offered and taken; Lightning Bolt is not. Golden Wish is exiled as it resolves.
+
+[Bot1 Deck]
+Golden Wish
+Black Lotus
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot1 Sideboard]
+Lightning Bolt
+Ghostly Flame
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Golden Wish.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Choose(Ghostly Flame)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Sideboard = Lightning Bolt
+Exile = Golden Wish
+Stack.Count = 0

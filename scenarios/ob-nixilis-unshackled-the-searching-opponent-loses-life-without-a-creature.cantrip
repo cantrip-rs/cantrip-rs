@@ -1,0 +1,46 @@
+# Three players: Bot3 searches with Rampant Growth and controls no creature. "That player" is Bot3 alone: nothing is sacrificed
+# and Bot3 loses 10 life all the same (CR 608.2c, 609.3), while Bot2 keeps Memnite and its life.
+
+[Bot1 Deck]
+Gleemox x6
+Ob Nixilis, Unshackled
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Gleemox x2
+Rampant Growth
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ob Nixilis, Unshackled.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Rampant Growth.Cast
+Bot3.Battlefield.Gleemox.Activate(Color: Green)
+Bot3.Battlefield.Gleemox.Activate(Color: Green)
+Bot3.Search(Forest)
+
+[Expect]
+Bot3.Life = 10
+Bot2.Life = 20
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Ob Nixilis, Unshackled.Power = 4

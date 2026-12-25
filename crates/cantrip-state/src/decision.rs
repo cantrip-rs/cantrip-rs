@@ -1437,10 +1437,15 @@ impl BlockCapacity {
 /// if able (Lure); with no attacker, `blocker` blocks if able, whichever attacker it blocks ("target creature blocks this turn
 /// if able"); with no blocker, `attacker` is blocked if able, by any creature ("must be blocked if able"). At least one of the
 /// two is named. An attacker is blocked through its band too (CR 702.22h).
+///
+/// `exactly_one`, of a requirement on an attacker alone: it is blocked by exactly one creature if able (Nacatl War-Pride), so a
+/// second creature blocking it leaves the requirement unobeyed again. It forbids nothing (CR 509.1b): where it can't be obeyed, or
+/// where more requirements are obeyed without it, any number of creatures may block the attacker, or none.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct RequiredBlock {
     pub blocker: Option<ObjectId>,
     pub attacker: Option<ObjectId>,
+    pub exactly_one: bool,
 }
 
 /// What one static ability asks for declaring `blocker` as a blocker of `attacker` (CR 509.1d), with the permanent asking it,
@@ -1472,10 +1477,16 @@ impl BlockRequirements {
         r.blocker.is_none_or(|b| b == blocker) && r.attacker.is_none_or(|a| self.blocks_through(declared, a))
     }
 
+    /// Whether `blocks` obey `r` as a whole: some block does, and no second one where exactly one creature is to block.
+    pub fn obeyed_by(&self, r: &RequiredBlock, blocks: &[(ObjectId, ObjectId)]) -> bool {
+        let mut matching = blocks.iter().filter(|&&(b, x)| self.obeys(r, b, x));
+        matching.next().is_some() && !(r.exactly_one && matching.next().is_some())
+    }
+
     /// How many of the requirements a declaration obeys (CR 509.1c): each one some block matches, as declared or through the
-    /// attacker's band - so one block of a band may obey two.
+    /// attacker's band - so one block of a band may obey two - and by no second block for one that asks for exactly one.
     pub fn obeyed(&self, blocks: &[(ObjectId, ObjectId)]) -> u32 {
-        crate::count_u32(self.required.iter().filter(|r| blocks.iter().any(|&(b, x)| self.obeys(r, b, x))).count())
+        crate::count_u32(self.required.iter().filter(|r| self.obeyed_by(r, blocks)).count())
     }
 
     /// The fewest and most creatures that may block `attacker` (1 and any number for one not listed).

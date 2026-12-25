@@ -1,0 +1,56 @@
+# Ugin's Construct {4}, 4/5: "When this creature enters, sacrifice a permanent that's one or more colors." Bot1 has only colorless permanents
+# (Mox Pearl, Mox Ruby, Mox Jet, an Island) when the Construct enters, so nothing is sacrificed. Bot2's Grizzly Bears (green) is colored but is not
+# Bot1's, so it is not offered either and stays on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ugin's Construct
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ugin's Construct.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ugin's Construct.Power = 4
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard.Count = 0

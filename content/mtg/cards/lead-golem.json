@@ -1,0 +1,8 @@
+{
+  "name": "Lead Golem",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Whenever this creature attacks, it doesn't untap during its controller's next untap step."
+}

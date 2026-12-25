@@ -1,0 +1,83 @@
+# Hakim, Loreweaver ({U}{U}, {T}: Destroy all Auras attached to Hakim) destroys Bot1's Holy Strength and Bot2's Pacifism on it,
+# both owners' Auras at once. Lightning Greaves, attached to Hakim too but no Aura, stays, and so does the Unholy Strength on
+# Bot2's Memnite.
+
+[Bot1 Deck]
+Hakim, Loreweaver
+Black Lotus x3
+Mox Pearl
+Holy Strength
+Lightning Greaves
+Island x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Mox Jet
+Pacifism
+Unholy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hakim, Loreweaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Hakim, Loreweaver)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Hakim, Loreweaver)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Unholy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lightning Greaves.Activate(Bot1.Battlefield.Hakim, Loreweaver)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hakim, Loreweaver.Toughness = 6
+Bot1.Battlefield.Hakim, Loreweaver.Activate(Ability: Destroy all Auras)
+? Bot1.Mana =
+? Bot1.Battlefield.Hakim, Loreweaver.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Pearl; Hakim, Loreweaver; Lightning Greaves
+Bot1.Battlefield.Hakim, Loreweaver.Toughness = 4
+Bot1.Graveyard = Holy Strength; Black Lotus; Black Lotus; Black Lotus
+Bot2.Battlefield = Memnite; Mox Jet; Unholy Strength
+Bot2.Graveyard = Pacifism; Black Lotus

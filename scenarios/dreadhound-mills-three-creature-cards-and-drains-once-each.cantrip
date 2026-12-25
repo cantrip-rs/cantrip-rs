@@ -1,0 +1,51 @@
+# Dreadhound's "When this creature enters, mill three cards" (CR 701.17a) puts three Grizzly Bears into Bot1's graveyard from the
+# library. Each is a creature card put into a graveyard from a library, so each triggers "each opponent loses 1 life" separately
+# (CR 603.6a): three triggers, three life. The ETB mill is not a creature dying, and no creature dies here.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Dreadhound
+Grizzly Bears x3
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dreadhound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard = Grizzly Bears; Grizzly Bears; Grizzly Bears
+Bot1.Library.Top = Plains
+Bot1.Battlefield.Count = 7
+Bot1.Hand.Count = 0
+Stack.Count = 0

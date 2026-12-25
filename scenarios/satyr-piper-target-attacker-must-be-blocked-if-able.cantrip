@@ -1,0 +1,50 @@
+# Satyr Piper, a 2/1: "{3}{G}: Target creature must be blocked this turn if able." (CR 509.1c). On turn 3 Bot1 pays {3}{G} to target its
+# own Satyr Piper, then attacks with it. Bot2's Phyrexian Walker can block it, so declining is refused and the Walker must block.
+# The Walker has no power, so the Piper survives and Bot2 takes nothing.
+
+[Bot1 Deck]
+Mox Emerald x2
+Mox Jet x2
+Satyr Piper
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Satyr Piper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Satyr Piper.Activate(Bot1.Battlefield.Satyr Piper)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Satyr Piper > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Count: 0)
+Bot2.Block(Phyrexian Walker > Satyr Piper)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Satyr Piper.Toughness = 1

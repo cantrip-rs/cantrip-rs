@@ -1,0 +1,54 @@
+# Ajani's Last Stand: "Whenever a creature or planeswalker you control dies". Bot2 bolts Bot1's Liliana of the Veil (loyalty 3): she dies
+# (CR 700.4, 306.9), and Bot1 sacrifices the Last Stand for the 4/4 white Avatar with flying. No Plains is needed for this ability.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Ajani's Last Stand
+Liliana of the Veil
+Mox Ruby
+Forest
+Black Lotus
+Forest x12
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ajani's Last Stand.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Liliana of the Veil)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Ajani's Last Stand; Liliana of the Veil; Black Lotus; Black Lotus
+Bot1.Battlefield.Avatar Token.Token = true
+Bot1.Battlefield.Avatar Token.Power = 4
+Bot1.Battlefield.Avatar Token.Toughness = 4
+Bot1.Battlefield.Avatar Token.Colors = White
+Bot1.Battlefield.Avatar Token.Keywords = Flying

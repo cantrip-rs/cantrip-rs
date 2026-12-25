@@ -1,0 +1,41 @@
+# Aradesh, the Founder: "Whenever a creature you control attacks, if it enlisted a creature this combat, the creature
+# that attacked gains double strike until end of turn. If that creature's power is 4 or greater, draw a card." Bot2's
+# Benalish Faithbonder (1/3) enlists Memnite and attacks Bot1, who controls Aradesh. Only the enlist trigger is on the
+# stack, and Bot1 takes 2, once.
+
+[Bot1 Deck]
+Black Lotus
+Aradesh, the Founder
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Benalish Faithbonder
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aradesh, the Founder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Benalish Faithbonder.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Benalish Faithbonder > Bot1)
+Bot2.Choose(Memnite)
+? Stack.Count = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18

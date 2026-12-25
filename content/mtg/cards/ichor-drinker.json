@@ -1,0 +1,11 @@
+{
+  "name": "Ichor Drinker",
+  "manaCost": "{B}",
+  "type": "Creature — Phyrexian Vampire",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Lifelink\n{B}, Exile this card from your graveyard: Incubate 2. Activate only as a sorcery. (Create an Incubator token with two +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)",
+  "keywords": [
+    "Lifelink"
+  ]
+}

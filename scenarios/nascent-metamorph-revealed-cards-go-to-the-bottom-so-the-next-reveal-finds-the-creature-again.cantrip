@@ -1,0 +1,80 @@
+# Nascent Metamorph copies Grizzly Bears (2/2) on turn 5, the first creature in Bot2's library after Bot2's draws. The revealed Bears
+# goes to the bottom of Bot2's library (CR 401.4), so on turn 9 the reveal runs through the Forests and finds the Bears at the
+# bottom: the Metamorph is a 2/2 copy again. Had the revealed card stayed on top, Bot2 would draw it on turn 6, and the reveal on
+# turn 9 would find no creature in the Forests, leaving the Metamorph a 1/1. Bot2: 20 - 2 - 2 = 16.
+
+[Bot1 Deck]
+Island
+Island
+Nascent Metamorph
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x9
+Grizzly Bears
+Memnite
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Nascent Metamorph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Nascent Metamorph > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Nascent Metamorph > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Grizzly Bears.Power = 2

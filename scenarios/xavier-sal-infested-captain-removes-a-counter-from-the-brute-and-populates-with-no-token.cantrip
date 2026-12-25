@@ -1,0 +1,55 @@
+# Xavier Sal, Infested Captain, cast on turn 1 with three Gleemox (B, G, U). On turn 3 Bot1 casts Brambleback Brute ({2}{R}, with two
+# -1/-1 counters, so a 2/2 on a 4/4 base) and taps Xavier, removing one counter from another permanent it controls (CR 118.3, 122.1).
+# Bot1 controls no creature token, so populate has nothing to copy: it asks nothing and makes nothing (CR 701.36b). The Brute is 3/3
+# with one -1/-1 counter left.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Xavier Sal, Infested Captain
+Brambleback Brute
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Xavier Sal, Infested Captain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brambleback Brute.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brambleback Brute.Power = 2
+Bot1.Battlefield.Xavier Sal, Infested Captain.Activate(Ability: Populate)
+Bot1.RemoveCounters(Brambleback Brute: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Brambleback Brute.Power = 3
+Bot1.Battlefield.Brambleback Brute.Counters.MinusOneMinusOne = 1

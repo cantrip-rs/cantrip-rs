@@ -1,0 +1,8 @@
+{
+  "name": "Neurok Replica",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Wizard",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{1}{U}, Sacrifice this creature: Return target creature to its owner's hand."
+}

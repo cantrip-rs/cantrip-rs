@@ -1,0 +1,29 @@
+# Leonin Warleader attacks Bot2, and its controller chooses what each Cat attacks on its own (CR 508.4): one attacks Bot3 and one Bot2.
+[Bot1 Deck]
+Black Lotus
+Plains
+Leonin Warleader
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Leonin Warleader.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Leonin Warleader > Bot2)
+Bot1.Target(Bot3)
+Bot1.Target(Bot2)
+? Combat.Attackers = Leonin Warleader > Bot2; Cat Token > Bot3; Cat Token > Bot2
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot3.Life = 19

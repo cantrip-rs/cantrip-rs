@@ -1,0 +1,6 @@
+{
+  "name": "Isolation Zone",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, exile target creature or enchantment an opponent controls until this enchantment leaves the battlefield. (That permanent returns under its owner's control.)"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Lady Sun",
+  "manaCost": "{1}{U}{U}",
+  "type": "Legendary Creature — Human Advisor",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Return Lady Sun and another target creature to their owners' hands. Activate only during your turn, before attackers are declared."
+}

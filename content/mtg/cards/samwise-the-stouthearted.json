@@ -1,0 +1,11 @@
+{
+  "name": "Samwise the Stouthearted",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Halfling Peasant",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flash\nWhen Samwise enters, choose up to one target permanent card in your graveyard that was put there from the battlefield this turn. Return it to your hand. Then the Ring tempts you.",
+  "keywords": [
+    "Flash"
+  ]
+}

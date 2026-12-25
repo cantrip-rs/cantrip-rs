@@ -1,0 +1,25 @@
+# Traumatic Revelation: "a creature or battle card" (CR 205.2a). Bot2's hand is Invasion of Gobakhan, a battle, and six Islands. Bot1
+# reveals the hand and chooses the battle, which Bot2 discards. Nothing is incubated; the Black Lotus pays {1}{B} and is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Traumatic Revelation
+Swamp x20
+
+[Bot2 Deck]
+Invasion of Gobakhan
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Traumatic Revelation.Cast(Bot2)
+Bot1.Choose(Invasion of Gobakhan)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Invasion of Gobakhan
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Count = 0

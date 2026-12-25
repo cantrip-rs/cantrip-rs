@@ -1,0 +1,8 @@
+{
+  "name": "Vedalken Mesmerist",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, target creature an opponent controls gets -2/-0 until end of turn."
+}

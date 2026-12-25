@@ -1,0 +1,50 @@
+# Black Panther, Claws of Bast: "Whenever a creature you control attacks alone, put a +1/+1 counter on it." Turn 3 Bot1 casts the
+# Panther (3 mana) and Savannah Lions attacks alone: the Lions gets a counter (3/2, CR 508.1, 122.1) and deals 3 (Bot2 20 -> 17).
+# The Panther itself does not attack, so it gets no counter.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Savannah Lions
+Black Panther, Claws of Bast
+Plains
+Island
+Island
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Black Panther, Claws of Bast.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Black Panther, Claws of Bast.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Black Panther, Claws of Bast.Power = 3

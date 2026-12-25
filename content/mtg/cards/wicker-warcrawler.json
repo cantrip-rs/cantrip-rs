@@ -1,0 +1,8 @@
+{
+  "name": "Wicker Warcrawler",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Scarecrow",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Whenever this creature attacks or blocks, put a -1/-1 counter on it at end of combat."
+}

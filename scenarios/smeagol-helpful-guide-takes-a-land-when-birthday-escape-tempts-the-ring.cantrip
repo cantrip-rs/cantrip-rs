@@ -1,0 +1,50 @@
+# Sméagol's second ability is "whenever the Ring tempts you", not only the end step. Bot1 casts Sméagol on turn 3 (Mox Jet for B, Mox Emerald
+# for G, Mox Ruby for the generic), then Birthday Escape with Mox Sapphire for {U}. Birthday Escape draws a card and the Ring tempts Bot1;
+# Sméagol is the only creature, so Bot1 chooses it as Ring-bearer. The tempt triggers Sméagol's reveal: Lightning Bolt, Counterspell and
+# Dark Ritual go to Bot2's graveyard and Island enters tapped under Bot1's control.
+
+[Bot1 Deck]
+Sméagol, Helpful Guide
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Birthday Escape
+Island
+Island x20
+
+[Bot2 Deck]
+Island x8
+Lightning Bolt
+Counterspell
+Dark Ritual
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sméagol, Helpful Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Sméagol, Helpful Guide)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Island.Tapped = true
+Bot2.Library.Count = 19

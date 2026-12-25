@@ -1,0 +1,59 @@
+# Mayael's ability looks at the top five: Alpine Grizzly (power 4), Forest, Swamp, Grizzly Bears (power 2) and Island. Alpine Grizzly
+# is refused, since it is not power 5 or greater, and Bot1 then declines, so nothing enters. All five go to the bottom in the order
+# Bot1 arranges, and the Islands below them stay on top.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mayael the Anima
+Plains
+Island
+Island
+Alpine Grizzly
+Forest
+Swamp
+Grizzly Bears
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mayael the Anima.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mayael the Anima.Activate
+! Bot1.Choose(Alpine Grizzly)
+Bot1.Choose()
+Bot1.Arrange(Forest; Swamp; Alpine Grizzly; Grizzly Bears; Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Ruby; Mox Emerald; Mox Jet; Mox Sapphire; Island; Mayael the Anima
+Bot1.Looked = Alpine Grizzly; Forest; Swamp; Grizzly Bears; Island
+Bot1.Hand = Island
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Forest; Swamp; Alpine Grizzly; Grizzly Bears; Island

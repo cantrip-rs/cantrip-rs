@@ -1,0 +1,6 @@
+{
+  "name": "Full Flowering",
+  "manaCost": "{X}{X}{G}",
+  "type": "Sorcery",
+  "oracleText": "Populate X times. (To populate, create a token that's a copy of a creature token you control. Do this X times.)"
+}

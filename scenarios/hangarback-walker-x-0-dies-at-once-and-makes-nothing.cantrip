@@ -1,0 +1,28 @@
+# Hangarback Walker cast with X=0 is a 0/0 that dies as soon as it enters (CR 704.5f). It had no +1/+1 counters, so its death trigger makes no
+# Thopter at all (CR 122.1, 111.4). Bot1 keeps only its Mox Jet.
+
+[Bot1 Deck]
+Hangarback Walker
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Hangarback Walker.Cast(X: 0)
+Bot1.Pass
+[T2 Bot2.Main1]
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Hangarback Walker
+Bot1.Battlefield = Mox Jet
+Bot1.Battlefield.Thopter Token = (absent)
+Stack.Count = 0

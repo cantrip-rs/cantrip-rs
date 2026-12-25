@@ -1,0 +1,35 @@
+# Faerie Mechanist: Grizzly Bears, Serra Angel and an Island are not artifacts, so Bot1 takes nothing and orders the three onto the bottom.
+
+[Bot1 Deck]
+Faerie Mechanist
+Black Lotus
+Mox Ruby
+Island
+Island
+Island
+Island
+Grizzly Bears
+Serra Angel
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Faerie Mechanist.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Grizzly Bears; Serra Angel; Island)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library = Island; Island; Grizzly Bears; Serra Angel; Island

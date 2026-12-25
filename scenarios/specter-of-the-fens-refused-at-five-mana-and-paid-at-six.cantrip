@@ -1,0 +1,39 @@
+# Specter of the Fens: "{5}{B}: Target opponent loses 2 life and you gain 2 life." It has flying. Turn 1 Bot1 casts it ({3}{B}) with Black Lotus and a Swamp.
+# On turn 3 Bot1 taps Black Lotus (BBB), Mox Jet and one Swamp: five mana, and no sixth source is on the battlefield yet, so the {5}{B} ability is
+# refused. Only then does Bot1 play its second Swamp, tap it and pay the ability: Bot2 drops to 18 and Bot1 gains 2 (22).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Specter of the Fens
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Specter of the Fens.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+! Bot1.Battlefield.Specter of the Fens.Activate(Bot2; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Specter of the Fens.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
+? Bot1.Battlefield.Specter of the Fens.Keywords = Flying

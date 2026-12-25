@@ -1,0 +1,8 @@
+{
+  "name": "Augur of Skulls",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Skeleton Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{B}: Regenerate this creature.\nSacrifice this creature: Target player discards two cards. Activate only during your upkeep."
+}

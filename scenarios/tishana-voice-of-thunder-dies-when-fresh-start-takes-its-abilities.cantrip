@@ -1,0 +1,40 @@
+# Tishana, Voice of Thunder: "power and toughness are each equal to the number of cards in your hand." Cast on turn 1 with two Black Lotus (green
+# and blue) and Mox Sapphire, after an Island is played. On turn 3 a second Island pays {1}{U} for Fresh Start, a flash aura: -5/-0 and loses all
+# abilities. Tishana's own P/T is then 0/0 (its lost-ability value), so it dies: Battlefield is Mox Sapphire and two Islands.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Tishana, Voice of Thunder
+Fresh Start
+Island x2
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tishana, Voice of Thunder.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fresh Start.Cast(Bot1.Battlefield.Tishana, Voice of Thunder)
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3

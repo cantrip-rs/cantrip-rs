@@ -1,0 +1,8 @@
+{
+  "name": "Honorable Scout",
+  "manaCost": "{W}",
+  "type": "Creature — Human Soldier Scout",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you gain 2 life for each black and/or red creature target opponent controls."
+}

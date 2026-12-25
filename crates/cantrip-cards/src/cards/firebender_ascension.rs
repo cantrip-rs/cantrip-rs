@@ -24,12 +24,6 @@ fn your_attacking_creature_causes_its_ability_to_trigger(q: &dyn Query, me: &Ask
     }
 }
 
-/// "Create a 2/2 red Soldier creature token with firebending 1" (CR 111.1, 701.7).
-fn create_a_firebending_soldier(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &FIREBENDING_SOLDIER, 1)?;
-    Ok(())
-}
-
 const ASK: Question = Question::new("CopyAbility", "copy that triggered ability?", "You may choose new targets for the copy", "Copy it", "Don't copy");
 
 /// "Put a quest counter on this enchantment. Then if it has four or more quest counters on it, you may copy that ability. You may
@@ -48,7 +42,7 @@ fn quest_counter_then_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(THIS_ENTERS, create_a_firebending_soldier, "When this enchantment enters, create a 2/2 red Soldier creature token with firebending 1."),
+        triggered(THIS_ENTERS, tokens::create_a_firebending_soldier, "When this enchantment enters, create a 2/2 red Soldier creature token with firebending 1."),
         triggered(
             when_asked(EventMask::TRIGGER_ON_STACK, your_attacking_creature_causes_its_ability_to_trigger),
             quest_counter_then_copy,

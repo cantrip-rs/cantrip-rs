@@ -1,0 +1,59 @@
+# Spider-Man, Hometown Hero {4}{R} (CR 603.1, 509.1b): "When Spider-Man enters, target creature with power 2 or less can't be blocked
+# this turn." Cast on turn 3 with Black Lotus (3, red), Mox Ruby (R) and Mox Pearl (W). Elite Vanguard (power exactly 2) is cast on turn 1
+# and is the target, so it qualifies at the limit. Spider-Man itself (power 5) is refused as the target, and so is a player. On turn 3
+# Vanguard attacks, and Bot2's Memnite and Ornithopter are both refused as blockers because the attacker can't be blocked: Bot2 takes 2.
+
+[Bot1 Deck]
+Spider-Man, Hometown Hero
+Black Lotus
+Mox Ruby
+Mox Pearl
+Memnite
+Elite Vanguard
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spider-Man, Hometown Hero.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Spider-Man, Hometown Hero)
+! Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elite Vanguard > Bot2)
+! Bot2.Block(Ornithopter > Elite Vanguard)
+! Bot2.Block(Memnite > Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18

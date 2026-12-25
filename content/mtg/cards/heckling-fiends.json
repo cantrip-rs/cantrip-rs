@@ -1,0 +1,8 @@
+{
+  "name": "Heckling Fiends",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Devil",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{2}{R}: Target creature attacks this turn if able."
+}

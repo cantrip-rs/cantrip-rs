@@ -1,0 +1,51 @@
+# Ringsight {1}{U}{B} sorcery: "The Ring tempts you. Search your library for a card that shares a color with a legendary creature you
+# control, reveal it, put it into your hand, then shuffle." Bot2 controls Basri, Tomorrow's Champion (white legendary), but Bot1 controls
+# no creature at all. Samwise the Stouthearted (white, legendary) is in Bot1's library and shares a color with Basri, yet Basri is not
+# Bot1's creature, so no color is searched for and Samwise cannot be chosen. With no creature for Bot1 there is no Ring-bearer prompt.
+# Opening hand: Plains, Mox Pearl, Mox Sapphire, Mox Jet, Ringsight, Plains, Plains. Turn 3's draw is the first Plains of the library.
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Ringsight
+Plains
+Plains
+Plains
+Samwise the Stouthearted
+Plains x6
+[Bot2 Deck]
+Plains
+Basri, Tomorrow's Champion
+Island x18
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Basri, Tomorrow's Champion.Cast
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ringsight.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Samwise the Stouthearted)
+Bot1.Search()
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Emblems = The Ring
+Bot1.Hand = Plains; Plains; Plains
+Bot1.Library.Count = 7
+Bot1.Graveyard = Ringsight
+Bot1.Battlefield = Plains; Mox Pearl; Mox Sapphire; Mox Jet

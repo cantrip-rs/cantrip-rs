@@ -1,0 +1,46 @@
+# Stirring Wildwood enters tapped on turn 1. On turn 3 it taps for {W} as a land. On turn 7 Forest and two Plains pay {1}{G}{W}
+# and it attacks as a 3/4 green-and-white Elemental with reach; Bot2 takes 3. On turn 9 it is only a land again.
+
+[Bot1 Deck]
+Stirring Wildwood
+Forest
+Plains x21
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Stirring Wildwood.Play
+? Bot1.Battlefield.Stirring Wildwood.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Stirring Wildwood.Activate(Color: White)
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Stirring Wildwood.Types = Land
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Stirring Wildwood.Activate(Ability: {1}{G}{W})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Stirring Wildwood.Types = Land; Creature
+? Bot1.Battlefield.Stirring Wildwood.Subtypes = Elemental
+? Bot1.Battlefield.Stirring Wildwood.Colors = Green; White
+? Bot1.Battlefield.Stirring Wildwood.Power = 3
+? Bot1.Battlefield.Stirring Wildwood.Toughness = 4
+? Bot1.Battlefield.Stirring Wildwood.Keywords = Reach
+Bot1.Attack(Stirring Wildwood > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 17
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Stirring Wildwood.Types = Land
+
+[Expect]
+Turn = 9
+Bot2.Life = 17
+Bot1.Battlefield.Stirring Wildwood.Types = Land

@@ -1,0 +1,37 @@
+# Yawgmoth's Agenda replaces its own move to its controller's graveyard (CR 614.1a, 614.12): Bot2's Disenchant destroys it and it is exiled. The
+# Disenchant goes to Bot2's graveyard, as only "your graveyard" is named.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Black Lotus
+Yawgmoth's Agenda
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Yawgmoth's Agenda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Yawgmoth's Agenda)
+[T2 Bot2.Main2]
+
+[Expect]
+Exile = Yawgmoth's Agenda
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Disenchant

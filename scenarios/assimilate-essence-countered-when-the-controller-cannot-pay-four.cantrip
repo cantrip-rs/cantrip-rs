@@ -1,0 +1,51 @@
+# Assimilate Essence counters Bot2's Memnite. Bot2 has only three mana (Mox Jet, Mox Ruby, Mox Pearl; no Island), so it cannot pay {4} and is
+# not asked at all (CR 118.12): the Memnite is countered and Bot1 makes no Incubator. Bot2's three moxes then fail the {4} payment
+# (`! Bot2.PayCost`); a {3} ask would be payable and would let the Memnite resolve.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Assimilate Essence
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Assimilate Essence.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+! Bot2.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Assimilate Essence
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Count = 3

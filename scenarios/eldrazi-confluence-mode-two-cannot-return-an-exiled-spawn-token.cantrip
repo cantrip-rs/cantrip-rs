@@ -1,0 +1,68 @@
+# Eldrazi Confluence mode 2 on a token: Essence Feed on turn 3 makes three Eldrazi Spawn tokens for Bot1. On turn 5 mode 2 exiles one of
+# them, and a token that has left the battlefield can't come back (CR 111.8). Mode 3 chosen twice makes two Scions. Bot1 ends with two
+# Spawn, two Scions, three Moxes and two Wastes (nine permanents).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Wastes
+Wastes
+Essence Feed
+Eldrazi Confluence
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Essence Feed.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wastes#1.Activate
+Bot1.Battlefield.Wastes#2.Activate
+Bot1.Hand.Eldrazi Confluence.Cast
+Bot1.Modes(2; 3; 3)
+Bot1.Target(Eldrazi Spawn Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Count = 9
+? Exile.Count = 0
+? Bot1.Graveyard = Eldrazi Confluence; Essence Feed; Black Lotus
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Count = 9
+Exile.Count = 0
+Bot1.Graveyard = Eldrazi Confluence; Essence Feed; Black Lotus

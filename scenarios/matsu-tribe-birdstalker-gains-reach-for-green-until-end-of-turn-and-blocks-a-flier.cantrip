@@ -1,0 +1,60 @@
+# Matsu-Tribe Birdstalker (CR 702.17b, 509.1b, 514.2): "{G}: This creature gains reach until end of turn." Red mana can't pay for it. On turn 4
+# the Forest's {G} does; the Birdstalker blocks one Ornithopter and kills it. On turn 6 the reach is gone, and it can't block the other.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Matsu-Tribe Birdstalker
+Island x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Matsu-Tribe Birdstalker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Matsu-Tribe Birdstalker.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Matsu-Tribe Birdstalker.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Matsu-Tribe Birdstalker.Keywords = Reach
+Bot2.Attack(Ornithopter#1 > Bot1)
+Bot1.Block(Matsu-Tribe Birdstalker > Ornithopter#1)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Ornithopter#2 = (absent)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Matsu-Tribe Birdstalker.Keywords = (absent)
+Bot2.Attack(Ornithopter > Bot1)
+! Bot1.Block(Matsu-Tribe Birdstalker > Ornithopter)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Matsu-Tribe Birdstalker.Tapped = false

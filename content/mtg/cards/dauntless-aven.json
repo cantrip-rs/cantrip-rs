@@ -1,0 +1,11 @@
+{
+  "name": "Dauntless Aven",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Bird Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature attacks, untap target creature you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

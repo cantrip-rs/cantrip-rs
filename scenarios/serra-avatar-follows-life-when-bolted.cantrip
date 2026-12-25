@@ -1,0 +1,54 @@
+# Serra Avatar: "power and toughness are each equal to your life total" follows Bot1's life as it changes. Cast at 20 life as a
+# 20/20 (the same seven mana as the Platinum Angel line); Bot2's Lightning Bolt takes Bot1 to 17, so it is a 17/17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Mox Jet
+Mox Emerald
+Serra Avatar
+Plains
+Plains x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Serra Avatar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Life = 17
+Bot1.Battlefield.Serra Avatar.Power = 17
+Bot1.Battlefield.Serra Avatar.Toughness = 17

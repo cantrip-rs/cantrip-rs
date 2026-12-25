@@ -1,0 +1,52 @@
+# Apex of Power: "If this spell was cast from your hand, add ten mana of any one color." Silent-Blade Oni has Bot1 cast it from Bot2's
+# hand, which is not Bot1's (CR 109.5, 400.3): Bot1 adds no mana, and still exiles its own top seven cards.
+
+[Bot1 Deck]
+Memnite
+Silent-Blade Oni
+Black Lotus
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Serra Angel
+Apex of Power
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Silent-Blade Oni.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Apex of Power)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Exile.Count = 7
+
+[Expect]
+Bot2.Graveyard = Apex of Power

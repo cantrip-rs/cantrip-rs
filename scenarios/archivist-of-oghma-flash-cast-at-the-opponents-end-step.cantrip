@@ -1,0 +1,26 @@
+# Archivist of Oghma (2/2 flash, {1}{W}): Bot1 has two Gleemox, left untapped on turn 1, and casts the Archivist in Bot2's end step on
+# turn 2. Without flash the cast would be refused; with it the Archivist is on the battlefield as a 2/2 on turn 3.
+[Bot1 Deck]
+Gleemox x2
+Archivist of Oghma
+Island x8
+[Bot2 Deck]
+Swamp x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Archivist of Oghma.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Archivist of Oghma.Power = 2
+Bot1.Battlefield.Archivist of Oghma.Toughness = 2
+Bot2.Life = 20

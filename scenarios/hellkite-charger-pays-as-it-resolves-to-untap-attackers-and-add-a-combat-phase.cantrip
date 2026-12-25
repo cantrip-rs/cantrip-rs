@@ -1,0 +1,118 @@
+# Hellkite Charger (flying, haste). "Whenever this creature attacks, you may pay {5}{R}{R}. If you do, untap all attacking creatures
+# and after this phase, there is an additional combat phase." Bot1 casts it on turn 11 with six Mountains, then attacks with haste
+# the same turn. With every Mountain tapped there is no payment to make, so the trigger resolves without a question (CR 118.12a) and
+# the attack deals 5 (20 to 15). Savannah Lions cannot block a flyer (refused). On turn 13 Bot1 has seven Mountains: the attack's
+# trigger is paid as it resolves ({5}{R}{R}, all seven tapped into the pool first), so the Charger untaps and the combat phase is
+# added. Its additional combat attacks again and the trigger fires again; with no mana left nothing is paid, and that second attack
+# deals 5 (10 to 5). No third combat follows.
+
+[Bot1 Deck]
+Hellkite Charger
+Mountain x26
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Hand.Hellkite Charger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hellkite Charger.Power = 5
+Bot1.Attack(Hellkite Charger > Bot2)
+? Stack.Count = 1
+! Bot2.Block(Savannah Lions > Hellkite Charger)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+[T11 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Hellkite Charger > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Battlefield.Mountain#7.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Battlefield.Hellkite Charger.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 10
+Bot1.Attack(Hellkite Charger > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 5
+[T13 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 5
+Turn = 13
+Bot1.Battlefield.Hellkite Charger.Tapped = true

@@ -1,0 +1,80 @@
+# Gyrus, Waker of Corpses is cast with X = 2, five mana, so it enters with five +1/+1 counters: a 5/5 (CR 614.1c, 601.2h). On
+# turn 5 it attacks Bot2, and "you may exile target creature card with lesser power from your graveyard" is asked as the ability
+# resolves: the Llanowar Elves (power 1, less than 5) is the only target, so it is chosen automatically. Bot1 accepts. The token
+# copy is tapped and attacking Bot2 (CR 508.4); it deals one, and Gyrus deals five. The token is exiled at end of combat, and the
+# Elves card is exiled. Bot2 is at 14.
+
+[Bot1 Deck]
+Mox Emerald
+Llanowar Elves
+Shock
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Gyrus, Waker of Corpses
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gyrus, Waker of Corpses.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gyrus, Waker of Corpses.Counters.PlusOnePlusOne = 5
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gyrus, Waker of Corpses > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers.Count = 2
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Gyrus, Waker of Corpses.Power = 5
+Bot1.Battlefield.Gyrus, Waker of Corpses.Counters.PlusOnePlusOne = 5
+Exile = Llanowar Elves
+Bot1.Battlefield.Llanowar Elves = (absent)

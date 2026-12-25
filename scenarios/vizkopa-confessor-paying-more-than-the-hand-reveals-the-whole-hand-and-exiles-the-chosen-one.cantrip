@@ -1,0 +1,47 @@
+# Vizkopa Confessor: "Target opponent reveals that many cards": a player reveals as many as they can. Bot2's seven cards are Lightning Bolt,
+# Memnite and five Islands, so its hand holds all seven. Turn 1 Bot1 pays 8 life for Vizkopa Confessor (20 to 12), more than the hand
+# holds: Bot2 reveals all seven, Bot1 chooses the Memnite to exile, and the Bolt and the Islands stay in Bot2's hand.
+# Paying 21, more life than Bot1 has, is refused first (CR 119.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Vizkopa Confessor
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Memnite
+Island x5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vizkopa Confessor.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Number(21)
+Bot1.Number(8)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 12
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Life = 12
+Bot2.Life = 20
+Exile = Memnite
+Stack.Count = 0

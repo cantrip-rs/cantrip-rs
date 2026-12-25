@@ -1,0 +1,41 @@
+# Birthing Boughs: its {4} cost is refused on turn 1 with one Mox untapped after the cast (one mana < four). It has no sorcery-speed limit
+# (CR 602.5): on turn 4, Bot2's turn, Bot1 pays {4} from four untapped Moxen and the 2/2 changeling token comes at instant speed.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Birthing Boughs
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Birthing Boughs.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Birthing Boughs.Activate(Mana: short)
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Birthing Boughs.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Birthing Boughs.Tapped = true
+Bot1.Battlefield.Shapeshifter Token.Power = 2
+Bot1.Battlefield.Shapeshifter Token.Toughness = 2
+Bot1.Battlefield.Shapeshifter Token.Keywords = Changeling
+Bot1.Battlefield.Count = 6

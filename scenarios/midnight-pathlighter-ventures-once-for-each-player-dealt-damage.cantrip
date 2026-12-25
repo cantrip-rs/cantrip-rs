@@ -1,0 +1,33 @@
+# Midnight Pathlighter in a three-player game: Pathlighter deals combat damage to Bot2 and Memnite to Bot3 at once. The ability
+# triggers once for each player dealt damage (CR 603.2c), so Bot1 ventures twice.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Midnight Pathlighter
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Midnight Pathlighter.Cast
+Bot1.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Midnight Pathlighter > Bot2; Memnite > Bot3)
+Bot1.Modes(Dungeon of the Mad Mage)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Dungeon = Dungeon of the Mad Mage: Dungeon Level
+Bot1.Life = 21
+Bot2.Life = 18
+Bot3.Life = 19

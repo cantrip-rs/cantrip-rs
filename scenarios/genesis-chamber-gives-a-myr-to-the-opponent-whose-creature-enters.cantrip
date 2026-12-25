@@ -1,0 +1,41 @@
+# Genesis Chamber: "that creature's controller creates a 1/1 colorless Myr artifact creature token." Bot1 controls the untapped
+# Chamber; Bot2 casts Grizzly Bears on turn 2 with Black Lotus (green). The Myr goes to Bot2, the creature's controller, and Bot1
+# gets nothing (CR 603.6a, 111.1).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Genesis Chamber
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Genesis Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Myr Token.Power = 1
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Myr Token.Power = 1
+Bot2.Battlefield.Myr Token.Toughness = 1
+Bot2.Battlefield.Myr Token.Colors = (absent)
+Bot2.Battlefield.Myr Token.Types = Artifact; Creature
+Bot2.Battlefield.Myr Token.Subtypes = Myr
+Bot1.Battlefield.Myr Token = (absent)

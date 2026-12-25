@@ -1,0 +1,45 @@
+# Spectral Lynx: "{B}: Regenerate this creature." (CR 701.19a). Bot2's Shock is lethal on turn 4; Bot1 pays {B} from a Mox Jet in response. The shield
+# replaces the destruction: the Lynx stays on the battlefield, tapped, with its damage removed. Cast on turn 1 for {1}{W} from Mox Pearl and Mox Jet.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Spectral Lynx
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Mountain
+Mountain
+Shock
+Island x3
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spectral Lynx.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Spectral Lynx)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Spectral Lynx.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Spectral Lynx.Tapped = true
+Bot1.Battlefield.Spectral Lynx.Damage = 0
+Bot2.Graveyard = Shock

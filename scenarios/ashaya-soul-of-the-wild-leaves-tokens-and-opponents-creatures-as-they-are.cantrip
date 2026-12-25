@@ -1,0 +1,60 @@
+# Ashaya, Soul of the Wild: "Nontoken creatures you control are Forest lands in addition to their other types." On turn 3 Bot1 has
+# a Forest, a Mountain and Ashaya, three lands. Two Goblin tokens are not lands and Bot2's Ornithopter is not one either: Ashaya
+# stays 3/3. Bot1's own Ornithopter is (4/4), but it came this turn, so as a creature it cannot tap for {G} yet (CR 302.6); on
+# turn 5 it can.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Ruby
+Ashaya, Soul of the Wild
+Mountain
+Dragon Fodder
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashaya, Soul of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashaya, Soul of the Wild.Power = 2
+? Bot1.Battlefield.Ashaya, Soul of the Wild.Types = Creature; Land
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Types = Artifact; Creature
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#1.Types = Creature
+? Bot1.Battlefield.Ashaya, Soul of the Wild.Power = 3
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashaya, Soul of the Wild.Power = 4
+? Bot1.Battlefield.Ornithopter.Subtypes = Forest; Thopter
+! Bot1.Battlefield.Ornithopter.Activate(Ability: Add {G})
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ornithopter.Activate(Ability: Add {G})
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ashaya, Soul of the Wild.Toughness = 4

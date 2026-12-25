@@ -1,0 +1,61 @@
+# Bot2 has Platinum Angel and a life total below 0. Half of it, rounded up, sets power and toughness and is used as it is (CR 107.1b, whose own
+# exception that is): at -1 Malignus is 0/0 and Brute Force makes it 3/3; at -4 it is -2/-2 and the same Brute Force makes it 1/1.
+
+[Life]
+Bot2: 2
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Malignus
+Black Lotus
+Brute Force
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Platinum Angel
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Malignus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Malignus.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Platinum Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Malignus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = -1
+? Bot1.Battlefield.Malignus.Power = 3
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = -4
+Bot1.Battlefield.Malignus.Power = 1
+Bot1.Battlefield.Malignus.Toughness = 1

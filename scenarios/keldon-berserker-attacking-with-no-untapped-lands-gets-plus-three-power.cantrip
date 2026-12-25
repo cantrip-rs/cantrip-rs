@@ -1,0 +1,38 @@
+# Keldon Berserker (2/3, {3}{R}): "Whenever this creature attacks, if you control no untapped lands, it gets +3/+0 until end of turn." Black Lotus (RRR)
+# and a Mountain pay {3}{R} on turn 1. On turn 3 the only land (Mountain) is tapped for mana before combat, so Keldon attacks as 5/3 and Bot2 takes 5 (20 to 15).
+# On turn 4 it is 2/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Keldon Berserker
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Keldon Berserker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Attack(Keldon Berserker > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Keldon Berserker.Power = 5
+? Bot1.Battlefield.Keldon Berserker.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Keldon Berserker.Power = 2
+Bot1.Battlefield.Keldon Berserker.Toughness = 3
+Bot2.Life = 15

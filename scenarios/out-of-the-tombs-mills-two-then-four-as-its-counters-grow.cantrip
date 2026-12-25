@@ -1,0 +1,37 @@
+# Out of the Tombs: "put two eon counters on this enchantment, then mill cards equal to the number of eon counters on it." Two on turn 3
+# and four on turn 5. With cards left in the library each draw is a usual one, so Memnite stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Out of the Tombs
+Swamp x5
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Out of the Tombs.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Out of the Tombs.Counters.Eon = 2
+? Bot1.Graveyard.Count = 3
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Out of the Tombs.Counters.Eon = 2
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Out of the Tombs.Counters.Eon = 4
+
+[Expect]
+Turn = 5
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Count = 1

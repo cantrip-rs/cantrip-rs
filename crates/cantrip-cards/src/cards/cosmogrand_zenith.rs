@@ -3,14 +3,8 @@ use cantrip_mechanics::{flurry, tokens};
 use cantrip_mechanics::effects;
 use cantrip_oracle as oracle;
 
-/// Mode 0: "Create two 1/1 white Human Soldier creature tokens", together (CR 101.4).
-fn make_tokens(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::HUMAN_SOLDIER, 2)?;
-    Ok(())
-}
-
 static MODAL: ModalDef = modes(&[
-    mode(make_tokens, "Create two 1/1 white Human Soldier creature tokens."),
+    mode(tokens::create_human_soldiers::<2>, "Create two 1/1 white Human Soldier creature tokens."),
     mode(effects::plus_one_counter_on_each_creature_you_control, "Put a +1/+1 counter on each creature you control."),
 ]);
 

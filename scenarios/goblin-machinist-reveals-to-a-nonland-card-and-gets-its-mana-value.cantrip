@@ -1,0 +1,45 @@
+# "{2}{R}: Reveal cards from the top of your library until you reveal a nonland card. This creature gets +X/+0 until end of
+# turn, where X is that card's mana value. Put the revealed cards on the bottom of your library in any order." Island, Forest
+# and Hill Giant (mana value 4) are revealed, so Goblin Machinist (0/5) is 4/5. They go under the Swamp in the order Bot1
+# chooses. The pump ends with the turn.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Goblin Machinist
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Mountain
+Island
+Forest
+Hill Giant
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Machinist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Goblin Machinist.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Island; Forest; Hill Giant
+Bot1.Arrange(Hill Giant; Island; Forest)
+? Bot1.Library = Swamp; Hill Giant; Island; Forest
+? Bot1.Battlefield.Goblin Machinist.Power = 4
+? Bot1.Battlefield.Goblin Machinist.Toughness = 5
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Goblin Machinist.Power = 0

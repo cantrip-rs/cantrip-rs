@@ -1,0 +1,8 @@
+{
+  "name": "Folk of An-Havva",
+  "manaCost": "{G}",
+  "type": "Creature — Human",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature blocks, it gets +2/+0 until end of turn."
+}

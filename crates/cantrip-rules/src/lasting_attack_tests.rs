@@ -192,7 +192,7 @@ fn canonical_open_set_reaches_new_creatures_and_only_the_player() {
         controller: P0,
         timestamp,
         affected: source,
-        kind: EffectKind::LastingRule { card, index: 0, about: Target::Player(P0) },
+        kind: EffectKind::LastingRule { card, index: 0, about: Target::Player(P0), value: 0 },
         duration: Duration::UntilNextTurnOf(P0),
         words: Words::NONE,
     });
@@ -219,7 +219,7 @@ fn open_set_with_planeswalkers_bars_the_player_and_their_current_planeswalkers_o
         controller: P0,
         timestamp,
         affected: source,
-        kind: EffectKind::LastingRule { card, index: 0, about: Target::Player(P0) },
+        kind: EffectKind::LastingRule { card, index: 0, about: Target::Player(P0), value: 0 },
         duration: Duration::UntilNextTurnOf(P0),
         words: Words::NONE,
     });
@@ -245,7 +245,7 @@ fn open_set_with_permanents_bars_battles_too_and_waits_for_the_next_turn_it_name
         controller: P0,
         timestamp,
         affected: source,
-        kind: EffectKind::LastingRule { card, index: 0, about: Target::Player(P0) },
+        kind: EffectKind::LastingRule { card, index: 0, about: Target::Player(P0), value: 0 },
         duration: Duration::EndOfNextTurnOf(P1),
         words: Words::NONE,
     };
@@ -271,7 +271,7 @@ fn toll(g: &mut Game, source: ObjectId, you: PlayerId) {
         controller: you,
         timestamp,
         affected: source,
-        kind: EffectKind::LastingRule { card, index: 0, about: Target::Player(you) },
+        kind: EffectKind::LastingRule { card, index: 0, about: Target::Player(you), value: 0 },
         duration: Duration::UntilNextTurnOf(you),
         words: Words::NONE,
     });

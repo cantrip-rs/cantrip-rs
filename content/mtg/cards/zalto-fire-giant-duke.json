@@ -1,0 +1,11 @@
+{
+  "name": "Zalto, Fire Giant Duke",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Giant Barbarian",
+  "power": 7,
+  "toughness": 3,
+  "oracleText": "Trample\nWhenever Zalto is dealt damage, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "keywords": [
+    "Trample"
+  ]
+}

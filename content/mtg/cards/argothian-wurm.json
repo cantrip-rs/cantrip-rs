@@ -1,0 +1,11 @@
+{
+  "name": "Argothian Wurm",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Wurm",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nWhen this creature enters, any player may sacrifice a land of their choice. If a player does, put this creature on top of its owner's library.",
+  "keywords": [
+    "Trample"
+  ]
+}

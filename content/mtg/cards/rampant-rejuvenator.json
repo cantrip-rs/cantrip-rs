@@ -1,0 +1,8 @@
+{
+  "name": "Rampant Rejuvenator",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Plant Hydra",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with two +1/+1 counters on it.\nWhen this creature dies, search your library for up to X basic land cards, where X is this creature's power, put them onto the battlefield, then shuffle."
+}

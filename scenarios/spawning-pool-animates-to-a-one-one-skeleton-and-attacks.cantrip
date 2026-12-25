@@ -1,0 +1,38 @@
+# Spawning Pool enters tapped on turn 1. On turn 5 two Swamps pay {1}{B} and it attacks as a 1/1 black Skeleton: Bot2 takes 1.
+# On turn 7 it is a Land again.
+
+[Bot1 Deck]
+Spawning Pool
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Spawning Pool.Play
+? Bot1.Battlefield.Spawning Pool.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Spawning Pool.Activate(Ability: {1}{B})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Spawning Pool.Types = Land; Creature
+? Bot1.Battlefield.Spawning Pool.Subtypes = Skeleton
+? Bot1.Battlefield.Spawning Pool.Colors = Black
+? Bot1.Battlefield.Spawning Pool.Power = 1
+? Bot1.Battlefield.Spawning Pool.Toughness = 1
+Bot1.Attack(Spawning Pool > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Spawning Pool.Types = Land
+
+[Expect]
+Turn = 7
+Bot2.Life = 19
+Bot1.Battlefield.Spawning Pool.Types = Land

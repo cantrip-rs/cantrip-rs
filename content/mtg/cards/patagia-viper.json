@@ -1,0 +1,11 @@
+{
+  "name": "Patagia Viper",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Snake",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, create two 1/1 green and blue Snake creature tokens.\nWhen this creature enters, sacrifice it unless {U} was spent to cast it.",
+  "keywords": [
+    "Flying"
+  ]
+}

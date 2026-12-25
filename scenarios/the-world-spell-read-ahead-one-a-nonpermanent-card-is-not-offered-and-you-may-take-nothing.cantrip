@@ -1,0 +1,42 @@
+# The World Spell read ahead choosing chapter I: "You may reveal a non-Saga permanent card from among them". Among the seven
+# cards, Shock is no permanent card and can't be taken. Llanowar Elves could be, but Bot1 takes nothing: its hand is the same
+# and all seven go to the bottom of the library, so the Swamp that was the eighth card is on top.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+The World Spell
+Ornithopter
+Shock
+Llanowar Elves
+Island x5
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The World Spell.Cast
+Bot1.Number(1)
+! Bot1.Choose(Shock)
+Bot1.Choose()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Ornithopter
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 28

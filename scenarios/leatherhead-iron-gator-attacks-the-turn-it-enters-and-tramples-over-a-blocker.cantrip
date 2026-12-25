@@ -1,0 +1,38 @@
+# Leatherhead, Iron Gator has haste: it attacks on turn 1, gets two counters and deals 7. On turn 3 it is 9/9 as Phyrexian Walker (0/3)
+# blocks it, and 6 of its damage tramples over.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Leatherhead, Iron Gator
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Leatherhead, Iron Gator.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Leatherhead, Iron Gator > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 13
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Leatherhead, Iron Gator > Bot2)
+Bot2.Block(Phyrexian Walker > Leatherhead, Iron Gator)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 7
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield.Leatherhead, Iron Gator.Counters.PlusOnePlusOne = 4

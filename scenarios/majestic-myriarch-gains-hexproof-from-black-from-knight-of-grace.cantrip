@@ -1,0 +1,73 @@
+# Majestic Myriarch: "hexproof from [quality]" is a hexproof ability (CR 702.11e), so a creature with it gives the Myriarch hexproof from
+# the same quality. Bot1 controls Knight of Grace (first strike, hexproof from black) on turn 5. After the trigger Bot2 can't target the
+# Myriarch with Go for the Throat, a black spell, but its Lightning Bolt, a red one, can (3 damage on a 4/4). On turn 6, before combat,
+# the black spell can target it again.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Majestic Myriarch
+Forest
+Plains
+Knight of Grace
+Island
+Forest x13
+
+[Bot2 Deck]
+Go for the Throat
+Lightning Bolt
+Swamp
+Mountain
+Swamp
+Swamp
+Swamp
+Swamp x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Majestic Myriarch.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Knight of Grace.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Majestic Myriarch.Keywords = FirstStrike
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Majestic Myriarch)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Majestic Myriarch)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Majestic Myriarch.Damage = 3
+[T6 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Majestic Myriarch)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Majestic Myriarch = (absent)
+
+[Expect]
+Turn = 6
+Bot1.Graveyard = Majestic Myriarch; Black Lotus

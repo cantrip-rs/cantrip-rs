@@ -1,0 +1,34 @@
+# Mishra, Artificer Prodigy: "Whenever you cast an artifact spell": Lightning Bolt is no artifact spell, so no search is offered
+# (no question, Shuffles 0) and the library stays as it was.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mishra, Artificer Prodigy
+Lightning Bolt
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mishra, Artificer Prodigy.Cast
+Bot1.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 1
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 20
+Bot1.Shuffles = 0
+Bot2.Life = 17

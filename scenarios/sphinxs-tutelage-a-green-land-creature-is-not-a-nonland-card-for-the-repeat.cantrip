@@ -1,0 +1,44 @@
+# Sphinx's Tutelage: on Bot1's turn-3 draw Bot2 mills Dryad Arbor and Llanowar Elves. Dryad Arbor is a land (a Land Creature), so it is not
+# a nonland card: only Llanowar Elves is nonland, the pair does not repeat, and Bot2's graveyard holds two (CR 701.17a, 105.2). A land that
+# has a colour is still a land: it does not count as a nonland card, so a green land creature and a green creature do not share a repeat.
+
+[Bot1 Deck]
+Sphinx's Tutelage
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x8
+Dryad Arbor
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sphinx's Tutelage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+
+[Expect]
+Bot2.Graveyard.Count = 2

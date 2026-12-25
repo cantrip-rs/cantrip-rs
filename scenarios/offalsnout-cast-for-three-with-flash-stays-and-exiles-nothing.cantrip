@@ -1,0 +1,34 @@
+# Offalsnout has flash (CR 702.8a): Bot1 casts it for {2}{B} with exactly three mana in Bot2's upkeep. Not evoked, it is not
+# sacrificed: it stays, a 2/2, and the Black Lotus in the graveyard is not exiled.
+
+[Bot1 Deck]
+Offalsnout
+Black Lotus
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Offalsnout.Cast
+? Turn = 2
+? Step = Upkeep
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Offalsnout
+Bot1.Battlefield.Offalsnout.Power = 2
+Bot1.Battlefield.Offalsnout.Toughness = 2
+Bot1.Battlefield.Offalsnout.Keywords = Flash
+Bot1.Graveyard = Black Lotus
+Exile =
+Stack.Count = 0

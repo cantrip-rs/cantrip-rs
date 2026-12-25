@@ -1,0 +1,44 @@
+# Éowyn, Lady of Rohan: "Equip abilities you activate cost {1} less to activate." (CR 601.2f, 702.6). Basilisk Collar's equip is {2},
+# so with Éowyn it costs {1}, not {0}. Turn 1 pays exactly five mana: Black Lotus (3), Mox Pearl and a Plains. Éowyn (2W), Savannah
+# Lions (W) and Basilisk Collar (1) use all five, so the pool is empty when the equip is activated. Correct cost {1} is unpayable and
+# refused; a mutant that cuts two would make the equip free and let it through.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Éowyn, Lady of Rohan
+Savannah Lions
+Basilisk Collar
+Island
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Éowyn, Lady of Rohan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Basilisk Collar.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Basilisk Collar.Activate(Savannah Lions; Mana: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Turn = 1

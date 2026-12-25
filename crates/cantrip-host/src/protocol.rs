@@ -357,7 +357,7 @@ pub enum ManaSpendFilterView {
     ManaValueOrXSpells,
     /// Spells cast from exile: "spend this mana only to cast spells from exile".
     SpellsFromExile,
-    /// Anything but spells cast from the hand: "this mana can't be spent to cast spells from your hand".
+    /// Anything but spells cast from the payer's own hand: "this mana can't be spent to cast spells from your hand".
     NotSpellsFromHand,
     /// Abilities of creature sources.
     CreatureAbilities,
@@ -430,6 +430,9 @@ pub enum ManaSpendFilterView {
     /// Instant or sorcery spells, or gaining a Class level: "an instant or sorcery spell or to gain a Class level"
     /// (`ManaRestriction::AnyOf`; Sorcerer Class).
     InstantOrSorcerySpellsOrGainingClassLevels,
+    /// Only to cast spells from anywhere other than the payer's own hand: "spend this mana only to cast a spell from anywhere
+    /// other than your hand" (Mm'menon, the Right Hand) - unlike `NotSpellsFromHand`, never an ability.
+    SpellsNotFromHand,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

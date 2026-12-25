@@ -208,6 +208,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         r if r == ManaRestriction::CREATURE_ABILITIES => ManaSpendFilterView::CreatureAbilities,
         r if r == ManaRestriction::SPELLS_FROM_EXILE => ManaSpendFilterView::SpellsFromExile,
         r if r == ManaRestriction::NOT_SPELLS_FROM_HAND => ManaSpendFilterView::NotSpellsFromHand,
+        r if r == ManaRestriction::SPELLS_NOT_FROM_HAND => ManaSpendFilterView::SpellsNotFromHand,
         r if r == ManaRestriction::ABILITIES_OF_ARTIFACTS => ManaSpendFilterView::AbilitiesOfArtifacts,
         r if r == ManaRestriction::CREATURE_SPELLS_OR_ABILITIES_OF_CREATURES => ManaSpendFilterView::CreatureSpellsOrAbilitiesOfCreatures,
         r if r == ManaRestriction::CREATURE_SPELLS_OR_ABILITIES => ManaSpendFilterView::CreatureSpellsOrAbilities,
@@ -423,7 +424,7 @@ pub fn hexproof_from_text(qualities: HexproofFrom) -> String {
 }
 
 /// The keywords as a card's text words them, for the ones an effect gave an object or took from it.
-const KEYWORD_WORDS: [(Keyword, &str); 88] = [
+const KEYWORD_WORDS: [(Keyword, &str); 89] = [
     (Keyword::Flying, "Flying"),
     (Keyword::Haste, "Haste"),
     (Keyword::Vigilance, "Vigilance"),
@@ -447,6 +448,7 @@ const KEYWORD_WORDS: [(Keyword, &str); 88] = [
     (Keyword::CantAttackItsOwner, "This creature can't attack its owner."),
     (Keyword::CanBlockOnlyCreaturesWithFlying, "This creature can block only creatures with flying."),
     (Keyword::DoesNotUntap, "This permanent doesn't untap during your untap step."),
+    (Keyword::UntapsInOthersUntapSteps, "Untap this permanent during each other player's untap step."),
     (Keyword::CrewsAsThoughPowerTwoGreater, "This creature crews Vehicles as though its power were 2 greater."),
     (Keyword::CantBeBlocked, "This creature can't be blocked."),
     (Keyword::CantSpendManaToCast, "You can't spend mana to cast this spell."),
@@ -746,8 +748,8 @@ impl<'a> Projector<'a> {
             energy: crate::prompt::wire(player.energy()),
             // The player's other counters, by name (CR 122.1): experience counters, which cards like Meren of Clan Nel Toth
             // count, and rad counters (CR 122.1i), which mill the player at the beginning of their precombat main phase (CR
-            // 729.1). Poison and energy are sent apart above.
-            counters: [("experience", player.experience()), ("rad", player.rad())]
+            // 729.1), and contract counters, which Miss Highwater's ability asks about. Poison and energy are sent apart above.
+            counters: [("experience", player.experience()), ("rad", player.rad()), ("contract", player.contract())]
                 .into_iter()
                 .filter(|&(_, n)| n > 0)
                 .map(|(name, n)| CounterView { name: name.to_string(), count: crate::prompt::wire(n) })
@@ -823,6 +825,15 @@ impl<'a> Projector<'a> {
             let lands = if extra_lands == 1 { "an additional land".to_string() } else { format!("{extra_lands} additional lands") };
             summary.pending_effects.push(format!("{who} may play {lands} this turn."));
         }
+        // "Skips their next untap step", "skips their next combat phase" (CR 500.11, 614.10): one effect for each still to skip.
+        for (part, name) in [(SkippedPart::UntapStep, "untap step"), (SkippedPart::CombatPhase, "combat phase")] {
+            let skips = s.effects.iter().filter(|e| e.kind == EffectKind::SkipNext { player: p, part }).count();
+            if skips > 0 {
+                let (who, whose) = if p == self.viewer { ("You", "your") } else { ("They", "their") };
+                let parts = if skips == 1 { name.to_string() } else { format!("{skips} {name}s") };
+                summary.pending_effects.push(format!("{who} skip {whose} next {parts}."));
+            }
+        }
         // "Target opponent skips their next X turns" (CR 500.11, 614.10): one effect for each turn still to skip, about the
         // player and on no object.
         let skips = s.effects.iter().filter(|e| e.kind == EffectKind::SkipNextTurn(p)).count();
@@ -830,6 +841,17 @@ impl<'a> Projector<'a> {
             let (who, whose) = if p == self.viewer { ("You", "your") } else { ("They", "their") };
             let turns = if skips == 1 { "turn".to_string() } else { format!("{skips} turns") };
             summary.pending_effects.push(format!("{who} skip {whose} next {turns}."));
+        }
+        // "Target player skips all combat phases of their next turn" (CR 500.11, 614.10): said once however many effects say
+        // it of the same turn, about the player and on no object.
+        let mut skipped: Vec<&str> = Vec::new();
+        let (who, whose) = if p == self.viewer { ("You", "your") } else { ("They", "their") };
+        for e in s.effects.iter().filter(|e| e.kind == EffectKind::SkipCombatPhases(p)) {
+            let of = if matches!(e.duration, Duration::DuringNextTurnOf(_)) { "next turn" } else { "turn" };
+            if !skipped.contains(&of) {
+                skipped.push(of);
+                summary.pending_effects.push(format!("{who} skip all combat phases of {whose} {of}."));
+            }
         }
         // "You control target player during that player's next turn" (CR 724.1): the control now, and each effect still
         // waiting for the player's next turn, about the player and on no object. The last created is the one that will work
@@ -938,13 +960,13 @@ impl<'a> Projector<'a> {
         // several players (Memory Vessel's "they can't play cards from their hand") is said once, for the first of them; one
         // made twice about the same player (Summon: Yojimbo's chapters II and III, whose costs add up) is said twice.
         for (i, e) in s.effects.iter().enumerate().filter(|(_, e)| e.controller == p) {
-            if let EffectKind::LastingRule { card, index, about } = e.kind
+            if let EffectKind::LastingRule { card, index, about, .. } = e.kind
                 && let Some(rule) = game.cards.get(card).lasting_rules.get(index as usize)
                 && s.effects
                     .iter()
                     .take(i)
                     .find_map(|o| match o.kind {
-                        EffectKind::LastingRule { card: c, index: n, about: first }
+                        EffectKind::LastingRule { card: c, index: n, about: first, .. }
                             if o.source == e.source && o.controller == p && c == card && n == index => Some(first),
                         _ => None,
                     })
@@ -1049,6 +1071,13 @@ impl<'a> Projector<'a> {
                 ));
             }
         }
+        // "You may activate the loyalty abilities of planeswalkers you control twice this turn rather than only once" (CR 606.3):
+        // about the player too, and once however many there are, for they do not add up.
+        if let Some(e) = s.effects.iter().find(|e| e.controller == p && matches!(e.kind, EffectKind::LoyaltyTwice)) {
+            let (cap, they) = if p == self.viewer { ("You", "you") } else { ("They", "they") };
+            let when = if e.duration == Duration::EndOfTurn { "this turn" } else { "each turn" };
+            summary.pending_effects.push(format!("{cap} may activate the loyalty abilities of planeswalkers {they} control twice {when} rather than only once."));
+        }
         // "Your opponents can't cast spells from anywhere other than their hands" until a turn (CR 101.2, 611.2c): a restriction
         // on the player, on no object, so the player it stops is told where they may still cast from.
         for e in s.effects.iter() {
@@ -1083,6 +1112,7 @@ impl<'a> Projector<'a> {
             let you = if p == self.viewer { "You" } else { "They" };
             let text = match e.kind {
                 EffectKind::PlayerProtectionFromEverything if e.controller == p => format!("{you} have protection from everything"),
+                EffectKind::PlayerProtectionFromPlayer(from) if e.controller == p => format!("{you} have protection from {}", self.player_name(from)),
                 EffectKind::PlayerHexproof if e.controller == p => format!("{you} have hexproof"),
                 // "Hexproof from blue and from black" (CR 702.11d, 702.11f: Veil of Summer), as its words named the colors.
                 EffectKind::PlayerHexproofFrom(qualities) if e.controller == p => format!("{you} have {}", hexproof_from_text(qualities).replacen("Hexproof", "hexproof", 1)),
@@ -1095,6 +1125,13 @@ impl<'a> Projector<'a> {
                     format!("{} life total can't change", if p == self.viewer { "Your" } else { "Their" })
                 }
                 EffectKind::CantBecomeMonarch(q) if q == p => format!("{you} can't become the monarch"),
+                // "That player can't activate abilities" (CR 602.5) and "you may play lands and cast spells from that player's hand"
+                // (CR 601.3): Sen Triplets.
+                EffectKind::PlayerCantActivate(q) if q == p => format!("{you} can't activate abilities"),
+                EffectKind::PlayFromHandOf(q) if e.controller == p => {
+                    let whose = if q == self.viewer { "your".to_string() } else { format!("{}'s", self.names[q.0 as usize]) };
+                    format!("{you} may play lands and cast spells from {whose} hand")
+                }
                 // "You may cast [sorcery] spells as though they had flash" (CR 702.8a, 611.2c): a permission about the player, on no
                 // object (Borne Upon a Wind, Teferi, Time Raveler's +1).
                 EffectKind::CastAsThoughFlash(types) if e.controller == p => format!("{you} may cast {} as though they had flash", flash_spells_text(types)),
@@ -1112,9 +1149,14 @@ impl<'a> Projector<'a> {
         // (Serra's Emissary's chosen card type), then from players (CR 702.16k) - "each of your opponents" when it covers every
         // one of them (Absolute Virtue), else the players by name.
         let protection = game.player_static_protection(p);
-        if let Some(text) = protection.and_then(|given| self.protection_text(&Chars { protection_players: 0, ..given })) {
+        if let Some(text) = protection.and_then(|given| self.protection_text(&Chars { protection_players: 0, protection_name: None, ..given })) {
             let you = if p == self.viewer { "You" } else { "They" };
             summary.pending_effects.push(format!("{you} have {}.", text.replacen("Protection", "protection", 1)));
+        }
+        // From a card name (Runed Halo's chosen one), each name on its own: two permanents may have chosen two.
+        for name in game.player_protection_names(p) {
+            let you = if p == self.viewer { "You" } else { "They" };
+            summary.pending_effects.push(format!("{you} have protection from the card name {name}."));
         }
         let opponents: Vec<PlayerId> = s.opponents(p).collect();
         let from: Vec<PlayerId> =
@@ -1164,12 +1206,9 @@ impl<'a> Projector<'a> {
         if game.player_counters_banned(p, PlayerCounter::Poison) {
             summary.pending_effects.push(format!("{they} can't get poison counters."));
         }
-        if player.room != 0
-            && let Some(dungeon) = game.cards.undercity
-        {
-            let label = label_text(&Label::Card(dungeon, player.room - 1));
-            summary.dungeon = "Undercity".into();
-            summary.dungeon_room = label.split(" \u{2014} ").next().unwrap_or(&label).to_string();
+        if let Some((dungeon, room)) = game.cards.dungeon_and_room(&game.state, p) {
+            summary.dungeon = dungeon.into();
+            summary.dungeon_room = room.into();
         }
         summary
     }
@@ -1278,6 +1317,8 @@ impl<'a> Projector<'a> {
             Duration::DuringControllersNextUntapSteps(n) => format!(" during its controller's next {n} untap steps"),
             Duration::UntilNextTurnOf(q) if q == self.viewer => " until your next turn".to_string(),
             Duration::UntilNextTurnOf(q) => format!(" until {}'s next turn", self.names.get(q.index()).cloned().unwrap_or_default()),
+            Duration::DuringNextTurnOf(q) if q == self.viewer => " during your next turn".to_string(),
+            Duration::DuringNextTurnOf(q) => format!(" during {}'s next turn", self.names.get(q.index()).cloned().unwrap_or_default()),
             Duration::DuringControllersNextTurn(_) => " during its controller's next turn".to_string(),
             Duration::DuringItsControllersNextUntapStep => " during its controller's next untap step".to_string(),
             Duration::UntilItsControllersNextUntapStep => " until its controller's next untap step".to_string(),
@@ -1465,6 +1506,7 @@ impl<'a> Projector<'a> {
             given.protection_colored_spells = false;
             given.protection_multicolored = false;
             given.protection_everything = false;
+            given.protection_name = None;
             for e in self.game.state.effects.iter().filter(|e| e.affected == id) {
                 match e.kind {
                     EffectKind::Protection(colors) => given.protection = ColorSet(given.protection.0 | colors.0),
@@ -1592,12 +1634,16 @@ impl<'a> Projector<'a> {
                 let name = self.game.cards.get(self.game.chars(object).card).name;
                 text.push_str(&format!(", during any turn {who} put a {} counter on {name}", kind.name()))
             }
+            Some(PlayCondition::AttackedWithThis(object)) => {
+                let name = self.game.cards.get(self.game.chars(object).card).name;
+                text.push_str(&format!(", during any turn {who} attacked with {name}"))
+            }
             Some(PlayCondition::DuringYourTurn) => text.push_str(&format!(", during {whose} turn")),
             Some(PlayCondition::CastASpellThisTurn) => text.push_str(&format!(", if {who} cast another spell this turn")),
             None => {}
         }
         // "A card exiled with [it]" (CR 607.2a): one card of those it covers, then it is used up.
-        if let Playable::ExiledWith { by, one: true } = permission.what {
+        if let Playable::ExiledWith { by, one: true, .. } = permission.what {
             let name = self.game.cards.get(self.game.state.obj(by.object).card).name;
             text.push_str(&format!(", one card exiled with {name}"));
         }
@@ -1661,7 +1707,10 @@ impl<'a> Projector<'a> {
             EffectKind::LastingRule { about: Target::Object(named), .. } if rule.rule == LastingRuleKind::MustBlockTheOneNamed => {
                 format!("All creatures able to block {}{} do so.", self.game.name(named), self.effect_until_text(e))
             }
-            EffectKind::LastingRule { card, .. } => crate::text::changed_text(rule.text, self.game.cards.get(card), self.game.cards, e.words),
+            // The X its words fixed as it resolved is said as the number it is (CR 107.3m).
+            EffectKind::LastingRule { card, value, .. } => {
+                crate::text::changed_text(rule.text, self.game.cards.get(card), self.game.cards, e.words).replace(" X ", &format!(" {value} "))
+            }
             _ => rule.text.to_string(),
         }
     }
@@ -2049,6 +2098,12 @@ impl<'a> Projector<'a> {
                         view.granted_abilities.push(AbilityTextView { text: format!("Blocks {}{until} if able.", game.name(attacker)), spent: false });
                         continue;
                     }
+                    // A restriction on blocking one creature (CR 509.1b): "Can't block Duct Crawler this turn."
+                    EffectKind::CantBlockAttacker(attacker) => {
+                        let until = self.effect_until_text(e);
+                        view.granted_abilities.push(AbilityTextView { text: format!("Can't block {}{until}.", game.name(attacker)), spent: false });
+                        continue;
+                    }
                     // A requirement to block every attacker (CR 509.1c): "Blocks each attacking creature this turn if able."
                     EffectKind::MustBlockEach => {
                         let until = self.until_text(e.duration);
@@ -2079,7 +2134,9 @@ impl<'a> Projector<'a> {
                     }
                     EffectKind::CantActivateAbilities => "Its activated abilities can't be activated",
                     EffectKind::CantBeSacrificed => "Can't be sacrificed",
+                    EffectKind::CantPhaseOut => "Can't phase out",
                     EffectKind::CantBecomeUntapped => "Can't become untapped",
+                    EffectKind::CantPhaseIn => "Can't phase in",
                     EffectKind::CantBeRegenerated => "Can't be regenerated",
                     EffectKind::RegenerationShield => "Regenerate instead of the next destruction",
                     // "Doesn't untap during its controller's next untap step." (CR 502.3); for another duration, "during its
@@ -2143,7 +2200,12 @@ impl<'a> Projector<'a> {
                 const TEXT: &str = "as though it didn't have defender";
                 if let Some(e) = s.effects.iter().find(|e| e.affected == id && e.kind == EffectKind::CanAttackDespiteDefender) {
                     view.granted_abilities.push(AbilityTextView { text: format!("Can attack {TEXT}{}.", self.effect_until_text(e)), spent: false });
-                } else {
+                } else if !s.effects.iter().any(|e| {
+                    // A resolved rule about an open set that says so is shown in its own words above (`lasting_rules`).
+                    matches!(e.kind, EffectKind::LastingRule { card, index, .. }
+                        if game.cards.get(card).lasting_rules.get(index as usize).is_some_and(|r| r.rule == LastingRuleKind::CanAttackDespiteDefender))
+                        && game.lasting_rule_applies(e, id)
+                }) {
                     let (whom, every) = game.attackable_despite_defender(id);
                     if every && !whom.is_empty() {
                         view.granted_abilities.push(AbilityTextView { text: format!("Can attack {TEXT}."), spent: false });
@@ -2300,6 +2362,9 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
     if let Some(least) = c.protection_mana_value {
         words.push(format!("mana value {least} or greater"));
     }
+    if let Some(name) = c.protection_name {
+        words.push(format!("the card name {name}"));
+    }
     for p in 0..8u8 {
         if c.protection_players & (1 << p) != 0 {
             words.push(names.get(p as usize).cloned().unwrap_or_else(|| format!("player {}", p + 1)));
@@ -2365,7 +2430,7 @@ mod tests {
         };
         let source = put(&SOURCE); let island = put(&ISLAND); let swamp = put(&SWAMP);
         for (affected, kind, words) in [
-            (source, EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(PlayerId(0)) }, Words::NONE.changed(Word::Subtype(Subtype::Island), Word::Subtype(Subtype::Swamp))),
+            (source, EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(PlayerId(0)), value: 0 }, Words::NONE.changed(Word::Subtype(Subtype::Island), Word::Subtype(Subtype::Swamp))),
             (island, EffectKind::BlockRestriction { card: cards.id_of(&SOURCE), index: 0 }, Words::NONE.changed(Word::Subtype(Subtype::Wall), Word::Subtype(Subtype::Elf))),
             (source, EffectKind::ChangeText { from: Word::Subtype(Subtype::Island), to: Word::Subtype(Subtype::Forest) }, Words::NONE),
         ] {
@@ -2429,7 +2494,7 @@ mod tests {
         game.state.zone_push(Zone::STACK, spell);
         for index in 0..2 {
             let timestamp = game.state.timestamp();
-            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index, about: Target::None };
+            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index, about: Target::None, value: 0 };
             game.state.effect_push(ContinuousEffect { source: spell, controller: PlayerId(0), timestamp, affected: spell, kind, duration: Duration::EndOfTurn, words: Words::NONE });
         }
         let names = vec!["A".to_string(), "B".to_string()];
@@ -2444,6 +2509,44 @@ mod tests {
         let handle = handles.handle(permanent);
         let on_permanent: Vec<String> = projector.describe(permanent, handle, None, &mut handles).granted_abilities.into_iter().map(|a| a.text).collect();
         assert_eq!(on_permanent, vec!["Creatures can't block this turn. (Uncounterable Projection Source)".to_string()]);
+    }
+
+    /// A resolved "creatures you control with defender can attack this turn as though they didn't have defender" (Wakestone Gargoyle) is
+    /// said once on each creature it takes in, in its card's words, and on no other.
+    #[test]
+    fn a_rule_that_lets_defenders_attack_is_said_once() {
+        fn yours(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
+            q.controller(id) == asker.controller && q.chars(id).has(Keyword::Defender)
+        }
+        static WALL: CardDef = CardDef {
+            name: "Defender Projection Wall",
+            types: TypeSet::of(&[CardType::Creature]),
+            power: Some(0),
+            toughness: Some(4),
+            keywords: Keywords::of(&[Keyword::Defender]),
+            lasting_rules: &[LastingRule { text: "Your defenders can attack.", rule: LastingRuleKind::CanAttackDespiteDefender, applies: yours }],
+            ..CardDef::BLANK
+        };
+        let cards = Box::leak(Box::new(CardTable::new([&WALL])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let mut put = |player| {
+            let id = game.state.push_obj(Obj::new(cards.id_of(&WALL), player, Zone::BATTLEFIELD));
+            game.state.zone_push(Zone::BATTLEFIELD, id);
+            id
+        };
+        let (mine, theirs) = (put(PlayerId(0)), put(PlayerId(1)));
+        let timestamp = game.state.timestamp();
+        let kind = EffectKind::LastingRule { card: cards.id_of(&WALL), index: 0, about: Target::None, value: 0 };
+        game.state.effect_push(ContinuousEffect { source: mine, controller: PlayerId(0), timestamp, affected: mine, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        let projector = Projector { game: &game, viewer: PlayerId(0), names: &names, conceded: &[false, false], faces: &faces };
+        let mut handles = HandleSpace::new();
+        for (id, expected) in [(mine, vec!["Your defenders can attack. (Defender Projection Wall)".to_string()]), (theirs, vec![])] {
+            let handle = handles.handle(id);
+            let shown: Vec<String> = projector.describe(id, handle, None, &mut handles).granted_abilities.into_iter().map(|a| a.text).collect();
+            assert_eq!(shown, expected);
+        }
     }
 
     /// A resolved "all creatures able to block target creature this turn do so" (Dangerous) names the creature it was aimed at, on
@@ -2471,7 +2574,7 @@ mod tests {
         let named = put(&LURED, PlayerId(0));
         let blocker = put(&BLOCKER, PlayerId(1));
         let timestamp = game.state.timestamp();
-        let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Object(named) };
+        let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Object(named), value: 0 };
         game.state.effect_push(ContinuousEffect { source: named, controller: PlayerId(0), timestamp, affected: named, kind, duration: Duration::EndOfTurn, words: Words::NONE });
         let names = vec!["A".to_string(), "B".to_string()];
         let faces = HashSet::new();
@@ -2507,7 +2610,7 @@ mod tests {
         game.state.zone_push(Zone::hand(PlayerId(0)), card);
         for p in [PlayerId(0), PlayerId(1)] {
             let timestamp = game.state.timestamp();
-            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(p) };
+            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(p), value: 0 };
             game.state.effect_push(ContinuousEffect { source, controller: PlayerId(0), timestamp, affected: source, kind, duration: Duration::UntilNextTurnOf(PlayerId(0)), words: Words::NONE });
         }
         let names = vec!["A".to_string(), "B".to_string()];
@@ -2523,7 +2626,7 @@ mod tests {
         // Made again for each player (a second resolution): two effects, said twice.
         for p in [PlayerId(0), PlayerId(1)] {
             let timestamp = game.state.timestamp();
-            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(p) };
+            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(p), value: 0 };
             game.state.effect_push(ContinuousEffect { source, controller: PlayerId(0), timestamp, affected: source, kind, duration: Duration::UntilNextTurnOf(PlayerId(0)), words: Words::NONE });
         }
         let projector = Projector { game: &game, viewer: PlayerId(0), names: &names, conceded: &[false, false], faces: &faces };
@@ -2555,7 +2658,7 @@ mod tests {
         game.state.zone_push(Zone::graveyard(PlayerId(0)), source);
         for _ in 0..2 {
             let timestamp = game.state.timestamp();
-            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(PlayerId(0)) };
+            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(PlayerId(0)), value: 0 };
             game.state.effect_push(ContinuousEffect { source, controller: PlayerId(0), timestamp, affected: source, kind, duration: Duration::UntilNextTurnOf(PlayerId(0)), words: Words::NONE });
         }
         let names = vec!["A".to_string(), "B".to_string()];
@@ -2913,6 +3016,7 @@ mod tests {
         for (kind, duration) in [
             (EffectKind::RegenerationShield, Duration::EndOfTurn),
             (EffectKind::CantBeRegenerated, Duration::EndOfCombat),
+            (EffectKind::CantPhaseOut, Duration::UntilNextStepOf { step: Step::Upkeep, player: Some(owner) }),
         ] {
             let timestamp = game.state.timestamp();
             game.state.effect_push(ContinuousEffect {
@@ -2920,15 +3024,19 @@ mod tests {
                 kind, duration, words: Words::NONE,
             });
         }
+        let phase_line = |viewer| format!("Can't phase out until the beginning of {} next Upkeep.", if viewer == owner { "your" } else { "A's" });
         for viewer in [owner, PlayerId(1), PUBLIC] {
+            let phases = phase_line(viewer);
             assert_eq!(lines(&game, viewer), [
                 "Regenerate instead of the next destruction this turn.",
                 "Can't be regenerated this combat.",
+                phases.as_str(),
             ]);
         }
         game.state.effects_retain(|e| e.kind != EffectKind::RegenerationShield);
         for viewer in [owner, PlayerId(1), PUBLIC] {
-            assert_eq!(lines(&game, viewer), ["Can't be regenerated this combat."]);
+            let phases = phase_line(viewer);
+            assert_eq!(lines(&game, viewer), ["Can't be regenerated this combat.", phases.as_str()]);
         }
         game.state.effects_retain(|_| false);
         assert!(lines(&game, owner).is_empty());
@@ -3323,6 +3431,41 @@ mod tests {
                 assert!(projector.summarise(PlayerId(1), &mut handles).pending_effects.is_empty());
             }
         }
+    }
+
+    /// The card names a player has protection from (CR 702.16a, 201.2a) are shown beside them, each once, to every viewer: two
+    /// permanents that chose two names give two.
+    #[test]
+    fn the_card_names_a_player_has_protection_from_are_shown_to_everyone() {
+        static HALO: CardDef = CardDef {
+            name: "Name view halo",
+            types: TypeSet::of(&[CardType::Enchantment]),
+            player_protection: &[cantrip_mechanics::protection::YOU_HAVE_PROTECTION_FROM_THE_CHOSEN_CARD_NAME],
+            ..CardDef::BLANK
+        };
+        static BEAR: CardDef = CardDef { name: "Name view bear", types: TypeSet::of(&[CardType::Creature]), ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&HALO, &BEAR])));
+        let (halo, bear) = (cards.id_of(&HALO), cards.id_of(&BEAR));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        game.state.update_turn(|t| t.number = 1);
+        for chosen in [Some(bear), Some(halo), Some(bear), None] {
+            let entered = cantrip_state::Entered { card: chosen, ..Default::default() };
+            let choices = <cantrip_state::Choices as cantrip_state::ChoiceRecord>::entered(halo, entered);
+            let id = game.state.push_obj(Obj::new(halo, PlayerId(0), Zone::BATTLEFIELD));
+            game.state.update_obj(id, |o| o.marks.choices = choices);
+            game.state.zone_push(Zone::BATTLEFIELD, id);
+        }
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        for (viewer, who) in [(PlayerId(0), "You"), (PlayerId(1), "They"), (PUBLIC, "They")] {
+            let projector = Projector { game: &game, viewer, names: &names, conceded: &[false, false], faces: &faces };
+            let mut handles = HandleSpace::new();
+            let expected = ["Name view bear", "Name view halo"].map(|name| format!("{who} have protection from the card name {name}."));
+            assert_eq!(projector.summarise(PlayerId(0), &mut handles).pending_effects, expected);
+            assert!(projector.summarise(PlayerId(1), &mut handles).pending_effects.is_empty());
+        }
+        let named = Chars { protection_name: Some("Shock"), ..Chars::PLAYER };
+        assert_eq!(protection_words(&named, &[]).as_deref(), Some("Protection from the card name Shock"));
     }
 
     /// Two creatures paired by soulbond (CR 702.95b) each name the other, to every viewer; an unpaired one names none.

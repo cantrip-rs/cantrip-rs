@@ -1,0 +1,73 @@
+# Basilica Skullbomb: "{2}{W}, Sacrifice this artifact: Target creature you control gets +2/+2 and gains flying until end of turn.
+# Draw a card." (CR 115.1, 611.2a) {C}{C}{R} can't pay it; with {W} added one mana is left. Bot2's creature is no target. Memnite
+# attacks as a 3/3 that a creature without flying may not block (CR 702.9b). On turn 4 Memnite is 1/1 without flying again.
+
+[Bot1 Deck]
+Basilica Skullbomb
+Black Lotus
+Sol Ring
+Mox Pearl
+Mox Ruby
+Memnite
+Phyrexian Walker
+Forest
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Basilica Skullbomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Basilica Skullbomb.Activate(Ability: gets +; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Basilica Skullbomb.Activate(Bot2.Battlefield.Phyrexian Walker; Ability: gets +)
+Bot1.Battlefield.Basilica Skullbomb.Activate(Bot1.Battlefield.Memnite; Ability: gets +; Spend: C, C)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Hand = Forest; Storm Crow
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Attack(Memnite > Bot2; Phyrexian Walker > Bot2)
+! Bot2.Block(Phyrexian Walker > Memnite)
+Bot2.Block(Phyrexian Walker > Phyrexian Walker)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Graveyard = Basilica Skullbomb; Black Lotus

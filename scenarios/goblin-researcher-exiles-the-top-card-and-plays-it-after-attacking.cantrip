@@ -1,0 +1,43 @@
+# Goblin Researcher: "When this creature enters, exile the top card of your library. During any turn you attacked with this creature,
+# you may play that card." Turn 1 Bot1 casts it with four Moxes and exiles its top card, an Island; Bot2's top card is a Mountain and
+# stays put (the exile says Island, not Mountain). Turn 3 Goblin Researcher attacks, and after combat Bot1 plays the exiled Island.
+
+[Bot1 Deck]
+Goblin Researcher
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Island x11
+
+[Bot2 Deck]
+Island x7
+Mountain
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Researcher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Island
+[T3 Bot1.Main1]
+Bot1.Attack(Goblin Researcher)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Exile.Island.Play
+
+[Expect]
+Exile.Count = 0
+Bot2.Life = 17

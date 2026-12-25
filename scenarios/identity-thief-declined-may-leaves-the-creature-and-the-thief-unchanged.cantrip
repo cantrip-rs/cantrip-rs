@@ -1,0 +1,49 @@
+# Identity Thief (0/3): on turn 5 it attacks and Bot1 declines the "you may exile" choice. Bot2's Ornithopter stays on the
+# battlefield, and Identity Thief stays 0/3 (it does not become a copy, since nothing was exiled).
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mox Sapphire
+Identity Thief
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Identity Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Identity Thief > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Identity Thief.Toughness = 3
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Identity Thief.Toughness = 3

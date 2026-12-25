@@ -1,0 +1,6 @@
+{
+  "name": "False Peace",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "Target player skips all combat phases of their next turn."
+}

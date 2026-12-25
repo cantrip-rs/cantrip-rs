@@ -1,0 +1,11 @@
+{
+  "name": "Zenith Seeker",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Bird Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever you cycle or discard a card, target creature gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

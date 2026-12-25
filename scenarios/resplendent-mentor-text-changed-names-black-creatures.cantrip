@@ -1,0 +1,50 @@
+# "White" in Resplendent Mentor's ability is a color word, so Mind Bend may make it "black" (CR 612.2): the white Mentor has no ability any more
+# and Black Knight, which had none, taps for 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Resplendent Mentor
+Mox Sapphire
+Mind Bend
+Black Lotus
+Black Knight
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Resplendent Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Black Knight.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mind Bend.Cast(Resplendent Mentor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Replace a color word)
+Bot1.Colors(White)
+Bot1.Colors(Black)
+! Bot1.Battlefield.Resplendent Mentor.Activate
+Bot1.Battlefield.Black Knight.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21

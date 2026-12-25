@@ -1,0 +1,44 @@
+# Skitterbeam Battalion prototyped on turn 3 and its two token copies have haste, so all three 2/2s attack at once. Memnite (1/1)
+# blocks one of them; with trample one damage of that attacker goes on to Bot2, 2 + 2 + 1 = 5 in all.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Skitterbeam Battalion
+Island x23
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skitterbeam Battalion.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Skitterbeam Battalion#1 > Bot2; Skitterbeam Battalion#2 > Bot2; Skitterbeam Battalion#3 > Bot2)
+Bot2.Block(Memnite > Skitterbeam Battalion#2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard = Memnite

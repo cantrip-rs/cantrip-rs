@@ -1,0 +1,56 @@
+# Eccentric Apprentice: "up to one target creature" may be none. After Artificial Evolution changes its word Bird to Elf
+# (CR 612.2), Memnite becomes an Elf with flying.
+
+[Bot1 Deck]
+Black Lotus
+Radiant Solar x3
+Island
+Black Lotus
+Eccentric Apprentice
+Artificial Evolution
+Mox Sapphire
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Modes(Oubliette)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DungeonsCompleted = 1
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Eccentric Apprentice.Cast
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+[T2 Bot2.Main1]
+? Bot1.Battlefield.The Atropal.Power = 4
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Eccentric Apprentice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bird)
+Bot1.Modes(Elf)
+Bot1.Target(Bot2.Battlefield.Memnite)
+[T5 Bot1.DeclareAttackers]
+
+[Expect]
+Bot2.Battlefield.Memnite.Subtypes = Elf
+Bot2.Battlefield.Memnite.Types = Artifact; Creature
+Bot2.Battlefield.Memnite.Keywords = Flying

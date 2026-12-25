@@ -1,0 +1,40 @@
+# Jedit Ojanen of Efrava ({3}{G}{G}{G}, 5/5, forestwalk): "Whenever Jedit Ojanen attacks or blocks, create a 2/2 green Cat Warrior creature
+# token with forestwalk." Turn 1 Bot1 casts two Black Lotus, each tapped for three green mana, which pays {3}{G}{G}{G} exactly. Turn 3 Jedit
+# attacks Bot2, which has no creatures: Bot2 takes 5 (to 15), and the trigger makes one Cat Warrior that is untapped and not attacking.
+# The token is 2/2 green with forestwalk.
+
+[Bot1 Deck]
+Black Lotus x2
+Jedit Ojanen of Efrava
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jedit Ojanen of Efrava.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Attack(Jedit Ojanen of Efrava > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Jedit Ojanen of Efrava.Tapped = true
+Bot1.Battlefield.Cat Warrior Token.Power = 2
+Bot1.Battlefield.Cat Warrior Token.Toughness = 2
+Bot1.Battlefield.Cat Warrior Token.Keywords = Forestwalk
+Bot1.Battlefield.Cat Warrior Token.Colors = Green
+Bot1.Battlefield.Cat Warrior Token.Subtypes = Cat; Warrior
+Bot1.Battlefield.Cat Warrior Token.Tapped = false
+Bot1.Battlefield.Count = 2

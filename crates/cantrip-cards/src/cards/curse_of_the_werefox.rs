@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{targets, tokens};
+use cantrip_mechanics::{fight, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "Create a Monster Role token attached to target creature you control. When you do, that creature fights up to one target creature
@@ -15,19 +15,9 @@ fn create_monster_role(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     Ok(())
 }
 
-/// "That creature fights up to one target creature you don't control": the creature the Role was attached to fights the chosen
-/// target (CR 701.14a), judged as this resolves (CR 608.2b); with none chosen, or the target gone, there is no fight, and the fight
-/// does nothing unless both are still creatures on the battlefield (CR 701.14b).
-fn creature_fights_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let (Target::Object(creature), Some(prey)) = (item.subject, targets::object(g, item, 0)) {
-        g.fight(creature, prey);
-    }
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     spell: spell(&[targets::CREATURE_YOU_CONTROL], create_monster_role),
-    delayed: &[delayed_trigger(creature_fights_target, "When you do, that creature fights up to one target creature you don't control.")
+    delayed: &[delayed_trigger(fight::that_creature_fights_first_target, "When you do, that creature fights up to one target creature you don't control.")
         .targets(&[targets::CREATURE_YOU_DONT_CONTROL.optional()])],
     ..oracle::CURSE_OF_THE_WEREFOX
 };

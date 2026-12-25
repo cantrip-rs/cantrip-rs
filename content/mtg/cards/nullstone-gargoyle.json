@@ -1,0 +1,11 @@
+{
+  "name": "Nullstone Gargoyle",
+  "manaCost": "{9}",
+  "type": "Artifact Creature — Gargoyle",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever the first noncreature spell of a turn is cast, counter that spell.",
+  "keywords": [
+    "Flying"
+  ]
+}

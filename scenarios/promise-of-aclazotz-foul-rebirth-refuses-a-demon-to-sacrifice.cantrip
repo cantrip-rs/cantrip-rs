@@ -1,0 +1,67 @@
+# Foul Rebirth ({2}{B}) with a Demon Wall (Demon subtype, artifact creature, cast on turn 3 for {1}{B}) and two Birds (Eyes in the Skies on
+# turn 1). The sacrifice is of a non-Demon creature (CR 205.3m): the Demon Wall is refused as the choice, so Bot1 sacrifices a Bird, and
+# since a creature was sacrificed it creates a 4/3 white and black Vampire Demon with flying. Five Gleemox, Demon Wall, one Bird and the
+# Vampire Demon: eight permanents. The Promise is an adventure, so it is then in exile.
+
+[Bot1 Deck]
+Eyes in the Skies
+Promise of Aclazotz
+Demon Wall
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Eyes in the Skies.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Demon Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Promise of Aclazotz.Cast(Ability: Adventure)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Demon Wall)
+Bot1.Choose(Bird Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Vampire Demon Token.Power = 4
+Bot1.Battlefield.Vampire Demon Token.Toughness = 3
+Bot1.Battlefield.Vampire Demon Token.Keywords = Flying
+Bot1.Battlefield.Vampire Demon Token.Colors = Black; White
+Bot1.Battlefield.Demon Wall.Power = 3
+Bot1.Battlefield.Bird Token.Power = 1

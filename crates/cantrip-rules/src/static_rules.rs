@@ -7,7 +7,7 @@ use cantrip_api::*;
 use cantrip_state::{BlockCost, ManaPart};
 
 use crate::{Cx, R, resolve::Given};
-use crate::cast::as_cast::WithWords;
+use crate::cast::as_cast::{QueryAsFace, WithWords};
 
 /// Who asks a static ability's rule, reading the text its source has of its own for as long as it asks: an ability of the same
 /// source may be being announced, paid for or resolved meanwhile, in the words of the text that gave it or that it went on the
@@ -106,9 +106,20 @@ fn source_texts<'a>(
 /// once, or the most any "rather than once" allows, plus every "additional time" (`ActivationTimes`). Only permanents on the
 /// battlefield that have not lost their abilities are asked (CR 613.1f).
 pub fn activations_allowed(cx: &Cx, id: ObjectId, ability: &ActivatedDef) -> u32 {
+    allowed_by_allowances(cx, id, |class| class.includes(ability))
+}
+
+/// How many times the loyalty abilities of the permanent `id` may be activated each turn, all together (CR 606.3), as the
+/// permanents with an `ActivationAllowance` for `LimitedAbilities::Loyalty` say.
+pub fn loyalty_activations_allowed(cx: &Cx, id: ObjectId) -> u32 {
+    allowed_by_allowances(cx, id, |class| class == LimitedAbilities::Loyalty)
+}
+
+/// `activations_allowed` for the allowances whose class `speaks_of` picks.
+fn allowed_by_allowances(cx: &Cx, id: ObjectId, speaks_of: impl Fn(LimitedAbilities) -> bool) -> u32 {
     let (mut allowed, mut additional) = (1, 0);
-    for t in sources_where(cx, &[RuleList::ActivationAllowances], |d| d.activation_allowances.iter().any(|a| a.abilities.includes(ability))) {
-        let applies = |(k, a): &(usize, &ActivationAllowance)| a.abilities.includes(ability) && (a.applies)(cx, &t.asker(cx, RuleList::ActivationAllowances, *k), id);
+    for t in sources_where(cx, &[RuleList::ActivationAllowances], |d| d.activation_allowances.iter().any(|a| speaks_of(a.abilities))) {
+        let applies = |(k, a): &(usize, &ActivationAllowance)| speaks_of(a.abilities) && (a.applies)(cx, &t.asker(cx, RuleList::ActivationAllowances, *k), id);
         for (_, allowance) in t.def.activation_allowances.iter().enumerate().filter(applies) {
             match allowance.times {
                 ActivationTimes::Additional(n) => additional += u32::from(n),
@@ -410,11 +421,14 @@ pub fn cast_barred(cx: &Cx, player: PlayerId) -> CastBarred {
 
 /// What forbids one player to cast spells with certain qualities now (CR 101.2, 601.3), whatever zone they are cast from:
 /// the static abilities of permanents on the battlefield that do (`CardDef::spell_rules`: Gaddock Teeg, Deafening Silence),
-/// with their controllers, and the rule of the game that a player can't cast a legendary instant or sorcery spell unless
+/// with their controllers; the resolved rules that do (`LastingRuleKind::CantBeCast`: Ranger-Captain of Eos), whose sources
+/// may be gone (CR 611.2a); and the rule of the game that a player can't cast a legendary instant or sorcery spell unless
 /// they control a legendary creature or a legendary planeswalker (CR 205.4e), which forbids nothing to a player who does.
 /// Empty, so unallocated, in a game where the player controls a legend and nothing else forbids.
 pub struct SpellBans {
     forbidders: Vec<RuleText>,
+    /// The resolved rules that bind this player (`LastingRuleKind::CantBeCast`).
+    lasting: Vec<ContinuousEffect>,
     /// The player controls no legendary creature and no legendary planeswalker (CR 205.4e).
     legendless: bool,
     /// A static ability that functions outside the battlefield exists (`layers::statics_everywhere`), so that a spell may be
@@ -425,13 +439,13 @@ pub struct SpellBans {
 impl SpellBans {
     /// Nothing forbids the player any spell for its qualities.
     pub fn is_empty(&self) -> bool {
-        self.forbidders.is_empty() && !self.legendless
+        self.forbidders.is_empty() && self.lasting.is_empty() && !self.legendless
     }
 
     /// Only CR 205.4e could forbid one, and then only a spell that is a legendary instant or sorcery; and no static ability
     /// that functions outside the battlefield could make a spell other than the card where it is.
     pub fn legendary_only_and_local(&self) -> bool {
-        self.forbidders.is_empty() && !self.everywhere
+        self.forbidders.is_empty() && self.lasting.is_empty() && !self.everywhere
     }
 }
 
@@ -445,8 +459,9 @@ pub fn spell_bans(cx: &Cx, player: PlayerId) -> SpellBans {
         }
     });
     let forbidders: Vec<_> = sources(cx, &[RuleList::SpellRules]).collect();
-    let everywhere = legendless && forbidders.is_empty() && crate::layers::statics_everywhere(cx.cards(), cx.s());
-    SpellBans { forbidders, legendless, everywhere }
+    let lasting: Vec<_> = lasting_rules_binding(cx, cx.cards(), player, LastingRuleKind::CantBeCast).cloned().collect();
+    let everywhere = legendless && forbidders.is_empty() && lasting.is_empty() && crate::layers::statics_everywhere(cx.cards(), cx.s());
+    SpellBans { forbidders, lasting, legendless, everywhere }
 }
 
 /// Whether a spell with characteristics `chars` is a legendary instant or sorcery spell (CR 205.4e).
@@ -459,6 +474,7 @@ pub fn legendary_instant_or_sorcery(chars: &Chars) -> bool {
 pub fn spell_forbidden(q: &dyn Query, bans: &SpellBans, player: PlayerId, spell: ObjectId) -> bool {
     (bans.legendless && legendary_instant_or_sorcery(&q.chars(spell)))
         || bans.forbidders.iter().any(|t| t.def.spell_rules.iter().enumerate().any(|(k, rule)| !rule(q, &t.asker(q, RuleList::SpellRules, k), player, spell)))
+        || bans.lasting.iter().any(|e| lasting_rule_takes_in(q, q.card_table(), e, spell))
 }
 
 /// The permanents on the battlefield with a static ability that keeps cards in some zones from entering the battlefield
@@ -668,7 +684,8 @@ pub fn cant_lose_life(q: &dyn Query, cards: &'static CardTable, player: PlayerId
 
 /// Whether `creature` may attack `defender` - a player, planeswalker or battle (CR 508.1b) - as though it didn't have
 /// defender (CR 702.3b, 609.4): a resolved effect says it can attack this turn so, whatever it attacks
-/// (`EffectKind::CanAttackDespiteDefender`, Assault Formation's {G} ability), or a static ability of a permanent on the
+/// (`EffectKind::CanAttackDespiteDefender`, Assault Formation's {G} ability), or says so of an open set
+/// that takes it in (`LastingRuleKind::CanAttackDespiteDefender`: Wakestone Gargoyle), or a static ability of a permanent on the
 /// battlefield says so of that attack (`CardDef::attacks_despite_defender`: Demon Wall's "as long as this creature has a
 /// counter on it", of every attack; Weathered Sentinels' "players who attacked you during their last turn", of those players
 /// alone), which stops when the permanent leaves or loses its abilities (CR 611.3a, 613.1f). It is a permission about
@@ -677,7 +694,9 @@ pub fn cant_lose_life(q: &dyn Query, cards: &'static CardTable, player: PlayerId
 /// creature with defender, so the battlefield is searched then.
 pub fn may_attack_despite_defender(q: &dyn Query, cards: &'static CardTable, creature: ObjectId, defender: Target) -> bool {
     let s = q.state();
-    if s.effects.iter().any(|e| e.affected == creature && e.kind == EffectKind::CanAttackDespiteDefender) {
+    if s.effects.iter().any(|e| e.affected == creature && e.kind == EffectKind::CanAttackDespiteDefender)
+        || lasting_rules_on(q, cards, creature, LastingRuleKind::CanAttackDespiteDefender).next().is_some()
+    {
         return true;
     }
     s.battlefield().iter().any(|&id| {
@@ -732,7 +751,7 @@ fn lasting_attack_costs<'a>(q: &'a dyn Query, cards: &'static CardTable) -> Vec<
         .effects
         .iter()
         .filter_map(|effect| match effect.kind {
-            EffectKind::LastingRule { card, index, about: Target::Player(player) } => match cards.get(card).lasting_rules.get(index as usize) {
+            EffectKind::LastingRule { card, index, about: Target::Player(player), .. } => match cards.get(card).lasting_rules.get(index as usize) {
                 Some(&LastingRule { rule: LastingRuleKind::AttackingYouCosts(cost), applies, .. }) => {
                     Some(LastingAttackCost { effect, card, index, player, cost, applies })
                 }
@@ -1035,7 +1054,8 @@ pub fn stations_by_toughness(cx: &Cx, creature: ObjectId) -> bool {
 
 /// What `creature` assigns as combat damage (CR 510.1a): its power, or its toughness if it has the ability to
 /// (`Keyword::AssignsDamageByToughness`, printed or granted, as the layers left it), a static ability of a permanent says so
-/// (`CardDef::damage_by_toughness`), or an effect about its controller does (`EffectKind::CreaturesAssignDamageByToughness`).
+/// (`CardDef::damage_by_toughness`), or an effect about its controller (`EffectKind::CreaturesAssignDamageByToughness`) or about
+/// itself (`LastingRuleKind::AssignsDamageByToughness`) does.
 /// An "as though its power were positive" rule (CR 609.4) uses negative power's magnitude only when assigning by power;
 /// every other procedure still reads its actual negative power (CR 107.1b).
 pub fn combat_damage_of(cx: &Cx, creature: ObjectId) -> u32 {
@@ -1043,7 +1063,8 @@ pub fn combat_damage_of(cx: &Cx, creature: ObjectId) -> u32 {
     let by_toughness = c.has(Keyword::AssignsDamageByToughness) || sources(cx, &[RuleList::DamageByToughness]).any(|t| {
         t.def.damage_by_toughness.iter().enumerate().any(|(k, rule)| rule(cx, &t.asker(cx, RuleList::DamageByToughness, k), creature))
     }) || (c.toughness.unwrap_or(0) > c.power.unwrap_or(0)
-        && cx.s().effects.iter().any(|e| e.kind == EffectKind::CreaturesAssignDamageByToughness && e.controller == cx.s().obj(creature).controller));
+        && cx.s().effects.iter().any(|e| e.kind == EffectKind::CreaturesAssignDamageByToughness && e.controller == cx.s().obj(creature).controller))
+        || lasting_rules_on(cx, cx.cards(), creature, LastingRuleKind::AssignsDamageByToughness).next().is_some();
     if by_toughness {
         return c.toughness.unwrap_or(0).max(0) as u32;
     }
@@ -1177,6 +1198,13 @@ pub fn instant_loyalty(cx: &Cx, player: PlayerId, planeswalker: ObjectId) -> boo
     })
 }
 
+/// Whether an effect lets `player` activate the loyalty abilities of `permanent`, which they control, twice this turn rather than
+/// only once (`EffectKind::LoyaltyTwice`, CR 606.3, 611.2c): of a planeswalker, not of another permanent with a loyalty ability
+/// (Kaito, Bane of Nightmares while he is a creature that's not a planeswalker). However many such effects there are, it is twice.
+pub fn loyalty_twice(cx: &Cx, player: PlayerId, permanent: ObjectId) -> bool {
+    cx.s().effects.iter().any(|e| e.controller == player && matches!(e.kind, EffectKind::LoyaltyTwice)) && cx.chars(permanent).is(CardType::Planeswalker)
+}
+
 /// The permanents whose cards forbid activating abilities (CR 602.5): found from the board, not the card table, and empty
 /// (so unallocated) in nearly every game. Asked once per question, then `activation_barred` per ability.
 pub fn activation_forbidders(cx: &Cx) -> Vec<ObjectId> {
@@ -1199,11 +1227,13 @@ pub fn activation_barred(cx: &Cx, forbidders: &[ObjectId], activator: PlayerId, 
     if def.special_action {
         return false;
     }
-    // "Its activated abilities can't be activated", from a resolved effect on the object itself, and "power-up abilities can't be
-    // activated", from one on the game, in the extra turn it is about and no other (CR 602.5, 611.2).
+    // "Its activated abilities can't be activated", from a resolved effect on the object itself, "that player can't activate
+    // abilities", from one on the player (Sen Triplets), and "power-up abilities can't be activated", from one on the game, in the
+    // extra turn it is about and no other (CR 602.5, 611.2).
     let extra = cx.s().turn.extra;
     let barred = |e: &ContinuousEffect| match e.kind {
         EffectKind::CantActivateAbilities => e.affected == source,
+        EffectKind::PlayerCantActivate(player) => player == activator,
         EffectKind::CantActivatePowerUp => def.power_up && e.duration == Duration::EndOfExtraTurn(extra),
         _ => false,
     };
@@ -1363,7 +1393,7 @@ pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures
     for e in &q.state().effects {
         let (player, planeswalkers, battles) = match e.kind {
             EffectKind::CantAttackPlayer { player, planeswalkers, battles } => (player, planeswalkers, battles),
-            EffectKind::LastingRule { card, index, about: Target::Player(player) } => match cards.get(card).lasting_rules.get(index as usize).map(|r| r.rule) {
+            EffectKind::LastingRule { card, index, about: Target::Player(player), .. } => match cards.get(card).lasting_rules.get(index as usize).map(|r| r.rule) {
                 Some(LastingRuleKind::CantAttackYou) => (player, false, false),
                 Some(LastingRuleKind::CantAttackYouOrPlaneswalkers) => (player, true, false),
                 // "During their next turn" is not yet: the duration becomes `EndOfTurn` as that turn begins (CR 611.2a).
@@ -1378,7 +1408,7 @@ pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures
         for &creature in creatures {
             let applies = match e.kind {
                 EffectKind::CantAttackPlayer { .. } => e.affected == creature,
-                EffectKind::LastingRule { card, index, about } => {
+                EffectKind::LastingRule { card, index, about, .. } => {
                     let reads = WithWords::effect(q, &e);
                     (cards.get(card).lasting_rules[index as usize].applies)(&reads, &lasting_asker(q, e, RuleList::LastingRules, card, usize::from(index)), about, creature)
                 },
@@ -1420,24 +1450,26 @@ pub fn attack_rules_allow_any(q: &dyn Query, cards: &CardTable, creature: Object
 /// able to block it. A board with no such permanent, nearly every board, makes none.
 pub fn block_requirements(cx: &Cx, allowed: &[(ObjectId, ObjectId)]) -> Vec<RequiredBlock> {
     let rules: Vec<RuleText> =
-        sources(cx, &[RuleList::BlockRequirements, RuleList::MustBeBlocked]).collect();
+        sources(cx, &[RuleList::BlockRequirements, RuleList::MustBeBlocked, RuleList::MustBeBlockedByExactlyOne]).collect();
     let mut required = Vec::new();
     for t in &rules {
         // Each read in its own text (`StaticAsker`), though its rules are given only their source.
         let _own_text = cx.others_text();
         for &(blocker, attacker) in allowed {
             if t.def.block_requirements.iter().any(|rule| rule(cx, t.id, blocker, attacker)) {
-                required.push(RequiredBlock { blocker: Some(blocker), attacker: Some(attacker) });
+                required.push(RequiredBlock { blocker: Some(blocker), attacker: Some(attacker), exactly_one: false });
             }
         }
         // "Must be blocked if able" (`CardDef::must_be_blocked`): one requirement on an attacker some block is allowed for,
-        // however many creatures may block it.
+        // however many creatures may block it; and "by exactly one creature if able" (`must_be_blocked_by_exactly_one`) alike.
         let mut asked: Vec<ObjectId> = Vec::new();
         for &(_, attacker) in allowed {
             if !asked.contains(&attacker) {
                 asked.push(attacker);
-                if t.def.must_be_blocked.iter().any(|rule| rule(cx, t.id, attacker)) {
-                    required.push(RequiredBlock { blocker: None, attacker: Some(attacker) });
+                for (rules, exactly_one) in [(t.def.must_be_blocked, false), (t.def.must_be_blocked_by_exactly_one, true)] {
+                    if rules.iter().any(|rule| rule(cx, t.id, attacker)) {
+                        required.push(RequiredBlock { blocker: None, attacker: Some(attacker), exactly_one });
+                    }
                 }
             }
         }
@@ -1449,20 +1481,20 @@ pub fn block_requirements(cx: &Cx, allowed: &[(ObjectId, ObjectId)]) -> Vec<Requ
         if !asked.contains(&attacker) {
             asked.push(attacker);
             for _ in lasting_rules_on(cx, cx.cards(), attacker, LastingRuleKind::MustBeBlocked) {
-                required.push(RequiredBlock { blocker: None, attacker: Some(attacker) });
+                required.push(RequiredBlock { blocker: None, attacker: Some(attacker), exactly_one: false });
             }
         }
     }
     // "All creatures able to block target creature this turn do so" from a resolved rule (`LastingRuleKind::MustBlockTheOneNamed`):
     // one requirement for each such effect and each allowed block of the creature it names by one its set takes in now (CR 509.1c, 611.2c).
     for e in &cx.s().effects {
-        let EffectKind::LastingRule { card, index, about: Target::Object(named) } = e.kind else { continue };
+        let EffectKind::LastingRule { card, index, about: Target::Object(named), .. } = e.kind else { continue };
         let Some(rule) = cx.cards().get(card).lasting_rules.get(index as usize).filter(|r| r.rule == LastingRuleKind::MustBlockTheOneNamed) else { continue };
         let reads = WithWords::effect(cx, &e);
         let asker = lasting_asker(cx, e, RuleList::LastingRules, card, usize::from(index));
         for &(blocker, attacker) in allowed {
             if attacker == named && (rule.applies)(&reads, &asker, Target::Object(named), blocker) {
-                required.push(RequiredBlock { blocker: Some(blocker), attacker: Some(attacker) });
+                required.push(RequiredBlock { blocker: Some(blocker), attacker: Some(attacker), exactly_one: false });
             }
         }
     }
@@ -1521,6 +1553,12 @@ pub fn miracles(q: &dyn Query, cards: &'static CardTable, card: ObjectId) -> Vec
 /// draw more than one card each turn" (`CardDef::cant_draw`: Spirit of the Labyrinth).
 pub fn cant_draw(q: &dyn Query, cards: &'static CardTable, player: PlayerId, n: u32) -> bool {
     any_static(q, cards, RuleList::CantDraw, |d| d.cant_draw, |rule, asker| rule(q, asker, player, n))
+}
+
+/// Whether `player` can't venture into the dungeon now (CR 101.2, 701.49): "each opponent can't venture into the dungeon more
+/// than once each turn" (`CardDef::cant_venture`: Keen-Eared Sentry).
+pub fn cant_venture(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> bool {
+    any_static(q, cards, RuleList::CantVenture, |d| d.cant_venture, |rule, asker| rule(q, asker, player))
 }
 
 /// Whether the coins `player` is about to flip together come up heads and are won (CR 705.3): a static ability of a permanent
@@ -1713,18 +1751,21 @@ pub fn untap_banned(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -> b
     any_static(q, cards, RuleList::UntapBans, |d| d.untap_bans, |rule, asker| rule(q, asker, id))
 }
 
-/// Whether a static ability of a permanent on the battlefield says the permanent `id` can't phase in (CR 702.26a, 101.2,
-/// `CardDef::phase_in_bans`: The City on the Edge of Forever's "Permanents can't phase in"). No ability of `id`'s, so it
-/// holds whatever abilities `id` has lost (CR 613.1f), and it keeps `id` phased out rather than phasing it in and out
+/// Whether an effect on the permanent `id` (`EffectKind::CantPhaseIn`: The Phasing of Zhalfir's "It can't phase in for as long as
+/// you control this Saga"), or a static ability of a permanent on the battlefield, says it can't phase in (CR 702.26a, 101.2,
+/// `CardDef::phase_in_bans`: The City on the Edge of Forever's "Permanents can't phase in"). No ability of `id`'s, so
+/// it holds whatever abilities `id` has lost (CR 613.1f), and it keeps `id` phased out rather than phasing it in and out
 /// again.
 pub fn phase_in_banned(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -> bool {
-    any_static(q, cards, RuleList::PhaseInBans, |d| d.phase_in_bans, |rule, asker| rule(q, asker, id))
+    q.state().effects.iter().any(|e| e.affected == id && matches!(e.kind, EffectKind::CantPhaseIn))
+        || any_static(q, cards, RuleList::PhaseInBans, |d| d.phase_in_bans, |rule, asker| rule(q, asker, id))
 }
 
 /// The rules about an open set of objects that resolved spells and abilities made (CR 611.2c, `EffectKind::LastingRule`) that
 /// say `rule` of the object `id` now (a permanent, or a card for a rule about cards): one for each such effect whose set takes in `id` as it is now, asked as the effect's
 /// source and controller with what its words named (`OpenSet`). A rule of the game, not an ability of `id` or of the source,
-/// so it holds whatever abilities either has lost (CR 613.1f), and it outlives the source (CR 611.2a).
+/// so it holds whatever abilities either has lost (CR 613.1f), and it outlives the source (CR 611.2a). One about a player's next
+/// turn says nothing until that turn begins (`Duration::DuringNextTurnOf`).
 pub fn lasting_rules_on<'a>(
     q: &'a dyn Query,
     cards: &'static CardTable,
@@ -1732,16 +1773,52 @@ pub fn lasting_rules_on<'a>(
     rule: LastingRuleKind,
 ) -> impl Iterator<Item = &'a ContinuousEffect> + 'a {
     q.state().effects.iter().filter(move |e| match e.kind {
-        EffectKind::LastingRule { card, index, about } => cards
+        EffectKind::LastingRule { card, index, about, .. } => cards
             .get(card)
             .lasting_rules
             .get(index as usize)
             .is_some_and(|r| {
                 let reads = WithWords::effect(q, &e);
-                r.rule == rule && (r.applies)(&reads, &lasting_asker(q, e, RuleList::LastingRules, card, usize::from(index)), about, id)
+                r.rule == rule
+                    && !matches!(e.duration, Duration::DuringNextTurnOf(_))
+                    && (r.applies)(&reads, &lasting_asker(q, e, RuleList::LastingRules, card, usize::from(index)), about, id)
             }),
         _ => false,
     })
+}
+
+/// The resolved rules that say `rule` of what `player` may do now (CR 101.2, 611.2a; `LastingRuleKind::about_plays`): those
+/// whose words named that player, or no player and so every one. What each takes in is `lasting_rule_takes_in`'s.
+fn lasting_rules_binding<'a>(
+    q: &'a dyn Query,
+    cards: &'static CardTable,
+    player: PlayerId,
+    rule: LastingRuleKind,
+) -> impl Iterator<Item = &'a ContinuousEffect> + 'a {
+    q.state().effects.iter().filter(move |e| match e.kind {
+        EffectKind::LastingRule { card, index, about, .. } => {
+            cards.get(card).lasting_rules.get(index as usize).is_some_and(|r| r.rule == rule)
+                && !matches!(about, Target::Player(bound) if bound != player)
+        }
+        _ => false,
+    })
+}
+
+/// Whether the set of the resolved rule `effect` takes in `id`, read through `q` - the card seen as the face it would be cast
+/// or played as - in the words the effect was made with, as its source and controller.
+fn lasting_rule_takes_in(q: &dyn Query, cards: &CardTable, effect: &ContinuousEffect, id: ObjectId) -> bool {
+    let EffectKind::LastingRule { card, index, about, .. } = effect.kind else { return false };
+    cards.get(card).lasting_rules.get(index as usize).is_some_and(|r| {
+        (r.applies)(&WithWords::effect(q, effect), &lasting_asker(q, effect, RuleList::LastingRules, card, usize::from(index)), about, id)
+    })
+}
+
+/// Whether a resolved rule forbids `player` to play `land`, where it is now, as `face`, one of its faces that is a land (CR
+/// 101.2, 305.1, 712.9; `LastingRuleKind::CantBePlayedAsLand`), whatever lets them. One look at the effects, which is all it
+/// costs where none is such a rule.
+pub fn land_play_barred(cx: &Cx, player: PlayerId, land: ObjectId, face: CardId) -> bool {
+    lasting_rules_binding(cx, cx.cards(), player, LastingRuleKind::CantBePlayedAsLand)
+        .any(|e| lasting_rule_takes_in(&QueryAsFace { q: cx, cards: cx.cards(), spell: land, face }, cx.cards(), e, land))
 }
 
 /// Who asks a rule a resolved spell or ability made for a duration (CR 611.2a): the `k`th of `kind` that `card`, the card whose
@@ -1799,6 +1876,12 @@ pub fn cant_be_turned_face_up(q: &dyn Query, cards: &'static CardTable, id: Obje
 /// abilities `id` has lost (CR 613.1f). Asked where a permanent would be suspected (`ops::suspect`).
 pub fn cant_become_suspected(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -> bool {
     any_static(q, cards, RuleList::SuspectBans, |d| d.suspect_bans, |rule, asker| rule(q, asker, id))
+}
+
+/// Whether the permanent `id` can't phase out (CR 101.2, 702.26): a resolved effect says so (`EffectKind::CantPhaseOut`), which
+/// it keeps whatever abilities it loses. Asked where permanents would phase out (`phasing::phase_out`).
+pub fn cant_phase_out(q: &dyn Query, id: ObjectId) -> bool {
+    q.state().effects.iter().any(|e| e.affected == id && e.kind == EffectKind::CantPhaseOut)
 }
 
 /// Whether the permanent `id` can't be sacrificed (CR 101.2, 701.21a), for any reason and by anyone: it has "this permanent
@@ -1861,7 +1944,8 @@ pub(crate) fn skips_step(cx: &Cx, player: PlayerId, step: Step) -> bool {
     })
 }
 
-/// Materialize complete-declaration restrictions from live static sources.
+/// Materialize complete-declaration restrictions from live static sources, and from the resolved rules that let at most one of
+/// a set block (`LastingRuleKind::AtMostOneBlocks`: Mirri, Weatherlight Duelist).
 pub fn combat_groups(cx: &Cx, role: CombatRole, eligible: &[ObjectId]) -> Vec<CombatGroup> {
     let mut groups: Vec<CombatGroup> = Vec::new();
     for t in sources(cx, &[RuleList::CombatGroups]) {
@@ -1877,6 +1961,19 @@ pub fn combat_groups(cx: &Cx, role: CombatRole, eligible: &[ObjectId]) -> Vec<Co
             // Two of the same restriction are one.
             let group = CombatGroup { subjects, members: eligible.to_vec(), at_least: rule.at_least, at_most: rule.at_most };
             if !groups.contains(&group) {
+                groups.push(group);
+            }
+        }
+    }
+    if role == CombatRole::Blocker {
+        for e in &cx.s().effects {
+            let EffectKind::LastingRule { card, index, .. } = e.kind else { continue };
+            if cx.cards().get(card).lasting_rules.get(index as usize).is_none_or(|r| r.rule != LastingRuleKind::AtMostOneBlocks) {
+                continue;
+            }
+            let set: Vec<ObjectId> = eligible.iter().copied().filter(|&id| lasting_rule_takes_in(cx, cx.cards(), e, id)).collect();
+            let group = CombatGroup { subjects: set.clone(), members: set, at_least: 0, at_most: 1 };
+            if !group.subjects.is_empty() && !groups.contains(&group) {
                 groups.push(group);
             }
         }

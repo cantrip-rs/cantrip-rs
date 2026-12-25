@@ -1,0 +1,38 @@
+# Arcane Proxy prototype {1}{U}{U}: with Mountain R and Mox Ruby R on turn 1 there is no blue, and with Mox Sapphire U there is one blue, so the
+# prototype cast is refused both times. Turn 3 an Island adds the second blue and the prototype cast is paid exactly from the untapped sources.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Arcane Proxy
+Island
+Island
+Island
+Island
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Arcane Proxy.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Arcane Proxy.Cast(Ability: Prototype; Cost: short)
+[T3 Bot1.Main1]
+! Bot1.Hand.Arcane Proxy.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Island.Play
+Bot1.Hand.Arcane Proxy.Cast(Ability: Prototype)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+? Stack.Arcane Proxy.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Arcane Proxy.Power = 2
+Bot1.Battlefield.Arcane Proxy.Toughness = 1

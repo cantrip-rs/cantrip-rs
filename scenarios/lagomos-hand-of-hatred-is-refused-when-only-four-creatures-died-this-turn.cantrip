@@ -1,0 +1,52 @@
+# Lagomos, Hand of Hatred: "Activate only if five or more creatures died this turn." This is the same board as the five-death
+# scenario with one Memnite fewer: Bot2 casts four Memnite on turn 2, and Pyroclasm on turn 3 kills all four. Four creatures died,
+# one short of the five the text asks for, so Lagomos's {T} search is refused and Bot1's hand does not grow (CR 700.4).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Lagomos, Hand of Hatred
+Mountain x4
+Pyroclasm
+Mountain x10
+
+[Bot2 Deck]
+Memnite x4
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lagomos, Hand of Hatred.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 4
+! Bot1.Battlefield.Lagomos, Hand of Hatred.Activate
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Graveyard.Count = 4

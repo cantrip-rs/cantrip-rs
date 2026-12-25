@@ -1,0 +1,28 @@
+# Callous Bloodmage, ETB mode 3: "Exile target player's graveyard." Bot1 targets itself after Black Lotus went to its graveyard, so the
+# Lotus is exiled and the graveyard is empty; no life or card changes, and no Pest token is made.
+[Bot1 Deck]
+Black Lotus
+Callous Bloodmage
+Swamp
+Plains x4
+Savannah Lions
+Plains x20
+[Bot2 Deck]
+Plains x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Callous Bloodmage.Cast
+Bot1.Pass
+Bot1.Modes(3)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Count = 2
+Bot1.Hand.Count = 4

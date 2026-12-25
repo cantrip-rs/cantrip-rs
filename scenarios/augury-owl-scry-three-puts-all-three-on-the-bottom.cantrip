@@ -1,0 +1,31 @@
+# Augury Owl's scry 3 with all three cards put on the bottom (CR 701.22a): Forest, Mountain and Plains go under the library,
+# so the top card is now the first Island of the library below them. The library count is unchanged at 23 (no card left the library).
+
+[Bot1 Deck]
+Black Lotus
+Augury Owl
+Island x5
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Augury Owl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest; Mountain; Plains)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Augury Owl
+Bot1.Library.Count = 23
+Bot1.Library.Top = Island
+Bot1.Graveyard = Black Lotus

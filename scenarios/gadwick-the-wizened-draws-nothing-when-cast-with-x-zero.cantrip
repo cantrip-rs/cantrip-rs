@@ -1,0 +1,25 @@
+# Gadwick, the Wizened, cast with X = 0: Black Lotus's three blue mana pay {U}{U}{U}, and "When Gadwick enters, draw X cards" draws
+# nothing (CR 107.3m). The opening hand of seven, less the Lotus and Gadwick, leaves five cards and nothing is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Gadwick, the Wizened
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gadwick, the Wizened.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gadwick, the Wizened.Power = 3
+Bot1.Hand.Count = 5

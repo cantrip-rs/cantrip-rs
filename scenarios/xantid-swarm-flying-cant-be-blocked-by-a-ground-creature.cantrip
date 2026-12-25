@@ -1,0 +1,37 @@
+# Xantid Swarm {G} (CR 702.9, 509.1b): Xantid Swarm has flying, so Bot2's Memnite (no flying, 1/1) can't block it. Turn 2 Bot2 casts
+# Memnite; turn 3 Swarm attacks Bot2 and the Memnite is refused as its blocker. Swarm has 0 power, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Xantid Swarm
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Xantid Swarm.Cast
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Xantid Swarm > Bot2)
+! Bot2.Block(Memnite > Xantid Swarm)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

@@ -1,0 +1,6 @@
+{
+  "name": "Righteous War",
+  "manaCost": "{1}{W}{B}",
+  "type": "Enchantment",
+  "oracleText": "White creatures you control have protection from black.\nBlack creatures you control have protection from white."
+}

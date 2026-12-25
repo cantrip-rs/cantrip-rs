@@ -8,12 +8,6 @@ fn put_time_counter_artifact(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     Ok(())
 }
 
-/// "All creatures get +1/+0 for each time counter on this artifact." (CR 604.1, 613.4c).
-fn boost(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let counters = q.state().obj(source).counters(CounterKind::Time);
-    chars.power = chars.power.map(|power| power + counters);
-}
-
 /// "{3}: Remove a time counter from this artifact. Any player may activate this ability but only during any upkeep step." (CR 608.2).
 fn remove_time_counter_artifact_any(
     g: &mut dyn Game,
@@ -47,7 +41,7 @@ pub static CARD: CardDef = CardDef {
         static_ability(
             Layer::PtModify,
             statics::all_creatures,
-            boost,
+            statics::plus_one_power_per_counter_on_this::<{ CounterKind::Time as usize }>,
             "All creatures get +1/+0 for each time counter on this artifact.",
         ),
     ],

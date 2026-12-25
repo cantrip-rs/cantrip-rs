@@ -1,0 +1,61 @@
+# Goremand has flying and trample (its Oracle text). Bot1 sacrifices its Ornithopter as the additional cost. When Goremand enters, Bot2, with a
+# Grizzly Bears and an Ornithopter, sacrifices exactly one creature: it chooses the Bears, so the Ornithopter stays (CR 701.21a). On turn 13 Goremand
+# attacks and the Ornithopter, a flier, blocks it: 2 damage is lethal to the 0/2 and 3 tramples over to Bot2, which goes to 17.
+
+[Bot1 Deck]
+Ornithopter
+Goremand
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Ornithopter
+Forest
+Forest
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Goremand.Cast
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Grizzly Bears)
+[T13 Bot1.Main1]
+Bot1.Attack(Goremand > Bot2)
+Bot2.Block(Ornithopter > Goremand)
+[T13 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Goremand.Power = 5
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Life = 17

@@ -1,0 +1,62 @@
+# Pit Keeper (CR 603.4): the "if" is asked again as the ability resolves. Four Grizzly Bears are in the graveyard as it triggers, and Bot1
+# targets one of them. In response Bot2's Cling to Dust exiles another, so three are left: the targeted Bears is still a legal target,
+# but the ability does nothing, and Bot1 is not asked.
+
+[Bot1 Deck]
+Pit Keeper
+Gray Slaad
+Swamp x5
+Grizzly Bears x5
+Swamp x20
+
+[Bot2 Deck]
+Cling to Dust
+Swamp
+Island x22
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Gray Slaad.Cast(Ability: Entropic Decay)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Pit Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Grizzly Bears#1)
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Cling to Dust.Cast(Bot1.Graveyard.Grizzly Bears#2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Hand = Swamp; Swamp; Swamp; Grizzly Bears
+Bot1.Battlefield.Pit Keeper.Power = 2

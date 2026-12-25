@@ -1,0 +1,42 @@
+# Bringer of the Black Dawn (5/5 trample when cast for {W}{U}{B}{R}{G}): Bot1 declines the upkeep payment on turn 3, then attacks.
+# Memnite (1/1) blocks, and the 4 excess damage tramples over, so Bot2 goes 20 -> 16.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Bringer of the Black Dawn
+Island x10
+[Bot2 Deck]
+Memnite
+Swamp x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bringer of the Black Dawn.Cast(Ability: {W}{U}{B}{R}{G})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Attack(Bringer of the Black Dawn > Bot2)
+Bot2.Block(Memnite > Bringer of the Black Dawn)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Fangren Pathcutter",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Whenever this creature attacks, attacking creatures gain trample until end of turn."
+}

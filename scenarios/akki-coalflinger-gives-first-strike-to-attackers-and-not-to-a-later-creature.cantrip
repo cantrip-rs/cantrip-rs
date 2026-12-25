@@ -1,0 +1,59 @@
+# Akki Coalflinger (2/2 first strike, {1}{R}{R}): "{R}, {T}: Attacking creatures gain first strike until end of turn." Cast on turn 5. On
+# turn 7 Ornithopter#1 attacks, and after the attack Mountain#4 pays {R} for the ability: Ornithopter#1 is first strike and flying. Ornithopter#2,
+# cast after combat, has flying only. Turn 9: no first strike.
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Ornithopter
+Ornithopter
+Akki Coalflinger
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Akki Coalflinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Attackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Akki Coalflinger.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = FirstStrike; Flying
+? Bot1.Battlefield.Akki Coalflinger.Keywords = FirstStrike
+? Bot1.Battlefield.Akki Coalflinger.Tapped = true
+[T7 Bot1.Main2]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Ornithopter#1.Keywords = Flying
+Bot1.Battlefield.Ornithopter#2.Keywords = Flying

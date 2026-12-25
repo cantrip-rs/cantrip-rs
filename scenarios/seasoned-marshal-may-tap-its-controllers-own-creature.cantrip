@@ -1,0 +1,44 @@
+# Seasoned Marshal: "target creature" is any creature, so Bot1 may choose its own Memnite, which stayed home, and tap it (CR 115.1,
+# 701.26a). A land is refused.
+
+[Bot1 Deck]
+Seasoned Marshal
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Seasoned Marshal.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Seasoned Marshal > Bot2)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = false
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
