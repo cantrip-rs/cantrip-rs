@@ -3240,7 +3240,8 @@ word in it changes with the text, CR 612.2); a static ability gives it in layer 
 `layers::can_target` refuses a source with one of the qualities - a spell, or an
 ability's source, as it is now - controlled by an opponent of the permanent's controller, unless a targeting rule lets
 hexproof be ignored; losing hexproof (Shadowspear) or all abilities loses it (CR 702.11e). Knight of Grace, Knight of
-Malice, Sphinx of the Guildpact, General Ferrous Rokiric and Dragonfire Blade have it. A resolved effect gives it to a
+Malice, Sphinx of the Guildpact, General Ferrous Rokiric and Dragonfire Blade have it. "Hexproof from activated and
+triggered abilities" (Volatile Stormdrake) is the bit `HexproofFrom::ABILITIES`, asked of what targets it and not of the source. A resolved effect gives it to a
 permanent in layer 6 (`EffectKind::HexproofFrom`: Mondo Gecko, Skrelv). A player's hexproof from a quality is a resolved
 effect about the player (`EffectKind::PlayerHexproofFrom`, CR 702.11c-d: Veil of Summer's "you ... gain hexproof from blue
 and from black until end of turn", its colors the words of its text, CR 612.2): `can_target` refuses an opponent's spell

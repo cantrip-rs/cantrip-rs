@@ -426,6 +426,9 @@ pub fn hexproof_from_text(qualities: HexproofFrom) -> String {
     if qualities.has(HexproofFrom::MULTICOLORED) {
         words.push("multicolored".to_string());
     }
+    if qualities.has(HexproofFrom::ABILITIES) {
+        words.push("activated and triggered abilities".to_string());
+    }
     words.extend(qualities.types().iter().map(|t| format!("{}s", t.name().to_lowercase())));
     match words.len() {
         0 => String::new(),
@@ -3288,6 +3291,7 @@ mod tests {
             .and(HexproofFrom::card_type(CardType::Creature))
             .and(HexproofFrom::card_type(CardType::Enchantment));
         assert_eq!(hexproof_from_text(types), "Hexproof from artifacts, creatures, and enchantments");
+        assert_eq!(hexproof_from_text(HexproofFrom::ABILITIES), "Hexproof from activated and triggered abilities");
     }
 
     /// Protection from a creature type or a mana value, granted, is shown as it is printed (CR 702.16a).

@@ -1627,9 +1627,9 @@ impl SparedProtection {
 /// The qualities of "hexproof from [quality]" abilities (CR 702.11d): a permanent with one can't be the target of
 /// [quality] spells its controller's opponents control, nor of abilities they control from [quality] sources. A bit
 /// for each quality: the five colors (`ColorSet`'s bits), monocolored and multicolored (CR 105.2a-b), and card types
-/// (`TypeSet`'s bits, from bit 8: "hexproof from artifacts", "from instants"). "Hexproof from [A] and from [B]" is two
-/// of them (CR 702.11f), "hexproof from each color" one for each color (CR 702.11g), and the same one twice is
-/// redundant (CR 702.11h).
+/// (`TypeSet`'s bits, from bit 8: "hexproof from artifacts", "from instants"), and activated and triggered abilities
+/// (`ABILITIES`). "Hexproof from [A] and from [B]" is two of them (CR 702.11f), "hexproof from each color" one for each
+/// color (CR 702.11g), and the same one twice is redundant (CR 702.11h).
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Default, Debug)]
 pub struct HexproofFrom(pub u32);
 
@@ -1639,6 +1639,9 @@ impl HexproofFrom {
     pub const MONOCOLORED: HexproofFrom = HexproofFrom(1 << 5);
     /// "Hexproof from multicolored": sources that are two or more colors (CR 105.2b).
     pub const MULTICOLORED: HexproofFrom = HexproofFrom(1 << 6);
+    /// "Hexproof from activated and triggered abilities" (Volatile Stormdrake): any such ability an opponent controls, whatever
+    /// its source, and no spell.
+    pub const ABILITIES: HexproofFrom = HexproofFrom(1 << 7);
     /// "Hexproof from each color" (CR 702.11g).
     pub const EACH_COLOR: HexproofFrom = HexproofFrom(0x1f);
     const TYPES_SHIFT: u32 = 8;
@@ -1689,6 +1692,12 @@ impl HexproofFrom {
             || (self.has(HexproofFrom::MONOCOLORED) && n == 1)
             || (self.has(HexproofFrom::MULTICOLORED) && n >= 2)
             || self.types().0 & types.0 != 0
+    }
+
+    /// Whether it stops a spell with these colors and card types, or (`ability`) an activated or triggered ability of a source
+    /// with them, from targeting what has it (CR 702.11d).
+    pub fn stops(self, colors: ColorSet, types: TypeSet, ability: bool) -> bool {
+        self.covers(colors, types) || (ability && self.has(HexproofFrom::ABILITIES))
     }
 }
 

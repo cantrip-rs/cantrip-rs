@@ -4393,7 +4393,7 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
             }
             // The spell, or the ability's source as it is now or as it last was (CR 608.2b).
             let source_chars = source_chars(cards, state, log, asker.source);
-            !hexproof_from.covers(source_chars.colors, source_chars.types)
+            !hexproof_from.stops(source_chars.colors, source_chars.types, !asker.is_spell())
         }
         Target::Object(id) => {
             if !live(state, id) {
@@ -4431,7 +4431,7 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
                 // controls from a [quality] source, the source as it is now (a spell, or an ability's source on the
                 // battlefield or as it last was). A hexproof ability, so what ignores hexproof ignores it (CR 702.11e).
                 if opponent
-                    && target_chars.hexproof_from.covers(source_chars.colors, source_chars.types)
+                    && target_chars.hexproof_from.stops(source_chars.colors, source_chars.types, !asker.is_spell())
                     && !targeting_rule(cards, state, log, TargetingRuleKind::IgnoreHexproof, id)
                 {
                     return false;

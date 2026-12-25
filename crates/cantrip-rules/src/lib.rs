@@ -409,6 +409,8 @@ mod ward_words_tests;
 #[cfg(test)]
 mod still_resolves_tests;
 #[cfg(test)]
+mod hexproof_from_abilities_tests;
+#[cfg(test)]
 mod player_hexproof_from_tests;
 #[cfg(test)]
 mod player_protection_tests;

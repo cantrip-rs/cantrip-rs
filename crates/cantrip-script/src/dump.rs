@@ -1061,6 +1061,9 @@ impl StateDump {
                         if h.has(HexproofFrom::MULTICOLORED) {
                             qualities.push("Multicolored".to_string());
                         }
+                        if h.has(HexproofFrom::ABILITIES) {
+                            qualities.push("Abilities".to_string());
+                        }
                         qualities.extend(h.types().iter().map(|t| t.name().to_string()));
                         qualities.sort();
                         d.list(&format!("{key}.HexproofFrom"), qualities, true);
