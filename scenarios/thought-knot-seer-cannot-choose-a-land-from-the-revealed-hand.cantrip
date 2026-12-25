@@ -1,0 +1,31 @@
+# Thought-Knot Seer's enters trigger lets Bot1 choose only a nonland card (CR 701.20a). Bot2's hand holds an Island and Lightning Bolt;
+# choosing the Island is refused, and choosing Lightning Bolt exiles it, so Bot2's hand is left with six Islands.
+
+[Bot1 Deck]
+Wastes
+Black Lotus
+Thought-Knot Seer
+Plains
+Island x25
+
+[Bot2 Deck]
+Lightning Bolt
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Thought-Knot Seer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 6
+Exile = Lightning Bolt
