@@ -1,0 +1,55 @@
+# Escaped Shapeshifter (3/4) has what an opponent's creature has now, an ability another effect gave it included (CR 613.8a). Bot2's Charging Badger
+# gives it trample: on turn 3 it attacks, the Badger (1/1) blocks, and 2 of its 3 damage tramples over. On turn 4 Bot2 casts Jump
+# on its Memnite: the Shapeshifter has flying until end of turn (CR 514.2), and on turn 5 it does not.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Escaped Shapeshifter
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Charging Badger
+Mox Sapphire
+Memnite
+Jump
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Escaped Shapeshifter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Charging Badger.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Escaped Shapeshifter.Keywords = Trample
+[T3 Bot1.Main1]
+Bot1.Attack(Escaped Shapeshifter > Bot2)
+Bot2.Block(Charging Badger > Escaped Shapeshifter)
+Bot1.AssignDamage(Escaped Shapeshifter > Charging Badger: 1; Escaped Shapeshifter > Bot2: 2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot2.Graveyard = Charging Badger
+? Bot1.Battlefield.Escaped Shapeshifter.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Jump.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Escaped Shapeshifter.Keywords = Flying
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Escaped Shapeshifter.Keywords = (absent)

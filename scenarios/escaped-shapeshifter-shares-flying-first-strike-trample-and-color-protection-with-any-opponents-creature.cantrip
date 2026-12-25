@@ -1,0 +1,90 @@
+# Escaped Shapeshifter (3/4) with two opponents: "As long as an opponent controls a creature with flying ... this creature has flying. The
+# same is true for first strike, trample, and protection from any color" (CR 604.1, 702.16a). Each comes on its own, from a creature of
+# any opponent: Bot1's own Charging Badger gives it no trample; Bot2's Ornithopter gives it flying alone; Bot3's White Knight
+# gives it first strike and protection from black. Bot2's Mistmeadow Skulk (lifelink, protection from mana value 3 or greater) gives it
+# neither. When Bot3's Lightning Bolt kills the Ornithopter, flying is gone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Escaped Shapeshifter
+Charging Badger
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Plains
+Mox Pearl
+Mistmeadow Skulk
+Island x20
+
+[Bot3 Deck]
+Mox Pearl
+Plains
+White Knight
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Charging Badger.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Escaped Shapeshifter.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Charging Badger.Keywords = Trample
+? Bot1.Battlefield.Escaped Shapeshifter.Keywords = (absent)
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Escaped Shapeshifter.Keywords = Flying
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mistmeadow Skulk.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Escaped Shapeshifter.Keywords = Flying
+? Bot1.Battlefield.Escaped Shapeshifter.ProtectionFromManaValue = (absent)
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Plains.Play
+Bot3.Battlefield.Plains.Activate
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.White Knight.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Escaped Shapeshifter.Keywords = FirstStrike; Flying
+? Bot1.Battlefield.Escaped Shapeshifter.ProtectionFrom = Black
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+? Bot1.Battlefield.Escaped Shapeshifter.Keywords = FirstStrike
+
+[Expect]
+Turn = 3
