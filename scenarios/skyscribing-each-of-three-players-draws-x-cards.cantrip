@@ -1,0 +1,38 @@
+# "Each player draws X cards" with X = 2 for {2}{U}{U}: Bot2 and Bot3, each with an opening hand of seven, have nine,
+# and Bot1 has the two Islands left of its opening hand, the card of turn 1 and two more.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Mox Jet
+Mox Ruby
+Skyscribing
+Island x2
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skyscribing.Cast(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot3.Pass
+? Turn = 1
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 9
+? Bot3.Hand.Count = 9
+
+[Expect]
+Bot1.Graveyard = Skyscribing

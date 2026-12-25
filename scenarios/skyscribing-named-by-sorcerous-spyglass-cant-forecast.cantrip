@@ -1,0 +1,48 @@
+# Forecast is an activated ability (CR 702.57a) and Sorcerous Spyglass bars those of "sources with the chosen name" in
+# every zone: Bot2 names Skyscribing, and in Bot1's upkeep its forecast is refused with {W}{U}{B}{R} in the pool, while
+# Steeling Stance's forecast is activated from the same hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Skyscribing
+Steeling Stance
+Memnite
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Sorcerous Spyglass
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sorcerous Spyglass.Cast
+Bot2.Name(Skyscribing)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Skyscribing.Activate
+Bot1.Hand.Steeling Stance.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot2.Sees.Bot1.Hand = Steeling Stance
+
+[Expect]
+Turn = 3
+Bot2.Hand.Count = 5
