@@ -1,0 +1,48 @@
+# Survivor of the Unseen: {T} draws two cards, then Bot1 puts a card of its choice from its hand, one it held before, on top of
+# its library (CR 401.4), and draws it two turns later. Its cumulative upkeep is {2} (CR 702.24a), then {4}, which Bot1 doesn't
+# pay.
+
+[Bot1 Deck]
+Survivor of the Unseen
+Gleemox x3
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Survivor of the Unseen.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Survivor of the Unseen.Activate(Cost: short)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Survivor of the Unseen.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+Bot1.Choose(Shock)
+? Bot1.Hand = Island; Island; Island; Island; Island
+? Bot1.Battlefield.Survivor of the Unseen.Tapped = true
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Survivor of the Unseen
+Bot1.Hand = Island; Island; Island; Island; Island; Shock
