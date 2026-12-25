@@ -1,0 +1,26 @@
+# Abundant Harvest with no nonland card in the library (CR 701.20a): Bot1 reveals all three Plains, takes nothing, and they go back to the library.
+
+[Bot1 Deck]
+Mox Emerald
+Abundant Harvest
+Swamp x5
+Plains x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abundant Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Nonland)
+
+[Expect]
+Stack.Count = 0
+Bot1.Library = Plains; Plains; Plains
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Abundant Harvest

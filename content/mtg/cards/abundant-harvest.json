@@ -1,0 +1,6 @@
+{
+  "name": "Abundant Harvest",
+  "manaCost": "{G}",
+  "type": "Sorcery",
+  "oracleText": "Choose land or nonland. Reveal cards from the top of your library until you reveal a card of the chosen kind. Put that card into your hand and the rest on the bottom of your library in a random order."
+}
