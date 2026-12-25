@@ -1,0 +1,43 @@
+# Promising Duskmage with no +1/+1 counter dies to one Lightning Bolt (3 damage on a 2/3). Its "if it had a +1/+1 counter"
+# condition is not met, so Bot1 draws nothing: the hand stays at Backup Agent and Plains x3, four cards.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Promising Duskmage
+Backup Agent
+Plains
+Plains
+Plains
+Grizzly Bears
+Island x15
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Promising Duskmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Promising Duskmage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Promising Duskmage = (absent)
+Bot1.Hand.Count = 4
