@@ -1,0 +1,33 @@
+# Abby, Merciless Soldier put onto the battlefield without being cast: Bot1's Reanimate returns Abby "under your
+# control", and Abby's own replacement has Abby enter under the control of an opponent, the only one there is (CR
+# 616.1b, 616.1f); nobody gets tokens. Bot1 loses life equal to Abby's mana value, 3.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Entomb
+Reanimate
+Island x10
+Abby, Merciless Soldier
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Abby, Merciless Soldier)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Abby, Merciless Soldier)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Abby, Merciless Soldier
+Bot1.Battlefield.Count = 2
+Bot1.Life = 17

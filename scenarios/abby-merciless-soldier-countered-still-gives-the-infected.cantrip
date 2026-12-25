@@ -1,0 +1,44 @@
+# Abby, Merciless Soldier: "When you cast this spell" triggers on the cast (CR 603.6, 601.2i). Bot2 counters Abby with
+# the ability still on the stack; it resolves and reads the {1}{R}{G} spent on the spell that is gone (CR 608.2h): three
+# Cordyceps Infected for Bot1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Abby, Merciless Soldier
+Island x16
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Counterspell
+Island x17
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abby, Merciless Soldier.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Abby, Merciless Soldier)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Abby, Merciless Soldier
+? Bot1.Battlefield.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack =
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Cordyceps Infected#3.Power = 1
