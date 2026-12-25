@@ -1,0 +1,31 @@
+# With two players the attacking player has no other opponent, so Suppressor Skyguard's condition is false and it never triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Suppressor Skyguard
+Island x10
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Suppressor Skyguard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+? Turn = 4
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19

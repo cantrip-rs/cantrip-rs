@@ -1,0 +1,11 @@
+{
+  "name": "Suppressor Skyguard",
+  "manaCost": "{2}{W}{U}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever a player attacks you, if that player has another opponent who isn't being attacked, prevent all combat damage that would be dealt to you this combat.",
+  "keywords": [
+    "Flying"
+  ]
+}
