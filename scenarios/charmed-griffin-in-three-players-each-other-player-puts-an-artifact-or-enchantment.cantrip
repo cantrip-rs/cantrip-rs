@@ -1,0 +1,45 @@
+# Charmed Griffin with three players: Bot2 is refused Drover Grizzly, a creature card that is neither, and puts Mox Emerald, an
+# artifact; Bot3 puts Glorious Anthem, an enchantment. Each enters under the control of the player who put it.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Charmed Griffin
+Plains x12
+
+[Bot2 Deck]
+Drover Grizzly
+Mox Emerald
+Island x20
+
+[Bot3 Deck]
+Glorious Anthem
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Charmed Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Drover Grizzly)
+Bot2.Choose(Mox Emerald)
+Bot3.Choose(Glorious Anthem)
+
+[Expect]
+Turn = 1
+Bot2.Battlefield = Mox Emerald
+Bot3.Battlefield = Glorious Anthem
+Bot1.Battlefield.Charmed Griffin.Keywords = Flying
