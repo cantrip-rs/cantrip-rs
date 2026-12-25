@@ -1,0 +1,69 @@
+# Archfiend of Depravity: at the beginning of each opponent's end step, that player keeps up to two creatures and sacrifices
+# the rest. Bot2 has five creatures at Bot2's end step (T8), one of them not an artifact (Savannah Lions), and chooses to keep
+# two Memnites; both Ornithopters and the Lions are sacrificed. Keeping three is
+# refused. Bot3 keeps one of its three Memnites at its own end step (T9), and the Archfiend then flies past Bot2's Memnites (T10). Bot1 is the controller, so its own end steps do not trigger it.
+# Three players: T1 Bot1, T2 Bot2, T3 Bot3, T4 Bot1, ...
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Archfiend of Depravity
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Memnite
+Ornithopter
+Plains
+Savannah Lions
+Island x20
+
+[Bot3 Deck]
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Archfiend of Depravity.Cast
+[T8 Bot2.End]
+! Bot2.Choose(Memnite; Memnite; Ornithopter)
+Bot2.Choose(Memnite; Memnite)
+[T9 Bot3.End]
+Bot3.Choose(Memnite)
+[T10 Bot1.Main1]
+Bot1.Attack(Archfiend of Depravity > Bot2)
+! Bot2.Block(Memnite > Archfiend of Depravity)
+[T10 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot3.Battlefield = Memnite
+Bot3.Graveyard = Memnite; Memnite
+Bot1.Battlefield = Swamp; Swamp; Archfiend of Depravity
+Bot1.Battlefield.Archfiend of Depravity.Power = 5
+Bot1.Battlefield.Archfiend of Depravity.Keywords = Flying
+Bot2.Battlefield = Plains; Memnite; Memnite
+Bot2.Graveyard = Savannah Lions; Ornithopter; Ornithopter

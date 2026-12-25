@@ -1,0 +1,42 @@
+# Archfiend of Depravity's trigger is for each opponent's end step only. Bot1 controls four creatures and passes its own end
+# step (T7) with no sacrifice and no choice; Bot2, which has no creatures, is the only player whose end step (T8) fires it.
+# Three players: T1 Bot1, T2 Bot2, T3 Bot3, T4 Bot1, ...
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Archfiend of Depravity
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Archfiend of Depravity.Cast
+[T7 Bot1.End]
+? Stack.Count = 0
+[T8 Bot2.End]
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Archfiend of Depravity.Power = 5
+Bot1.Battlefield = Swamp; Memnite; Memnite; Memnite; Swamp; Archfiend of Depravity
+Bot1.Graveyard = Black Lotus
