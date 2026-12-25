@@ -1,0 +1,42 @@
+# Urza's Workshop without metalcraft: Bot1 controls only two artifacts (Mox Pearl, Mox Ruby) on turn 5, so the metalcraft ability is not
+# used. The three Urza's lands (Workshop, Mine, Tower) still tap for {C} each, which pays for Wirefly Hive ({3}).
+
+[Bot1 Deck]
+Urza's Workshop
+Mox Pearl
+Mox Ruby
+Urza's Mine
+Urza's Tower
+Wirefly Hive
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Urza's Workshop.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Urza's Mine.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Urza's Tower.Play
+! Bot1.Battlefield.Urza's Workshop.Activate(Ability: Metalcraft)
+Bot1.Battlefield.Urza's Workshop.Activate(Ability: #1)
+Bot1.Battlefield.Urza's Mine.Activate
+Bot1.Battlefield.Urza's Tower.Activate
+Bot1.Hand.Wirefly Hive.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Wirefly Hive = (absent)
