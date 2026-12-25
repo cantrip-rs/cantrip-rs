@@ -1,0 +1,51 @@
+# Graft moves the counter onto the permanent that entered, whatever it is by then. Under Living Plane, Island enters as
+# a creature and triggers Llanowar Reborn. In response Bot2's Disenchant destroys Living Plane, so Island is a land and
+# no creature as the ability resolves: Bot1 is still asked, and the counter goes onto it.
+
+[Bot1 Deck]
+Llanowar Reborn
+Black Lotus
+Mox Jet
+Living Plane
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Disenchant
+Island x17
+
+[Actions]
+Bot1.Hand.Llanowar Reborn.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Living Plane.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Stack.Count = 1
+? Bot1.Battlefield.Island.Power = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Living Plane)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Living Plane = (absent)
+? Bot1.Battlefield.Island.Power = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Island.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Reborn.Counters.PlusOnePlusOne = (absent)

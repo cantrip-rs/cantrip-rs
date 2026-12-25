@@ -1,0 +1,50 @@
+# The "if this permanent has a +1/+1 counter on it" of graft is asked again as the ability resolves (CR 603.4).
+# Memnite triggers Llanowar Reborn; in response Bot2 sacrifices Vampire Hexmage to remove all counters from the land.
+# Bot1 is asked nothing, and Memnite stays 1/1.
+
+[Bot1 Deck]
+Llanowar Reborn
+Memnite
+Island x18
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Vampire Hexmage
+Island x17
+
+[Actions]
+Bot1.Hand.Llanowar Reborn.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vampire Hexmage.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Llanowar Reborn)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Llanowar Reborn.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Graveyard = Vampire Hexmage

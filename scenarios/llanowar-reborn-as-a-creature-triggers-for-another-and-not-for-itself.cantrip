@@ -1,0 +1,39 @@
+# Living Plane makes every land a 1/1 creature. The second Llanowar Reborn enters as a creature: it triggers the first
+# one's graft, and not its own, which is for another creature (CR 702.58a). It takes the first's counter: with its own
+# it is 3/3, and the first, a 1/1 with no counter, lives.
+
+[Bot1 Deck]
+Llanowar Reborn
+Black Lotus
+Mox Jet
+Living Plane
+Llanowar Reborn
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Llanowar Reborn.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Living Plane.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Reborn.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Llanowar Reborn.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Reborn#1.Power = 1
+Bot1.Battlefield.Llanowar Reborn#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Llanowar Reborn#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Llanowar Reborn#2.Power = 3
