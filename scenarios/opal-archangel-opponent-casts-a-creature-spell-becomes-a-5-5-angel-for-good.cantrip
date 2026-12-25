@@ -1,0 +1,63 @@
+# Opal Archangel: "When an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 5/5 Angel creature with
+# flying and vigilance." Bot1 casts Opal Archangel on turn 1 for {4}{W}, paid by four Moxen and a Plains. Bot2 casts Savannah Lions on
+# turn 2: Opal Archangel becomes a 5/5 Angel with flying and vigilance for good (CR 603.2, 613.1d, 613.1f).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Opal Archangel
+Plains x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Opal Archangel.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Opal Archangel.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Opal Archangel.Types = Creature
+? Bot1.Battlefield.Opal Archangel.Power = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Opal Archangel.Types = Creature
+Bot1.Battlefield.Opal Archangel.Power = 5
+Bot1.Battlefield.Opal Archangel.Toughness = 5
+Bot1.Battlefield.Opal Archangel.Subtypes = Angel
+Bot1.Battlefield.Opal Archangel.Keywords = Flying; Vigilance
