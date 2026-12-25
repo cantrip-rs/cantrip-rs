@@ -1,0 +1,41 @@
+# Testament of Faith: "{X}: This enchantment becomes an X/X Wall creature with defender in addition to its other types until end of
+# turn." Cast for {W} on turn 1. On turn 3 the ability is activated with X = 2 (CR 107.3a), paid by the two Plains: it is a 2/2 Wall
+# creature with defender (CR 205.1b, 611.2a) and still an enchantment (no type is replaced). On turn 5 the effect has ended (until end
+# of turn), so Testament of Faith is an enchantment again with no power, no Wall type and no defender.
+
+[Bot1 Deck]
+Plains
+Plains
+Testament of Faith
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Testament of Faith.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Testament of Faith.Activate(X: 2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Testament of Faith.Power = 2
+? Bot1.Battlefield.Testament of Faith.Toughness = 2
+? Bot1.Battlefield.Testament of Faith.Subtypes = Wall
+? Bot1.Battlefield.Testament of Faith.Types = Enchantment; Creature
+? Bot1.Battlefield.Testament of Faith.Keywords = Defender
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Testament of Faith.Power = (absent)
+? Bot1.Battlefield.Testament of Faith.Subtypes = (absent)
+? Bot1.Battlefield.Testament of Faith.Keywords = (absent)
+? Bot1.Battlefield.Testament of Faith.Types = Enchantment
+
+[Expect]
+Bot1.Battlefield.Testament of Faith.Types = Enchantment
+Bot1.Battlefield.Testament of Faith.Power = (absent)
