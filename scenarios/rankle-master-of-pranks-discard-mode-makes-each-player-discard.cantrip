@@ -1,0 +1,36 @@
+# Rankle, Master of Pranks ({2}{B}{B}, 3/3 flying haste) is cast on turn one with Black Lotus's black mana and Mox Jet, then attacks at once.
+# Bot2 has no creature, so Rankle's 3 damage lands; its combat damage trigger chooses only the first mode, "each player discards a card".
+# Bot2 holds seven Islands and discards one (6 left); Bot1 holds four Islands after casting and discards one (3 left).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Rankle, Master of Pranks
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rankle, Master of Pranks.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Rankle, Master of Pranks > Bot2)
+Bot1.Modes(1)
+Bot1.Choose(Island)
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Rankle, Master of Pranks.Tapped = true
