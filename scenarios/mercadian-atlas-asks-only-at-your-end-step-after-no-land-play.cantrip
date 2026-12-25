@@ -1,0 +1,53 @@
+# Mercadian Atlas: "At the beginning of your end step, if you didn't play a land this turn, you may draw a card." Bot1 plays no land on
+# turn 1 and draws; Bot2's end step asks nothing. On turn 3 Bot1 plays an Island: no trigger. On turn 5 Crop Rotation puts a Plains onto
+# the battlefield, which is not playing a land (CR 305.4), so the ability triggers; Bot1 declines and draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mercadian Atlas
+Crop Rotation
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mercadian Atlas.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 4
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.End]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Crop Rotation.Cast
+Bot1.Search(Plains)
+? Bot1.Hand.Count = 4
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Mercadian Atlas; Mox Emerald; Mox Pearl; Plains
