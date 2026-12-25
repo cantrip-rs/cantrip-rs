@@ -1,0 +1,49 @@
+# Browser
+# Keeper of the Lens: "You may look at face-down creatures you don't control any time" (CR 708.5). Turn 2 Bot2 casts Vengeful
+# Creeper face down for its disguise. Bot1, who controls the Keeper, knows it is the Creeper and its client draws it so. On turn 4
+# Bot2 destroys the Keeper with Shatter: the permission was the Keeper's, and the Creeper is hidden from Bot1 again.
+
+[Bot1 Deck]
+Mox Jet
+Keeper of the Lens
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Vengeful Creeper
+Mountain
+Mox Ruby
+Shatter
+Forest x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Keeper of the Lens.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Keeper of the Lens.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Vengeful Creeper.Cast(Ability: Disguise)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield..FaceDown = true
+? Bot1.Sees.Bot2.FaceDown = Vengeful Creeper
+? Client.Bot1.OpponentBattlefield.Vengeful Creeper.FaceDownName = Vengeful Creeper
+[T4 Bot2.Main1]
+? Bot1.Sees.Bot2.FaceDown = Vengeful Creeper
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Keeper of the Lens)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Keeper of the Lens = (absent)
+Bot2.Battlefield..FaceDown = true
+Bot1.Sees.Bot2.FaceDown =

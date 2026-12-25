@@ -1,0 +1,29 @@
+# Keeper of the Lens: only "you", its controller, may look (CR 708.5). Turn 1 Bot1 casts the Keeper and turn 3 its own Vengeful
+# Creeper face down for its disguise: Bot2 doesn't know what it is, though Bot1 has the Keeper.
+
+[Bot1 Deck]
+Mox Jet
+Keeper of the Lens
+Black Lotus
+Vengeful Creeper
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Keeper of the Lens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vengeful Creeper.Cast(Ability: Disguise)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Count = 3
+Bot2.Sees.Bot1.FaceDown =

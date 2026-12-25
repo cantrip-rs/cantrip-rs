@@ -1,0 +1,8 @@
+{
+  "name": "Keeper of the Lens",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Golem",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "You may look at face-down creatures you don't control any time."
+}
