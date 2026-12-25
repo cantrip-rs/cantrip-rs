@@ -1,0 +1,6 @@
+{
+  "name": "Flowstone Strike",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +1/-1 and gains haste until end of turn."
+}
