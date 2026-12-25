@@ -1,0 +1,47 @@
+# Thrasta, Tempest's Roar: "Thrasta has hexproof as long as it entered this turn" (CR 702.11b). Bot2's Swords to
+# Plowshares can't target it on turn 1, the turn it enters, and Bot1's own Giant Growth can; on turn 2 Swords exiles it,
+# and Bot1 gains 7 life.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Mox Emerald
+Thrasta, Tempest's Roar
+Giant Growth
+Forest x14
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Swords to Plowshares
+Swords to Plowshares
+Island x16
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Thrasta, Tempest's Roar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thrasta, Tempest's Roar.Keywords = Haste; Hexproof; Trample; TrampleOverPlaneswalkers
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+! Bot2.Hand.Swords to Plowshares.Cast(Thrasta, Tempest's Roar)
+[T4 Bot2.Main1]
+? Bot1.Life = 20
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Thrasta, Tempest's Roar)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 27

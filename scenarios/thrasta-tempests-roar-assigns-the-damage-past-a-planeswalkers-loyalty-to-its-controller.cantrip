@@ -1,0 +1,55 @@
+# Trample over planeswalkers (CR 702.19c): Thrasta, Tempest's Roar attacks Ajani, Caller of the Pride, which has 5
+# loyalty; 2 of its 7 damage are past that, and no more than those 2 may go to Bot2, Ajani's controller. An opponent's
+# spell counts for its cost: Bot2's Lightning Bolt in Bot1's upkeep and Bot1's Black Lotus leave {4}{G}{G}, and Memnite
+# makes it {1}{G}{G}.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Thrasta, Tempest's Roar
+Forest x16
+
+[Bot2 Deck]
+Black Lotus
+Ajani, Caller of the Pride
+Mountain
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ajani, Caller of the Pride.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Ajani, Caller of the Pride.Activate(Ability: Put a +1/+1 counter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ajani, Caller of the Pride.Counters.Loyalty = 5
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Thrasta, Tempest's Roar.Cast(Mana: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Thrasta, Tempest's Roar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Attack(Thrasta, Tempest's Roar > Ajani, Caller of the Pride)
+! Bot1.Number(3)
+Bot1.Number(2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Mountain
