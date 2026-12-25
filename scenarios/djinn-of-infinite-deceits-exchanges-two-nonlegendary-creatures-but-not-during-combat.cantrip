@@ -1,0 +1,56 @@
+# Djinn of Infinite Deceits: "{T}: Exchange control of two target nonlegendary creatures. You can't activate this ability during combat."
+# Refused in each combat it is asked for in, the beginning of combat and the declare attackers step (CR 506.1), and allowed in the second main phase. Isamaru and
+# Rograkh, Son of Rohgahh are legendary and no targets (CR 205.4d). Bot1 gives the Djinn itself for the Memnite: a target like any other.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Isamaru, Hound of Konda
+Djinn of Infinite Deceits
+Island x13
+
+[Bot2 Deck]
+Memnite
+Rograkh, Son of Rohgahh
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Rograkh, Son of Rohgahh.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Djinn of Infinite Deceits.Cast
+[T5 Bot1.BeginCombat]
+! Bot1.Battlefield.Djinn of Infinite Deceits.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+! Bot1.Battlefield.Djinn of Infinite Deceits.Activate
+[T5 Bot1.Main2]
+Bot1.Battlefield.Djinn of Infinite Deceits.Activate
+! Bot1.Target(Bot1.Battlefield.Isamaru, Hound of Konda; Bot2.Battlefield.Rograkh, Son of Rohgahh)
+Bot1.Target(Bot1.Battlefield.Djinn of Infinite Deceits; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Rograkh, Son of Rohgahh; Djinn of Infinite Deceits
+Bot2.Battlefield.Djinn of Infinite Deceits.Tapped = true
+Bot2.Battlefield.Djinn of Infinite Deceits.Keywords = Flying
+Bot1.Battlefield.Memnite.SummoningSick = true
