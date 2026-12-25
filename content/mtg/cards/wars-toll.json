@@ -1,0 +1,6 @@
+{
+  "name": "War's Toll",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent taps a land for mana, tap all lands that player controls.\nIf a creature an opponent controls attacks, all creatures that opponent controls attack if able."
+}
