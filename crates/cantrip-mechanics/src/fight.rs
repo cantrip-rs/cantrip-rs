@@ -56,7 +56,8 @@ const THIS_MAY_FIGHT: Question = Question::new("Fight", "have {source} fight tha
 
 /// "You may have [this creature] fight [that creature]" (CR 701.14a-b, 608.2d): the source's controller chooses as the ability
 /// resolves, and only on a yes do the source and `prey` fight; the fight does nothing unless both are still creatures on the
-/// battlefield (CR 701.14b). Kraul Harpooner and Skophos Maze-Warden print it about a creature found another way.
+/// battlefield (CR 701.14b). Kraul Harpooner and Skophos Maze-Warden print it about a creature found another way, and Grothama,
+/// All-Devouring gives it to other creatures.
 pub fn may_have_this_fight(g: &mut dyn Game, item: &StackItem, prey: ObjectId) -> Result<(), Suspend> {
     if crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&THIS_MAY_FIGHT))? {
         g.fight(item.object, prey);

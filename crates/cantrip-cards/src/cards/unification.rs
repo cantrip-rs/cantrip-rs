@@ -34,7 +34,7 @@ pub static CARD: CardDef = CardDef {
         chapter(2, may_put_a_spacecraft_from_hand_or_graveyard, "II — You may put a Spacecraft card from your hand or graveyard onto the battlefield."),
         // III — "You and target opponent each draw two cards" (CR 121.2c): in turn order from the active player, and with the
         // opponent no longer a legal target nothing is drawn at all (CR 608.2b).
-        chapter(3, |g, item| { effects::you_and_target_player_each_draw(g, item, 0, 2); Ok(()) }, "III — You and target opponent each draw two cards.")
+        chapter(3, effects::you_and_first_target_player_each_draw::<2>, "III — You and target opponent each draw two cards.")
             .targets(&[targets::OPPONENT]),
     ],
     ..oracle::UNIFICATION

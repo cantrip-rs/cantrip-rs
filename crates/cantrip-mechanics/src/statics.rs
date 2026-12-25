@@ -1227,6 +1227,13 @@ pub(crate) fn you(q: &dyn LayerQuery, source: ObjectId, player: PlayerId) -> boo
     q.state().obj(source).controller == player
 }
 
+/// "Players can't draw cards" (CR 121.1, 101.2) as a `CardDef::cant_draw` entry: every player, its controller included, however
+/// many cards. A spell or ability that would draw still resolves and does its other things (the ruling). Mornsong Aria and
+/// Maralen of the Mornsong print it.
+pub fn players_cant_draw(_: &dyn Query, _: &Asker, _: PlayerId, _: u32) -> bool {
+    true
+}
+
 /// Whether `n` more cards would be more than one card `player` has drawn this turn (CR 121.2b): the limit of "can't draw
 /// more than one card each turn", counted from the history, so the cards drawn before the permanent arrived count
 /// (Narset, Parter of Veils' ruling) and a draw a replacement effect replaced does not (CR 614.6). Spirit of the Labyrinth,
