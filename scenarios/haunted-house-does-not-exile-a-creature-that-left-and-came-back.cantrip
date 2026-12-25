@@ -1,0 +1,56 @@
+# "Exile it at the beginning of your next end step" (CR 400.7, 603.7c): Bot1 returns Memnite with Haunted House, returns it to its
+# hand with Unsummon and casts it again. The Memnite there at the end step is a new object, so it is not exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Memnite
+Unsummon
+Island
+Haunted House
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+? Stack = Haunted House
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Exile.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Ruby; Deadbeat Attendant; Memnite; Island; Haunted House

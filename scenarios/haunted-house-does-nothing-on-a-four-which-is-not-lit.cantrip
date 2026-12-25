@@ -1,0 +1,51 @@
+# Haunted House is lit on 3 and 6 only (CR 702.159a): on a 4 its visit is not on the stack, so Bot1's Memnite, traded on turn
+# 3, stays in Bot1's graveyard and nothing is exiled. The turn-3 roll is 1, unlit, so it does nothing then.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Memnite
+Haunted House
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Dice]
+1; 4
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Elvish Mystic > Memnite)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1; d6: 4
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Graveyard = Memnite
+Bot2.Battlefield = Forest
