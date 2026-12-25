@@ -387,6 +387,16 @@ pub fn exile_chosen_from_hand(g: &mut dyn Game, player: PlayerId, source: Object
     Ok(chosen)
 }
 
+/// "Target opponent exiles `N` cards from their hand" for the first target, a player (CR 608.2d): the player chooses them
+/// (`exile_chosen_from_hand`), and nothing happens if they are no longer a legal target as it resolves (CR 608.2b). Perfect
+/// Intimidation and Vessel of Malignity print it for two cards, Skullcap Snail and Unscrupulous Agent for one.
+pub fn first_target_exiles_from_hand<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = targets::player(g, item, 0) {
+        exile_chosen_from_hand(g, player, item.object, N)?;
+    }
+    Ok(())
+}
+
 /// "Each opponent exiles a card from their hand" (CR 101.4, 608.2d): each opponent of `controller` still in the game, in turn
 /// order from the active player, chooses a card of their own hand (nothing is asked of an empty hand), then every chosen card
 /// is exiled together. The cards as they are now, one a replacement sent elsewhere among them (CR 614.1a). Lightstall
