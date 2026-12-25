@@ -1,0 +1,57 @@
+# Plow Under ({3}{G}{G}, sorcery): "Put two target lands on top of their owners' libraries." Bot1 (the caster) targets its own Forest
+# and Island. Both are Bot1's, so Bot1 orders the two as they go on top of its library (Plow Under's ruling). One land, the
+# same land twice, or three lands is no legal choice of targets.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Plow Under
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Plow Under.Cast
+! Bot1.Target(Forest)
+! Bot1.Target(Forest; Forest)
+! Bot1.Target(Forest; Island; Mountain)
+Bot1.Target(Forest; Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest; Island)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Forest = (absent)
+Bot1.Battlefield.Island = (absent)
+Bot1.Library.Top = Forest
+Bot1.Graveyard.Count = 1

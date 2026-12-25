@@ -1,0 +1,6 @@
+{
+  "name": "Plow Under",
+  "manaCost": "{3}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Put two target lands on top of their owners' libraries."
+}
