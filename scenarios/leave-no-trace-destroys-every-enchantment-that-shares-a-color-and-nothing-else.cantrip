@@ -1,0 +1,74 @@
+# Leave No Trace on Bot2's Crusade destroys it and the other white enchantments, Bot1's own Honor of the Pure and Bot2's Nyxborn
+# Shieldmate, an enchantment creature. The black Bad Moon stays, and so do the white Savannah Lions, which are no enchantment and
+# can't be targeted. Blue mana alone doesn't cast it.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Honor of the Pure
+Leave No Trace
+Savannah Lions
+Plains
+Island x12
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Crusade
+Bad Moon
+Nyxborn Shieldmate
+Mox Jet
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Honor of the Pure.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Nyxborn Shieldmate.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Bad Moon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Crusade.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Leave No Trace.Cast(Crusade; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+! Bot1.Hand.Leave No Trace.Cast(Savannah Lions)
+Bot1.Hand.Leave No Trace.Cast(Crusade)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Honor of the Pure = (absent)
+Bot2.Battlefield.Crusade = (absent)
+Bot2.Battlefield.Nyxborn Shieldmate = (absent)
+Bot2.Battlefield.Bad Moon.Tapped = false
+Bot1.Battlefield.Savannah Lions.Power = 2
