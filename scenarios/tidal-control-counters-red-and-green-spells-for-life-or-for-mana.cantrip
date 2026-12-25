@@ -1,0 +1,62 @@
+# Tidal Control counters Bot2's red Raging Goblin for 2 life and their green Grizzly Bears for {2}; their blue Fugitive Wizard
+# is no target.
+
+[Bot1 Deck]
+Tidal Control
+Gleemox x5
+Island
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Raging Goblin
+Grizzly Bears
+Fugitive Wizard
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tidal Control.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Battlefield.Tidal Control.Activate(Stack.Raging Goblin)
+Bot1.Modes(Pay 2 life)
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Raging Goblin
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Tidal Control.Activate(Stack.Grizzly Bears)
+Bot1.Modes(Pay {2})
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Grizzly Bears; Raging Goblin
+? Bot1.Life = 18
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Fugitive Wizard.Cast
+Bot2.Pass
+! Bot1.Battlefield.Tidal Control.Activate(Stack.Fugitive Wizard)
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Fugitive Wizard.Tapped = false
+Bot1.Life = 18

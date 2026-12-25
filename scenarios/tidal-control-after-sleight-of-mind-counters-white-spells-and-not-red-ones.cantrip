@@ -1,0 +1,53 @@
+# Sleight of Mind changes Tidal Control's red to white (CR 612.2): Bot2's white Savannah Lions can be countered, their red
+# Raging Goblin can't be its target.
+
+[Bot1 Deck]
+Tidal Control
+Sleight of Mind
+Gleemox x4
+Island
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Savannah Lions
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tidal Control.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Tidal Control)
+Bot1.Colors(Red)
+Bot1.Colors(White)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+! Bot1.Battlefield.Tidal Control.Activate(Stack.Raging Goblin)
+Bot1.Pass
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Battlefield.Tidal Control.Activate(Stack.Savannah Lions)
+Bot1.Modes(Pay 2 life)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot2.Battlefield.Raging Goblin.Tapped = false
+Bot1.Life = 18

@@ -1,0 +1,54 @@
+# Any player may activate Tidal Control: Bot2 pays 2 of their own life and counters Bot1's Elvish Mystic; at 1 life with no mana
+# they can't counter the second.
+
+[Bot1 Deck]
+Tidal Control
+Gleemox x5
+Elvish Mystic
+Elvish Mystic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot2: 3
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tidal Control.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Battlefield.Tidal Control.Activate(Stack.Elvish Mystic)
+Bot2.Modes(Pay 2 life)
+? Bot2.Life = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Elvish Mystic
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.PayCost
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+! Bot2.Battlefield.Tidal Control.Activate(Stack.Elvish Mystic; Cost: short)
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic.Tapped = false
+Bot2.Life = 1
+Bot1.Life = 20
