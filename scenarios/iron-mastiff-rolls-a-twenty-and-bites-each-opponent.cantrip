@@ -1,0 +1,42 @@
+# Three players, one of them attacked: one die. 20: each opponent is dealt 4, Bot3 too, which isn't attacked; Bot1 isn't.
+
+[Bot1 Deck]
+Black Lotus
+Iron Mastiff
+Memnite
+Mountain
+Island
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+20; 1
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Iron Mastiff.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Iron Mastiff.Cast
+? Bot1.Mana =
+[T4 Bot1.Main1]
+Bot1.Attack(Iron Mastiff > Bot2)
+[Bot1.DeclareBlockers]
+? Bot1.Life = 20
+? Bot2.Life = 16
+? Bot3.Life = 16
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 20
+Bot2.Life = 12
+Bot3.Life = 16
