@@ -1,0 +1,8 @@
+{
+  "name": "Leashling",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Dog",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Put a card from your hand on top of your library: Return this creature to its owner's hand."
+}

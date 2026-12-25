@@ -1,0 +1,32 @@
+# Leashling: the cost is a card from hand, so with no card there it can't be paid (CR 118.3). Bot1 has played its whole
+# hand.
+
+[Bot1 Deck]
+Black Lotus x2
+Leashling
+Memnite
+Ornithopter
+Mox Jet
+Island
+Island x8
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Leashling.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+? Bot1.Hand =
+! Bot1.Battlefield.Leashling.Activate(Cost: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Leashling; Memnite; Mox Jet; Ornithopter
+Bot1.Library.Count = 8
