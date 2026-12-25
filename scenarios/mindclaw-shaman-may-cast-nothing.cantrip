@@ -1,0 +1,42 @@
+# Mindclaw Shaman says "you may": Bot1 casts neither Lightning Bolt nor Divination, and both stay in Bot2's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mindclaw Shaman
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Lightning Bolt
+Divination
+Grizzly Bears
+Pacifism
+Mox Ruby
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mindclaw Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+Bot1.Hand.Swamp.Play
+
+[Expect]
+Turn = 1
+Step = Main1
+Bot2.Life = 20
+Bot2.Revealed = Lightning Bolt; Divination; Grizzly Bears; Pacifism; Mox Ruby; Island; Island
+Bot2.Hand = Lightning Bolt; Divination; Grizzly Bears; Pacifism; Mox Ruby; Island; Island
