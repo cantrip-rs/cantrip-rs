@@ -2056,14 +2056,24 @@ pub(crate) fn lost_the_game(cx: &mut Cx, losses: &[(PlayerId, LossReason)], befo
 }
 
 /// How many mana that a "when that mana is spent" delayed ability rides (`DelayedWhen::ThatMana`) were spent to cast the
-/// spell `event` says was cast (CR 603.7a, 106.3, 601.2h): the `ManaSpent` records of its casting. Each is a trigger (Path of
-/// Ancestry's ruling: two of its mana spent on one creature spell are two). Zero for any other event.
+/// spell `event` says was cast (CR 603.7a, 106.3, 601.2h), or to activate the ability it says was activated (CR 602.2b): the
+/// `ManaSpent` records of that casting, or of that activation, those since the ability was put on the stack (`StackItem::since`;
+/// its source may have been paid for before). Each is a trigger (Path of Ancestry's ruling: two of its mana spent on one creature
+/// spell are two). Zero for any other event, a mana ability's activation among them, which puts nothing on the stack (CR 605.3b).
 fn that_mana_spent(cx: &Cx, rider: u32, event: &Event) -> u32 {
-    let Event::SpellCast { spell, .. } = *event else { return 0 };
-    cx.g.log.iter().rev()
+    let (paid_for, casting, since) = match *event {
+        Event::SpellCast { spell, .. } => (spell, true, 0),
+        Event::AbilityActivated { source, ability, .. } => {
+            let on_the_stack = cx.s().stack.iter().rev().find(|i| i.kind == StackKind::Activated && i.object == source && i.ability == ability);
+            let Some(item) = on_the_stack else { return 0 };
+            (source, false, item.since as usize)
+        }
+        _ => return 0,
+    };
+    cx.g.log[since..].iter().rev()
         .take_while(|r| r.turn == cx.s().turn.number)
         .filter_map(|r| match r.event {
-            Event::ManaSpent { on, cast: true, mana, rider: r, .. } if on == spell && r == rider => Some(mana.total()),
+            Event::ManaSpent { on, cast, mana, rider: r, .. } if on == paid_for && cast == casting && r == rider => Some(mana.total()),
             _ => None,
         })
         .sum()
@@ -2227,8 +2237,8 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                         }
                         _ => &given,
                     };
-                    // "When that mana is spent" triggers once for each mana of it spent to cast this spell (`DelayedWhen::ThatMana`),
-                    // on nothing but a spell being cast; every other one once.
+                    // "When that mana is spent" triggers once for each mana of it spent to cast this spell or activate this ability
+                    // (`DelayedWhen::ThatMana`), on nothing else; every other one once.
                     let times = match d.when {
                         DelayedWhen::ThatMana(rider) => that_mana_spent(cx, rider, event),
                         _ => 1,
