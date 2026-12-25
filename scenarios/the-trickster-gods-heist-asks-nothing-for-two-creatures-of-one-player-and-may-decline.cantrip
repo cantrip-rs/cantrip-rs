@@ -1,0 +1,46 @@
+# The Trickster-God's Heist names no controller: chapter I may target two creatures of Bot2's, and as one player controls both no exchange can be
+# made (CR 701.12b), so none is asked for. For chapter II Bot1 targets a Gleemox of its own and the Sol Ring, and declines.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+The Trickster-God's Heist
+Island x14
+
+[Bot2 Deck]
+Forest
+Memnite
+Ornithopter
+Sol Ring
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.The Trickster-God's Heist.Cast
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Count = 4
+[T5 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Gleemox; Bot2.Battlefield.Sol Ring)
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; The Trickster-God's Heist
+Bot2.Battlefield.Sol Ring.Tapped = false
+Bot2.Battlefield.Count = 4
