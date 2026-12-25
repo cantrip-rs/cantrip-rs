@@ -1,0 +1,8 @@
+{
+  "name": "MacCready, Lamplight Mayor",
+  "manaCost": "{W}{B}",
+  "type": "Legendary Creature — Human Advisor",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever a creature you control with power 2 or less attacks, it gains skulk until end of turn. (It can't be blocked by creatures with greater power.)\nWhenever a creature with power 4 or greater attacks you, its controller loses 2 life and you gain 2 life."
+}

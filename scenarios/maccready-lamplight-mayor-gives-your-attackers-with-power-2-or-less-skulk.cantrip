@@ -1,0 +1,66 @@
+# MacCready (1/3), Elite Vanguard (2/1) and Centaur Courser (3/3) attack on turn five. The two with power 2 or less gain skulk
+# (CR 702.118b): Bot2's Grizzly Bears (power 2) can't block MacCready and its Rumbling Baloth (power 4) can't block the Vanguard, but the
+# Bears may block the Vanguard, whose power is equal. The Courser gains nothing, and the Baloth blocks it. On turn seven MacCready has no skulk.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Plains
+MacCready, Lamplight Mayor
+Elite Vanguard
+Centaur Courser
+Plains x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Rumbling Baloth
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.MacCready, Lamplight Mayor.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Plains.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Centaur Courser.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Rumbling Baloth.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(MacCready, Lamplight Mayor > Bot2; Elite Vanguard > Bot2; Centaur Courser > Bot2)
+! Bot2.Block(Grizzly Bears > MacCready, Lamplight Mayor)
+! Bot2.Block(Rumbling Baloth > Elite Vanguard)
+Bot2.Block(Grizzly Bears > Elite Vanguard; Rumbling Baloth > Centaur Courser)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.MacCready, Lamplight Mayor.Keywords = Skulk
+[T7 Bot1.Main1]
+? Bot1.Battlefield.MacCready, Lamplight Mayor.Keywords = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Graveyard = Centaur Courser; Elite Vanguard
+Bot2.Graveyard = Grizzly Bears
