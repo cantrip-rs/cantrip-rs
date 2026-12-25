@@ -1,0 +1,77 @@
+# Glade Gnarr (4/4): "Whenever a player casts a blue spell, this creature gets +2/+2 until end of turn." On turn 2 Bot2 casts
+# Ancestral Recall (blue): 6/6. On turn 3 it is 4/4 again; Bot1's Shock is red and does not trigger it, and Bot1's Coiling Oracle is
+# green and blue, so it is a blue spell (CR 105.2): 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Glade Gnarr
+Shock
+Coiling Oracle
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Ancestral Recall
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Glade Gnarr.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Glade Gnarr.Power = 6
+? Bot1.Battlefield.Glade Gnarr.Toughness = 6
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Glade Gnarr.Power = 4
+? Bot1.Battlefield.Glade Gnarr.Toughness = 4
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glade Gnarr.Power = 4
+? Bot1.Battlefield.Glade Gnarr.Toughness = 4
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Coiling Oracle.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glade Gnarr.Power = 6
+? Bot1.Battlefield.Glade Gnarr.Toughness = 6
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Glade Gnarr.Power = 6
