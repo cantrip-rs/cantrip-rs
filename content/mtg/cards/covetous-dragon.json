@@ -1,0 +1,11 @@
+{
+  "name": "Covetous Dragon",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Dragon",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen you control no artifacts, sacrifice this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
