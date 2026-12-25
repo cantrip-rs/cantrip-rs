@@ -3338,14 +3338,14 @@ pub type BlockCostRule = fn(&dyn Query, &Asker, ObjectId, ObjectId) -> Option<Ma
 #[derive(Clone, Copy)]
 pub struct AttackPayment {
     pub applies: fn(&dyn Query, &Asker, ObjectId, Target) -> bool,
-    /// Mana, if any, and one sacrifice of permanents and nothing else (`CardTable::new` refuses any other): what the
-    /// declaration's validator can judge payable before it is paid (`AttackRules::sacrifices`, CR 508.1j). A card whose
+    /// Mana, if any, and one sacrifice of permanents or one return of them to their owners' hands (Floodtide Serpent), and
+    /// nothing else (`CardTable::new` refuses any other): what the declaration's validator can judge payable before it is paid (`AttackRules::sacrifices`, CR 508.1j). A card whose
     /// attacks cost anything else extends that judgment first.
     pub cost: Cost,
     /// The rule makes one permanent payment for all matching attacks (for example, sacrifice a land for each).
     /// Different rule sources remain separate payments.
     pub grouped: bool,
-    /// One permanent of the sacrifice, with its article, and several, as the rule names them ("a land", "lands"): how a
+    /// One permanent of the sacrifice or return, with its article, and several, as the rule names them ("a land", "lands"): how a
     /// client says what attacking costs. In the card's printed words: shown read through the words of its text (CR 612.1,
     /// `AttackSacrifice::words`), so Leviathan's "an Island" reads "a Swamp" once its Island became Swamp.
     pub one: &'static str,
@@ -6483,16 +6483,18 @@ impl CardTable {
         // A static ability given in layer 6 applies from there on (CR 613.1f): once given, in layer 6 itself, and from 7a on.
         // One of an earlier layer would come into being after its layer was done, and would be quietly absent: refused.
         for card in &cards {
-            // A fixed cost to attack is mana and one sacrifice (`AttackPayment::cost`): the permanent part a declaration's
+            // A fixed cost to attack is mana and one sacrifice or return to hand (`AttackPayment::cost`): the permanent part a declaration's
             // validator judges payable (CR 508.1j), and the one part a grouped rule adds its attacks' counts to.
             for rule in card.attack_cost_rules {
                 let c = rule.cost;
                 assert!(
                     c.mana.x == 0
-                        && c.parts.chosen_permanents().is_some_and(|p| p.n > 0 && p.rule.does.sacrifices() && !p.rule.does.tapped && p.except.is_none())
+                        && c.parts.chosen_permanents().is_some_and(|p| p.n > 0
+                            && (p.rule.does.sacrifices() || p.rule.does.is(crate::pay::What::Chosen, crate::pay::Act::Remove, crate::pay::Zones::HAND))
+                            && !p.rule.does.tapped && p.except.is_none())
                         && Cost { mana: ManaCost::ZERO, parts: c.parts.without_chosen_permanents(), ..c }.is_at_most_tap()
                         && c.parts.iter().count() == 1,
-                    "{}: a fixed cost to attack is mana and one sacrifice of permanents (AttackPayment::cost)",
+                    "{}: a fixed cost to attack is mana and one sacrifice or return to hand of permanents (AttackPayment::cost)",
                     card.name
                 );
             }
