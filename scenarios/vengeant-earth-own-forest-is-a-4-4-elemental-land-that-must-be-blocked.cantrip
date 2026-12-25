@@ -1,0 +1,46 @@
+# Vengeant Earth on a land: Bot1's Forest, played this very turn, becomes a 4/4 Elemental creature with haste that is
+# still a land and a Forest. It attacks at once, and Bot2's Phyrexian Walker must block it (no block is refused); the
+# Walker takes four and dies. Mox Emerald pays {G} and Mox Jet the generic, so the Forest stays untapped.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Vengeant Earth
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vengeant Earth.Cast(Bot1.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Power = 4
+? Bot1.Battlefield.Forest.Toughness = 4
+? Bot1.Battlefield.Forest.Types = Land; Creature
+? Bot1.Battlefield.Forest.Subtypes = Elemental; Forest
+? Bot1.Battlefield.Forest.Keywords = Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Forest > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Phyrexian Walker > Forest)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Phyrexian Walker
