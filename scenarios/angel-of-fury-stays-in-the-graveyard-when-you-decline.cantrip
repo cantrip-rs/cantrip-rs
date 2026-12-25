@@ -1,0 +1,33 @@
+# Angel of Fury ("you may shuffle it into its owner's library"): Bot2 destroys it on turn 2 and Bot1 declines. It stays in
+# the graveyard and nothing is shuffled.
+
+[Bot1 Deck]
+Black Lotus x2
+Angel of Fury
+Plains x12
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Fury.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Angel of Fury)
+Bot1.Decline
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Angel of Fury; Black Lotus; Black Lotus
+Bot1.Library.Count = 8
+Bot1.Shuffles = 0
