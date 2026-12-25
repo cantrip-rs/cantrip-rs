@@ -115,6 +115,25 @@ pub fn exile_nonland_from_revealed_hand_or_graveyard_may_cast(g: &mut dyn Game, 
     Ok(())
 }
 
+/// "[Target opponent] reveals their hand. You choose [a card of `kind`] from it. Exile that card until [this creature] leaves the
+/// battlefield." (CR 701.20a, 701.13a, 610.3): as `exile_chosen_from_revealed_hand_of_kind`, but the chosen card is exiled with a second
+/// one-shot effect that returns it to its previous zone once the ability's source leaves the battlefield (CR 610.3). Nothing is
+/// exiled when nothing was chosen, or when the source has already left before the exile happens (CR 610.3b). Returns the cards
+/// exiled. Kitesail Freebooter and Brain Maggot print it.
+pub fn exile_chosen_from_revealed_hand_until_source_leaves(
+    g: &mut dyn Game,
+    item: &StackItem,
+    player: PlayerId,
+    kind: &'static str,
+    eligible: fn(&dyn Query, ObjectId) -> bool,
+) -> Result<Vec<ObjectId>, Suspend> {
+    let chosen = choose_from_revealed_hand_of_kind(g, item, player, Purpose::Exile, kind, eligible)?;
+    if chosen.is_empty() {
+        return Ok(Vec::new());
+    }
+    Ok(g.exile_with(&chosen, g.linked(item), true))
+}
+
 /// "[Target opponent] reveals their hand. You choose a nonland card from it. That player discards that card." (CR 701.9a): the
 /// hand is revealed, and when no nonland card is there to take there is no choice to make, so none is asked (CR 608.2d), as for any
 /// `choose_from_revealed_hand`. Grief, Humiliate and

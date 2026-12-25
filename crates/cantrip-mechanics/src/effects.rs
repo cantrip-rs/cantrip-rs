@@ -4670,6 +4670,20 @@ pub fn may_put_first_target_on_top_of_library(g: &mut dyn Game, item: &StackItem
     Ok(())
 }
 
+const HAVE_TARGET_DISCARD: Question = Question::new("HaveTargetDiscard", "have the target player discard a card?", "", "Discard", "Don't").no_default();
+
+/// "You may have target [player or opponent] discard a card" (CR 603.5, 701.9b): the target is chosen as the ability goes on the
+/// stack, and as it resolves its controller decides whether that player discards, even if their hand is empty; the player chooses
+/// the card. Nothing is asked when the target is no longer legal (CR 608.2b). Hollowsage and Hag Hedge-Mage (target player), Ebon
+/// Dragon and Brutal Nightstalker (target opponent) print it.
+pub fn may_have_first_target_player_discard_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    if ask_may(g, item.controller, item.object, Purpose::Ask(&HAVE_TARGET_DISCARD))? {
+        crate::discard_chosen(g, player, item.object, 1)?;
+    }
+    Ok(())
+}
+
 /// "Return target [permanent] to its owner's hand" (CR 400.3): the ability's or
 /// spell's first target, nothing at all if it is no longer a legal target (CR 608.2b). A token that is returned ceases to
 /// exist (CR 111.7). Aether Spellbomb, Banishing Knack, Karakas, Mystic Confluence, Brazen Borrower's Petty Theft and

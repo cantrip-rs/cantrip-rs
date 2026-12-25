@@ -1363,6 +1363,15 @@ pub fn spells_you_cast(_: &dyn Query, asker: &Asker, _: ObjectId, caster: Player
     caster == asker.controller
 }
 
+/// "Your opponents can't cast spells with the chosen name" (CR 101.2, 601.3) as a `CardDef::spell_rules` entry: a spell cast by a
+/// player other than the permanent's controller is barred when it, as it would be cast, has the name (`library::object_has_name`),
+/// so half of a split card is judged by its own name and a face-down spell has none (CR 708.2a). With no name chosen it stops
+/// nothing. Gideon's Intervention and Alhammarret, High Arbiter print it.
+pub fn opponents_cant_cast_the_chosen_name(q: &dyn Query, asker: &Asker, caster: PlayerId, spell: ObjectId) -> bool {
+    let Some(name) = q.state().chosen_card(q.linked_to(asker)) else { return true };
+    caster == asker.controller || !crate::library::object_has_name(q, spell, name)
+}
+
 /// "Spells you cast" (CR 601.2i, 707.10): `affected` is a spell on the stack that was cast, from the zone it was cast from
 /// (a copy of a spell was cast from none, CR 707.10; a copy of a card that was cast, a prepare spell's, CR 707.12, 723.3c,
 /// is a spell cast), and its controller is `source`'s controller. It is one from the moment it is put on the stack (CR 601.2a),
