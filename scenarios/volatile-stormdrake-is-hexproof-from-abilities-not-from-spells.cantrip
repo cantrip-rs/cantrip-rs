@@ -1,0 +1,54 @@
+# Volatile Stormdrake: "hexproof from activated and triggered abilities". With no opposing creature to take it stays with Bot1. Bot2's Rod of
+# Ruin can't target it with its ability, though it can the Memnite beside it; Bot2's Lightning Bolt can (CR 702.11d).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Memnite
+Volatile Stormdrake
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Rod of Ruin
+Lightning Bolt
+Forest x16
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Rod of Ruin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Volatile Stormdrake.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Battlefield.Rod of Ruin.Activate(Bot1.Battlefield.Volatile Stormdrake)
+Bot2.Battlefield.Rod of Ruin.Activate(Bot1.Battlefield.Memnite)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Volatile Stormdrake)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox
+Bot1.Graveyard = Memnite; Volatile Stormdrake
