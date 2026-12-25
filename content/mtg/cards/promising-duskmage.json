@@ -1,0 +1,8 @@
+{
+  "name": "Promising Duskmage",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Warlock",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature dies, if it had a +1/+1 counter on it, draw a card."
+}

@@ -1,0 +1,62 @@
+# Promising Duskmage (2/3) gets a +1/+1 counter from Backup Agent's enters trigger (3/4). Two Lightning Bolts in one turn
+# kill it (3 + 3 damage), and it had a counter, so its dies trigger draws Bot1 a card: the ninth card of the library, an Island.
+# Bot1's hand is Plains x3 + Backup Agent after turn 1; turn 3 draws Grizzly Bears and Backup Agent is cast, leaving 3 cards;
+# the draw makes 4.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Promising Duskmage
+Backup Agent
+Plains
+Plains
+Plains
+Grizzly Bears
+Island x15
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Promising Duskmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Backup Agent.Cast
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Promising Duskmage)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Promising Duskmage)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Promising Duskmage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Promising Duskmage = (absent)
+Bot1.Hand.Count = 4
