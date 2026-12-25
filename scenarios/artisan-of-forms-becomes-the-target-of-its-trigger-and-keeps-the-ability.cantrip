@@ -1,0 +1,55 @@
+# Artisan of Forms, heroic: Bot1's Giant Growth targets it, and before the Growth resolves it becomes a copy of Memnite with this
+# ability (CR 707.9a). Named Memnite, it is still targeted by the Growth, and a second Growth triggers it again: it becomes a copy
+# of Phyrexian Walker. The Growths stay on it (CR 707.2), and on turn 3 it still is a Phyrexian Walker (CR 611.2a).
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Artisan of Forms
+Memnite
+Phyrexian Walker
+Black Lotus
+Giant Growth x2
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artisan of Forms.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Artisan of Forms)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+? Bot1.Battlefield.Artisan of Forms = (absent)
+? Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 4
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker#1.Power = 6
+? Bot1.Battlefield.Phyrexian Walker#1.Toughness = 9
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker#1.Toughness = 3
+Bot1.Battlefield = Memnite; Phyrexian Walker; Phyrexian Walker
+Stack.Count = 0
