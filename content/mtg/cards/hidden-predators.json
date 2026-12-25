@@ -1,0 +1,6 @@
+{
+  "name": "Hidden Predators",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "When an opponent controls a creature with power 4 or greater, if this permanent is an enchantment, it becomes a 4/4 Beast creature."
+}

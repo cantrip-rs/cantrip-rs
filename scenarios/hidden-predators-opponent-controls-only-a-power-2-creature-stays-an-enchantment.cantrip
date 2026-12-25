@@ -1,0 +1,42 @@
+# Hidden Predators: the state trigger needs an opponent's creature with power 4 or greater. Bot2 controls Savannah Lions (power 2) and
+# never pumps it, so the condition is false every time it is checked and Hidden Predators stays an enchantment (CR 603.8).
+
+[Bot1 Deck]
+Forest
+Hidden Predators
+Forest x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hidden Predators.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Hidden Predators.Types = Enchantment
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hidden Predators.Types = Enchantment
+Bot1.Battlefield.Hidden Predators.Power = (absent)
+Bot2.Battlefield.Savannah Lions.Power = 2
