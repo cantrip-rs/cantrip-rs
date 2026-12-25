@@ -1,0 +1,11 @@
+{
+  "name": "Firemane Avenger",
+  "manaCost": "{2}{R}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nBattalion — Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life.",
+  "keywords": [
+    "Flying"
+  ]
+}
