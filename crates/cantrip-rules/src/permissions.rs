@@ -292,7 +292,7 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
         PlayRule::LibraryTop | PlayRule::LibraryTopLands => {
             rules.top_lands.push(Grant { object: source, ability });
         }
-        PlayRule::HandRevealed(_) | PlayRule::LibraryTopSpells(..) | PlayRule::MaximumHandSize(_) | PlayRule::MaximumHandSizeOf(..) | PlayRule::MaximumHandSizeIncreased(_) | PlayRule::MaximumHandSizeReducedOf(..) | PlayRule::LookAtLibraryTop | PlayRule::LibraryTopPlot | PlayRule::LookAtFaceDown(_) | PlayRule::RevealLibraryTop | PlayRule::PlayersRevealLibraryTop | PlayRule::While(..) => {}
+        PlayRule::HandRevealed(_) | PlayRule::RevealFirstDraw | PlayRule::LibraryTopSpells(..) | PlayRule::MaximumHandSize(_) | PlayRule::MaximumHandSizeOf(..) | PlayRule::MaximumHandSizeIncreased(_) | PlayRule::MaximumHandSizeReducedOf(..) | PlayRule::LookAtLibraryTop | PlayRule::LibraryTopPlot | PlayRule::LookAtFaceDown(_) | PlayRule::RevealLibraryTop | PlayRule::PlayersRevealLibraryTop | PlayRule::While(..) => {}
     });
     // "Each player may play an additional land on each of their turns" (CR 305.2): another player's permanent says so of
     // this one too. Whose turn it is is not asked here: nobody plays a land on another player's turn (CR 305.3).
