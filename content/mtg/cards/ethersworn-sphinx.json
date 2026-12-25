@@ -1,0 +1,11 @@
+{
+  "name": "Ethersworn Sphinx",
+  "manaCost": "{7}{W}{U}",
+  "type": "Artifact Creature — Sphinx",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nFlying\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card with lesser mana value. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+  "keywords": [
+    "Flying"
+  ]
+}
