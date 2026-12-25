@@ -1,0 +1,44 @@
+# Avarice Totem: "{5}: Exchange control of this artifact and target nonland permanent." The Forest is a land and no target (refused).
+# Bot1 gets the Llanowar Elves and Bot2 the Totem, with no end to it (CR 701.12b, 611.2a): on turn 4 Bot2 has the Totem still.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Avarice Totem
+Island x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Avarice Totem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Avarice Totem.Activate(Bot2.Battlefield.Forest)
+Bot1.Battlefield.Avarice Totem.Activate(Bot2.Battlefield.Llanowar Elves)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Llanowar Elves.SummoningSick = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Llanowar Elves
+Bot2.Battlefield = Forest; Avarice Totem
