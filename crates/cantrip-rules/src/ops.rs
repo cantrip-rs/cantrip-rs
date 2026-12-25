@@ -4543,14 +4543,19 @@ pub fn copy_spell(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: b
 /// starting loyalty X"). They are the copy's from the moment it is created, on the stack and as the token a copy of a
 /// permanent spell becomes (CR 707.10f), and a copy of it copies them (CR 707.9b).
 pub fn copy_spell_as(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: bool, values: Option<Copiable>) -> R<Option<ObjectId>> {
-    copy_spell_with(cx, spell, copier, if new_targets { CopyTargets::MayChooseNew } else { CopyTargets::Same }, values)
+    copy_spell_with(cx, spell, copier, &[CopyTargets::choosing_new(new_targets)], values).map(|copies| copies.first().copied())
+}
+
+/// "Copy it twice", "copy it for each ..." (CR 707.10): one instruction, `copy_spell` `times` times. Every copy made.
+pub fn copy_spell_times(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: bool, times: u32) -> R<Vec<ObjectId>> {
+    copy_spell_with(cx, spell, copier, &vec![CopyTargets::choosing_new(new_targets); times as usize], None)
 }
 
 /// `copy_spell`, the copy targeting `to` ("copy that spell, and the copy targets the chosen player or permanent"): each target
 /// the spell has is `to` for the copy, and none is chosen. No copy is made where `to` isn't a legal target for each of them, one
 /// instance of "target" can't have it twice (CR 115.3), or the spell has no target.
 pub fn copy_spell_targeting(cx: &mut Cx, spell: ObjectId, copier: PlayerId, to: Target) -> R<Option<ObjectId>> {
-    copy_spell_with(cx, spell, copier, CopyTargets::This(to), None)
+    copy_spell_with(cx, spell, copier, &[CopyTargets::This(to)], None).map(|copies| copies.first().copied())
 }
 
 /// What the copy of a spell or ability targets (CR 707.10, 707.10c).
@@ -4562,6 +4567,12 @@ enum CopyTargets {
     MayChooseNew,
     /// This, for each target the spell has.
     This(Target),
+}
+
+impl CopyTargets {
+    fn choosing_new(new_targets: bool) -> CopyTargets {
+        if new_targets { CopyTargets::MayChooseNew } else { CopyTargets::Same }
+    }
 }
 
 /// The targets of `item`, each one it has changed to `to`, if they are then all legal (CR 115.7a judges a change the same way).
@@ -4582,11 +4593,11 @@ fn all_targets_changed_to(cx: &Cx, item: &StackItem, to: Target) -> Option<Vec<T
 
 /// "Each other permanent or player the spell or ability could target" (Radiant Performer, CR 115.1, 601.2c): the permanents
 /// and players other than its present targets that would be legal for every target of the spell (`Target::Object`) or
-/// ability (`Target::Ability`) `of` names on the stack, judged as that spell's or ability's own (its controller and source).
-/// Nothing for one that is not there, or that has no target.
-pub fn other_things_it_could_target(cx: &Cx, of: Target) -> Vec<Target> {
-    let Some(at) = named_on_stack(cx.s(), of) else { return Vec::new() };
-    let item = cx.s().stack[at];
+/// ability (`Target::Ability`) `of` names, judged as that spell's or ability's own (its controller and source). One that has
+/// left the stack is judged as it last was there (CR 608.2h): Zada, Hedron Grinder copies a spell countered in response.
+/// Nothing for what is neither, or that has no target.
+pub fn things_it_could_target(cx: &Cx, of: Target) -> Vec<Target> {
+    let Some(item) = copied_item(cx.s(), of) else { return Vec::new() };
     let current = cx.s().targets(&item).to_vec();
     let Some(first) = current.iter().position(|&t| t != Target::None) else { return Vec::new() };
     let Some((spec, slot_player)) = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, first) else { return Vec::new() };
@@ -4602,31 +4613,88 @@ pub fn other_things_it_could_target(cx: &Cx, of: Target) -> Vec<Target> {
         .collect()
 }
 
-/// `copy_spell_targeting` for the spell (`Target::Object`) or ability (`Target::Ability`) on the stack that `of` names.
-pub fn copy_targeting(cx: &mut Cx, of: Target, copier: PlayerId, to: Target) -> R<()> {
+/// "Copy that spell or ability for each ... Each copy targets a different one of those" (CR 707.10): one instruction,
+/// `copy_spell_targeting` for the spell (`Target::Object`) or ability (`Target::Ability`) that `of` names, once for each of `to`.
+pub fn copy_targeting_each(cx: &mut Cx, of: Target, copier: PlayerId, to: &[Target]) -> R<()> {
     match of {
-        Target::Object(spell) => copy_spell_targeting(cx, spell, copier, to).map(|_| ()),
-        Target::Ability(_) => copy_ability_with(cx, of, copier, CopyTargets::This(to)).map(|_| ()),
-        _ => Ok(()),
+        Target::Object(spell) => {
+            let copies: Vec<CopyTargets> = to.iter().map(|&to| CopyTargets::This(to)).collect();
+            copy_spell_with(cx, spell, copier, &copies, None)?;
+        }
+        Target::Ability(_) => {
+            for &to in to {
+                copy_ability_with(cx, of, copier, CopyTargets::This(to))?;
+            }
+        }
+        _ => {}
+    }
+    Ok(())
+}
+
+/// The stack item of the spell (`Target::Object`) or ability (`Target::Ability`) `of` names, as a copy is made of it: as it is on
+/// the stack, or as a spell or an activated ability that has left it last was there (CR 707.10, 608.2h), keeping its targets, X
+/// and modes.
+fn copied_item(s: &GameState, of: Target) -> Option<StackItem> {
+    match (named_on_stack(s, of), of) {
+        (Some(at), _) => Some(s.stack[at]),
+        (None, Target::Object(spell)) => s.left_stack(spell).copied(),
+        (None, Target::Ability(serial)) => s.left_ability(serial).copied(),
+        _ => None,
     }
 }
 
-fn copy_spell_with(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: CopyTargets, values: Option<Copiable>) -> R<Option<ObjectId>> {
-    // A spell that has left the stack is copied as it last was on it (CR 707.10, 608.2h): the copy keeps its targets,
-    // X and modes.
-    let mut item = match cx.s().stack.iter().position(|i| i.kind == StackKind::Spell && i.object == spell) {
-        Some(at) => cx.s().stack[at],
-        None => match cx.s().left_stack(spell) {
-            Some(&left) => left,
-            None => return Ok(None),
-        },
-    };
+/// One instruction to copy a spell (CR 707.10): a copy for each of `copies`, put onto the stack in that order, those that can't
+/// be made left out. "If you would copy a spell one or more times, instead copy it that many times plus an additional time. You
+/// may choose new targets for the additional copy" (Twinning Staff, CR 614.1a) is asked of the whole instruction, here, so for
+/// every way a spell is copied: what it adds are more copies like these (`values`), each with a choice of new targets even where
+/// the instruction gives none. The copier says where each of those comes among the others (Twinning Staff's ruling), which is
+/// asked only where they aren't all alike.
+fn copy_spell_with(cx: &mut Cx, spell: ObjectId, copier: PlayerId, copies: &[CopyTargets], values: Option<Copiable>) -> R<Vec<ObjectId>> {
+    let mut ready = Vec::new();
+    for &targets in copies {
+        let Some(mut item) = spell_copy(cx, spell, copier, values) else { return Ok(Vec::new()) };
+        if let CopyTargets::This(to) = targets {
+            let Some(changed) = all_targets_changed_to(cx, &item, to) else {
+                cx.st().update_obj(item.object, |o| o.zone = Zone::GONE);
+                continue;
+            };
+            let (of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
+            cx.st().set_item_targets(&mut item, &changed, &of, &shares);
+        }
+        ready.push((item, matches!(targets, CopyTargets::MayChooseNew)));
+    }
+    let count = ready.len() as u32;
+    let additional = crate::replace::spell_copy_count(cx, spell, copier, count).saturating_sub(count);
+    let alike = ready.iter().all(|&(_, chooses)| chooses);
+    for _ in 0..additional {
+        let Some(item) = spell_copy(cx, spell, copier, values) else { break };
+        let mut at = ready.len();
+        if !alike {
+            let heading = "How many of the copies to put onto the stack before the additional copy (the last one resolves first)";
+            let place = RequestKind::ChooseNumber { source: spell, least: 0, most: at as u32, heading };
+            if let Some(Answer::Announce(before)) = cx.ask_rule(copier, place)? {
+                at = before as usize;
+            }
+        }
+        ready.insert(at, (item, true));
+    }
+    let mut made = Vec::new();
+    for (item, chooses) in ready {
+        made.extend(put_spell_copy(cx, item, spell, copier, chooses)?);
+    }
+    Ok(made)
+}
+
+/// A copy of `spell` for `copier` (CR 707.10), created but not yet put onto the stack: its stack item, with the spell's own
+/// targets. None if the spell can't be copied, there is no record of it on the stack, or `copier` has left the game.
+fn spell_copy(cx: &mut Cx, spell: ObjectId, copier: PlayerId, values: Option<Copiable>) -> Option<StackItem> {
+    let mut item = copied_item(cx.s(), Target::Object(spell))?;
     // "This spell can't be copied" (Choreographed Sparks): the 'can't' beats the copy effect (CR 101.2, 707.10), which does nothing.
     if cx.chars(spell).keywords.has(Keyword::CantBeCopied) {
-        return Ok(None);
+        return None;
     }
     if cx.s().player(copier).lost {
-        return Ok(None);
+        return None;
     }
     let original = cx.s().obj(spell).clone();
     // An instant or sorcery, or a permanent spell (a copy of one becomes a token as it resolves, CR 707.10f).
@@ -4681,25 +4749,22 @@ fn copy_spell_with(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: 
     item.since = cx.g.log.len() as u32;
     // A copy is not cast (CR 707.10).
     item.cast_known = u32::MAX;
-    match new_targets {
-        CopyTargets::Same => {}
-        CopyTargets::MayChooseNew => {
-            item = retarget(cx, item, spell, copier)?;
-            // A copier who conceded as they were asked has left the game: the copy is not put onto the stack under their control
-            // (CR 800.4b), and one they would own isn't created (CR 800.4d).
-            if !cx.s().in_game(copier) {
-                cx.st().update_obj(copy, |o| o.zone = Zone::GONE);
-                return Ok(None);
-            }
-        }
-        CopyTargets::This(to) => {
-            let Some(changed) = all_targets_changed_to(cx, &item, to) else {
-                cx.st().update_obj(copy, |o| o.zone = Zone::GONE);
-                return Ok(None);
-            };
-            let (of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
-            cx.st().set_item_targets(&mut item, &changed, &of, &shares);
-        }
+    Some(item)
+}
+
+/// Puts the copy `item` is of `spell` (`spell_copy`) onto the stack, once `copier` has chosen new targets for it where they may
+/// (CR 707.10c).
+fn put_spell_copy(cx: &mut Cx, mut item: StackItem, spell: ObjectId, copier: PlayerId, new_targets: bool) -> R<Option<ObjectId>> {
+    let copy = item.object;
+    if new_targets && cx.s().in_game(copier) {
+        item.since = cx.g.log.len() as u32;
+        item = retarget(cx, item, spell, copier)?;
+    }
+    // A copier who conceded as they were asked has left the game: the copy is not put onto the stack under their control
+    // (CR 800.4b), and one they would own isn't created (CR 800.4d).
+    if !cx.s().in_game(copier) {
+        cx.st().update_obj(copy, |o| o.zone = Zone::GONE);
+        return Ok(None);
     }
     // The copy is put onto the stack only after its targets are chosen (CR 707.10c).
     item.since = cx.g.log.len() as u32;
@@ -4729,13 +4794,7 @@ pub fn copy_ability(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets:
 
 fn copy_ability_with(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets: CopyTargets) -> R<Option<u32>> {
     let Target::Ability(serial) = ability else { return Ok(None) };
-    let mut item = match cx.s().stack.iter().position(|i| i.kind != StackKind::Spell && i.serial == serial) {
-        Some(at) => cx.s().stack[at],
-        None => match cx.s().left_ability(serial) {
-            Some(&left) => left,
-            None => return Ok(None),
-        },
-    };
+    let Some(mut item) = copied_item(cx.s(), ability) else { return Ok(None) };
     // "This ability can't be copied" (Gogo, Master of Mimicry): the 'can't' beats the copy effect (CR 101.2, 707.10), which does
     // nothing.
     if matches!(cx.cards().ability(item.ability), AbilityDef::Activated(a) if a.cant_be_copied) {

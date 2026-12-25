@@ -8,8 +8,7 @@ use cantrip_oracle as oracle;
 /// stack by then (CR 608.2b).
 fn copy_twice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = targets::object(g, item, 0) else { return Ok(()) };
-    g.copy_spell(spell, item.controller, true)?;
-    g.copy_spell(spell, item.controller, true)?;
+    g.copy_spell_times(spell, item.controller, true, 2)?;
     Ok(())
 }
 

@@ -37,14 +37,13 @@ fn copy_it_for_each_other_opponent(g: &mut dyn Game, item: &StackItem) -> Result
     let Some(spell) = item.subject.object() else { return Ok(()) };
     let targeted = PlayerId(item.data[0] as u8);
     let others: Vec<PlayerId> = g.state().opponents(item.controller).filter(|&player| player != targeted).collect();
+    let mut chosen = Vec::new();
     for player in others {
         let candidates = std::iter::once(Target::Player(player)).chain(g.permanents_of(player).into_iter().map(Target::Object)).collect();
         let label = "Choose an opponent or a permanent they control for a copy of the spell to target";
-        if let Some(chosen) = choose::one_target(g, item.controller, item.object, candidates, label)? {
-            g.copy_spell_targeting(spell, item.controller, chosen)?;
-        }
+        chosen.extend(choose::one_target(g, item.controller, item.object, candidates, label)?);
     }
-    Ok(())
+    g.copy_targeting_each(Target::Object(spell), item.controller, &chosen)
 }
 
 pub static CARD: CardDef = CardDef {

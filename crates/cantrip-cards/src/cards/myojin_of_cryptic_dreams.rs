@@ -6,9 +6,7 @@ use cantrip_oracle as oracle;
 /// targets of the spell it copies: the text has no "You may choose new targets for the copy" (CR 707.10c).
 fn copy_target_permanent_spell_three_times(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = targets::object(g, item, 0) else { return Ok(()) };
-    for _ in 0..3 {
-        g.copy_spell(spell, item.controller, false)?;
-    }
+    g.copy_spell_times(spell, item.controller, false, 3)?;
     Ok(())
 }
 

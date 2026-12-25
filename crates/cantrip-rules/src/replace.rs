@@ -653,6 +653,7 @@ fn subject_of(proposal: &Proposal) -> Option<ObjectId> {
         | Proposal::Draw(_)
         | Proposal::Proliferate(_)
         | Proposal::Mill(_)
+        | Proposal::SpellCopies(_)
         | Proposal::TokenCreation(_)
         | Proposal::PlayerCounters(_)
         | Proposal::LifeChange(_) => None,
@@ -687,6 +688,7 @@ fn affected(cx: &Cx, proposal: &Proposal) -> PlayerId {
         Proposal::DrawInstruction(d) => d.player,
         Proposal::Draw(d) => d.player,
         Proposal::Mill(m) => m.player,
+        Proposal::SpellCopies(c) => c.copier,
         // Whoever controls the conniving creature (last controlled, CR 701.50b), who is the one that draws and discards.
         Proposal::Connive(c) => cx.s().obj(c.creature).controller,
         // Whoever controls the exploring creature (last controlled, CR 701.44c), who is the one that reveals and decides.
@@ -1736,7 +1738,7 @@ fn still_happens(cx: &Cx, proposal: &mut Proposal) -> bool {
             *controller = cx.s().obj(*permanent).controller;
             true
         }
-        Proposal::LifeChange(_) | Proposal::DrawInstruction(_) | Proposal::Draw(_) | Proposal::Mill(_) | Proposal::Proliferate(_)
+        Proposal::LifeChange(_) | Proposal::DrawInstruction(_) | Proposal::Draw(_) | Proposal::Mill(_) | Proposal::SpellCopies(_) | Proposal::Proliferate(_)
         | Proposal::PlayerCounters(_) | Proposal::TokenCreation(_) | Proposal::ManaProduction(_) => cx.s().in_game(affected(cx, proposal)),
         _ => true,
     }
@@ -3424,6 +3426,20 @@ pub fn mill_count(cx: &mut Cx, player: PlayerId, count: u32) -> u32 {
     apply(cx, &mut proposal);
     match proposal {
         Proposal::Mill(m) => m.count,
+        _ => unreachable!("an effect cannot change the kind of the event"),
+    }
+}
+
+/// An instruction to copy a spell (CR 707.10) that would make `count` copies: how many `copier` makes once every effect that
+/// changes the number has applied (CR 614.1a), before any of them is put onto the stack.
+pub fn spell_copy_count(cx: &mut Cx, spell: ObjectId, copier: PlayerId, count: u32) -> u32 {
+    if count == 0 || !possible(cx, None) {
+        return count;
+    }
+    let mut proposal = Proposal::SpellCopies(SpellCopies { copier, spell, count });
+    apply(cx, &mut proposal);
+    match proposal {
+        Proposal::SpellCopies(c) => c.count,
         _ => unreachable!("an effect cannot change the kind of the event"),
     }
 }

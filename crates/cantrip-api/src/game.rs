@@ -1974,8 +1974,16 @@ pub trait Game: Query {
     /// does its effect, then the delayed ability is gone and the effect with it: it allowed the action once, before then.
     fn delayed_trigger_unless(&mut self, when: DelayedWhen, source: ObjectId, controller: PlayerId, ability: AbilityRef, subject: Target, payer: PlayerId, action: AbilityRef, until: Duration);
     /// Copies a spell on the stack (CR 707.10) for `copier`, not cast; with `new_targets` the copier may choose new
-    /// targets (CR 707.10c). The copy, or nothing if the spell is not on the stack.
+    /// targets (CR 707.10c). The copy, or nothing if the spell is not on the stack. It is an instruction to copy the spell once
+    /// (`copy_spell_times`): what is done to "the copy" is done to each copy that returns, since an effect may add one
+    /// (Twinning Staff), and only the first is returned here.
     fn copy_spell(&mut self, spell: ObjectId, copier: PlayerId, new_targets: bool) -> Result<Option<ObjectId>, Suspend>;
+    /// "Copy that spell twice", "copy it for each ..." (CR 707.10, 707.10c): one instruction to copy the spell `times` times, the
+    /// copies put onto the stack one after another, with `new_targets` each with its own choice of new targets. "If you would
+    /// copy a spell one or more times, instead copy it that many times plus an additional time" (Twinning Staff) adds to the
+    /// instruction, once however many times it copies, and to one that would make at least one copy (CR 614.1a): so never call
+    /// `copy_spell` several times for one instruction. Every copy made, in the order they were put onto the stack.
+    fn copy_spell_times(&mut self, spell: ObjectId, copier: PlayerId, new_targets: bool, times: u32) -> Result<Vec<ObjectId>, Suspend>;
     /// `copy_spell` with exceptions (CR 707.9, 707.9b): the copy has `values` as its copiable values, the spell's own
     /// (`Query::copiable_values`) with the exceptions applied - "the copy isn't legendary and has starting loyalty X" is
     /// `g.copiable_values(spell).nonlegendary().with_loyalty(x)`. A copy of a permanent spell becomes a token with them as it
@@ -1990,12 +1998,20 @@ pub trait Game: Query {
     /// `new_targets` the copier may choose new targets (CR 707.10c). The copy's serial, or nothing.
     fn copy_ability(&mut self, ability: Target, copier: PlayerId, new_targets: bool) -> Result<Option<u32>, Suspend>;
     /// "Each other permanent or player the spell or ability could target" (CR 115.1, 601.2c): the permanents and players that
-    /// are not targets of the spell (`Target::Object`) or ability (`Target::Ability`) on the stack that `of` names, and that
-    /// would be legal for every target it has, judged as its own. Radiant Performer.
-    fn other_things_it_could_target(&self, of: Target) -> Vec<Target>;
-    /// Copies the spell or ability on the stack that `of` names for `copier` (CR 707.10), every target of the copy being `to`,
-    /// one of `other_things_it_could_target`: "Each copy targets a different one of those permanents and players".
-    fn copy_targeting(&mut self, of: Target, copier: PlayerId, to: Target) -> Result<(), Suspend>;
+    /// are not targets of the spell (`Target::Object`) or ability (`Target::Ability`) that `of` names, and that would be legal
+    /// for every target it has, judged as its own: by the spell's controller, though another player copies it. A spell or an
+    /// activated ability that has left the stack is judged as it last was there (CR 608.2h). Radiant Performer, Zada.
+    fn things_it_could_target(&self, of: Target) -> Vec<Target>;
+    /// "Copy that spell or ability for each other permanent or player it could target. Each copy targets a different one of those":
+    /// one instruction (`copy_spell_times`) to copy the spell or ability that `of` names for `copier` (CR 707.10) once for each of
+    /// `to`, taken from `things_it_could_target`, every target of that copy being it. The copies are put onto the stack in
+    /// the order of `to`. None is made for one that couldn't be the copy's target.
+    fn copy_targeting_each(&mut self, of: Target, copier: PlayerId, to: &[Target]) -> Result<(), Suspend>;
+    /// `copy_targeting_each` for the one thing `to`: "copy that spell. The copy targets that creature." Never call it in a loop for
+    /// one instruction, since what adds a copy to the instruction (Twinning Staff) would add one to each call.
+    fn copy_targeting(&mut self, of: Target, copier: PlayerId, to: Target) -> Result<(), Suspend> {
+        self.copy_targeting_each(of, copier, &[to])
+    }
     /// A reflexive triggered ability (CR 603.12): "when you do, ...", triggered as the effect that made it resolves and
     /// put on the stack, targets chosen, the next time a player would receive priority. `ability` is one of the
     /// source card's `delayed` abilities.

@@ -4456,6 +4456,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::copy_spell(self, spell, copier, new_targets).map_err(|_| Suspend)
     }
 
+    fn copy_spell_times(&mut self, spell: ObjectId, copier: PlayerId, new_targets: bool, times: u32) -> Result<Vec<ObjectId>, Suspend> {
+        ops::copy_spell_times(self, spell, copier, new_targets, times).map_err(|_| Suspend)
+    }
+
     fn copy_spell_as(&mut self, spell: ObjectId, copier: PlayerId, new_targets: bool, values: Copiable) -> Result<Option<ObjectId>, Suspend> {
         ops::copy_spell_as(self, spell, copier, new_targets, Some(values)).map_err(|_| Suspend)
     }
@@ -4468,12 +4472,12 @@ impl cantrip_api::Game for Cx<'_> {
         ops::copy_ability(self, ability, copier, new_targets).map_err(|_| Suspend)
     }
 
-    fn other_things_it_could_target(&self, of: Target) -> Vec<Target> {
-        ops::other_things_it_could_target(self, of)
+    fn things_it_could_target(&self, of: Target) -> Vec<Target> {
+        ops::things_it_could_target(self, of)
     }
 
-    fn copy_targeting(&mut self, of: Target, copier: PlayerId, to: Target) -> Result<(), Suspend> {
-        ops::copy_targeting(self, of, copier, to).map_err(|_| Suspend)
+    fn copy_targeting_each(&mut self, of: Target, copier: PlayerId, to: &[Target]) -> Result<(), Suspend> {
+        ops::copy_targeting_each(self, of, copier, to).map_err(|_| Suspend)
     }
 
     fn delayed_trigger_about(&mut self, when: DelayedWhen, source: ObjectId, controller: PlayerId, ability: AbilityRef, objects: &[ObjectId]) {

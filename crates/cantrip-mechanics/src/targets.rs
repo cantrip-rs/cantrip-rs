@@ -2015,6 +2015,21 @@ pub const INSTANT_OR_SORCERY_SPELL_AN_OPPONENT_CONTROLS: TargetSpec = target(ins
 /// "Target instant or sorcery spell you control" (CR 115.1, 109.5). Lutri, the Spellchaser prints it.
 pub const INSTANT_OR_SORCERY_SPELL_YOU_CONTROL: TargetSpec = target(instant_or_sorcery_spell_you_control_filter);
 
+/// "Target spell or ability that targets only a single permanent or player" (CR 115.1, 115.9): one on the stack whose targets are
+/// all the same permanent or the same player, however many times it says "target". Radiant Performer prints it, and Radiate of an
+/// instant or sorcery spell alone.
+pub fn targets_only_a_single_permanent_or_player(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    let named = |item: &&StackItem| t == if item.kind == StackKind::Spell { Target::Object(item.object) } else { Target::Ability(item.serial) };
+    let Some(item) = q.state().stack.iter().find(named) else { return false };
+    let mut chosen = q.state().targets(item).iter().filter(|&&target| target != Target::None);
+    let Some(&first) = chosen.next() else { return false };
+    let permanent_or_player = match first {
+        Target::Object(id) => q.obj(id).zone.is(ZoneKind::Battlefield),
+        other => matches!(other, Target::Player(_)),
+    };
+    permanent_or_player && chosen.all(|&target| target == first)
+}
+
 /// "Target noncreature spell". Spell Pierce, Stubborn Denial, Negate and Dovin's Veto print it.
 pub const NONCREATURE_SPELL: TargetSpec = target(noncreature_spell_filter);
 
