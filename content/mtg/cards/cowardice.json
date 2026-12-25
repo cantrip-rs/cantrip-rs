@@ -1,0 +1,6 @@
+{
+  "name": "Cowardice",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature becomes the target of a spell or ability, return that creature to its owner's hand. (It won't be affected by the spell or ability.)"
+}

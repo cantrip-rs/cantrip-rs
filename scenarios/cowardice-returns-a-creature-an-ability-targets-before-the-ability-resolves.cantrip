@@ -1,0 +1,48 @@
+# Cowardice: "the target of a spell or ability". On turn 4 the ability of Bot2's Prodigal Sorcerer targets Bot1's Ornithopter.
+# Cowardice's ability goes on the stack above it and resolves first (CR 603.3b, 608.1): the Ornithopter is in Bot1's hand while
+# the Sorcerer's ability is still on the stack.
+
+[Bot1 Deck]
+Mox Sapphire x5
+Cowardice
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire x3
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Battlefield.Mox Sapphire#5.Activate
+Bot1.Hand.Cowardice.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Sapphire#3.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Hand = Island; Ornithopter
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot2.Battlefield = Mox Sapphire; Mox Sapphire; Mox Sapphire; Prodigal Sorcerer

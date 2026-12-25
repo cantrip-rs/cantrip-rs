@@ -1,0 +1,53 @@
+# Cowardice: "a creature" means any creature, whoever controls it. Bot2 casts Ornithopter on turn 2, then Shock at its own Ornithopter
+# (CR 115.1). Cowardice, which Bot1 controls, still returns that creature to its owner's hand (CR 400.3), and Shock fizzles.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Ornithopter
+Cowardice
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Shock
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cowardice.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+LeftBattlefield = Ornithopter
+Bot2.Hand.Ornithopter.Power = 0
+Bot1.Hand.Count = 1
+Bot2.Graveyard = Shock
+Bot2.Battlefield.Mox Ruby.Tapped = true
