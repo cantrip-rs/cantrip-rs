@@ -1,0 +1,26 @@
+# Map the Wastes, {2}{G} sorcery: search for a basic land tapped, then shuffle, then bolster 1. Bot1 controls no creature, so the
+# bolster puts no counter anywhere; the Forest still enters tapped and the spell resolves normally.
+
+[Bot1 Deck]
+Black Lotus
+Map the Wastes
+Island x16
+Forest x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Map the Wastes.Cast
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Count = 1
+
+[Expect]
+Bot1.Shuffles = 1
+Bot1.Graveyard = Map the Wastes; Black Lotus
+Bot2.Battlefield.Count = 0
