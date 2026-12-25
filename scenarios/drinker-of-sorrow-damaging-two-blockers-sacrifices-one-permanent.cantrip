@@ -1,0 +1,53 @@
+# Drinker of Sorrow deals combat damage to two blockers at once: it triggers once and one permanent is sacrificed (CR 603.2c,
+# 510.2, the ruling of 2004-10-04).
+
+[Bot1 Deck]
+Drinker of Sorrow
+Black Lotus
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Drinker of Sorrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Drinker of Sorrow > Bot2)
+Bot2.Block(Memnite#1 > Drinker of Sorrow; Memnite#2 > Drinker of Sorrow)
+Bot1.AssignDamage(Drinker of Sorrow > Memnite#1: 1; Drinker of Sorrow > Memnite#2: 4)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Swamp; Black Lotus
+Bot1.Battlefield = Drinker of Sorrow; Mox Jet
+Bot2.Graveyard = Memnite; Memnite
