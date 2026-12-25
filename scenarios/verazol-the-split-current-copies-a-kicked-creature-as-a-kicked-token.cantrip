@@ -1,0 +1,56 @@
+# Verazol, the Split Current: a kicked Gatekeeper of Malakir is copied, and the token the copy becomes was kicked too (CR
+# 707.10, 707.10f): its enters ability triggers as the card's does, and Bot2 sacrifices a creature to each.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Verazol, the Split Current
+Black Lotus
+Gatekeeper of Malakir
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Emerald
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Verazol, the Split Current.Cast(X: 2)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gatekeeper of Malakir.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter; Memnite
+Bot1.Battlefield.Gatekeeper of Malakir#1.Token = true
+Bot1.Battlefield.Gatekeeper of Malakir#2.Token = (absent)

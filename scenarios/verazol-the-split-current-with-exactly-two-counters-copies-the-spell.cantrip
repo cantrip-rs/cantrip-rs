@@ -1,0 +1,49 @@
+# Verazol, the Split Current cast with X = 0 has two counters, exactly enough: Bot1 removes both to copy a kicked Burst
+# Lightning, and Verazol, a 0/0, dies. Bot2 takes 4 twice.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Verazol, the Split Current
+Black Lotus
+Black Lotus
+Burst Lightning
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Verazol, the Split Current.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Verazol, the Split Current.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Burst Lightning.Cast(Bot2; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 12
+Bot1.Graveyard = Burst Lightning; Verazol, the Split Current; Black Lotus; Black Lotus
