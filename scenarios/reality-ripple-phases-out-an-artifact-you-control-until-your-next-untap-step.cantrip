@@ -1,0 +1,43 @@
+# Reality Ripple: "Target artifact, creature, or land phases out." Bot1 casts Mox Pearl on turn 1 and taps it for {W} to cast
+# Savannah Lions. On turn 3 Bot1 casts Reality Ripple at Mox Pearl, a noncreature artifact, paying {1}{U} with two Islands.
+# Mox Pearl is phased out through Bot2's turn 4 and phases in during Bot1's untap step on turn 5 (CR 702.26b, 502.1). The
+# Lions, a creature, are not chosen and stay on the battlefield.
+
+[Bot1 Deck]
+Reality Ripple
+Mox Pearl
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Mountain x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Island; Mox Pearl; Savannah Lions
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Reality Ripple.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.PhasedOut = Mox Pearl
+[T4 Bot2.Main1]
+? Bot1.PhasedOut = Mox Pearl
+[T5 Bot1.Main1]
+? Bot1.PhasedOut.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Island; Island; Mox Pearl; Savannah Lions
+Bot1.PhasedOut.Count = 0
+Bot1.Graveyard = Reality Ripple

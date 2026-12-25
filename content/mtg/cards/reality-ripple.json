@@ -1,0 +1,6 @@
+{
+  "name": "Reality Ripple",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Target artifact, creature, or land phases out. (While it's phased out, it's treated as though it doesn't exist. It phases in before its controller untaps during their next untap step.)"
+}
