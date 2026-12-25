@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Chaos",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nWhenever a player attacks enchanted player with one or more creatures, that attacking player may discard a card. If the player does, they draw a card."
+}
