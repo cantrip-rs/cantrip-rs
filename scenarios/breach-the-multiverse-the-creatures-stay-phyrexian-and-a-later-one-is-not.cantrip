@@ -1,0 +1,40 @@
+# Breach the Multiverse {5}{B}{B}: "Then each creature you control becomes a Phyrexian in addition to its other types." The creatures there
+# as it resolves stay Phyrexians after the turn ends (CR 611.2c), and the Ornithopter Bot1 casts afterwards is not one. Bot2's library has
+# no creature or planeswalker card, so only Bot1's graveyard gives a card, and Bot3's gives another.
+
+[Bot1 Deck]
+Breach the Multiverse
+Black Lotus x2
+Swamp
+Ornithopter
+Memnite
+Grizzly Bears x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Elvish Mystic x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Breach the Multiverse.Cast
+Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Elvish Mystic)
+[T1 Bot1.Main2]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Subtypes = Construct; Phyrexian
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Phyrexian
+Bot1.Battlefield.Elvish Mystic.Subtypes = Druid; Elf; Phyrexian
+Bot1.Battlefield.Ornithopter.Subtypes = Thopter
+Bot2.Graveyard.Count = 10
+Bot3.Graveyard.Count = 9
