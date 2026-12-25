@@ -1,0 +1,87 @@
+# Blightcaster (2/3): "Whenever you cast an enchantment spell, you may have target creature get -2/-2 until end of turn." Bot2's
+# Holy Strength on turn 2 and Bot1's Memnite trigger nothing. Bot1's Unholy Strength does: an artifact that is no creature is
+# refused as the target, and Bot2's Memnite, 2/3 with Holy Strength, is 0/1. Bot1's Holy Strength triggers again and Bot1 declines:
+# Memnite stays 0/1, and is 2/3 on turn 4.
+
+[Bot1 Deck]
+Gleemox x4
+Blightcaster
+Memnite
+Unholy Strength
+Holy Strength
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Blightcaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Unholy Strength.Cast(Bot1.Battlefield.Blightcaster)
+! Bot1.Target(Bot1.Battlefield.Gleemox#1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield.Memnite.Power = 0
+? Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Blightcaster)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+? Bot2.Battlefield.Memnite.Power = 0
+? Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Memnite.Toughness = 3
