@@ -475,6 +475,8 @@ mod explore_event_tests;
 #[cfg(test)]
 mod counters_putter_tests;
 #[cfg(test)]
+mod entering_counters_putter_tests;
+#[cfg(test)]
 mod counters_together_tests;
 #[cfg(test)]
 mod player_counters_put_tests;

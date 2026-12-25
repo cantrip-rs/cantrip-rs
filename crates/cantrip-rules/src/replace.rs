@@ -764,6 +764,12 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     {
         return Vec::new();
     }
+    // Nor are counters of which none are left to put.
+    if let Proposal::Counters(c) = proposal
+        && c.counts.iter().all(|&n| n <= 0)
+    {
+        return Vec::new();
+    }
     // Nor is an untap an effect has replaced with something else (CR 614.6).
     if let Proposal::Untap(u) = proposal
         && !u.untaps
@@ -2741,6 +2747,9 @@ fn used_up(cx: &mut Cx, timestamp: u32) {
 /// them among them, do not (CR 614.5). Beside each group, `made_for` holds the token asked for that its tokens are made for
 /// (`token_batch`), which a group added for a group (`PlusCount::ForTheGroup`) takes from it; none for a token added for the
 /// whole event.
+///
+/// The counters a permanent enters with that several players put on it (`counters_by_each`) are one event too, each player's
+/// a part of it: an effect that applies whoever puts them applies to them all as one number (`as_one_number`).
 fn apply_to_parts(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec<Option<usize>>) {
     cx.instruction(|cx| cx.own_text(false, |cx| apply_to_each_part(cx, parts, made_for)), |_| true);
 }
@@ -2777,9 +2786,64 @@ fn plus_of(
     }
 }
 
+/// The event that `parts` are, as one proposal: the counters every player would put on the entering permanent, or of a token
+/// creation its first group.
+fn whole(parts: &[Proposal]) -> Proposal {
+    let mut whole = parts[0];
+    if let Proposal::Counters(all) = &mut whole {
+        for part in &parts[1..] {
+            let Proposal::Counters(c) = part else { continue };
+            for (n, more) in all.counts.iter_mut().zip(c.counts) {
+                *n += more;
+            }
+        }
+    }
+    whole
+}
+
+/// Whether `chosen` applies to the counters two or more players put on one entering permanent as one number: it applies to them
+/// whoever puts them ("if one or more +1/+1 counters would be put on a creature you control, that many plus one ...", Hardened
+/// Scales), and so has one opportunity at the one event (CR 614.5). One about who puts them ("if an opponent would put one or
+/// more counters ..., they put half that many", Vorinclex, Monstrous Raider) applies to what each such player puts.
+fn as_one_number(cx: &Cx, parts: &[Proposal], applied: &[Applied], chosen: Candidate) -> bool {
+    let puts_some = |part: &&Proposal| matches!(part, Proposal::Counters(c) if c.counts.iter().any(|&n| n > 0));
+    parts.iter().filter(puts_some).count() > 1
+        && cx.s().apnap().all(|putter| {
+            parts.iter().filter(puts_some).all(|part| {
+                let Proposal::Counters(c) = part else { return false };
+                let theirs = Proposal::Counters(CounterPlacement { putter, ..*c });
+                candidates(cx, &theirs, applied, None, [None; 8]).contains(&chosen)
+            })
+        })
+}
+
+/// Applies an effect to the counters several players put on one entering permanent as one number (`as_one_number`), by `apply`.
+/// Of what it leaves of a kind, each player but the first in `parts` puts the share of it that theirs was of the whole, rounded
+/// down, and the first puts the rest: twice as many are twice each player's, and one more is the first's.
+fn apply_as_one_number(cx: &mut Cx, parts: &mut [Proposal], apply: impl FnOnce(&mut Cx, &mut Proposal)) {
+    let Proposal::Counters(before) = whole(parts) else { return };
+    let mut all = Proposal::Counters(before);
+    apply(cx, &mut all);
+    let Proposal::Counters(rest) = &mut all else { return };
+    let after = rest.counts;
+    for part in &mut parts[1..] {
+        let Proposal::Counters(theirs) = part else { continue };
+        for (kind, n) in theirs.counts.iter_mut().enumerate().filter(|(_, n)| **n > 0) {
+            *n = *n * after[kind] / before.counts[kind];
+            rest.counts[kind] -= *n;
+        }
+    }
+    parts[0] = all;
+}
+
 fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec<Option<usize>>) {
     let mut applied: Vec<Applied> = cx.lineage.clone();
     loop {
+        for part in parts.iter_mut() {
+            if let Proposal::Counters(c) = part {
+                c.counts = without_banned(cx, c.object, c.controller, c.counts);
+            }
+        }
         let mut found: Vec<Vec<Candidate>> = parts.iter().map(|p| candidates(cx, p, &applied, None, [None; 8])).collect();
         let mut all: Vec<Candidate> = found.iter().flatten().copied().collect();
         all.sort_by_key(|c| (c.source, c.index, c.origin));
@@ -2788,7 +2852,7 @@ fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec
         let chosen = if all.len() > 1 && !all.iter().all(|c| prevents_all(cx, c)) {
             // Identical effects apply to the same groups of the event (RX-12).
             let alike = |_: &Cx, a: Candidate, b: Candidate| found.iter().all(|f| f.contains(&a) == f.contains(&b));
-            let Some(pick) = choose_among(cx, &parts[0], &all, parts, &alike) else { continue };
+            let Some(pick) = choose_among(cx, &whole(parts), &all, parts, &alike) else { continue };
             all[pick]
         } else { first };
         if candidate_optional(cx, chosen)
@@ -2800,12 +2864,17 @@ fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec
             }
         }
         let Candidate { source, index, origin } = chosen;
+        let one_number = as_one_number(cx, parts, &applied, chosen);
         applied.push((source, index, origin));
         let meets = |j: usize| found[j].iter().any(|c| (c.source, c.index, c.origin) == (source, index, origin));
         match origin {
             Origin::Printed => {
                 let Some(at) = (0..parts.len()).find(|&j| meets(j)) else { continue };
                 if !printed_taken(cx, source, index, &parts[at]) {
+                    continue;
+                }
+                if one_number {
+                    apply_as_one_number(cx, parts, |cx, whole| apply_printed(cx, whole, source, index, &applied, &mut Vec::new()));
                     continue;
                 }
                 let (mut added, mut once) = (Vec::new(), None);
@@ -2826,7 +2895,12 @@ fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec
                 // Only a damage replacement is about damage, and damage never comes here (`damage_event`).
                 if def.optional.is_some_and(|q| !takes(cx, e.controller, source, q, None)) { continue; }
                 let mut took = false;
-                for j in (0..parts.len()).filter(|&j| meets(j)) {
+                if one_number {
+                    apply_as_one_number(cx, parts, |cx, whole| {
+                        took = apply_granted(cx, whole, source, e, def, &applied, false, &mut Vec::new());
+                    });
+                }
+                for j in (0..parts.len()).filter(|&j| meets(j) && !one_number) {
                     let mut added = Vec::new();
                     took |= apply_granted(cx, &mut parts[j], source, e, def, &applied, false, &mut added);
                 }
@@ -3162,6 +3236,28 @@ pub(crate) fn counters(
         Proposal::Counters(placement) => without_banned(cx, placement.object, placement.controller, placement.counts),
         _ => unreachable!("an effect cannot change the kind of the event"),
     }
+}
+
+/// `counters`, of an entering permanent several players put counters on as it enters (CR 122.6a): what each puts, as `counts`
+/// has them, once every effect has applied. They are one event, its entering, at which each effect has one opportunity (CR
+/// 614.5): two players' counters are not each given Hardened Scales's one more.
+pub(crate) fn counters_by_each<const N: usize>(
+    cx: &mut Cx,
+    object: ObjectId,
+    controller: PlayerId,
+    counts: [(PlayerId, [i32; CounterKind::COUNT]); N],
+) -> [[i32; CounterKind::COUNT]; N] {
+    let mut parts: Vec<Proposal> = counts.iter().map(|&(putter, counts)| {
+        let counts = without_banned(cx, object, controller, counts);
+        Proposal::Counters(CounterPlacement { object, controller, entering: true, counts, putter, effect: true })
+    }).collect();
+    if possible(cx, Some(object)) {
+        apply_to_parts(cx, &mut parts, &mut vec![None; N]);
+    }
+    std::array::from_fn(|at| match parts[at] {
+        Proposal::Counters(c) => without_banned(cx, object, controller, c.counts),
+        _ => unreachable!("an effect cannot change the kind of the event"),
+    })
 }
 
 /// `counts` less every kind `object`, controlled by `controller`, can't have put on it (CR 101.2, 122.6).

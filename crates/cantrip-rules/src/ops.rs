@@ -2270,6 +2270,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         controller,
         tapped,
         counters,
+        counters_by_another,
         copy,
         prepared,
         attach,
@@ -2365,10 +2366,14 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     if haste {
         riot_haste(cx, id);
     }
-    // The counters it enters with are put on it by its controller (CR 122.6a, 614.1c), announced after its move.
+    // The counters it enters with are put on it by its controller, or by the player the effect giving them names (CR 122.6a,
+    // 614.1c), announced after its move.
     let mut put = Vec::new();
     if arrival != Arrival::Judged {
-        counters::place_arrived(cx, id, counters, controller, &mut put);
+        counters::place_arrived(cx, id, controllers_own(entering), controller, &mut put);
+        if let Some(theirs) = counters_by_another {
+            counters::place_arrived(cx, id, theirs.counts, theirs.by, &mut put);
+        }
     }
     // Once every counter it enters with is on it, a hone counter among them (CR 122.1j).
     note_statics(cx, id);
@@ -2398,15 +2403,43 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
 
 /// `entering` as the replacements of its entry left it (CR 614.12), `change` what they made of its zone change
 /// (`entry_replacements`): under whom it enters and whether tapped, and the counters it enters with, a planeswalker's loyalty
-/// among them, which are counters put on it (CR 122.6, 614.1a) by its controller (CR 122.6a). So the replacements that change how
-/// many are put apply to them, the permanent judged as it would exist on the battlefield.
+/// among them, which are counters put on it (CR 122.6, 614.1a) by its controller unless its own effect names another player (CR
+/// 122.6a, `Entering::counters_by_another`). So the replacements that change how many are put apply to them, one about who
+/// puts them to that player's, the permanent judged as it would exist on the battlefield.
 fn as_replaced(cx: &mut Cx, mut entering: Entering, change: &ZoneChange) -> Entering {
     (entering.controller, entering.tapped) = (change.controller, change.tapped);
     add_counters(&mut entering, &change.counters);
     let Entering { object, controller, counters, .. } = entering;
-    entering.counters =
-        judged_entering(cx, &entering, counters.iter().any(|&n| n > 0), |cx| counters::entering(cx, object, controller, controller, counters));
+    let own = controllers_own(&entering);
+    let mut another = entering.counters_by_another;
+    entering.counters = judged_entering(cx, &entering, counters.iter().any(|&n| n > 0), |cx| {
+        let Some(theirs) = &mut another else { return counters::entering(cx, object, controller, controller, own) };
+        let [mut all, put] = counters::entering_by_each(cx, object, controller, [(controller, own), (theirs.by, theirs.counts)]);
+        theirs.counts = put;
+        for (n, more) in all.iter_mut().zip(put) {
+            *n += more;
+        }
+        all
+    });
+    if let Some(theirs) = another
+        && theirs.if_none.is_some()
+        && theirs.counts.iter().all(|&n| n <= 0)
+    {
+        entering.chosen_option = theirs.if_none;
+    }
+    entering.counters_by_another = another;
     entering
+}
+
+/// Those of the counters `entering` enters with that its controller puts on it (CR 122.6a): all but another player's.
+fn controllers_own(entering: &Entering) -> [i32; CounterKind::COUNT] {
+    let mut own = entering.counters;
+    if let Some(theirs) = &entering.counters_by_another {
+        for (n, not_theirs) in own.iter_mut().zip(theirs.counts) {
+            *n -= not_theirs;
+        }
+    }
+    own
 }
 
 /// CR 702.145b: whether, it being night, the permanent `entering` would be has daybound and is represented by a double-faced
