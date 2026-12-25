@@ -1,0 +1,48 @@
+# Stonybrook Angler's "You may tap or untap target creature" aimed at itself, chosen as it resolves (CR 608.2d). On turn 3 Do nothing
+# leaves it tapped by its own cost. On turn 5 its untap step has freed it, and Untap leaves it untapped after the cost tapped it.
+[Bot1 Deck]
+Stonybrook Angler
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stonybrook Angler.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Stonybrook Angler.Activate(Bot1.Battlefield.Stonybrook Angler)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+? Bot1.Battlefield.Stonybrook Angler.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Stonybrook Angler.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Stonybrook Angler.Activate(Bot1.Battlefield.Stonybrook Angler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Stonybrook Angler.Tapped = false
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Stonybrook Angler.Tapped = false

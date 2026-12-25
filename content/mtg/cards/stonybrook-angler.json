@@ -1,0 +1,8 @@
+{
+  "name": "Stonybrook Angler",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{1}{U}, {T}: You may tap or untap target creature."
+}
