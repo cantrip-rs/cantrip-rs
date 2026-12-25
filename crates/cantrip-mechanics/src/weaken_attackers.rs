@@ -11,7 +11,9 @@ pub const fn delayed_ability<const N: i32>(text: &'static str) -> AbilityDef {
     triggered(when_asked(EventMask::ATTACKS, triggers::creature_attacks_you_or_a_planeswalker_you_control), attacker_weakens::<N>, text)
 }
 
-fn attacker_weakens<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+/// "It gets -`N`/-0 until end of turn", "it" being the attacking creature the delayed ability triggered about: `delayed_ability`'s
+/// effect, and Jace, Architect of Thought's, whose own trigger watches every creature an opponent controls.
+pub fn attacker_weakens<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Target::Object(creature) = item.subject {
         pump(g, item.object, creature, -N, 0);
     }
