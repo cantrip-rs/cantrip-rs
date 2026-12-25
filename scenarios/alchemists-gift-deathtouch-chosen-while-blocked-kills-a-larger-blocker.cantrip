@@ -1,0 +1,46 @@
+# Alchemist's Gift {B} with deathtouch chosen, on Bot1's Memnite blocked by Bot2's 2/4 Spined Karok: the Memnite is 2/2 with deathtouch,
+# and its 2 damage destroys the Karok, which has toughness 4 (CR 702.2b). The Karok's 2 damage kills the Memnite.
+
+[Bot1 Deck]
+Swamp
+Memnite
+Alchemist's Gift
+Swamp x24
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Spined Karok
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Spined Karok.Cast
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Spined Karok > Memnite)
+Bot1.Hand.Alchemist's Gift.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Spined Karok
+Bot1.Graveyard = Memnite; Alchemist's Gift
