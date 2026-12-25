@@ -1,0 +1,58 @@
+# Fettergeist alone on the battlefield: "other creature you control" is not Fettergeist itself, so the turn 3 upkeep asks for {0},
+# which Bot1 pays (CR 118.5) and it stays. Bot2's Llanowar Elves is an opponent's creature and is not counted either (Bot1 has no mana in its pool). Fettergeist has
+# flying, so Bot2's Elves (no flying, no reach) cannot block it: the 3 damage goes through, Bot2 to 17 (CR 702.9b).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Forest
+Fettergeist
+Plains
+Island
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fettergeist.Cast(Spend: U, G, B)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast(Spend: G)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.PayCost
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Fettergeist.Keywords = Flying
+Bot1.Attack(Fettergeist > Bot2)
+! Bot2.Block(Llanowar Elves > Fettergeist)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Fettergeist.Power = 3
+Bot1.Graveyard =

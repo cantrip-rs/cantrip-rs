@@ -1,0 +1,30 @@
+# Fettergeist with no other creature: the upkeep trigger asks for {0}. A cost of {0} is still paid by a choice, never by itself
+# (CR 118.5), so Bot1 may decline it, and Fettergeist is sacrificed (CR 118.12a).
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Forest
+Fettergeist
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fettergeist.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard = Fettergeist
+Bot1.Battlefield = Forest; Mox Emerald; Mox Sapphire; Mox Jet
