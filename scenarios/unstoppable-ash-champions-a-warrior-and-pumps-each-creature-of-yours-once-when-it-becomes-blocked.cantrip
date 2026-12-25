@@ -1,0 +1,81 @@
+# Unstoppable Ash exiles Erg Raiders, a Warrior and no Treefolk (CR 702.72a). On T3 the Ash and Memnite attack and two Ornithopters
+# both block Memnite: it became blocked once (CR 509.3c), so it gets +0/+5 once, to toughness 6, and the unblocked Ash stays 5/5. On
+# T4 the bonus is over, and Bot2's own Memnite becoming blocked triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Ornithopter
+Erg Raiders
+Unstoppable Ash
+Island x14
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Ornithopter
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Erg Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Unstoppable Ash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Memnite)
+Bot1.Choose(Erg Raiders)
+? Exile = Erg Raiders
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Unstoppable Ash > Bot2; Memnite > Bot2)
+Bot2.Block(Ornithopter#1 > Memnite; Ornithopter#2 > Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 6
+? Bot1.Battlefield.Unstoppable Ash.Toughness = 5
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T4 Bot2.DeclareAttackers]
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Ornithopter > Memnite)
+? Combat.Blocks.Count = 1
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Turn = 4
+Exile = Erg Raiders
+Bot1.Life = 20

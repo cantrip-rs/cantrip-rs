@@ -1,0 +1,11 @@
+{
+  "name": "Unstoppable Ash",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Treefolk Warrior",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nChampion a Treefolk or Warrior (When this enters, sacrifice it unless you exile another Treefolk or Warrior you control. When this leaves the battlefield, that card returns to the battlefield.)\nWhenever a creature you control becomes blocked, it gets +0/+5 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

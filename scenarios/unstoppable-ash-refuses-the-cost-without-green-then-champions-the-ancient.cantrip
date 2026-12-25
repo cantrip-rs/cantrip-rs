@@ -1,0 +1,57 @@
+# Unstoppable Ash ({3}{G}) is refused with six blue mana and no green, checked before Mox Emerald is on the battlefield. Mox Emerald then
+# adds green for Sheltering Ancient ({1}{G}), a Treefolk, and a third Black Lotus adds green for the Ash, which champions the Ancient
+# (CR 702.72a). Memnite is neither a Treefolk nor a Warrior, and the Ash is not "another" creature, so both are refused.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Memnite
+Sheltering Ancient
+Unstoppable Ash
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Unstoppable Ash.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sheltering Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Unstoppable Ash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Unstoppable Ash)
+Bot1.Choose(Sheltering Ancient)
+? Exile = Sheltering Ancient
+
+[Expect]
+Turn = 1
+Exile = Sheltering Ancient
+Bot1.Battlefield.Unstoppable Ash.Power = 5
