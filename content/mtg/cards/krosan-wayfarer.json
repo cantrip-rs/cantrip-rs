@@ -1,0 +1,8 @@
+{
+  "name": "Krosan Wayfarer",
+  "manaCost": "{G}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: You may put a land card from your hand onto the battlefield."
+}

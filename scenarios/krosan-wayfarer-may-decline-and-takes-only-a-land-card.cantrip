@@ -1,0 +1,35 @@
+# Krosan Wayfarer, "you may": on turn 3 Bot1 sacrifices the Wayfarer and is asked for a land card, with an Ornithopter (not a
+# land) in hand. The Ornithopter is not offered; Bot1 chooses none, so the cost stays paid, the Plains stays in hand, and nothing
+# enters the battlefield.
+
+[Bot1 Deck]
+Forest
+Krosan Wayfarer
+Plains
+Ornithopter
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Krosan Wayfarer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Krosan Wayfarer.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Krosan Wayfarer
+Bot1.Battlefield = Forest
+Bot1.Battlefield.Plains = (absent)
+Bot1.Hand = Forest; Forest; Forest; Forest; Ornithopter; Plains
