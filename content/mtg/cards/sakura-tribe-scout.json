@@ -1,0 +1,8 @@
+{
+  "name": "Sakura-Tribe Scout",
+  "manaCost": "{G}",
+  "type": "Creature — Snake Shaman Scout",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: You may put a land card from your hand onto the battlefield."
+}
