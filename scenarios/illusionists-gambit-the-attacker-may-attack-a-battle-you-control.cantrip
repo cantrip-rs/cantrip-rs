@@ -1,0 +1,66 @@
+# Illusionist's Gambit stops the creatures from attacking Bot1 or its planeswalkers, not a battle Bot1 controls. Bot2's Memnite attacks
+# Bot1 on turn 5 and is turned back: in the additional combat phase it can't attack Bot1, but it can attack Bot1's Invasion of
+# Dominaria, which Bot3 protects (CR 310.9b), and it may not stay home (CR 508.1d).
+
+[Bot1 Deck]
+Illusionist's Gambit
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Black Lotus
+Invasion of Dominaria
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Invasion of Dominaria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot2.DeclareBlockers]
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Illusionist's Gambit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.EndCombat]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Step = BeginCombat
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Step = Attackers
+! Bot2.Attack(Memnite > Bot1)
+! Bot2.Attack()
+Bot2.Attack(Memnite > Bot1.Battlefield.Invasion of Dominaria)
+[T5 Bot2.Main2]
+? Bot1.Battlefield.Invasion of Dominaria.Counters.Defense = 4
+
+[Expect]
+Turn = 5
+Bot1.Life = 24
