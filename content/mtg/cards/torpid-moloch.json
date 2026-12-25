@@ -1,0 +1,11 @@
+{
+  "name": "Torpid Moloch",
+  "manaCost": "{R}",
+  "type": "Creature — Lizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Defender (This creature can't attack.)\nSacrifice three lands: This creature loses defender until end of turn.",
+  "keywords": [
+    "Defender"
+  ]
+}

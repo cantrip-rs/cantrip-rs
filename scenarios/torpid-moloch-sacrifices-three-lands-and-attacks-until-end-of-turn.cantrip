@@ -1,0 +1,56 @@
+# Torpid Moloch (sacrifice three lands: this creature loses defender until end of turn). Turn 1 Bot1 plays a Mountain, casts Memnite (0) and Torpid Moloch (R).
+# Turn 3 Torpid Moloch still has defender, so the attack is refused alongside Memnite (a second attacker, CR 508.1d); Memnite deals 1 (Bot2 at 19). Turn 5 Bot1
+# has three Mountains: sacrificing them loses defender, and Torpid Moloch (3) and Memnite (1) attack (Bot2 at 15). On turn 7 defender is back, so the
+# attack is refused again (CR 514.2).
+
+[Bot1 Deck]
+Torpid Moloch
+Memnite
+Mountain x12
+
+[Bot2 Deck]
+Plains x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Torpid Moloch.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Battlefield.Torpid Moloch.Keywords = Defender
+! Bot1.Attack(Torpid Moloch > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Torpid Moloch.Activate(Sacrifice: Mountain; Sacrifice: Mountain; Sacrifice: Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Torpid Moloch.Keywords = (absent)
+Bot1.Attack(Torpid Moloch; Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Torpid Moloch.Keywords = Defender
+! Bot1.Attack(Torpid Moloch > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 14
+Bot1.Battlefield.Torpid Moloch.Keywords = Defender
