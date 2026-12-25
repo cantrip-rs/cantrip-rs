@@ -1,0 +1,69 @@
+# In each player's upkeep Dystopia has that player sacrifice a green or white permanent of their choice: Bot1's Elvish Mystic on
+# T3, and on T4 Bot2's Savannah Lions rather than their Grizzly Bears, never the colorless Memnite. The upkeep costs Bot1 1
+# life.
+
+[Bot1 Deck]
+Dystopia
+Elvish Mystic
+Gleemox x4
+Island
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Memnite
+Savannah Lions
+Grizzly Bears
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dystopia.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Triggers(green or white; Cumulative upkeep)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Elvish Mystic
+? Bot2.Battlefield.Savannah Lions.Tapped = false
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Memnite)
+Bot2.Choose(Savannah Lions)
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot2.Graveyard = Savannah Lions
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = false
