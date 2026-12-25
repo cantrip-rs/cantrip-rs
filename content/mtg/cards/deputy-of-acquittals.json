@@ -1,0 +1,11 @@
+{
+  "name": "Deputy of Acquittals",
+  "manaCost": "{W}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, you may return another target creature you control to its owner's hand.",
+  "keywords": [
+    "Flash"
+  ]
+}

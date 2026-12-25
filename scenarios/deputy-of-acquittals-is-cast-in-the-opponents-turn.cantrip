@@ -1,0 +1,43 @@
+# Deputy of Acquittals {W}{U} with flash (CR 702.8): cast in Bot2's turn 4 main phase, paid with a Plains (white) and Black Lotus (blue). Bot1's Memnite
+# is the only other creature and is returned to hand after Bot1 accepts. The Deputy is on the battlefield as a 2/2.
+
+[Bot1 Deck]
+Deputy of Acquittals
+Memnite
+Black Lotus
+Plains x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Deputy of Acquittals.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Deputy of Acquittals.Power = 2
+Bot1.Hand.Memnite.Power = 1
+Stack.Count = 0
