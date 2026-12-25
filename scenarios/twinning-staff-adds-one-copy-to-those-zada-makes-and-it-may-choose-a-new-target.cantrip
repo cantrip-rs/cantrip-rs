@@ -1,0 +1,55 @@
+# Twinning Staff: Zada would copy Giant Growth once, for Memnite; the Staff makes it one more time (CR 614.1a), and only that
+# additional copy may be given a new target. Bot1 aims it at Memnite too: 1 + 3 + 3 power, and Zada keeps the original's 3 + 3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Twinning Staff
+Zada, Hedron Grinder
+Memnite
+Mox Emerald
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Twinning Staff.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zada, Hedron Grinder.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Zada, Hedron Grinder)
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+Bot1.Target(Memnite)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zada, Hedron Grinder.Power = 6
+Bot1.Battlefield.Memnite.Power = 7

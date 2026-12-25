@@ -1,0 +1,42 @@
+# Twinning Staff: "that many times plus an additional time". Bot1 casts Lose Focus at its own Ornithopter and pays replicate twice
+# (CR 702.56a), one instruction to copy it twice: the Staff makes that three copies, not four. With Ornithopter and Lose
+# Focus itself that is five spells on the stack. Bot1 pays for none, and Ornithopter is countered.
+
+[Bot1 Deck]
+Black Lotus
+Twinning Staff
+Black Lotus
+Mox Sapphire
+Ornithopter
+Lose Focus
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Twinning Staff.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Lose Focus.Cast(Stack.Ornithopter; Kicked: 2)
+Bot1.Target(Stack.Ornithopter)
+Bot1.Target(Stack.Ornithopter)
+Bot1.Target(Stack.Ornithopter)
+? Stack.Count = 5
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Lose Focus; Ornithopter; Black Lotus; Black Lotus

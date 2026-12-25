@@ -1,0 +1,105 @@
+# Twinning Staff: "that many times plus an additional time". At level 4 Echo Mage's "copy target instant or sorcery spell twice" is one
+# instruction (CR 707.10), so with the Staff it copies Bot2's Shock three times, not four. The Shock and its three copies all deal 2 to
+# Bot1: 20 - 8 = 12.
+
+[Bot1 Deck]
+Island x4
+Echo Mage
+Mox Pearl
+Mox Ruby
+Black Lotus
+Twinning Staff
+Island x20
+
+[Bot2 Deck]
+Shock
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Echo Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echo Mage.Power = 2
+? Bot1.Battlefield.Echo Mage.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Twinning Staff.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Echo Mage.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echo Mage.Counters.Level = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Echo Mage.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echo Mage.Counters.Level = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Echo Mage.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echo Mage.Counters.Level = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Echo Mage.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echo Mage.Counters.Level = 4
+? Bot1.Battlefield.Echo Mage.Power = 2
+? Bot1.Battlefield.Echo Mage.Toughness = 5
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Echo Mage.Activate(Ability: Copy target instant or sorcery spell twice; Shock)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Target(Bot1)
+Bot1.Target(Bot1)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 12
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Echo Mage.Counters.Level = 4
