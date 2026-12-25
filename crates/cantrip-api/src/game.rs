@@ -1773,6 +1773,12 @@ pub trait Game: Query {
     /// Nomad Mythmaker, Bruna, Light of Alabaster, Evershrike, Liberated Livestock, Auratouched Mage and Sovereigns of Lost
     /// Alara's "an Aura card that could enchant it".
     fn could_enter_attached(&mut self, object: ObjectId, controller: PlayerId, host: ObjectId) -> bool;
+    /// Whether the card `object`, from wherever it is, could be put onto the battlefield under `controller` now, unattached or
+    /// (an Aura) attached to whatever they would choose for it: no static ability keeps it out (CR 101.2, 614.17d), it is no
+    /// instant or sorcery card (CR 304.4, 307.4), and an Aura has an object or player it could enchant (CR 303.4f-g). For an
+    /// effect that has a player choose a card that can be returned: Dimensional Breach (its ruling: "you can't choose a card
+    /// that can't be put onto the battlefield").
+    fn could_enter(&mut self, object: ObjectId, controller: PlayerId) -> bool;
     /// Puts an object onto the battlefield under `controller` as the effect of `item` says it is (`EntersAs`, CR 614.12):
     /// it enters as that - an Enduring creature's card "is an enchantment" and never enters as a creature, so nothing that
     /// watches creatures enter sees it - and stays so for as long as it is that object (CR 611.2a, 400.7). As an Aura
