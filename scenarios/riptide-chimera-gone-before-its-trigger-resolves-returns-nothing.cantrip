@@ -1,0 +1,39 @@
+# Riptide Chimera (CR 608.2d, 609.3): with its upkeep trigger on the stack Bot2 returns the Chimera with Unsummon. Bot1 has permanents but no
+# enchantment left, so the trigger returns nothing and the turn goes on: Bot1 casts the Chimera again in its main phase.
+
+[Bot1 Deck]
+Riptide Chimera
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Riptide Chimera.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Riptide Chimera)
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Island; Mox Jet; Mox Sapphire
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Riptide Chimera.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Mox Jet; Mox Sapphire; Riptide Chimera
+Bot2.Graveyard = Unsummon
