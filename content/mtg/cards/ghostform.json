@@ -1,0 +1,6 @@
+{
+  "name": "Ghostform",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Up to two target creatures can't be blocked this turn."
+}
