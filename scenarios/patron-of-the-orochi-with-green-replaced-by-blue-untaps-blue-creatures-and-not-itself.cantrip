@@ -1,0 +1,69 @@
+# Sleight of Mind replaces green with blue in Patron of the Orochi's text (CR 612.1): on Bot2's turn 4 it untaps "all Forests
+# and all blue creatures". Bot2's attacking Merfolk of the Pearl Trident untaps and Llanowar Elves doesn't, nor does the Patron,
+# still green (a color word in its text is changed, not its color); Bot1's Forest does.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Patron of the Orochi
+Sleight of Mind
+Forest
+Island x11
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Emerald
+Llanowar Elves
+Merfolk of the Pearl Trident
+Island x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Patron of the Orochi.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Patron of the Orochi)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves; Merfolk of the Pearl Trident > Bot1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Patron of the Orochi.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Patron of the Orochi.Tapped = true
+Bot1.Battlefield.Patron of the Orochi.Colors = Green
+Bot1.Battlefield.Forest.Tapped = false
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Battlefield.Merfolk of the Pearl Trident.Tapped = false
