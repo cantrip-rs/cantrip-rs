@@ -1,0 +1,75 @@
+# Saprazzan Bailiff (2/2): "When this creature leaves the battlefield, return all artifact and enchantment cards from all
+# graveyards to their owners' hands." After the Bailiff entered on turn 3 Bot2's Ornithopter dies and its Pacifism with it. A Bolt
+# kills the Bailiff on turn 5, both cards go back to Bot2's hand, and Bot2 casts the Ornithopter again. The Bolts and the Bailiff
+# stay in Bot1's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Saprazzan Bailiff
+Lightning Bolt
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Pacifism
+Mox Pearl
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Saprazzan Bailiff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Saprazzan Bailiff)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Graveyard.Count = 0
+? Bot2.Hand.Count = 8
+Bot2.Hand.Ornithopter.Cast
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Saprazzan Bailiff; Lightning Bolt; Lightning Bolt
+Bot2.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Island; Mox Pearl; Ornithopter

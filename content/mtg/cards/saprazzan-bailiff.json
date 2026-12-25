@@ -1,0 +1,8 @@
+{
+  "name": "Saprazzan Bailiff",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Merfolk",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, exile all artifact and enchantment cards from all graveyards.\nWhen this creature leaves the battlefield, return all artifact and enchantment cards from all graveyards to their owners' hands."
+}
