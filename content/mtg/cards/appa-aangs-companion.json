@@ -1,0 +1,11 @@
+{
+  "name": "Appa, Aang's Companion",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Bison Ally",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever Appa attacks, another target attacking creature without flying gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
