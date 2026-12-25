@@ -1,0 +1,11 @@
+{
+  "name": "Thunder Brute",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Cyclops",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nTribute 3 (As this creature enters, an opponent of your choice may put three +1/+1 counters on it.)\nWhen this creature enters, if tribute wasn't paid, it gains haste until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}
