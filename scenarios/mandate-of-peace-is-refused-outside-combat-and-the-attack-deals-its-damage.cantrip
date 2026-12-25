@@ -1,0 +1,36 @@
+# Mandate of Peace is "Cast this spell only during combat" (CR 601.3): with Pearl and Jet untapped in turn 3's first main phase it is refused,
+# though the mana is there. The Memnite then attacks, is unblocked, and deals its one damage (20 - 1 = 19).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Memnite
+Mandate of Peace
+Plains x3
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Mandate of Peace.Cast
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
