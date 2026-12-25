@@ -1,0 +1,50 @@
+# Breya, Etherium Shaper: its ETB makes two 1/1 blue flying Thopter tokens (checked on turn 1). On turn 3 Breya's ability sacrifices both
+# Thopters and pays {2} with two Mountains, and mode 1 deals 3 damage to Bot2: 20 -> 17.
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Breya, Etherium Shaper
+Mountain x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Breya, Etherium Shaper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thopter Token#2.Colors = Blue
+? Bot1.Battlefield.Thopter Token#2.Keywords = Flying
+? Bot1.Battlefield.Thopter Token#3 = (absent)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Breya, Etherium Shaper.Activate(Sacrifice: Thopter Token#1; Sacrifice: Thopter Token#2)
+Bot1.Modes(1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Thopter Token#1 = (absent)
+Bot1.Battlefield.Thopter Token#3 = (absent)
