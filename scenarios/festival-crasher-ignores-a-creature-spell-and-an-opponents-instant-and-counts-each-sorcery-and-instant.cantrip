@@ -1,0 +1,81 @@
+# Festival Crasher (1/3): "Whenever you cast an instant or sorcery spell, this creature gets +2/+0 until end of turn." Bot2's Shock
+# is not cast by Bot1 and Bot1's own Memnite is neither an instant nor a sorcery: neither triggers it. Bot1's Volcanic Hammer, a
+# sorcery, and then Shock, an instant, trigger it once each: 5/3. It then attacks for 5.
+
+[Bot1 Deck]
+Gleemox x3
+Festival Crasher
+Memnite
+Volcanic Hammer
+Shock
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Shock
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Festival Crasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Festival Crasher.Power = 1
+? Bot1.Battlefield.Festival Crasher.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Festival Crasher.Power = 1
+? Bot1.Battlefield.Festival Crasher.Toughness = 3
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Volcanic Hammer.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Festival Crasher.Power = 3
+? Bot1.Battlefield.Festival Crasher.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Festival Crasher.Power = 5
+? Bot1.Battlefield.Festival Crasher.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Festival Crasher > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 18
+Bot2.Life = 10
