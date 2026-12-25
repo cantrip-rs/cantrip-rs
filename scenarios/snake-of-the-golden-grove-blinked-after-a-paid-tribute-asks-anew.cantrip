@@ -1,0 +1,46 @@
+# Snake of the Golden Grove enters with tribute paid, a 7/7. Ephemerate exiles and returns it as a new object with no memory of
+# that (CR 400.7): tribute is asked again, Bot2 does not pay this time, and the 4/4 without counters gains Bot1 4 life.
+
+[Bot1 Deck]
+Snake of the Golden Grove
+Black Lotus
+Mox Emerald
+Forest
+Ephemerate
+Plains
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Snake of the Golden Grove.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+? Bot1.Battlefield.Snake of the Golden Grove.Power = 7
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ephemerate.Cast(Snake of the Golden Grove)
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot1.Battlefield.Snake of the Golden Grove.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Snake of the Golden Grove.Power = 4

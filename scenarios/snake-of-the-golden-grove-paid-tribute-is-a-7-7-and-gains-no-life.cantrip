@@ -1,0 +1,32 @@
+# Snake of the Golden Grove: Bot2 pays tribute 3, so the Snake is a 7/7, the ability does not trigger, and Bot1 stays at 20.
+
+[Bot1 Deck]
+Snake of the Golden Grove
+Black Lotus
+Mox Emerald
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Snake of the Golden Grove.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Snake of the Golden Grove.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Snake of the Golden Grove.Power = 7
+Bot1.Battlefield.Snake of the Golden Grove.Toughness = 7

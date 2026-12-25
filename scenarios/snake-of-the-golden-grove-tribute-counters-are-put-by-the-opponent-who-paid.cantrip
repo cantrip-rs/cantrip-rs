@@ -1,0 +1,63 @@
+# Snake of the Golden Grove with All Will Be One ("whenever you put one or more counters on a permanent or player") on both
+# sides: the opponent who pays tribute puts the counters (CR 122.6a), so Bot2's triggers alone, for three damage, which Bot2
+# aims at Bot1. Bot1's does not trigger.
+
+[Bot1 Deck]
+All Will Be One
+Black Lotus
+Mox Ruby
+Mountain
+Snake of the Golden Grove
+Black Lotus
+Forest
+Island x14
+
+[Bot2 Deck]
+All Will Be One
+Black Lotus
+Mox Ruby
+Mountain
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.All Will Be One.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.All Will Be One.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Snake of the Golden Grove.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+Bot2.Target(Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Battlefield.Snake of the Golden Grove.Counters.PlusOnePlusOne = 3

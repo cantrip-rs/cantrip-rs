@@ -1,0 +1,46 @@
+# Snake of the Golden Grove with Panharmonicon: tribute is asked once, as the Snake enters, and is no trigger, but the ability
+# that triggers because it wasn't paid triggers twice: Bot1 gains 4 life two times.
+
+[Bot1 Deck]
+Panharmonicon
+Black Lotus
+Mox Emerald
+Snake of the Golden Grove
+Black Lotus
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Panharmonicon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Snake of the Golden Grove.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Decline
+Bot1.Triggers(Snake of the Golden Grove; Snake of the Golden Grove)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 28

@@ -1,0 +1,44 @@
+# Snake of the Golden Grove under Dress Down, with which creatures lose all abilities: it enters without tribute (CR 614.12), so
+# no opponent is chosen, and without the ability that would trigger, so no life is gained either.
+
+[Bot1 Deck]
+Dress Down
+Island
+Mox Sapphire
+Snake of the Golden Grove
+Black Lotus
+Mox Emerald
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Snake of the Golden Grove.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.ChoosePlayer
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Snake of the Golden Grove.Power = 4
+Bot1.Battlefield.Snake of the Golden Grove.Counters.PlusOnePlusOne = (absent)
