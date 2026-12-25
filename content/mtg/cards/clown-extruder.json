@@ -1,0 +1,9 @@
+{
+  "name": "Clown Extruder",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    2,
+    6
+  ],
+  "oracleText": "Visit — Create a 1/1 white Clown Robot artifact creature token."
+}
