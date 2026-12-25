@@ -1,0 +1,73 @@
+# Casey & Raph, Hotheads: "Target player exiles the top card of their library. Until that player's next end step, they may play that card
+# without paying its mana cost." Two Casey & Raph, both at Bot2. Shows: Bot2's Forest is Bot2's to play and not Bot1's. Bot1's own end step
+# doesn't end it. On turn 2 Bot2 plays the Forest as its land for the turn (CR 305.2), and leaves Lightning Bolt,
+# exiled on turn 3, uncast: in the end step of turn 4, "until" which it could be cast, it is refused (CR 611.2a).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Casey & Raph, Hotheads
+Casey & Raph, Hotheads
+Island x14
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Forest
+Island
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Casey & Raph, Hotheads.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Forest
+! Bot1.Exile.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Exile.Forest.Play
+! Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Casey & Raph, Hotheads.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+[T4 Bot2.End]
+! Bot2.Exile.Lightning Bolt.Cast
+
+[Expect]
+Turn = 4
+Exile = Lightning Bolt
+Bot1.Life = 20
+Bot2.Battlefield = Forest

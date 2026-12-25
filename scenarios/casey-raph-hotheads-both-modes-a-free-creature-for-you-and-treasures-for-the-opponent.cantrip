@@ -1,0 +1,49 @@
+# Casey & Raph, Hotheads {4}{R} 4/4: "When Casey & Raph enter, choose one or both. Each mode must target a different player. - Target player
+# exiles the top card of their library. Until that player's next end step, they may play that card without paying its mana cost. - Target
+# player creates two Treasure tokens." Shows: both modes (CR 700.2d): Bot1 exiles Grizzly Bears and casts it with an empty pool (CR 118.9),
+# Bot2, the one player left for the other mode, gets the two Treasures.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Casey & Raph, Hotheads
+Island
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Casey & Raph, Hotheads.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1; 2)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+? Bot2.Battlefield = Treasure Token; Treasure Token
+? Bot1.Mana =
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield = Treasure Token; Treasure Token

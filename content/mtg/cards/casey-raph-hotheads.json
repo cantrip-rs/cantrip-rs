@@ -1,0 +1,8 @@
+{
+  "name": "Casey & Raph, Hotheads",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Creature — Mutant Ninja Human Turtle",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When Casey & Raph enter, choose one or both. Each mode must target a different player.\n• Target player exiles the top card of their library. Until that player's next end step, they may play that card without paying its mana cost.\n• Target player creates two Treasure tokens."
+}
