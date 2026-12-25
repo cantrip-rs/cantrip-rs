@@ -1,0 +1,49 @@
+# Zerapa Minotaur ({2}: loses first strike until end of turn. Any player may activate this ability.) Its controller, Bot1, pays {2} with Mox Pearl and Mox Jet on its
+# own turn 3 and loses first strike at once; on turn 4 Zerapa Minotaur has first strike again, since the effect ended at the cleanup step of turn 3 (CR 514.2, 611.2a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Zerapa Minotaur
+Mountain x13
+
+[Bot2 Deck]
+Plains x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Zerapa Minotaur.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Zerapa Minotaur.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zerapa Minotaur.Keywords = (absent)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Zerapa Minotaur.Keywords = FirstStrike
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Zerapa Minotaur.Keywords = FirstStrike
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,57 @@
+# Zerapa Minotaur ({2}: loses first strike until end of turn. Any player may activate this ability.) Turn 1 Bot1 plays a Mountain and casts Zerapa Minotaur
+# with the Mountain, Mox Ruby, Mox Pearl and Mox Jet. On turn 2 Bot2 has one Plains: the activation is refused, one mana short (CR 602.2b, 118.3). On turn 4
+# Bot2 pays {2} with two Plains, the pool is empty afterwards, and Zerapa Minotaur has no first strike until the end of turn 4. On turn 5 it has first strike again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Zerapa Minotaur
+Mountain x13
+
+[Bot2 Deck]
+Plains x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Zerapa Minotaur.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zerapa Minotaur.Keywords = FirstStrike
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+! Bot2.Battlefield.Zerapa Minotaur.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Zerapa Minotaur.Activate
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Zerapa Minotaur.Keywords = (absent)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Zerapa Minotaur.Keywords = FirstStrike
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zerapa Minotaur.Keywords = FirstStrike
+Bot1.Life = 20
+Bot2.Life = 20
