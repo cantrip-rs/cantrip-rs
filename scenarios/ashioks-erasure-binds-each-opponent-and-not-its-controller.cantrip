@@ -1,0 +1,50 @@
+# "Your opponents can't cast spells with the same name as the exiled card." (CR 607.2a): with Bot2's Lightning Bolt exiled, Bot3, an
+# opponent whose card it never was, may not cast one, and Bot1, who controls Ashiok's Erasure, may.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Ashiok's Erasure
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Ashiok's Erasure.Cast
+[T3 Bot3.Main1]
+? Exile = Lightning Bolt
+Bot3.Hand.Mountain.Play
+! Bot3.Hand.Lightning Bolt.Cast(Bot1)
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17

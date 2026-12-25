@@ -1,0 +1,54 @@
+# While Ashiok's Erasure holds the first Lightning Bolt, Bot2's second Lightning Bolt has the same name, so Bot2 may not cast it
+# (the static name rule). Bot2 has the untapped mana for it on turn four, so the refusal is the rule, not a lack of mana.
+# Bot1 takes the first Bolt's damage only if it is not exiled, so its life stays at 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Pearl
+Ashiok's Erasure
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Ashiok's Erasure.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+
+[Expect]
+Exile = Lightning Bolt
+Bot1.Life = 20
+Bot2.Battlefield.Count = 2
