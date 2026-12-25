@@ -1,0 +1,43 @@
+# Ghalta, Stampede Tyrant's "put any number of creature cards from your hand onto the battlefield" puts in Glowering Rogon and Canopy Crawler at one
+# time. "You can't reveal this card or any other cards that are entering the battlefield at the same time as this card" (CR 702.38a): all three are Beasts,
+# but neither of the two can be revealed for the other. Brushstrider, which stays in the hand, is revealed for both, one +1/+1 counter each.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mana Crypt
+Ghalta, Stampede Tyrant
+Glowering Rogon
+Canopy Crawler
+Brushstrider
+Island x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Ghalta, Stampede Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Glowering Rogon; Canopy Crawler)
+! Bot1.Choose(Canopy Crawler)
+! Bot1.Choose(Glowering Rogon)
+Bot1.Choose(Brushstrider)
+! Bot1.Choose(Canopy Crawler)
+! Bot1.Choose(Glowering Rogon)
+Bot1.Choose(Brushstrider)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Brushstrider
+Bot1.Battlefield.Glowering Rogon.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Canopy Crawler.Counters.PlusOnePlusOne = 1
