@@ -1,0 +1,60 @@
+# Zagoth Mamba (1/1): "Whenever this creature mutates, target creature an opponent controls gets -2/-2 until end of turn."
+# Sea-Dasher Octopus mutates onto it, under the Mamba. Bot1's own Memnite is refused as the target; Bot2's Phyrexian Walker (0/3) is
+# chosen over Bot2's Memnite and is -2/1. On turn 4 it is 0/3 again.
+
+[Bot1 Deck]
+Gleemox x2
+Zagoth Mamba
+Memnite
+Sea-Dasher Octopus
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Zagoth Mamba.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Zagoth Mamba; Ability: Mutate)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = -2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 1
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Phyrexian Walker.Power = 0
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
