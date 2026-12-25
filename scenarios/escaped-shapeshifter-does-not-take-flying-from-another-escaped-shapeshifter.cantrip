@@ -1,0 +1,50 @@
+# "... a creature with flying not named Escaped Shapeshifter": Bot2's Clone, a copy of Bot1's Escaped Shapeshifter and so of its name (CR
+# 707.2), has flying from Bot1's Ornithopter, and Bot1's own Shapeshifter does not take it from the copy. Bot2's Flying Men, of another
+# name, then give it flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Escaped Shapeshifter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Clone
+Island
+Flying Men
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Escaped Shapeshifter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot1.Battlefield.Escaped Shapeshifter)
+? Bot2.Battlefield.Escaped Shapeshifter.Keywords = Flying
+? Bot1.Battlefield.Escaped Shapeshifter.Keywords = (absent)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Flying Men.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Escaped Shapeshifter.Keywords = Flying
