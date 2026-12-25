@@ -48,3 +48,25 @@ pub fn about_target_player_this_turn(g: &mut dyn Game, item: &StackItem) -> Resu
 pub fn noncreature_spells(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
     !q.chars(id).is(CardType::Creature)
 }
+
+/// "Each opponent can't cast [spells] during that player's next turn" (CR 101.2, 611.2a): the card's first `lasting_rules` entry, one
+/// rule for each opponent, about that player's own next turn. One made during an opponent's turn is about the turn they take
+/// after it, so the rule carries the number of the turn it was made in. Azor, the Lawbringer and Sphinx's Decree print it, the
+/// entry's set being `instants_and_sorceries_in_their_next_turn`.
+pub fn about_each_opponents_next_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
+    let made = g.state().turn.number;
+    instruction(g, |g| {
+        for player in opponents {
+            g.add_lasting_rule_with_value(item, 0, Target::Player(player), made, Duration::EndOfNextTurnOf(player));
+        }
+    });
+    Ok(())
+}
+
+/// Instant and sorcery spells, during a turn of the player named that began after the rule was made
+/// (`about_each_opponents_next_turn`); the engine binds that player alone (`LastingRuleKind::CantBeCast`).
+pub fn instants_and_sorceries_in_their_next_turn(q: &dyn Query, _: &Asker, about: Target, spell: ObjectId) -> bool {
+    let turn = &q.state().turn;
+    about == Target::Player(turn.active) && turn.number != q.replacement_value() && crate::library::instant_or_sorcery_card(q, spell)
+}
