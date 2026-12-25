@@ -1,0 +1,50 @@
+# On turn 2 Bot2's Infest kills Bot1's Memnite and two of Bot2's own: three creatures died this turn, whoever controlled them, so Kuon
+# (2/4, 0/2 this turn) flips at the end step of Bot2's turn (CR 513.1, 710.4). Its new ability first triggers at Bot1's upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Kuon, Ogre Ascendant
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Infest
+Memnite x2
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kuon, Ogre Ascendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Infest.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Stack.Count = 1
+? Bot1.Battlefield.Kuon, Ogre Ascendant.Flipped = (absent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Kuon's Essence.Flipped = true
+Bot1.Graveyard = Memnite; Black Lotus

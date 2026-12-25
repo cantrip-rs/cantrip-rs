@@ -1,0 +1,61 @@
+# Two creatures dying this turn is not three, so Kuon stays face up at the end step and no upkeep sacrifice happens.
+[Bot1 Deck]
+Black Lotus
+Kuon, Ogre Ascendant
+Mountain x3
+Lightning Bolt x2
+Lightning Bolt
+Ornithopter
+Mountain x20
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x4
+Island
+Memnite
+Island x19
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kuon, Ogre Ascendant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Kuon, Ogre Ascendant.Flipped = (absent)
+Bot2.Battlefield.Memnite#1.Power = 1
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Phyrexian Walker = (absent)
