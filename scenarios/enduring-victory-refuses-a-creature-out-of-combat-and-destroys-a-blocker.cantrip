@@ -1,0 +1,57 @@
+# Bot1's Memnite attacks and Bot2's Ornithopter blocks it. With the mana for Enduring Victory in Bot1's pool, Bot2's
+# Memnite, neither attacking nor blocking, can't be the target; the blocking Ornithopter can, and dies. Bot1's Memnite
+# is bolstered and, blocked, deals no damage to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Memnite
+Enduring Victory
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.DeclareBlockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Enduring Victory.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Enduring Victory.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Turn = 3

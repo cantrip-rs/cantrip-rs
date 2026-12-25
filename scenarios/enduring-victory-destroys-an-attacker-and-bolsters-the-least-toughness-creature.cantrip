@@ -1,0 +1,60 @@
+# Enduring Victory, {4}{W} instant: destroy target attacking or blocking creature, then bolster 1. Bot1 has Memnite (1/1) and
+# Ornithopter (0/2); Memnite has the least toughness, so it alone gets a +1/+1 counter (2/2). Bot2's Grizzly Bears attack on
+# turn 4 and die. Black Lotus (white), Mox Pearl and Mox Ruby pay five mana.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Memnite
+Ornithopter
+Enduring Victory
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Enduring Victory.Cast(Bot2.Battlefield.Grizzly Bears)
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard = Enduring Victory; Black Lotus
+Bot1.Life = 20
