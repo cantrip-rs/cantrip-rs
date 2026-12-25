@@ -1,0 +1,54 @@
+# Landroval, Horizon Witness: "Whenever two or more creatures you control attack a player, target attacking creature without flying
+# gains flying until end of turn." On turn eleven Landroval and both Grizzly Bears attack Bot2: the trigger fires once for the
+# declaration, Landroval itself is refused (it flies), and Bot1 chooses Grizzly Bears #1, which flies until the end of the turn.
+# On turn thirteen Grizzly Bears #2 attacks alone, so nothing goes on the stack: one creature is not "two or more".
+# Bot2 has no creatures: damage is 3 + 2 + 2 on turn eleven (Bot2 at 13), then 2 on turn thirteen (Bot2 at 11).
+
+[Bot1 Deck]
+Forest x2
+Plains
+Grizzly Bears x2
+Landroval, Horizon Witness
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest#1.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+Bot1.Hand.Grizzly Bears#1.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Plains.Activate
+[T7 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+Bot1.Hand.Landroval, Horizon Witness.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Landroval, Horizon Witness > Bot2; Bot1.Battlefield.Grizzly Bears#1 > Bot2; Bot1.Battlefield.Grizzly Bears#2 > Bot2)
+! Bot1.Target(Bot1.Battlefield.Landroval, Horizon Witness)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears#1)
+[T11 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears#1.Keywords = Flying
+? Bot1.Battlefield.Grizzly Bears#2.Keywords = (absent)
+[T13 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Grizzly Bears#2 > Bot2)
+Bot1.Pass
+? Stack.Count = 0
+[T13 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears#2.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 11
