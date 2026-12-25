@@ -1,0 +1,38 @@
+# Blacksmith's Skill {W} on Sky Skiff, a 2/3 Vehicle that is an artifact and not a creature as the spell resolves: it gains hexproof and
+# indestructible and no +2/+2 (CR 608.2h). Crewed later that turn it is an artifact creature, still 2/3, and keeps the two keywords.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Jet
+Sky Skiff
+Memnite
+Blacksmith's Skill
+Plains x24
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Sky Skiff.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Blacksmith's Skill.Cast(Bot1.Battlefield.Sky Skiff)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sky Skiff.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sky Skiff.Power = 2
+Bot1.Battlefield.Sky Skiff.Toughness = 3
+Bot1.Battlefield.Sky Skiff.Keywords = Flying; Hexproof; Indestructible

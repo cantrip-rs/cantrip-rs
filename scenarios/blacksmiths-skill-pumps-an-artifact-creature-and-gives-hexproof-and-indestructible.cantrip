@@ -1,0 +1,34 @@
+# Blacksmith's Skill {W}: target permanent gains hexproof and indestructible until end of turn, and if it is an artifact creature it also
+# gets +2/+2 (CR 205.2a). Bot1's Memnite, an artifact creature, becomes 3/3 with both keywords; next turn it is back to 1/1 without them.
+
+[Bot1 Deck]
+Plains
+Memnite
+Blacksmith's Skill
+Plains x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Blacksmith's Skill.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = Hexproof; Indestructible
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Toughness = 1
