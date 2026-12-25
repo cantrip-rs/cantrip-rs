@@ -1,0 +1,38 @@
+# Artificial Evolution (CR 612.2) turns "Wolf" into "Elf" in Arlinn's text: "Create two 2/2 green Elf creature tokens."
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Arlinn, the Pack's Hope
+Island
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arlinn, the Pack's Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Arlinn, the Pack's Hope)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wolf)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Arlinn, the Pack's Hope.Activate(Ability: −3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Elf Token#2.Power = 2
+Bot1.Battlefield.Elf Token#3 = (absent)
+Bot1.Battlefield.Elf Token#1.Subtypes = Elf
+Bot1.Battlefield.Elf Token#1.Power = 2
