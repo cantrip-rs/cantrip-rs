@@ -1,0 +1,53 @@
+# Falco Spara, Pactweaver has flying (CR 702.9b): on turn 3 it attacks Bot2 over the Memnite Bot2 cast on turn 2, which has no flying or
+# reach and cannot block it, so no block is offered and Bot2 takes the full 3 (20 to 17).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mountain
+Falco Spara, Pactweaver
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Falco Spara, Pactweaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Falco Spara, Pactweaver > Bot2)
+! Bot2.Block(Memnite > Falco Spara, Pactweaver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Falco Spara, Pactweaver.Power = 3

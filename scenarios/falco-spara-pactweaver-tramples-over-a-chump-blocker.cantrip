@@ -1,0 +1,44 @@
+# Falco Spara, Pactweaver (flying, shield counter cost) shows trample: Falco has trample (CR 702.19). On turn 3 Bot2's Ornithopter (0/2 flying) blocks the
+# 3/3 flier; Falco assigns 2 to the Ornithopter (lethal) and 1 tramples over, so Bot2 goes 20 to 19. Without trample Bot2 would stay at 20.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mountain
+Falco Spara, Pactweaver
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Falco Spara, Pactweaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Falco Spara, Pactweaver > Bot2)
+Bot2.Block(Ornithopter > Falco Spara, Pactweaver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
