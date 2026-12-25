@@ -188,7 +188,8 @@ pub fn this_turn_watching(g: &mut dyn Game, item: &StackItem, watched: ObjectId)
 }
 
 /// "Choose target creature. When that creature dies this turn, ..." (CR 603.7a-c): `this_turn_watching` about the target in slot 0
-/// as an ability's whole effect. Nothing if it is no longer a legal target (CR 608.2b). Reincarnation and Cryptek print it.
+/// as an ability's whole effect. Nothing if it is no longer a legal target (CR 608.2b). Reincarnation and
+/// Cryptek (it dies) and Paladin of Prahv (it deals damage) print it.
 pub fn this_turn_watching_target_0(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(watched) = crate::targets::object(g, item, 0) else { return Ok(()) };
     this_turn_watching(g, item, watched);

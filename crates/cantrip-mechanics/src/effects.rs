@@ -75,7 +75,7 @@ pub fn counter_first_target_spell_or_ability(g: &mut dyn Game, item: &StackItem)
 }
 
 /// "Gain control of target [permanent]" with no duration (CR 611.2a, 613.1b): the ability's controller keeps it whatever becomes of
-/// the source. Dack Fayden (artifact), Coveted Falcon (a permanent you own) and Sliver Overlord (Sliver) print it.
+/// the source. Dack Fayden (artifact), Coveted Falcon (a permanent you own), Govern the Guildless (a monocolored creature) and Sliver Overlord (Sliver) print it.
 pub fn gain_control_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(object) = crate::targets::object(g, item, 0) else { return Ok(()) };
     g.gain_control(item.object, object, item.controller, Duration::Indefinite);
@@ -731,7 +731,7 @@ pub fn pump_creatures_you_control(g: &mut dyn Game, item: &StackItem, power: i32
 
 /// "Creatures you control get +`P`/+`T` until end of turn" as a spell's or ability's whole effect: `pump_creatures_you_control`
 /// (CR 611.2, 611.2c). Assault Formation, Castle Embereth, Dwarven Provisioner, Fatehold Charm, Haze of Rage, Master of
-/// Barbs, Prudent Fateseer, Shatterwing Pegasus, Shefet Dunes, Thorin's Last Stand and Winter, Team Player print it.
+/// Barbs, Prudent Fateseer, Shatterwing Pegasus, Shefet Dunes, Steeling Stance, Thorin's Last Stand and Winter, Team Player print it.
 pub fn creatures_you_control_get<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     pump_creatures_you_control(g, item, P, T);
     Ok(())
@@ -1885,7 +1885,7 @@ pub fn discard_any_number_then_draw(g: &mut dyn Game, player: PlayerId, source: 
 }
 
 /// "Each player draws" `n` cards, a number read as the ability resolves (CR 121.1, 121.2c, 608.2h): every player still in the game
-/// draws them, in turn order from the active player. Folio of Fancies (X) and Otherworld Atlas (its charge counters) print it, and
+/// draws them, in turn order from the active player. Folio of Fancies and Skyscribing (X) and Otherworld Atlas (its charge counters) print it, and
 /// it is the body of `each_player_draws`.
 pub fn each_player_draws_that_many(g: &mut dyn Game, n: u32) {
     for player in g.state().apnap().collect::<Vec<_>>() {
@@ -4084,7 +4084,7 @@ pub fn untap_all_lands_you_control(g: &mut dyn Game, item: &StackItem) -> Result
 }
 
 /// "Untap all creatures you control" (CR 701.26b): every creature the ability's controller controls as it resolves, with no
-/// choice, untapped together (CR 101.4). Merciful Mandate prints it.
+/// choice, untapped together (CR 101.4). Merciful Mandate and Sky Hussar print it.
 pub fn untap_all_creatures_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creatures: Vec<ObjectId> =
         g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
@@ -5224,7 +5224,7 @@ pub fn return_first_target_to_battlefield_tapped(g: &mut dyn Game, item: &StackI
 
 /// "Return [target cards] from your graveyard to the battlefield" / "put [target cards] onto the battlefield under your control"
 /// (CR 110.2a): the targets still legal as it resolves (CR 608.2b) enter together under your control (CR 101.4).
-/// Agadeem's Awakening, The Rise of Sozin (Fire Lord Sozin) and Dewdrop Cure print it.
+/// Agadeem's Awakening, The Rise of Sozin (Fire Lord Sozin), Dewdrop Cure and Proclamation of Rebirth print it.
 pub fn return_targets_to_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let cards: Vec<(ObjectId, PlayerId)> = crate::targets::legal_objects(g, item).into_iter().map(|c| (c, you)).collect();

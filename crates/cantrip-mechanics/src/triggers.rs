@@ -1380,7 +1380,7 @@ pub fn equipped_creature_attacks(q: &dyn Query, source: ObjectId, event: &Event)
 
 /// `equipped_creature_attacks` with the attacking creature as the trigger's subject, for an ability that does something
 /// to it ("it gains ..."); the creature an Aura enchants is attached the same way ("enchanted creature attacks"). Bone Sabres
-/// and Strength-Testing Hammer (Equipment) and Chorale of the Void (an Aura) print it.
+/// and Strength-Testing Hammer (Equipment) and Chorale of the Void and Writ of Passage (Auras) print it.
 pub fn attached_creature_attacks_subject(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
         Event::Attacks { attacker, .. } if q.attached_to(source) == Some(*attacker) => Fired::about(Target::Object(*attacker)),
