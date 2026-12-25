@@ -1,0 +1,8 @@
+{
+  "name": "Crackdown Construct",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Construct",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you activate an ability of an artifact or creature that isn't a mana ability, this creature gets +1/+1 until end of turn."
+}

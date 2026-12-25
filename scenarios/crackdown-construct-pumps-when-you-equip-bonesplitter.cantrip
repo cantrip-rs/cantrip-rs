@@ -1,0 +1,61 @@
+# Crackdown Construct (2/2 artifact creature, {4}): "Whenever you activate an ability of an artifact or creature that isn't a mana ability,
+# this creature gets +1/+1 until end of turn." Bonesplitter (artifact, {1}, Equip {1}) is an artifact that is not a creature, so its equip
+# activation (non-mana) pumps Crackdown. Turn 1: five Moxen, Crackdown (4), Bonesplitter (1). Turn 3: equip Crackdown: 2+2 power, 2+1 toughness.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Crackdown Construct
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Crackdown Construct.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crackdown Construct.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Ability: Equip; Crackdown Construct)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Crackdown Construct.Power = 5
+? Bot1.Battlefield.Crackdown Construct.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Crackdown Construct.Power = 5
+Bot1.Battlefield.Crackdown Construct.Toughness = 3
