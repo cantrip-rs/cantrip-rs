@@ -1,0 +1,42 @@
+# Brain Maggot leaves the battlefield before its own ability resolves: Bot1 answers the trigger with Shock on it. The hand is still
+# revealed and a card chosen, but the duration has already ended, so the card isn't exiled (CR 610.3b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Brain Maggot
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Pacifism
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Brain Maggot.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Brain Maggot)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Brain Maggot; Shock
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = Pacifism; Lightning Bolt; Mountain; Island; Island; Island; Island
+Bot1.Choose(Pacifism)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Exile.Count = 0
+Bot2.Hand = Pacifism; Lightning Bolt; Mountain; Island; Island; Island; Island
