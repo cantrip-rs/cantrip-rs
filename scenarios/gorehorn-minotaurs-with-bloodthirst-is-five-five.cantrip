@@ -1,0 +1,34 @@
+# Bloodthirst 2 (CR 702.54a): after Scorching Spear, Gorehorn Minotaurs (2RR, a 3/3) enters with two counters: 5/5.
+[Bot1 Deck]
+Gleemox x5
+Scorching Spear
+Gorehorn Minotaurs
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Gorehorn Minotaurs.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gorehorn Minotaurs.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Gorehorn Minotaurs.Power = 5
+Bot1.Battlefield.Gorehorn Minotaurs.Toughness = 5
