@@ -1,0 +1,61 @@
+# Ivy, Gleeful Spellthief: "you may copy that spell. The copy targets Ivy." With the trigger on the stack Bot1's Redirect moves
+# Bot2's Giant Growth from Llanowar Elves to Ivy (CR 115.7d). Ivy is a legal target for the spell, so the copy is still made: Ivy
+# gets +3/+3 twice and the Elves nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Ivy, Gleeful Spellthief
+Mox Sapphire
+Mox Sapphire
+Redirect
+Island
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Mox Emerald
+Mox Emerald
+Giant Growth
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ivy, Gleeful Spellthief.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Giant Growth.Cast(Llanowar Elves)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Redirect.Cast(Stack.Giant Growth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Ivy, Gleeful Spellthief)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ivy, Gleeful Spellthief.Power = 8
+Bot1.Battlefield.Ivy, Gleeful Spellthief.Toughness = 7
+Bot1.Battlefield.Ivy, Gleeful Spellthief.Keywords = Flying
+Bot2.Battlefield.Llanowar Elves.Power = 1
