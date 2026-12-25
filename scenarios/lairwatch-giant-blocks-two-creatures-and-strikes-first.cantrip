@@ -1,0 +1,65 @@
+# Bot2's Grizzly Bears (2/2), Centaur Courser (3/3) and Memnite attack on turn six. Lairwatch Giant (5/3) can block two of them but not three. For its
+# block of two it triggers once (CR 509.3a) and gains first strike: it kills the Bears and the Courser before either deals damage. On turn
+# seven the first strike is gone.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Plains
+Lairwatch Giant
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Forest
+Grizzly Bears
+Centaur Courser
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Lairwatch Giant.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest.Activate
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1; Centaur Courser > Bot1; Memnite > Bot1)
+! Bot1.Block(Lairwatch Giant > Grizzly Bears; Lairwatch Giant > Centaur Courser; Lairwatch Giant > Memnite)
+Bot1.Block(Lairwatch Giant > Grizzly Bears; Lairwatch Giant > Centaur Courser)
+Bot2.Pass
+? Stack.Count = 1
+Bot1.AssignDamage(Lairwatch Giant > Grizzly Bears: 2; Lairwatch Giant > Centaur Courser: 3)
+[T6 Bot2.Main2]
+? Bot1.Battlefield.Lairwatch Giant.Keywords = FirstStrike
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Lairwatch Giant.Keywords = (absent)
+
+[Expect]
+Bot1.Life = 19
+Bot2.Graveyard = Centaur Courser; Grizzly Bears
