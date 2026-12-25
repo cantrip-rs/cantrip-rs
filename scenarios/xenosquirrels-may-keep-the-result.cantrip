@@ -1,0 +1,35 @@
+# Bot1 keeps the 9: no counter is removed.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Xenosquirrels
+Component Pouch
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+9
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Xenosquirrels.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+? Bot1.Mana =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+Bot1.Modes(Keep the result)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 9
+Bot1.Battlefield.Component Pouch.Counters.Component = 1
+Bot1.Battlefield.Xenosquirrels.Power = 2

@@ -1,0 +1,8 @@
+{
+  "name": "Xenosquirrels",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Alien Squirrel",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with two +1/+1 counters on it.\nAfter you roll a die, you may remove a +1/+1 counter from this creature. If you do, increase or decrease the result by 1."
+}

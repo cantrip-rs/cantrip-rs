@@ -1,0 +1,45 @@
+# Two modifiers on one roll, one after the other (CR 706.2b): 4 is made 5 by Xenosquirrels and 6 by Night Shift of the Living
+# Dead, a roll of a 6: one Zombie Employee, 1 life and one counter.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp
+Xenosquirrels
+Night Shift of the Living Dead
+Component Pouch
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Night Shift of the Living Dead.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+Bot1.Modes(Remove a +1/+1 counter to make it 5)
+Bot1.Modes(Pay 1 life to make it 6)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 6 (natural 4)
+Bot1.Life = 19
+Bot1.Battlefield.Xenosquirrels.Power = 1
+Bot1.Battlefield.Zombie Employee Token.Power = 2
