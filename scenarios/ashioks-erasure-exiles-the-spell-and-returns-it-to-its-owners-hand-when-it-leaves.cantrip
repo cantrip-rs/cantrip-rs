@@ -1,0 +1,67 @@
+# Ashiok's Erasure is a flash enchantment (CR 702.8a) whose enters ability exiles target spell (CR 607.2a), so the Bolt is not
+# countered and deals no damage: Bot1 takes none. When the Erasure leaves the battlefield (Bot2's Disenchant on turn four),
+# its leaves-the-battlefield ability returns the exiled card to its owner's hand (CR 610.3), not to the battlefield or stack.
+# Bot2, the owner, casts the returned Bolt on turn six, which deals three to Bot1: it is a new object in Bot2's hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Pearl
+Ashiok's Erasure
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains
+Disenchant
+Mountain
+Mountain
+Island
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Ashiok's Erasure.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+? Bot1.Life = 20
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Disenchant.Cast(Ashiok's Erasure)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Ashiok's Erasure
+Bot2.Graveyard = Lightning Bolt; Disenchant
+Bot1.Life = 17

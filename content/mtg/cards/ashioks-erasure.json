@@ -1,0 +1,9 @@
+{
+  "name": "Ashiok's Erasure",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Flash\nWhen this enchantment enters, exile target spell.\nYour opponents can't cast spells with the same name as the exiled card.\nWhen this enchantment leaves the battlefield, return the exiled card to its owner's hand.",
+  "keywords": [
+    "Flash"
+  ]
+}
