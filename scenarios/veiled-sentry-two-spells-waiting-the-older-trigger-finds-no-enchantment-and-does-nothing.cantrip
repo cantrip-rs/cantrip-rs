@@ -1,0 +1,64 @@
+# Veiled Sentry's "if this permanent is an enchantment" is asked again as each trigger resolves (CR 603.4). On turn 4 Bot2 casts
+# Grizzly Bears (mana value 2) and, with that trigger still waiting, Shock (mana value 1). The Shock trigger is on top and makes the
+# Sentry a 1/1. As the older trigger resolves the Sentry is no enchantment any more, so it stays 1/1 and does not become a 2/2.
+
+[Bot1 Deck]
+Island
+Veiled Sentry
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Forest
+Grizzly Bears
+Shock
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Veiled Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Veiled Sentry.Types = Enchantment
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Stack.Count = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+? Stack.Count = 4
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 3
+? Bot1.Battlefield.Veiled Sentry.Types = Creature
+? Bot1.Battlefield.Veiled Sentry.Power = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Veiled Sentry.Power = 1
+? Bot1.Battlefield.Veiled Sentry.Toughness = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 18
+Bot1.Battlefield.Veiled Sentry.Types = Creature
+Bot1.Battlefield.Veiled Sentry.Power = 1
+Bot1.Battlefield.Veiled Sentry.Toughness = 1
