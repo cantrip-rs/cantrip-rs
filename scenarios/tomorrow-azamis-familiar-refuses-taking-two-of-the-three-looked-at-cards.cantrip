@@ -1,0 +1,37 @@
+# Tomorrow, Azami's Familiar lets Bot1 put exactly one of the three looked-at cards into hand (CR 401.4). Choosing Plains and
+# Grizzly Bears is refused, so Bot1 chooses Plains alone, and Lightning Bolt and Grizzly Bears go to the bottom: the library
+# keeps two cards and the hand gains one.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tomorrow, Azami's Familiar
+Island
+Forest
+Swamp
+Mountain
+Plains
+Lightning Bolt
+Grizzly Bears
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tomorrow, Azami's Familiar.Cast
+Bot1.Pass
+[T3 Bot1.Draw]
+! Bot1.Choose(Plains; Grizzly Bears)
+Bot1.Choose(Plains)
+Bot1.Arrange(Lightning Bolt; Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 2
+Bot1.Library = Lightning Bolt; Grizzly Bears
