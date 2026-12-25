@@ -1,0 +1,47 @@
+# Niblis of the Breath's "You may tap or untap target creature" aimed at itself, chosen as it resolves (CR 608.2d). On turn 3 Do nothing leaves
+# it tapped by its own cost. On turn 5 its untap step has freed it, and Untap leaves it untapped again after the cost tapped it.
+[Bot1 Deck]
+Niblis of the Breath
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Niblis of the Breath.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Niblis of the Breath.Activate(Bot1.Battlefield.Niblis of the Breath)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+? Bot1.Battlefield.Niblis of the Breath.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Niblis of the Breath.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Niblis of the Breath.Activate(Bot1.Battlefield.Niblis of the Breath)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Niblis of the Breath.Tapped = false
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Niblis of the Breath.Tapped = false

@@ -1,0 +1,59 @@
+# Niblis of the Breath: "{U}, {T}: You may tap or untap target creature." On turn 3 {W} is refused as payment
+# (CR 107.4a); with {U} added, the Island and Bot2 are refused as targets, then Bot2's Memnite is tapped. On turn 5 Bot1 untaps the Memnite,
+# which attacked on turn 4.
+[Bot1 Deck]
+Niblis of the Breath
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Niblis of the Breath.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Niblis of the Breath.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.Niblis of the Breath.Activate(Bot1.Battlefield.Island)
+! Bot1.Battlefield.Niblis of the Breath.Activate(Bot2)
+Bot1.Battlefield.Niblis of the Breath.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Niblis of the Breath.Tapped = true
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Niblis of the Breath.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Niblis of the Breath.Tapped = true

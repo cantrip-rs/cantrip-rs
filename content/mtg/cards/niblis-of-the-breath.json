@@ -1,0 +1,11 @@
+{
+  "name": "Niblis of the Breath",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\n{U}, {T}: You may tap or untap target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
