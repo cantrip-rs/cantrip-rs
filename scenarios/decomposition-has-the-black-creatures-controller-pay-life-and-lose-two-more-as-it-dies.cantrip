@@ -1,0 +1,56 @@
+# Decomposition can't enchant Bot2's green Balduvian Bears, only its Black Knight (CR 702.5a), which then has "Cumulative
+# upkeep—Pay 1 life" (CR 613.1f). Bot2 pays 1 life at its upkeep, then 0 of the 2 asked: it sacrifices the Knight, which dies,
+# and loses 2 life more. 20 - 1 - 2 = 17.
+
+[Bot1 Deck]
+Decomposition
+Gleemox x2
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Black Knight
+Balduvian Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Black Knight.Cast
+Bot2.Hand.Balduvian Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Hand.Decomposition.Cast(Bot2.Battlefield.Balduvian Bears)
+Bot1.Hand.Decomposition.Cast(Bot2.Battlefield.Black Knight)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Life = 19
+? Bot2.Battlefield.Black Knight.Counters.Age = 1
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Bot2.Life = 19
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Black Knight
+Bot1.Graveyard = Decomposition
+Bot1.Life = 20
