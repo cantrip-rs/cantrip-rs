@@ -1,0 +1,87 @@
+# Tornado with 128 velocity counters (one, doubled by seven Doubling Seasons): the next activation costs 3 life for each of
+# them (CR 119.4, 601.2f), 384 of the 394 that Healing Salve and seven Boon Reflections made.
+
+[Bot1 Deck]
+Black Lotus x4
+Omniscience
+Peer into the Abyss
+Healing Salve
+Tornado
+Doubling Season x7
+Boon Reflection x7
+Gleemox x6
+Island x21
+
+[Bot2 Deck]
+Plains
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Omniscience.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Peer into the Abyss.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 10
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Boon Reflection.Cast(Ability: Without paying)
+Bot1.Hand.Boon Reflection.Cast(Ability: Without paying)
+Bot1.Hand.Boon Reflection.Cast(Ability: Without paying)
+Bot1.Hand.Boon Reflection.Cast(Ability: Without paying)
+Bot1.Hand.Boon Reflection.Cast(Ability: Without paying)
+Bot1.Hand.Boon Reflection.Cast(Ability: Without paying)
+Bot1.Hand.Boon Reflection.Cast(Ability: Without paying)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Tornado.Cast(Ability: Without paying)
+Bot1.Hand.Healing Salve.Cast(Ability: Without paying)
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 394
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Tornado.Activate(Bot1.Battlefield.Omniscience)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tornado.Counters.Velocity = 128
+? Bot1.Life = 394
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Tornado.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Life = 10
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 10
+Bot2.Graveyard = Memnite

@@ -13,7 +13,7 @@ fn you_have_a_commander(q: &dyn Query, asker: &Asker) -> bool {
 /// life can't activate it.
 fn life_for_each_color_in_the_identity(q: &dyn Query, asker: &Asker, _: Costed, _: &[Target]) -> CostDelta {
     let identity = q.commander_color_identity(asker.controller).unwrap_or(ColorSet::NONE);
-    CostDelta::life(identity.iter().count() as u8)
+    CostDelta::life(identity.iter().count() as u32)
 }
 
 pub static CARD: CardDef = CardDef {

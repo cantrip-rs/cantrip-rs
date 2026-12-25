@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// 602.2b).
 fn three_life_for_each_velocity_counter(q: &dyn Query, asker: &Asker, _: Costed, _: &[Target]) -> CostDelta {
     let velocity = q.obj(asker.source).counters(CounterKind::Velocity).max(0) as u32;
-    CostDelta::life(u8::try_from(velocity.saturating_mul(3)).unwrap_or(u8::MAX))
+    CostDelta::life(3 * velocity)
 }
 
 /// "Destroy target permanent and put a velocity counter on this enchantment" (CR 701.8a, 122.1).

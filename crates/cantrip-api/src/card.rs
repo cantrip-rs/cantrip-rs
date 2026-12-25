@@ -674,8 +674,8 @@ impl CostDelta {
     }
 
     /// "Costs an additional n life" (CR 118.8, 601.2f).
-    pub const fn life(n: u8) -> CostDelta {
-        CostDelta { life: n as u32, ..CostDelta::NONE }
+    pub const fn life(n: u32) -> CostDelta {
+        CostDelta { life: n, ..CostDelta::NONE }
     }
 
     /// "Costs {n} less": `n` generic mana off (CR 118.7a).
