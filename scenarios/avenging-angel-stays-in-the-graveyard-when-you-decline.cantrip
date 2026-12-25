@@ -1,0 +1,48 @@
+# Avenging Angel ({3}{W}{W}, "When this creature dies, you may put it on top of its owner's library."): Bot1 casts Black Lotus
+# and a Plains on turn 1. On turn 3 Bot1 plays a second Plains, makes WWW from the Lotus and casts the Angel with two Plains.
+# Bot2 destroys it on turn 4; Bot1 declines, and it stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Avenging Angel
+Plains
+Plains x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Avenging Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Avenging Angel)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Library.Count = 9
+Bot1.Graveyard = Avenging Angel; Black Lotus

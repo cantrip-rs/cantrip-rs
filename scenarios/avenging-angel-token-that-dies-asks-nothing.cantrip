@@ -1,0 +1,39 @@
+# Avenging Angel: Quasiduplicate makes a token copy, which Bot2 destroys on turn 2. A token that left the battlefield has
+# ceased to exist (CR 111.7), so there is no card to put anywhere and Bot1 is asked nothing.
+
+[Bot1 Deck]
+Black Lotus x3
+Avenging Angel
+Quasiduplicate
+Plains x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Avenging Angel.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Quasiduplicate.Cast(Avenging Angel)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Avenging Angel#2)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Avenging Angel
+! Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Library = Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains
+Bot1.Battlefield = Avenging Angel
