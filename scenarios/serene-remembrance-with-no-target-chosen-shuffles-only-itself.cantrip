@@ -1,0 +1,38 @@
+# Serene Remembrance {G} (CR 701.24a): "Shuffle Serene Remembrance and up to three target cards from a single graveyard into their owners' libraries."
+# Bot1 chooses no targets: Serene Remembrance alone goes into the library (15 cards become 16) and the Black Lotus stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Serene Remembrance
+Island x5
+Mountain x15
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Serene Remembrance.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Shuffles = 1
+? Bot1.Library.Count = 16
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Black Lotus
+Bot1.Shuffles = 1
+Bot1.Library.Count = 16

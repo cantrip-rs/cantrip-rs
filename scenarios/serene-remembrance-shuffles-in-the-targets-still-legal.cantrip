@@ -1,0 +1,59 @@
+# Serene Remembrance with one of its three targets gone does the rest (CR 608.2b): Bot1 answers its own spell with Extirpate, exiling Bot2's
+# Memnite. The Sol Ring and the Juggernaut still go into Bot2's library and the spell into Bot1's. Bot2 shuffles twice, once for each spell.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Thought Scour
+Thought Scour
+Serene Remembrance
+Extirpate
+Mox Emerald
+Mox Jet
+Forest x10
+
+[Bot2 Deck]
+Island x7
+Sol Ring
+Memnite
+Juggernaut
+Island x5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Serene Remembrance.Cast
+Bot1.Target(Bot2.Graveyard.Sol Ring; Bot2.Graveyard.Memnite; Bot2.Graveyard.Juggernaut)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Extirpate.Cast(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Memnite
+Bot2.Graveyard = Island
+Bot2.Library.Count = 6
+Bot2.Shuffles = 2
+Bot1.Shuffles = 1
