@@ -14,12 +14,7 @@ fn search_and_give(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !is_live(g, me) || !g.is_on_battlefield(me) {
         return Ok(());
     }
-    let opponents: Vec<PlayerId> = g.state().opponents(player).collect();
-    let new_controller = match opponents.len() {
-        1 => Some(opponents[0]),
-        _ => choose::player(g, player, me, opponents, "GainControl", 0)?,
-    };
-    let Some(new_controller) = new_controller else { return Ok(()) };
+    let Some(new_controller) = choose::an_opponent(g, player, me, "GainControl", 0)? else { return Ok(()) };
     g.gain_control(me, me, new_controller, Duration::Indefinite);
     Ok(())
 }

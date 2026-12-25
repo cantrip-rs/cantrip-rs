@@ -6,13 +6,7 @@ use cantrip_oracle as oracle;
 /// chooses as the spell resolves, asked only when there are several.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if item.way == 1 {
-        let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
-        let drawer = match opponents.len() {
-            0 => None,
-            1 => Some(opponents[0]),
-            _ => choose::player(g, item.controller, item.object, opponents, "Draw", 1)?,
-        };
-        if let Some(player) = drawer {
+        if let Some(player) = choose::an_opponent(g, item.controller, item.object, "Draw", 1)? {
             g.draw(player, 1);
         }
     }

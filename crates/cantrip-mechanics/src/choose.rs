@@ -204,6 +204,20 @@ pub fn card_from(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: 
     Ok(cards_from(g, player, source, purpose, shown, eligible, 1, false)?.first().copied())
 }
 
+/// "An opponent" of an effect that names no opponent of its own: which one is the controller's choice as the effect applies
+/// (CR 608.2d), without targeting, asked only when they have more than one; none when they have no opponent left (CR 800.4a).
+/// `verb` and `amount` say what the chosen player will do, as in `player`. Baleful Mastery (who draws), Wishclaw
+/// Talisman (who gains control), Gollum, Scheming Guide (who guesses), Devastating Mastery (who returns permanents), Callous Oppressor
+/// (who names the type) and Bend or Break (who chooses a pile, for each player) use it; `opponent_chooses` asks a choice among cards.
+pub fn an_opponent(g: &mut dyn Game, controller: PlayerId, source: ObjectId, verb: &'static str, amount: u32) -> Result<Option<PlayerId>, Suspend> {
+    let opponents: Vec<PlayerId> = g.state().opponents(controller).collect();
+    match opponents.len() {
+        0 => Ok(None),
+        1 => Ok(Some(opponents[0])),
+        _ => player(g, controller, source, opponents, verb, amount),
+    }
+}
+
 /// "An opponent chooses `count` of them": the spell or ability's controller says which opponent chooses - the effect names no
 /// opponent of its own, so which one it is is a choice it leaves to them as it applies (CR 608.2d), asked only when they
 /// have more than one - and that opponent names `count` of `cards` (all of them when there are no more), every one of which
@@ -328,6 +342,24 @@ pub fn pile(g: &mut dyn Game, chooser: PlayerId, source: ObjectId, first: Vec<Ob
     Ok(if one_of(g, chooser, source, piles)? == 1 { (second, first) } else { (first, second) })
 }
 
+/// The creatures `player` controls, to separate into piles (CR 700.3): Do or Die, Stand or Fall and Make an Example.
+pub fn creatures_of(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
+    q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Creature)).collect()
+}
+
+/// "Separate all creatures [`player`] controls into two piles", that player then choosing a pile (CR 700.3, 608.2c-d): the
+/// resolving spell's or ability's controller separates. The chosen pile first and the other second, either possibly empty (CR
+/// 700.3d), the creatures staying the objects they are (CR 700.3b); a player with no creature is asked nothing. Do or Die (the
+/// chosen pile is destroyed) and Stand or Fall (only the chosen pile can block) print it.
+pub fn you_separate_the_creatures_of(g: &mut dyn Game, item: &StackItem, player: PlayerId) -> Result<(Vec<ObjectId>, Vec<ObjectId>), Suspend> {
+    let creatures = creatures_of(g, player);
+    if creatures.is_empty() {
+        return Ok((Vec::new(), Vec::new()));
+    }
+    let (first, second) = separate(g, Some(item.controller), item.object, creatures)?;
+    pile(g, player, item.object, first, second)
+}
+
 /// "Reveal the top `N` cards of your library and separate them into two piles. [You separate them / An opponent separates those
 /// cards.] [An opponent chooses one of those piles / You choose one pile.] Put that pile into your hand and the other into your
 /// graveyard" as one effect (CR 701.20a, 700.3, 608.2c-d): the cards are revealed to every player; the opponent, chosen as it
@@ -336,19 +368,23 @@ pub fn pile(g: &mut dyn Game, chooser: PlayerId, source: ObjectId, first: Vec<Ob
 /// has (CR 609.3). The chosen pile goes to the hand, then the other to the graveyard, each card seen by all as it moves. Returns
 /// how many cards were put into a graveyard (not those a replacement put elsewhere). Fact or Fiction (an opponent separates) and Intrude on the Mind (you separate) print it.
 pub fn reveal_top_cards_two_piles_one_to_hand_other_to_graveyard<const N: usize, const YOU_SEPARATE: bool>(g: &mut dyn Game, item: &StackItem) -> Result<u32, Suspend> {
+    reveal_top_count_two_piles_one_to_hand_other_to_graveyard(g, item, N, YOU_SEPARATE)
+}
+
+/// `reveal_top_cards_two_piles_one_to_hand_other_to_graveyard` for a number of cards known only as the effect resolves. Epiphany at
+/// the Drownyard (X plus one, you separate) and Sphinx of Clear Skies (domain, an opponent separates) print it.
+pub fn reveal_top_count_two_piles_one_to_hand_other_to_graveyard(g: &mut dyn Game, item: &StackItem, count: usize, you_separate: bool) -> Result<u32, Suspend> {
     let you = item.controller;
-    let revealed = crate::top_of_library(g, you, N);
+    let revealed = crate::top_of_library(g, you, count);
     if revealed.is_empty() {
         return Ok(0);
     }
     g.reveal(you, &revealed);
-    let opponents: Vec<PlayerId> = g.state().opponents(you).collect();
-    let verb = if YOU_SEPARATE { "chooses which of the two piles you put into your hand; the other goes into your graveyard" } else { "SeparatePiles" };
-    let amount = if YOU_SEPARATE { 0 } else { revealed.len() as u32 }; // at most N
-    let Some(opponent) = player(g, you, item.object, opponents, verb, amount)? else { return Ok(0) };
-    let (separator, chooser) = if YOU_SEPARATE { (you, opponent) } else { (opponent, you) };
-    let (first, second) = separate(g, Some(separator), item.object, revealed)?;
-    let (keep, rest) = pile(g, chooser, item.object, first, second)?;
+    let (keep, rest) = if you_separate {
+        you_separate_an_opponent_chooses(g, item, revealed, "chooses which of the two piles you put into your hand; the other goes into your graveyard")?
+    } else {
+        an_opponent_separates_you_choose(g, item, revealed)?
+    };
     // Two actions in the order written (CR 608.2c): one pile into the hand, then the other into the graveyard, each pile
     // together (CR 608.2f) and still revealed as it moves (CR 701.20a, 603.10a).
     g.return_to_hand_revealed(&keep);
@@ -357,6 +393,30 @@ pub fn reveal_top_cards_two_piles_one_to_hand_other_to_graveyard<const N: usize,
     // (CR 614.6).
     let moved = g.move_together_revealed(&moves, MoveReason::Other);
     Ok(moved.into_iter().filter(|&c| g.obj(c).zone.is(ZoneKind::Graveyard)).count() as u32)
+}
+
+/// "Separate [these cards] into two piles. An opponent chooses one of those piles" (CR 700.3, 608.2c-d): the controller chooses
+/// which opponent as the effect resolves, without targeting (CR 115.10a), then separates the cards, and that opponent chooses a
+/// pile, either of which may be empty (CR 700.3d). The chosen pile comes back first and the other second; both are empty, nobody
+/// being asked, with no card to separate or no opponent left. `verb` says what the opponent will do. Steam Augury (one pile to the
+/// hand), Truth or Tale (one card of the pile) and Split the Spoils (cards exiled from the graveyard) print it.
+pub fn you_separate_an_opponent_chooses(g: &mut dyn Game, item: &StackItem, cards: Vec<ObjectId>, verb: &'static str) -> Result<(Vec<ObjectId>, Vec<ObjectId>), Suspend> {
+    let you = item.controller;
+    let opponents: Vec<PlayerId> = if cards.is_empty() { Vec::new() } else { g.state().opponents(you).collect() };
+    let Some(opponent) = player(g, you, item.object, opponents, verb, 0)? else { return Ok((Vec::new(), Vec::new())) };
+    let (first, second) = separate(g, Some(you), item.object, cards)?;
+    pile(g, opponent, item.object, first, second)
+}
+
+/// "An opponent separates [these cards] into two piles", the controller then choosing a pile: `you_separate_an_opponent_chooses` with
+/// the two parts exchanged. Fact or Fiction (one pile to the hand), Jace, Architect of Thought (the other to the bottom of the
+/// library), Boneyard Parley (creature cards exiled from graveyards) and Brilliant Ultimatum (cards exiled, played from) print it.
+pub fn an_opponent_separates_you_choose(g: &mut dyn Game, item: &StackItem, cards: Vec<ObjectId>) -> Result<(Vec<ObjectId>, Vec<ObjectId>), Suspend> {
+    let you = item.controller;
+    let opponents: Vec<PlayerId> = if cards.is_empty() { Vec::new() } else { g.state().opponents(you).collect() };
+    let Some(opponent) = player(g, you, item.object, opponents, "SeparatePiles", cards.len() as u32)? else { return Ok((Vec::new(), Vec::new())) };
+    let (first, second) = separate(g, Some(opponent), item.object, cards)?;
+    pile(g, you, item.object, first, second)
 }
 
 /// "Look at [these] and separate them into a face-down pile and a face-up pile" (CR 700.3a): `separator` looks at the cards
