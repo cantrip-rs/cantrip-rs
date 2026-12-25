@@ -1,0 +1,44 @@
+# Symbiotic Deployment: two untapped creatures are tapped as the cost (CR 602.2b) and Bot1 draws a card. They stay tapped, so with {1}
+# available again there are no two untapped creatures and the ability cannot be activated a second time.
+
+[Bot1 Deck]
+Gleemox x4
+Symbiotic Deployment
+Memnite x2
+Gleemox
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Symbiotic Deployment.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Symbiotic Deployment.Activate
+Bot1.Choose(Memnite; Memnite)
+? Bot1.Battlefield.Memnite#1.Tapped = true
+? Bot1.Battlefield.Memnite#2.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Gleemox
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Battlefield.Symbiotic Deployment.Activate(Cost: short)
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 10
