@@ -1692,7 +1692,8 @@ const BAND: Part = cantrip_api::select::part(&(crate::banding::selection as Sele
 /// block this very attacker (`EffectKind::CantBlockAttacker`), a resolved restriction on the pair
 /// (`EffectKind::BlockRestriction`), one that can block only creatures with flying, flying (CR 702.9b), shadow (CR 702.28b),
 /// horsemanship (CR 702.31b), fear (CR 702.36b), intimidate (CR 702.13b), skulk (CR 702.118b), landwalk (CR 702.14c),
-/// protection (CR 702.16f). Menace (CR 702.111b) is about the
+/// protection (CR 702.16f), or a resolved rule that only creatures of some colors may block a set the attacker is in
+/// (`LastingRuleKind::CantBeBlockedExceptByColors`). Menace (CR 702.111b) is about the
 /// whole declaration, not a pair.
 pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sources: &[ObjectId]) -> bool {
     let a = cx.chars(attacker);
@@ -1728,6 +1729,9 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
         {
             return false;
         }
+    }
+    if lasting_colors_barring(cx, attacker, b.colors) {
+        return false;
     }
     if a.has(Keyword::Flying) && !b.has(Keyword::Flying) && !b.has(Keyword::Reach) {
         return false;
@@ -1789,6 +1793,19 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
         }
     }
     !a.protected_from_by(&b, || cantrip_api::mana_value_of(&|c| cx.card(c), cx.s(), blocker, &b), cx.s().obj(blocker).controller)
+}
+
+/// Whether a resolved rule about a set that takes `attacker` in now lets only creatures of colors that a blocker of `colors` has
+/// none of block it (CR 509.1b, 611.2c; `LastingRuleKind::CantBeBlockedExceptByColors`).
+fn lasting_colors_barring(cx: &Cx, attacker: ObjectId, colors: ColorSet) -> bool {
+    cx.s().effects.iter().any(|effect| {
+        let EffectKind::LastingRule { card, index, about, .. } = effect.kind else { return false };
+        let Some(rule) = cx.card(card).lasting_rules.get(usize::from(index)) else { return false };
+        let LastingRuleKind::CantBeBlockedExceptByColors(printed) = rule.rule else { return false };
+        let reads = cast::as_cast::WithWords::effect(cx, effect);
+        let asker = crate::static_rules::lasting_asker(cx, effect, RuleList::LastingRules, card, usize::from(index));
+        !colors.intersects(reads.words(effect.source).colors(printed)) && (rule.applies)(&reads, &asker, about, attacker)
+    })
 }
 
 /// The most creatures that may block `attacker` (CR 509.1b): its own "can't be blocked by more than one creature"
