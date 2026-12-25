@@ -1,0 +1,70 @@
+# Emissary of Grudges: "Reveal the player you chose: Choose new targets for target spell or ability if it's controlled
+# by the chosen player and if it targets you ... Activate only once." Bot1 secretly chose Bot2 of two opponents. Bot2's
+# Lightning Bolt aimed at Bot1 is sent to Bot2; the second one can't be answered, for the ability has been activated.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Emissary of Grudges
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x15
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Emissary of Grudges.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+? Bot1.Mana =
+? Bot1.Battlefield.Emissary of Grudges.Keywords = Flying; Haste
+? Bot1.Battlefield.Emissary of Grudges.SecretPlayer = Bot2
+? Bot1.Battlefield.Emissary of Grudges.SecretPlayerChooser = Bot1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt#1.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Emissary of Grudges.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 20
+? Bot2.Life = 17
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Emissary of Grudges.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 17
+Bot2.Life = 17
+Bot3.Life = 20

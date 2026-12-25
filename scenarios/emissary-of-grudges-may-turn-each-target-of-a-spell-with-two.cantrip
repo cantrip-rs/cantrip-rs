@@ -1,0 +1,56 @@
+# Emissary of Grudges: it is enough that one target is you or a permanent you control (CR 608.2c), and any of the targets may be
+# changed, the other one too, or kept (CR 115.7d). Bot2, the chosen opponent, casts Twin Bolt, 1 damage each to Bot1 and Bot3;
+# Bot1 sends Bot1's at Bot2 and keeps Bot3's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Emissary of Grudges
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Twin Bolt
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Emissary of Grudges.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Twin Bolt.Cast
+Bot2.Divide(Bot1: 1; Bot3: 1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Emissary of Grudges.Activate(Stack.Twin Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19
