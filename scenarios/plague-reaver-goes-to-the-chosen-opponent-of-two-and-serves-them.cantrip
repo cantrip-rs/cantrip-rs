@@ -1,0 +1,47 @@
+# In a three-player game Bot1 casts Plague Reaver on turn 1 and at once pays its cost, two of the three Swamps in hand and the Reaver
+# itself, choosing Bot3 (CR 603.7). Bot2's upkeep on turn 2 passes without it; at the beginning of Bot3's upkeep on turn 3 it returns
+# untapped under Bot3's control. Its other ability then reads "you" as Bot3 (CR 109.5): at Bot3's end step Bot3 sacrifices the
+# artifact creature Ornithopter, keeps Mox Pearl, which is no creature, and Bot1 keeps Memnite.
+
+[Bot1 Deck]
+Plague Reaver
+Black Lotus
+Mox Jet
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plague Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 3
+! Bot1.Battlefield.Plague Reaver.Activate(Bot1)
+Bot1.Battlefield.Plague Reaver.Activate(Bot3)
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 1
+? Bot2.Battlefield.Count = 0
+[T3 Bot3.Main1]
+? Bot3.Battlefield = Plague Reaver
+? Bot3.Battlefield.Plague Reaver.Tapped = false
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Mox Pearl.Cast
+[T4 Bot1.Main1]
+
+[Expect]
+Bot3.Battlefield = Plague Reaver; Mox Pearl
+Bot3.Graveyard = Ornithopter
+Bot1.Battlefield = Swamp; Mox Jet; Memnite

@@ -1,0 +1,31 @@
+# Plague Reaver's second ability (CR 603.7, 603.7c, 400.7): on turn 3 Bot1 discards two Swamps and sacrifices the Reaver,
+# choosing Bot2. The Reaver is in Bot1's graveyard, not on the battlefield, and at the beginning of Bot2's next upkeep (turn 4)
+# it returns to the battlefield under Bot2's control.
+
+[Bot1 Deck]
+Plague Reaver
+Memnite
+Black Lotus
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plague Reaver.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plague Reaver.Activate(Bot2)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Battlefield = Plague Reaver
+Bot1.Battlefield = Swamp
