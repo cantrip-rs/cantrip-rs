@@ -2294,8 +2294,10 @@ pub enum EffectKind {
     /// controller, not the defending player, makes each declaration of blockers while the effect lasts - which creatures
     /// block and which attackers each blocks, under the same restrictions and requirements (CR 509.1a-c). Melee's "this
     /// combat" (`Duration::EndOfCombat`); Master Warcraft's and Berserker's Frenzy's "this turn", and Odric, Master
-    /// Tactician's, print it too. About the player, so it outlives its `affected` object, which is only the source.
-    ChoosesBlocks,
+    /// Tactician's, print it too. `opponents_only` for "creatures your opponents control block this turn if able, and you choose how
+    /// those creatures block" (Brutal Hordechief): only the declarations of defending players who are the controller's opponents,
+    /// as they are then. About the player, so it outlives its `affected` object, which is only the source.
+    ChoosesBlocks { opponents_only: bool },
     /// A regeneration shield (CR 701.19a, 614.8): the next time the permanent would be destroyed this turn, it is
     /// tapped, its damage removed and it is removed from combat instead. One effect for each shield.
     RegenerationShield,
@@ -2556,7 +2558,7 @@ impl EffectKind {
                 | EffectKind::LastingWay { .. }
                 | EffectKind::LastingRule { .. }
                 | EffectKind::BlockersInstead { .. }
-                | EffectKind::ChoosesBlocks
+                | EffectKind::ChoosesBlocks { .. }
         ) || matches!(self, EffectKind::Prevention { to, .. } if to.object().is_none())
             || matches!(self, EffectKind::Replacement { to, into, .. } if to != Target::None || into != Target::None)
     }

@@ -16,11 +16,12 @@ fn defending_player_of_attacker_loses_1_you_gain_1(g: &mut dyn Game, item: &Stac
 
 /// "Creatures your opponents control block this turn if able, and you choose how those creatures block" (CR 509.1, 509.1c): the
 /// requirement is a rule of the game about an open set, so a creature that arrives later this turn is under it too (CR 611.2c),
-/// and you make the declaration of blockers in the defending player's place until the turn ends (`EffectKind::ChoosesBlocks`).
+/// and you make the declaration of blockers in the place of each defending player who is your opponent until the turn ends
+/// (`EffectKind::ChoosesBlocks`).
 fn opponents_creatures_block_this_turn_and_you_choose(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     instruction(g, |g| {
         g.add_lasting_rule(item, 0, Target::None, Duration::EndOfTurn);
-        g.add_player_effect(item.controller, item.object, EffectKind::ChoosesBlocks, Duration::EndOfTurn);
+        g.add_player_effect(item.controller, item.object, EffectKind::ChoosesBlocks { opponents_only: true }, Duration::EndOfTurn);
     });
     Ok(())
 }

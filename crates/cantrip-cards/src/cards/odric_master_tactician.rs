@@ -15,7 +15,7 @@ fn odric_and_three_others_attack(q: &dyn Query, odric: ObjectId, event: &Event) 
 /// declaration of blockers in the defending player's place, under the same restrictions and requirements, until the combat phase
 /// ends (`Duration::EndOfCombat`). The same effect Melee makes (Odric, Master Tactician's rulings).
 fn choose_which_creatures_block(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_player_effect(item.controller, item.object, EffectKind::ChoosesBlocks, Duration::EndOfCombat);
+    g.add_player_effect(item.controller, item.object, EffectKind::ChoosesBlocks { opponents_only: false }, Duration::EndOfCombat);
     Ok(())
 }
 

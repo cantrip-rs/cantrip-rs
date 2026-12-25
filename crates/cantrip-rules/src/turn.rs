@@ -2170,7 +2170,7 @@ fn ask_blocks(cx: &mut Cx, defender: PlayerId, taken_back: bool) -> R<Asked> {
     requirements.taken_back = taken_back;
     // The defending player declares, or the player an effect has choose the blocks ("you choose which creatures block this
     // combat and how those creatures block", Melee).
-    let declarer = blocks_chosen_by(cx).unwrap_or(defender);
+    let declarer = blocks_chosen_by(cx, defender).unwrap_or(defender);
     if !requirements.costs.is_empty() {
         return declare_paid_blocks(cx, declarer, defender, eligible, attackers, allowed, requirements);
     }
@@ -2286,13 +2286,20 @@ fn declare_paid_blocks(
 }
 
 /// The player an effect has choose which creatures block and how those creatures block, in place of the defending player
-/// (CR 509.1, 101.1; `EffectKind::ChoosesBlocks`): the controller of such an effect who is still in the game. Of several,
-/// the one created last decides, as the last created control of a player does (CR 724.1a).
-fn blocks_chosen_by(cx: &Cx) -> Option<PlayerId> {
+/// `defender` (CR 509.1, 101.1; `EffectKind::ChoosesBlocks`): the controller of such an effect who is still in the game. An
+/// effect about the creatures its controller's opponents control says nothing of their own. Of several that are about this
+/// player's creatures, the one created last decides (Brutal Hordechief's ruling), as the last created control of a player does
+/// (CR 724.1a).
+fn blocks_chosen_by(cx: &Cx, defender: PlayerId) -> Option<PlayerId> {
     cx.s()
         .effects
         .iter()
-        .filter(|e| e.kind == EffectKind::ChoosesBlocks && cx.s().in_game(e.controller))
+        .filter(|e| match e.kind {
+            EffectKind::ChoosesBlocks { opponents_only } => {
+                cx.s().in_game(e.controller) && (!opponents_only || cx.s().opponents(e.controller).any(|p| p == defender))
+            }
+            _ => false,
+        })
         .max_by_key(|e| e.timestamp)
         .map(|e| e.controller)
 }

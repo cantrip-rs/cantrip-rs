@@ -4583,7 +4583,9 @@ Another player making the declaration (CR 509.1, 101.1: Melee's "you choose whic
 creatures block"; Master Warcraft, Berserker's Frenzy and Odric, Master Tactician print it) is `EffectKind::ChoosesBlocks`, a
 player effect about no object: while it lasts, `turn::declare_blocks_of` asks the ordinary `DeclareBlockers` question - the
 same eligible creatures, allowed blocks, restrictions and requirements - of the effect's controller instead of each defending
-player (`turn::blocks_chosen_by`; of several, the one created last, as with control of a player, CR 724.1a). Nothing else
+player (`turn::blocks_chosen_by`; of several, the one created last, as with control of a player, CR 724.1a). Brutal Hordechief's
+"creatures your opponents control ... you choose how those creatures block" is the same effect with `opponents_only`: it is asked
+only for defending players who are its controller's opponents, so a defending player's own says nothing of their blocks. Nothing else
 changes: the blocks are the defending player's creatures', made and announced as after any declaration. A block that costs
 something (CR 509.1d-f) is paid for by the defending player, whose creature it is, and if they don't pay, the chooser
 declares again (`turn::declare_paid_blocks` takes the declarer and the payer apart; Odric, Master Tactician's ruling).

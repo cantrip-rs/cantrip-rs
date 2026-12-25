@@ -987,14 +987,16 @@ impl<'a> Projector<'a> {
                 summary.pending_effects.push(if p == self.viewer { format!("{name}: {text}") } else { format!("Their {name}'s effect: {text}") });
             }
             // "You choose which creatures block this combat and how those creatures block" (CR 509.1: Melee): about no object,
-            // said beside the life total of the player who chooses, named for the card that made it.
-            if e.kind == EffectKind::ChoosesBlocks {
+            // said beside the life total of the player who chooses, named for the card that made it; or "how those creatures
+            // block" of the creatures the player's opponents control (Brutal Hordechief).
+            if let EffectKind::ChoosesBlocks { opponents_only } = e.kind {
                 let name = self.game.name(e.source);
                 let until = self.until_text(e.duration);
-                summary.pending_effects.push(if p == self.viewer {
-                    format!("{name}: You choose which creatures block{until} and how those creatures block.")
-                } else {
-                    format!("Their {name}'s effect: They choose which creatures block{until} and how those creatures block.")
+                summary.pending_effects.push(match (p == self.viewer, opponents_only) {
+                    (true, false) => format!("{name}: You choose which creatures block{until} and how those creatures block."),
+                    (true, true) => format!("{name}: You choose how creatures your opponents control block{until}."),
+                    (false, false) => format!("Their {name}'s effect: They choose which creatures block{until} and how those creatures block."),
+                    (false, true) => format!("Their {name}'s effect: They choose how creatures their opponents control block{until}."),
                 });
             }
         }

@@ -14,7 +14,7 @@ fn during_combat_on_your_turn_before_blockers(q: &dyn Query, asker: &Asker) -> b
 /// ends (`Duration::EndOfCombat`). "Whenever a creature attacks and isn't blocked this combat, ..." is a delayed triggered
 /// ability made as it resolves (CR 603.7), lasting as long.
 fn melee(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_player_effect(item.controller, item.object, EffectKind::ChoosesBlocks, Duration::EndOfCombat);
+    g.add_player_effect(item.controller, item.object, EffectKind::ChoosesBlocks { opponents_only: false }, Duration::EndOfCombat);
     g.end_sentence();
     g.delayed_trigger(DelayedWhen::ThisCombat, item.object, item.controller, AbilityRef::delayed(item.ability.card, 0), Target::None);
     Ok(())
