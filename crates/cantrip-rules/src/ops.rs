@@ -1594,10 +1594,13 @@ pub fn lock_door(cx: &mut Cx, id: ObjectId, door: u8) {
 
 /// A card name, an object or a player chosen for a permanent as an ability of it resolves, or as it transforms (CR 607.2d,
 /// 701.27i): kept by the permanent as the object it is now, so a new object it becomes has none (CR 400.7), and a later
-/// choice of the same kind by the same ability replaces an earlier one. Nothing if it is no longer on the battlefield.
+/// choice of the same kind by the same ability replaces an earlier one. A resolving spell keeps one too, for the lasting rule it
+/// makes (CR 611.2c): that rule asks as the spell it came from, which keeps it once the card has left the stack. Nothing if the
+/// permanent is no longer on the battlefield, or the spell on the stack.
 pub fn remember_chosen(cx: &mut Cx, by: Linked, value: Kept) {
     let id = by.object;
-    if !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) {
+    let zone = cx.s().obj(id).zone;
+    if !live(cx.s(), id) || !(zone.is(ZoneKind::Battlefield) || zone.is(ZoneKind::Stack)) {
         return;
     }
     // Kept with the ability that chose it (CR 607.2d): only abilities linked to that one refer to it.

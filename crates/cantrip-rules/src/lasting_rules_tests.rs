@@ -69,7 +69,12 @@ static BLACK_RED: CardDef = colored("Lasting Rule Test Black Red", ColorSet(Colo
 fn black_of_yours(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
     q.chars(id).colors.has(q.words(asker.source).color(Color::Black)) && q.controller(id) == asker.controller
 }
+/// "Other creatures", than the one the spell chose.
+fn all_but_the_chosen(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Creature) && q.state().chosen_object(q.linked_to(asker)) != Some(id)
+}
 const ONLY_BLACK_MAY_BLOCK: u8 = 0;
+const CANT_BLOCK_BUT_THE_CHOSEN: u8 = 1;
 
 static KEPT_RULES: CardDef = CardDef {
     name: "Lasting Rule Test Kept Rules",
@@ -80,6 +85,7 @@ static KEPT_RULES: CardDef = CardDef {
             rule: LastingRuleKind::CantBeBlockedExceptByColors(ColorSet::of(Color::Black)),
             applies: black_of_yours,
         },
+        LastingRule { text: "Other creatures can't block this turn.", rule: LastingRuleKind::CantBlock, applies: all_but_the_chosen },
     ],
     ..CardDef::BLANK
 };
@@ -262,6 +268,30 @@ fn a_rule_that_only_a_color_may_block_keeps_the_words_it_was_made_with() {
     let mut allowed = allowed.to_vec();
     allowed.sort_unstable();
     assert_eq!(allowed, vec![(by_black, black), (by_red, black), (by_red, red)]);
+}
+
+/// What a resolving spell chooses (Goblin War Cry's creature) it keeps for the rule it makes, after its card has left the stack
+/// (CR 611.2a, 611.2c); a card in a graveyard keeps nothing.
+#[test]
+fn a_spell_keeps_what_it_chose_for_the_rule_it_makes() {
+    for zone in [Zone::STACK, Zone::graveyard(P0)] {
+        let mut g = game();
+        let attacker = permanent(&mut g, &BEAR, P0);
+        let (chosen, other) = (permanent(&mut g, &BEAR, P1), permanent(&mut g, &BEAR, P1));
+        let (spell, kind) = (spell_in(&mut g, zone), kept_rule(&mut g, CANT_BLOCK_BUT_THE_CHOSEN));
+        {
+            let mut cx = Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+            let by = Query::text_linked(&cx, spell);
+            cantrip_api::Game::remember_chosen_object(&mut cx, by, chosen);
+            cantrip_api::Game::add_player_effect(&mut cx, P0, spell, kind, Duration::EndOfTurn);
+            if zone == Zone::STACK {
+                cantrip_api::Game::move_to(&mut cx, spell, Zone::graveyard(P0));
+            }
+        }
+        let (_, blocks) = combat(&mut g, |_| vec![(attacker, Target::Player(P1))]);
+        let eligible = blocks.map(|b| if let RequestKind::DeclareBlockers { eligible, .. } = b.kind { eligible } else { unreachable!() });
+        assert_eq!(eligible, (zone == Zone::STACK).then(|| vec![chosen]), "{other:?} can't block");
+    }
 }
 
 /// Goblin Diplomats: each creature that arrives later, and one that has lost its abilities, must attack - one requirement
