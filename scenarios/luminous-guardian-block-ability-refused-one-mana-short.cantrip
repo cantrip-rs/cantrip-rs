@@ -1,0 +1,52 @@
+# Luminous Guardian: "{2}: This creature can block an additional creature this turn." On Bot1's turn 3 Mox Pearl, Mox Jet and Island are
+# tapped in upkeep (their mana is gone at the end of the step), so Mox Ruby's {R} is the only mana. The {2} ability is refused (one
+# mana short), and {R} stays in the pool. The refused ability also does not give a second block on Bot2's turn 4 (no creature attacks).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Island
+Luminous Guardian
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Luminous Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Luminous Guardian.Activate(Ability: can block an additional creature; Mana: short)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Luminous Guardian.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Luminous Guardian.Toughness = 4
+Bot1.Mana =
