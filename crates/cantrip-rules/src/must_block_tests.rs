@@ -67,7 +67,7 @@ fn one_more_you_control(q: &dyn Query, source: ObjectId, blocker: ObjectId) -> u
 static SHARED_BLOCKS: CardDef = CardDef { name: "Block Test Shared", types: TypeSet::of(&[CardType::Enchantment]), additional_blocks: &[one_more_you_control], ..CardDef::BLANK };
 static GRANT_BLOCKS: CardDef = CardDef { name: "Block Test Grant", delayed: &[block_allowance(1, "This creature can block an additional creature each combat.")], ..CardDef::BLANK };
 fn affected_creatures(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool { q.chars(id).is(CardType::Creature) }
-static RULE_BLOCKS: CardDef = CardDef { name: "Block Test Rule", lasting_rules: &[LastingRule { text: "Creatures can block an additional creature this turn.", rule: LastingRuleKind::AdditionalBlocks(1), applies: affected_creatures }], ..CardDef::BLANK };
+static RULE_BLOCKS: CardDef = CardDef { name: "Block Test Rule", lasting_rules: &[LastingRule { text: "Creatures can block an additional creature this turn.", rule: LastingRuleKind::AdditionalBlocks(1), applies: affected_creatures }, LastingRule { text: "Creatures block this turn if able.", rule: LastingRuleKind::MustBlock, applies: affected_creatures }], ..CardDef::BLANK };
 
 static MENACE: CardDef = creature("Must Block Test Menace", Keywords::of(&[Keyword::Menace]));
 static FLYER: CardDef = creature("Must Block Test Flyer", Keywords::of(&[Keyword::Flying]));
@@ -488,6 +488,28 @@ fn a_resolved_rule_that_creatures_block_the_one_named_takes_in_a_creature_that_a
     put_block_effect(&mut g, ids[0], ids[0], EffectKind::LastingRule { card, index: 0, about: Target::Object(ids[0]), value: 0 });
     let ask = declare(&mut g, &[], &[ids[0], ids[1]]);
     assert!(rules(&ask).required.is_empty() && legal(&g, &ask, &[]));
+}
+
+/// A resolved "creatures block this turn if able" (CR 509.1c, 611.2c, `LastingRuleKind::MustBlock`): one requirement for each such
+/// effect and each creature that may block, one that arrived after the effect began included, obeyed by blocking any attacker, and none
+/// of a tapped creature.
+#[test]
+fn a_resolved_rule_that_creatures_block_takes_in_a_creature_that_arrives_later() {
+    for effects in [1usize, 2] {
+        let (mut g, ids) = game(&[(&BEAR, P0), (&BEAR, P0), (&BEAR, P1), (&BEAR, P1)]);
+        let (a, b, x, tapped) = (ids[0], ids[1], ids[2], ids[3]);
+        g.state.update_obj(tapped, |o| o.tapped = true);
+        let card = g.cards.id_of(&RULE_BLOCKS);
+        for _ in 0..effects { put_block_effect(&mut g, a, a, EffectKind::LastingRule { card, index: 1, about: Target::None, value: 0 }); }
+        let bear = g.cards.id_of(&BEAR);
+        let late = g.state.push_obj(Obj::new(bear, P1, Zone::BATTLEFIELD));
+        g.state.zone_push(Zone::BATTLEFIELD, late);
+        let ask = declare(&mut g, &[], &[a, b]);
+        assert_eq!(rules(&ask).required.len(), 2 * effects);
+        assert!(!legal(&g, &ask, &[]));
+        assert!(!legal(&g, &ask, &[(x, a)]) && !legal(&g, &ask, &[(late, a)]));
+        assert!(legal(&g, &ask, &[(x, a), (late, a)]) && legal(&g, &ask, &[(x, b), (late, a)]));
+    }
 }
 
 fn put_block_effect(g: &mut Game, source: ObjectId, affected: ObjectId, kind: EffectKind) {
