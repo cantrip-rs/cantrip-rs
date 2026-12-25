@@ -423,7 +423,8 @@ pub fn before_blockers_are_declared(q: &dyn Query, _: &Asker) -> bool {
     q.state().turn.step() < Step::DeclareBlockers && in_first_combat_phase_or_before(q)
 }
 
-/// "Activate only during combat" (CR 602.5b, 506.1): the activation condition form of `during_combat`. Jade Statue prints it.
+/// "Activate only during combat" (CR 602.5b, 506.1): `during_combat` as the condition of an activated ability,
+/// or of a spell, "Cast this spell only during combat" (CR 601.3). Jade Statue and Mandate of Peace print one.
 pub fn activate_only_during_combat(q: &dyn Query, _: &Asker) -> bool {
     during_combat(q)
 }
@@ -566,8 +567,8 @@ pub const MUST_BE_BLOCKED_THIS_TURN: LastingRule = LastingRule {
 };
 
 /// "Target creature must be blocked this turn if able" (CR 509.1c, 611.2c): `MUST_BE_BLOCKED_THIS_TURN`, the card's first
-/// `lasting_rules` entry, about the first target. Nothing if it is no longer legal (CR 608.2b). Satyr Piper and Goldenhide Ox
-/// print it.
+/// `lasting_rules` entry, about the first target. Nothing if it is no longer legal (CR 608.2b). Satyr Piper, Goldenhide Ox,
+/// Enlarge and King Harald's Revenge print it.
 pub fn target_creature_must_be_blocked_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(creature) = crate::targets::object(g, item, 0) {
         g.add_lasting_rule(item, 0, Target::Object(creature), Duration::EndOfTurn);
