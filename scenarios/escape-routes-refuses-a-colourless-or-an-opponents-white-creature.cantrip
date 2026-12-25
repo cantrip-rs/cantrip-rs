@@ -1,0 +1,51 @@
+# Escape Routes: "target white or black creature you control". Bot1's own Ornithopter is colorless and Bot2's Benalish Trapper
+# is white but not Bot1's: with {2}{U} in the pool both are refused as targets, and Bot1's own white Savannah Lions is accepted.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire x3
+Escape Routes
+Ornithopter
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Benalish Trapper
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Escape Routes.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Benalish Trapper.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+! Bot1.Battlefield.Escape Routes.Activate(Bot1.Battlefield.Ornithopter)
+! Bot1.Battlefield.Escape Routes.Activate(Bot2.Battlefield.Benalish Trapper)
+Bot1.Battlefield.Escape Routes.Activate(Bot1.Battlefield.Savannah Lions)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Sapphire; Mox Sapphire; Ornithopter; Escape Routes
+Bot2.Battlefield = Mox Pearl; Island; Benalish Trapper
+Bot1.Hand = Island; Savannah Lions

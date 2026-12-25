@@ -1,0 +1,47 @@
+# Escape Routes: "{2}{U}: Return target white or black creature you control to its owner's hand." On turn 1 Bot1 casts Mox Pearl,
+# four Moxen, Benalish Trapper (white) and Escape Routes. On turn 3 three Moxen pay {2}{U} and Bot1 returns its own Benalish
+# Trapper to hand; Escape Routes stays on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire x4
+Escape Routes
+Benalish Trapper
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Hand.Benalish Trapper.Cast
+Bot1.Hand.Escape Routes.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Escape Routes.Activate(Bot1.Battlefield.Benalish Trapper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Sapphire; Mox Sapphire; Mox Sapphire; Escape Routes
+LeftBattlefield = Benalish Trapper

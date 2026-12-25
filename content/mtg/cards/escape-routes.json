@@ -1,0 +1,6 @@
+{
+  "name": "Escape Routes",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "{2}{U}: Return target white or black creature you control to its owner's hand."
+}
