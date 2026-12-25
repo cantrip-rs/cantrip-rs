@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers;
+use cantrip_mechanics::{effects, triggers};
 use cantrip_oracle as oracle;
 
 /// "It deals that much damage to each creature that player controls" (CR 120.2b): the player the Dragon dealt combat damage to
@@ -9,14 +9,7 @@ use cantrip_oracle as oracle;
 /// battlefield, it deals the damage as it last existed (CR 608.2h, 113.7a).
 fn that_much_damage_to_each_creature_that_player_controls(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Player(player) = item.subject else { return Ok(()) };
-    let amount = item.matched_damage_amount();
-    let hits: Vec<(ObjectId, Target, u32)> = g
-        .permanents_of(player)
-        .into_iter()
-        .filter(|&id| g.chars(id).is(CardType::Creature))
-        .map(|id| (item.object, Target::Object(id), amount))
-        .collect();
-    g.damage_together(&hits);
+    effects::damage_each_creature_that_player_controls(g, item, player, item.matched_damage_amount());
     Ok(())
 }
 

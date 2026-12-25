@@ -7,8 +7,7 @@ use cantrip_oracle as oracle;
 /// battlefield by then, they are those that were blocking it when it left (CR 608.2h). The damage is dealt together.
 fn clash_and_damage_blockers(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if clash::with_an_opponent(g, item)?.won {
-        let hits: Vec<_> = g.creatures_blocking(item.object).into_iter().map(|b| (item.object, Target::Object(b), 4)).collect();
-        g.damage_together(&hits);
+        rampage::damage_each_creature_blocking(g, item.object, 4);
     }
     Ok(())
 }

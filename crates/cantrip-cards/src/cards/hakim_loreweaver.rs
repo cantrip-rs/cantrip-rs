@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{targets, your_upkeep};
+use cantrip_mechanics::{attach, targets, your_upkeep};
 use cantrip_oracle as oracle;
 
 fn aura_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -22,15 +22,7 @@ fn return_aura_attached_to_this(g: &mut dyn Game, item: &StackItem) -> Result<()
 
 /// "Destroy all Auras attached to Hakim" (CR 701.8a): whoever controls them, all at once.
 fn destroy_all_auras_attached_to_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let aura = g.words(item.object).subtype(Subtype::Aura);
-    let auras: Vec<ObjectId> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| g.obj(id).attached_to == Some(item.object) && g.chars(id).has_subtype(aura))
-        .collect();
-    g.destroy_all(&auras);
+    attach::destroy_all_auras_attached_to(g, item, &[item.object]);
     Ok(())
 }
 
