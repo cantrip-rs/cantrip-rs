@@ -1,0 +1,58 @@
+# Renewing Touch {G} (CR 115.1): "Shuffle any number of target creature cards from your graveyard into your library." Bot1's own Ornithopter
+# (Bot1's graveyard) is the one legal creature card, so Renewing Touch asks. Bot1's Dismember then kills Bot2's Ornithopter (Bot2's graveyard), which
+# Renewing Touch refuses: it is a creature card, but not in Bot1's graveyard. Bot1 takes no target, so only Bot1's library is shuffled: it stays at 18
+# and Bot2's Ornithopter stays in Bot2's graveyard. Mana: Mox Emerald (Dismember 1), Lotus GGG (Dismember 2, Renewing Touch G). Life 20 -> 12.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Ornithopter
+Dismember
+Dismember
+Renewing Touch
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dismember.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dismember.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Renewing Touch.Cast
+! Bot1.Target(Bot2.Graveyard.Ornithopter)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Shuffles = 1
+? Bot1.Library.Count = 18
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot1.Shuffles = 1
+Bot1.Library.Count = 18
+Bot1.Life = 12
