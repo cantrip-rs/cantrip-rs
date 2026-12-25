@@ -1,0 +1,35 @@
+# Trade Routes: "{1}, Discard a land card: Draw a card." On turn 3 Bot1 pays {1} with Mox Sapphire. The Ornithopter in its hand
+# is no land card and can't be discarded for the cost; it discards an Island, which is in the graveyard before the ability
+# resolves, and draws.
+
+[Bot1 Deck]
+Mox Sapphire
+Trade Routes
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Trade Routes.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Trade Routes.Activate(Ability: Discard a land card)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Island)
+? Bot1.Mana =
+? Bot1.Graveyard = Island
+? Bot1.Hand.Count = 4
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Island
+Bot1.Hand = Ornithopter; Island; Island; Island; Island
+Bot1.Battlefield = Island; Mox Sapphire; Trade Routes

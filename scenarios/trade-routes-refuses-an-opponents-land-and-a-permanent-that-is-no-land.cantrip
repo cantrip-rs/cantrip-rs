@@ -1,0 +1,31 @@
+# Trade Routes: "target land you control". With {1} in the pool on turn 3, Bot2's Island (a land, not Bot1's) and Bot1's Mox
+# Sapphire (Bot1's, no land) are refused as targets, and Bot1's own Island is accepted.
+
+[Bot1 Deck]
+Mox Sapphire
+Trade Routes
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Trade Routes.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Trade Routes.Activate(Bot2.Battlefield.Island; Ability: Return)
+! Bot1.Battlefield.Trade Routes.Activate(Bot1.Battlefield.Mox Sapphire; Ability: Return)
+Bot1.Battlefield.Trade Routes.Activate(Bot1.Battlefield.Island; Ability: Return)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Trade Routes
+Bot2.Battlefield = Island
+Bot1.Hand.Count = 6
