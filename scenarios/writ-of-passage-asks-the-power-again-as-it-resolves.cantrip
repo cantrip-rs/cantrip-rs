@@ -1,0 +1,46 @@
+# The "if its power is 2 or less" is asked again as the trigger resolves (CR 603.4): Bot1 answers its own trigger with
+# Giant Growth, the Lions are 5/4, and Bot2's Memnite may block them.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Writ of Passage
+Mox Emerald
+Giant Growth
+Plains
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Writ of Passage.Cast(Savannah Lions)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 5
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Savannah Lions.CantBeBlocked = (absent)
+Bot2.Block(Memnite > Savannah Lions)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
