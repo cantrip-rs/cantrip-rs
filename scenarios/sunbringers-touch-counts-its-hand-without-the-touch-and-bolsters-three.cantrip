@@ -1,0 +1,37 @@
+# Sunbringer's Touch, {2}{G}{G} sorcery: bolster X, X the number of cards in your hand. Bot1's opening hand is Memnite, Mox Emerald,
+# Black Lotus, Sunbringer's Touch and three Islands; the three artifacts are cast, so the Touch sees three cards in hand (the Touch
+# itself is not counted). Memnite is Bot1's only creature and gets three counters (4/4) and trample.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Memnite
+Sunbringer's Touch
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sunbringer's Touch.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Keywords = Trample
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Bot1.Graveyard = Sunbringer's Touch; Black Lotus
