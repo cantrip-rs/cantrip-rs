@@ -1,17 +1,15 @@
 use cantrip_api::*;
-use cantrip_mechanics::{combat::during_combat, effects, triggers};
+use cantrip_mechanics::{
+    combat::{during_combat, no_activating_during_combat},
+    effects, triggers,
+};
 use cantrip_oracle as oracle;
 
 /// "During combat, players can't cast spells" (CR 101.2, 601.3): every player, from every zone, a cast an effect offers
-/// during resolution included.
+/// during resolution included. The activation half ("... or activate abilities that aren't mana abilities") is the shared
+/// `combat::no_activating_during_combat`, also used by Hand to Hand.
 fn no_casting_during_combat(q: &dyn Query, _: &Asker, _: PlayerId, _: Zone) -> bool {
     !during_combat(q)
-}
-
-/// "... or activate abilities that aren't mana abilities" (CR 101.2, 602.5): any permanent's activated ability but a mana
-/// ability (CR 605.1a), which stays allowed.
-fn no_activating_during_combat(q: &dyn Query, _: &Asker, _: PlayerId, _: ObjectId, def: &ActivatedDef) -> bool {
-    !during_combat(q) || def.is_mana_ability()
 }
 
 /// "It gains double strike until end of turn" (CR 702.4a, 611.2a): the attacking creature the trigger is about.
