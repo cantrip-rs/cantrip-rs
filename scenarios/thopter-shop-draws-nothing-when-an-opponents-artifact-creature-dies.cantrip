@@ -1,0 +1,63 @@
+# Thopter Shop: "artifact creatures you control" - an opponent's artifact creature dying draws nothing. Bot2 casts Ornithopter on
+# turn 2. Bot1 has the same start as the first scenario, and on turn 5 it Bolts Bot2's Ornithopter. Bot1 does not control it, so
+# Thopter Shop does not trigger. Hand: 7, minus 3 on turn 1, plus 1 on turn 3, minus 2, plus 1 on turn 5, minus 2 (Island, Bolt) = 2.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Mountain
+Thopter Shop
+Ornithopter
+Lightning Bolt
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thopter Shop.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Ornithopter.Power = 0
