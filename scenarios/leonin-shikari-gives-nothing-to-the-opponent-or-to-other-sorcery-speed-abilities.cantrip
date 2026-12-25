@@ -1,0 +1,57 @@
+# Leonin Shikari: "you" is its controller, and only equip abilities are activated at instant speed. Turn 2 Bot2 casts Memnite and
+# Bonesplitter. On turn 3, Bot1's turn, Bot2 has a mana but can't equip, and at Bot2's upkeep Bot1 can't activate the Mutagen
+# token's "Activate only as a sorcery" ability with one floating (CR 602.5d).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Leonin Shikari
+Mox Sapphire
+Crustacean Commando
+Island x15
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Memnite
+Bonesplitter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Leonin Shikari.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crustacean Commando.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Mutagen Token.Activate(Leonin Shikari)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Memnite)
+
+[Expect]
+Turn = 3

@@ -1,0 +1,8 @@
+{
+  "name": "Leonin Shikari",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Cat Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "You may activate equip abilities any time you could cast an instant."
+}

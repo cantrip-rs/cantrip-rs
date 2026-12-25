@@ -1,0 +1,54 @@
+# Leonin Shikari: "You may activate equip abilities any time you could cast an instant" (CR 702.6a, 602.5d). Turn 1 Bot1
+# casts the Shikari and Bonesplitter (equip {1}). In Bot2's upkeep Bot1 equips Memnite, and in answer to Bot2's
+# Lightning Bolt at the Shikari activates equip again, with the Bolt on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Memnite
+Leonin Shikari
+Bonesplitter
+Island x15
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Leonin Shikari.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Leonin Shikari)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Leonin Shikari)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leonin Shikari.Power = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Leonin Shikari = (absent)
+Bot1.Battlefield.Bonesplitter.AttachedTo = (absent)
