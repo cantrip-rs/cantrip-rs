@@ -1,0 +1,8 @@
+{
+  "name": "Dralnu, Lich Lord",
+  "manaCost": "{3}{U}{B}",
+  "type": "Legendary Creature — Zombie Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "If damage would be dealt to Dralnu, sacrifice that many permanents instead.\n{T}: Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)"
+}

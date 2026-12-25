@@ -1,0 +1,37 @@
+# Dralnu, Lich Lord: where the damage is more than Bot1's permanents, all of them are sacrificed, Dralnu too (its ruling). Flame Slash
+# (4 damage) finds Dralnu, Mox Sapphire and Mox Ruby: all three go, with nothing to choose. Bot2's own permanents stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Dralnu, Lich Lord
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Flame Slash
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dralnu, Lich Lord.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Dralnu, Lich Lord)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard = Dralnu, Lich Lord; Mox Ruby; Mox Sapphire; Black Lotus
+Bot2.Battlefield = Memnite; Mox Ruby
