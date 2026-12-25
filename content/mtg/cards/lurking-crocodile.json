@@ -1,0 +1,11 @@
+{
+  "name": "Lurking Crocodile",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Crocodile",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)\nIslandwalk (This creature can't be blocked as long as defending player controls an Island.)",
+  "keywords": [
+    "Islandwalk"
+  ]
+}

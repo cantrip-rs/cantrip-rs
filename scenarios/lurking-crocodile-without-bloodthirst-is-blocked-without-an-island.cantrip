@@ -1,0 +1,36 @@
+# No damage to an opponent: Lurking Crocodile is a 2/2. Bot2 has no Island (only Plains), so islandwalk does not apply and
+# Ornithopter may block it; the 0/2 dies to 2 damage.
+[Bot1 Deck]
+Gleemox x3
+Lurking Crocodile
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Plains x14
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Lurking Crocodile.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lurking Crocodile.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lurking Crocodile > Bot2)
+Bot2.Block(Ornithopter > Lurking Crocodile)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Life = 20
+Bot1.Battlefield.Lurking Crocodile.Counters.PlusOnePlusOne = (absent)
