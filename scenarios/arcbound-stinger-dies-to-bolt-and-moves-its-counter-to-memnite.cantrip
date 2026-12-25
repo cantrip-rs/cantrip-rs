@@ -1,0 +1,56 @@
+# Arcbound Stinger dies to Lightning Bolt: its one counter goes to Memnite.
+[Bot1 Deck]
+Ancient Tomb
+Sol Ring
+Mox Jet
+Mox Ruby
+Mox Pearl
+Arcbound Stinger
+Memnite
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mountain
+Lightning Bolt
+Balduvian Bears
+Alpha Myr
+Forest x8
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcbound Stinger.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Alpha Myr.Cast
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Arcbound Stinger)
+Bot1.Target(Memnite)
+Bot2.Pass
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Arcbound Stinger
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2

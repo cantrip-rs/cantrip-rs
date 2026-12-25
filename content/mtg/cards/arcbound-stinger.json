@@ -1,0 +1,11 @@
+{
+  "name": "Arcbound Stinger",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Insect",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Flying\nModular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+  "keywords": [
+    "Flying"
+  ]
+}
