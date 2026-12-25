@@ -1,0 +1,58 @@
+# Volo, Guide to Monsters: Memnite, a Construct, shares no creature type with Volo, so it is copied and the copy becomes a token
+# (CR 707.10f). A second Memnite shares its type with those; Champion of the Parish is a Human as Volo is; Mox Pearl is no
+# creature spell. None of them is copied.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Volo, Guide to Monsters
+Memnite
+Memnite
+Mox Pearl
+Champion of the Parish
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Volo, Guide to Monsters.Cast
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Champion of the Parish.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Token = true
+Bot1.Battlefield.Memnite#2.Token = (absent)
+Bot1.Battlefield.Memnite#3.Token = (absent)
+Bot1.Battlefield.Count = 7

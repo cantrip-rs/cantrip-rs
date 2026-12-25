@@ -1,0 +1,80 @@
+# Volo, Guide to Monsters: with a Grizzly Bears card in Bot1's graveyard, another Grizzly Bears shares a creature type with it
+# and is not copied. The Goblin Piker in Bot2's graveyard and Bot2's Memnite don't count, so Bot1's Goblin Piker is copied, and
+# Memnite too.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Volo, Guide to Monsters
+Mox Jet
+Entomb
+Black Lotus
+Grizzly Bears
+Black Lotus
+Goblin Piker
+Memnite
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Entomb
+Island
+Goblin Piker
+Island x20
+
+[Variant]
+Bot1: hand 10; maximum 10
+Bot2: hand 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Volo, Guide to Monsters.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Goblin Piker)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Piker#1.Token = true
+Bot1.Battlefield.Memnite#1.Token = true
+Bot1.Battlefield.Grizzly Bears.Token = (absent)
