@@ -1,0 +1,6 @@
+{
+  "name": "Razia's Purification",
+  "manaCost": "{4}{R}{W}",
+  "type": "Sorcery",
+  "oracleText": "Each player chooses three permanents they control, then sacrifices the rest."
+}
