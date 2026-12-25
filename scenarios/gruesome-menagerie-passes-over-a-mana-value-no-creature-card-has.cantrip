@@ -1,0 +1,42 @@
+# Gruesome Menagerie with no creature card of mana value 2 in the graveyard: Bot1 goes on to mana value 3 (the
+# ruling), so Elite Vanguard and Gray Ogre return. Hill Giant, of mana value 4, stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Gruesome Menagerie
+Plains
+Plains
+Elite Vanguard
+Gray Ogre
+Hill Giant
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Elite Vanguard; Gray Ogre; Hill Giant)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gruesome Menagerie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Elite Vanguard)
+Bot1.Choose(Gray Ogre)
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Elite Vanguard; Gray Ogre
+Bot1.Graveyard = Gruesome Menagerie; Black Lotus; Black Lotus; Buried Alive; Hill Giant; Black Lotus
