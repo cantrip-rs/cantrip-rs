@@ -1,0 +1,49 @@
+# Induced Amnesia's enter trigger in a game of three, aimed at Bot2: Bot2's seven Islands are exiled face down and seven cards
+# are drawn back, while Bot3's hand of seven Forests is not touched. Bot1 casts it on turn 1 with its three Moxen.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Induced Amnesia
+Island x26
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot2.Hand.Count = 7
+Bot1.Hand.Induced Amnesia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.FaceDown = Island; Island; Island; Island; Island; Island; Island
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+
+[Expect]
+Exile.FaceDown = Island; Island; Island; Island; Island; Island; Island
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 7

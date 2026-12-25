@@ -1,0 +1,41 @@
+# Induced Amnesia aimed at its own controller in a two-player game: Bot1's three remaining Islands (after the three Moxen and
+# the enchantment) are exiled face down and three cards are drawn back. Bot2's seven Islands are not touched.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Induced Amnesia
+Island x26
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Hand.Count = 4
+Bot1.Hand.Induced Amnesia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Exile.FaceDown = Island; Island; Island
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 7
+
+[Expect]
+Exile.FaceDown = Island; Island; Island
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7
