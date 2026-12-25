@@ -1,0 +1,35 @@
+# Bot2 controls a Swamp and no other land, so swampwalk alone (CR 702.14c) keeps Llanowar Elves from blocking Wrexial. Bot2's graveyard
+# holds no instant or sorcery card, so there is no target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wrexial, the Risen Deep
+Mountain x20
+
+[Bot2 Deck]
+Swamp
+Mox Emerald
+Llanowar Elves
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wrexial, the Risen Deep.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wrexial, the Risen Deep > Bot2)
+! Bot2.Block(Llanowar Elves > Wrexial, the Risen Deep)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
