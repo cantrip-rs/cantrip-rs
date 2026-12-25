@@ -1,0 +1,61 @@
+# Launch the Fleet, "Strive — This spell costs {1} more to cast for each target beyond the first" (CR 601.2f): three targets cost
+# {2}{W}. Memnite, Ornithopter and Bot2's Phyrexian Walker gain the ability until end of turn. Memnite attacks and brings a 1/1 white
+# Soldier that is tapped and attacking (CR 508.4); the Ornithopter stays home and brings none, and the Kobolds that were no target bring
+# none. On turn 4 the Walker attacks, and on turn 5 Memnite: the ability is gone (CR 514.2) and no Soldier comes.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Crimson Kobolds
+Mox Pearl
+Mox Jet
+Mox Ruby
+Launch the Fleet
+Island x13
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Launch the Fleet.Cast
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2; Crimson Kobolds > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield = Memnite; Ornithopter; Crimson Kobolds; Soldier Token; Mox Pearl; Mox Jet; Mox Ruby
+? Bot1.Battlefield.Soldier Token.Tapped = true
+? Bot1.Battlefield.Soldier Token.Power = 1
+? Bot1.Battlefield.Soldier Token.Toughness = 1
+? Bot1.Battlefield.Soldier Token.Colors = White
+? Bot1.Battlefield.Soldier Token.Subtypes = Soldier
+[T4 Bot2.Main1]
+Bot2.Attack(Phyrexian Walker > Bot1)
+[T4 Bot2.Main2]
+? Bot2.Battlefield = Phyrexian Walker
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield = Memnite; Ornithopter; Crimson Kobolds; Soldier Token; Mox Pearl; Mox Jet; Mox Ruby
+Bot2.Battlefield = Phyrexian Walker

@@ -1,0 +1,45 @@
+# Launch the Fleet targets Memnite and Ornithopter, and Bot2's Lightning Bolt kills Memnite in response. The spell still resolves for the
+# target that is left (CR 608.2b): the Ornithopter attacks, and its Soldier comes attacking with it and deals Bot2 1 damage.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Mox Pearl
+Mox Jet
+Launch the Fleet
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Launch the Fleet.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield = Ornithopter; Soldier Token; Mox Pearl; Mox Jet
+Bot1.Graveyard = Launch the Fleet; Memnite
