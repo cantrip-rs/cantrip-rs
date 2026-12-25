@@ -1,0 +1,73 @@
+# Aurora Shifter: turn 3, a Giant Growth makes its combat damage 4, so Bot1 gets 4 energy. Turn 5, at combat, it pays two, and "when
+# you do" (CR 603.12) it becomes a copy of Memnite with both its abilities (CR 707.9a): its 1 damage gives 1 energy. Turn 7 the copy
+# pays two again and becomes a Phyrexian Walker. An opponent's creature is no target.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Aurora Shifter
+Memnite
+Phyrexian Walker
+Black Lotus
+Giant Growth
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aurora Shifter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aurora Shifter > Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Aurora Shifter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Energy = 4
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Energy = 2
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot1.Battlefield.Aurora Shifter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aurora Shifter = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Energy = 3
+[T6 Bot2.Main1]
+? Bot1.Battlefield = Memnite; Memnite; Phyrexian Walker
+[T7 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 1
+Bot2.Life = 15
+Bot1.Battlefield = Memnite; Phyrexian Walker; Phyrexian Walker

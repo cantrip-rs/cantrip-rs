@@ -1,0 +1,8 @@
+{
+  "name": "Aurora Shifter",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever this creature deals combat damage to a player, you get that many {E}.\nAt the beginning of combat on your turn, you may pay {E}{E}. When you do, this creature becomes a copy of another target creature you control, except it has this ability and \"Whenever this creature deals combat damage to a player, you get that many {E}.\""
+}
