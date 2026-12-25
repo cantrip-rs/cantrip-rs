@@ -1,0 +1,51 @@
+# Jeskai Infiltrator attacks on turn 3 as Bot1's only creature: Ornithopter can't block it. It and the Shock on top of the library are
+# exiled in a pile, shuffled ([Dice] picks the Shock first) and manifested; Bot2 sees neither. Bot1 turns the Infiltrator up for {2}{U}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Jeskai Infiltrator
+Island x4
+Forest
+Shock
+Swamp
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+
+[Dice]
+2; 1
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jeskai Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Jeskai Infiltrator > Bot2)
+! Bot2.Block(Ornithopter > Jeskai Infiltrator)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot2.Sees.Bot1.FaceDown =
+? Bot1.Battlefield.#1.FaceDownName = Shock
+? Bot1.Battlefield.#2.FaceDownName = Jeskai Infiltrator
+? Bot1.Library.Top = Swamp
+? Exile =
+Bot1.Battlefield.#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Jeskai Infiltrator.Toughness = 3
+Bot1.Battlefield.Jeskai Infiltrator.Tapped = false
+Bot1.Battlefield..FaceDownName = Shock

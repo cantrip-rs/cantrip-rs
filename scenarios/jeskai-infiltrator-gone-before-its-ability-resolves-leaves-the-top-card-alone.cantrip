@@ -1,0 +1,39 @@
+# Bot2 kills the Infiltrator in response with Lightning Bolt: only the top card of Bot1's library is manifested (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Jeskai Infiltrator
+Island x5
+Forest
+Shock
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jeskai Infiltrator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Jeskai Infiltrator > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jeskai Infiltrator)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Count = 1
+Bot1.Battlefield..FaceDownName = Shock
+Bot1.Graveyard = Jeskai Infiltrator; Black Lotus
