@@ -1,0 +1,49 @@
+# Ovinomancer {2}{U}, 0/1 (CR 118.12a, 205.4a): Bot1 controls four basic lands and a Tundra as the trigger resolves. The Tundra is not
+# basic and is refused; Bot1 returns two Islands and the Plains, and the Ovinomancer stays.
+
+[Bot1 Deck]
+Island
+Island
+Plains
+Island
+Tundra
+Ovinomancer
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Tundra.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ovinomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Tundra)
+! Bot1.Choose(Island#1; Island#2)
+Bot1.Choose(Island#1; Island#2; Plains)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Mox Jet; Mox Pearl; Mox Sapphire; Ovinomancer; Tundra
+Bot1.Battlefield.Ovinomancer.Power = 0
+Bot1.Battlefield.Ovinomancer.Toughness = 1

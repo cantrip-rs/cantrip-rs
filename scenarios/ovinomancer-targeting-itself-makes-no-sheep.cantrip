@@ -1,0 +1,37 @@
+# Ovinomancer (CR 608.2b): it may be its own target, but it returns to hand as the cost is paid, so the ability has no legal target as it
+# would resolve and no Sheep is made.
+
+[Bot1 Deck]
+Ovinomancer
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Ovinomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ovinomancer.Activate(Bot1.Battlefield.Ovinomancer)
+? Stack.Count = 1
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Hand.Ovinomancer.Power = 0
+Bot2.Battlefield = Memnite

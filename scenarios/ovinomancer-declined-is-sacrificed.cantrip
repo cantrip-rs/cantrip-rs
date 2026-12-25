@@ -1,0 +1,30 @@
+# Ovinomancer {2}{U} (CR 118.12a): Bot1 controls three Islands but declines to return them, so the Ovinomancer is sacrificed and the
+# Islands stay.
+
+[Bot1 Deck]
+Ovinomancer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Ovinomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Ovinomancer
+Bot1.Battlefield = Island; Island; Island
