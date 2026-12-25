@@ -1,0 +1,44 @@
+# Vision, Synthezoid Avenger has flying (CR 702.9b): Bot2's Phyrexian Walker can't block him, and he deals 3 damage on
+# turn 3.
+
+[Bot1 Deck]
+Gleemox x4
+Vision, Synthezoid Avenger
+Forest x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vision, Synthezoid Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Vision, Synthezoid Avenger > Bot2)
+! Bot2.Block(Phyrexian Walker > Vision, Synthezoid Avenger)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17

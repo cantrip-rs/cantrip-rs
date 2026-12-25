@@ -1,0 +1,11 @@
+{
+  "name": "Vision, Synthezoid Avenger",
+  "manaCost": "{4}",
+  "type": "Legendary Artifact Creature — Robot Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever a player casts a spell, if it isn't that player's turn, choose one —\n• Put a +1/+1 counter on Vision.\n• Vision phases out. (Treat him and anything attached to him as though they don't exist until your next turn.)",
+  "keywords": [
+    "Flying"
+  ]
+}
