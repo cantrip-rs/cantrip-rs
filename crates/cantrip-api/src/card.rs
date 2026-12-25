@@ -114,6 +114,9 @@ pub struct Entering {
     pub chosen_player: Option<PlayerId>,
     /// The card name chosen as it enters (CR 614.12a).
     pub chosen_card: Option<CardId>,
+    /// The second of two card names chosen as it enters, `chosen_card` being the first (CR 614.12a, 607.2d): Null Chamber's "you
+    /// and an opponent each choose". Read with `GameState::chosen_cards`, the first with `GameState::chosen_card`.
+    pub other_chosen_card: Option<CardId>,
     /// One of the words its text offers to choose between, chosen as it enters (CR 614.12a, 607.2f): Gollum, Riddle
     /// Master's odd or even, a Siege's "Khans or Dragons" (`cantrip_mechanics::choose::option_as_enters`), or a card type
     /// (CR 607.2d, `cantrip_mechanics::choose::chosen_card_type`).
@@ -189,6 +192,7 @@ impl Entering {
             chosen_subtype_pair: None,
             chosen_player: None,
             chosen_card: None,
+            other_chosen_card: None,
             chosen_option: None,
             chosen_number: None,
             chosen_object: None,
