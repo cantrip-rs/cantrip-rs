@@ -69,3 +69,16 @@ pub fn control_of_two_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     }
     Ok(())
 }
+
+/// "Exchange your hand and graveyard" (Harness Infinity) and "exchange your graveyard and library" (Morality Shift): the cards of two
+/// zones of `player` - hand, graveyard or library - trade places at once (CR 701.12d), and an empty zone's exchange is still one
+/// (CR 701.12f). Only cards trade: a token that left the battlefield for one of the zones is none (CR 111.7). No card is discarded
+/// (CR 701.9a) or drawn. The owner arranges the cards that arrive in a graveyard as the move itself has it (CR 404.3).
+pub fn zones(g: &mut dyn Game, player: PlayerId, a: ZoneKind, b: ZoneKind) {
+    let (a, b) = (Zone::new(a, player), Zone::new(b, player));
+    let mut moves = Vec::new();
+    for (from, to) in [(a, b), (b, a)] {
+        moves.extend(g.state().zone(from).iter().filter(|&&id| g.obj(id).is_card()).map(|&card| (card, to)));
+    }
+    g.move_together(&moves, MoveReason::Other);
+}
