@@ -1,0 +1,43 @@
+# With two Forests and one Swamp only the second of Hag Hedge-Mage's abilities triggers (CR 603.4); Bot2's Swamp is not Bot1's. Black Lotus goes on top of
+# Bot1's library, and nobody discards.
+
+[Bot1 Deck]
+Hag Hedge-Mage
+Black Lotus
+Forest
+Forest
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Forest
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hag Hedge-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+
+[Expect]
+Turn = 7
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Black Lotus.Tapped = false

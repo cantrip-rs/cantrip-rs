@@ -1,0 +1,52 @@
+# Both of Hag Hedge-Mage's conditions are asked again as the abilities resolve (CR 603.4). Both trigger with two Bayous; Bot1 answers by returning one to
+# its hand with Boomerang, so neither ability asks anything: Bot2 discards nothing and Black Lotus stays in the graveyard.
+
+[Variant]
+Bot2: hand 5
+
+[Bot1 Deck]
+Hag Hedge-Mage
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Boomerang
+Bayou
+Bayou
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Bayou.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hag Hedge-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Bayou)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Step = Main1
+Bot1.Graveyard = Boomerang; Black Lotus
+Bot2.Graveyard.Count = 0

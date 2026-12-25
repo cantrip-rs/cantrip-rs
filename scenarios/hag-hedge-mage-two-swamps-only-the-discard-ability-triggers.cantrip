@@ -1,0 +1,43 @@
+# With two Swamps and one Forest only the first of Hag Hedge-Mage's abilities triggers (CR 603.4); Bot2's Forest is not Bot1's. "Target player" may be Bot1
+# itself (CR 115.1), and it discards Shock. Black Lotus stays in the graveyard.
+
+[Bot1 Deck]
+Hag Hedge-Mage
+Black Lotus
+Swamp
+Swamp
+Forest
+Shock
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Forest
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hag Hedge-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Shock)
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Shock; Black Lotus

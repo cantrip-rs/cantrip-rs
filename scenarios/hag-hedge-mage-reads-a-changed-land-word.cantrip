@@ -1,0 +1,46 @@
+# Magical Hack on the Hag Hedge-Mage spell changes its "Swamp" to "Mountain" (CR 612.2), and it enters with that text (CR 400.7a). Bot1 controls two
+# Mountains and no Swamp, so the first ability triggers and Bot2 discards.
+
+[Variant]
+Bot2: hand 5
+
+[Bot1 Deck]
+Hag Hedge-Mage
+Black Lotus
+Magical Hack
+Mox Sapphire
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hag Hedge-Mage.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Hag Hedge-Mage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Choose(Memnite)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
