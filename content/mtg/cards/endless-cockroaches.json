@@ -1,0 +1,8 @@
+{
+  "name": "Endless Cockroaches",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, return it to its owner's hand."
+}

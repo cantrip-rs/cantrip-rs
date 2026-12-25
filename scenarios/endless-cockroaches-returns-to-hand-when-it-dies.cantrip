@@ -1,0 +1,40 @@
+# Endless Cockroaches ({1}{B}{B}, "When this creature dies, return it to its owner's hand."): Bot1 casts it on turn 1 with
+# Black Lotus (black, BBB). Bot2 destroys it on turn 2 with Infernal Grasp, and it returns to Bot1's hand. The Swamp played
+# on turn 1 is the only other card that has left the hand.
+
+[Bot1 Deck]
+Black Lotus
+Endless Cockroaches
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Endless Cockroaches.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Endless Cockroaches)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Endless Cockroaches; Swamp; Swamp; Swamp; Swamp
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Swamp
