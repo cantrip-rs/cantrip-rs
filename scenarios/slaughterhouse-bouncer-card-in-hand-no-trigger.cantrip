@@ -1,0 +1,58 @@
+# Slaughterhouse Bouncer without hellbent: the opening Forest stays in Bot1's hand (T1 land drop was Mountain), so when Bolt kills the Bouncer
+# on T4 there is no trigger and the Wall of Stone stays 0/8.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Slaughterhouse Bouncer
+Forest
+Wall of Stone
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Slaughterhouse Bouncer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wall of Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Slaughterhouse Bouncer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Slaughterhouse Bouncer
+Bot1.Battlefield.Wall of Stone.Power = 0
+Bot1.Battlefield.Wall of Stone.Toughness = 8
