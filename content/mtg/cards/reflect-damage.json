@@ -1,0 +1,6 @@
+{
+  "name": "Reflect Damage",
+  "manaCost": "{3}{R}{W}",
+  "type": "Instant",
+  "oracleText": "The next time a source of your choice would deal damage this turn, that damage is dealt to that source's controller instead."
+}
