@@ -468,12 +468,65 @@ pub fn enchanted_creature_from_sources_of_chosen_color(q: &dyn Query, asker: &As
         && matches!(e.target, Target::Object(o) if q.attached_to(asker.source) == Some(o))
 }
 
+/// "That much", "that many": all the damage of one event that an effect applied to (CR 615.13), from however many sources, as the effects
+/// applied before it had left it (CR 616.1f) and whether or not it could be prevented (CR 615.12) - for the `then` of a `PreventionDef`
+/// or a damage replacement. "The damage prevented this way" is what of it was not dealt after all. Gloom Surgeon, Polukranos,
+/// Unchained and The Mindskinner count with it.
+pub fn that_much(damage: &[Replaced]) -> u32 {
+    damage.iter().map(|r| if let Proposal::Damage(d) = r.before { d.amount } else { 0 }).sum()
+}
+
 /// "... prevent that damage and put that many +1/+1 counters on it" (CR 615.5, 122.1), a `PreventionDef`'s `then`: as many counters
 /// on the ability's source as the damage was, as the effects applied before it have left it (CR 616.1f) - all the damage dealt to it
 /// at one time, from however many sources, which the effect is applied to once (CR 615.13; Phantom Nomad's ruling). Damage that
 /// can't be prevented is still dealt, but the counters are still put on it (CR 615.12). Anti-Venom, Horrifying Healer and Jared
 /// Carthalion, True Heir print it.
 pub fn put_that_many_plus_one_counters_on_this(_: &mut dyn Game, asker: &Asker, damage: &[Replaced]) -> Vec<Together> {
-    let count = damage.iter().map(|r| if let Proposal::Damage(d) = r.before { d.amount } else { 0 }).sum();
+    let count = that_much(damage);
     vec![Together::PutCounters { on: asker.source, kind: CounterKind::PlusOne, count }]
+}
+
+/// "Prevent all combat damage that would be dealt to this creature" (CR 615.1, 510.2), a `PreventionDef::applies`: combat damage from
+/// any source to the object the static ability is on.
+pub fn combat_damage_to_this(q: &dyn Query, asker: &Asker, d: &DamageEvent) -> bool {
+    d.combat && damage_to_this(q, asker, d)
+}
+
+/// "Prevent all damage that would be dealt to this creature" (CR 615.1), a `PreventionDef::applies`: damage of any kind from any
+/// source to the object the static ability is on. Rock Hydra and Anti-Venom, Horrifying Healer say what they do with it themselves.
+pub fn damage_to_this(_: &dyn Query, asker: &Asker, d: &DamageEvent) -> bool {
+    d.target == Target::Object(asker.source)
+}
+
+/// "Damage that would be dealt to this creature by creatures" (CR 615.1), a `PreventionDef::applies`: a static ability's prevention
+/// applies to a creature source wherever it is - a permanent, or a creature card or spell off the battlefield (CR 609.7c) - unlike
+/// `damage_by_a_creature`, which is a resolved effect's reading (CR 109.2). Champion Lancer and Uncle Istvan print it; Tresserhorn
+/// Skyknight, of creatures with first strike.
+pub fn damage_to_this_by_a_creature(q: &dyn Query, asker: &Asker, d: &DamageEvent) -> bool {
+    damage_to_this(q, asker, d) && q.chars(d.source).is(CardType::Creature)
+}
+
+/// "Prevent all combat damage that would be dealt to this creature": Everdawn Champion, Guard Gomazoa, Seraph of the Sword, and Diamond
+/// Weapon's "Immune". The prevention is not considered as a trampling attacker assigns its damage (CR 702.19b): it must still assign
+/// lethal damage to this creature.
+pub const ALL_COMBAT_DAMAGE_TO_THIS: PreventionDef = PreventionDef {
+    hint: "prevents all combat damage that would be dealt to this creature",
+    applies: combat_damage_to_this,
+    amount: PreventionAmount::All,
+    then: None,
+};
+
+/// "Prevent all damage that would be dealt to this creature": Cho-Manno, Revolutionary, Dawn Elemental, King T'Challa's Black Panther
+/// and The Girl in the Fireplace's Human Noble print it.
+pub const ALL_DAMAGE_TO_THIS: PreventionDef = PreventionDef {
+    hint: "prevents all damage that would be dealt to this creature",
+    applies: damage_to_this,
+    amount: PreventionAmount::All,
+    then: None,
+};
+
+/// An attacking creature (CR 508.1k) that the ability's controller controls: "attacking creatures you control" (CR 109.5), asked as
+/// the damage is dealt. Iroas, God of Victory and Losheel, Clockwork Scholar print it.
+pub fn attacking_creature_you_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    q.is_attacking(id) && q.controller(id) == asker.controller
 }

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{escape, fight, targets};
+use cantrip_mechanics::{escape, fight, prevention, targets};
 use cantrip_oracle as oracle;
 
 /// "Polukranos enters with six +1/+1 counters on it. It escapes with twelve +1/+1 counters on it instead." (CR 614.1c,
@@ -20,7 +20,7 @@ fn damage_to_it_while_it_has_a_counter(q: &dyn Query, asker: &Asker, d: &DamageE
 /// the damage dealt at one time together (CR 615.13), or as many as it has if fewer (CR 122.1). Damage that can't be prevented
 /// is still dealt, and the counters are still removed (CR 615.12).
 fn remove_that_many_counters_from_it(_g: &mut dyn Game, asker: &Asker, damage: &[Replaced]) -> Vec<Together> {
-    let count: u32 = damage.iter().map(|r| if let Proposal::Damage(d) = r.before { d.amount } else { 0 }).sum();
+    let count = prevention::that_much(damage);
     vec![Together::RemoveCounters { from: asker.source, kind: CounterKind::PlusOne, count }]
 }
 
