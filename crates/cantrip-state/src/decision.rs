@@ -1772,7 +1772,9 @@ pub struct Selection {
     /// Whether its exact count was already no more than could be chosen when it was asked, for an instruction that does as much as
     /// it can (CR 609.3: "sacrifice two creatures"): where a player who leaves the game at the question (CR 800.4a) leaves fewer to
     /// choose, all of them are. Any other exact count is done whole or not at all (CR 118.3, 608.2d: "you may tap two untapped
-    /// creatures you control. If you do"), and then none is chosen (`without_departed`).
+    /// creatures you control. If you do"), and then none is chosen (`without_departed`). It is about a player leaving alone: an
+    /// effect's exact count its cards never had enough for, nobody having left, takes as many as it can whatever this says
+    /// (`cantrip_rules::Cx::as_allowed`).
     pub or_fewer: bool,
     /// What the cards chosen must add up to at least ("with total power N or more"), if anything. Not a part: those are
     /// downward-closed (`Part`), and a total of at least N is the opposite. A rule that has one has no parts.

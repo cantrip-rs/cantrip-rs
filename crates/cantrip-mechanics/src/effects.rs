@@ -4972,16 +4972,10 @@ pub fn return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
 
 /// "Return a [quality] you control to its owner's hand" (CR 608.2d): nothing is targeted. As the ability resolves its controller
 /// chooses one permanent they control that `rule` takes ("creature", "blue creature", "enchantment", any permanent), asked
-/// whenever there is one to choose, and nothing happens with none, however the count of `rule` is written (CR 101.3). The chosen
+/// whenever there is one to choose, and nothing happens with none (CR 101.3, `choose::select`). The chosen
 /// permanent may be the ability's own source. Trusted Advisor, Skull Collector and Roaring Primadox print it on upkeep; Cache
 /// Raiders, Riptide Chimera and Esperzoa print it with "a permanent", "an enchantment" and "an artifact".
 pub fn return_a_permanent_you_control_to_hand(g: &mut dyn Game, item: &StackItem, rule: crate::select::Selection) -> Result<(), Suspend> {
-    // One that `rule` takes may not be there: an exact count would then be a question nothing answers.
-    let count = match rule.count {
-        Count::Exactly(n) => Count::AsManyAsCan(n),
-        count => count,
-    };
-    let rule = crate::select::Selection { count, ..rule };
     let permanents = g.permanents_of(item.controller);
     let chosen = crate::choose::select(g, item.controller, item.object, Purpose::ReturnToHand, permanents, rule)?;
     g.return_to_hand(&chosen);

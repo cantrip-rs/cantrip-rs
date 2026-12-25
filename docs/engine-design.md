@@ -313,6 +313,13 @@ cards complete for them to be an answer; then the count: a card is addable only 
 any part is run (`complete: false`, nothing addable), since parts read the characteristics of the cards they are given. The
 cards a question may take at all are the addable set of none chosen.
 
+A choice an effect makes as it resolves always has an answer. Where the rule asks for exactly N and lets no N of the cards be
+chosen ("return a green creature you control", with none; two "with different names" of two Bears), the core asks it as
+`AsManyAsCan(N)` (`Cx::as_allowed`): an effect does only as much as possible (CR 101.3, 609.3). If that is none of cards every
+player sees, nothing is asked; with a card in a hand or a library, or a face-down card, among them it is asked and takes none,
+since leaving it out would tell the other players that none fits (CR 400.2). A cost is not paid in part (CR 118.3), so `judge` itself keeps
+`Exactly` strict, and an offer ("you may ... If you do") is made only when there are enough.
+
 **"Addable" means that adding the card does not break the rule - not that a complete answer is still reachable.** A client
 that picks only addable cards reaches a complete answer one card at a time only if the rule is *downward-closed*: every
 subset of a valid selection is itself addable-from (it breaks nothing), so the cards of any valid answer can be added one

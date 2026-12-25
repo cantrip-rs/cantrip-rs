@@ -502,6 +502,8 @@ mod replace;
 mod resolve;
 #[cfg(test)]
 mod sacrifice_controller_tests;
+#[cfg(test)]
+mod short_choice_tests;
 mod settle;
 mod speed;
 mod static_rules;
@@ -3781,9 +3783,15 @@ impl Cx<'_> {
     /// nothing (what to copy, what to reveal) is not narrowed. Asked with nothing left to choose among public objects, it is
     /// answered with nothing, unasked. What left the game with a player who has left is not there to be chosen (CR 800.4a),
     /// though what they had is still known (CR 800.4i, `Query::permanents_of`).
+    /// A choice of exactly so many, made as an effect resolves, that no choice among its cards can meet is made as far as it can
+    /// be (`as_far_as_it_can_be`).
     fn as_allowed(&self, player: PlayerId, kind: RequestKind) -> Result<RequestKind, Answer> {
         // Whoever has left, at this question or long before it, and whatever the rest of the rule asks of what is left.
-        let mut kind = if self.s().seats().all(|p| self.s().in_game(p)) { kind } else { self.without_departed(player, kind, false)? };
+        let mut kind = if self.s().seats().all(|p| self.s().in_game(p)) {
+            self.as_far_as_it_can_be(player, kind)?
+        } else {
+            self.without_departed(player, kind, false)?
+        };
         // `cards` as `rule` lists them, but for those `allowed` refuses.
         let narrow = |rule: &mut Selection, cards: &[ObjectId], allowed: &dyn Fn(ObjectId) -> bool| {
             if cards.iter().any(|&c| rule.listed_card(c) && !allowed(c)) {
@@ -3809,7 +3817,7 @@ impl Cx<'_> {
                 if !cantrip_api::select::judge(self, rule, &none).addable.any() {
                     return Err(Answer::Cards(Vec::new()));
                 }
-                Ok(kind)
+                self.as_far_as_it_can_be(player, kind)
             }
             RequestKind::ChooseCards { purpose, source, cards, rule } if !self.s().moving_together.borrow().is_empty() && changes_zones(*purpose) => {
                 if !cards.iter().any(|&c| ops::moves_already(self, c)) {
@@ -3821,10 +3829,42 @@ impl Cx<'_> {
                 if !hidden && !cantrip_api::select::judge(self, rule, &none).addable.any() {
                     return Err(Answer::Cards(Vec::new()));
                 }
-                Ok(kind)
+                self.as_far_as_it_can_be(player, kind)
             }
             _ => Ok(kind),
         }
+    }
+
+    /// A choice of exactly so many cards made as an effect resolves, where its rule lets no choice of that many be made
+    /// ("return a green creature you control to its owner's hand", that player controlling none; "two cards with different
+    /// names" of two with one name): as many as can be are chosen (CR 101.3: "Any part of an instruction that's impossible to
+    /// perform is ignored"; CR 609.3: "it does only as much as possible"). Asked for the exact number it would have no answer,
+    /// and the game could not go on. Where that is none, nothing is asked - unless one of the cards is hidden (in a hand or a
+    /// library, or face down): it is then asked all the same, and none is its answer, since a question left out would tell the
+    /// other players that none of them fits (CR 400.2), and seeing the cards may be part of the effect.
+    ///
+    /// A cost is never paid in part (CR 118.3): a question that pays one (`Selection::pays`) is left as it is, and what offers
+    /// a cost, or a "you may ... If you do", sees first that all of it can be done. Once a player has left the game,
+    /// `without_departed` judges the question instead: what was offered before they left is done whole or not at all.
+    ///
+    /// The rule is judged here in the words the answer is judged in (`asking_words`, `validate::as_asked`).
+    fn as_far_as_it_can_be(&self, player: PlayerId, mut kind: RequestKind) -> Result<RequestKind, Answer> {
+        use cantrip_api::select;
+        let search = matches!(kind, RequestKind::SearchLibrary { .. });
+        if let RequestKind::ChooseCards { source, cards, rule, .. } | RequestKind::SearchLibrary { source, library: cards, rule, .. } = &mut kind
+            && let Count::Exactly(n) = rule.count
+            && rule.goal.is_none()
+            && rule.pays.is_none()
+            && !select::reachable(self, rule, player, *source, cards)
+        {
+            rule.count = Count::AsManyAsCan(n);
+            let hidden = |&c: &ObjectId| self.s().obj(c).zone.kind().is_hidden() || self.s().obj(c).face_down_card();
+            let none = select::Choice { chooser: player, source: *source, candidates: cards, selected: &[] };
+            if !search && !select::judge(self, rule, &none).addable.any() && !cards.iter().any(hidden) {
+                return Err(Answer::Cards(Vec::new()));
+            }
+        }
+        Ok(kind)
     }
 }
 

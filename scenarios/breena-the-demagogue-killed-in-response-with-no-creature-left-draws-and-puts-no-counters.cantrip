@@ -1,0 +1,61 @@
+# Breena, the Demagogue: "you put two +1/+1 counters on a creature you control", with none left. Breena alone attacks Bot2 and
+# dies to Lightning Bolt in response: Bot1 still draws (library 15 -> 14), and with two Moxen and no creature nothing is chosen
+# (CR 609.3); the game goes on.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Breena, the Demagogue
+Lightning Bolt
+Island
+Island x18
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Breena, the Demagogue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Breena, the Demagogue > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Breena, the Demagogue)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Library.Count = 15
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Library.Count = 14
+Bot1.Graveyard = Breena, the Demagogue; Lightning Bolt; Black Lotus
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Stack.Count = 0
