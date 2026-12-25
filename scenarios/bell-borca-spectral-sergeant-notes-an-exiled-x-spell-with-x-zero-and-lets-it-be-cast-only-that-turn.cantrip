@@ -1,0 +1,50 @@
+# Bell Borca, Spectral Sergeant: a card is noted as it is in exile, where {X} is 0 (CR 107.3m): Fireball ({X}{R}) makes
+# its power 1. Bot1 may cast that card this turn and does, for X = 1: 19. The second Fireball, exiled on turn 5 and not
+# cast, can't be cast on turn 7 (one card may be, the Island that upkeep exiled, whose mana value is 0).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Bell Borca, Spectral Sergeant
+Island x3
+Fireball
+Island
+Fireball
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bell Borca, Spectral Sergeant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Exile = Fireball
+? Bot1.Battlefield.Bell Borca, Spectral Sergeant.Power = 1
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Fireball.Cast(X: 1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+? Exile = Fireball
+? Bot1.Battlefield.Bell Borca, Spectral Sergeant.Power = 1
+[T7 Bot1.Main1]
+! Bot1.Exile.Fireball.Cast(X: 0)
+? Bot1.Battlefield.Bell Borca, Spectral Sergeant.Power = 0
+Bot1.Exile.Island.Play
+
+[Expect]
+Turn = 7
+Bot2.Life = 19
+Exile = Fireball
