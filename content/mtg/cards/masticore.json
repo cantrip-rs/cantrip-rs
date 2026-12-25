@@ -1,0 +1,8 @@
+{
+  "name": "Masticore",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Masticore",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, sacrifice this creature unless you discard a card.\n{2}: This creature deals 1 damage to target creature.\n{2}: Regenerate this creature."
+}

@@ -1,0 +1,50 @@
+# Masticore {4}, 4/4 artifact creature: "At the beginning of your upkeep, sacrifice this creature unless you discard a card." Turn 1: Black Lotus (3) and Mox Pearl (1)
+# pay {4}; the other Moxen stay untapped. Turn 3 upkeep: Bot1 accepts and discards the Island in hand, so Masticore stays a 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Masticore
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Masticore.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Island)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Masticore.Power = 4
+Bot1.Battlefield.Masticore.Toughness = 4
+Bot1.Graveyard = Island; Black Lotus
