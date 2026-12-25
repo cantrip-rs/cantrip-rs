@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Misfortunes",
+  "manaCost": "{4}{B}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nAt the beginning of your upkeep, you may search your library for a Curse card that doesn't have the same name as a Curse attached to enchanted player, put it onto the battlefield attached to that player, then shuffle."
+}
