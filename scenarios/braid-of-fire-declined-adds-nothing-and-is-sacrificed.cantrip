@@ -1,0 +1,25 @@
+# Braid of Fire: a player who doesn't add the mana doesn't pay, and sacrifices it (CR 702.24a). No mana is added.
+
+[Bot1 Deck]
+Braid of Fire
+Gleemox x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Braid of Fire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Mana =
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Braid of Fire

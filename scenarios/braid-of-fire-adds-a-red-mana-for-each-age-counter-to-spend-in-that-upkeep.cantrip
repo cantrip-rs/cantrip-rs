@@ -1,0 +1,37 @@
+# Braid of Fire: "Cumulative upkeep—Add {R}": the cost is adding the mana (CR 702.24a, its ruling), {R} at the first upkeep and
+# {R}{R} at the second. Bot1 casts Shock with it in the upkeep; what is left empties as the step ends (CR 500.4).
+
+[Bot1 Deck]
+Braid of Fire
+Gleemox x2
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Braid of Fire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana = {R}
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana = {R}{R}
+[T5 Bot1.Main1]
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Braid of Fire.Counters.Age = 2
