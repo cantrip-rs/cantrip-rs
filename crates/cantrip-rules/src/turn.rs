@@ -464,6 +464,7 @@ pub(crate) fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
             Some(p) => s.player(p).lost,
             None => s.obj(d.watched()).became.is_some(),
         },
+        DelayedWhen::WatchingOnBattlefield => s.obj(d.watched()).became.is_some(),
         // These exact identities cannot leave again once all have changed zones. A phased-out object retains its
         // identity and remains watched (CR 702.26d); the creating source is independent of the watched group.
         DelayedWhen::AnyOfObjectsLeaves => s.members(d.members).iter().all(|&id| s.obj(id).became.is_some()),
@@ -3002,10 +3003,11 @@ pub(crate) fn cleanup(cx: &mut Cx) -> R<()> {
     // change of control before then moves it to the new controller's next turn, so no earlier moment says it never comes.
     // Its creature leaving ends it with the creature (CR 400.7).
     spend_next_turn_effects(cx);
-    if cx.s().effects.iter().any(|e| e.duration == Duration::EndOfTurn) {
+    let turn = |e: &ContinuousEffect| matches!(e.duration, Duration::EndOfTurn | Duration::EndOfTurnOrRolled(_));
+    if cx.s().effects.iter().any(turn) {
         // A permanent that was only a copy until end of turn is what it was again (CR 707.2, 611.2b), as far as the copy
         // effects that are left say: the state undoes a copy effect as it removes it (`GameState::effect_remove`).
-        cx.st().effects_retain(|e| e.duration != Duration::EndOfTurn);
+        cx.st().effects_retain(|e| !turn(e));
         // Control is settled for every permanent: an effect that ended may have decided another's controller too (a copy
         // effect that made a permanent an Aura that gives control), before anything reads it (the untap step's "untap all
         // permanents you control").

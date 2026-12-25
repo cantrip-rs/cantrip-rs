@@ -1057,6 +1057,7 @@ impl<'a> Projector<'a> {
                         | DelayedWhen::NextTurnStep { .. }
                         | DelayedWhen::WhenEvent
                         | DelayedWhen::AnyOfObjectsLeaves
+                        | DelayedWhen::WatchingOnBattlefield
                         | DelayedWhen::ThatMana(_)
                 )
         }) {
@@ -1322,6 +1323,7 @@ impl<'a> Projector<'a> {
     fn until_text(&self, duration: Duration) -> String {
         match duration {
             Duration::EndOfTurn => " this turn".to_string(),
+            Duration::EndOfTurnOrRolled(n) => format!(" this turn, or until a player rolls a {n}"),
             Duration::EndOfCombat => " this combat".to_string(),
             Duration::EndOfStep => " until this step ends".to_string(),
             Duration::UntilNextStepOf { step, player } | Duration::UntilEndOfNextStepOf { step, player } => {

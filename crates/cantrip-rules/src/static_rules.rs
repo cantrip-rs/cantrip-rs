@@ -1626,6 +1626,21 @@ pub fn coin_doublers(q: &dyn Query, cards: &'static CardTable, player: PlayerId)
     found.into_inner()
 }
 
+/// The static abilities that let `player` reroll the die they rolled now (`CardDef::rerolls`), each with what asks for it: those
+/// they have not used this turn ("once each turn").
+pub fn rerolls(g: &dyn cantrip_api::Game, cards: &'static CardTable, player: PlayerId) -> Vec<(RerollRule, Asker)> {
+    let found = std::cell::RefCell::new(Vec::new());
+    // Every one is asked: none ends the walk.
+    any_static(g, cards, RuleList::Rerolls, |d| d.rerolls, |rule, asker| {
+        let used = asker.instance().is_some_and(|this| g.history().done(asker.source, this, player));
+        if !used && (rule.applies)(g, asker, player) {
+            found.borrow_mut().push((rule, *asker));
+        }
+        false
+    });
+    found.into_inner()
+}
+
 /// Whether `player` can't win the game (CR 104.2b): Platinum Angel's "your opponents can't win the game" (`CardDef::win_rules`).
 pub fn cant_win(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> bool {
     any_static(q, cards, RuleList::WinRules, |d| d.win_rules, |rule, asker| rule(q, asker, player))

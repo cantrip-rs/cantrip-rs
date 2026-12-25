@@ -3852,6 +3852,17 @@ pub type CoinFlipRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
 /// and ignore one".
 pub type CoinDoubler = fn(&dyn Query, &Asker, PlayerId) -> bool;
 
+/// A static ability that lets a player reroll a die they rolled (CR 706.2b, 706.6), always "once each turn": Monitor Monitor's "once
+/// each turn, you may pay {1} to reroll one or more dice you rolled". It is asked of each die as it is rolled, before anything
+/// modifies the result and before the roll is recorded, so an ability that triggers on a roll sees only the last one.
+#[derive(Clone, Copy)]
+pub struct RerollRule {
+    /// Whether it lets the player reroll now: "you" is the ability's controller.
+    pub applies: fn(&dyn Game, &Asker, PlayerId) -> bool,
+    /// Asks the player whether to pay the cost, given what the die shows: `Ok(true)` once they have, and the die is rolled
+    /// again.
+    pub pay: fn(&mut dyn Game, &Asker, u32) -> Result<bool, Suspend>,
+}
 
 /// A static ability that says a player can't lose life (CR 119.8): true for `player`. Platinum Emperion's "your life total
 /// can't change" is this and a `LifeGainRule` together.
@@ -4944,6 +4955,8 @@ pub struct CardDef {
     pub coin_flip_rules: &'static [CoinFlipRule],
     /// Its static abilities that have a player flip two coins for each one, and ignore one (CR 614.1a). See `CoinDoubler`.
     pub coin_doublers: &'static [CoinDoubler],
+    /// Its static abilities that let a player reroll a die they rolled. See `RerollRule`.
+    pub rerolls: &'static [RerollRule],
     /// Its static abilities that keep a player from losing the game (CR 104.3, 704.5a-c), while it is on the battlefield with
     /// its abilities: "you can't lose the game" (Platinum Angel), "you don't lose the game for having 0 or less life"
     /// (Phyrexian Unlife). A concession still loses (CR 104.3a), and nothing stops a draw (CR 104.4).
@@ -5287,6 +5300,7 @@ impl CardDef {
         cant_venture: &[],
         coin_flip_rules: &[],
         coin_doublers: &[],
+        rerolls: &[],
         loss_rules: &[],
         win_rules: &[],
         infect_damage_to: &[],
@@ -5752,6 +5766,7 @@ rule_lists! {
         CantVenture => |d| d.cant_venture.len(),
         CoinFlipRules => |d| d.coin_flip_rules.len(),
         CoinDoublers => |d| d.coin_doublers.len(),
+        Rerolls => |d| d.rerolls.len(),
         WinRules => |d| d.win_rules.len(),
         InfectDamageTo => |d| d.infect_damage_to.len(),
         ColorlessDamageSources => |d| d.colorless_damage_sources.len(),

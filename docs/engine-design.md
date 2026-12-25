@@ -5155,6 +5155,13 @@ a replacement effect of the rules (`replace::Origin::Astrotorium`), beside the o
 again to the event it changed. The cards it put there are the "junkyard" (718.6a): no zone, only the Attraction cards a player
 owns in `Zone::COMMAND`. A token or a copy of a card has no such card back.
 
+Three things wait for a roll. `Game::phase_out_until_visit_roll` phases a permanent out until its player rolls a 3 or less to
+visit (Ferris Wheel, CR 610.4): `Phased::until_visit_roll` keeps it out of every untap step. `Duration::EndOfTurnOrRolled(n)`
+ends an effect as any player's die comes to n (Drop Tower). `CardDef::rerolls` is asked of a die before its result is modified
+or recorded (Monitor Monitor), so a die rolled again leaves no trace in the history. `DelayedWhen::WatchingOnBattlefield` is a
+delayed ability that triggers any number of times for as long as its subject stays on the battlefield (Myra the Magnificent).
+"Claim the prize!" (CR 702.159b) is `attractions::claim_the_prize`, which records `Event::PrizeClaimed` once the prize is done.
+
 ### Actions with an opening hand
 
 After the mulligans and before the first turn, each player in turn order takes the actions their opening hand allows (CR

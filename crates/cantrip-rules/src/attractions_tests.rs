@@ -141,3 +141,100 @@ fn the_card_back_is_the_cards_and_not_a_copys() {
     let moves: Vec<Zone> = g.log.iter().filter_map(|r| if let Event::ZoneChange { to, .. } = r.event { Some(to) } else { None }).collect();
     assert_eq!(moves, [Zone::graveyard(A), Zone::COMMAND]);
 }
+
+/// A permanent phased out until a 3 or less is rolled to visit phases in immediately after the first such roll of that player, with
+/// its effects and no untap step before it (CR 610.4, 610.4a); another player's low roll and a 4 leave it out.
+#[test]
+fn a_permanent_phased_out_until_a_low_visit_roll_returns_with_that_roll_only() {
+    let mut g = game([vec![], vec![]], false);
+    let (bear, wheel) = (put(&mut g, &BEAR, B, false), put(&mut g, &RIDE, A, false));
+    let item = crate::actions::stack_item(StackKind::Triggered, wheel, AbilityRef { card: g.cards.id_of(&RIDE), index: 0 }, A, &[]);
+    g.state.force_rolls(&[4, 1, 3]);
+    cantrip_api::Game::phase_out_until_visit_roll(&mut cx(&mut g), bear, &item);
+    let out = |g: &Game| g.state.zone(Zone::PHASED_OUT) == [bear];
+    assert!(out(&g));
+    crate::phasing::untap_step(&mut cx(&mut g), B);
+    assert!(out(&g), "in no untap step");
+    for player in [A, B] {
+        cantrip_api::Game::roll_to_visit_attractions(&mut cx(&mut g), player);
+        assert!(out(&g), "a 4 of theirs, a 1 of another player's");
+    }
+    cantrip_api::Game::roll_to_visit_attractions(&mut cx(&mut g), A);
+    assert!(!out(&g) && g.state.battlefield().contains(&bear));
+}
+
+/// CR 610.4c: the roll it would wait for came after the visit and before the ability resolves, so the permanent doesn't phase out.
+#[test]
+fn a_low_visit_roll_before_the_ability_resolves_keeps_the_permanent_in() {
+    for (last, stays) in [(3, true), (4, false)] {
+        let mut g = game([vec![], vec![]], false);
+        let (bear, wheel) = (put(&mut g, &BEAR, B, false), put(&mut g, &STAND, A, false));
+        let item = crate::actions::stack_item(StackKind::Triggered, wheel, AbilityRef { card: g.cards.id_of(&STAND), index: 0 }, A, &[]);
+        g.state.force_rolls(&[1, 6, last]);
+        for _ in 0..3 {
+            cantrip_api::Game::roll_to_visit_attractions(&mut cx(&mut g), A);
+        }
+        cantrip_api::Game::phase_out_until_visit_roll(&mut cx(&mut g), bear, &item);
+        assert_eq!(g.state.battlefield().contains(&bear), stays, "{last}");
+    }
+}
+
+/// "Until end of turn, or until any player rolls a 1, whichever comes first" (CR 611.2a).
+#[test]
+fn an_effect_until_a_one_is_rolled_ends_with_it_or_with_the_turn() {
+    let flying = |g: &mut Game, bear| cx(g).chars(bear).has(Keyword::Flying);
+    let begin = || {
+        let mut g = game([vec![], vec![]], false);
+        let bear = put(&mut g, &BEAR, A, false);
+        cantrip_api::Game::add_effect(&mut cx(&mut g), bear, bear, EffectKind::AddKeywords(Keywords::of(&[Keyword::Flying])), Duration::EndOfTurnOrRolled(1));
+        assert!(flying(&mut g, bear));
+        (g, bear)
+    };
+    let (mut g, bear) = begin();
+    g.state.force_rolls(&[2, 1]);
+    cantrip_api::Game::roll_die(&mut cx(&mut g), B, 20);
+    assert!(flying(&mut g, bear), "a 2");
+    cantrip_api::Game::roll_die(&mut cx(&mut g), B, 20);
+    assert!(!flying(&mut g, bear), "a 1 of any player on any die");
+    let (mut g, bear) = begin();
+    crate::turn::cleanup(&mut cx(&mut g)).ok().expect("no question");
+    assert!(!flying(&mut g, bear));
+}
+
+fn yours(_: &dyn cantrip_api::Game, me: &Asker, player: PlayerId) -> bool {
+    player == me.controller
+}
+
+/// Pays nothing, for a die that shows less than 4.
+fn low(_: &mut dyn cantrip_api::Game, _: &Asker, natural: u32) -> Result<bool, Suspend> {
+    Ok(natural < 4)
+}
+
+static REROLLER: CardDef = CardDef {
+    name: "Attraction Test Reroller",
+    types: TypeSet::of(&[CardType::Artifact]),
+    rerolls: &[RerollRule { applies: yours, pay: low }],
+    ..CardDef::BLANK
+};
+
+/// A die rolled again was never rolled (CR 706.2b): each ability gives one reroll a turn, used up by paying and not by keeping the
+/// die, and none of an opponent's die.
+#[test]
+fn a_die_is_rerolled_once_each_turn_by_each_ability_and_only_the_last_roll_is_recorded() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&REROLLER])));
+    let rolls = |rerollers: usize, player: PlayerId, faces: &[u8], times: usize| -> Vec<u8> {
+        let mut g = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+        for _ in 0..rerollers {
+            put(&mut g, &REROLLER, A, false);
+        }
+        g.state.see_statics();
+        g.state.force_rolls(faces);
+        for _ in 0..times {
+            cantrip_api::Game::roll_die(&mut cx(&mut g), player, 6);
+        }
+        g.log.iter().filter_map(|r| if let Event::DieRolled { natural, .. } = r.event { Some(natural) } else { None }).collect()
+    };
+    assert_eq!(rolls(1, A, &[5, 1, 2, 3], 3), [5, 2, 3], "5 is kept, 1 rolled again, 3 no more");
+    assert_eq!(rolls(2, A, &[1, 2, 3], 1), [3], "each of two once");
+    assert_eq!(rolls(1, B, &[1], 1), [1]);
+}
