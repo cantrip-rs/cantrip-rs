@@ -1,0 +1,11 @@
+{
+  "name": "Abyssal Horror",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Horror",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, target player discards two cards.",
+  "keywords": [
+    "Flying"
+  ]
+}
