@@ -1,0 +1,58 @@
+# Dreamspoiler Witches {3}{B}, 2/2 flying: whenever you cast a spell during an opponent's turn, you may have target creature get -1/-1 until end
+# of turn. Bot1 casts Black Lotus and Witches on turn 1 (Lotus for three black and a Swamp). On turn 4, Bot2's turn, Bot1 casts Dark Ritual and
+# accepts the may: its only creature, Witches, is 1/1 until the end of turn 4, and 2/2 again on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Dreamspoiler Witches
+Dark Ritual
+Dark Ritual
+Swamp x4
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dreamspoiler Witches.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dreamspoiler Witches.Power = 2
+? Bot1.Battlefield.Dreamspoiler Witches.Toughness = 2
+? Bot1.Battlefield.Dreamspoiler Witches.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Dreamspoiler Witches.Power = 1
+? Bot1.Battlefield.Dreamspoiler Witches.Toughness = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Dreamspoiler Witches.Power = 2
+? Bot1.Battlefield.Dreamspoiler Witches.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Dreamspoiler Witches.Power = 2
+Bot1.Battlefield.Dreamspoiler Witches.Toughness = 2
