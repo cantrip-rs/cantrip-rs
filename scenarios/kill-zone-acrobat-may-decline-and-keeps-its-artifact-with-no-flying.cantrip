@@ -1,0 +1,39 @@
+# Kill-Zone Acrobat (3/2) cast on turn 1 with three Moxen. On turn 3 it attacks and Bot1 declines to sacrifice (CR 608.2d): nothing is
+# sacrificed, the Acrobat has no flying and deals 3 (Bot2 17), and Mox Pearl is still on the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Kill-Zone Acrobat
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kill-Zone Acrobat.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Kill-Zone Acrobat > Bot2)
+Bot1.Pass
+Bot1.Choose()
+? Bot1.Battlefield.Kill-Zone Acrobat.Keywords = (absent)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Kill-Zone Acrobat.Keywords = (absent)
