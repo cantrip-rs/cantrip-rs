@@ -1,0 +1,52 @@
+# Outrider en-Kor's effect lasts "this turn" (CR 611.2a, 514.2). On turn 1 Bot1 activates it on its Yoked Ox, and no
+# damage is dealt. On turn 2 Bot2's Shock deals its 2 damage to Outrider en-Kor, which dies, and none to the Ox.
+
+[Bot1 Deck]
+Mox Pearl x4
+Yoked Ox
+Outrider en-Kor
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Outrider en-Kor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Outrider en-Kor.Activate(Bot1.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Outrider en-Kor)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Yoked Ox.Damage = 0
+Bot1.Graveyard = Outrider en-Kor
