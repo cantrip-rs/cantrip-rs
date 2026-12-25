@@ -4380,6 +4380,12 @@ pub enum PlayRule {
     /// The selected players play with their hands revealed: Enduring Renewal, Revelation, Zur's Weirding.
     /// The predicate is asked with the rule's source/controller and the player whose hand it opens.
     HandRevealed(fn(&dyn Query, &Asker, PlayerId) -> bool),
+    /// "Reveal the first card you draw each turn" (CR 121.2, 701.20a): the rule's controller reveals that card as they draw
+    /// it, in the middle of whatever is drawing it; nothing triggers or is asked for that. Two such rules reveal the one
+    /// card once. "Whenever you reveal a [kind] card this way" is a triggered ability of its own, which
+    /// `cantrip_mechanics::first_draw_reveal` makes: the card stays revealed until that ability leaves the stack. Rowen and
+    /// Primitive Etchings print it.
+    RevealFirstDraw,
     /// "You may look at face-down creatures [your opponents control / you don't control] any time" (CR 708.5): the rule's
     /// controller may look at the face-down permanents on the battlefield the predicate passes, asked with the rule's
     /// source/controller and the permanent. Its face is theirs to see while the rule applies - and only then, so one that

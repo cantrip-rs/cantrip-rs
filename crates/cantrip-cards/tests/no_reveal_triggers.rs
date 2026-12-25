@@ -1,6 +1,8 @@
 //! A card revealed because its revealing triggered an ability stays revealed until that ability leaves the stack (CR
 //! 701.20a), which the look-back rule asks (CR 603.10a, `ops::seen_by_all`). The engine knows which ability a reveal
-//! triggered only for miracle (CR 702.94a), whose triggered ability names the card it revealed: no other triggered ability
+//! triggered for miracle (CR 702.94a), whose triggered ability names the card it revealed, and for "whenever you reveal a
+//! [kind] card this way" beside "reveal the first card you draw each turn" (`PlayRule::RevealFirstDraw`), which listens for
+//! the draw and is about the card drawn (`ops::triggered_by_revealing`): no triggered ability
 //! may listen for a reveal (`Event::Revealed`) until the engine records what such an ability was triggered by.
 
 use cantrip_api::*;

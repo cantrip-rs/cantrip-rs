@@ -195,6 +195,9 @@ pub(crate) fn revealed_in_hidden_zones(g: &crate::Game) -> Vec<ObjectId> {
         candidates.extend_from_slice(s.members(item.members));
     }
     candidates.extend(s.triggers.iter().map(|t| t.source));
+    // The card the first draw of a turn revealed is what the ability it triggered is about, not its source.
+    candidates.extend(s.stack.iter().filter(|i| i.kind == StackKind::Triggered).filter_map(|i| i.subject.object()));
+    candidates.extend(s.triggers.iter().filter_map(|t| t.subject.object()));
     candidates.extend(effect_reveals(g));
     let mut out: Vec<ObjectId> = Vec::new();
     for id in candidates {
@@ -232,9 +235,9 @@ pub(crate) fn seen_by_all_in(g: &crate::Game, id: ObjectId, revealed_by_move: bo
                     StackKind::Activated => !i.copied && s.members(i.members).contains(&id),
                     // A copy (Strionic Resonator) was never triggered by the reveal (CR 707.10): only "that triggered
                     // ability" keeps the card revealed.
-                    StackKind::Triggered => !i.copied && triggered_by_revealing(i.ability, i.object, id),
+                    StackKind::Triggered => !i.copied && triggered_by_revealing(g.cards, i.ability, i.object, i.subject, id),
                 })
-                || s.triggers.iter().any(|t| triggered_by_revealing(t.ability, t.source, id))
+                || s.triggers.iter().any(|t| triggered_by_revealing(g.cards, t.ability, t.source, t.subject, id))
         }
         // A card outside the game (CR 400.11) is seen by all only as the instruction bringing it in reveals it.
         ZoneKind::Sideboard => revealed_by_move,
@@ -255,13 +258,21 @@ fn being_cast(g: &crate::Game, item: &StackItem) -> bool {
     })
 }
 
-/// Whether `ability`, of `source`, was triggered by revealing `card`, which stays revealed until the ability leaves the
-/// stack, or isn't put on it the next time a player would receive priority (CR 701.20a). The only ability the engine has
-/// that a reveal triggers is miracle's, by revealing its own card (CR 702.94a): no card's triggered ability listens for
-/// `Event::Revealed` (`cantrip-cards/tests/no_reveal_triggers.rs` holds the card table to that). The first that does
-/// records what it was triggered by and is asked of here.
-fn triggered_by_revealing(ability: AbilityRef, source: ObjectId, card: ObjectId) -> bool {
-    ability.is_miracle() && source == card
+/// Whether `ability`, of `source` and about `subject`, was triggered by revealing `card`, which stays revealed until the
+/// ability leaves the stack, or isn't put on it the next time a player would receive priority (CR 701.20a). Two kinds are:
+/// miracle's, by revealing its own card (CR 702.94a), and "whenever you reveal a [kind] card this way" beside "reveal the
+/// first card you draw each turn" (`PlayRule::RevealFirstDraw`), an ability of a card with that rule that triggers on the
+/// draw and is about the card drawn. No card's triggered ability listens for `Event::Revealed`
+/// (`cantrip-cards/tests/no_reveal_triggers.rs` holds the card table to that). The first that does records what it was
+/// triggered by and is asked of here.
+fn triggered_by_revealing(cards: &CardTable, ability: AbilityRef, source: ObjectId, subject: Target, card: ObjectId) -> bool {
+    if ability.is_miracle() {
+        return source == card;
+    }
+    subject == Target::Object(card)
+        && cards.any_play_rules
+        && cards.get(ability.card).play_rules.iter().any(|rule| matches!(rule, PlayRule::RevealFirstDraw))
+        && matches!(cards.ability(ability), AbilityDef::Triggered(t) if t.listens.intersects(EventMask::DREW))
 }
 
 /// With `CANTRIP_VERIFY`: a card the resolving spell or ability revealed, put into a hand or a library by that resolution
@@ -5273,8 +5284,23 @@ fn draw_with_receipt(cx: &mut Cx, player: PlayerId) -> Option<ObjectId> {
             });
         }
     }
+    reveal_first_draw(cx, player, card);
     cx.emit(Event::Drew { player, card });
     Some(card)
+}
+
+/// "Reveal the first card you draw each turn" (CR 121.2, 701.20a, `PlayRule::RevealFirstDraw`): `card`, just drawn, is
+/// revealed as it is drawn if it is the player's first this turn and a permanent of theirs says so - once, however many do.
+/// The history doesn't have this draw yet (`Event::Drew` follows).
+fn reveal_first_draw(cx: &mut Cx, player: PlayerId, card: ObjectId) {
+    if cx.s().turn.number == 0 || cx.s().obj(card).zone != Zone::hand(player) {
+        return;
+    }
+    let mut says = false;
+    crate::permissions::each_play_rule_named(&*cx, cx.cards(), player, false, |_, _, rule| says |= matches!(rule, PlayRule::RevealFirstDraw));
+    if says && crate::loops::settled_read(cx, |h| h.drawn(player) == 0, |&first| !first) {
+        cx.emit(Event::Revealed { player, card });
+    }
 }
 
 /// A card's miracle ability, named for the question whether to reveal it, when it has only one (CR 702.94a).
