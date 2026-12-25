@@ -1,0 +1,58 @@
+# Thought Lash's ability is paid with the top card of the library: twice against Shock prevents both its damage. The upkeep
+# takes one more card, and with the library empty the ability can't be activated.
+
+[Bot1 Deck]
+Thought Lash
+Gleemox x4
+Island x2
+Memnite
+Ornithopter
+Murder
+Terror
+
+
+[Bot2 Deck]
+Gleemox
+Shock
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Lash.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Thought Lash.Activate
+Bot1.Battlefield.Thought Lash.Activate
+? Exile.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile.Count = 3
+? Bot1.Library.Count = 1
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 0
+! Bot1.Battlefield.Thought Lash.Activate(Cost: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Terror.Colors.Count = 1
+Bot1.Battlefield.Thought Lash.Tapped = false
