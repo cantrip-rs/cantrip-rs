@@ -1,0 +1,11 @@
+{
+  "name": "Apocalypse Demon",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Demon",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Flying\nApocalypse Demon's power and toughness are each equal to the number of cards in your graveyard.\nAt the beginning of your upkeep, tap this creature unless you sacrifice another creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
