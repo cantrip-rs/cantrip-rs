@@ -1,0 +1,53 @@
+# Novijen Sages pays with two of its own +1/+1 counters, twice: Bot1 draws a card for each, and the Sages, 0/0 once
+# the second cost is paid, die (CR 704.5f) while the ability, independent of its source (CR 113.7a), still draws.
+# Ornithopter keeps its place with no counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Novijen Sages
+Mox Jet
+Mox Ruby
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Novijen Sages.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Novijen Sages.Activate
+Bot1.RemoveCounters(Novijen Sages: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Novijen Sages.Power = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Novijen Sages.Activate
+Bot1.RemoveCounters(Novijen Sages: 2)
+? Bot1.Battlefield.Novijen Sages = (absent)
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Novijen Sages; Black Lotus; Black Lotus

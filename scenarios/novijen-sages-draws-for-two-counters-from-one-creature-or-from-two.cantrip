@@ -1,0 +1,67 @@
+# Novijen Sages (graft 4) enters 4/4 and gives a counter to Memnite, another to Bot2's Memnite. "{1}, Remove two +1/+1
+# counters from among creatures you control: Draw a card": the two may come from one creature or two (its ruling), and
+# an opponent's creature's counter pays nothing (CR 118.3). With no mana it can't be paid. On turn 3 one comes from
+# the Sages and one from Memnite; then the Sages have one, the only counter among Bot1's creatures, and the ability
+# can't be paid again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Novijen Sages
+Memnite
+Mox Jet
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Novijen Sages.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Novijen Sages.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Novijen Sages.Power = 4
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Battlefield.Novijen Sages.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Novijen Sages.Counters.PlusOnePlusOne = 2
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Novijen Sages.Activate
+! Bot1.RemoveCounters(Bot2.Battlefield.Memnite: 1; Novijen Sages: 1)
+Bot1.RemoveCounters(Novijen Sages: 1; Bot1.Battlefield.Memnite: 1)
+? Bot1.Mana =
+? Bot1.Battlefield.Novijen Sages.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+! Bot1.Battlefield.Novijen Sages.Activate(Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Novijen Sages.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
