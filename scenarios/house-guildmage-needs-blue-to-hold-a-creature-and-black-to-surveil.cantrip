@@ -1,0 +1,66 @@
+# House Guildmage: "{1}{U}, {T}: Target creature doesn't untap during its controller's next untap step. {2}{B}, {T}: Surveil 2." On turn 3 black
+# and red mana are refused for the first (CR 107.4a), and with {U} added Bot2's Island and Bot2 are refused as targets. On turn 5 blue, blue
+# and red mana are refused for the second, which {B} then pays.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+House Guildmage
+Island x4
+Swamp
+Lightning Bolt
+Counterspell
+Island x10
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.House Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.House Guildmage.Activate(Bot2.Battlefield.Memnite; Ability: #1; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.House Guildmage.Activate(Bot2.Battlefield.Island; Ability: #1)
+! Bot1.Battlefield.House Guildmage.Activate(Bot2; Ability: #1)
+Bot1.Battlefield.House Guildmage.Activate(Bot2.Battlefield.Memnite; Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.House Guildmage.Activate(Ability: #2; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.House Guildmage.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Counterspell | Lightning Bolt)
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Top = Counterspell

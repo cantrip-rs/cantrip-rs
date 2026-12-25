@@ -1,0 +1,55 @@
+# House Guildmage {2}{B}, {T}: Surveil 2. Cast on turn 1 with Mox Jet ({B}) and Mox Sapphire ({U}), it can tap from turn 3. On turn 5
+# Mox Jet and two Islands pay {2}{B} exactly (the pool is checked empty), and the Guildmage is tapped. The top two cards are Lightning
+# Bolt then Counterspell: Bot1 keeps Counterspell on top and puts Lightning Bolt into the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+House Guildmage
+Mox Sapphire
+Island x6
+Lightning Bolt
+Counterspell
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.House Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.House Guildmage.Activate(Ability: #2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Counterspell | Lightning Bolt)
+? Bot1.Library.Top = Counterspell
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.House Guildmage.Tapped = true

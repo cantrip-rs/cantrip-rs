@@ -1,0 +1,57 @@
+# House Guildmage {1}{U}, {T}: Bot2's Memnite attacks on turn 4 and is tapped. On turn 5 two Islands pay {1}{U} exactly (the pool is
+# checked empty), so the Guildmage's ability targets the Memnite and it stays tapped through Bot2's untap step of turn 6 and untaps on
+# turn 8 (CR 502.3). A player is refused as the target.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+House Guildmage
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.House Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.House Guildmage.Activate(Bot2; Ability: #1)
+Bot1.Battlefield.House Guildmage.Activate(Bot2.Battlefield.Memnite; Ability: #1)
+? Bot1.Mana =
+? Bot1.Battlefield.House Guildmage.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Bot2.Battlefield.Memnite.Tapped = false
