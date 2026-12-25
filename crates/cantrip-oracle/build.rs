@@ -509,6 +509,10 @@ fn face_fields(card: &Card, is_back: bool, source: &str, known: &HashSet<String>
             Some(_) => fields.push(format!("    {key}: Some(0),")),
         }
     }
+    let lights = attraction_lights(card, subs.iter().any(|s| s == "Attraction"), source, &name);
+    if lights != 0 {
+        fields.push(format!("    attraction_lights: {lights},"));
+    }
     if !keywords.is_empty() {
         fields.push(format!("    keywords: Keywords::of(&[{}]),", keywords.join(", ")));
     }
@@ -687,6 +691,63 @@ mod keyword_list_tests {
             let refused = fields_of(json!([word]), "This creature can't block.").expect_err(word);
             let message = refused.downcast_ref::<String>().cloned().unwrap_or_default();
             assert!(message.contains("probe.json: Keyword probe") && message.contains(&format!("\"{word}\"")), "{message}");
+        }
+    }
+}
+
+/// The numbers lit up on an Attraction (CR 718.1), `attractionLights`, as `CardDef::attraction_lights` holds them: bit n - 1 for
+/// the number n. An Attraction without them could never be visited nor start in an Attraction deck, and another card with them
+/// would, so either stops the build.
+fn attraction_lights(card: &Card, attraction: bool, source: &str, name: &str) -> u8 {
+    let mut lights = 0u8;
+    for number in card.get("attractionLights").and_then(Value::as_array).into_iter().flatten() {
+        match number.as_u64() {
+            Some(n @ 1..=6) if lights & (1 << (n - 1)) == 0 => lights |= 1 << (n - 1),
+            _ => panic!("{source}: {name}'s `attractionLights` holds {number}: each number lit up is one of 1 to 6, once (CR 718.1)"),
+        }
+    }
+    if attraction && lights == 0 {
+        panic!("{source}: {name} is an Attraction with no number lit up: give them in `attractionLights` (CR 718.1)");
+    }
+    if !attraction && lights != 0 {
+        panic!("{source}: {name} has `attractionLights` and is no Attraction (CR 718.1)");
+    }
+    lights
+}
+
+#[cfg(test)]
+mod attraction_lights_tests {
+    use super::*;
+    use serde_json::json;
+
+    fn fields_of(type_line: &str, lights: Value) -> std::thread::Result<Vec<String>> {
+        let mut card = json!({"name": "Ride probe", "type": type_line, "oracleText": "", "attractionLights": lights});
+        if card["attractionLights"].is_null() {
+            card.as_object_mut().unwrap().remove("attractionLights");
+        }
+        std::panic::catch_unwind(|| face_fields(card.as_object().unwrap(), false, "probe.json", &HashSet::new()).unwrap())
+    }
+
+    #[test]
+    fn the_numbers_lit_up_are_bits() {
+        assert!(fields_of("Artifact — Attraction", json!([2, 6])).unwrap().contains(&"    attraction_lights: 34,".into()));
+        assert!(!fields_of("Artifact", Value::Null).unwrap().iter().any(|f| f.contains("attraction_lights")));
+    }
+
+    #[test]
+    fn wrong_numbers_stop_the_build() {
+        for (type_line, lights) in [
+            ("Artifact — Attraction", Value::Null),
+            ("Artifact — Attraction", json!([])),
+            ("Artifact — Attraction", json!([0])),
+            ("Artifact — Attraction", json!([7])),
+            ("Artifact — Attraction", json!([2, 2])),
+            ("Artifact — Attraction", json!(["2"])),
+            ("Artifact", json!([2])),
+        ] {
+            let refused = fields_of(type_line, lights.clone()).expect_err(type_line);
+            let message = refused.downcast_ref::<String>().cloned().unwrap_or_default();
+            assert!(message.contains("probe.json: Ride probe") && message.contains("CR 718.1"), "{lights}: {message}");
         }
     }
 }

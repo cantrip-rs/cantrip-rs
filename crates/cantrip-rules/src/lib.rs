@@ -87,6 +87,9 @@ mod tap_by_tests;
 #[cfg(test)]
 mod attacking_tokens_tests;
 mod attach;
+mod attractions;
+#[cfg(test)]
+mod attractions_tests;
 #[cfg(test)]
 mod aura_identity_tests;
 mod counters;
@@ -998,13 +1001,17 @@ impl Game {
             let p = PlayerId(seat as u8);
             // A shuffled library is dealt in its shuffled order, so that an object's id says nothing of where its card
             // was in the decklist. The generator draws as shuffling the dealt library would.
-            let mut deck = deck.clone();
+            // The cards with an Astrotorium card back are no part of it: they are the player's Attraction deck, which begins the
+            // game in the command zone, shuffled as well (CR 718.2, 103.3a).
+            let (mut attractions, mut deck): (Vec<CardId>, Vec<CardId>) = deck.iter().copied().partition(|&card| cards.get(card).attraction_lights != 0);
             if setup.shuffle {
                 turn::permute(&mut state, &mut deck);
+                turn::permute(&mut state, &mut attractions);
             }
             let library = deck.iter().map(|&card| (card, Zone::library(p)));
+            let attractions = attractions.iter().map(|&card| (card, Zone::attraction_deck(p)));
             let sideboard = setup.sideboards.get(seat).into_iter().flatten().chain(&setup.basic_lands_outside).map(|&card| (card, Zone::sideboard(p)));
-            for (card, zone) in library.chain(sideboard).collect::<Vec<_>>() {
+            for (card, zone) in library.chain(sideboard).chain(attractions).collect::<Vec<_>>() {
                 let id = state.push_obj(Obj::new(card, p, zone));
                 state.zone_push(zone, id);
             }
@@ -5377,6 +5384,14 @@ impl cantrip_api::Game for Cx<'_> {
         designations::venture_into_the_dungeon(self, player).map_err(|_| Suspend)
     }
 
+    fn open_attraction(&mut self, player: PlayerId) -> Result<Option<ObjectId>, Suspend> {
+        attractions::open(self, player).map_err(|_| Suspend)
+    }
+
+    fn roll_to_visit_attractions(&mut self, player: PlayerId) {
+        attractions::roll_to_visit(self, player);
+    }
+
     fn increase_speed(&mut self, player: PlayerId, amount: u8) {
         speed::increase(self, player, amount);
     }
@@ -5435,12 +5450,12 @@ pub use cantrip_state::ContinuousEffect;
 #[allow(dead_code)]
 fn _assert_rng_is_state(_: Rng) {}
 
-/// Whether `player` may not see what `id` is: a card in a library, in another player's hand or sideboard, or face down
+/// Whether `player` may not see what `id` is: a card in a library or an Attraction deck, in another player's hand or sideboard, or face down
 /// where they have not seen it (CR 401.2, 402.3, 406.3, 708.5).
 fn hidden_from(state: &GameState, player: PlayerId, id: ObjectId) -> bool {
     let obj = state.obj(id);
     match obj.zone.kind() {
-        ZoneKind::Library => true,
+        ZoneKind::Library | ZoneKind::AttractionDeck => true,
         ZoneKind::Hand | ZoneKind::Sideboard => obj.zone.player != player,
         // A face-down permanent or spell: its controller may look at it (CR 708.5).
         ZoneKind::Battlefield | ZoneKind::PhasedOut | ZoneKind::Stack => obj.face_down && obj.controller != player,

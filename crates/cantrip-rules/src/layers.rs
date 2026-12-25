@@ -1354,7 +1354,8 @@ fn at(cx: &Ctx, o: &ObjCtx, stage: &Stage, watch: bool) -> std::rc::Rc<Snap> {
 /// Applies the entries of `stage` from step `from` on, and its extra entry, to the object.
 fn apply_steps(cx: &Ctx, o: &ObjCtx, stage: &Stage, from: usize, snap: &mut Snap, watch: bool) {
     // A card outside the game is affected by nothing but its own characteristic-defining abilities (CR 400.11c).
-    if o.obj.zone.is(ZoneKind::Sideboard) {
+    // Nor does anything reach the face-down cards of an Attraction deck (CR 718.2), which have no characteristic to read.
+    if o.obj.zone.is(ZoneKind::Sideboard) || o.obj.zone.is(ZoneKind::AttractionDeck) {
         return;
     }
     let noting = cx.state.statics_seen && static_sources(cx.cards, cx.state).continuing;
@@ -2782,7 +2783,7 @@ fn candidates(cx: &Ctx, entry: &GEntry) -> Vec<ObjectId> {
             .copied()
             .filter(|&id| {
                 let obj = state.obj(id);
-                !obj.zone.is(ZoneKind::Sideboard) && !obj.zone.is(ZoneKind::PhasedOut) && obj.became.is_none()
+                !obj.zone.is(ZoneKind::Sideboard) && !obj.zone.is(ZoneKind::PhasedOut) && !obj.zone.is(ZoneKind::AttractionDeck) && obj.became.is_none()
             })
             .collect(),
         GKind::Static { .. } | GKind::Given { .. } | GKind::Retained { .. } => state.battlefield().to_vec(),

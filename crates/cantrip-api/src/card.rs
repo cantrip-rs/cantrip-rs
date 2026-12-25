@@ -4517,6 +4517,12 @@ pub struct CardDef {
     pub loyalty: Option<i32>,
     /// A battle's printed defense (CR 310.4a): it enters with that many defense counters (CR 310.4b).
     pub defense: Option<i32>,
+    /// An Attraction's lit-up numbers (CR 718.1), those a roll to visit is compared with (CR 702.159a): bit n - 1 for the
+    /// number n, 1 to 6. 0 for a card without an Astrotorium card back: every Attraction has a number lit, and no other card
+    /// has one, so a card with any is one that starts in an Attraction deck (CR 718.2) and goes to the junkyard (CR 718.6).
+    /// Attractions of one name are printed with different numbers lit; this is one of the versions, the one its content file
+    /// holds (`attractionLights`).
+    pub attraction_lights: u8,
     pub keywords: Keywords,
     /// Its printed toxic N (CR 702.164a), 0 for none: a keyword ability, part of its copiable values and lost as keywords
     /// are. What the layers grant is added to it (`Chars::toxic`, its total toxic value, CR 702.164b).
@@ -5150,6 +5156,7 @@ impl CardDef {
         toughness: None,
         loyalty: None,
         defense: None,
+        attraction_lights: 0,
         keywords: Keywords::NONE,
         toxic: 0,
         riot: false,

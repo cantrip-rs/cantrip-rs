@@ -5128,6 +5128,33 @@ Ulamog). A companion is below. The
 benchmark is unchanged within the noise (2026-10-16, alternating: 57.4 (an outlier), 12.06, 14.10 us before and 13.87,
 12.45, 11.12 us after).
 
+### Attractions
+
+An Attraction deck (CR 718.2) is a supplementary deck that exists in the command zone. The state keeps it as a list of its own
+for each player, `ZoneKind::AttractionDeck` (`Zone::attraction_deck(p)`), because its order counts and nobody may look at it,
+and neither is so of the rest of the command zone. A deck names its Attraction cards among its others: `Game::new` sets apart
+every card with `CardDef::attraction_lights` before the deck is counted, shuffled or dealt, so no list, request or protocol
+field is added for them. They are shuffled with the library (CR 103.3a). To a client a card there is one in the command zone,
+and it is not listed or counted.
+
+`attraction_lights` is the lit-up numbers (CR 718.1), a bit for each, and is also what says a card has an Astrotorium card
+back. Content JSON writes them as `attractionLights`, `[2, 6]`. Cards with one name are printed with different numbers;
+content holds one version of each, the one Scryfall's `oracle_cards` gives. The numbers are printed values, so they are read
+from the card whose printed values the permanent has: a copy of an Attraction has the copied card's.
+
+`cantrip_rules::attractions` is the rules' own part. `Game::open_attraction(p)` puts the top card onto the battlefield through
+the one way every permanent enters (CR 701.51b); a trigger on it is a trigger on a `ZoneChange` from the Attraction deck.
+`Game::roll_to_visit_attractions(p)` rolls the die through `Game::roll_die`, so what watches or changes a roll sees it, and
+then records `Event::RolledToVisit` and one `Event::AttractionVisited` for each Attraction visited, as one batch (CR 701.52a).
+The turn-based action of the precombat main phase (CR 703.4g) is the same call, after the lore counters and only with an
+Attraction. A visit ability is an ordinary triggered ability on `AttractionVisited` of its own permanent (CR 702.159a,
+`cantrip_mechanics::attractions::visit`), and "you've visited" is read from the history.
+
+An Attraction card never reaches a hand, a library or a graveyard: a move there becomes a move to the command zone (CR 718.6),
+a replacement effect of the rules (`replace::Origin::Astrotorium`), beside the others that apply to the move, that may apply
+again to the event it changed. The cards it put there are the "junkyard" (718.6a): no zone, only the Attraction cards a player
+owns in `Zone::COMMAND`. A token or a copy of a card has no such card back.
+
 ### Actions with an opening hand
 
 After the mulligans and before the first turn, each player in turn order takes the actions their opening hand allows (CR

@@ -3043,6 +3043,15 @@ pub trait Game: Query {
     /// 309.4c). The one who ventures out of the bottommost room completes the dungeon (CR 701.49c, 309.7) and enters one they
     /// choose. Nothing happens to one who can't venture (`CardDef::cant_venture`).
     fn venture_into_the_dungeon(&mut self, player: PlayerId) -> Result<(), Suspend>;
+    /// `player` opens an Attraction (CR 701.51b): the top card of their Attraction deck is turned face up and put onto the
+    /// battlefield under their control. The permanent, or none where nothing was opened: a player without an Attraction deck,
+    /// or with none left in it, opens nothing (CR 701.51a, 609.3). "Whenever you open an Attraction" listens for the card put
+    /// onto the battlefield from there (`Event::ZoneChange` from `ZoneKind::AttractionDeck`, CR 701.51c).
+    fn open_attraction(&mut self, player: PlayerId) -> Result<Option<ObjectId>, Suspend>;
+    /// `player` rolls to visit their Attractions (CR 701.52a): a six-sided die, `Event::RolledToVisit` with its result, and an
+    /// `Event::AttractionVisited` for each Attraction they control with that number lit up, whose visit abilities trigger. They
+    /// roll with no Attraction too.
+    fn roll_to_visit_attractions(&mut self, player: PlayerId);
     /// `player`'s speed increases by `amount` (CR 702.179): from none it becomes `amount` (CR 702.179c), and it goes no
     /// higher than 4, the max speed (CR 702.179e; the Aetherdrift release notes: "can't increase it any higher").
     fn increase_speed(&mut self, player: PlayerId, amount: u8);

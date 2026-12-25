@@ -472,7 +472,8 @@ fn place_of(zone: Zone) -> Place {
         ZoneKind::Stack => (ZoneObs::Stack, 0),
         // What is in no zone - a token that left the battlefield, an object a question names that has become another - is
         // out of the command zone's way.
-        ZoneKind::Command | ZoneKind::Gone => (ZoneObs::Command, 0),
+        // An Attraction deck is in the command zone (CR 718.2); its cards, which nobody sees, are in no observation.
+        ZoneKind::Command | ZoneKind::AttractionDeck | ZoneKind::Gone => (ZoneObs::Command, 0),
     };
     Place { zone: zone_obs, player }
 }
