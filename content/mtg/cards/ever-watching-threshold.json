@@ -1,0 +1,6 @@
+{
+  "name": "Ever-Watching Threshold",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent attacks, if they attacked you and/or a planeswalker you control, draw a card."
+}
