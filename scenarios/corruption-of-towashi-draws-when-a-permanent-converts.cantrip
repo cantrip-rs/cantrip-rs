@@ -1,0 +1,44 @@
+# Corruption of Towashi's "whenever a permanent you control transforms" triggers when one converts (the Transformers' 2022-10-14
+# rulings): Cyclonus, Cybertronian Fighter converts as it deals combat damage on turn 5, and the draw is offered. The hand is the
+# Island and Lotus of the turn's draws, that draw and the draw of the additional beginning phase.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Corruption of Towashi
+Cyclonus, the Saboteur
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Corruption of Towashi.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cyclonus, the Saboteur.Cast(Ability: More Than Meets)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Cyclonus, Cybertronian Fighter.Transformed = true
+Bot1.Attack(Cyclonus, Cybertronian Fighter)
+Bot1.Accept
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Cyclonus, the Saboteur.Tapped = false
+
+[Expect]
+Bot1.Hand.Count = 5

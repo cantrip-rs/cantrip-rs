@@ -8,11 +8,12 @@ const MAY_DRAW_ONCE_EACH_TURN: Question = Question::new("Draw", "draw a card?", 
 /// "Whenever a permanent you control transforms or a permanent you control enters transformed" (CR 701.27a, 701.27h): turned over in
 /// either direction, or a double-faced permanent entering with its back face up, a modal one played as that face included (CR
 /// 712.9). The card's 2023-04-14 ruling, that modal ones can't enter transformed, is of the rules before they could transform (the
-/// 2025-09-19 rulings: "a change from previous rules"). Not at all once its controller has chosen to draw with it this turn (CR
+/// 2025-09-19 rulings: "a change from previous rules"). Converting counts (the Transformers' 2022-10-14 rulings: an ability that
+/// triggers whenever a permanent transforms also triggers whenever one converts). Not at all once its controller has chosen to draw with it this turn (CR
 /// 603.2h). Only Corruption of Towashi prints it.
 fn yours_transforms_or_enters_transformed(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     let transformed = match event {
-        Event::Transformed { object, .. } => *object,
+        Event::Transformed { object, .. } | Event::Converted { object } => *object,
         Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.obj(*new).transformed => *new,
         _ => return None,
     };
