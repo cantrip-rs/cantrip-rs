@@ -1,0 +1,77 @@
+# Among three players Herald of Leshrac takes Bot2's Forest, then Bot3's Mountain and Bot2's Swamp, and is 5/7. Murdered, it
+# gives each player the lands they own.
+
+[Bot1 Deck]
+Herald of Leshrac
+Black Lotus
+Gleemox x4
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Swamp
+Gleemox x3
+Murder
+Swamp
+Island x20
+
+[Bot3 Deck]
+Mountain
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Herald of Leshrac.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Choose(Bot2.Battlefield.Forest)
+[T5 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Choose(Bot3.Battlefield.Mountain; Bot2.Battlefield.Swamp)
+? Bot1.Battlefield.Herald of Leshrac.Power = 5
+? Bot1.Battlefield.Herald of Leshrac.Toughness = 7
+[T8 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Herald of Leshrac)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Forest.Tapped = false
+Bot2.Battlefield.Swamp.Tapped = false
+Bot3.Battlefield = Mountain
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Mountain = (absent)

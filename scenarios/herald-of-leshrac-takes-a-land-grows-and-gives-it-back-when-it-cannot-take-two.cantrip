@@ -1,0 +1,56 @@
+# Herald of Leshrac takes Bot2's Forest on T3 and is 3/5: the Island Bot1 owns doesn't count. On T5 it needs two lands and only
+# the Swamp is left, so it is sacrificed and the Forest goes back, and stays with Bot2 on the next turn.
+
+[Bot1 Deck]
+Herald of Leshrac
+Black Lotus
+Gleemox x4
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Swamp
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Herald of Leshrac.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Bot1.Battlefield.Herald of Leshrac.Power = 2
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Bot2.Battlefield.Forest)
+? Bot1.Battlefield.Forest.Tapped = false
+? Bot1.Battlefield.Herald of Leshrac.Power = 3
+? Bot1.Battlefield.Herald of Leshrac.Toughness = 5
+? Bot1.Battlefield.Herald of Leshrac.Keywords = Flying
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Herald of Leshrac; Black Lotus
+? Bot1.Battlefield.Forest.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Swamp; Forest
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Swamp; Forest
+Bot1.Battlefield.Island.Tapped = false
