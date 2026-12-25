@@ -1,0 +1,42 @@
+# Deglamer targets only an artifact or enchantment (CR 115.1): Bot2's Island is refused; the Sol Ring (artifact) is the legal target and is shuffled into
+# Bot2's library. Bot2 shuffles once.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Deglamer
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Sol Ring
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Deglamer.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Deglamer.Cast(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Sol Ring = (absent)
+? Bot2.Library.Count = 16
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Deglamer; Black Lotus
+Bot2.Shuffles = 1
