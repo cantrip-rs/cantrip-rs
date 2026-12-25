@@ -1,0 +1,45 @@
+# Cloudform ({1}{U}{U}) enters, becomes an Aura, and is attached to the manifested Grizzly Bears: a 2/2 with flying and hexproof, which Bot2's
+# Lightning Bolt can't target. On turn 3 Ornithopter alone could block it; turned face up for {1}{G} it stays enchanted.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Cloudform
+Island
+Forest
+Swamp x2
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cloudform.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cloudform.Subtypes = Aura
+? Bot1.Battlefield..FaceDownName = Grizzly Bears
+? Bot1.Battlefield..Keywords = Flying; Hexproof
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.#1)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Cloudform.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Keywords = Flying; Hexproof
