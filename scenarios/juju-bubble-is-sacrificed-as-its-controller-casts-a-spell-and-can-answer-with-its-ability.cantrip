@@ -1,0 +1,47 @@
+# Juju Bubble: Bot1 casting Memnite plays a card (CR 701.18b), so the Bubble's ability triggers, and Bot1 still activates it for
+# {2} before it is sacrificed. A spell Bot2 casts does nothing to it.
+
+[Bot1 Deck]
+Gleemox x3
+Juju Bubble
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Juju Bubble.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Juju Bubble
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Juju Bubble.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Juju Bubble
+Turn = 3
+Bot1.Life = 21

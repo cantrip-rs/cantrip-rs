@@ -1,0 +1,43 @@
+# Juju Bubble: {2} gains 1 life, and {1} pays its cumulative upkeep (CR 702.24a). A land Bot2 plays leaves it alone; the one
+# Bot1 plays is a card played (CR 701.18b), and it is sacrificed.
+
+[Bot1 Deck]
+Gleemox x3
+Juju Bubble
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Juju Bubble.Cast
+? Bot1.Mana = {R}{R}
+Bot1.Battlefield.Juju Bubble.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Juju Bubble.Counters.Age = 1
+Bot1.Hand.Island.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Juju Bubble
+Turn = 3
