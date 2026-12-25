@@ -1293,6 +1293,8 @@ impl Copiable {
     pub const STATED_COPY_EFFECT: u16 = 1 << 12;
     /// `stated_pt` holds the object the text names (`naming_source`), and no power and toughness.
     pub const STATED_SOURCE: u16 = 1 << 13;
+    /// "Copy this spell except for its epic ability" (`without_epic`).
+    pub const STATED_NO_EPIC: u16 = 1 << 14;
     /// The bits that are no exception.
     const STATED_FACES: u16 = Copiable::STATED_BACK_UP | Copiable::STATED_OWN_FACES | Copiable::STATED_FACES_OF | Copiable::STATED_COPY_EFFECT;
 
@@ -1364,6 +1366,17 @@ impl Copiable {
     /// "Except it has no mana cost" (CR 707.9b): its mana value is 0 and it cannot be cast for a cost.
     pub fn has_no_cost(&self) -> bool {
         self.stated & Copiable::STATED_NO_COST != 0
+    }
+
+    /// "Except for its epic ability" (CR 702.50a, 707.9b): the copy's text is without epic, and so is that of a copy of it.
+    pub fn without_epic(mut self) -> Copiable {
+        self.stated |= Copiable::STATED_NO_EPIC;
+        self
+    }
+
+    /// Whether these are a spell's values without its epic ability (`without_epic`).
+    pub fn has_no_epic(&self) -> bool {
+        self.stated & Copiable::STATED_NO_EPIC != 0
     }
 
     /// "Except it's legendary" (`Some(true)`) or "except it isn't legendary" (`Some(false)`, CR 707.9b, 205.4): whether it
@@ -5468,6 +5481,10 @@ mod copiable_tests {
         let again = ob.legendary().with_loyalty(-3).costless();
         assert_eq!((again.legendary_stated(), again.stated_loyalty(), again.has_no_cost()), (Some(true), Some(-3), true));
         assert_eq!(again.nonlegendary().legendary_stated(), Some(false));
+        // "Except for its epic ability" (CR 702.50a) is an exception of its own, kept under a later one and by the faces.
+        let no_epic = plain.without_epic();
+        assert!(no_epic.has_exceptions() && no_epic.has_no_epic() && !plain.has_no_epic() && !no_epic.has_no_cost());
+        assert!(no_epic.costless().nonlegendary().has_no_epic() && no_epic.from_faces(Some(CardId(7)), true).has_no_epic());
         // A stated power and toughness, and the faces of a double-faced object (no exception, CR 707.8a), read back.
         assert_eq!((plain.pt(), plain.sized(4, -1).pt()), (None, Some((4, -1))));
         // The object a text names has their place: a stated power and toughness leaves the ability that reads it behind.
