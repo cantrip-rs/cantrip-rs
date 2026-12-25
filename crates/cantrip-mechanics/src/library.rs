@@ -1639,6 +1639,15 @@ pub fn exile_top_face_down_may_look_and_play(g: &mut dyn Game, from: PlayerId, c
     exile_face_down_may_look_and_play(g, &top, who, grant)
 }
 
+/// "Exile the top `count` cards of `from`'s library face down", exiled with the ability's source, whose text says "You may look at cards
+/// exiled with this [permanent]" (CR 406.3, 607.2a): whoever controls the source may look at them, and one who once could still may.
+/// Colfenor's Plans and Grimoire Thief print it.
+pub fn exile_top_face_down_with_this(g: &mut dyn Game, item: &StackItem, from: PlayerId, count: usize) {
+    let cards = top_of_library(g, from, count);
+    let exiled = g.exile_face_down(&cards, Some(g.linked(item)));
+    g.controller_may_look(&exiled);
+}
+
 /// "Exile [these cards] face down. `who` may look at and play [them]" under `grant` (CR 406.3, 601.3, 305.1): the cards leave
 /// together face down, `who` looks at each that really reached exile (a replacement may send it elsewhere), and may play it under
 /// the grant. The cards still in exile. Black Cat, Cunning Thief (two chosen cards of a looked-at nine) and Outrageous Robbery

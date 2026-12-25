@@ -3,11 +3,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose, cloak, effects, select, targets};
 use cantrip_oracle as oracle;
 
-/// "Target face-down creature" (CR 115.1, 708.2): a face-down permanent on the battlefield is a 2/2 creature, whoever controls it.
-fn face_down_creature(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if targets::permanent(q, id) && q.obj(id).face_down && q.chars(id).is(CardType::Creature))
-}
-
 /// "Face-up ... with disguise" (CR 702.168a, 708.2): a permanent that is face up and has disguise. Only this card asks it.
 fn face_up_with_disguise(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     Verdict::each(choice, |id| !q.obj(id).face_down && q.chars(id).keywords.has(Keyword::Disguise))
@@ -34,7 +29,7 @@ fn exile_disguise_creatures_face_down_and_cloak_them(g: &mut dyn Game, item: &St
 /// "Choose one or both" (CR 700.2): the modes are carried out in the order printed (CR 608.2c), so a creature turned face up by the
 /// first can be exiled and cloaked by the second.
 static MODAL: ModalDef = modes(&[
-    mode(effects::turn_first_target_face_up, "Turn target face-down creature face up.").targets(&[target(face_down_creature)]),
+    mode(effects::turn_first_target_face_up, "Turn target face-down creature face up.").targets(&[targets::FACE_DOWN_CREATURE]),
     mode(
         exile_disguise_creatures_face_down_and_cloak_them,
         "Exile any number of face-up creatures you control with disguise in a face-down pile, shuffle that pile, then cloak them.",

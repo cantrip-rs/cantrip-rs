@@ -309,6 +309,21 @@ pub fn at_next_end_step_about_what_it_became<const ABILITY: u8>(g: &mut dyn Game
     Ok(())
 }
 
+/// "Return it to the battlefield under its owner's control at the beginning of the next end step and you skip your next draw step" (CR
+/// 603.7, 614.10) from a dies ability: sets up the card's delayed ability number 0, `RETURN_IT_TO_THE_BATTLEFIELD`, about what the
+/// creature became, and has the ability's controller skip the draw step now, whatever becomes of the card (the ruling). Molten
+/// Firebird and Ivory Gargoyle print it.
+pub fn return_it_at_next_end_step_and_skip_next_draw_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    at_next_end_step_about_what_it_became::<0>(g, item)?;
+    g.skip_next(item, item.controller, SkippedPart::DrawStep);
+    Ok(())
+}
+
+/// The delayed ability of "return it to the battlefield under its owner's control at the beginning of the next end step" (CR 603.7c),
+/// the body of `return_subject_to_battlefield`.
+pub const RETURN_IT_TO_THE_BATTLEFIELD: AbilityDef =
+    delayed_trigger(return_subject_to_battlefield, "Return it to the battlefield under its owner's control at the beginning of the next end step.");
+
 /// `at_next_end_step_about` for "at the beginning of the next upkeep" (CR 503.1, 603.7): the next upkeep step to begin,
 /// whoever's turn it is in, carrying the objects `created` (CR 603.7c). Firion, Wild Rose Warrior sacrifices its token then
 /// (`sacrifice_created`); The Eagles Are Coming! carries the creatures it returned.

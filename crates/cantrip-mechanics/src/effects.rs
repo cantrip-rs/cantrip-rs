@@ -1198,6 +1198,14 @@ pub fn distribute_plus_one_counters(g: &mut dyn Game, item: &StackItem) -> Resul
     Ok(())
 }
 
+/// "Look at target face-down creature" (CR 708.5): the controller of the ability sees the card it is, which stays face down and shown to
+/// nobody else. Nothing happens if the target is no longer legal (CR 608.2b). Aven Soulgazer and Smoke Teller print it.
+pub fn look_at_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.look_at(item.controller, &[permanent]);
+    Ok(())
+}
+
 /// "Turn target face-down creature face up" (CR 708.2, 708.7, 708.8): the controller of the spell or ability turns it up, even
 /// where the creature is an opponent's; a manifested or cloaked instant or sorcery card is revealed and stays face down (CR
 /// 701.40g, 701.58g). Nothing happens if the target is no longer legal, one already turned up included (CR 608.2b). Break Open
@@ -4617,7 +4625,8 @@ pub fn may_return_this_card_from_graveyard_to_hand(g: &mut dyn Game, item: &Stac
 /// "Return this card from your graveyard to the battlefield" and "Put this card from your hand onto the battlefield" (CR
 /// 400.7): the ability's own source, put onto the battlefield untapped under its controller; nothing if it is no longer the
 /// object the ability came from (the core skips a card that changed zones). Darklight Phoenix and Cauldron Familiar print
-/// the first, Urban Retreat and Talon Gates of Madara the second.
+/// the first, Urban Retreat and Talon Gates of Madara the second, and Derevi, Empyrial Tactician puts
+/// itself there from the command zone the same way.
 pub fn return_this_card_to_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.put_onto_battlefield(item.object, item.controller, false)?;
     Ok(())
@@ -4910,6 +4919,27 @@ pub fn may_exile_first_target_with_this(g: &mut dyn Game, item: &StackItem) -> R
     if crate::targets::object(g, item, 0).is_some() && ask_may(g, item.controller, item.object, Purpose::Optional)? {
         exile_first_target_with_this(g, item)?;
     }
+    Ok(())
+}
+
+/// "Exile this [permanent]" (CR 701.13a) as the whole of an ability: its source, if it is still the permanent it was (CR 400.7), so one
+/// that has died since stays in the graveyard. Molten Firebird and Ivory Gargoyle print it.
+pub fn exile_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.exile_all(&[item.object]);
+    Ok(())
+}
+
+/// "Exile this [permanent] and target [permanent]" (CR 608.2b, 701.13a): the source is exiled whatever became of the target, and the
+/// target is exiled only if it is still legal as the ability resolves. A target that is the source itself is exiled once. Giant
+/// Trap Door Spider, Hunting Kavu and Mangara of Corondor print it.
+pub fn exile_this_and_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let mut all = vec![item.object];
+    if let Some(permanent) = crate::targets::object(g, item, 0)
+        && permanent != item.object
+    {
+        all.push(permanent);
+    }
+    g.exile_all(&all);
     Ok(())
 }
 
@@ -5671,6 +5701,15 @@ pub fn first_target_loses_flying(g: &mut dyn Game, item: &StackItem) -> Result<(
     if let Some(creature) = crate::targets::object(g, item, 0) {
         g.add_effect(item.object, creature, EffectKind::LoseKeywords(Keywords::of(&[Keyword::Flying])), Duration::EndOfTurn);
     }
+    Ok(())
+}
+
+/// "This creature loses [keyword] until end of turn" (CR 611.2a, 613.1f, 400.7): the keywords of `KEYWORDS` leave this creature
+/// from its ability as it resolves, until the end of the turn; a creature that has left the battlefield since is a new object,
+/// which gets nothing. Tidewater Minion and Torpid Moloch lose defender, Zerapa Minotaur first
+/// strike, Ribbon Snake flying and Vintara Elephant trample.
+pub fn this_loses_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_effect(item.object, item.object, EffectKind::LoseKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
     Ok(())
 }
 
