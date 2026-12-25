@@ -2443,6 +2443,11 @@ pub mod filters {
     pub fn artifact(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
         q.chars(id).is(CardType::Artifact)
     }
+    /// A legendary card (CR 205.4a), as "Discard a legendary card" takes it from the payer's hand. Solitary Cell and Niambi, Esteemed Speaker
+    /// discard one.
+    pub fn legendary_card(q: &dyn Query, _: &Asker, card: ObjectId) -> bool {
+        q.chars(card).supertypes.legendary
+    }
     /// "Another artifact" (CR 109.1, 701.21a): an artifact other than the source of the cost. The permanents a cost can
     /// sacrifice are the paying player's own, so no controller check is needed. Hungering Puppetbeast, Legion Extruder and
     /// Repurposing Bay sacrifice one.
