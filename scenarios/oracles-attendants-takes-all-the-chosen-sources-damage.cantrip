@@ -1,0 +1,89 @@
+# Oracle's Attendants (1/5): "{T}: All damage that would be dealt to target creature this turn by a source of your
+# choice is dealt to this creature instead" (CR 609.7a, 614.9). {3}{W} can't be paid with red mana. Bot2's Fencing Ace
+# (1/1 double strike) attacks and Bot1's Yoked Ox blocks. An artifact is refused as the target; with the Ox as the
+# target and the Ace as the source, both of its hits are dealt to the Attendants. Bot2's Shock at the Ox is another
+# source and is dealt to it.
+
+[Bot1 Deck]
+Mox Ruby x4
+Oracle's Attendants
+Mox Pearl
+Yoked Ox
+Island x25
+
+[Bot2 Deck]
+Mox Pearl x2
+Mox Ruby
+Fencing Ace
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Oracle's Attendants.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oracle's Attendants.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Fencing Ace.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Fencing Ace > Bot1)
+Bot1.Block(Yoked Ox > Fencing Ace)
+Bot2.Pass
+! Bot1.Battlefield.Oracle's Attendants.Activate(Bot1.Battlefield.Mox Ruby)
+Bot1.Battlefield.Oracle's Attendants.Activate(Bot1.Battlefield.Yoked Ox)
+? Bot1.Battlefield.Oracle's Attendants.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fencing Ace)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Oracle's Attendants.Damage = 2
+? Bot1.Battlefield.Yoked Ox.Damage = 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Oracle's Attendants.Damage = 2
+Bot1.Battlefield.Yoked Ox.Damage = 2

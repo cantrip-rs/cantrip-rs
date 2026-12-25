@@ -1,0 +1,8 @@
+{
+  "name": "Oracle's Attendants",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "{T}: All damage that would be dealt to target creature this turn by a source of your choice is dealt to this creature instead."
+}
