@@ -1,0 +1,47 @@
+# Natural Obsolescence targets only an artifact (CR 115.1): Bot2's Phyrexian Arena (enchantment) is refused and the Sol Ring is the target.
+# Bot2 casts Black Lotus (black) for Phyrexian Arena and pays Sol Ring with an Island. The Sol Ring goes to the bottom: 16 cards after the
+# turn-2 draw become 17, and Bot2 does not shuffle.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Natural Obsolescence
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Sol Ring
+Phyrexian Arena
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Phyrexian Arena.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Natural Obsolescence.Cast(Bot2.Battlefield.Phyrexian Arena)
+Bot1.Hand.Natural Obsolescence.Cast(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Sol Ring = (absent)
+? Bot2.Library.Count = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Natural Obsolescence; Black Lotus
+Bot2.Shuffles = 0
+Bot2.Library.Count = 17

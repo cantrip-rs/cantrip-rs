@@ -1,0 +1,6 @@
+{
+  "name": "Natural Obsolescence",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Put target artifact on the bottom of its owner's library."
+}
