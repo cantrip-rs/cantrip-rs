@@ -1,0 +1,49 @@
+# Words of Worship: the replacement lasts only "this turn" (CR 514.2). Bot1 uses it on turn 7 as in the other scenario; on turn 9
+# its normal draw is not replaced: it draws a card and stays at 25 life, with no further gain.
+[Bot1 Deck]
+Island x2
+Compulsion
+Words of Worship
+Plains x3
+Plains x10
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Compulsion.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Words of Worship.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Words of Worship.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Compulsion.Activate(Ability: Discard a card)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main1]
+? Bot1.Life = 25
+? Bot1.Hand.Count = 4
+[Expect]
+Turn = 9
+Bot1.Life = 25
