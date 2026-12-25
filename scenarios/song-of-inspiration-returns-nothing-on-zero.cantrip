@@ -1,0 +1,35 @@
+# Black Lotus adds 0 to the 1, and Xenosquirrels makes the result 0, which is on no row: Black Lotus stays in the graveyard.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Xenosquirrels
+Song of Inspiration
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Song of Inspiration.Cast
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Modes(to make it 0)
+
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 0 (natural 1)
+Bot1.Hand = Island; Island
+Bot1.Graveyard = Song of Inspiration; Black Lotus; Black Lotus
