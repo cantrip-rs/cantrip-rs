@@ -1,0 +1,57 @@
+# Errant and Giada {1}{W}{U} 2/3: "Flash. Flying. You may look at the top card of your library any time. You may cast spells with flash or
+# flying from the top of your library." Shows: only Bot1 sees the top card (CR 401.2). Storm Crow (flying) is refused while there is no blue
+# mana for it and then cast from the top for exactly {1}{U}; Grizzly Bears beneath it has neither keyword and is refused (CR 601.3).
+# On turn 3 it attacks over Memnite, which can't block a flier.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Errant and Giada
+Island
+Mountain
+Storm Crow
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Errant and Giada.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.MayLookAtLibraryTop = true
+? Bot2.MayLookAtLibraryTop = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Library.Storm Crow.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Library.Storm Crow.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Library.Top = Grizzly Bears
+! Bot1.Library.Grizzly Bears.Cast
+? Turn = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Errant and Giada > Bot2)
+! Bot2.Block(Memnite > Errant and Giada)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Errant and Giada; Island; Storm Crow
+Bot1.Library.Count = 12

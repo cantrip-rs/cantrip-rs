@@ -1,0 +1,46 @@
+# Errant and Giada: "Flash. ... You may cast spells with flash or flying from the top of your library." Shows: Bot1 casts it on Bot2's turn 2
+# (CR 702.8a) and then Ashcoat Bear, which has flash, from the top of the library in the same turn. Storm Crow beneath it has flying and no
+# flash: the permission is only to cast it from there, not to cast it as though it had flash (CR 601.3), so it is refused on that turn.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Errant and Giada
+Island
+Ashcoat Bear
+Storm Crow
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Errant and Giada.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Library.Ashcoat Bear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+? Bot1.Library.Top = Storm Crow
+! Bot1.Library.Storm Crow.Cast
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Errant and Giada; Ashcoat Bear
