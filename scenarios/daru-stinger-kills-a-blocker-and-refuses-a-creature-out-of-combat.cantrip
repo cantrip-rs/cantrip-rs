@@ -1,0 +1,50 @@
+# Daru Stinger ({3}{W} 1/1, amplify 1), paid with exactly {R}{R}{R}{W}, reveals two Soldier cards and enters with two +1/+1 counters. On turn 3 Bot1's
+# Memnite attacks and Bot2's Ornithopter (0/2) blocks it. "{T}: This creature deals damage equal to the number of +1/+1 counters on it to target
+# attacking or blocking creature": Bot2's Memnite, in no combat, is refused, and 2 damage kills the Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Daru Stinger
+Aven Envoy
+Benalish Hero
+Memnite
+Island
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Daru Stinger.Cast
+? Bot1.Mana =
+Bot1.Choose(Aven Envoy; Benalish Hero)
+? Bot1.Battlefield.Daru Stinger.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Daru Stinger.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+! Bot1.Battlefield.Daru Stinger.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Daru Stinger.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+? Bot1.Battlefield.Daru Stinger.Tapped = true
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Daru Stinger.Counters.PlusOnePlusOne = 2
