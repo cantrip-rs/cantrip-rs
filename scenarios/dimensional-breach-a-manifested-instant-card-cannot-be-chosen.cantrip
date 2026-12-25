@@ -1,0 +1,45 @@
+# Dimensional Breach: a player can't choose a card that can't be put onto the battlefield (the ruling). Reality Shift
+# has Bot1 manifest Counterspell, and the Breach exiles that face-down 2/2. An instant card can't enter the
+# battlefield (CR 304.4), so on turn 3 Counterspell is refused and Ornithopter returns; on turn 5 nothing does.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Reality Shift
+Dimensional Breach
+Memnite
+Ornithopter
+Counterspell
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reality Shift.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Counterspell
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dimensional Breach.Cast
+[T1 Bot1.Main2]
+? Exile = Counterspell; Memnite; Ornithopter
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Counterspell)
+Bot1.Choose(Ornithopter)
+[T5 Bot1.Main1]
+
+[Expect]
+Exile = Counterspell; Memnite
+Bot1.Battlefield = Ornithopter

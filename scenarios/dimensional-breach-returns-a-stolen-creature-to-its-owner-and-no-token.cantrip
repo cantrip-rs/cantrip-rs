@@ -1,0 +1,52 @@
+# Dimensional Breach with Bot2's Memnite under Bot1's control (Act of Treason) and two Goblin tokens under Bot2's: the
+# exiled Memnite is a card Bot2 owns, so it is Bot2 that returns it, at Bot2's upkeep and under Bot2's control. The
+# tokens have ceased to exist (CR 111.7).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Gleemox
+Act of Treason
+Dimensional Breach
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Dragon Fodder
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Memnite
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dimensional Breach.Cast
+[T3 Bot1.Main2]
+? Exile = Gleemox; Memnite
+? Bot2.Battlefield =
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Exile = Gleemox
+Bot2.Battlefield = Memnite
+Bot1.Battlefield =

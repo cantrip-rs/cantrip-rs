@@ -1,0 +1,77 @@
+# Dimensional Breach exiles every permanent, lands too. At the beginning of each player's upkeep that player returns
+# one of the exiled cards they own, not another player's: Bot2 first its Mox Ruby, then its Memnite; Bot1 its Plains,
+# then its Ornithopter. A player with none left returns nothing (turn 8).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dimensional Breach
+Plains
+Ornithopter
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dimensional Breach.Cast
+[T3 Bot1.Main2]
+? Bot1.Battlefield =
+? Bot2.Battlefield =
+? Exile = Memnite; Mox Pearl; Mox Ruby; Ornithopter; Plains
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Plains)
+! Bot2.Choose(Memnite; Mox Ruby)
+Bot2.Choose(Mox Ruby)
+[T4 Bot2.Main1]
+? Bot2.Battlefield = Mox Ruby
+? Bot1.Battlefield =
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite)
+[T6 Bot2.Main1]
+? Exile = Mox Pearl; Ornithopter
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+[T8 Bot2.Main1]
+? Exile = Mox Pearl
+? Bot2.Battlefield = Memnite; Mox Ruby
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Pearl)
+[T10 Bot2.Upkeep]
+? Stack.Count = 0
+[T10 Bot2.Main1]
+
+[Expect]
+Exile =
+Bot1.Battlefield = Mox Pearl; Ornithopter; Plains
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot2.Battlefield = Memnite; Mox Ruby

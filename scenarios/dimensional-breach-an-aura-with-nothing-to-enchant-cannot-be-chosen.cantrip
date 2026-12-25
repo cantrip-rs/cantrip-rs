@@ -1,0 +1,49 @@
+# Dimensional Breach: a player can't choose a card that can't be put onto the battlefield (the ruling). On turn 5
+# there is no creature for Bot1's Holy Strength to enchant (CR 303.4g), so it is refused and Memnite is returned; on
+# turn 7 it can be chosen, and enters attached to the Memnite: 2/3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dimensional Breach
+Memnite
+Gleemox
+Holy Strength
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dimensional Breach.Cast
+[T3 Bot1.Main2]
+? Exile = Gleemox; Holy Strength; Memnite
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Holy Strength)
+Bot1.Choose(Memnite)
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength)
+[T7 Bot1.Main1]
+
+[Expect]
+Exile = Gleemox
+Bot1.Battlefield = Holy Strength; Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 3
