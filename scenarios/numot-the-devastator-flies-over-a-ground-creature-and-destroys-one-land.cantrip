@@ -1,0 +1,50 @@
+# Llanowar Elves can't block Numot (flying, CR 702.9b). Three lands are too many for "up to two", so that choice is refused; Bot1 chooses
+# only Bot2's Forest, which leaves its own Mountain alone, and pays {2}{R} with its Moxen.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Numot, the Devastator
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Numot, the Devastator.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Numot, the Devastator > Bot2)
+! Bot2.Block(Llanowar Elves > Numot, the Devastator)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Graveyard = Forest
+Bot1.Battlefield.Mountain.Tapped = false

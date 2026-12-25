@@ -1,0 +1,67 @@
+# Numot, the Devastator hits Bot2 on turn 7 and Bot1 chooses no lands (up to two), then declines the {2}{R} payment. Both of Bot2's lands
+# stay on the battlefield; Bot2 takes 6 (20 -> 14). Bot2 discards one Island to hand size on turn 6, its only graveyard card.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island
+Plains
+Numot, the Devastator
+Mountain
+Island
+Mountain
+Island
+Island x14
+
+[Bot2 Deck]
+Swamp
+Island
+Island
+Island
+Island
+Island
+Island
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Numot, the Devastator.Cast
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Numot, the Devastator > Bot2)
+Bot1.Target()
+Bot1.Decline
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield.Count = 2
+Bot2.Graveyard.Count = 1
