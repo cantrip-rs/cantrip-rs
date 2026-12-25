@@ -1,0 +1,46 @@
+# Squirrel Sanctuary: "Whenever a nontoken creature you control dies". On turn 2 Bot2's Shock kills the Squirrel token, then
+# Bot2's second Shock kills Bot2's own Memnite: neither triggers the enchantment (nothing is on the stack after either), though
+# Bot1 has an untapped Forest to pay {1} with. The enchantment stays.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Squirrel Sanctuary
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Shock x2
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Squirrel Sanctuary.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Squirrel Token)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Squirrel Token = (absent)
+? Stack.Count = 0
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Memnite; Shock; Shock
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Squirrel Sanctuary
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 4
