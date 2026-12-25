@@ -1,0 +1,43 @@
+# Samut, Voice of Dissent: its own haste (CR 702.10) lets it attack on the turn it is cast, double strike (CR 702.4) deals its 3 power twice,
+# and vigilance (CR 702.20) leaves it untapped after it attacks. Bot2 has no creatures, so nothing blocks: 3 + 3 = 6 damage, Bot2 goes to 14.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Samut, Voice of Dissent
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Samut, Voice of Dissent.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Samut, Voice of Dissent > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 14
+Bot1.Battlefield.Samut, Voice of Dissent.Tapped = false

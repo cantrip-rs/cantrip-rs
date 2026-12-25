@@ -1,0 +1,14 @@
+{
+  "name": "Samut, Voice of Dissent",
+  "manaCost": "{3}{R}{G}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flash\nDouble strike, vigilance, haste\nOther creatures you control have haste.\n{W}, {T}: Untap another target creature.",
+  "keywords": [
+    "Flash",
+    "DoubleStrike",
+    "Vigilance",
+    "Haste"
+  ]
+}

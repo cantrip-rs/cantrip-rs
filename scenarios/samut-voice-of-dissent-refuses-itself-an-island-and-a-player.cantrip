@@ -1,0 +1,56 @@
+# Samut, Voice of Dissent: "{W}, {T}: Untap another target creature." With the Plains tapped for {W} in the declare attackers step, the ability is
+# still refused for Samut itself (the word "another"), for an Island (not a creature) and for Bot2 (not a creature), so nothing
+# is untapped (CR 115.4, 602.2). The Memnite is untapped throughout; Samut stays untapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Samut, Voice of Dissent
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Samut, Voice of Dissent.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Samut, Voice of Dissent.Activate(Bot1.Battlefield.Samut, Voice of Dissent)
+! Bot1.Battlefield.Samut, Voice of Dissent.Activate(Bot2.Battlefield.Island)
+! Bot1.Battlefield.Samut, Voice of Dissent.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Samut, Voice of Dissent.Tapped = false
+Bot1.Battlefield.Plains.Tapped = true
