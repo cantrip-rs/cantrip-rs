@@ -1,0 +1,6 @@
+{
+  "name": "Trial of Ambition",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, target opponent sacrifices a creature of their choice.\nWhen a Cartouche you control enters, return this enchantment to its owner's hand."
+}

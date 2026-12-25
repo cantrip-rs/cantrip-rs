@@ -1,0 +1,26 @@
+# Trial of Ambition: "When this enchantment enters, target opponent sacrifices a creature of their choice." Bot2 casts Ornithopter
+# (cost 0) on its turn; on Bot1's turn 3 the Trial (two mana, {1}{B}, from Mox Jet and Mox Pearl) enters and its target opponent, the
+# only one, has one creature, so the sacrifice is taken without a question: Ornithopter goes to Bot2's graveyard.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Trial of Ambition
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trial of Ambition.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield = Mox Jet; Mox Pearl; Trial of Ambition
