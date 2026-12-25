@@ -1,0 +1,32 @@
+# Gravestorm is a triggered ability (CR 702.69a): Bot2's Stifle counters it, so though a Black Lotus died this turn no copy is made, and the
+# spell itself still resolves, once.
+
+[Bot1 Deck]
+Black Lotus
+Ominous Harvest
+Swamp x18
+
+[Bot2 Deck]
+Mox Sapphire
+Stifle
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ominous Harvest.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Stifle.Cast(Stack.Ominous Harvest)
+Bot2.Pass
+Bot1.Pass
+? Stack = Ominous Harvest
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Library.Count = 11
+Bot1.Library.Count = 12
