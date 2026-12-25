@@ -1,0 +1,37 @@
+# Communal Brewing with three players: Bot1 targets both opponents, each draws a card, and the enchantment gets one ingredient counter and
+# one more for each card drawn: three.
+
+[Bot1 Deck]
+Gleemox x3
+Communal Brewing
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Communal Brewing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2; Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 8
+Bot3.Hand.Count = 8
+Bot1.Battlefield.Communal Brewing.Counters.Ingredient = 3

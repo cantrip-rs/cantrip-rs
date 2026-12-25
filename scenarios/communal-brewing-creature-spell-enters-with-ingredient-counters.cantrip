@@ -1,0 +1,47 @@
+# Communal Brewing: "whenever you cast a creature spell, that creature enters with X additional +1/+1 counters on it, where X is the
+# number of ingredient counters on this enchantment." It has two ingredient counters (one for the ability, one for the card Bot2
+# draws, as in the targeted-opponent scenario), so Llanowar Elves cast on turn 3 enters with two +1/+1 counters: a 3/3.
+# Turn 1: Black Lotus pays for Communal Brewing. Turn 3: a second Black Lotus pays {G} for the Elves.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Communal Brewing
+Llanowar Elves
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Communal Brewing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Draw]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Communal Brewing.Counters.Ingredient = 2
+Bot1.Hand.Count = 4
