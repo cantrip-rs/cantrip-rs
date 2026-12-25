@@ -1,0 +1,6 @@
+{
+  "name": "Mind's Eye",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "Whenever an opponent draws a card, you may pay {1}. If you do, draw a card."
+}

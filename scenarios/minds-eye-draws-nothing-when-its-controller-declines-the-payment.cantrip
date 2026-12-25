@@ -1,0 +1,55 @@
+# Mind's Eye ({5}) cast on turn 3 with Black Lotus (3) and two Islands. On turn 6 Bot2's draw step is an opponent's draw: Bot1 is asked to
+# pay {1} (CR 118.12). It declines; its Islands are untapped, and it draws nothing: hand stays 4. Bot1's own turn-5 draw is no opponent's draw and asks nothing (CR 603.2).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mind's Eye
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Mind's Eye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Draw]
+? Bot1.Hand.Count = 5
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Decline
+? Bot1.Hand.Count = 4
+Bot1.Pass
+[T6 Bot2.Draw]
+Bot1.Decline
+[T6 Bot2.Main1]
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Battlefield.Mind's Eye.Types = Artifact
+Bot1.Hand.Count = 4
