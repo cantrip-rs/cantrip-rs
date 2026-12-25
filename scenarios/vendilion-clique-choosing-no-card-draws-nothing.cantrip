@@ -1,0 +1,36 @@
+# "You may choose a nonland card. If you do ...": Bot1 looks at Bot2's hand and chooses none, so nothing is put into the library and Bot2 draws
+# nothing.
+
+[Bot1 Deck]
+Black Lotus
+Vendilion Clique
+Swamp x20
+
+[Bot2 Deck]
+Lightning Bolt
+Grizzly Bears
+Mountain
+Island
+Island
+Island
+Island
+Forest
+Plains
+Swamp
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Vendilion Clique.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot2.Hand = Lightning Bolt; Grizzly Bears; Mountain; Island; Island; Island; Island
+Bot2.Library = Forest; Plains; Swamp
