@@ -1,0 +1,52 @@
+# "Except for its epic ability" is part of the copy's copiable values (CR 702.50a, 707.9b), so a copy of that copy has no epic either
+# (CR 707.10): on turn 3 Bot2 Forks the copy Bot1's epic made. Fork's copy makes Bot2 a Snake for each of the 5 cards left in hand, but
+# gives Bot2 no delayed ability and no ban: Bot2's upkeep on turn 4 is empty, and Bot2 casts Mox Jet. Compare Fork on the card itself,
+# whose copy has epic (the scenario of Endless Swarm and its Fork copy).
+
+[Bot1 Deck]
+Black Lotus x3
+Endless Swarm
+Island x16
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Fork
+Mox Jet
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Endless Swarm.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Count = 3
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Stack = Endless Swarm
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Fork.Cast(Stack.Endless Swarm)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 6
+? Bot2.Battlefield.Count = 7
+? Delayed.Count = 1
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Count = 8
+Bot2.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Count = 6

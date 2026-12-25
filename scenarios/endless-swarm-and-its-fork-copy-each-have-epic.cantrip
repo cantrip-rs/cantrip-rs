@@ -1,0 +1,61 @@
+# Two epic spells under one player: Bot1 Forks its own Endless Swarm. Fork's copy keeps the epic ability (CR 707.10), and once it has
+# resolved the original, already on the stack, still does. Two cards in hand: two Snakes from each, four. From then on each of the
+# two abilities copies its own spell at each upkeep (CR 603.7): on turn 3 two copies of two Snakes, four more, though the Forked
+# copy has long ceased to exist; on turn 5, with three cards in hand, two copies of three Snakes, six more, none of the copies having epic.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Ruby x2
+Endless Swarm
+Fork
+Forest x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Endless Swarm.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Fork.Cast(Stack.Endless Swarm)
+Bot1.Pass
+Bot2.Pass
+? Stack = Endless Swarm; Endless Swarm
+Bot1.Pass
+Bot2.Pass
+? Stack = Endless Swarm
+? Bot1.Battlefield.Count = 4
+? Delayed.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+? Delayed.Count = 2
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Stack = Endless Swarm; Endless Swarm
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 10
+? Delayed.Count = 2
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Stack = Endless Swarm; Endless Swarm
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 16
+Bot1.Hand.Count = 4

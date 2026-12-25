@@ -1,0 +1,45 @@
+# Three players. On turn 4 epic's copy of Endless Swarm is on the stack when Bot1 concedes: the copy ceases to exist with its controller
+# (CR 800.4a), and epic's ability, Bot1's, never triggers again (CR 800.4d). The others play on: no upkeep has a trigger, no Snake is
+# made, and the ban was Bot1's alone, so Bot2 casts Mox Jet.
+
+[Bot1 Deck]
+Black Lotus x3
+Endless Swarm
+Island x16
+
+[Bot2 Deck]
+Mox Jet
+Island x19
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Endless Swarm.Cast
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack = Endless Swarm
+Bot1.Concede
+? Stack.Count = 0
+[T5 Bot2.Upkeep]
+? Stack.Count = 0
+[T5 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T6 Bot3.Upkeep]
+? Stack.Count = 0
+[T7 Bot2.Upkeep]
+? Stack.Count = 0
+[T7 Bot2.Main1]
+
+[Expect]
+Turn = 7
+Bot2.Battlefield = Mox Jet
+Bot3.Battlefield.Count = 0
