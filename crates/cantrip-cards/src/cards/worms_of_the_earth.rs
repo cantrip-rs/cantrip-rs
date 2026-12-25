@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, select, triggers};
+use cantrip_mechanics::{choose, select, statics, triggers};
 use cantrip_oracle as oracle;
-
-/// "Players can't play lands" (CR 101.2, 305.1): any player, any land, from anywhere and whatever allows the play. A land put
-/// onto the battlefield is not played; the next line is about that.
-fn players_cant_play_lands(_: &dyn Query, _: &Asker, _: PlayerId, _: ObjectId, _: CardId) -> bool {
-    false
-}
 
 /// "Lands can't enter the battlefield" (CR 101.2, 614.17): any permanent that would be a land there, judged as it would exist
 /// on the battlefield (CR 614.17d) - a Clone entering as a copy of Dryad Arbor can't (the example of CR 608.3e), nor can a
@@ -82,7 +76,7 @@ pub static CARD: CardDef = CardDef {
         "At the beginning of each upkeep, any player may sacrifice two lands of their choice or have this enchantment deal 5 damage to that player. If a player does either, destroy this enchantment.",
     )],
     labels: &["Sacrifice two lands", "Take 5 damage", "Neither"],
-    land_play_rules: &[players_cant_play_lands],
+    land_play_rules: &[statics::no_one_may_play_lands],
     permanent_enter_rules: &[lands_cant_enter],
     ..oracle::WORMS_OF_THE_EARTH
 };

@@ -1151,6 +1151,23 @@ pub fn opponents_cant_cast_spells_during_your_turn(q: &dyn Query, asker: &Asker,
     !(q.state().turn.active == asker.controller && caster != asker.controller)
 }
 
+/// "Players can't play lands" (CR 101.2, 305.1) as a `CardDef::land_play_rules` entry: any player, any land, from anywhere and
+/// whatever allows the play. A land put onto the battlefield is not played (the ruling). Worms of the Earth and Territorial Dispute
+/// print it.
+pub fn no_one_may_play_lands(_: &dyn Query, _: &Asker, _: PlayerId, _: ObjectId, _: CardId) -> bool {
+    false
+}
+
+/// "If an opponent would begin an extra turn, that player skips that turn instead" (CR 614.10, 500.7) as a `CardDef::turn_begin`
+/// entry: a turn an effect created, of an opponent of the source's controller as it would begin. The turn never begins, and nothing is
+/// used up: the next extra turn that opponent would begin is skipped too. Trouble in Pairs and Stranglehold print it.
+pub const OPPONENTS_SKIP_EXTRA_TURNS: TurnBeginRule = TurnBeginRule {
+    applies: |q, asker, turn| turn.extra && q.state().opponents(asker.controller).any(|o| o == turn.player),
+    on_skip: None,
+    question: None,
+    hint: "you skip this extra turn",
+};
+
 /// "Players can't gain life" (CR 119.7) as a `CardDef::cant_gain_life` entry: every player, its controller included, while
 /// the permanent is on the battlefield. Sunspine Lynx, Giant Cindermaw, Rampaging Ferocidon, Leyline of Punishment, Everlasting
 /// Torment and Havoc Festival print it.
