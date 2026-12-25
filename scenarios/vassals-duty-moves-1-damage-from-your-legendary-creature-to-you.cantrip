@@ -1,0 +1,101 @@
+# Vassal's Duty: "{1}: The next 1 damage that would be dealt to target legendary creature you control this turn is dealt
+# to you instead" (CR 614.9). {3}{W} can't be paid without white. Bot2 casts Shock at Bot1's Isamaru, Hound of Konda
+# (2/2). Bot1's Memnite (not legendary) and Bot2's Isamaru (not Bot1's) are refused; Bot1 activates the ability twice on
+# its own Isamaru, which takes no damage while Bot1 loses 2 life. Both are used up, and a second Shock kills it.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x4
+Vassal's Duty
+Mox Pearl
+Memnite
+Isamaru, Hound of Konda
+Island x25
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby x2
+Isamaru, Hound of Konda
+Shock x2
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vassal's Duty.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vassal's Duty.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+! Bot1.Battlefield.Vassal's Duty.Activate(Bot1.Battlefield.Memnite)
+! Bot1.Battlefield.Vassal's Duty.Activate(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Vassal's Duty.Activate(Bot1.Battlefield.Isamaru, Hound of Konda)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Vassal's Duty.Activate(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Vassal's Duty)
+? Bot1.Battlefield.Isamaru, Hound of Konda.Damage = 0
+? Bot1.Life = 18
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard = Isamaru, Hound of Konda
