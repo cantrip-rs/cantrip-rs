@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Stalked Prey",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nWhenever a creature deals combat damage to enchanted player, put a +1/+1 counter on that creature."
+}

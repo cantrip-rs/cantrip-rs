@@ -1,0 +1,67 @@
+# Curse of Stalked Prey (CR 303.4, 120.8, 510.2): it triggers only on combat damage above 0 dealt to the enchanted player. Bot1 casts it on
+# Bot2 on turn 1 and Curse of Death's Hold on Bot3 on turn 4, which makes Bot3's Thraben Inspector a 0/1. On turn 6 that Inspector
+# attacks Bot2 and deals no combat damage, so the Inspector gets no +1/+1 counter and stays at power 0. Bot2 is at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Curse of Stalked Prey
+Curse of Death's Hold
+Swamp
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Plains
+Thraben Inspector
+Plains x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Stalked Prey.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Battlefield.Plains.Activate
+Bot3.Hand.Thraben Inspector.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Death's Hold.Cast(Bot3)
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Attack(Thraben Inspector > Bot2)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Battlefield.Thraben Inspector.Power = 0
