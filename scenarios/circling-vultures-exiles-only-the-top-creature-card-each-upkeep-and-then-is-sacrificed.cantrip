@@ -1,0 +1,60 @@
+# Circling Vultures: "At the beginning of your upkeep, sacrifice this creature unless you exile the top creature card of
+# your graveyard" (CR 404.2). Careful Study leaves Bot1's graveyard, from the top, Careful Study, Ornithopter, Memnite.
+# On turn 3 the Ornithopter is exiled and on turn 5 the Memnite. On turn 7 no creature card is left, so the 3/2 flyer is
+# sacrificed.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Circling Vultures
+Careful Study
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Circling Vultures.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Ornithopter)
+Bot1.Arrange(Ornithopter; Memnite)
+? Bot1.Graveyard = Careful Study; Ornithopter; Memnite
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+! Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+? Bot1.Graveyard = Careful Study; Memnite
+[T3 Bot1.Main1]
+Bot1.Attack(Circling Vultures > Bot2)
+[T5 Bot1.Upkeep]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Memnite)
+? Bot1.Graveyard = Careful Study
+[T7 Bot1.Upkeep]
+? Bot1.Battlefield.Circling Vultures.Power = 3
+? Bot1.Battlefield.Circling Vultures.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Circling Vultures = (absent)
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot1.Graveyard = Circling Vultures; Careful Study
+Exile.Count = 2

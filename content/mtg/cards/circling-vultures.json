@@ -1,0 +1,11 @@
+{
+  "name": "Circling Vultures",
+  "manaCost": "{B}",
+  "type": "Creature — Bird",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nYou may discard this card any time you could cast an instant.\nAt the beginning of your upkeep, sacrifice this creature unless you exile the top creature card of your graveyard.",
+  "keywords": [
+    "Flying"
+  ]
+}
