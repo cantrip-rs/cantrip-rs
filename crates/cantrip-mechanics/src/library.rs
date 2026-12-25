@@ -1985,7 +1985,15 @@ pub fn reveal_until_a_land_onto_battlefield_tapped(g: &mut dyn Game, player: Pla
 /// `player`, tapped, and only the cards that were not one of them go to the bottom. U.S.S. Voyager, Lone Wanderer and Skyserpent
 /// Seeker print it.
 pub fn reveal_until_two_lands_onto_battlefield_tapped(g: &mut dyn Game, player: PlayerId) -> Result<(), Suspend> {
-    let (lands, rest) = reveal_until_n(g, player, 2, &|q, card| q.chars(card).is(CardType::Land));
+    reveal_until_lands_onto_battlefield_tapped(g, player, 2)
+}
+
+/// "Reveal cards from the top of your library until you reveal `n` land cards. Put those land cards onto the battlefield tapped
+/// and the rest on the bottom of your library in a random order" (CR 701.20, 401.4, 110.2a, 101.4): the same as the two-land
+/// form for any `n` (Open the Way's X). `n` of 0 reveals nothing (CR 609.3), and a library holding fewer lands than `n` is
+/// revealed to its end.
+pub fn reveal_until_lands_onto_battlefield_tapped(g: &mut dyn Game, player: PlayerId, n: usize) -> Result<(), Suspend> {
+    let (lands, rest) = reveal_until_n(g, player, n, &|q, card| q.chars(card).is(CardType::Land));
     let entering: Vec<(ObjectId, PlayerId, bool)> = lands.into_iter().map(|land| (land, player, true)).collect();
     g.put_all_onto_battlefield_as(&entering)?;
     rest_to_bottom_in_random_order(g, player, &rest);
