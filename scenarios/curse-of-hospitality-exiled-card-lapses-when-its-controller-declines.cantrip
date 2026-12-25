@@ -1,0 +1,46 @@
+# Curse of Hospitality (CR 303.4, 406.3, 514.2): the exiled card may be played "until end of turn" and is optional. Bot1's Elvish
+# Mystic deals combat damage to Bot2 on turn 3, Bot2 exiles an Island, and Bot1 declines to play it. The Island stays in exile, and
+# on Bot1's next turn (turn 5) the card can no longer be played.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Elvish Mystic
+Curse of Hospitality
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Hospitality.Cast(Bot2)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Mystic > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Exile.Island.Play
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Exile = Island
