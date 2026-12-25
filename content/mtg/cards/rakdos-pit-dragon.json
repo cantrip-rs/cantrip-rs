@@ -1,0 +1,8 @@
+{
+  "name": "Rakdos Pit Dragon",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{R}{R}: This creature gains flying until end of turn.\n{R}: This creature gets +1/+0 until end of turn.\nHellbent — This creature has double strike as long as you have no cards in hand."
+}
