@@ -1,0 +1,53 @@
+# Three red mana can't cast {1}{G}, nor five of it activate {4}{G}, {T}. The d8 shows 2: Mind Stone (2, no creature) and Hill
+# Giant (4) are revealed and passed over, Grizzly Bears (2) enters, untapped, and Runeclaw Bear below it was never revealed: it
+# is on top now, and drawn on turn 3. The two others are at the bottom.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bag of Tricks
+Mox Emerald
+Forest
+Plains
+Plains
+Mind Stone
+Hill Giant
+Grizzly Bears
+Runeclaw Bear
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Bag of Tricks.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bag of Tricks.Cast
+? Bot1.Mana = {R}{R}
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Bag of Tricks.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Bag of Tricks.Activate
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Bag of Tricks.Tapped = true
+? Bot1.DiceRolled = (absent)
+[Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Plains; Plains; Runeclaw Bear
+Bot1.Battlefield = Bag of Tricks; Forest; Grizzly Bears; Mox Emerald
+Bot1.Library.Count = 5
+Bot1.Graveyard = Black Lotus; Black Lotus
+Exile.Count = 0
