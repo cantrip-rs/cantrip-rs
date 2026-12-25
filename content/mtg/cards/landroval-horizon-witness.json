@@ -1,0 +1,11 @@
+{
+  "name": "Landroval, Horizon Witness",
+  "manaCost": "{4}{W}",
+  "type": "Legendary Creature — Bird Noble",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever two or more creatures you control attack a player, target attacking creature without flying gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

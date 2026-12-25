@@ -1,0 +1,61 @@
+# Three players. On turn four Landroval attacks Bot2 and Memnite attacks Bot3: neither player is attacked by two creatures, and nothing goes on the
+# stack. On turn seven Landroval and Memnite attack Bot2 while Crimson Kobolds and Phyrexian Walker attack Bot3: it triggers once for each
+# of the two players, and Bot1 gives flying to Memnite and to the Kobolds.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Plains
+Landroval, Horizon Witness
+Memnite
+Crimson Kobolds
+Phyrexian Walker
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Landroval, Horizon Witness.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Landroval, Horizon Witness > Bot2; Memnite > Bot3)
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Landroval, Horizon Witness > Bot2; Memnite > Bot2; Crimson Kobolds > Bot3; Phyrexian Walker > Bot3)
+Bot1.Target(Memnite)
+Bot1.Target(Crimson Kobolds)
+Bot1.Pass
+? Stack.Count = 2
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Crimson Kobolds.Keywords = Flying
+? Bot1.Battlefield.Phyrexian Walker.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 13
+Bot3.Life = 19

@@ -1,0 +1,41 @@
+# Landroval, Horizon Witness: "Whenever two or more creatures you control attack a player, target attacking creature without flying
+# gains flying until end of turn." On turn eleven exactly two creatures attack Bot2: Landroval and one Grizzly Bears. That is two,
+# so the trigger fires; Landroval flies and is not a legal target, so the Bears is the only target and gains flying. Damage 3 + 2 (Bot2 15).
+
+[Bot1 Deck]
+Forest x2
+Plains
+Grizzly Bears
+Landroval, Horizon Witness
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest#1.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+Bot1.Hand.Landroval, Horizon Witness.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Landroval, Horizon Witness > Bot2; Bot1.Battlefield.Grizzly Bears > Bot2)
+[T11 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Battlefield.Landroval, Horizon Witness.Keywords = Flying
+
+[Expect]
+Bot2.Life = 15

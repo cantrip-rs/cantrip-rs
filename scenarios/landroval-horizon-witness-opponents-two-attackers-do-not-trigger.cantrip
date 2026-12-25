@@ -1,0 +1,52 @@
+# Landroval, Horizon Witness: "Whenever two or more creatures you control attack a player, ..." On turn ten Bot2 attacks Bot1 with two
+# Grizzly Bears. Those are Bot2's creatures, not Bot1's, so Landroval's trigger does not go on the stack (Stack.Count = 0) and Bot1
+# takes 2 + 2 (Bot1 at 16). Bot1 has Landroval on the battlefield from turn nine and no creatures of its own; it does not block.
+
+[Bot1 Deck]
+Forest x2
+Plains
+Landroval, Horizon Witness
+Plains x20
+
+[Bot2 Deck]
+Grizzly Bears x2
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest#1.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+[T7 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+Bot1.Hand.Landroval, Horizon Witness.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+[T10 Bot2.DeclareAttackers]
+Bot2.Attack(Bot2.Battlefield.Grizzly Bears#1 > Bot1; Bot2.Battlefield.Grizzly Bears#2 > Bot1)
+Bot2.Pass
+? Stack.Count = 0
+[T10 Bot2.Main2]
+? Bot1.Life = 16
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 20
