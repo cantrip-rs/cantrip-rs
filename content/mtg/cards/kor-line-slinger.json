@@ -1,0 +1,8 @@
+{
+  "name": "Kor Line-Slinger",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Scout",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "{T}: Tap target creature with power 3 or less."
+}
