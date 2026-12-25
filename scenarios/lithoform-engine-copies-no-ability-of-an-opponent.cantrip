@@ -1,0 +1,46 @@
+# Lithoform Engine: "target activated or triggered ability you control". Bot2's Prodigal Pyromancer's ability on the stack is no
+# legal target. Bot1 takes 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Lithoform Engine
+Sol Ring
+Mox Ruby
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Pyromancer
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lithoform Engine.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Prodigal Pyromancer.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Pyromancer.Activate(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Lithoform Engine.Activate(Ability: Copy target activated; Stack.Prodigal Pyromancer)
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Lithoform Engine.Tapped = false
