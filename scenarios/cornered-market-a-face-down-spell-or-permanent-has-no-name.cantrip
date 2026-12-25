@@ -1,0 +1,37 @@
+# A face-down permanent and a face-down spell have no name (CR 708.2a), so they share none (CR 201.2a): with Bot1's Kin-Tree Warden face
+# down on the battlefield its second one is cast face down, too.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Cornered Market
+Kin-Tree Warden
+Kin-Tree Warden
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Cornered Market.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Kin-Tree Warden.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kin-Tree Warden.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.#1.FaceDownName = Kin-Tree Warden
+Bot1.Battlefield.#2.FaceDownName = Kin-Tree Warden

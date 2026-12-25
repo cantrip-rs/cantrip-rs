@@ -1,0 +1,31 @@
+# "Players can't play nonbasic lands with the same name as a nontoken permanent." (CR 205.4a, 305.1): with Bot1's Tundra on the
+# battlefield Bot2 may not play one. A basic Island is not nonbasic: Bot1 plays one on turn 3 though Bot2 has an Island. Bot1's second
+# Tundra is refused too.
+
+[Bot1 Deck]
+Black Lotus
+Cornered Market
+Tundra
+Tundra
+Island
+Plains x15
+
+[Bot2 Deck]
+Tundra
+Island x19
+
+[Actions]
+Bot1.Hand.Tundra.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cornered Market.Cast
+[T2 Bot2.Main1]
+! Bot2.Hand.Tundra.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Hand.Tundra.Play
+Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield = Tundra; Cornered Market; Island
+Bot2.Battlefield = Island
