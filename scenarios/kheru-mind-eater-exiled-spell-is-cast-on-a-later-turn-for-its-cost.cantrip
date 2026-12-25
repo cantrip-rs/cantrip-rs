@@ -1,0 +1,48 @@
+# Kheru Mind-Eater's hit on turn 3 makes Bot2 exile Grizzly Bears face down. Bot1 may cast it from exile, but pays its real cost {1}{G}: with two
+# Islands untapped that is refused, since any mana does not do. Bot2, its owner, may not cast it on turn 4, with {G}{G}{G} from Black Lotus. On turn
+# 5 Bot1 still controls the Mind-Eater and casts it with a Forest and an Island.
+
+[Bot1 Deck]
+Black Lotus
+Kheru Mind-Eater
+Island
+Island
+Forest
+Island x15
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kheru Mind-Eater.Cast
+
+[T3 Bot1.Main1]
+Bot1.Attack(Kheru Mind-Eater > Bot2)
+Bot2.Choose(Grizzly Bears)
+
+[T3 Bot1.Main2]
+Bot1.Hand.Island.Play
+! Bot1.Exile.Grizzly Bears.Cast(Mana: short)
+Bot1.Pass
+
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot2.Exile.Grizzly Bears.Cast
+
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Exile.Grizzly Bears.Cast
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Exile.Count = 0
