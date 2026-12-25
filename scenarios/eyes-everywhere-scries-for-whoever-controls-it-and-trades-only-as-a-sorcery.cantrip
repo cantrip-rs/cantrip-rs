@@ -1,0 +1,65 @@
+# Eyes Everywhere: "At the beginning of your upkeep, scry 1", then "{5}{U}: Exchange control of this enchantment and target nonland permanent.
+# Activate only as a sorcery." With the mana for it untapped, the ability isn't offered in Bot1's upkeep, in Bot2's turn, with a spell on the
+# stack, or in combat (CR 602.5d). In the second main phase it trades the Eyes for the Memnite, and a Forest is no target. "Your upkeep" is then
+# Bot2's (CR 109.5): Bot2 scries on turn 6.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Sol Ring
+Eyes Everywhere
+Island
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Forest
+Memnite
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Eyes Everywhere.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Eyes Everywhere.Activate
+Bot1.Arrange(Island |)
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Eyes Everywhere.Activate
+[T5 Bot1.Upkeep]
+Bot1.Arrange(Ornithopter |)
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Eyes Everywhere.Activate
+[T5 Bot1.BeginCombat]
+! Bot1.Battlefield.Eyes Everywhere.Activate
+[T5 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Eyes Everywhere.Activate(Bot2.Battlefield.Forest)
+Bot1.Battlefield.Eyes Everywhere.Activate(Bot2.Battlefield.Memnite)
+[T6 Bot2.Upkeep]
+Bot2.Arrange(| Forest)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Sol Ring; Ornithopter; Memnite
+Bot2.Battlefield = Forest; Eyes Everywhere

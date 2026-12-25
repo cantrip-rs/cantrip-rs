@@ -1,0 +1,6 @@
+{
+  "name": "Eyes Everywhere",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, scry 1.\n{5}{U}: Exchange control of this enchantment and target nonland permanent. Activate only as a sorcery."
+}
