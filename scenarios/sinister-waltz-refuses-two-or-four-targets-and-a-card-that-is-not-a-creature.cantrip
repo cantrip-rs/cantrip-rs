@@ -1,0 +1,67 @@
+# Sinister Waltz: "Choose three target creature cards in your graveyard" (CR 601.2c). Bot1 has five creature cards and Thought Scour in the
+# graveyard. Two targets are refused, so are four, and so is Thought Scour. Three creature cards are legal: the dice show 3 then 1, so the third
+# and the first return, and the second goes under the library.
+
+[Dice]
+3; 1
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Thought Scour
+Buried Alive
+Sinister Waltz
+Grizzly Bears
+Hill Giant
+Lotus Petal
+Memnite
+Ornithopter
+Juggernaut
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite; Ornithopter; Juggernaut)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Sinister Waltz.Cast
+! Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Ornithopter)
+! Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Ornithopter; Bot1.Graveyard.Juggernaut; Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot1.Graveyard.Thought Scour)
+Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Ornithopter; Bot1.Graveyard.Juggernaut)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Ruby; Mox Sapphire; Juggernaut; Memnite
+Bot1.Library = Plains; Ornithopter
+Bot1.Graveyard.Count = 8

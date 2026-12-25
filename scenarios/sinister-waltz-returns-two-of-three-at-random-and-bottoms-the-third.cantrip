@@ -1,0 +1,80 @@
+# Sinister Waltz: "Choose three target creature cards in your graveyard. Return two of them at random to the battlefield and put the other on
+# the bottom of your library" (CR 601.2c, 608.2b). Three Memnites die on turns 1, 3 and 7 (Shock each, paid with Mox Ruby). On turn 9
+# Bot1 casts Waltz with Lotus (BBB), Mox Ruby (R) and Mox Pearl. The dice pick index 1 (the second Memnite) then index 0 (the first):
+# Memnite#2 and Memnite#1 return, Memnite#3 goes to the bottom of the library.
+
+[Dice]
+2; 1
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Mox Pearl
+Memnite
+Shock
+Memnite
+Swamp
+Shock
+Shock
+Memnite
+Sinister Waltz
+Forest
+Forest
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sinister Waltz.Cast
+Bot1.Target(Bot1.Graveyard.Memnite#1; Bot1.Graveyard.Memnite#2; Bot1.Graveyard.Memnite#3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Swamp; Mox Ruby; Mox Pearl; Memnite; Memnite
+Bot1.Library.Count = 3
+Bot1.Library = Forest; Forest; Memnite
+Bot1.Battlefield.Memnite#1.Tapped = false
+Bot1.Battlefield.Memnite#2.Tapped = false
+Bot1.Graveyard.Count = 5

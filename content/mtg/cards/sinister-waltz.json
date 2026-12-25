@@ -1,0 +1,6 @@
+{
+  "name": "Sinister Waltz",
+  "manaCost": "{3}{B}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose three target creature cards in your graveyard. Return two of them at random to the battlefield and put the other on the bottom of your library."
+}
