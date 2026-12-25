@@ -18,6 +18,7 @@ static GROUPED_TAX: CardDef = CardDef { name: "Grouped land tax", attack_cost_ru
 static LEVIATHAN: CardDef = CardDef { name: "Combat payment two Islands", attack_cost_rules: &[AttackPayment { applies: this, cost: Cost::sacrifice(2, island), grouped: false, one: "an Island", many: "Islands" }], ..BEAR };
 static LINKED: CardDef = CardDef { name: "Combat payment source-sensitive tax", attack_cost_rules: &[AttackPayment { applies: all, cost: Cost::sacrifice(1, linked_land), grouped: false, one: "a land", many: "lands" }], ..TAX };
 static MIXED: CardDef = CardDef { name: "Combat payment mixed tax", attack_cost_rules: &[AttackPayment { applies: all, cost: Cost::sacrifice(1, land), grouped: false, one: "a land", many: "lands" }, AttackPayment { applies: all, cost: Cost::sacrifice(1, island), grouped: false, one: "an Island", many: "Islands" }], ..TAX };
+static LAND_BACK: CardDef = CardDef { name: "Combat payment returned Island", attack_cost_rules: &[AttackPayment { applies: this, cost: Cost::return_to_hand(1, island), grouped: false, one: "an Island", many: "Islands" }], ..BEAR };
 static MANA_TAX: CardDef = CardDef { name: "Combat payment removable mana tax", attack_cost_rules: &[AttackPayment { applies: all, cost: cost("{1}").and(Cost::sacrifice(1, land)), grouped: false, one: "a land", many: "lands" }], abilities: &[mana_ability(SACRIFICE_THIS, add(Mana::C), "Sacrifice this: Add {C}.")], ..TAX };
 static SAC_LAND: CardDef = CardDef { name: "Combat payment sacrificial land", abilities: &[mana_ability(SACRIFICE_THIS, add(Mana::C), "Sacrifice this: Add {C}.")], ..FILLER };
 static SAC_LAND_CREATURE: CardDef = CardDef { name: "Combat payment sacrificial land creature", types: TypeSet::of(&[CardType::Land, CardType::Creature]), abilities: &[mana_ability(SACRIFICE_THIS, add(Mana::C), "Sacrifice this: Add {C}.")], ..BEAR };
@@ -35,7 +36,7 @@ static GITROG_WATCHER: CardDef = CardDef { name: "Gitrog-style land death watche
 
 static RECRUITER: CardDef = CardDef { name: "Combat payment enlist", abilities: &[paid_as_it_attacks(AttackOption::Enlist, noop, "Enlist")], ..BEAR };
 fn game() -> Game {
-    let cards = Box::leak(Box::new(CardTable::new([&FILLER,&BEAR,&LAND,&FOREST,&TAX,&GROUPED_TAX,&LEVIATHAN,&LINKED,&MIXED,&MANA_TAX,&LAND_CREATURE,&SAC_LAND,&SAC_LAND_CREATURE,&RECRUITER,&GITROG_WATCHER])));
+    let cards = Box::leak(Box::new(CardTable::new([&FILLER,&BEAR,&LAND,&FOREST,&TAX,&GROUPED_TAX,&LEVIATHAN,&LAND_BACK,&LINKED,&MIXED,&MANA_TAX,&LAND_CREATURE,&SAC_LAND,&SAC_LAND_CREATURE,&RECRUITER,&GITROG_WATCHER])));
     let filler = cards.id_of(&FILLER);
     let mut g = Game::new(cards, &Setup { decks: vec![vec![filler;20];2], shuffle: false, ..Default::default() });
     g.verify = true;
@@ -83,6 +84,23 @@ fn leviathan_asks_for_two_islands_in_one_sacrifice() {
     let mut g=game();let a=put(&mut g,&LEVIATHAN,A);let lands=[put(&mut g,&LAND,A),put(&mut g,&LAND,A)];let forest=put(&mut g,&FOREST,A);
     attack(&mut g,&[a]);let r=next(&mut g);let RequestKind::ChooseCards{ref cards,ref rule,..}=r.kind else{panic!("{:?}",r.kind)};
     assert_eq!(rule.count,Count::Exactly(2));assert!(!cards.contains(&forest));answer(&mut g,r,Answer::Cards(lands.to_vec()));done(&mut g);assert_eq!(g.state.attackers.len(),1);
+}
+/// Floodtide Serpent's kind of cost: one permanent returned to its owner's hand as the attack is paid for (CR 508.1h-j).
+#[test]
+fn a_permanent_returned_to_hand_pays_for_an_attack_and_none_to_return_refuses_it() {
+    let mut g=game();let a=put(&mut g,&LAND_BACK,A);put(&mut g,&FOREST,A);put(&mut g,&LAND,B);
+    let r=next(&mut g);let at=Target::Player(B);
+    let refused=g.answer(r.id,r.player,Answer::Attack(vec![(a,at)])).unwrap_err();
+    assert!(refused.0.contains("can't attack: the cost to return an Island to its owner's hand for it can't be paid (CR 508.1j)"),"{}",refused.0);
+
+    let mut g=game();let a=put(&mut g,&LAND_BACK,A);let l=put(&mut g,&LAND,A);put(&mut g,&FOREST,A);
+    let r=next(&mut g);let RequestKind::DeclareAttackers{ref eligible,ref requirements,ref costs,..}=r.kind else{panic!("{:?}",r.kind)};
+    assert_eq!(requirements.judge(eligible,&[at],costs,&[(a,at)],true).nonmana,"return an Island to its owner's hand");
+    answer(&mut g,r,Answer::Attack(vec![(a,at)]));let r=next(&mut g);
+    let RequestKind::ChooseCards{ref cards,purpose:Purpose::ReturnToHand,..}=r.kind else{panic!("{:?}",r.kind)};
+    assert_eq!(cards,&vec![l]);let hand=g.state.zone(Zone::hand(A)).len();
+    answer(&mut g,r,Answer::Cards(vec![l]));done(&mut g);
+    assert_eq!(g.state.attackers.len(),1);assert_eq!(g.state.zone(Zone::hand(A)).len(),hand+1);
 }
 #[test]
 fn a_declaration_short_of_lands_is_refused_with_its_reason_and_never_asked_again() {
@@ -232,7 +250,7 @@ fn a_permanent_an_enlist_chose_is_kept_for_its_tap_while_other_costs_take_others
     done(&mut g);assert_eq!(g.state.attackers.len(),1);
 }
 #[test]
-#[should_panic(expected = "a fixed cost to attack is mana and one sacrifice of permanents")]
+#[should_panic(expected = "a fixed cost to attack is mana and one sacrifice or return to hand of permanents")]
 fn a_cost_to_attack_with_another_kind_of_part_is_refused_by_the_card_table() {
     static LIFE_TAX: CardDef = CardDef { name: "Combat payment life tax", attack_cost_rules: &[AttackPayment { applies: all, cost: Cost::sacrifice(1, land).plus_life(2), grouped: true, one: "a land", many: "lands" }], ..TAX };
     CardTable::new([&LIFE_TAX]);

@@ -938,7 +938,7 @@ pub(crate) fn lock_attack_costs(cx: &Cx, attacks: &[(ObjectId, Target)]) -> Lock
 }
 
 /// The permanents each attack of `eligible` on `targets` would cost the active player (CR 508.1h), one entry for each rule
-/// that asks some (`CardDef::attack_cost_rules`, each a mana cost and one sacrifice), with the permanents that could pay it
+/// that asks some (`CardDef::attack_cost_rules`, each a mana cost and one sacrifice or return to hand of permanents), with the permanents that could pay it
 /// now: what `AttackRules::unpaid` judges a declaration payable by (CR 508.1j, 118.3). Each rule's candidates are found
 /// once, by the filter the payment chooses them with (`pay::offer::sacrifice_candidates`), from that rule's source.
 pub(crate) fn attack_sacrifices(cx: &Cx, eligible: &[ObjectId], targets: &[Target]) -> Vec<cantrip_state::AttackSacrifice> {
@@ -957,7 +957,7 @@ pub(crate) fn attack_sacrifices(cx: &Cx, eligible: &[ObjectId], targets: &[Targe
                 for &target in targets {
                     if (rule.applies)(cx, &asker, attacker, target) {
                         let candidates = candidates.get_or_insert_with(|| crate::pay::offer::sacrifice_candidates(cx, active, source, by, asker.asks(), &rule.cost)).clone();
-                        out.push(cantrip_state::AttackSacrifice { attacker, target, source, count: p.n, candidates, one: rule.one, many: rule.many, words });
+                        out.push(cantrip_state::AttackSacrifice { attacker, target, source, count: p.n, candidates, one: rule.one, many: rule.many, to_hand: !p.rule.does.sacrifices(), words });
                     }
                 }
             }
