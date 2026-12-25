@@ -1,0 +1,46 @@
+# Kruin Striker (2/1, {1}{R}): "Whenever another creature you control enters, this creature gets +1/+0 and gains trample until end of
+# turn." Llanowar Elves ({G}, a green creature that is not an artifact) enters on turn 3: Kruin is 3/1 with trample until end of turn.
+# Glaze Fiend is an artifact creature, so it cannot separate a creature trigger from an artifact-only one.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Kruin Striker
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kruin Striker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kruin Striker.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kruin Striker.Power = 3
+? Bot1.Battlefield.Kruin Striker.Keywords = Trample
+
+[Expect]
+Bot1.Battlefield.Kruin Striker.Power = 3
+Bot1.Battlefield.Kruin Striker.Toughness = 1
+Bot1.Battlefield.Kruin Striker.Keywords = Trample

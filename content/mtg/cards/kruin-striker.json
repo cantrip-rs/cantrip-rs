@@ -1,0 +1,8 @@
+{
+  "name": "Kruin Striker",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever another creature you control enters, this creature gets +1/+0 and gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)"
+}

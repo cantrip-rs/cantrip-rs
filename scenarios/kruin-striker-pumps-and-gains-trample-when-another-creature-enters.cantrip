@@ -1,0 +1,42 @@
+# Kruin Striker (2/1, {1}{R}): "Whenever another creature you control enters, this creature gets +1/+0 and gains trample until end of
+# turn." Memnite (cost 0, 1/1) enters on turn 1 after Kruin: Kruin is 3/1 with trample until end of turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Kruin Striker
+Memnite
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kruin Striker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kruin Striker.Power = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kruin Striker.Power = 3
+? Bot1.Battlefield.Kruin Striker.Keywords = Trample
+
+[Expect]
+Bot1.Battlefield.Kruin Striker.Power = 3
+Bot1.Battlefield.Kruin Striker.Toughness = 1
+Bot1.Battlefield.Kruin Striker.Keywords = Trample
