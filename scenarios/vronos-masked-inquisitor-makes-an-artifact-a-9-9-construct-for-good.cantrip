@@ -1,0 +1,97 @@
+# Vronos, Masked Inquisitor goes to 7 with two +1s without targets, and his -7 makes Bot1's Ornithopter, not Bot2's
+# Memnite or Bot1's Island, a 9/9 Construct and no Thopter any more (CR 205.1b). On turn 5 it attacks untapped with
+# vigilance, Bot2's Ornithopter can't block it, and 9 damage goes through. Disenchant doesn't destroy it on turn 6, and
+# on turn 7 it is still 9/9.
+
+[Bot1 Deck]
+Gleemox x4
+Mox Sapphire
+Vronos, Masked Inquisitor
+Ornithopter
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Gleemox x2
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vronos, Masked Inquisitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vronos, Masked Inquisitor.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Vronos, Masked Inquisitor.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Vronos, Masked Inquisitor.Activate(Bot2.Battlefield.Memnite; Ability: 9/9)
+! Bot1.Battlefield.Vronos, Masked Inquisitor.Activate(Bot1.Battlefield.Island; Ability: 9/9)
+Bot1.Battlefield.Vronos, Masked Inquisitor.Activate(Bot1.Battlefield.Ornithopter; Ability: 9/9)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Subtypes = Construct
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Ornithopter > Ornithopter)
+[T5 Bot1.Main2]
+? Bot2.Life = 11
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Disenchant
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Ornithopter.Power = 9
+Bot1.Battlefield.Ornithopter.Toughness = 9
+Bot1.Graveyard = Vronos, Masked Inquisitor

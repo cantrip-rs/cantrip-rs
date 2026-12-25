@@ -1,0 +1,106 @@
+# Vronos, Masked Inquisitor's +1: "up to two other target planeswalkers you control". Vronos himself, Bot2's Wrenn and
+# Six and Bot1's Gleemox are refused; Bot1's Wrenn and Six and Kaito Shizuki are chosen. They stay until the end step,
+# phase out together, and are back on turn 5 with their loyalty. With Teferi, Master of Time there too, three targets
+# are too many. The +1 is used again for no target, and nothing happens at that end step.
+
+[Bot1 Deck]
+Gleemox x4
+Mox Sapphire
+Wrenn and Six
+Kaito Shizuki
+Vronos, Masked Inquisitor
+Teferi, Master of Time
+Island x15
+
+[Bot2 Deck]
+Gleemox x2
+Wrenn and Six
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kaito Shizuki.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vronos, Masked Inquisitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vronos, Masked Inquisitor.Activate(Ability: +1)
+! Bot1.Target(Vronos, Masked Inquisitor)
+! Bot1.Target(Bot2.Battlefield.Wrenn and Six)
+! Bot1.Target(Bot1.Battlefield.Gleemox)
+Bot1.Target(Bot1.Battlefield.Wrenn and Six; Kaito Shizuki)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vronos, Masked Inquisitor.Counters.Loyalty = 6
+? Bot1.PhasedOut.Count = 0
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Kaito Shizuki; Wrenn and Six
+[T4 Bot2.Main1]
+? Bot1.PhasedOut.Count = 2
+[T5 Bot1.Main1]
+? Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Teferi, Master of Time.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vronos, Masked Inquisitor.Activate(Ability: +1)
+! Bot1.Target(Bot1.Battlefield.Wrenn and Six; Kaito Shizuki; Teferi, Master of Time)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Vronos, Masked Inquisitor.Counters.Loyalty = 7
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Kaito Shizuki.Counters.Loyalty = 3
+Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 3
