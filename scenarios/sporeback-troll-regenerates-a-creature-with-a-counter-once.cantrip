@@ -1,0 +1,79 @@
+# Sporeback Troll (graft 2) enters 2/2 and gives a counter to Memnite. "{1}{G}: Regenerate target creature with a
+# +1/+1 counter on it" is not paid with {B}{R}. In response to Bot2's Shock on Memnite Bot1 regenerates it: it is
+# tapped, undamaged and still there with its counter (CR 701.19a). The Walker, with no counter, was refused. Bot2's
+# next Shock, with no new shield, destroys Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Sporeback Troll
+Memnite
+Phyrexian Walker
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x12
+
+[Bot2 Deck]
+Mountain
+Shock
+Shock
+Mox Ruby
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sporeback Troll.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sporeback Troll.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Sporeback Troll.Power = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+! Bot1.Battlefield.Sporeback Troll.Activate(Bot1.Battlefield.Memnite; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+! Bot1.Battlefield.Sporeback Troll.Activate(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sporeback Troll.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Memnite.Damage = 0
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Sporeback Troll.Counters.PlusOnePlusOne = 1
