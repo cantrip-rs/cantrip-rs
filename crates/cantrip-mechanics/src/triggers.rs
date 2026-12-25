@@ -1066,6 +1066,19 @@ pub fn you_sacrifice_another_permanent(q: &dyn Query, me: &Asker, event: &Event)
 
 pub const YOU_SACRIFICE_ANOTHER_PERMANENT: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_another_permanent);
 
+/// "Whenever you sacrifice another creature" (CR 701.21a, 603.10a): a creature of yours other than the source that a sacrifice moved
+/// from the battlefield, read as it was when it left, so one sacrificed as a cost counts and so does a token. One trigger for each
+/// creature, about it, with its mana value in `data[0]`. Rakdos, the Muscle and Ashad, the Lone Cyberman print it.
+pub fn you_sacrifice_another_creature(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let sacrificed = sacrificed_by(q, me.controller, event)?;
+    if sacrificed == me.source || !q.chars(sacrificed).is(CardType::Creature) {
+        return None;
+    }
+    Some(Fired { subject: Target::Object(sacrificed), data: [q.mana_value(sacrificed), 0] })
+}
+
+pub const YOU_SACRIFICE_ANOTHER_CREATURE: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_another_creature);
+
 /// "Whenever a player sacrifices a permanent" (CR 701.21a, 603.10a): a permanent that a sacrifice moved from the battlefield under
 /// any player's control, the source itself included (CR 603.10a). One trigger for each permanent, however many are sacrificed
 /// together (CR 603.2c). Mayhem Devil, Merchant of Venom and Carmen, Cruel Skymarcher print it.
