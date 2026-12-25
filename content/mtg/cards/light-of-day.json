@@ -1,0 +1,6 @@
+{
+  "name": "Light of Day",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "Black creatures can't attack or block."
+}
