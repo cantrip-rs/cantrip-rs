@@ -1,0 +1,66 @@
+# Changeling Berserker ({3}{R}, 5/3, haste) has every creature type (CR 702.73a), so it is a Goblin. On T3 Lightning Crafter
+# (champion a Goblin or Shaman, CR 702.72a) can champion the Berserker, and Bot1 chooses it. Memnite, which the Berserker had
+# exiled, returns when the Berserker leaves the battlefield (CR 702.72a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Memnite
+Changeling Berserker
+Lightning Crafter
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Changeling Berserker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Changeling Berserker)
+Bot1.Choose(Memnite)
+? Exile = Memnite
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lightning Crafter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Lightning Crafter)
+Bot1.Choose(Changeling Berserker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Changeling Berserker
+
+[Expect]
+Turn = 3
+Exile = Changeling Berserker
+Bot1.Battlefield.Memnite.Power = 1
