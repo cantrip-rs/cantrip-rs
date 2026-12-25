@@ -1,0 +1,8 @@
+{
+  "name": "Puppeteer",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{U}, {T}: You may tap or untap target creature."
+}
