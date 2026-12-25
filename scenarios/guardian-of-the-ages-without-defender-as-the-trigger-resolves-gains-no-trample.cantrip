@@ -1,0 +1,49 @@
+# Bot2's Memnite attacks Bot1 on turn four and Guardian of the Ages triggers. In response Bot2's Turn to Frog takes its abilities away until end of
+# turn. It has no defender as the trigger resolves, so the trigger does nothing (CR 603.4): on turn five it has defender and no trample.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Black Lotus
+Guardian of the Ages
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Island
+Turn to Frog
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Guardian of the Ages.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Hand.Turn to Frog.Cast(Guardian of the Ages)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+? Stack.Count = 2
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Guardian of the Ages.Keywords = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Guardian of the Ages.Keywords = Defender
+
+[Expect]
+Bot1.Life = 19

@@ -1,0 +1,61 @@
+# Guardian of the Ages (7/7) can't attack on turn three. On turn four two creatures attack Bot1: it triggers for each (CR 603.2c), and it loses defender
+# and gains trample. On turn five it attacks, Crimson Kobolds (0/1) blocks, and 6 damage is dealt to Bot2. On turn six Bot2 attacks again:
+# the Guardian has no defender, so nothing triggers. On turn seven it still has trample and no defender.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Black Lotus
+Guardian of the Ages
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Crimson Kobolds
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Guardian of the Ages.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ornithopter.Cast
+? Bot1.Battlefield.Guardian of the Ages.Keywords = Defender
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+[T3 Bot1.Main1]
+! Bot1.Attack(Guardian of the Ages > Bot2)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot2.Pass
+? Stack.Count = 2
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Guardian of the Ages.Keywords = Trample
+? Bot1.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Guardian of the Ages > Bot2)
+Bot2.Block(Crimson Kobolds > Guardian of the Ages)
+Bot1.AssignDamage(Guardian of the Ages > Crimson Kobolds: 1; Guardian of the Ages > Bot2: 6)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1)
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Guardian of the Ages.Keywords = Trample
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 14
