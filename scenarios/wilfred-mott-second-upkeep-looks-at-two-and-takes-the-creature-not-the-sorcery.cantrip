@@ -1,0 +1,48 @@
+# On Bot1's second upkeep (T5) Wilfred Mott has two time counters, so X = 2: the top two cards are Divination (a sorcery, not a permanent card) and Ornithopter (a nonland permanent card, mana value 0). Only Ornithopter may be taken. The Island looked at on T3, with X = 1, had no eligible card and went to the bottom. CR 122.1, 608.2c, 202.3e.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Wilfred Mott
+Island
+Island
+Island
+Island
+Island
+Island
+Divination
+Ornithopter
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wilfred Mott.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Divination)
+Bot1.Choose(Ornithopter)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Ornithopter; Plains; Wilfred Mott
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 10

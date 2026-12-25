@@ -1,0 +1,38 @@
+# On Bot1's first upkeep (T3) the one card looked at is Forest: a land card is not a nonland permanent card, so it cannot be chosen (CR 110.4a, 205.4), and the rest, here the Forest, goes to the bottom of the library. The draw then takes an Island, so Wilfred Mott alone stays on the battlefield beside the Plains.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Wilfred Mott
+Island
+Island
+Island
+Island
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wilfred Mott.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Plains; Wilfred Mott
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 12

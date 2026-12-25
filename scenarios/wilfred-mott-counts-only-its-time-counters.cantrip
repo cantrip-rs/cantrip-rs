@@ -1,0 +1,48 @@
+# Wilfred Mott: X is the number of time counters. Honor puts a +1/+1 counter on Wilfred Mott on turn 1, and on turn 3 there is
+# one time counter: only the Island on top is looked at, and the Ornithopter under it is drawn, not offered.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Wilfred Mott
+Honor
+Gleemox
+Island
+Island
+Island
+Island
+Ornithopter
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Wilfred Mott.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Honor.Cast(Wilfred Mott)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wilfred Mott.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose()
+? Bot1.Library.Top = Ornithopter
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Wilfred Mott.Counters.Time = 1
+Bot1.Battlefield.Wilfred Mott.Counters.PlusOnePlusOne = 1
+Bot1.Hand = Island; Island; Island; Ornithopter
