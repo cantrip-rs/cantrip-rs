@@ -1,0 +1,55 @@
+# In a three-player game Bot1 has Bot3 name the type as Callous Oppressor enters: Construct. On turn 4 Memnite, a
+# Construct, is refused, and so is Mox Sapphire, no creature; Ornithopter, a Thopter, can be chosen, but Unsummon
+# returns the Oppressor before the ability resolves and Bot2 keeps it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Callous Oppressor
+Unsummon
+Island x3
+Swamp
+Island x6
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Callous Oppressor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Modes(Construct)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+! Bot1.Battlefield.Callous Oppressor.Activate(Bot2.Battlefield.Memnite)
+! Bot1.Battlefield.Callous Oppressor.Activate(Bot1.Battlefield.Mox Sapphire)
+Bot1.Battlefield.Callous Oppressor.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Callous Oppressor)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield = Memnite; Ornithopter
+Bot1.Hand.Callous Oppressor.Power = 1
