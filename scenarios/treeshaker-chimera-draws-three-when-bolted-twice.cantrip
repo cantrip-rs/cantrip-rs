@@ -1,0 +1,68 @@
+# Treeshaker Chimera (8/5) costs {5}{G}{G}: turn 1 Bot1 casts it off Black Lotus (green) and five Moxen. Bot2 deals 6 damage
+# over turn 4 (two Lightning Bolts, two Mountains), so it dies and Bot1 draws three Islands. Bot1's hand is empty after turn 1,
+# draws an Island on turn 3 and plays it, so 0 + 3 = 3 at the end.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Treeshaker Chimera
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Treeshaker Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Treeshaker Chimera)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Treeshaker Chimera)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Treeshaker Chimera = (absent)
+Bot1.Hand.Count = 3
