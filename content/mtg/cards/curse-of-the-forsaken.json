@@ -1,0 +1,6 @@
+{
+  "name": "Curse of the Forsaken",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nWhenever a creature attacks enchanted player, its controller gains 1 life."
+}

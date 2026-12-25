@@ -1,0 +1,51 @@
+# Curse of the Forsaken, an Aura that enchants a player (CR 303.4): "Whenever a creature attacks enchanted player, its controller gains
+# 1 life." Bot1 enchants Bot2 on turn 1 (Plains, Mox Pearl and Mox Sapphire pay {2}{W}). On turn 6 Bot3 attacks Bot2 with Elvish Mystic:
+# the creature's controller (Bot3) gains 1 life, not the Curse's controller (Bot1), which stays at 20. Bot2, the enchanted player, takes
+# 1 combat damage and ends at 19; it plays an Island on each of its turns.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Curse of the Forsaken
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest
+Elvish Mystic
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Curse of the Forsaken.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Attack(Elvish Mystic > Bot2)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 21
