@@ -1,0 +1,56 @@
+# Howlpack Piper by day (CR 602.2, 602.5d, 117.1a, 608.2c, 608.2d, 701.26b): "{1}{G}, {T}: You may put a creature card from your hand onto the
+# battlefield. If it's a Wolf or Werewolf, untap this creature." Village Watch's front face is a Human Werewolf with no Wolf type, so
+# it is the Werewolf clause alone that untaps Piper. Same turns as the Fearless Pup scenario: Bot2 casts a Black Lotus on turns 2 and
+# 4, Bot1 casts its drawn Black Lotus on turn 3, so each turn has a spell and it stays day (CR 732.2a). On turn 5 Bot1 pays {1}{G}
+# with Forest and Plains, taps Piper, and puts Village Watch from hand. Piper untaps.
+
+[Bot1 Deck]
+Black Lotus
+Howlpack Piper
+Village Watch
+Forest
+Plains x3
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Black Lotus x3
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Howlpack Piper.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Howlpack Piper.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Howlpack Piper.Activate
+Bot1.Choose(Village Watch)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+DayNight = Day
+Bot1.Battlefield.Village Watch.Transformed = (absent)
+Bot1.Battlefield.Howlpack Piper.Tapped = false
+Bot1.Battlefield.Howlpack Piper.Transformed = (absent)
