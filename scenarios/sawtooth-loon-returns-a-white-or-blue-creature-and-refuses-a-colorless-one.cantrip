@@ -1,0 +1,62 @@
+# Sawtooth Loon {2}{W}{U}: "When this creature enters, return a white or blue creature you control to its owner's hand" (CR
+# 603.2, 608.2d); "When this creature enters, draw two cards, then put two cards from your hand on the bottom of your library"
+# (CR 121.1, 401.4). Savannah Lions ({W}) is returned; Ornithopter is refused. The put-back choice is made from the hand, and
+# the Loon's own draws make it four cards to pick from.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Savannah Lions
+Ornithopter
+Sawtooth Loon
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sawtooth Loon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Savannah Lions.Power = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Sawtooth Loon.Power = 2
+Bot1.Battlefield.Sawtooth Loon.Keywords = Flying
