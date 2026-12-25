@@ -1,0 +1,49 @@
+# Library of Lat-Nam: Bot2 chooses the first mode as it is cast, so on resolution nothing is drawn; at the beginning of
+# Bot2's upkeep, the next turn's, Bot1 draws three cards, once. Six mana without blue can't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Jet
+Mox Sapphire
+Library of Lat-Nam
+Island x2
+Lightning Bolt
+Counterspell
+Shock
+Memnite
+Hill Giant
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Library of Lat-Nam.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Library of Lat-Nam.Cast
+Bot2.Modes(You draw)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand = Counterspell; Island; Island; Lightning Bolt; Shock
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Hand = Counterspell; Island; Island; Lightning Bolt; Memnite; Shock
+Bot1.Library.Count = 7
