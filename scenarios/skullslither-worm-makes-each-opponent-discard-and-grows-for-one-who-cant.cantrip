@@ -1,0 +1,65 @@
+# Skullslither Worm {3}{B}: Black Lotus (black) and Mox Jet pay four mana on turn 4. Its enters ability makes each opponent
+# discard a card. Bot2 empties its hand on turn 2 and cannot discard, so the Worm gets two +1/+1 counters. Bot3 discards its Plains.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Skullslither Worm
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Lotus Petal
+Black Lotus
+Plains x12
+
+[Bot3 Deck]
+Plains x22
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Skullslither Worm.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Skullslither Worm.Power = 5
+Bot1.Battlefield.Skullslither Worm.Toughness = 5
+Bot1.Life = 20
+Bot2.Hand.Count = 0
+Bot3.Hand.Count = 6
+Bot3.Graveyard.Count = 2
