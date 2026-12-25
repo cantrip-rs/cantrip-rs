@@ -1,0 +1,8 @@
+{
+  "name": "Nav Squad Commandos",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Battalion — Whenever this creature and at least two other creatures attack, this creature gets +1/+1 until end of turn. Untap it."
+}
