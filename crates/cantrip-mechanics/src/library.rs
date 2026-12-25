@@ -163,6 +163,17 @@ pub fn find_to_battlefield(g: &mut dyn Game, player: PlayerId, source: ObjectId,
     onto_battlefield(g, player, found, tapped)
 }
 
+/// "Search your library for a creature card with mana value equal to the number of [kind] counters on this, put it onto the
+/// battlefield, then shuffle" (CR 701.23, 202.3): the counters are counted as this is carried out, those of a source that has left as
+/// it last existed (CR 608.2h). `KIND` is the counter's place in `CounterKind::ALL`. Yisan, the Wanderer Bard (verse) and
+/// Hibernation's End (age) print it.
+pub fn search_for_a_creature_of_its_counters_to_battlefield<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let counters = g.obj(item.object).counters(CounterKind::ALL[KIND]).max(0) as u32;
+    let rule = crate::select::CREATURE_CARD.with(crate::select::mana_value_exactly(counters));
+    find_to_battlefield(g, item.controller, item.object, rule, false)?;
+    Ok(())
+}
+
 /// "Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle." (CR 701.23, 701.24)
 /// as a whole spell or ability effect: fewer may be found, or none, and the library is shuffled either way. Encroaching
 /// Dragonstorm, New Generations Technique and Ordeal of Nylea print it.

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
 /// "Bonfire of the Damned deals X damage to target player or planeswalker and each creature that player or that planeswalker's
@@ -9,22 +9,7 @@ use cantrip_oracle as oracle;
 /// target is illegal does not resolve at all (CR 608.2b).
 fn deal_x_to_target_and_each_creature_it_controls(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let x = u32::from(g.obj(item.object).x);
-    let target = g.state().target(item, 0);
-    let controller = match target {
-        Target::Player(player) => player,
-        Target::Object(planeswalker) => g.controller(planeswalker),
-        _ => return Ok(()),
-    };
-    let mut hits = vec![(item.object, target, x)];
-    hits.extend(
-        g.state()
-            .battlefield()
-            .iter()
-            .copied()
-            .filter(|&id| g.chars(id).is(CardType::Creature) && g.controller(id) == controller)
-            .map(|id| (item.object, Target::Object(id), x)),
-    );
-    g.damage_together(&hits);
+    effects::damage_target_and_each_creature_its_player_controls(g, item, x);
     Ok(())
 }
 

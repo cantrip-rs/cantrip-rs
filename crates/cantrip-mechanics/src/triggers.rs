@@ -3219,6 +3219,16 @@ pub fn your_draw_step(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired>
     your_step(q, me, event, Step::Draw)
 }
 
+/// "At the beginning of each opponent's draw step" (CR 504.1, 603.2): the draw step began on another player's turn. The ability is
+/// about that player, as `each_opponents_upkeep`'s is. Malignant Growth and The Theorist, Jace Beleren print it, and Well of Ideas
+/// as "each other player's draw step".
+pub fn each_opponents_draw_step(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::StepBegan { step: Step::Draw } if q.state().turn.active != me.controller => Fired::about(Target::Player(q.state().turn.active)),
+        _ => None,
+    }
+}
+
 /// "At the beginning of each opponent's upkeep" (CR 503.1a, 603.2): the upkeep began on another player's turn. The ability
 /// is about that player (`StackItem::subject`, "that player"), fixed as it triggers. Abhorrent Oculus, White Plume Adventurer,
 /// Lorehold, the Historian, Psychic Allergy, Bandit's Talent (at level 2) and Sheoldred, Whispering One print it.
@@ -5102,6 +5112,7 @@ pub const CHOSEN_PLAYERS_UPKEEP: Trigger = when_asked(EventMask::STEP_BEGAN, cho
 pub const YOUR_UPKEEP: Trigger = when_asked(EventMask::STEP_BEGAN, your_upkeep);
 pub const THIS_ENTERS_OR_YOUR_UPKEEP: Trigger = when_asked(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::STEP_BEGAN.0), this_enters_or_your_upkeep);
 pub const YOUR_DRAW_STEP: Trigger = when_asked(EventMask::STEP_BEGAN, your_draw_step);
+pub const EACH_OPPONENTS_DRAW_STEP: Trigger = when_asked(EventMask::STEP_BEGAN, each_opponents_draw_step);
 pub const YOUR_FIRST_MAIN_PHASE: Trigger = when_asked(EventMask::STEP_BEGAN, your_first_main_phase);
 pub const YOUR_SECOND_MAIN_PHASE: Trigger = when_asked(EventMask::STEP_BEGAN, your_second_main_phase);
 pub const EACH_OF_YOUR_POSTCOMBAT_MAIN_PHASES: Trigger = when_asked(EventMask::STEP_BEGAN, each_of_your_postcombat_main_phases);

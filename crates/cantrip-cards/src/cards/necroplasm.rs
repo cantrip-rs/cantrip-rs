@@ -7,10 +7,7 @@ use cantrip_oracle as oracle;
 /// creature among them. The counters are read as the ability resolves, as it last had them if it is gone (CR 608.2h).
 fn destroy_matching(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let counters = g.obj(item.object).counters(CounterKind::PlusOne).max(0) as u32;
-    let battlefield = g.state().battlefield();
-    let doomed: Vec<ObjectId> =
-        battlefield.iter().copied().filter(|&id| g.chars(id).is(CardType::Creature) && g.mana_value(id) == counters).collect();
-    g.destroy_all(&doomed);
+    effects::destroy_creatures_with_mana_value_between(g, counters, counters);
     Ok(())
 }
 
