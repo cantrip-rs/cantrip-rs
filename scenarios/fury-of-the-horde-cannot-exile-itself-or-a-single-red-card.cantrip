@@ -1,0 +1,27 @@
+# Fury of the Horde's other cost needs two red cards besides itself: with one Shock and a blue card in hand it can't be cast. Once a
+# second red card is drawn, it can.
+
+[Bot1 Deck]
+Fury of the Horde
+Shock
+Unsummon
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+? Bot1.Hand.Count = 7
+! Bot1.Hand.Fury of the Horde.Cast(Ability: Exile two red cards)
+[T3 Bot1.Main1]
+Bot1.Hand.Fury of the Horde.Cast(Ability: Exile two red cards)
+[T3 Bot1.End]
+
+[Expect]
+Exile = Lightning Bolt; Shock
+Bot1.Graveyard = Fury of the Horde
