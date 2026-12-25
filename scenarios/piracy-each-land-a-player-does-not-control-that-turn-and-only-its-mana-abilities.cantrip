@@ -1,0 +1,61 @@
+# Piracy reaches every land Bot1 doesn't control, for its mana abilities alone. Strip Mine's other ability is not Bot1's to
+# activate. City of Brass's trigger belongs to its controller, so tapped by Bot1 it deals its 1 to Bot2; Ancient Tomb deals its 2 to
+# "you", who is the player activating it (CR 109.5). Bot3's Island is reached as well.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Piracy
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Strip Mine
+City of Brass
+Ancient Tomb
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T5 Bot2.Main1]
+Bot2.Hand.City of Brass.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Ancient Tomb.Play
+[T10 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Piracy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Strip Mine.Activate(Ability: Destroy)
+Bot1.Battlefield.Ancient Tomb.Activate
+? Bot1.Life = 18
+Bot1.Battlefield.City of Brass.Activate(Color: Red)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Strip Mine.Activate(Ability: {C})
+? Bot1.Mana = {R} (Spells) {C}{C}{C} (Spells)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U} (Spells)
+
+[Expect]
+Turn = 10
+Bot1.Life = 18
+Bot2.Life = 19
+Bot1.Battlefield.Hill Giant.Power = 3
