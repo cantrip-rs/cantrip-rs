@@ -1,0 +1,11 @@
+{
+  "name": "Arcbound Condor",
+  "manaCost": "{2}{B}{B}",
+  "type": "Artifact Creature — Bird",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Flying\nModular 3 (This creature enters with three +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)\nWhenever another artifact you control enters, target creature an opponent controls gets -1/-1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
