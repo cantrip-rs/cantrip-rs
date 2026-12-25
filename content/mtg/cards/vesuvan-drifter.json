@@ -1,0 +1,11 @@
+{
+  "name": "Vesuvan Drifter",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying\nYou may look at the top card of your library any time.\nAt the beginning of each combat, you may reveal the top card of your library. If you reveal a creature card this way, this creature becomes a copy of that card until end of turn, except it has flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

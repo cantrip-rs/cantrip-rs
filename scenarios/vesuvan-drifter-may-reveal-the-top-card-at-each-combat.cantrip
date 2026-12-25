@@ -1,0 +1,56 @@
+# Vesuvan Drifter: Bot1 may look at the top card of its library. Turn 1, at combat, it reveals Llanowar Elves, which stays on top,
+# and the Drifter is a Llanowar Elves with flying until end of turn. Turn 2, at Bot2's combat, it does so again. Turn 3 Llanowar
+# Elves is drawn and the Island revealed changes nothing. Turn 4 Bot1 declines.
+
+[Variant]
+Bot1: hand 2; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Vesuvan Drifter
+Llanowar Elves
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Vesuvan Drifter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.MayLookAtLibraryTop = true
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Revealed = Llanowar Elves
+? Bot1.Battlefield = Llanowar Elves
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Keywords = Flying
+? Bot1.Library.Count = 31
+? Bot1.MayLookAtLibraryTop = (absent)
+[T2 Bot2.Main1]
+? Bot1.Battlefield = Vesuvan Drifter
+[T2 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield = Llanowar Elves
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield = Vesuvan Drifter
+? Stack.Count = 0
+[T4 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Vesuvan Drifter
+Bot1.Battlefield.Vesuvan Drifter.Keywords = Flying
+Stack.Count = 0
