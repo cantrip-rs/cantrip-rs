@@ -44,6 +44,47 @@ pub fn about_target_player_this_turn(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
+/// The rules about creatures `player` chose and those they didn't, as one instruction (CR 611.2c): the rule of number `rules[0]` of the
+/// card's `lasting_rules` about the player, then the one of number `rules[1]` about each creature chosen, in that order, which is what
+/// `choices_made_by` reads them back by. None chosen is a choice too. Oracle en-Vec and Fight or Flight ("only creatures in the pile
+/// of their choice") make them.
+pub fn about_a_choice(g: &mut dyn Game, item: &StackItem, player: PlayerId, chosen: &[ObjectId], rules: [u8; 2], duration: Duration) {
+    instruction(g, |g| {
+        g.add_lasting_rule(item, rules[0], Target::Player(player), duration);
+        for &creature in chosen {
+            g.add_lasting_rule(item, rules[1], Target::Object(creature), duration);
+        }
+    });
+}
+
+/// The choices `source`'s ability, as `card`'s, made that still last (`about_a_choice`): each the player who chose and the creatures
+/// they chose. A creature belongs to the last player named before it. Oracle en-Vec and Fight or Flight read them.
+pub fn choices_made_by(q: &dyn Query, source: ObjectId, card: &'static CardDef) -> Vec<(PlayerId, Vec<ObjectId>)> {
+    let card = q.card_id(card);
+    let mut choices: Vec<(PlayerId, Vec<ObjectId>)> = Vec::new();
+    for effect in q.state().effects.iter().filter(|e| e.source == source) {
+        match effect.kind {
+            EffectKind::LastingRule { card: c, about: Target::Player(player), .. } if c == card => choices.push((player, Vec::new())),
+            EffectKind::LastingRule { card: c, about: Target::Object(creature), .. } if c == card => {
+                if let Some((_, chosen)) = choices.last_mut() {
+                    chosen.push(creature);
+                }
+            }
+            _ => {}
+        }
+    }
+    choices
+}
+
+/// "Other creatures can't attack" (CR 508.1c, 611.2c), as the set of the rule about the player who chose: every creature some choice of
+/// that player's leaves out, one that arrives later included, during that player's turn. Two choices leave only the creatures in both.
+/// Oracle en-Vec and Fight or Flight ("only creatures in the pile of their choice can attack") print it.
+pub fn not_chosen_on_their_turn(q: &dyn Query, asker: &Asker, card: &'static CardDef, about: Target, id: ObjectId) -> bool {
+    let active = q.state().turn.active;
+    about == Target::Player(active)
+        && choices_made_by(q, asker.source, card).iter().any(|(player, chosen)| *player == active && !chosen.contains(&id))
+}
+
 /// "Noncreature spells" (CR 112.1, 205.2) as the set of a `LastingRuleKind::CantBeCast`: judged of the spell as it would be cast, so
 /// a face-down spell, a creature spell (CR 708.4), is none. Hope of Ghirapur and Ranger-Captain of Eos print it.
 pub fn noncreature_spells(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
