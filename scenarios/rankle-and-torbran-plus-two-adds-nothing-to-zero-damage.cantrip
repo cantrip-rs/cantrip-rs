@@ -1,0 +1,45 @@
+# Rankle and Torbran hits on turn 3 (Bot2 20 to 17) and Bot1 chooses the "plus 2" mode. An Ornithopter (0/2), thrown at Bot2 with Fling the same
+# turn, deals 0 damage, which is no damage at all (CR 120.8): nothing is made 2 more, and Bot2 stays at 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Rankle and Torbran
+Swamp
+Mountain
+Ornithopter
+Fling
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rankle and Torbran.Cast
+Bot1.Hand.Ornithopter.Cast
+
+[T3 Bot1.Main1]
+Bot1.Attack(Rankle and Torbran > Bot2)
+Bot1.Modes(3)
+
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fling.Cast(Bot2)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ornithopter = (absent)
