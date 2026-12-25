@@ -1,0 +1,51 @@
+# Illusionist's Bracers: equipped Prodigal Pyromancer deals 1 damage to Bot2, and the ability is copied for nothing; Bot1 aims
+# the copy at itself (CR 707.10c). Each player takes 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Prodigal Pyromancer
+Illusionist's Bracers
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Prodigal Pyromancer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Illusionist's Bracers.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Illusionist's Bracers.Activate(Prodigal Pyromancer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Pyromancer.Activate(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Battlefield.Illusionist's Bracers.AttachedTo = Prodigal Pyromancer
