@@ -1,0 +1,47 @@
+# Rescue from the Underworld with Bot2's Memnite, taken with Act of Treason, as the sacrifice: it goes to Bot2's
+# graveyard, and at Bot1's next upkeep it returns under Bot1's control, as the text says, with Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Entomb
+Rescue from the Underworld
+Act of Treason
+Plains
+Plains
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rescue from the Underworld.Cast(Bot1.Graveyard.Grizzly Bears; Sacrifice: Memnite)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Memnite
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Graveyard = Island
+Bot2.Battlefield =
+Bot1.Battlefield = Grizzly Bears; Memnite

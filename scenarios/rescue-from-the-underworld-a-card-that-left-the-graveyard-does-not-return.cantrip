@@ -1,0 +1,39 @@
+# Rescue from the Underworld: on turn 2 Bot2's Cling to Dust exiles the target, Grizzly Bears, from the graveyard. It
+# is a new object there (CR 400.7) and does not return at Bot1's upkeep; the sacrificed Memnite does (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Entomb
+Rescue from the Underworld
+Memnite
+Plains
+Plains
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Cling to Dust
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rescue from the Underworld.Cast(Grizzly Bears; Sacrifice: Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Cling to Dust.Cast(Bot1.Graveyard.Grizzly Bears)
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Grizzly Bears; Rescue from the Underworld
+Bot1.Battlefield = Memnite
