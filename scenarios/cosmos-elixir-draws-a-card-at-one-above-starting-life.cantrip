@@ -1,0 +1,49 @@
+# Cosmos Elixir: Bot1 gains 2 on turn 1 (20 -> 22). On turn 2 Bot2's Lava Dart deals 1 damage to Bot1 (22 -> 21), exactly one above its
+# starting 20. At Bot1's end step on turn 3 "greater than your starting life total" holds, so it draws (hand 4 -> 5 at its draw step ->
+# 6), and its life stays 21 (CR 608.2c, 119.3). A test for "above by one", not "above by two".
+
+[Bot1 Deck]
+Island
+Black Lotus
+Cosmos Elixir
+Island x25
+
+[Bot2 Deck]
+Mountain
+Lava Dart
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cosmos Elixir.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Life = 22
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lava Dart.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Life = 21
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 6
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot1.Hand.Count = 6

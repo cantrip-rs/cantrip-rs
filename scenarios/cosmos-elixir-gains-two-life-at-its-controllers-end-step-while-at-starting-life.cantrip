@@ -1,0 +1,38 @@
+# Cosmos Elixir ({4}) at Bot1's end step on turn 1: Bot1's life total (20) is its starting life total, not greater than it, so Bot1 gains
+# 2 life (22) and draws nothing. At Bot2's end step on turn 2 the Elixir is not Bot2's, so Bot2 is not touched and stays at 20 (CR 103.4,
+# 119.3). "Your end step" means its controller's end step only.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Cosmos Elixir
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cosmos Elixir.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Life = 22
+? Bot2.Life = 20
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Life = 22
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Cosmos Elixir.Types = Artifact
