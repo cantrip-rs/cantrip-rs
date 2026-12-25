@@ -1,0 +1,48 @@
+# War Oracle (3/3, lifelink, renown 1): cast on turn 1 with Plains, Mox Pearl, Mox Jet and Mox Ruby ({2}{W}{W}). On turn 3 it deals
+# 3 to Bot2: Bot1 gains 3 and Oracle becomes renowned with a counter (4/4). On turn 5 it deals 4 and gains 4; no more counters.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+War Oracle
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.War Oracle.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(War Oracle > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot1.Life = 23
+? Bot2.Life = 17
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.War Oracle.Renowned = true
+? Bot1.Battlefield.War Oracle.Counters.PlusOnePlusOne = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(War Oracle > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot1.Life = 27
+? Bot2.Life = 13
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 27
+Bot2.Life = 13
+Bot1.Battlefield.War Oracle.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.War Oracle.Power = 4
+Bot1.Battlefield.War Oracle.Toughness = 4
