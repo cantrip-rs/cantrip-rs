@@ -1,0 +1,80 @@
+# The Pandorica: refused in the upkeep (only as a sorcery), for itself and for Bot2's Island. Bot2's tapped Sol Ring is
+# untapped, then phases out, and stays out on turn 4. Bot1 leaves The Pandorica tapped on turn 5, so the Sol Ring is out
+# on turn 6 too, and untaps it on turn 7: "that permanent phases in", in Bot1's upkeep.
+
+[Bot1 Deck]
+Gleemox x4
+Mox Pearl
+The Pandorica
+Island x15
+
+[Bot2 Deck]
+Gleemox
+Sol Ring
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.The Pandorica.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.The Pandorica.Activate(Sol Ring)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Battlefield.The Pandorica.Activate(The Pandorica)
+! Bot1.Battlefield.The Pandorica.Activate(Bot2.Battlefield.Island)
+? Bot2.Battlefield.Sol Ring.Tapped = true
+Bot1.Battlefield.The Pandorica.Activate(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Sol Ring
+? Bot2.PhasedOut.Sol Ring.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.PhasedOut = Sol Ring
+[T5 Bot1.Untap]
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.Battlefield.The Pandorica.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.PhasedOut = Sol Ring
+[T7 Bot1.Untap]
+Bot1.Accept
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot2.PhasedOut = Sol Ring
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.PhasedOut.Count = 0
+Bot2.Battlefield.Sol Ring.Tapped = false

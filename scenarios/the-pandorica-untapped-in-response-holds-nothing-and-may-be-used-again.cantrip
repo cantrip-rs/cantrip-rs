@@ -1,0 +1,70 @@
+# The Pandorica: Bot1 untaps it with Twiddle in response to its own ability. "For as long as The Pandorica remains tapped"
+# is over before it begins (CR 611.2b), so Bot2's Memnite phases out and phases in during Bot2's untap step on turn 4.
+# Untapped, it is activated a second time on turn 3, for Ornithopter, which stays out on turn 4.
+
+[Bot1 Deck]
+Gleemox x5
+The Pandorica
+Twiddle
+Gleemox x3
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.The Pandorica.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.The Pandorica.Activate(Memnite)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Twiddle.Cast(The Pandorica)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.The Pandorica.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Memnite
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.The Pandorica.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Memnite; Ornithopter
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.PhasedOut = Ornithopter
+Bot2.Battlefield = Memnite

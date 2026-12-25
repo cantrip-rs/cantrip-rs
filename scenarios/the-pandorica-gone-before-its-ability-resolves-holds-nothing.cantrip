@@ -1,0 +1,67 @@
+# The Pandorica destroyed in response: Memnite phases out all the same, but nothing keeps it out (CR 611.2b), and the
+# delayed trigger never comes (CR 603.7a). It phases in during Bot2's untap step on turn 4.
+
+[Bot1 Deck]
+Gleemox x4
+Mox Pearl
+The Pandorica
+Island x15
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Disenchant
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.The Pandorica.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.The Pandorica.Activate(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(The Pandorica)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.PhasedOut = Memnite
+? Stack.Count = 0
+[T4 Bot2.Upkeep]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.PhasedOut.Count = 0
