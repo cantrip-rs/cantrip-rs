@@ -1,0 +1,57 @@
+# Curse of Bloodletting enchanting its own controller (CR 303.4, 614.1a): Bot1 enchants itself on turn 1, then on turn 4 its own
+# Lightning Bolt deals 3 to Bot1, which is enchanted, so the damage is doubled to 6 and Bot1 goes from 20 to 14. Bot2 and Bot3
+# take no damage.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Curse of Bloodletting
+Lightning Bolt
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Curse of Bloodletting.Cast(Bot1)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 14
+Bot2.Life = 20
+Bot3.Life = 20
