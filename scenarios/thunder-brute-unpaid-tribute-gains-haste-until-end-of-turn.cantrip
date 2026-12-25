@@ -1,0 +1,42 @@
+# Thunder Brute: Bot2 does not pay, so it gains haste until end of turn: it attacks on turn 1 and Bot2 goes to 15. On turn 2 it
+# has trample alone.
+
+[Bot1 Deck]
+Thunder Brute
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thunder Brute.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Decline
+? Stack.Count = 1
+? Bot1.Battlefield.Thunder Brute.Keywords = Trample
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thunder Brute.Keywords = Haste; Trample
+Bot1.Attack(Thunder Brute > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 15
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Thunder Brute.Keywords = Trample
+Bot1.Battlefield.Thunder Brute.Power = 5
