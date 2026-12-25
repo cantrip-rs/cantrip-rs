@@ -1,0 +1,42 @@
+# Mana Chains gives Bot2's Memnite "Cumulative upkeep {1}" (CR 613.1f): the ability triggers at Bot2's upkeep, not at Bot1's,
+# puts the age counters on the Memnite, and Bot2 pays {1}, then doesn't pay {2} and sacrifices the Memnite (CR 702.24a).
+
+[Bot1 Deck]
+Mana Chains
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Memnite
+Gleemox
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Mana Chains.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.PayCost
+? Bot2.Battlefield.Memnite.Counters.Age = 1
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+? Bot1.Battlefield.Mana Chains.Counters.Age = (absent)
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Gleemox
+Bot1.Graveyard = Mana Chains

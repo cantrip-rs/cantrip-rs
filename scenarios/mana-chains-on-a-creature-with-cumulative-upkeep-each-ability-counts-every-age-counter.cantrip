@@ -1,0 +1,52 @@
+# Mana Chains on Bot1's own Arctic Wolves, whose cumulative upkeep is {2}: each instance triggers separately and counts all the
+# age counters (CR 702.24b). The Wolves' own resolves first and asks {2} for one counter; the granted one then asks {1} for each
+# of two, and {1} alone doesn't pay it.
+
+[Bot1 Deck]
+Mana Chains
+Arctic Wolves
+Black Lotus
+Gleemox x3
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Arctic Wolves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Mana Chains.Cast(Bot1.Battlefield.Arctic Wolves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Triggers(Cumulative upkeep {1}; Cumulative upkeep {2})
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arctic Wolves.Counters.Age = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arctic Wolves.Counters.Age = 2
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.PayCost
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Arctic Wolves.Counters.Age = 2
+Turn = 3
