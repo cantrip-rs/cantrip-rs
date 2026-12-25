@@ -1,0 +1,8 @@
+{
+  "name": "Basilica Bell-Haunt",
+  "manaCost": "{W}{W}{B}{B}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, each opponent discards a card and you gain 3 life."
+}
