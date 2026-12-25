@@ -1,0 +1,8 @@
+{
+  "name": "Aysen Bureaucrats",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Advisor",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Tap target creature with power 2 or less."
+}
