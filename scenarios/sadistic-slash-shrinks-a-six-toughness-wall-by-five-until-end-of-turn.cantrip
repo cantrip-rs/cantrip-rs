@@ -1,0 +1,62 @@
+# Sadistic Slash {3}{B}: target creature gets -5/-5 until end of turn. Bot2's Quicksilver Wall (1/6, no upkeep) becomes -4/1 on Bot1's
+# turn 5, and on Bot2's turn 6 it is back to 1/6 because the -5/-5 ended at cleanup (CR 611.2a).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Sadistic Slash
+Swamp x24
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Quicksilver Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Quicksilver Wall.Cast
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Sadistic Slash.Cast(Bot2.Battlefield.Quicksilver Wall)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Quicksilver Wall.Power = -4
+? Bot2.Battlefield.Quicksilver Wall.Toughness = 1
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Quicksilver Wall.Power = 1
+? Bot2.Battlefield.Quicksilver Wall.Toughness = 6
+
+[Expect]
+Bot1.Graveyard = Sadistic Slash
+Bot2.Battlefield.Quicksilver Wall.Toughness = 6
