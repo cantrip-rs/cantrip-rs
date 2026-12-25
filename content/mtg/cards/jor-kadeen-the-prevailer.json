@@ -1,0 +1,11 @@
+{
+  "name": "Jor Kadeen, the Prevailer",
+  "manaCost": "{3}{R}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "First strike\nMetalcraft — Creatures you control get +3/+0 as long as you control three or more artifacts.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

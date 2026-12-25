@@ -1,0 +1,42 @@
+# Jor Kadeen, the Prevailer (5/4 first strike, metalcraft: creatures you control get +3/+0 while you control three or more artifacts). Bot1 has only Mox Ruby
+# and Mox Pearl, two artifacts, so Jor stays 5/4 on turn 5.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Jor Kadeen, the Prevailer
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jor Kadeen, the Prevailer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jor Kadeen, the Prevailer.Power = 5
+? Bot1.Battlefield.Jor Kadeen, the Prevailer.Toughness = 4
+? Bot1.Battlefield.Jor Kadeen, the Prevailer.Keywords = FirstStrike
+
+[Expect]
+Turn = 5
