@@ -1,0 +1,62 @@
+# Razing Snidd {4}{B}{R}: "When this creature enters, return a black or red creature you control to its owner's hand" (CR 603.2,
+# 608.2d), then "each player sacrifices a land of their choice" (CR 701.21a, 101.4). Six mana on turn 3: Black Lotus (three
+# black), Mox Jet, Mox Ruby and Mox Sapphire. Blood Pet ({B}) is returned; Ornithopter is refused. Bot1 has no land and
+# sacrifices nothing; Bot2's only land goes.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Blood Pet
+Ornithopter
+Razing Snidd
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Pet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Razing Snidd.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Blood Pet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Blood Pet.Power = 1
+Bot1.Battlefield.Razing Snidd.Power = 3
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Count = 0
