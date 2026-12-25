@@ -1,0 +1,60 @@
+# Dripping Dead: "This creature can't block." (CR 509.1b, 604.1). Bot1 casts Dripping Dead on turn 3 (four Moxen, two Swamps).
+# On turn 4 Bot2 attacks with Phyrexian Walker (0/3, cost {0}). Blocking with Dripping Dead is refused; the positive control
+# is Bot1's Ornithopter (cast for {0} on turn 1), which may block the same attacker. Both Bot1's life totals stay at 20 since
+# the Walker has no power.
+
+[Bot1 Deck]
+Ornithopter
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Dripping Dead
+Swamp
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dripping Dead.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dripping Dead.Power = 4
+[T4 Bot2.Main1]
+Bot2.Attack(Phyrexian Walker > Bot1)
+! Bot1.Block(Dripping Dead > Phyrexian Walker)
+Bot1.Block(Ornithopter > Phyrexian Walker)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Dripping Dead.Power = 4
+Bot1.Life = 20
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
