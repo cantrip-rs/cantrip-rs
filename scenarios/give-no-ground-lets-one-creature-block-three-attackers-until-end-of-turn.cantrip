@@ -1,0 +1,73 @@
+# Give No Ground {3}{W} on Bot1's Memnite on Bot2's turn 4: 3/7, and it can block any number of creatures, so it blocks all three
+# attackers and kills each with 1 damage (CR 510.1d). The Ornithopter beside it still blocks at most one (CR 509.1a). On turn 6 the
+# Memnite is 1/1 and may not block two either.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Mox Pearl
+Mox Ruby
+Give No Ground
+Plains
+Plains
+Plains x24
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Give No Ground.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1)
+Bot2.Pass
+Bot1.Hand.Give No Ground.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 7
+Bot2.Pass
+Bot1.Pass
+! Bot1.Block(Ornithopter > Memnite; Ornithopter > Memnite#2)
+Bot1.Block(Memnite > Memnite; Memnite > Memnite#2; Memnite > Memnite#3)
+Bot2.Pass
+Bot1.Pass
+Bot1.AssignDamage(Memnite > Memnite: 1; Memnite > Memnite#2: 1; Memnite > Memnite#3: 1)
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+? Bot1.Battlefield.Memnite.Damage = 3
+? Bot2.Graveyard = Memnite; Memnite; Memnite
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Memnite#2 > Bot1)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Block(Memnite > Memnite; Memnite > Memnite#2)
+Bot1.Block(Memnite > Memnite)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
