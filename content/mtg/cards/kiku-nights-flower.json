@@ -1,0 +1,8 @@
+{
+  "name": "Kiku, Night's Flower",
+  "manaCost": "{B}{B}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{B}{B}, {T}: Target creature deals damage to itself equal to its power."
+}
