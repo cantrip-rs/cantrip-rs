@@ -1,0 +1,31 @@
+# Oath of Gideon's loyalty counter is only for planeswalkers its controller controls: Bot2's Ajani Resolute, cast on turn 2 while
+# Bot1 controls Oath, enters with its printed 2 loyalty and no extra counter.
+
+[Bot1 Deck]
+Black Lotus
+Oath of Gideon
+Plains x20
+[Bot2 Deck]
+Black Lotus
+Ajani Resolute
+Plains x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Oath of Gideon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 2

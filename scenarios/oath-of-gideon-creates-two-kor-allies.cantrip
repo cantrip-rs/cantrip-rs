@@ -1,0 +1,33 @@
+# Oath of Gideon {2}{W}: its ETB trigger creates two 1/1 white Kor Ally creature tokens (CR 111.1, 603.6a). Bot1 casts it on turn 1
+# with a Plains and Black Lotus (white), so the two Kor Allies are the only tokens Bot1 controls.
+
+[Bot1 Deck]
+Black Lotus
+Oath of Gideon
+Ajani Resolute
+Plains x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Oath of Gideon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Kor Ally Token#1.Power = 1
+Bot1.Battlefield.Kor Ally Token#1.Toughness = 1
+Bot1.Battlefield.Kor Ally Token#1.Colors = White
+Bot1.Battlefield.Kor Ally Token#2.Power = 1
+Bot1.Battlefield.Kor Ally Token#2.Toughness = 1
+Bot1.Battlefield.Kor Ally Token#3 = (absent)
