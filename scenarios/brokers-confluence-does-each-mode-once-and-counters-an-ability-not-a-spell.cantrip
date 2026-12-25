@@ -1,0 +1,99 @@
+# Brokers Confluence with its three different modes. On turn 4 Bot2 has Haystack's ability (for Chronomaton),
+# Chronomaton's own ability and Lightning Bolt on the stack. Bot1 proliferates its Everflowing Chalice, phases out
+# Bot2's Memnite and counters Haystack's ability; the Bolt, a spell, is refused as that target (CR 115.1, 701.6).
+# Chronomaton's ability and the Bolt still resolve. Memnite is back in Bot2's next untap step, turn 6.
+
+[Bot1 Deck]
+Gleemox x5
+Everflowing Chalice
+Brokers Confluence
+Island x10
+
+[Bot2 Deck]
+Gleemox x4
+Chronomaton
+Haystack
+Memnite
+Lightning Bolt
+Mountain x10
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Chronomaton.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Haystack.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Haystack.Activate(Chronomaton)
+Bot2.Battlefield.Chronomaton.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Brokers Confluence.Cast
+Bot1.Modes(1; 2; 3)
+! Bot1.Target(Haystack)
+Bot1.Target(Memnite)
+! Bot1.Target(Stack.Lightning Bolt)
+Bot1.Target(Stack.Haystack)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+? Stack = Lightning Bolt; Chronomaton
+? Bot2.PhasedOut = Memnite
+? Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+[T4 Bot2.Main2]
+? Bot1.Life = 17
+? Bot2.Battlefield.Chronomaton.Counters.PlusOnePlusOne = 1
+? Bot2.PhasedOut = Memnite
+[T6 Bot2.Upkeep]
+
+[Expect]
+Turn = 6
+Bot2.PhasedOut.Count = 0
+Bot2.Battlefield.Memnite.Tapped = false
