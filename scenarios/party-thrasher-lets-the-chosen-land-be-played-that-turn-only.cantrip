@@ -1,0 +1,52 @@
+# Party Thrasher: "At the beginning of your first main phase, you may discard a card. If you do, exile the top two cards of your library, then
+# choose one of them. You may play that card this turn." Shows: on turn 3 the chosen Mountain is played from exile as the turn's land (CR
+# 305.2). On turn 5 Bot1 chooses Ornithopter and leaves it: on turn 7 it is refused, and with no card discarded nothing more is exiled.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Party Thrasher
+Island
+Island
+Island
+Island
+Island
+Mountain
+Grizzly Bears
+Island
+Ornithopter
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Party Thrasher.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Choose(Mountain)
+Bot1.Exile.Mountain.Play
+! Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Choose(Ornithopter)
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+! Bot1.Exile.Ornithopter.Cast
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Gleemox; Gleemox; Party Thrasher; Mountain
+Exile = Grizzly Bears; Memnite; Ornithopter
+Bot1.Graveyard = Island; Island
