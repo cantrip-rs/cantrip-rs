@@ -1,0 +1,48 @@
+# Whip Vine has reach (CR 702.17), so it blocks Bot2's attacking Ornithopter (flying) on turn 4 and its {T} taps that Ornithopter.
+# The Ornithopter stays tapped through Bot2's untap step on turn 6 (CR 502.3, 611.2b): Bot1 declines the Vine's untap
+# for turn 5 and accepts it for turn 7. The Vine untaps on turn 7 and the Ornithopter on turn 8.
+[Bot1 Deck]
+Whip Vine
+Mox Pearl
+Mox Sapphire
+Forest x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Whip Vine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Whip Vine > Ornithopter)
+Bot1.Battlefield.Whip Vine.Activate(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Whip Vine.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Whip Vine.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Accept
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Whip Vine.Tapped = false
+[T8 Bot2.Main1]
+[Expect]
+Turn = 8
+Bot2.Battlefield.Ornithopter.Tapped = false

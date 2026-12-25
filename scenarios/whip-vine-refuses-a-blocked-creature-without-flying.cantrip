@@ -1,0 +1,38 @@
+# Whip Vine blocks Bot2's Memnite (no flying) alone on turn 4. Its {T} ability is refused for that creature: the target must have flying
+# (CR 115.1, 702.9). The Vine stays untapped and Bot1 takes no damage, since the Memnite is blocked.
+[Bot1 Deck]
+Whip Vine
+Mox Pearl
+Mox Sapphire
+Forest x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Whip Vine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Whip Vine > Memnite)
+! Bot1.Battlefield.Whip Vine.Activate(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Whip Vine.Tapped = false
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Whip Vine.Tapped = false

@@ -1,0 +1,37 @@
+# Whip Vine blocks nothing on turn 4 while Bot2's Ornithopter (flying) attacks. Its {T} is refused for that attacker, because the target
+# must be a creature with flying that this creature blocks (CR 115.1, 702.9). Bot2's Ornithopter has no power, so Bot1 stays at 20.
+[Bot1 Deck]
+Whip Vine
+Mox Pearl
+Mox Sapphire
+Forest x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Whip Vine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+! Bot1.Battlefield.Whip Vine.Activate(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Whip Vine.Tapped = false
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Whip Vine.Tapped = false
