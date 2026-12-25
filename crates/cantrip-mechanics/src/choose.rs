@@ -474,6 +474,17 @@ pub fn may_cast_from_hand_free(
     may_cast_from_hand_free_spell(g, player, source, kind, fits).map(|_| ())
 }
 
+/// "You may cast an instant or sorcery spell from your hand without paying its mana cost" (CR 118.9, 601.2b, 608.2g) as an effect
+/// callback: `may_cast_from_hand_free` for a way to cast the card as an instant or sorcery. Wildfire Eternal and Oracle of Bones
+/// print it.
+pub fn may_cast_instant_or_sorcery_from_hand_free(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    may_cast_from_hand_free(g, you, item.object, "instant or sorcery spell", |g, card, way| {
+        let c = g.chars_as_cast(card, way.way, you);
+        c.is(CardType::Instant) || c.is(CardType::Sorcery)
+    })
+}
+
 /// Whether `card` is hidden now from some player other than `player`, so that asking `player` about it only when it qualifies
 /// would tell that player what it is: the other seats see a seat being asked (CR 400.2, 406.3). A card in a library, a hand or a
 /// sideboard is, unless a reveal of it is in effect now (`Query::seen_by_all`, CR 701.20a: a revealed top card, a revealed

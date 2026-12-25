@@ -9,7 +9,7 @@ use cantrip_oracle as oracle;
 /// sacrificed may be this one.
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        ability(cost("{S}"), |g, item| effects::this_gains_until_end_of_turn(g, item, Keyword::Haste), "{S}: This creature gains haste until end of turn. ({S} can be paid with one mana from a snow source.)"),
+        ability(cost("{S}"), effects::this_gains_haste, "{S}: This creature gains haste until end of turn. ({S} can be paid with one mana from a snow source.)"),
         mana_ability(Cost::sacrifice(1, filters::creature), add(Mana::R), "Sacrifice a creature: Add {R}."),
     ],
     ..oracle::THERMOPOD

@@ -214,6 +214,7 @@ pub mod spree;
 pub mod start_your_engines;
 pub mod tiered;
 pub mod time_travel;
+pub mod tribute;
 pub mod triple;
 pub mod sneak;
 pub mod solved;

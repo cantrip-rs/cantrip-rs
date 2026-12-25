@@ -5937,6 +5937,12 @@ pub fn this_gains_deathtouch(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     this_gains_until_end_of_turn(g, item, Keyword::Deathtouch)
 }
 
+/// "This creature gains haste until end of turn" (CR 702.10b): `this_gains_until_end_of_turn` for haste. Thermopod and Goblin
+/// Rimerunner ({S}) and Thunder Brute print it.
+pub fn this_gains_haste(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_gains_until_end_of_turn(g, item, Keyword::Haste)
+}
+
 /// "This creature gains reach until end of turn" (CR 702.17b): `this_gains_until_end_of_turn` for reach. Death-Hood Cobra
 /// ({1}{G}) and Moopsy ({2}) print it.
 pub fn this_gains_reach(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
