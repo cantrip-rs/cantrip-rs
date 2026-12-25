@@ -1,0 +1,61 @@
+# Falcon, Joaquin Torres (2W, 2/2 flying lifelink): battalion puts a +1/+1 counter on him and scry 1.
+# Turn 7 Inspector, Falcon and Squire attack: Falcon is 3/3, gains Bot1 3 life. The scry prompt puts the top card (an Island) on the bottom,
+# so no Island is drawn on turn 9 and Bot1 holds none.
+
+[Bot1 Deck]
+Plains
+Falcon, Joaquin Torres
+Thraben Inspector
+Akrasan Squire
+Plains
+Mountain
+Plains
+Plains
+Plains
+Plains
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Falcon, Joaquin Torres.Cast
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Attack(Thraben Inspector > Bot2; Falcon, Joaquin Torres > Bot2; Akrasan Squire > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+? Stack.Count = 0
+? Bot1.Battlefield.Falcon, Joaquin Torres.Counters.PlusOnePlusOne = 1
+[T7 Bot1.Main2]
+Bot1.Pass
+[T8 Bot2.End]
+[T9 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 23
+Bot1.Battlefield.Falcon, Joaquin Torres.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Falcon, Joaquin Torres.Power = 3
+Bot1.Battlefield.Falcon, Joaquin Torres.Keywords = Flying; Lifelink
+Bot1.Hand.Island = (absent)
+Bot1.Battlefield.Count = 7
