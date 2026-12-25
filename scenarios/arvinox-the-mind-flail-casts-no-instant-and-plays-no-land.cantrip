@@ -1,0 +1,59 @@
+# Arvinox, the Mind Flail: "you may cast permanent spells from among them" (CR 110.4b). Bot2's bottom cards are Lightning Bolt,
+# Mountain and Memnite. Bot1 may cast neither the exiled Bolt, with mana to pay for it, nor play the exiled Mountain, though it has
+# played no land; Memnite it may cast, and Bot2, who owns it, may not (CR 601.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Arvinox, the Mind Flail
+Island x15
+
+[Bot2 Deck]
+Island x15
+Memnite
+Mountain
+Lightning Bolt
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Hand.Arvinox, the Mind Flail.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Exile.Mountain.Play
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 3
+[T6 Bot2.Main1]
+! Bot2.Exile.Memnite.Cast
+[T7 Bot1.Main1]
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 20
