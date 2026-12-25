@@ -1,0 +1,8 @@
+{
+  "name": "Planebound Accomplice",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{R}: You may put a planeswalker card from your hand onto the battlefield. Sacrifice it at the beginning of the next end step."
+}

@@ -1,0 +1,45 @@
+# Planebound Accomplice: with no planeswalker card in hand the "may" is declined and nothing enters. The {R} is still paid, and
+# the Mountain tapped for it is the only change.
+
+[Bot1 Deck]
+Planebound Accomplice
+Mountain
+Mountain
+Mountain
+Mountain
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Planebound Accomplice.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Planebound Accomplice.Activate
+! Bot1.Choose(Forest)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Planebound Accomplice.Tapped = false
+Bot1.Battlefield.Count = 5
+Bot1.Hand = Forest; Island; Island; Island; Island
