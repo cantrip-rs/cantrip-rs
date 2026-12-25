@@ -1,0 +1,74 @@
+# Painsmith (2/1): "Whenever you cast an artifact spell, you may have target creature get +2/+0 and gain deathtouch until end of
+# turn." Bot2's Memnite, an artifact creature, and Bot1's Dark Ritual trigger nothing. Bot1's Mox Jet does: an artifact that is no
+# creature is refused as the target, and Bot2's Memnite is 3/1 with deathtouch. Mox Pearl triggers again, aimed at Painsmith, and
+# Bot1 declines: it stays 2/1. On turn 4 Memnite is 1/1.
+
+[Bot1 Deck]
+Gleemox x2
+Painsmith
+Dark Ritual
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Painsmith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+! Bot1.Target(Bot1.Battlefield.Gleemox#1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Keywords = Deathtouch
+? Bot1.Battlefield.Painsmith.Power = 2
+? Bot1.Battlefield.Painsmith.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Target(Bot1.Battlefield.Painsmith)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+? Bot1.Battlefield.Painsmith.Power = 2
+? Bot1.Battlefield.Painsmith.Toughness = 1
+? Bot1.Battlefield.Painsmith.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Painsmith.Power = 2
