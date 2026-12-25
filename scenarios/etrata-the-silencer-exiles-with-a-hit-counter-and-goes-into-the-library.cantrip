@@ -1,0 +1,45 @@
+# Etrata can't be blocked, so Memnite's block is refused. Her trigger targets a creature of the player she hit: Bot1's Ornithopter and
+# Bot2's Mox are refused. Memnite is exiled with a hit counter, Bot2 with one such card doesn't lose, and Etrata is shuffled into Bot1's
+# library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Etrata, the Silencer
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Etrata, the Silencer.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Library.Count = 16
+Bot1.Attack(Etrata, the Silencer > Bot2)
+! Bot2.Block(Memnite > Etrata, the Silencer)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot2.Exile.Memnite.Counters.Hit = 1
+Bot2.Battlefield = Phyrexian Walker; Mox Pearl
+Bot1.Battlefield.Etrata, the Silencer = (absent)
+Bot1.Library.Count = 17
