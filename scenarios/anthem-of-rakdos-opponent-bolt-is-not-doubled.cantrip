@@ -1,0 +1,46 @@
+# Anthem of Rakdos: the double-damage replacement covers only damage from sources Bot1 controls. Turn 1 Bot1 casts Anthem with its last
+# cards (four Moxen, Mountain, Ornithopter), so its hand is empty. On turn 2 Bot2 bolts Bot1's face: 3 damage, 20 to 17. A mutant that
+# doubles every source would take it to 14.
+
+[Bot1 Deck]
+Anthem of Rakdos
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Anthem of Rakdos.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 0
+Bot1.Life = 17
+Bot2.Life = 20
