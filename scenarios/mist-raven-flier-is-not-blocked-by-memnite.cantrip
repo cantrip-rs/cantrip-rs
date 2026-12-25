@@ -1,0 +1,55 @@
+# Mist Raven {2}{U}{U} (CR 702.9b): a 2/2 flier. Its enters trigger returns Bot1's own Memnite, then it attacks on turn 5; Bot2's Memnite,
+# a ground creature with no flying, cannot block it, so 2 damage goes through (20 to 18).
+
+[Bot1 Deck]
+Mist Raven
+Memnite
+Black Lotus
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mist Raven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Mist Raven > Bot2)
+! Bot2.Block(Memnite > Mist Raven)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Memnite.Power = 1
+Stack.Count = 0

@@ -1,0 +1,45 @@
+# Mist Raven {2}{U}{U} (CR 603.1, 400.3): Black Lotus and Mox Pearl wait on turn 1 and pay on turn 3. Bot2 casts Memnite on
+# turn 2 with its own Black Lotus, so Memnite is the only creature an opponent controls. The trigger refuses Bot2's Island (not a
+# creature) and takes Memnite, which goes to Bot2's hand; Mist Raven stays on Bot1's battlefield.
+
+[Bot1 Deck]
+Mist Raven
+Black Lotus
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mist Raven.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 1
+Bot2.Hand.Memnite.Power = 1
+Bot1.Battlefield.Count = 2
+Stack.Count = 0

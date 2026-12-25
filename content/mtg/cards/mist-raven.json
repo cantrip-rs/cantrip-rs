@@ -1,0 +1,11 @@
+{
+  "name": "Mist Raven",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, return target creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

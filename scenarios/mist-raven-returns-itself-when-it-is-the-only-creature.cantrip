@@ -1,0 +1,37 @@
+# Mist Raven {2}{U}{U} (CR 603.1, 400.3): the trigger's target is "target creature", and the Raven is one. With no other creature
+# on the battlefield the Raven is the only legal target, so the trigger takes it (no question) and it returns to Bot1's hand.
+
+[Bot1 Deck]
+Mist Raven
+Black Lotus
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mist Raven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Mist Raven.Power = 2
+Bot1.Battlefield.Count = 1
+Bot2.Battlefield.Count = 1
+Stack.Count = 0
