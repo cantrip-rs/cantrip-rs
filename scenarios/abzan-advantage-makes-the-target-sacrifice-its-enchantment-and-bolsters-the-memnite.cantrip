@@ -1,0 +1,46 @@
+# Abzan Advantage, {1}{W} instant: target player sacrifices an enchantment of their choice, then bolster 1. Bot2 controls only
+# Ajani's Welcome, so it is sacrificed. Bot1's Memnite (1/1) is its only creature, so it gets one +1/+1 counter (2/2).
+# Mox Pearl (white) and Mox Jet (black) pay {1}{W}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Memnite
+Abzan Advantage
+Island x16
+
+[Bot2 Deck]
+Ajani's Welcome
+Plains x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ajani's Welcome.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abzan Advantage.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ajani's Welcome
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Abzan Advantage
