@@ -1,0 +1,62 @@
+# Vedalken Humiliator cast on turn 3 (Sol Ring, Memnite, Ornithopter: three artifacts) attacks on turn 5, and the attack trigger goes on the
+# stack. Bot2 answers with Unsummon on Bot1's Memnite, so only two artifacts are left when the trigger resolves: its intervening "if" is
+# checked again (CR 603.4), nothing happens, and Bot2's Ornithopter keeps its base 0/2. The unblocked 3 damage puts Bot2 at 17.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Sol Ring
+Memnite
+Ornithopter
+Vedalken Humiliator
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Unsummon
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Vedalken Humiliator.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Vedalken Humiliator > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Life = 17
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter.Power = 0
