@@ -1,0 +1,54 @@
+# Altac Bloodseeker gets +2/+0, first strike and haste when an opponent's creature dies. Its controller's own creature dying does not trigger it.
+# Bot2 Disfigures Bot1's own Memnite while Altac Bloodseeker is on the battlefield: Altac stays 2/1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Altac Bloodseeker
+Memnite
+Island x20
+
+[Bot2 Deck]
+Disfigure
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Altac Bloodseeker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Altac Bloodseeker.Power = 2
+? Bot1.Battlefield.Altac Bloodseeker.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Altac Bloodseeker.Power = 2
+? Bot1.Battlefield.Altac Bloodseeker.Toughness = 1
+? Bot1.Battlefield.Altac Bloodseeker.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Altac Bloodseeker.Power = 2
+Bot1.Battlefield.Altac Bloodseeker.Toughness = 1
+Bot2.Life = 20

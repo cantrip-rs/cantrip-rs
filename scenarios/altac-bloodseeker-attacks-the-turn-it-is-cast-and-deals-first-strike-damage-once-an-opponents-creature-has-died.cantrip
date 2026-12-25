@@ -1,0 +1,82 @@
+# Altac Bloodseeker (2/1): "Whenever a creature an opponent controls dies, this creature gets +2/+0 and gains first strike and haste
+# until end of turn." Bot1 casts it on turn 3 and kills Bot2's Memnite with Shock: 4/1, and with haste it attacks at once (CR
+# 702.10b). Trained Armodon (3/3) blocks and dies to the first-strike damage before it deals any (CR 702.7b), which triggers the
+# Bloodseeker again: 6/1. On turn 4 it is 2/1 with neither keyword.
+
+[Bot1 Deck]
+Gleemox x3
+Shock
+Altac Bloodseeker
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Trained Armodon
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Altac Bloodseeker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Altac Bloodseeker.Power = 2
+? Bot1.Battlefield.Altac Bloodseeker.Toughness = 1
+? Bot1.Battlefield.Altac Bloodseeker.Keywords = (absent)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Altac Bloodseeker.Power = 4
+? Bot1.Battlefield.Altac Bloodseeker.Toughness = 1
+? Bot1.Battlefield.Altac Bloodseeker.Keywords = FirstStrike; Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Altac Bloodseeker > Bot2)
+Bot2.Block(Trained Armodon > Altac Bloodseeker)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Altac Bloodseeker.Power = 6
+? Bot1.Battlefield.Altac Bloodseeker.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Altac Bloodseeker.Power = 2
+? Bot1.Battlefield.Altac Bloodseeker.Toughness = 1
+? Bot1.Battlefield.Altac Bloodseeker.Keywords = (absent)
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot1.Battlefield.Altac Bloodseeker.Power = 2
+Bot2.Battlefield.Count = 3
+Bot2.Graveyard.Count = 2

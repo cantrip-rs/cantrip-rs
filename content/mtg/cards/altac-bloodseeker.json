@@ -1,0 +1,8 @@
+{
+  "name": "Altac Bloodseeker",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Berserker",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever a creature an opponent controls dies, this creature gets +2/+0 and gains first strike and haste until end of turn. (It deals combat damage before creatures without first strike, and it can attack and {T} as soon as it comes under your control.)"
+}
