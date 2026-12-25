@@ -1,0 +1,61 @@
+# Hurkyl, Master Wizard's end-step trigger needs a noncreature spell cast this turn by its controller (CR 603.4). On turn 1 Bot1 casts
+# Black Lotus and Hurkyl, so the ability triggers and nothing is chosen. On turn 3 Bot1 casts Llanowar Elves only, a creature spell, and
+# Bot2 casts Shock, a noncreature spell that is not Bot1's: at the end step nothing triggers.
+
+[Bot1 Deck]
+Hurkyl, Master Wizard
+Black Lotus
+Llanowar Elves
+Mox Ruby
+Forest
+Island
+Island
+Shock
+Mox Jet
+Divination
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hurkyl, Master Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.End]
+? Bot1.Life = 18
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Forest; Hurkyl, Master Wizard; Llanowar Elves
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 24

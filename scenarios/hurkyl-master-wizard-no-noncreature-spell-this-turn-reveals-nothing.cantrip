@@ -1,0 +1,46 @@
+# Hurkyl is cast on turn 1 with Black Lotus (an artifact spell), so its end-step trigger on turn 1 asks for the artifact card; Bot1
+# declines it and the five revealed cards go to the bottom. On turn 3 Bot1 casts no noncreature spell, so the trigger does not trigger
+# at all. The turn-3 draw is then the first Island left above the five cards put on the bottom on turn 1 (CR 603.4, 601.2i, 401.4).
+
+[Bot1 Deck]
+Hurkyl, Master Wizard
+Black Lotus
+Lightning Bolt
+Mox Ruby
+Forest
+Island
+Island
+Shock
+Mox Jet
+Divination
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hurkyl, Master Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Mox Ruby; Forest; Island; Island; Island
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 24
+Bot1.Graveyard.Count = 1
