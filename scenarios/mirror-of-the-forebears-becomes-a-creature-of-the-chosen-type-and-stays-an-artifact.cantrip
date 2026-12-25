@@ -1,0 +1,59 @@
+# Mirror of the Forebears: Bot1 chooses Bear. Only its own Bear is a legal target, not Memnite and not Bot2's Bears; the Mirror
+# becomes a 2/2 green Bear that is an artifact too (CR 707.9b). On turn 4 it is itself, and the choice still stands.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mirror of the Forebears
+Memnite
+Black Lotus
+Grizzly Bears
+Black Lotus x2
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mirror of the Forebears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Battlefield.Mirror of the Forebears.Activate(Bot1.Battlefield.Memnite)
+! Bot1.Battlefield.Mirror of the Forebears.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mirror of the Forebears.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#1.Types = Creature; Artifact
+? Bot1.Battlefield.Grizzly Bears#1.Power = 2
+? Bot1.Battlefield.Grizzly Bears#1.Colors = Green
+[T4 Bot2.Main1]
+? Bot1.Battlefield = Grizzly Bears; Memnite; Mirror of the Forebears
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mirror of the Forebears.Activate(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Grizzly Bears; Memnite
