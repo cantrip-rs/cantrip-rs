@@ -1,0 +1,49 @@
+# Urza's Workshop (metalcraft {T}: add {C} for each Urza's land you control). On turn 5 Bot1 controls three artifacts (Mox Pearl, Mox
+# Ruby, Sol Ring) and three Urza's lands (Workshop, Mine, Tower), so the metalcraft ability adds {C}{C}{C}; with Urza's Mine's {C} that
+# pays for Patagia Golem ({4}), which enters as a 2/3.
+
+[Bot1 Deck]
+Urza's Workshop
+Mox Pearl
+Mox Ruby
+Sol Ring
+Urza's Mine
+Urza's Tower
+Patagia Golem
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Urza's Workshop.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Urza's Workshop.Activate(Ability: #1)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Urza's Mine.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Urza's Tower.Play
+Bot1.Battlefield.Urza's Workshop.Activate(Ability: Metalcraft)
+? Bot1.Mana = {C}{C}{C}
+Bot1.Battlefield.Urza's Mine.Activate
+Bot1.Hand.Patagia Golem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Patagia Golem.Power = 2
+? Bot1.Battlefield.Patagia Golem.Toughness = 3
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Patagia Golem.Power = 2
+Bot1.Battlefield.Patagia Golem.Toughness = 3
