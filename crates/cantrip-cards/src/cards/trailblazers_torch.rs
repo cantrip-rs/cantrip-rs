@@ -1,7 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::attach::equip;
 use cantrip_mechanics::effects::take_the_initiative;
-use cantrip_mechanics::triggers;
+use cantrip_mechanics::{rampage, triggers};
 use cantrip_oracle as oracle;
 
 use super::undercity::CARD as UNDERCITY;
@@ -16,14 +16,11 @@ fn equipped_creature_becomes_blocked(q: &dyn Query, source: ObjectId, event: &Ev
 }
 
 /// "It deals 2 damage to each creature blocking it" (CR 120.2, 120.3): the equipped creature is the source of one simultaneous
-/// damage event to each creature still blocking it when this resolves (CR 509.1g), not as the trigger went on the stack.
+/// damage event to each creature still blocking it when this resolves (CR 509.1g), not as the trigger went on the stack; if it has
+/// left the battlefield, to those that were blocking it when it left (CR 608.2h).
 fn two_damage_to_each_blocker(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = item.subject.object() else { return Ok(()) };
-    let hits: Vec<(ObjectId, Target, u32)> =
-        g.state().blocks.iter().filter(|b| b.attacker == creature).map(|b| (creature, Target::Object(b.blocker), 2)).collect();
-    if !hits.is_empty() {
-        g.damage_together(&hits);
-    }
+    rampage::damage_each_creature_blocking(g, creature, 2);
     Ok(())
 }
 
