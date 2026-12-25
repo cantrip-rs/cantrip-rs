@@ -1,0 +1,37 @@
+# Weeping Angel (2/2, first strike) blocked by two Memnites would deal 1 damage to each: all of it is prevented, and Bot2 shuffles both
+# into their library at once (CR 615.5, 701.24a), before either deals its damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Weeping Angel
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weeping Angel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot2.Library.Count = 14
+Bot1.Attack(Weeping Angel > Bot2)
+Bot2.Block(Memnite > Weeping Angel; Memnite#2 > Weeping Angel)
+Bot1.AssignDamage(Weeping Angel > Memnite: 1; Weeping Angel > Memnite#2: 1)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Library.Count = 16
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Weeping Angel.Damage = 0
+Bot2.Life = 20
