@@ -1,0 +1,41 @@
+# Screeching Silcaw without metalcraft: Bot1 controls only two artifacts (Mox Sapphire, Sol Ring) on turn 5, so the Silcaw's combat damage
+# trigger does nothing: Bot2 goes 20 -> 19 and its graveyard stays at the two cards it discarded to hand size.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Sol Ring
+Screeching Silcaw
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Screeching Silcaw.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Screeching Silcaw.Power = 1
+Bot1.Attack(Screeching Silcaw > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard.Count = 2
