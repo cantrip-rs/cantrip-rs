@@ -1,0 +1,42 @@
+# In a game of three, Bladegriff Prototype hits Bot2. "One of your opponents" is an opponent of Bot1, so Bot2 may name Bot3's permanent;
+# Bot1's Ornithopter is refused. Bot3's Memnite is destroyed and Bot2 loses nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bladegriff Prototype
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bladegriff Prototype.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Bladegriff Prototype > Bot2)
+[T4 Bot1.CombatDamage]
+! Bot2.Target(Bot1.Battlefield.Ornithopter)
+Bot2.Target(Bot3.Battlefield.Memnite)
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot3.Life = 20
+Bot3.Graveyard = Memnite
+Bot2.Battlefield = Mox Jet

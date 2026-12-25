@@ -1,0 +1,11 @@
+{
+  "name": "Bladegriff Prototype",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Griffin",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, destroy target nonland permanent of that player's choice that one of your opponents controls.",
+  "keywords": [
+    "Flying"
+  ]
+}
