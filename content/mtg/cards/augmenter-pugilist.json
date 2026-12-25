@@ -1,0 +1,17 @@
+{
+  "name": "Augmenter Pugilist",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Troll Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nAs long as you control eight or more lands, this creature gets +5/+5.",
+  "keywords": [
+    "Trample"
+  ],
+  "backFace": {
+    "name": "Echoing Equation",
+    "manaCost": "{3}{U}{U}",
+    "type": "Sorcery",
+    "oracleText": "Choose target creature you control. Each other creature you control becomes a copy of it until end of turn, except those creatures aren't legendary."
+  }
+}
