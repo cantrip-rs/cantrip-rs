@@ -1,0 +1,59 @@
+# Lurking Jackals: the state trigger's "if this permanent is an enchantment" is asked again as it resolves (CR 603.4, 603.8). Bot2 has 10
+# life, so the trigger waits as soon as Lurking Jackals has entered. Opalescence makes Lurking Jackals a creature too, and in response
+# Bot1 gives it Sugar Coat (flash): it is a Food artifact with no other card type. The trigger does nothing, or it would be a creature.
+
+[Life]
+Bot2: 10
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Opalescence
+Lurking Jackals
+Sugar Coat
+Swamp x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lurking Jackals.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Lurking Jackals.Types = Enchantment; Creature
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sugar Coat.Cast(Bot1.Battlefield.Lurking Jackals)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Lurking Jackals.Types = Artifact
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Lurking Jackals.Types = Artifact
+Bot1.Battlefield.Lurking Jackals.Subtypes = Food
+Bot1.Battlefield.Lurking Jackals.Power = (absent)

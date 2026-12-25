@@ -1,0 +1,76 @@
+# Lurking Jackals: "When an opponent has 10 or less life, if this permanent is an enchantment, it becomes a 3/2 Jackal creature."
+# Bot2 starts at 12 life (a [Life] section). Bot1 casts Lurking Jackals for {B} on turn 3: Bot2 is at 12, so nothing happens.
+# Bot1 Shocks Bot2 for 2 on turn 5 (10): an opponent has 10 or less life, so the state trigger is true and Lurking Jackals
+# becomes a 3/2 Jackal creature for good (CR 603.8). The creature replaces the enchantment type, so its condition reads false
+# from then on and the trigger does not fire again (CR 603.4, 613.1d).
+
+[Life]
+Bot2: 12
+
+[Bot1 Deck]
+Swamp
+Swamp
+Lurking Jackals
+Mountain
+Mountain
+Shock
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Lurking Jackals.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lurking Jackals.Types = Enchantment
+? Bot1.Battlefield.Lurking Jackals.Power = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 12
+? Bot1.Battlefield.Lurking Jackals.Types = Enchantment
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 10
+? Bot1.Battlefield.Lurking Jackals.Power = 3
+? Bot1.Battlefield.Lurking Jackals.Toughness = 2
+? Bot1.Battlefield.Lurking Jackals.Subtypes = Jackal
+? Bot1.Battlefield.Lurking Jackals.Types = Creature
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Lurking Jackals.Types = Creature
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Lurking Jackals.Power = 3
+? Bot1.Battlefield.Lurking Jackals.Types = Creature
+
+[Expect]
+Bot2.Life = 10
+Bot1.Battlefield.Lurking Jackals.Types = Creature
+Bot1.Battlefield.Lurking Jackals.Power = 3
