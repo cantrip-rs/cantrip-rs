@@ -1,0 +1,51 @@
+# Grimoire Thief: a library of two cards gives both of them (CR 609.3). Its other ability costs {U}: with only Mox Ruby's {R} in
+# the pool it is refused (CR 602.1a), and with Mox Sapphire's {U} it is activated. The two cards are turned face up, and with no
+# spell on the stack nothing is countered.
+
+[Bot1 Deck]
+Black Lotus
+Grimoire Thief
+Twiddle
+Mox Ruby
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Island x7
+Shock
+Duress
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grimoire Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Grimoire Thief)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+? Bot2.Library.Count = 0
+? Bot1.Sees.Bot2.FaceDownExile = Shock; Duress
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Grimoire Thief.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Grimoire Thief.Activate
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile = Shock; Duress
+Bot1.Graveyard = Grimoire Thief; Twiddle; Black Lotus
+Stack.Count = 0

@@ -1,0 +1,80 @@
+# Grimoire Thief: "Whenever this creature becomes tapped, exile the top three cards of target opponent's library face down. You
+# may look at cards exiled with this creature. {U}, Sacrifice this creature: Turn all cards exiled with this creature face up.
+# Counter all spells with those names." On turn 1 Twiddle taps the Thief: Lightning Bolt, Grizzly Bears and Duress are exiled
+# face down, and only Bot1 may look at them (CR 406.3), not their owner Bot2. On turn 2 Bot2 casts Shock and Lightning Bolt,
+# and Bot1 casts a Lightning Bolt of its own. The Thief's ability turns the three cards face up and counters both Bolts,
+# Bot1's own too (CR 701.6a). Shock has another name and deals its 2.
+
+[Bot1 Deck]
+Black Lotus
+Grimoire Thief
+Twiddle
+Mox Sapphire
+Mox Ruby
+Lightning Bolt
+Island
+Island x15
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Lightning Bolt
+Island x3
+Lightning Bolt
+Grizzly Bears
+Duress
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grimoire Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Grimoire Thief)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Exile.Count = 3
+? Exile = (face down); (face down); (face down)
+? Bot1.Sees.Bot2.FaceDownExile = Lightning Bolt; Grizzly Bears; Duress
+? Bot2.Sees.Bot2.FaceDownExile =
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Grimoire Thief.Activate
+? Bot1.Graveyard = Grimoire Thief; Twiddle; Black Lotus
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Exile = Lightning Bolt; Grizzly Bears; Duress
+? Bot1.Graveyard = Lightning Bolt; Grimoire Thief; Twiddle; Black Lotus
+? Bot2.Graveyard = Lightning Bolt
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 18
+Bot2.Life = 20
+Bot2.Graveyard = Shock; Lightning Bolt
