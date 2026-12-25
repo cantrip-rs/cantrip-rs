@@ -1,0 +1,61 @@
+# Razing Snidd {4}{B}{R}: "return a black or red creature you control to its owner's hand". The blue Cloud Sprite and Bot2's black Blood
+# Pet are refused; the red Mountain Goat returns (CR 105.2, 608.2d). "Each player sacrifices a land of their choice": of its two lands
+# each player keeps the one it doesn't choose (CR 701.21a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mountain Goat
+Cloud Sprite
+Razing Snidd
+Island
+Swamp
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Blood Pet
+Island
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain Goat.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Blood Pet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Razing Snidd.Cast
+Bot1.Triggers(each player sacrifices; return a black)
+! Bot1.Choose()
+! Bot1.Choose(Cloud Sprite)
+! Bot1.Choose(Bot2.Battlefield.Blood Pet)
+Bot1.Choose(Mountain Goat)
+Bot1.Choose(Island)
+Bot2.Choose(Swamp)
+? Bot1.Hand.Mountain Goat.Power = 1
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Cloud Sprite; Mox Jet; Mox Ruby; Mox Sapphire; Razing Snidd; Swamp
+Bot2.Battlefield = Blood Pet; Island; Mox Jet
