@@ -1,0 +1,39 @@
+# Sleight of Mind on the Lifebane Zombie spell changes its "green" to "red" (CR 612.2), and it enters with that text (CR 400.7a): Bot1
+# may choose the red Raging Goblin or the white Savannah Lions, not the green Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Lifebane Zombie
+Sleight of Mind
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Savannah Lions
+Raging Goblin
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lifebane Zombie.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Lifebane Zombie)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Raging Goblin)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Exile = Raging Goblin

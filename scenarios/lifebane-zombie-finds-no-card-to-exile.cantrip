@@ -1,0 +1,38 @@
+# Lifebane Zombie: Bot2's hand is revealed and has no green or white creature card in it, so nothing is exiled
+# (CR 101.3); Bot1 goes on to play a land.
+
+[Bot1 Deck]
+Black Lotus
+Lifebane Zombie
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Raging Goblin
+Giant Growth
+Pacifism
+Memnite
+Forest
+Plains
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lifebane Zombie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = Raging Goblin; Giant Growth; Pacifism; Memnite; Forest; Plains; Island
+Bot1.Choose()
+? Stack.Count = 0
+Bot1.Hand.Swamp.Play
+
+[Expect]
+Turn = 1
+Step = Main1
+Bot1.Battlefield.Swamp.Tapped = false
+Exile.Count = 0
+Bot2.Hand = Raging Goblin; Giant Growth; Pacifism; Memnite; Forest; Plains; Island

@@ -1,0 +1,40 @@
+# Sleight of Mind changes "green" to "red" on the Lifebane Zombie permanent while its ability is on the stack. The ability is an object of
+# its own and keeps its words (CR 113.7a): Bot1 may choose the green Grizzly Bears, not the red Raging Goblin.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Lifebane Zombie
+Sleight of Mind
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Savannah Lions
+Raging Goblin
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lifebane Zombie.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Lifebane Zombie)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Raging Goblin)
+Bot1.Choose(Grizzly Bears)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Exile = Grizzly Bears
