@@ -1,0 +1,6 @@
+{
+  "name": "Arcane Laboratory",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Each player can't cast more than one spell each turn."
+}
