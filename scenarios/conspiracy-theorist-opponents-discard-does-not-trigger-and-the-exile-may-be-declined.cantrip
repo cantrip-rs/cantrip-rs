@@ -1,0 +1,55 @@
+# Conspiracy Theorist: "Whenever you discard". On turn 2 Bot2's Faithless Looting discards two nonland cards of Bot2: nothing
+# triggers. On turn 3 Bot1's Looting discards a Shock and an Island: one trigger, which Bot1 declines, so the Shock stays in the
+# graveyard.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Conspiracy Theorist
+Shock
+Island
+Faithless Looting
+Island
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Faithless Looting
+Shock
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Conspiracy Theorist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Shock; Memnite)
+? Bot2.Graveyard.Count = 3
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock; Island)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Exile =
+Bot1.Graveyard.Count = 3
