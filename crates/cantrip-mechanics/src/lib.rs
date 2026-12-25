@@ -175,6 +175,7 @@ pub mod processors;
 pub mod protection;
 pub mod prowl;
 pub mod rad;
+pub mod radiance;
 pub mod raid;
 pub mod ravenous;
 pub mod recover;
