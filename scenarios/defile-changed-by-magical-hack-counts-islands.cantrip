@@ -1,0 +1,39 @@
+# Defile counts the land type its text names as it resolves (CR 612.2, 608.2h). Bot1 casts it on Bot2's Phyrexian Walker (0/3)
+# and, in response, changes "Swamp" in it to "Island" with Magical Hack. Bot1 controls one Swamp and two Islands, so the Walker is
+# -2/1: a change of two, not of one.
+
+[Bot1 Deck]
+Swamp
+Mox Sapphire
+Island
+Island
+Defile
+Magical Hack
+Island x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Defile.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Defile)
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Power = -2
+Bot2.Battlefield.Phyrexian Walker.Toughness = 1
