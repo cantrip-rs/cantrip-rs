@@ -1,0 +1,8 @@
+{
+  "name": "Matsu-Tribe Decoy",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Snake Warrior",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{2}{G}: Target creature blocks this creature this turn if able.\nWhenever this creature deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step."
+}
