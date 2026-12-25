@@ -1,0 +1,48 @@
+# On turn 3 Bot1 Shocks its own Memnite in the main phase, then attacks with Storrev (5/4 trample) and Llanowar Elves. The Elves die to Bot2's
+# blocking Memnite as Storrev deals 5 to Bot2. The Elves card was put into the graveyard this combat, and Black Lotus is no creature card, so
+# Bot1's Memnite is the only target and returns to hand.
+
+[Bot1 Deck]
+Black Lotus
+Storrev, Devkarin Lich
+Forest
+Mox Emerald
+Llanowar Elves
+Memnite
+Shock
+Mountain
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Storrev, Devkarin Lich.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Storrev, Devkarin Lich; Llanowar Elves > Bot2)
+Bot2.Block(Memnite > Llanowar Elves)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Memnite.Power = 1
+Bot1.Graveyard = Llanowar Elves; Shock; Black Lotus

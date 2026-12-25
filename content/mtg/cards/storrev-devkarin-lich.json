@@ -1,0 +1,11 @@
+{
+  "name": "Storrev, Devkarin Lich",
+  "manaCost": "{1}{B}{B}{G}",
+  "type": "Legendary Creature — Zombie Elf Wizard",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Trample\nWhenever Storrev deals combat damage to a player or planeswalker, return to your hand target creature or planeswalker card in your graveyard that wasn't put there this combat.",
+  "keywords": [
+    "Trample"
+  ]
+}

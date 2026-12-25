@@ -1,0 +1,45 @@
+# Bot1's Memnite dies blocked on turn 3, in the combat in which Storrev hits, so Storrev has no target and the Memnite stays in the graveyard. On
+# turn 5 it is a card that "wasn't put there this combat": Storrev hits again, for the 3 that trample over an
+# Ornithopter (0/2), and returns it.
+
+[Bot1 Deck]
+Black Lotus
+Storrev, Devkarin Lich
+Forest
+Memnite
+Island x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Storrev, Devkarin Lich.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+
+[T3 Bot1.Main1]
+Bot1.Attack(Storrev, Devkarin Lich; Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Memnite; Black Lotus
+
+[T5 Bot1.Main1]
+Bot1.Attack(Storrev, Devkarin Lich > Bot2)
+Bot2.Block(Ornithopter > Storrev, Devkarin Lich)
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Memnite.Power = 1
