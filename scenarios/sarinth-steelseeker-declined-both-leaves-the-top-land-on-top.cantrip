@@ -1,0 +1,44 @@
+# Sarinth's trigger, declined reveal and declined graveyard: the top land stays on top of the library (CR 701.20a; "you may" both ways). Library count and hand pin that it is neither taken nor binned.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Sarinth Steelseeker
+Mox Pearl
+Island
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sarinth Steelseeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library.Count = 21

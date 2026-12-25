@@ -1,0 +1,38 @@
+# Sarinth's trigger is for an artifact you control: Bot2's Mox Jet entering on Bot2's turn asks Bot1 nothing, and Bot1's library, hand and top card are untouched (CR 603.2, "you control").
+[Bot1 Deck]
+Forest
+Mox Emerald
+Sarinth Steelseeker
+Mox Pearl
+Island
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sarinth Steelseeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Sarinth Steelseeker
+Bot1.Hand = Mox Pearl; Island; Island; Island
+Bot1.Library.Count = 22
+Bot1.Graveyard.Count = 0
