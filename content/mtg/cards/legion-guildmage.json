@@ -1,0 +1,8 @@
+{
+  "name": "Legion Guildmage",
+  "manaCost": "{R}{W}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{5}{R}, {T}: This creature deals 3 damage to each opponent.\n{2}{W}, {T}: Tap another target creature."
+}
