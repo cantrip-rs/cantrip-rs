@@ -2153,11 +2153,40 @@ pub fn shuffle_first_target_in(g: &mut dyn Game, item: &StackItem) -> Result<(),
 /// was begun, wherever a replacement then sent the card (CR 118.12; a commander to the command zone, CR 903.9b). Chaos, the
 /// Endless, Fell Horseman and The Spot, Living Portal print it.
 pub fn put_what_this_became_on_the_bottom(g: &mut dyn Game, item: &StackItem) -> Result<bool, Suspend> {
+    put_what_this_became_into_library(g, item, LibraryPlace::Bottom)
+}
+
+/// "When this dies, put it on top of its owner's library" (CR 400.7e), and the other library placements of a card its source
+/// became: the card the ability's source became in the graveyard or exile, if it is still there - every card of a merged
+/// permanent, all of one owner (CR 702.140a), together (CR 731.3c), in the order that owner arranges them (CR 401.4). A library
+/// it would be shuffled into is shuffled even when it is no longer there (CR 701.24c). Undying Beast and Dark Revenant put it on
+/// top, Alabaster Dragon and Cavalier of Gales shuffle it in, and God-Eternal Rhonas, God-Eternal Oketra and Ilharg put it third
+/// from the top (`LibraryPlace::FromTop(2)`). Returns whether there was a card.
+pub fn put_what_this_became_into_library(g: &mut dyn Game, item: &StackItem, place: LibraryPlace) -> Result<bool, Suspend> {
     let cards = g.found_all_after_move(item.object);
     let owner = g.obj(item.object).owner;
-    let arranged = ask_library_order(g, owner, item.object, &cards, DestinationKind::LibraryBottom)?;
-    g.put_into_library(&arranged, LibraryPlace::Bottom);
+    let arranged = match place {
+        LibraryPlace::ShuffledIn if cards.is_empty() => {
+            g.shuffle(owner);
+            return Ok(false);
+        }
+        LibraryPlace::ShuffledIn => cards.clone(),
+        LibraryPlace::Top | LibraryPlace::FromTop(_) => ask_library_order(g, owner, item.object, &cards, DestinationKind::LibraryTop)?,
+        LibraryPlace::Bottom | LibraryPlace::BottomInRandomOrder => ask_library_order(g, owner, item.object, &cards, DestinationKind::LibraryBottom)?,
+    };
+    g.put_into_library(&arranged, place);
     Ok(!cards.is_empty())
+}
+
+const PUT_IT_INTO_LIBRARY: Question = Question::new("PutIntoLibrary", "put it into its owner's library?", "", "Put it", "Leave it");
+
+/// "You may put it into its owner's library" as `put_what_this_became_into_library`: the controller of the ability is asked
+/// (CR 603.5) only if there is a card the source became (CR 400.7e), and nothing moves on a no. Returns whether it did.
+pub fn may_put_what_this_became_into_library(g: &mut dyn Game, item: &StackItem, place: LibraryPlace) -> Result<bool, Suspend> {
+    if g.found_all_after_move(item.object).is_empty() || !crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&PUT_IT_INTO_LIBRARY))? {
+        return Ok(false);
+    }
+    put_what_this_became_into_library(g, item, place)
 }
 
 const TOP_OR_BOTTOM: Question = Question::new("PutOnTop", "put it on top of its owner's library?", "If you don't, it goes on the bottom", "Top", "Bottom");

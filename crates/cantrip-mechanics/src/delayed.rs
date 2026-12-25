@@ -324,8 +324,9 @@ pub fn at_next_upkeep_about(g: &mut dyn Game, item: &StackItem, ability: u8, cre
 }
 
 /// "Return it [that card] to its owner's hand at the beginning of the next end step" (CR 603.7c, 400.3): the carried cards
-/// (`at_next_end_step_about_what_it_became`) that are still where they were. One that left the graveyard first is a new
-/// object and stays where it went (CR 400.7). The Scarab God and Liesa, Forgotten Archangel print it.
+/// (`at_next_end_step_about_what_it_became`) or permanents (`at_next_end_step_about`) that are still where they were. One that left
+/// first is a new object and stays where it went (CR 400.7). The Scarab God and Liesa, Forgotten Archangel print it of a card, Ilharg,
+/// the Raze-Boar of a creature.
 pub fn return_carried_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let carried = g.event_objects(item).to_vec();
     g.return_to_hand(&carried);

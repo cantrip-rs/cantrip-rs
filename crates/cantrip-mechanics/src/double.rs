@@ -93,8 +93,8 @@ pub fn target_creatures_power_and_toughness(g: &mut dyn Game, item: &StackItem) 
 }
 
 /// "Double the power of each [creature]" until end of turn over `creatures` (CR 701.10b-c), one instruction (CR 608.2c): every
-/// creature's power is read before any is doubled (CR 608.2h) and each gets +X/+0 for its own X. Thrakkus the Butcher and
-/// Double Trouble print it.
+/// creature's power is read before any is doubled (CR 608.2h) and each gets +X/+0 for its own X. Thrakkus the Butcher,
+/// Double Trouble and God-Eternal Rhonas print it.
 pub fn power_of_each(g: &mut dyn Game, source: ObjectId, creatures: &[ObjectId]) {
     let pumps: Vec<(ObjectId, i32)> = creatures.iter().map(|&id| (id, g.chars(id).power.unwrap_or(0))).collect();
     instruction(g, |g| {
