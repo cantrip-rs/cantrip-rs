@@ -259,6 +259,8 @@ mod targeter_tests;
 #[cfg(test)]
 mod mode_counts_tests;
 #[cfg(test)]
+mod opponent_modes_tests;
+#[cfg(test)]
 mod pawprint_tests;
 #[cfg(test)]
 mod special_action_cost_tests;
