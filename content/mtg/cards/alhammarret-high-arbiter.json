@@ -1,0 +1,11 @@
+{
+  "name": "Alhammarret, High Arbiter",
+  "manaCost": "{5}{U}{U}",
+  "type": "Legendary Creature — Sphinx",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nAs Alhammarret enters, each opponent reveals their hand. You choose the name of a nonland card revealed this way.\nYour opponents can't cast spells with the chosen name (as long as this creature is on the battlefield).",
+  "keywords": [
+    "Flying"
+  ]
+}
