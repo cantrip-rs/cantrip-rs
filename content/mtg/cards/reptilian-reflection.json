@@ -1,0 +1,6 @@
+{
+  "name": "Reptilian Reflection",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cycle a card, you may have this enchantment become a 5/4 Dinosaur creature with trample and haste in addition to its other types until end of turn."
+}

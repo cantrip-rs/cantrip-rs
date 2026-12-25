@@ -1,0 +1,61 @@
+# Reptilian Reflection: "Whenever you cycle a card, you may have this enchantment become a 5/4 Dinosaur creature with trample and haste
+# in addition to its other types until end of turn." Cast for {2}{R} on turn 5 with three Mountains; it is a plain enchantment. On
+# turn 7 Bot1 cycles Angelsong ({2}): the cycling cost discards it, which is a cycling, and the trigger asks whether Reflection becomes
+# a 5/4 Dinosaur with trample and haste; Bot1 accepts, so it is a creature that is still an enchantment. On turn 9 the effect has
+# ended (until end of turn), so it is an enchantment again with no power (CR 603.2, 608.2d, 702.29a).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Reptilian Reflection
+Mountain
+Angelsong
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Reptilian Reflection.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reptilian Reflection.Power = (absent)
+? Bot1.Battlefield.Reptilian Reflection.Types = Enchantment
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Angelsong.Activate(Ability: Cycling)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reptilian Reflection.Power = 5
+? Bot1.Battlefield.Reptilian Reflection.Toughness = 4
+? Bot1.Battlefield.Reptilian Reflection.Subtypes = Dinosaur
+? Bot1.Battlefield.Reptilian Reflection.Types = Enchantment; Creature
+? Bot1.Battlefield.Reptilian Reflection.Keywords = Haste; Trample
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Reptilian Reflection.Power = (absent)
+? Bot1.Battlefield.Reptilian Reflection.Subtypes = (absent)
+? Bot1.Battlefield.Reptilian Reflection.Keywords = (absent)
+? Bot1.Battlefield.Reptilian Reflection.Types = Enchantment
+
+[Expect]
+Bot1.Battlefield.Reptilian Reflection.Types = Enchantment
+Bot1.Battlefield.Reptilian Reflection.Power = (absent)
