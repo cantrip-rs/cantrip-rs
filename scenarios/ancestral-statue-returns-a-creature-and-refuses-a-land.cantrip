@@ -1,0 +1,35 @@
+# Ancestral Statue {4}: "return a nonland permanent you control to its owner's hand". Choosing none, Bot1's Island and Bot2's Mox Jet are
+# refused; Savannah Lions, no artifact, returns (CR 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Savannah Lions
+Ancestral Statue
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ancestral Statue.Cast
+! Bot1.Choose()
+! Bot1.Choose(Island)
+! Bot1.Choose(Bot2.Battlefield.Mox Jet)
+Bot1.Choose(Savannah Lions)
+? Bot1.Hand.Savannah Lions.Power = 2
+
+[Expect]
+Bot1.Battlefield = Ancestral Statue; Island; Mox Pearl
+Bot2.Battlefield = Mox Jet
