@@ -1,0 +1,6 @@
+{
+  "name": "Hydrosurge",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -5/-0 until end of turn."
+}
