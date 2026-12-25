@@ -1,0 +1,8 @@
+{
+  "name": "Gristleback",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Boar Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)\nSacrifice this creature: You gain life equal to this creature's power."
+}
