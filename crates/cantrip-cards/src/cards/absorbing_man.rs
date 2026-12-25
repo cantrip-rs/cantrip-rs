@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{targets, triggers};
+use cantrip_mechanics::{copy, triggers};
 use cantrip_oracle as oracle;
 
 /// "Up to one target artifact, non-Aura enchantment, or land" (CR 115.1, 601.2c): a permanent on the battlefield with one of
@@ -20,19 +20,13 @@ fn artifact_non_aura_enchantment_or_land(q: &dyn Query, _: &Asker, t: Target) ->
 /// turn begins, before their first main phase, so he is Absorbing Man again when this triggers next. With no target, or one no
 /// longer legal (CR 608.2b), he stays as he is.
 fn become_a_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(target) = targets::object(g, item, 0) else { return Ok(()) };
     let words = g.words(item.object);
-    let values = g
-        .copiable_values(target)
-        .named("Absorbing Man")
-        .legendary()
-        .sized(4, 4)
-        .with_type(CardType::Creature)
-        .with_subtype(words.subtype(Subtype::Human))
-        .with_subtype(words.subtype(Subtype::Villain))
-        .with_keyword(Keyword::Vigilance);
-    g.become_copy(item.object, item.object, values, Duration::UntilNextTurnOf(item.controller));
-    Ok(())
+    let (human, villain) = (words.subtype(Subtype::Human), words.subtype(Subtype::Villain));
+    let exception = |copied: Copiable| {
+        let creature = copied.named("Absorbing Man").legendary().sized(4, 4).with_type(CardType::Creature);
+        creature.with_subtype(human).with_subtype(villain).with_keyword(Keyword::Vigilance)
+    };
+    copy::this_becomes_a_copy_of_target(g, item, exception, Duration::UntilNextTurnOf(item.controller))
 }
 
 pub static CARD: CardDef = CardDef {

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets};
+use cantrip_mechanics::{copy, effects, targets};
 use cantrip_oracle as oracle;
 
 /// "{X}: This creature becomes a copy of target creature card in your graveyard with mana value X, except it has flying
@@ -9,12 +9,7 @@ use cantrip_oracle as oracle;
 /// ruling). It doesn't enter, so the copied card's "enters" abilities don't apply. Nothing if the target is gone
 /// (CR 608.2b: the core doesn't resolve it).
 fn become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
-    // A card in a graveyard is no copy, so its copiable values carry no exceptions of their own yet.
-    let mut values = g.copiable_values(card).with_ability(item.ability);
-    values.extra_keywords = values.extra_keywords.with(Keyword::Flying);
-    g.become_copy(item.object, item.object, values, Duration::Indefinite);
-    Ok(())
+    copy::this_becomes_a_copy_of_target(g, item, |copied| copied.with_ability(item.ability).with_keyword(Keyword::Flying), Duration::Indefinite)
 }
 
 pub static CARD: CardDef = CardDef {

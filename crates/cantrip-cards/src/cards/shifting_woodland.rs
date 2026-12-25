@@ -1,16 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{copy, targets};
 use cantrip_mechanics::you_have_delirium;
 use cantrip_oracle as oracle;
 
 /// This land becomes a copy of target permanent card in your graveyard until end of turn (CR 707.2): still the same object, so
 /// it stays tapped or untapped.
 fn become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(card) = targets::object(g, item, 0) {
-        let values = g.copiable_values(card);
-        g.become_copy(item.object, item.object, values, Duration::EndOfTurn);
-    }
-    Ok(())
+    copy::this_becomes_a_copy_of_target(g, item, |copied| copied, Duration::EndOfTurn)
 }
 
 pub static CARD: CardDef = CardDef {

@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ATTACKS;
-use cantrip_mechanics::{effects, lands, targets};
+use cantrip_mechanics::{copy, lands, targets};
 use cantrip_oracle as oracle;
 
 /// "Whenever this creature attacks, you may have it become a copy of another target Dinosaur you control, except its name is
@@ -10,11 +10,8 @@ use cantrip_oracle as oracle;
 /// does not resolve (CR 608.2b); the "may" is the choice not to copy it.
 fn become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     const ASK: Question = Question::new("Copy", "become a copy of the targeted Dinosaur?", "It keeps this name and ability", "Become a copy", "Keep current form");
-    let Some(dinosaur) = targets::object(g, item, 0) else { return Ok(()) };
-    if effects::ask_may_this_card(g, item, Purpose::Ask(&ASK))? {
-        let values = g.copiable_values(dinosaur).named("Sunfrill Imitator").with_ability(item.ability);
-        g.become_copy(item.object, item.object, values, Duration::Indefinite);
-    }
+    let exception = |copied: Copiable| copied.named("Sunfrill Imitator").with_ability(item.ability);
+    copy::this_may_become_a_copy_of_target(g, item, exception, Duration::Indefinite, &ASK)?;
     Ok(())
 }
 

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{copy, targets};
 use cantrip_mechanics::tokens::SERVO;
 use cantrip_mechanics::triggers::NONCREATURE_SPELL_YOU_CAST;
 use cantrip_oracle as oracle;
@@ -20,13 +20,7 @@ fn other_artifact_or_creature_you_control(q: &dyn Query, asker: &Asker, t: Targe
 /// Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's
 /// an artifact in addition to its other types (CR 707.9b). Both targets must still be legal.
 fn become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if !g.target_legal(item, 0) || !g.target_legal(item, 1) {
-        return Ok(());
-    }
-    let (Target::Object(artifact), Target::Object(copied)) = (item.target(0), item.target(1)) else { return Ok(()) };
-    let values = g.copiable_values(copied).with_type(CardType::Artifact);
-    g.become_copy(item.object, artifact, values, Duration::EndOfTurn);
-    Ok(())
+    copy::first_target_becomes_a_copy_of_the_second(g, item, |copied| copied.with_type(CardType::Artifact), Duration::EndOfTurn)
 }
 
 pub static CARD: CardDef = CardDef {

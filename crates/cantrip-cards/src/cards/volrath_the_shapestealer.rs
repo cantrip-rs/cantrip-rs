@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::BEGINNING_OF_YOUR_COMBAT;
-use cantrip_mechanics::{effects, targets};
+use cantrip_mechanics::{copy, effects, targets};
 use cantrip_oracle as oracle;
 
 /// "Target creature with a counter on it" (CR 115.1): a creature on the battlefield, whoever controls it, that has a counter of
@@ -14,10 +14,7 @@ fn creature_with_a_counter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 /// until the controller's next turn (`Duration::UntilNextTurnOf`). Volrath keeps its own counters, which copying does not change
 /// (CR 707.2), and its beginning-of-combat trigger goes while the copy lasts, as a copy's abilities are the copied object's.
 fn become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    let values = g.copiable_values(creature).sized(7, 5).with_ability(item.ability);
-    g.become_copy(item.object, item.object, values, Duration::UntilNextTurnOf(item.controller));
-    Ok(())
+    copy::this_becomes_a_copy_of_target(g, item, |copied| copied.sized(7, 5).with_ability(item.ability), Duration::UntilNextTurnOf(item.controller))
 }
 
 pub static CARD: CardDef = CardDef {

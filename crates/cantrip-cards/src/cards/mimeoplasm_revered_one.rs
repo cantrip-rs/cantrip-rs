@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{graveyards, select, targets};
+use cantrip_mechanics::{copy, graveyards, select};
 use cantrip_oracle as oracle;
 
 /// "As Mimeoplasm enters, exile up to X creature cards from your graveyard. It enters with three +1/+1 counters on it for each
@@ -46,10 +46,7 @@ fn creature_card_exiled_by_this(q: &dyn Query, asker: &Asker, t: Target) -> bool
 /// duration (CR 611.2a), and the +1/+1 counters stay. As a copy it still reads every card it exiled (`exiled_by`), the ones
 /// it exiled as it entered among them, so it can become a copy again and again.
 fn become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
-    let values = g.copiable_values(card).sized(0, 0).with_ability(item.ability);
-    g.become_copy(item.object, item.object, values, Duration::Indefinite);
-    Ok(())
+    copy::this_becomes_a_copy_of_target(g, item, |copied| copied.sized(0, 0).with_ability(item.ability), Duration::Indefinite)
 }
 
 pub static CARD: CardDef = CardDef {

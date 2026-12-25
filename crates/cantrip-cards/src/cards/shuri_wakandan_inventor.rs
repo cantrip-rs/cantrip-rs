@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{copy, targets};
 use cantrip_oracle as oracle;
 
 /// "Artifact spells you cast cost {1} less to cast" (CR 601.2f): only its controller's spells, judged on the spell's own
@@ -23,10 +23,7 @@ fn second_artifact_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool 
 /// legendary" (CR 707.2, 707.9b, 613.1a): the second artifact's copiable values as it is as this resolves, nonlegendary. Both
 /// targets must still be legal (CR 608.2b); with either gone nothing happens.
 fn become_a_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let (Some(artifact), Some(copied)) = (targets::object(g, item, 0), targets::object(g, item, 1)) else { return Ok(()) };
-    let values = g.copiable_values(copied).nonlegendary();
-    g.become_copy(item.object, artifact, values, Duration::EndOfTurn);
-    Ok(())
+    copy::first_target_becomes_a_copy_of_the_second(g, item, |copied| copied.nonlegendary(), Duration::EndOfTurn)
 }
 
 pub static CARD: CardDef = CardDef {
