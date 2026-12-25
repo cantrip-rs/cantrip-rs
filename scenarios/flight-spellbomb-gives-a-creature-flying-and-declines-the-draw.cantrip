@@ -1,0 +1,65 @@
+# Flight Spellbomb: "{T}, Sacrifice this artifact: Target creature gains flying until end of turn." Bot1 casts Grizzly Bears on turn 3
+# and the Flight Spellbomb on turn 5 (two Forests). It sacrifices the Spellbomb targeting its own Bears, so the Bears gain flying; Bot2's
+# Grizzly Bears (no reach or flying) cannot block them and Bot2 takes 2 (20 -> 18). When the Spellbomb dies Bot1 declines to pay {U}.
+# Hand: 7, -1 land T1, +1 draw T3, -1 land T3, -1 Bears T3, +1 draw T5, -1 Island T5, -1 Flight T5 = 4.
+
+[Bot1 Deck]
+Forest
+Flight Spellbomb
+Grizzly Bears
+Forest
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Flight Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Flight Spellbomb.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Decline
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Grizzly Bears > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Graveyard = Flight Spellbomb
+Bot1.Hand.Count = 4
