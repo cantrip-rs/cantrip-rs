@@ -1,0 +1,47 @@
+# Horizon Spellbomb's ability costs {2}, {T} and a sacrifice (CR 602.2): with one mana in the pool and no other untapped source it is
+# refused, and the Spellbomb stays on the battlefield. Bot1 then casts Mox Jet and activates it for the second mana, plays Forest (so
+# {G} is payable), and the sacrifice goes through: Bot1 declines the {G} draw and searches for the Mountain.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Horizon Spellbomb
+Forest
+Island
+Ornithopter
+Volcanic Island
+Plains
+Island
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Horizon Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Horizon Spellbomb.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Horizon Spellbomb.Activate
+Bot1.Decline
+Bot1.Search(Mountain)
+
+[Expect]
+Bot1.Hand = Island; Ornithopter; Volcanic Island; Plains; Mountain
+Bot1.Graveyard = Horizon Spellbomb
+Bot1.Revealed = Mountain
