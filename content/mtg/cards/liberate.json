@@ -1,0 +1,6 @@
+{
+  "name": "Liberate",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+}

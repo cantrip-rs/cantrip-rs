@@ -1,0 +1,46 @@
+# Liberate: "Exile target creature you control." Bot2's Thraben Inspector is not one of Bot1's creatures: Bot1 cannot cast Liberate on it
+# on turn 5, the cast is refused, and the Inspector stays on Bot2's battlefield with its Clue.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Island
+Island
+Liberate
+Ephemerate
+Plains x13
+
+[Bot2 Deck]
+Plains
+Thraben Inspector
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Liberate.Cast(Thraben Inspector)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Exile.Count = 0
+? Bot2.Battlefield = Plains; Thraben Inspector; Clue Token
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard.Count = 0
+Bot2.Battlefield = Plains; Thraben Inspector; Clue Token
