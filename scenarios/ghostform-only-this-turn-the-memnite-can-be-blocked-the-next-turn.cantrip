@@ -1,0 +1,42 @@
+# Ghostform's "can't be blocked this turn" ends with turn 3: Memnite, its target, deals one that turn (20 to 19), and
+# on turn 5 Bot2's Phyrexian Walker blocks it, so Bot2 stays at 19.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Memnite
+Ghostform
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ghostform.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Bot2.Battlefield.Phyrexian Walker > Bot1.Battlefield.Memnite)
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Stack.Count = 0
