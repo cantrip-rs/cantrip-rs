@@ -1,0 +1,44 @@
+# Academy Researchers dies to Lightning Bolt while its enters trigger is on the stack. There is no "this creature" for an Aura
+# to enter attached to (CR 303.4i), so Pacifism is refused as the trigger resolves and stays in Bot1's hand.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Academy Researchers
+Pacifism
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Academy Researchers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Academy Researchers)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Pacifism)
+Bot1.Choose()
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Academy Researchers
+Bot1.Battlefield.Pacifism = (absent)
+Bot1.Hand = Island; Island; Island; Pacifism

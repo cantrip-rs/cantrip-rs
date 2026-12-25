@@ -1,0 +1,34 @@
+# Academy Researchers: its trigger puts Pacifism from hand onto the battlefield attached to THIS creature, even with Ornithopter
+# (another creature) already in play. Turn 1: Bot1 casts Ornithopter (no cost), then the Researchers for {1}{U}{U}; the Aura
+# goes onto the Researchers (CR 303.4f), not the Ornithopter.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Ornithopter
+Academy Researchers
+Pacifism
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Academy Researchers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Pacifism)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Pacifism.AttachedTo = Academy Researchers
+Bot1.Battlefield.Academy Researchers.Tapped = false
+Bot1.Battlefield.Count = 6
