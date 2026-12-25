@@ -1,0 +1,42 @@
+# Cruel Feeding at two targets costs {B} plus {2}{B} (strive, CR 601.2f): four mana with BB. Black Lotus (three black) and one Swamp pay it, nothing left
+# over. Memnite gets +1/+0 and lifelink, so its two damage to Bot2 gains Bot1 two life (CR 702.15b).
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Swamp
+Memnite
+Ornithopter
+Cruel Feeding
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Cruel Feeding.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard = Cruel Feeding; Black Lotus
