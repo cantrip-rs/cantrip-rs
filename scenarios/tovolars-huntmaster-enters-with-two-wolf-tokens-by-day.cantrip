@@ -1,0 +1,38 @@
+# Tovolar's Huntmaster (CR 603.2, 603.6a, 111.1, 111.2): "When this creature enters, create two 2/2 green Wolf creature tokens."
+# Bot1 pays {4}{G}{G} with two Black Lotus (six green) on turn 1, so the Huntmaster is on the battlefield as a 6/6 with two Wolf
+# Tokens under Bot1's control, and no land is played. It is day (CR 702.145d, 732.1): the daybound permanent entered on turn 1 with neither
+# day nor night set. The battlefield is the Huntmaster and the two tokens, and the Lotus are sacrificed.
+
+[Bot1 Deck]
+Black Lotus x2
+Tovolar's Huntmaster
+Forest x2
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tovolar's Huntmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+DayNight = Day
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Tovolar's Huntmaster.Power = 6
+Bot1.Battlefield.Tovolar's Huntmaster.Toughness = 6
+Bot1.Battlefield.Tovolar's Huntmaster.Transformed = (absent)
+Bot1.Battlefield.Wolf Token#1.Power = 2
+Bot1.Battlefield.Wolf Token#1.Toughness = 2
+Bot1.Battlefield.Wolf Token#1.Colors = Green
+Bot1.Battlefield.Wolf Token#2.Power = 2
+Bot1.Battlefield.Wolf Token#2.Toughness = 2
+Bot1.Battlefield.Wolf Token#2.Colors = Green

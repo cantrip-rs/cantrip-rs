@@ -1,0 +1,44 @@
+# Tovolar's Packleader: "Whenever this creature enters or attacks, create two 2/2 green Wolf creature tokens." Into the
+# Night brings day and night into the game on turn 1 and turn 3 is night, so the Huntmaster cast then enters transformed
+# (CR 702.145b), and that is the Packleader entering.
+
+[Bot1 Deck]
+Black Lotus x3
+Mountain
+Into the Night
+Tovolar's Huntmaster
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Into the Night.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tovolar's Huntmaster.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Wolf Token = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Mana =
+Bot1.Battlefield.Tovolar's Packleader.Transformed = true
+Bot1.Battlefield.Tovolar's Packleader.Power = 7
+Bot1.Battlefield.Wolf Token#2.Power = 2
+Bot1.Battlefield.Wolf Token#3 = (absent)

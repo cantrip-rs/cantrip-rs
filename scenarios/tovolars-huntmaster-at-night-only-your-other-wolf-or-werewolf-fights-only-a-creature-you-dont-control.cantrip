@@ -1,0 +1,68 @@
+# Tovolar's Packleader: "{2}{G}{G}: Another target Wolf or Werewolf you control fights target creature you don't
+# control." (CR 701.14a). Bot2 casts nothing on turn 2, so on turn 3 Bot1's Kessig Forgemaster, no Wolf, is Flameheart
+# Werewolf, 3/2. On turn 5 {R}{R} and {G}{G} pay. For the first target the Packleader, Bot1's Memnite and Bot2's
+# Fearless Pup are refused; for the second Bot1's Memnite. Flameheart Werewolf kills the Pup and takes 1.
+
+[Bot1 Deck]
+Black Lotus x2
+Tovolar's Huntmaster
+Mountain
+Mox Ruby
+Kessig Forgemaster
+Memnite
+Forest
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Fearless Pup
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tovolar's Huntmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kessig Forgemaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Fearless Pup.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Tovolar's Packleader.Activate
+! Bot1.Target(Bot1.Battlefield.Tovolar's Packleader)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Fearless Pup)
+Bot1.Target(Bot1.Battlefield.Flameheart Werewolf)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Fearless Pup)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Fearless Pup = (absent)
+Bot1.Battlefield.Flameheart Werewolf.Damage = 1
+Bot1.Battlefield.Memnite.Power = 1
