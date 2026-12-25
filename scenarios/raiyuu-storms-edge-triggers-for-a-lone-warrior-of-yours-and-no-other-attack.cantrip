@@ -1,0 +1,69 @@
+# Raiyuu, Storm's Edge: "whenever a Samurai or Warrior you control attacks alone". Bot2's Crazed Goblin (a Warrior) attacks alone on turn
+# 4: nothing. Bot1's Bloodlust Inciter, a Human Warrior, attacks alone on turn 5: it untaps and attacks again. On turn 7 it attacks with
+# Raiyuu, and on turn 9 Memnite, neither Samurai nor Warrior, attacks alone: nothing either time.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Raiyuu, Storm's Edge
+Memnite
+Bloodlust Inciter
+Mountain x13
+
+[Bot2 Deck]
+Mountain
+Crazed Goblin
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Raiyuu, Storm's Edge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Crazed Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bloodlust Inciter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Crazed Goblin)
+? Stack.Count = 0
+Bot1.Block()
+[T5 Bot1.DeclareAttackers]
+? Bot1.Life = 19
+Bot1.Attack(Bloodlust Inciter)
+? Stack.Count = 1
+Bot1.Attack(Bloodlust Inciter)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodlust Inciter; Raiyuu, Storm's Edge)
+[T7 Bot1.EndCombat]
+? Bot1.Battlefield.Raiyuu, Storm's Edge.Tapped = true
+? Bot1.Battlefield.Bloodlust Inciter.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+[T9 Bot1.DeclareAttackers]
+? Bot2.Life = 14
+Bot1.Attack(Memnite)
+? Stack.Count = 0
+[T9 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Turn = 9
+Bot2.Life = 13
+Bot1.Battlefield.Memnite.Tapped = true

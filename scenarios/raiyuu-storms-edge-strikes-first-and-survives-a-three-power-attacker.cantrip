@@ -1,0 +1,43 @@
+# Raiyuu, Storm's Edge, a 3/3 with first strike, blocks Bot2's Bloodbraid Marauder, a 3/1, on turn 4: the Marauder dies in the first
+# combat damage step (CR 510.4) and deals Raiyuu no damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Raiyuu, Storm's Edge
+Mountain x15
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Bloodbraid Marauder
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Raiyuu, Storm's Edge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Bloodbraid Marauder.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Bloodbraid Marauder)
+Bot1.Block(Raiyuu, Storm's Edge > Bloodbraid Marauder)
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Bloodbraid Marauder
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Raiyuu, Storm's Edge.Power = 3
