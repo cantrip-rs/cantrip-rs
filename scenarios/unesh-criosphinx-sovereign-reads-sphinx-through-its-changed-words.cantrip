@@ -1,0 +1,60 @@
+# Sphinx is a word of Unesh's text (CR 612.2). Artificial Evolution replaces it with Elf once Unesh is on the
+# battlefield: Fyndhorn Elder, an Elf that costs {2}{G}, is then cast for {G} alone and, as another Elf, triggers Unesh,
+# which reveals the last card of the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mana Crypt
+Unesh, Criosphinx Sovereign
+Artificial Evolution
+Mox Emerald
+Fyndhorn Elder
+Island
+Shock
+Memnite
+Hill Giant
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unesh, Criosphinx Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose(Bot1.Library.Island)
+Bot1.Modes(First pile)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Unesh, Criosphinx Sovereign)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sphinx)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fyndhorn Elder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose(Bot1.Library.Counterspell)
+Bot1.Modes(First pile)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Counterspell
+Bot1.Graveyard = Artificial Evolution; Hill Giant; Memnite; Shock; Black Lotus
+Bot1.Library.Count = 0
