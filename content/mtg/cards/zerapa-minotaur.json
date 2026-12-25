@@ -1,0 +1,11 @@
+{
+  "name": "Zerapa Minotaur",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Minotaur",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "First strike\n{2}: This creature loses first strike until end of turn. Any player may activate this ability.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
