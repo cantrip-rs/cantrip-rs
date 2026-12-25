@@ -1,0 +1,55 @@
+# Arctic Nishoba: "Cumulative upkeep {G} or {W}" is chosen for each age counter (CR 702.24a). At its second upkeep Bot1 pays {G}
+# for one counter and {W} for the other; {W} and {U} do not pay them. At the third upkeep Bot1 doesn't pay: sacrificed, it dies
+# with three age counters (CR 608.2h), and Bot1 gains 6 life.
+
+[Bot1 Deck]
+Arctic Nishoba
+Gleemox x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Arctic Nishoba.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.PayCost
+? Bot1.Battlefield.Arctic Nishoba.Counters.Age = 1
+? Bot1.Battlefield.Arctic Nishoba.Keywords = Trample
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.PayCost
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost(Spend: G, W)
+Bot1.Choose(Assign mana)
+? Bot1.Mana = {U}
+? Bot1.Life = 20
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 26
+Bot1.Graveyard = Arctic Nishoba
