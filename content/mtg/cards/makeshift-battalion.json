@@ -1,0 +1,8 @@
+{
+  "name": "Makeshift Battalion",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Battalion — Whenever this creature and at least two other creatures attack, put a +1/+1 counter on this creature."
+}
