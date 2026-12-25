@@ -1,0 +1,6 @@
+{
+  "name": "Curse of the Nightly Hunt",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nCreatures enchanted player controls attack each combat if able."
+}
