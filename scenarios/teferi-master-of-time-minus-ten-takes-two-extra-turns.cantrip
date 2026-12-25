@@ -1,0 +1,57 @@
+# Teferi, Master of Time goes up by one on each turn, his controller's and the opponent's, and has 10 loyalty after turn
+# 7. On Bot2's turn 8 Bot1 uses the -10: "Take two extra turns after this one." (CR 500.7). Turns 9 and 10 are both
+# Bot1's, turn 11 is Bot1's own after Bot2's, and turn 12 is Bot2's again.
+
+[Bot1 Deck]
+Gleemox x4
+Teferi, Master of Time
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Teferi, Master of Time.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Teferi, Master of Time.Activate(Ability: +1)
+[T2 Bot2.Main1]
+Bot1.Battlefield.Teferi, Master of Time.Activate(Ability: +1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Teferi, Master of Time.Activate(Ability: +1)
+[T4 Bot2.Main1]
+Bot1.Battlefield.Teferi, Master of Time.Activate(Ability: +1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Teferi, Master of Time.Activate(Ability: +1)
+[T6 Bot2.Main1]
+Bot1.Battlefield.Teferi, Master of Time.Activate(Ability: +1)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Teferi, Master of Time.Activate(Ability: +1)
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Teferi, Master of Time.Counters.Loyalty = 10
+Bot1.Battlefield.Teferi, Master of Time.Activate(Ability: two extra turns)
+[T9 Bot1.Main1]
+? Bot1.Graveyard.Teferi, Master of Time.Power = (absent)
+[T10 Bot1.Main1]
+[T11 Bot1.Main1]
+[T12 Bot2.Main1]
+
+[Expect]
+Turn = 12
+Bot1.Battlefield.Count = 4
