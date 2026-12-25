@@ -1,0 +1,11 @@
+{
+  "name": "Black Carriage",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Horse",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nThis creature doesn't untap during your untap step.\nSacrifice a creature: Untap this creature. Activate only during your upkeep.",
+  "keywords": [
+    "Trample"
+  ]
+}

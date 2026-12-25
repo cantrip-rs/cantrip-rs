@@ -1,0 +1,55 @@
+# Black Carriage (4/4 Trample, "doesn't untap during your untap step", CR 502.3): cast on turn 3 with five mana (Swamp x2, Mox Jet,
+# Mox Pearl, Mox Ruby; the pool empty after), attacks on turn 5 (Bot2 20 -> 16) and stays tapped through turn 7's untap step.
+# "Sacrifice a creature: Untap this creature. Activate only during your upkeep" untaps it when Bot1 sacrifices Memnite in turn 7's upkeep
+# (CR 701.21, 602.2b); the sacrifice is a choice between Memnite and the Carriage itself, so Choose(Memnite) is needed.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Swamp
+Swamp
+Black Carriage
+Memnite
+Swamp x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Black Carriage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Black Carriage > Bot2)
+? Bot1.Battlefield.Black Carriage.Keywords = DoesNotUntap; Trample
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Black Carriage.Tapped = true
+[T7 Bot1.Upkeep]
+? Bot1.Battlefield.Black Carriage.Tapped = true
+Bot1.Battlefield.Black Carriage.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Carriage.Tapped = false
+
+[Expect]
+Turn = 7
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Black Carriage.Tapped = false
+Bot2.Life = 16
