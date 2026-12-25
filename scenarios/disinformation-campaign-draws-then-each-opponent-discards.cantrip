@@ -1,0 +1,31 @@
+# Disinformation Campaign: "When this enchantment enters, you draw a card and each opponent discards a card." Bot1 casts it off
+# three Moxen ({1}{U}{B}); it draws an Island, then the opponent discards one Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Disinformation Campaign
+Island x23
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disinformation Campaign.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Mox Pearl; Disinformation Campaign
+Bot1.Hand.Count = 4
+Bot2.Graveyard = Island
+Bot2.Hand.Count = 6

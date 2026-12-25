@@ -1,0 +1,45 @@
+# Disinformation Campaign: "you draw a card and each opponent discards a card." With two opponents both discard, each choosing
+# the card (CR 701.9b): Bot2 its Mox Ruby and Bot3 its Memnite. Bot1 draws one card and discards none.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Disinformation Campaign
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disinformation Campaign.Cast
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Mox Ruby)
+Bot3.Choose(Memnite)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Mox Ruby
+Bot2.Hand.Count = 6
+Bot3.Graveyard = Memnite
+Bot3.Hand.Count = 6
