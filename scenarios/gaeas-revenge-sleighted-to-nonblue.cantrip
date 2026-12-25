@@ -1,0 +1,50 @@
+# Gaea's Revenge: "nongreen" holds a color word (CR 612.1). Sleight of Mind, cast on it as a spell, makes it "nonblue", and the change
+# stays as it enters (CR 400.7a): Bot2's Giant Growth can't target it, and Bot2's Unsummon can.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Sleight of Mind
+Gaea's Revenge
+Forest x20
+[Bot2 Deck]
+Island
+Mox Emerald
+Unsummon
+Giant Growth
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gaea's Revenge.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Gaea's Revenge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+! Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Gaea's Revenge)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Gaea's Revenge)
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+[Expect]
+Bot1.Hand.Gaea's Revenge.Colors = Green

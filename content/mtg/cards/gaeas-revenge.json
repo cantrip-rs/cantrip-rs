@@ -1,0 +1,12 @@
+{
+  "name": "Gaea's Revenge",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 8,
+  "toughness": 5,
+  "oracleText": "This spell can't be countered.\nHaste\nThis creature can't be the target of nongreen spells or abilities from nongreen sources.",
+  "keywords": [
+    "Haste",
+    "CantBeCountered"
+  ]
+}
