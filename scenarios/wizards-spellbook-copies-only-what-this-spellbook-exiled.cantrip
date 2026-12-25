@@ -1,0 +1,54 @@
+# Withered Wretch exiled Shock on turn 1, no work of the Spellbook. On turn 7 it exiles Lightning Bolt and shows 20: only that
+# card is copied.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Island
+Shock
+Withered Wretch
+Lightning Bolt
+Black Lotus
+Black Lotus
+Wizard's Spellbook
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Withered Wretch.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot1.Battlefield.Withered Wretch.Activate(Bot1.Graveyard.Shock)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wizard's Spellbook.Cast
+Bot1.Battlefield.Wizard's Spellbook.Activate(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Choose(Shock)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d20: 20
+Bot2.Life = 12
+Exile = Lightning Bolt; Shock
