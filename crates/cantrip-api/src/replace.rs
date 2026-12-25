@@ -500,6 +500,9 @@ pub enum ReplacementKind {
 pub enum MoreDone {
     /// As the effect applies.
     AsItApplies,
+    /// With the event, as a part of it: run once the event is formed, before any of it happens, and what it returned
+    /// (`Together`) happens with it.
+    WithTheEvent,
     /// Once the whole event has happened and been announced.
     AfterTheEvent,
 }
@@ -508,11 +511,17 @@ impl ReplacementKind {
     /// When what an effect replacing this kind of event does besides reshaping it is done, for every such effect: the kind
     /// alone decides it, so no card has to (and none can) say.
     ///
-    /// Life gained or lost, damage dealt and objects changing zones can be one event with several parts, and what an effect
+    /// What an effect does in place of damage is a part of the one damage event (CR 614.6) and happens as the rest of it does:
+    /// "if any of the sacrificed permanents would deal or be dealt damage at the same time as Dralnu, they deal or are dealt
+    /// damage at the same time that they're sacrificed", so their own abilities don't trigger on it (Dralnu, Lich Lord's ruling,
+    /// CR 603.10). What it asks is asked as the damage is worked out. Only damage it deals (`Together::Damage`) is an event of its
+    /// own, after that one ([`ReplacementDamage`] is how an effect adds to the event's damage).
+    ///
+    /// Life gained or lost and objects changing zones can be one event with several parts, and what an effect
     /// makes of one part besides waits for the others. The rules say so of draws - "if there are any parts of the original
     /// event that haven't been replaced, those parts occur first, then the card draws happen one at a time" (CR 121.7) - and
     /// of a prevention: it "takes place at the time the original event would have happened; the rest of the effect takes place
-    /// immediately afterward" (CR 615.5). What else an effect does instead (Kalitas's Zombie, Soul-Scar Mage's counters) is
+    /// immediately afterward" (CR 615.5). What else an effect does instead (Kalitas's Zombie) is
     /// part of the one modified event (CR 614.6), so it must not be there while the event is worked out or be seen by what
     /// leaves in it; it is done with the rest. A draw is one at a time (CR 121.2), and all that replaced one is completed before the next (CR
     /// 614.11a), as all that replaced the instruction to draw several is before any draw it still has (CR 121.2a, 614.11);
@@ -522,7 +531,8 @@ impl ReplacementKind {
     /// once it has happened (`cantrip_rules::replace::event`), and has to before an effect can be given more to do.
     pub const fn more_done(self) -> Option<MoreDone> {
         match self {
-            ReplacementKind::LifeChange | ReplacementKind::Damage | ReplacementKind::ZoneChange => Some(MoreDone::AfterTheEvent),
+            ReplacementKind::Damage => Some(MoreDone::WithTheEvent),
+            ReplacementKind::LifeChange | ReplacementKind::ZoneChange => Some(MoreDone::AfterTheEvent),
             ReplacementKind::DrawInstruction | ReplacementKind::Draw | ReplacementKind::Connive | ReplacementKind::Explore | ReplacementKind::Proliferate => Some(MoreDone::AsItApplies),
             ReplacementKind::Counters | ReplacementKind::Mill | ReplacementKind::TokenCreation
             | ReplacementKind::ManaProduction | ReplacementKind::Untap | ReplacementKind::Tap | ReplacementKind::CombatDamageAssignment => None,
@@ -585,7 +595,11 @@ pub struct Replaced {
 /// suspends the run, which is redone with the answer (`Game::ask`): it returns there, doing nothing more.
 ///
 /// When it is run is the engine's to say, from the kind of event alone ([`ReplacementKind::more_done`]), never the card's:
-/// - Of life gained or lost, damage dealt and objects changing zones, the event happens first, as the effects have left all of
+/// - Of damage, this is run once all of the damage is worked out and before any of it is dealt, each effect's in the order below,
+///   and what it returned happens with the damage, as one event: a permanent sacrificed doesn't see that damage. So it returns
+///   all it does ([`Together::Sacrifice`] for what it has chosen to sacrifice): what it did by a call of its own would be done
+///   before the damage. A permanent another effect has named to sacrifice can't be chosen again.
+/// - Of life gained or lost and objects changing zones, the event happens first, as the effects have left all of
 ///   it, and is announced; then this is run, before state-based actions are checked or anything triggered is put on the
 ///   stack (CR 117.5), and before the instruction that made the event goes on. Where several effects have more to do, each is
 ///   run in turn, those of the active player's effects first (CR 101.4, 121.2c), and then what they returned happens.

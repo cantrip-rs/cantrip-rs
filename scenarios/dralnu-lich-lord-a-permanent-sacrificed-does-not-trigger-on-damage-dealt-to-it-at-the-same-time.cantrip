@@ -1,0 +1,51 @@
+# Dralnu, Lich Lord and Ripjaw Raptor are dealt combat damage at one time, and Bot1 sacrifices the Raptor and a Mox for Dralnu's. They
+# are sacrificed as the damage is dealt (CR 614.6), so the Raptor's enrage doesn't trigger on its own (CR 603.10, the 2021-03-19 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Dralnu, Lich Lord
+Black Lotus
+Mox Emerald
+Ripjaw Raptor
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Goblin Piker
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dralnu, Lich Lord.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ripjaw Raptor.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Dralnu, Lich Lord > Bot2; Ripjaw Raptor > Bot2)
+Bot2.Block(Goblin Piker > Dralnu, Lich Lord; Memnite > Ripjaw Raptor)
+Bot1.Choose(Ripjaw Raptor; Mox Ruby)
+[T5 Bot1.CombatDamage]
+? Bot1.Graveyard = Mox Ruby; Ripjaw Raptor; Black Lotus; Black Lotus
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 2

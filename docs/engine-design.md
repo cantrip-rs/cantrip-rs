@@ -1368,9 +1368,9 @@ fragments, excluding additions; the existing singular `damage_result` returns th
 Eye's added damage is noncombat: CR120.2a defines the creature's assigned combat damage, while Eye is the
 spell source specified by its effect (CR120.2b; its2009-02-01 source ruling). Sharing the modified event does not
 change that source or classification. All components are recorded and announced together. Prevention's additional effects (`PreventionThen`) still happen
-immediately after that event (CR 615.5), so Divine Deflection remains a separate damage event. An ordinary replacement's
-`then` is done then too (`replace::event`); such callbacks keep their instruction verification, and damage they return
-(`Together::Damage`) is a separate event from the one they replaced part of.
+immediately after that event (CR 615.5), so Divine Deflection remains a separate damage event. What an ordinary replacement's
+`then` returns happens with the damage (`replace::with_the_event`), but for damage it returns (`Together::Damage`), which is a
+separate event from the one it replaced part of; such callbacks keep their instruction verification.
 
 A token creation grows the same way (CR 614.1a). Its tokens are one event per player, a group per definition and copy
 (`replace::token_batch`), and an effect that applies reshapes every group it applies to (`apply`: Doubling Season's count,
@@ -1707,8 +1707,12 @@ choose, included ("whenever you proliferate" triggers then too); a replaced one 
 What an effect does besides reshaping the event is its `then`, and **when that is run is decided in one place, from the kind of
 event alone** (`ReplacementKind::more_done`); no card says it, and there is one way for a card to say what it does. A draw is one at
 a time, what replaced one completed before the next (CR 121.2, 614.11a), and a connive, an explore and a proliferate are each one
-action replaced whole: their `then` is run as the effect applies, before what the effect leaves of the action. Life gained or
-lost, damage dealt and objects changing zones can be one event with several parts, so the whole event happens first, as the
+action replaced whole: their `then` is run as the effect applies, before what the effect leaves of the action. What is done instead
+of damage is a part of the one damage event (CR 614.6; Dralnu, Lich Lord's ruling: what is sacrificed instead is sacrificed at the
+time the rest of the damage is dealt, and its own abilities don't trigger on it): each `then` is run once all of the damage is formed
+(`replace::with_the_event`), and `ops::happen_at_once` - `Game::together`'s own procedure - makes what they returned happen with the
+damage, so such a `then` returns all it does. Damage events nothing does more about keep the direct path, `DamageBatch::finish`. Life
+gained or lost and objects changing zones can be one event with several parts, so the whole event happens first, as the
 effects have left every part of it, and is announced; then each `then` is run, before state-based actions are checked, before
 anything triggered goes on the stack and before the instruction or action that made the event goes on.
 

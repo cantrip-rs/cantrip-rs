@@ -2505,6 +2505,9 @@ pub(crate) enum Afterward {
     Printed { then: ReplacementThen, key: Applied, asker: Asker, parts: Vec<Replaced>, applied: Vec<Applied> },
     /// A lasting replacement effect's, the effect as it was as it first applied.
     Granted { then: cantrip_api::GrantedThen, effect: ContinuousEffect, asker: Asker, parts: Vec<Replaced>, applied: Vec<Applied> },
+    /// What a `then` that was run with the event (`MoreDone::WithTheEvent`) returned that is an event of its own after it: the
+    /// damage it deals.
+    Settled { by: Doing, parts: Vec<Together> },
     /// A lasting prevention effect's, the effect as it was when it first applied to the event, with what it prevented of each
     /// part: its `then` (CR 615.5), the use of a "next time" (CR 615.8), and the life it gains with the damage's
     /// results (`prevention_gains`).
@@ -2512,6 +2515,17 @@ pub(crate) enum Afterward {
 }
 
 impl Afterward {
+    /// Whether it is a part of the event itself, to happen with it (`MoreDone::WithTheEvent`): what a replacement effect does,
+    /// never a prevention effect's, which follows the event (CR 615.5).
+    fn with_the_event(&self) -> bool {
+        match self {
+            Afterward::Printed { key: (_, _, Origin::Printed), parts, .. } | Afterward::Granted { parts, .. } => {
+                parts.first().is_some_and(|part| part.before.kind().more_done() == Some(MoreDone::WithTheEvent))
+            }
+            _ => false,
+        }
+    }
+
     /// Takes in `more` where it is the same effect's, of another part of the same event. An effect whose "you" is not the same
     /// for two parts does what it does for each.
     fn joined(&mut self, more: &mut Afterward) -> bool {
@@ -2620,7 +2634,7 @@ pub(crate) fn spared(cx: &mut Cx, permanent: ObjectId) {
 /// done (`ReplacementKind::more_done`).
 fn more_to_do(cx: &mut Cx, kind: ReplacementKind, rest: Afterward) {
     match kind.more_done() {
-        Some(MoreDone::AfterTheEvent) => after_the_event(cx, rest),
+        Some(MoreDone::WithTheEvent | MoreDone::AfterTheEvent) => after_the_event(cx, rest),
         Some(MoreDone::AsItApplies) | None => carry_out(cx, vec![rest], &[]),
     }
 }
@@ -2651,6 +2665,36 @@ fn counters_left(cx: &Cx, object: ObjectId, kind: CounterKind) -> u32 {
     on_it - spoken_for.min(on_it)
 }
 
+/// Whether a replacement effect that applied to the event under way does something with it (`with_the_event`).
+pub(crate) fn more_with_the_event(cx: &Cx) -> bool {
+    cx.g.afterward.as_ref().is_some_and(|event| event.rest.iter().any(Afterward::with_the_event))
+}
+
+/// What the replacement effects on the event under way, all of it formed and none of it done, do as a part of it (CR 614.6,
+/// `MoreDone::WithTheEvent`), each with the effect it is of: their `then`s are run, and what they returned is the caller's to
+/// make happen with the event. The damage they deal waits until the event has happened (`Afterward::Settled`).
+pub(crate) fn with_the_event(cx: &mut Cx) -> Vec<(Doing, Vec<Together>)> {
+    if !more_with_the_event(cx) {
+        return Vec::new();
+    }
+    let event = cx.g.afterward.as_mut().expect("the event under way");
+    let (with, rest) = std::mem::take(&mut event.rest).into_iter().partition(Afterward::with_the_event);
+    event.rest = rest;
+    let run = cx.own_text(false, |cx| run_thens(cx, with));
+    let mut done = Vec::with_capacity(run.len());
+    for (by, parts) in run {
+        let by = by.expect("a replacement effect's doing");
+        let (deals, parts): (Vec<_>, Vec<_>) = parts.into_iter().partition(|part| matches!(part, Together::Damage { .. }));
+        if !deals.is_empty() && let Some(event) = &mut cx.g.afterward {
+            event.rest.push(Afterward::Settled { by: by.clone(), parts: deals });
+        }
+        if !parts.is_empty() {
+            done.push((by, parts));
+        }
+    }
+    done
+}
+
 /// Does what is left to do of an event that has happened: what the replacement effects on it do instead, the rest of the
 /// modified event (CR 614.6), and then what the prevention effects on it do, "immediately afterward" (CR 615.5). Only the first is
 /// of the event itself, and so destroys none of `spared`.
@@ -2662,7 +2706,7 @@ fn rest_of(cx: &mut Cx, rest: Vec<Afterward>, spared: &[ObjectId]) {
     // (`Cx::own_text`).
     cx.instruction(|cx| cx.own_text(false, |cx| {
         let (instead, prevented): (Vec<_>, Vec<_>) = rest.into_iter()
-            .partition(|r| matches!(r, Afterward::Granted { .. } | Afterward::Printed { key: (_, _, Origin::Printed), .. }));
+            .partition(|r| matches!(r, Afterward::Granted { .. } | Afterward::Settled { .. } | Afterward::Printed { key: (_, _, Origin::Printed), .. }));
         carry_out(cx, instead, spared);
         carry_out(cx, prevented, &[]);
     }), |_| true);
@@ -2671,14 +2715,31 @@ fn rest_of(cx: &mut Cx, rest: Vec<Afterward>, spared: &[ObjectId]) {
     cx.judge_if_due();
 }
 
-/// Runs the `then` of each effect of `rest`, those of the active player's effects first, then each other player's in turn order
-/// (CR 101.4, 121.2c), in the order they first applied; and then has everything they returned, and the counters the core
+/// Runs the `then` of each effect of `rest` (`run_thens`), and then has everything they returned, and the counters the core
 /// takes off for what it carries out itself, happen as one event (`ops::together`), but for the destruction of what is `spared`
 /// (`UnderWay::spared`).
-fn carry_out(cx: &mut Cx, mut rest: Vec<Afterward>, spared: &[ObjectId]) {
+fn carry_out(cx: &mut Cx, rest: Vec<Afterward>, spared: &[ObjectId]) {
+    let done = run_thens(cx, rest);
+    let parts: Vec<(Option<&Doing>, Together)> = done.iter().flat_map(|(by, with)| with.iter().map(move |&part| (by.as_ref(), part)))
+        .filter(|(_, part)| !matches!(part, Together::Destroy { permanent, .. } if spared.contains(permanent)))
+        .collect();
+    let source = match parts.first() {
+        Some((Some(by), _)) => by.source,
+        Some((None, Together::RemoveCounters { from, .. })) => *from,
+        _ => return,
+    };
+    callback_instructions(cx, source, |cx| crate::ops::together(cx, &parts));
+}
+
+/// Runs the `then` of each effect of `rest`, those of the active player's effects first, then each other player's in turn order
+/// (CR 101.4, 121.2c), in the order they first applied: what each returned, nothing of it done yet, with the effect it is of. A
+/// permanent one has named to sacrifice is on its way (`ops::moves_already`), so the next can't choose it as well.
+fn run_thens(cx: &mut Cx, mut rest: Vec<Afterward>) -> Vec<(Option<Doing>, Vec<Together>)> {
+    let listed = cx.s().moving_together.borrow().len();
     rest.sort_by_key(|r| match r {
         Afterward::CountersRemoved { .. } => None,
         Afterward::Printed { asker, .. } => cx.s().apnap().position(|p| p == asker.controller),
+        Afterward::Settled { by, .. } => cx.s().apnap().position(|p| p == by.controller),
         Afterward::Granted { effect, .. } | Afterward::Prevented { effect, .. } => cx.s().apnap().position(|p| p == effect.controller),
     });
     let mut done: Vec<(Option<Doing>, Vec<Together>)> = Vec::with_capacity(rest.len());
@@ -2688,6 +2749,7 @@ fn carry_out(cx: &mut Cx, mut rest: Vec<Afterward>, spared: &[ObjectId]) {
                 let there = cx.s().obj(object).zone.is(ZoneKind::Battlefield);
                 (None, if there { vec![Together::RemoveCounters { from: object, kind, count: n }] } else { Vec::new() })
             }
+            Afterward::Settled { by, parts } => (Some(by), parts),
             Afterward::Printed { then, asker, parts, applied, .. } => {
                 let words = Query::words(&*cx, asker.source);
                 let with = run_then(cx, &applied, asker.source, asker.controller, |cx| then(cx, &asker, &parts));
@@ -2713,16 +2775,12 @@ fn carry_out(cx: &mut Cx, mut rest: Vec<Afterward>, spared: &[ObjectId]) {
                 (Some(Doing { source: effect.source, controller: effect.controller, words: effect.words, applied }), with)
             }
         });
+        let named = done.last().into_iter().flat_map(|(_, with)| with)
+            .filter_map(|part| if let Together::Sacrifice { permanent, .. } = part { Some(*permanent) } else { None });
+        cx.s().moving_together.borrow_mut().extend(named);
     }
-    let parts: Vec<(Option<&Doing>, Together)> = done.iter().flat_map(|(by, with)| with.iter().map(move |&part| (by.as_ref(), part)))
-        .filter(|(_, part)| !matches!(part, Together::Destroy { permanent, .. } if spared.contains(permanent)))
-        .collect();
-    let source = match parts.first() {
-        Some((Some(by), _)) => by.source,
-        Some((None, Together::RemoveCounters { from, .. })) => *from,
-        _ => return,
-    };
-    callback_instructions(cx, source, |cx| crate::ops::together(cx, &parts));
+    cx.s().moving_together.borrow_mut().truncate(listed);
+    done
 }
 
 /// A lasting effect a spell or ability made (CR 611.2), `e` with its definition `def`, applied to the event as a printed one

@@ -92,8 +92,30 @@ static DOUBLER_LAND: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn damage_to_this(_: &dyn Query, me: &Asker, p: &Proposal) -> bool {
+    matches!(p, Proposal::Damage(d) if d.target == Target::Object(me.source) && d.amount > 0)
+}
+
+/// "Sacrifice that many lands": the first of its controller's lands that they can sacrifice.
+fn sacrifice_that_many_lands(g: &mut dyn cantrip_api::Game, me: &Asker, damage: &[Replaced]) -> Vec<Together> {
+    let count: u32 = damage.iter().map(|r| if let Proposal::Damage(d) = r.before { d.amount } else { 0 }).sum();
+    let player = me.controller;
+    let lands: Vec<ObjectId> = g.permanents_of(player).into_iter().filter(|&id| g.chars(id).is(CardType::Land) && g.can_sacrifice(player, id)).collect();
+    lands.into_iter().take(count as usize).map(|permanent| Together::Sacrifice { player, permanent }).collect()
+}
+
+/// A creature with Dralnu, Lich Lord's "If damage would be dealt to [this], sacrifice that many permanents instead", of lands.
+static DRALNU: CardDef = CardDef {
+    name: "Together Damage Dralnu",
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    replacements: &[replacement(ReplacementKind::Damage, damage_to_this, prevent_it, "sacrifice that many lands instead").then(sacrifice_that_many_lands)],
+    ..CardDef::BLANK
+};
+
 fn game() -> Game {
-    let table = Box::leak(Box::new(CardTable::new([&BARBED_LAND, &BARBED, &LAND, &SOURCE, &LIFELINKER, &SHELTER_LAND, &DOUBLER_LAND])));
+    let table = Box::leak(Box::new(CardTable::new([&BARBED_LAND, &BARBED, &LAND, &SOURCE, &LIFELINKER, &SHELTER_LAND, &DOUBLER_LAND, &DRALNU])));
     let mut g = Game::new(table, &Setup { decks: vec![Vec::new(); 2], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -188,4 +210,42 @@ fn the_damage_results_are_judged_before_the_sacrifices() {
     c.together(&[Together::Sacrifice { player: P0, permanent: doubler }, Together::Damage { source: source, to: Target::Player(P1), amount: 5 }]);
     assert!(g.state.obj(doubler).became.is_some());
     assert_eq!(g.state.player(P1).life, 10);
+}
+
+fn left(g: &Game, id: ObjectId) -> bool {
+    g.state.obj(id).became.is_some_and(|new| g.state.obj(new).zone.is(ZoneKind::Graveyard))
+}
+
+/// What an effect does instead of a part of the damage happens as the rest of it is dealt (CR 614.6, Dralnu, Lich Lord's ruling): the
+/// barbed land sacrificed instead of the damage to the creature doesn't see the damage dealt to P1, the enchantment that stays does.
+#[test]
+fn what_is_sacrificed_instead_of_damage_does_not_see_the_rest_of_it() {
+    let mut g = game();
+    let barbed_land = put(&mut g, &BARBED_LAND, P0);
+    let barbed = put(&mut g, &BARBED, P0);
+    let dralnu = put(&mut g, &DRALNU, P0);
+    let source = put(&mut g, &LIFELINKER, P0);
+    let dealt = cx(&mut g).damage_together(&[(source, Target::Object(dralnu), 1), (source, Target::Player(P1), 5)]);
+    assert_eq!(dealt, [0, 5]);
+    assert_eq!((g.state.player(P0).life, g.state.player(P1).life), (25, 15));
+    assert_eq!(g.state.obj(dralnu).damage, 0);
+    assert!(left(&g, barbed_land));
+    assert_eq!(triggers_of(&g, barbed_land), 0, "it left in the same event as the damage");
+    assert_eq!(triggers_of(&g, barbed), 1);
+}
+
+/// Two such effects on one event ask for a permanent each, all sacrificed at once: what one has named, or the instruction the damage
+/// is a part of has, the next can't name as well (CR 701.21a, 101.4).
+#[test]
+fn two_effects_sacrifice_different_permanents() {
+    let mut g = game();
+    let lands = [0; 4].map(|_| put(&mut g, &LAND, P0));
+    let one = put(&mut g, &DRALNU, P0);
+    let other = put(&mut g, &DRALNU, P0);
+    let source = put(&mut g, &SOURCE, P1);
+    cx(&mut g).damage_together(&[(source, Target::Object(one), 1), (source, Target::Object(other), 1)]);
+    assert_eq!(lands.map(|land| left(&g, land)), [true, true, false, false]);
+    cx(&mut g).together(&[Together::Sacrifice { player: P0, permanent: lands[2] }, Together::Damage { source, to: Target::Object(one), amount: 1 }]);
+    assert!(lands.iter().all(|&land| left(&g, land)));
+    assert!(g.state.moving_together.borrow().is_empty());
 }

@@ -9,13 +9,13 @@ fn damage_to_this(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
 
 /// "... sacrifice that many permanents" (CR 701.21a): of Dralnu's controller's choice, Dralnu itself among those they may choose, and
 /// every one of them where the damage was more than they are (the rulings). Damage from several sources at one time is one event,
-/// and what it asks for is sacrificed together.
+/// and what it asks for is sacrificed together, at the time that damage is dealt: a sacrificed permanent's own abilities don't
+/// trigger on it (the ruling).
 fn sacrifice_that_many(g: &mut dyn Game, asker: &Asker, damage: &[Replaced]) -> Vec<Together> {
-    let permanents = g.permanents_of(asker.controller);
-    if let Ok(chosen) = chosen_to_sacrifice(g, asker.controller, asker.source, prevention::that_much(damage), permanents) {
-        g.sacrifice(asker.controller, &chosen);
-    }
-    Vec::new()
+    let player = asker.controller;
+    let permanents = g.permanents_of(player);
+    let chosen = chosen_to_sacrifice(g, player, asker.source, prevention::that_much(damage), permanents).unwrap_or_default();
+    chosen.into_iter().map(|permanent| Together::Sacrifice { player, permanent }).collect()
 }
 
 pub static CARD: CardDef = CardDef {

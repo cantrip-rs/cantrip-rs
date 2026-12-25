@@ -5554,8 +5554,26 @@ fn damage_batch_nonzero(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat: b
     // What a player chose of the damage is known to the players asked about its results (CR 101.4b, 120.4).
     let (slots, events, batch) = cx.at_once(|cx| replace::event(cx, |cx| {
         // Once it is formed the damage is dealt (CR 120.4b): who concedes as its results are worked out leaves after that.
-        let (slots, mut events, mut batch) = cx.one_event(|cx| damage_formed(cx, hits, combat));
-        batch.finish(cx, &mut events);
+        let (slots, mut events, mut batch, dealt) = cx.one_event(|cx| {
+            let (slots, mut events, mut batch) = damage_formed(cx, hits, combat);
+            // What the effects that replaced some of it do instead happens with the rest of it, as one event (CR 614.6).
+            let dealt = replace::more_with_the_event(cx) && {
+                let start = cx.g.log.len();
+                // It is all those effects' doing, and nothing of a resolving ability's own (`Cx::instructing`).
+                let outer = std::mem::replace(&mut cx.g.check.replacement_callback, true);
+                let happened = happen_at_once(cx, &[], Sorted::default(), Some((&mut events, &mut batch)), start);
+                cx.g.check.replacement_callback = outer;
+                if happened.is_err() {
+                    // A question with no answer yet leaves the run to be redone with it.
+                    replace::event_stopped(cx);
+                }
+                true
+            };
+            (slots, events, batch, dealt)
+        });
+        if !dealt {
+            batch.finish(cx, &mut events);
+        }
         (slots, events, batch)
     }));
     let results = slots.into_iter().map(|slots| {
@@ -6270,77 +6288,130 @@ pub(crate) fn together(cx: &mut Cx, parts: &[(Option<&Doing>, Together)]) -> i32
 }
 
 fn together_at_once(cx: &mut Cx, parts: &[(Option<&Doing>, Together)]) -> R<i32> {
-    let (mut changes, mut discards, mut leaving, mut hits) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
-    let mut more = false;
-    for &(by, part) in parts {
-        match part {
-            Together::Life { player, amount } if amount != 0 => changes.push(LifePart { player, amount: i64::from(amount), paid: false, by }),
-            Together::Discard { card } => discards.extend(doing(cx, by, |cx| discard_moves(cx, &[card], &[], false))),
-            Together::Sacrifice { player, permanent } => leaving.extend(doing(cx, by, |cx| sacrifice_moves(cx, &[(player, permanent)]))),
-            Together::Destroy { permanent, by_rules } if cx.can_destroy(permanent) => {
-                let to = Zone::graveyard(cx.s().obj(permanent).owner);
-                let reason = if by_rules { ZoneReason::StateBased } else { ZoneReason::Destroy };
-                leaving.push(Moving { reason: Some(reason), destroy: true, ..Moving::to(permanent, to) });
-            }
-            // Zero damage is no event (CR 120.8).
-            Together::Damage { source, to, amount } if amount != 0 => hits.push((source, to, amount)),
-            Together::Life { .. } | Together::Damage { .. } | Together::Destroy { .. } => {}
-            _ => more = true,
-        }
-    }
-    let discarding = discards.len();
-    let mut moves = discards;
-    moves.append(&mut leaving);
-    if moves.is_empty() && hits.is_empty() && !more {
-        return Ok(life_together(cx, &changes));
+    let mut sorted = Sorted::default();
+    sorted.add(cx, parts);
+    if sorted.discards.is_empty() && sorted.leaving.is_empty() && sorted.hits.is_empty() && !sorted.more {
+        return Ok(life_together(cx, &sorted.changes));
     }
     cx.instruction(|cx| {
         let start = cx.g.log.len();
-        // The damage is formed and every result of it prepared first (CR 120.4c), and then the rest worked out, nothing of any of
-        // it done yet. Then the moves, the changes of life and all else are made and announced with the damage, one batch: the
-        // moves' look-back is taken before any part (CR 603.10a), and a permanent that leaves in the event doesn't see the damage
-        // (CR 603.10). Then the damage's results are applied and announced (CR 120.4d), over the history from before the event.
-        let mut dealt: Vec<Event> = Vec::new();
-        let (damage, mut with) = cx.working_out(|cx| {
-            let damage = if hits.is_empty() { None } else {
-                as_one(cx, parts, |part| matches!(part, Together::Damage { .. }), |cx| {
-                    let (_, events, mut batch) = damage_formed(cx, &hits, false);
-                    dealt = events;
-                    batch.dealt_events(cx, &mut dealt).map(|gains| (batch.prepare_results(cx, gains), batch))
-                })
-            };
-            alongside(cx, parts, changes, &mut moves).map(|with| (damage, with))
-        })?;
-        let lost = if moves.is_empty() {
-            cx.event_happens();
-            with.retain(cx);
-            let before: Vec<ObjectId> = cx.s().battlefield().to_vec();
-            let mut events = dealt.clone();
-            let lost = with.happen(cx, &mut events);
-            if !events.is_empty() {
-                cx.record_batch(&events);
-                crate::library_visibility::sync(cx);
-                // Nothing leaves, so nothing looks back (CR 603.10a).
-                let then = settle::Then::none();
-                settle::collect_batch(cx, &events, Some(settle::Before { battlefield: &before, then: &then, seen_by_all: &[] }), start);
-            }
-            lost
-        } else {
-            with.dealt = &dealt;
-            let moved = |part: &Together| matches!(part, Together::Sacrifice { .. } | Together::Destroy { .. } | Together::Discard { .. } | Together::ExileFromTop { .. } | Together::Mill { .. });
-            let (_, seen, lost) = as_one(cx, parts, moved, |cx| move_together_in_event(cx, &moves, ZoneReason::Other, with));
-            let events = discarded_events(cx, &moves[..discarding], &seen);
-            if !events.is_empty() {
-                cx.emit_batch(&events, None);
-            }
-            lost
+        let hits = std::mem::take(&mut sorted.hits);
+        let mut formed = if hits.is_empty() { None } else {
+            let (_, events, batch) = cx.working_out(|cx| as_one(cx, parts, |part| matches!(part, Together::Damage { .. }), |cx| damage_formed(cx, &hits, false)));
+            Some((events, batch))
         };
-        if let Some((results, mut batch)) = damage {
-            let damage_count = dealt.len();
-            batch.apply_results(cx, results, &mut dealt, damage_count, start);
-        }
-        Ok(lost)
+        happen_at_once(cx, parts, sorted, formed.as_mut().map(|(events, batch)| (events, batch)), start)
     }, |done| done.is_ok())
+}
+
+/// The parts of one event sorted by what is done with them, each judged as the game is (`Together`).
+#[derive(Default)]
+struct Sorted<'a> {
+    changes: Vec<LifePart<'a>>,
+    discards: Vec<Moving>,
+    /// The permanents sacrificed and destroyed.
+    leaving: Vec<Moving>,
+    hits: Vec<(ObjectId, Target, u32)>,
+    /// There are parts of the other kinds, which `alongside` works out.
+    more: bool,
+}
+
+impl<'a> Sorted<'a> {
+    fn add(&mut self, cx: &mut Cx, parts: &[(Option<&'a Doing>, Together)]) {
+        for &(by, part) in parts {
+            match part {
+                Together::Life { player, amount } if amount != 0 => self.changes.push(LifePart { player, amount: i64::from(amount), paid: false, by }),
+                Together::Discard { card } => self.discards.extend(doing(cx, by, |cx| discard_moves(cx, &[card], &[], false))),
+                Together::Sacrifice { player, permanent } => self.leaving.extend(doing(cx, by, |cx| sacrifice_moves(cx, &[(player, permanent)]))),
+                Together::Destroy { permanent, by_rules } if cx.can_destroy(permanent) => {
+                    let to = Zone::graveyard(cx.s().obj(permanent).owner);
+                    let reason = if by_rules { ZoneReason::StateBased } else { ZoneReason::Destroy };
+                    self.leaving.push(Moving { reason: Some(reason), destroy: true, ..Moving::to(permanent, to) });
+                }
+                // Zero damage is no event (CR 120.8).
+                Together::Damage { source, to, amount } if amount != 0 => self.hits.push((source, to, amount)),
+                Together::Life { .. } | Together::Damage { .. } | Together::Destroy { .. } => {}
+                _ => self.more = true,
+            }
+        }
+    }
+}
+
+/// The parts of one event, `given` as they are sorted, and the damage of it, formed (`damage_formed`) and not yet dealt, all happen at one time,
+/// with what the replacement effects on that damage do instead of it (CR 614.6, `replace::with_the_event`). `start` is the
+/// length of the history before the event. The life lost, but for the damage's; the events of the damage and of its results
+/// are left in its events.
+fn happen_at_once(
+    cx: &mut Cx,
+    parts: &[(Option<&Doing>, Together)],
+    given: Sorted,
+    mut formed: Option<(&mut Vec<Event>, &mut DamageBatch)>,
+    start: usize,
+) -> R<i32> {
+    // What the instruction has named to be sacrificed is on its way, so none of these effects can choose it as well.
+    let instead = if formed.is_some() && replace::more_with_the_event(cx) {
+        let listed = cx.s().moving_together.borrow().len();
+        cx.s().moving_together.borrow_mut().extend(given.leaving.iter().filter(|m| m.reason == Some(ZoneReason::Sacrifice)).map(|m| m.id));
+        let instead = cx.working_out(replace::with_the_event);
+        cx.s().moving_together.borrow_mut().truncate(listed);
+        instead
+    } else {
+        Vec::new()
+    };
+    let (mut sorted, joined);
+    let parts = if instead.is_empty() {
+        sorted = given;
+        parts
+    } else {
+        let more: Vec<(Option<&Doing>, Together)> = instead.iter().flat_map(|(by, with)| with.iter().map(move |&part| (Some(by), part))).collect();
+        sorted = given;
+        cx.own_text(false, |cx| sorted.add(cx, &more));
+        joined = [parts, &more].concat();
+        &joined[..]
+    };
+    let discarding = sorted.discards.len();
+    let mut moves = sorted.discards;
+    moves.append(&mut sorted.leaving);
+    // The damage is formed and every result of it prepared first (CR 120.4c), and then the rest worked out, nothing of any of
+    // it done yet. Then the moves, the changes of life and all else are made and announced with the damage, one batch: the
+    // moves' look-back is taken before any part (CR 603.10a), and a permanent that leaves in the event doesn't see the damage
+    // (CR 603.10). Then the damage's results are applied and announced (CR 120.4d), over the history from before the event.
+    let (results, mut with) = cx.working_out(|cx| {
+        let results = formed.as_mut().and_then(|(dealt, batch)| {
+            as_one(cx, parts, |part| matches!(part, Together::Damage { .. }), |cx| batch.dealt_events(cx, dealt).map(|gains| batch.prepare_results(cx, gains)))
+        });
+        alongside(cx, parts, sorted.changes, &mut moves).map(|with| (results, with))
+    })?;
+    let dealt: &[Event] = formed.as_ref().map_or(&[], |(events, _)| &events[..]);
+    let lost = if moves.is_empty() {
+        cx.event_happens();
+        with.retain(cx);
+        let before: Vec<ObjectId> = cx.s().battlefield().to_vec();
+        let mut events = dealt.to_vec();
+        let lost = with.happen(cx, &mut events);
+        if !events.is_empty() {
+            cx.record_batch(&events);
+            crate::library_visibility::sync(cx);
+            // Nothing leaves, so nothing looks back (CR 603.10a).
+            let then = settle::Then::none();
+            settle::collect_batch(cx, &events, Some(settle::Before { battlefield: &before, then: &then, seen_by_all: &[] }), start);
+        }
+        lost
+    } else {
+        with.dealt = dealt;
+        let moved = |part: &Together| matches!(part, Together::Sacrifice { .. } | Together::Destroy { .. } | Together::Discard { .. } | Together::ExileFromTop { .. } | Together::Mill { .. });
+        let (_, seen, lost) = as_one(cx, parts, moved, |cx| move_together_in_event(cx, &moves, ZoneReason::Other, with));
+        let events = discarded_events(cx, &moves[..discarding], &seen);
+        if !events.is_empty() {
+            cx.emit_batch(&events, None);
+        }
+        lost
+    };
+    if let (Some(results), Some((dealt, batch))) = (results, formed) {
+        let damage_count = dealt.len();
+        batch.apply_results(cx, results, dealt, damage_count, start);
+    }
+    Ok(lost)
 }
 
 /// What happens in one event with the objects that move in it, worked out before any of it happens.
