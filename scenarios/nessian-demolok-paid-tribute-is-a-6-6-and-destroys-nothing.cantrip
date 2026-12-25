@@ -1,0 +1,38 @@
+# Nessian Demolok: Bot2 pays tribute 3, so it is a 6/6 and the ability does not trigger. Mox Sapphire stays.
+
+[Bot1 Deck]
+Nessian Demolok
+Black Lotus
+Mox Emerald
+Forest
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire
+Ornithopter
+Island x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nessian Demolok.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Sapphire; Ornithopter
+Bot1.Battlefield.Nessian Demolok.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Nessian Demolok.Power = 6
+Bot1.Battlefield.Nessian Demolok.Toughness = 6

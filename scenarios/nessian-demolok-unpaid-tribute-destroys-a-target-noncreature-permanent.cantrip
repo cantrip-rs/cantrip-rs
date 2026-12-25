@@ -1,0 +1,44 @@
+# Nessian Demolok: Bot2 does not pay, and the ability targets a noncreature permanent: Ornithopter, an artifact creature, can't
+# be chosen, Mox Sapphire can, and is destroyed.
+
+[Bot1 Deck]
+Nessian Demolok
+Black Lotus
+Mox Emerald
+Forest
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire
+Ornithopter
+Island x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nessian Demolok.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Decline
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Mox Sapphire
+Bot1.Battlefield = Forest; Mox Emerald; Nessian Demolok
+Bot1.Battlefield.Nessian Demolok.Power = 3

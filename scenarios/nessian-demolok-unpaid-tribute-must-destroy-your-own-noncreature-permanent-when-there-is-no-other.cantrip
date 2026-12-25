@@ -1,0 +1,35 @@
+# Nessian Demolok's "target noncreature permanent" is anyone's, and it is not a "may": Bot2 has no permanent, so Bot1, who chooses
+# between its own Forest and Mox Emerald, has one of them destroyed.
+
+[Bot1 Deck]
+Nessian Demolok
+Black Lotus
+Mox Emerald
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nessian Demolok.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Decline
+Bot1.Target(Bot1.Battlefield.Forest)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Emerald; Nessian Demolok
+Bot1.Graveyard = Forest; Black Lotus
