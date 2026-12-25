@@ -1,0 +1,43 @@
+# Raphael, the Muscle: "When Raphael enters, create a Mutagen token" and "Double all damage that creatures you control with
+# counters on them would deal" (CR 614.1a). Turn 1 Bot1 casts Raphael with Memnite beside him. Turn 3 the Mutagen puts a +1/+1
+# counter on Raphael: the 5/5 deals 10 to Bot2, and Memnite, which has no counter, deals 1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Memnite
+Raphael, the Muscle
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raphael, the Muscle.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mutagen Token = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mutagen Token.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mutagen Token.Activate(Raphael, the Muscle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Raphael, the Muscle > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Raphael, the Muscle.Power = 5
+Bot2.Life = 9
