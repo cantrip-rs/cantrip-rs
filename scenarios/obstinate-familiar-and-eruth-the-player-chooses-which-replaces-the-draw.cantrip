@@ -1,0 +1,40 @@
+# Obstinate Familiar and Eruth, Tormented Prophet both would replace Bot1's turn-3 draw, and Bot1 chooses which applies first
+# (CR 616.1). With the Familiar chosen and the draw skipped there is no draw left for Eruth: nothing is exiled and the library
+# is whole.
+
+[Bot1 Deck]
+Obstinate Familiar
+Mountain
+Mox Sapphire
+Black Lotus
+Eruth, Tormented Prophet
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Obstinate Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eruth, Tormented Prophet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+Bot1.Replace(Obstinate Familiar)
+Bot1.Accept
+
+[Expect]
+Exile.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 23

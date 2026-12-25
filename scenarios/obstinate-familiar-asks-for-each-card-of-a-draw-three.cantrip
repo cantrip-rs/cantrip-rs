@@ -1,0 +1,37 @@
+# Obstinate Familiar: "you may skip that draw instead" is asked of each card of Ancestral Recall, one after another (CR 121.2,
+# 614.11a). Bot1 skips the first, draws the second and skips the third: four Islands and one more card in hand.
+
+[Bot1 Deck]
+Obstinate Familiar
+Mountain
+Mox Sapphire
+Ancestral Recall
+Island x26
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Obstinate Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 3
+Bot1.Decline
+? Bot1.Hand.Count = 4
+Bot1.Accept
+? Turn = 1
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 22

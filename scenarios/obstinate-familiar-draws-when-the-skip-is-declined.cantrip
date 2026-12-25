@@ -1,0 +1,27 @@
+# Obstinate Familiar {R} 1/1: "If you would draw a card, you may skip that draw instead." Bot1 declines the skip on turn 3, so the
+# draw step draws the top card of the library as usual and the hand goes from five Islands to six.
+
+[Bot1 Deck]
+Obstinate Familiar
+Mountain
+Island x5
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Obstinate Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot1.Decline
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield = Mountain; Obstinate Familiar

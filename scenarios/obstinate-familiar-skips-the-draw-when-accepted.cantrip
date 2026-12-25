@@ -1,0 +1,27 @@
+# Obstinate Familiar {R} 1/1: "If you would draw a card, you may skip that draw instead." Bot1 casts it on turn 1 with its only Mountain.
+# On turn 3 Bot1 accepts the skip, so the draw step draws nothing and Bot1 keeps the five Islands in hand.
+
+[Bot1 Deck]
+Obstinate Familiar
+Mountain
+Island x5
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Obstinate Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot1.Accept
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield = Mountain; Obstinate Familiar

@@ -1,0 +1,8 @@
+{
+  "name": "Obstinate Familiar",
+  "manaCost": "{R}",
+  "type": "Creature — Lizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "If you would draw a card, you may skip that draw instead."
+}
