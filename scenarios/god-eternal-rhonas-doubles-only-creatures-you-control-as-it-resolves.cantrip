@@ -1,0 +1,46 @@
+# God-Eternal Rhonas: "each other creature you control". Bot2's Hill Giant is not doubled, and Memnite, cast after the
+# ability resolved, is neither doubled nor given vigilance (CR 611.2c). Ornithopter, whose power is 0, still gains
+# vigilance.
+
+[Bot1 Deck]
+Black Lotus x2
+God-Eternal Rhonas
+Memnite
+Ornithopter
+Forest x10
+
+[Bot2 Deck]
+Black Lotus x2
+Hill Giant
+Mountain x12
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.God-Eternal Rhonas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Hill Giant.Keywords = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Vigilance
+Bot1.Battlefield.God-Eternal Rhonas.Power = 5
+Bot1.Battlefield.God-Eternal Rhonas.Keywords = Deathtouch
