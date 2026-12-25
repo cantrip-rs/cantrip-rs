@@ -1,0 +1,54 @@
+# The same board as the sacrifice scenario, but Bot1 declines to sacrifice Blind Zealot on turn 7. Bot2 takes 2 (20 -> 18); the Zealot
+# stays on the battlefield and Llanowar Elves is not destroyed (Bot2's graveyard is empty).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Blind Zealot
+Swamp
+Swamp
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Blind Zealot.Cast
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Blind Zealot > Bot2)
+Bot1.Decline
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard.Count = 0
