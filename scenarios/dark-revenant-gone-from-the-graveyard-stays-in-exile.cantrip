@@ -1,0 +1,34 @@
+# Dark Revenant: Bot2 answers the dies ability with Tormod's Crypt, which exiles the Revenant from the graveyard. It is a
+# new object there (CR 400.7), so it isn't put on the library.
+
+[Bot1 Deck]
+Black Lotus x3
+Dark Revenant
+Infernal Grasp
+Swamp x10
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dark Revenant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infernal Grasp.Cast(Dark Revenant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Black Lotus; Black Lotus; Black Lotus; Dark Revenant; Infernal Grasp
+Bot1.Library = Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp
