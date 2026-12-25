@@ -1,0 +1,44 @@
+# Decomposition on Bot2's Black Knight. Sleight of Mind makes it read "Enchant green creature" (CR 612.1), which the Knight is
+# not: the Aura goes to the graveyard (CR 704.5m), and at Bot2's upkeep the Knight has no cumulative upkeep.
+
+[Bot1 Deck]
+Decomposition
+Gleemox x3
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Black Knight
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Black Knight.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Decomposition.Cast(Bot2.Battlefield.Black Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Decomposition)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+? Bot1.Graveyard = Decomposition; Sleight of Mind
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Black Knight.Counters.Age = (absent)
