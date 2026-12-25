@@ -1,0 +1,8 @@
+{
+  "name": "Chained Brute",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Devil",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "This creature doesn't untap during your untap step.\n{1}, Sacrifice another creature: Untap this creature. Activate only during your turn."
+}
