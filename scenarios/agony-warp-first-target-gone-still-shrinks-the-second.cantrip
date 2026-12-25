@@ -1,0 +1,45 @@
+# Agony Warp with its first target gone: Bot2 Lightning Bolts the Ornithopter in response, so the -3/-0 has no legal target, but the spell
+# still resolves for the other one (CR 608.2b): the Phyrexian Walker (0/3) gets -0/-3 and dies (CR 704.5f).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Ornithopter
+Phyrexian Walker
+Agony Warp
+Plains x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Agony Warp.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Phyrexian Walker = (absent)
+
+[Expect]
+Bot1.Graveyard = Phyrexian Walker; Agony Warp; Ornithopter
+Bot2.Graveyard = Lightning Bolt
