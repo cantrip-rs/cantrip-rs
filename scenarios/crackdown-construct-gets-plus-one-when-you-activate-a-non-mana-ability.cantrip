@@ -1,0 +1,61 @@
+# Crackdown Construct (2/2 artifact creature, {4}): "Whenever you activate an ability of an artifact or creature that isn't a mana ability,
+# this creature gets +1/+1 until end of turn." Krenko's sacrifice ability (non-mana) activates on turn 3 and gives Crackdown +1/+1: 3/3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Krenko, Baron of Tin Street
+Crackdown Construct
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Krenko, Baron of Tin Street.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crackdown Construct.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crackdown Construct.Power = 2
+Bot1.Battlefield.Krenko, Baron of Tin Street.Activate
+Bot1.Choose(Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Crackdown Construct.Power = 3
+? Bot1.Battlefield.Crackdown Construct.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Crackdown Construct.Power = 3
+Bot1.Battlefield.Crackdown Construct.Toughness = 3

@@ -1,0 +1,64 @@
+# Crackdown Construct (2/2, {4}): "Whenever you activate an ability of an artifact or creature that isn't a mana ability, this creature gets
+# +1/+1 until end of turn." Armor of Faith's {W} ability (+0/+1) is an ability of an enchantment, not of an artifact or creature, so it does
+# not fire the Construct: Crackdown Construct stays 2/2. Armor is on Memnite (2/2 with Armor's +1/+1), so Memnite is 2/3 after the ability.
+# Turn 1: four Moxen, Crackdown Construct. Turn 3: Armor of Faith cast on Memnite with Mox Pearl's W. Turn 5: Armor's ability with Pearl's W.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Crackdown Construct
+Armor of Faith
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crackdown Construct.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crackdown Construct.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Armor of Faith.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Armor of Faith.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Crackdown Construct.Power = 2
+? Bot1.Battlefield.Crackdown Construct.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Crackdown Construct.Power = 2
+Bot1.Battlefield.Crackdown Construct.Toughness = 2

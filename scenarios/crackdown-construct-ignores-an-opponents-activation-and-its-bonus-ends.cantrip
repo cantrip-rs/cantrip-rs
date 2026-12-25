@@ -1,0 +1,76 @@
+# Crackdown Construct triggers when "you activate" an ability of an artifact or creature: Bot2 equipping its Memnite with Bonesplitter
+# does nothing for it. On turn 3 Bot1 activates Mishra's Bauble, an artifact, whose ability is no mana ability (CR 605.1a): 3/3 although
+# the Bauble was sacrificed to pay for it. On turn 4 it is 2/2 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Crackdown Construct
+Mishra's Bauble
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Bonesplitter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crackdown Construct.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Crackdown Construct.Power = 2
+? Bot1.Battlefield.Crackdown Construct.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mishra's Bauble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mishra's Bauble.Activate(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Crackdown Construct.Power = 3
+? Bot1.Battlefield.Crackdown Construct.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Crackdown Construct.Power = 2
+? Bot1.Battlefield.Crackdown Construct.Toughness = 2
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Crackdown Construct.Power = 2
+Bot1.Battlefield.Crackdown Construct.Toughness = 2
