@@ -1,0 +1,6 @@
+{
+  "name": "Global Ruin",
+  "manaCost": "{4}{W}",
+  "type": "Sorcery",
+  "oracleText": "Each player chooses from the lands they control a land of each basic land type, then sacrifices the rest."
+}
