@@ -1,0 +1,8 @@
+{
+  "name": "Stromgald Spy",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks and isn't blocked, you may have defending player play with their hand revealed for as long as this creature remains on the battlefield. If you do, this creature assigns no combat damage this turn."
+}

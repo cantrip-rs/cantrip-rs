@@ -1,0 +1,50 @@
+# Bot1 declines on turn three: Stromgald Spy deals its 2 damage and Bot2's hand stays hidden. On turn five Bot2's Phyrexian Walker blocks
+# the Spy and Elite Vanguard attacks unblocked beside it: nothing goes on the stack.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Stromgald Spy
+Elite Vanguard
+Swamp x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Stromgald Spy.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stromgald Spy > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Sees.Bot2.Hand.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Stromgald Spy > Bot2; Elite Vanguard > Bot2)
+Bot2.Block(Phyrexian Walker > Stromgald Spy)
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Bot1.Sees.Bot2.Hand.Count = 0
+
+[Expect]
+Bot2.Life = 16

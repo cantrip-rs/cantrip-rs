@@ -1,0 +1,59 @@
+# Three players. Stromgald Spy attacks Bot3 on turn four and isn't blocked. Bot3's hand is revealed, to Bot2 as well as to Bot1, and Bot2's
+# is not. On turn seven the Spy attacks Bot3 again and Bot1 declines: it deals its damage, and the first reveal still holds.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Stromgald Spy
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Stromgald Spy.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Stromgald Spy > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Accept
+[T4 Bot1.Main2]
+? Bot3.Life = 20
+? Bot1.Sees.Bot3.Hand.Count = 7
+? Bot2.Sees.Bot3.Hand.Count = 7
+? Bot1.Sees.Bot2.Hand.Count = 0
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Stromgald Spy > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Decline
+[T7 Bot1.Main2]
+
+[Expect]
+Bot3.Life = 18
+Bot1.Sees.Bot3.Hand.Count = 7
+Bot1.Sees.Bot2.Hand.Count = 0
