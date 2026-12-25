@@ -1,0 +1,43 @@
+# Ghostway exiles each creature its controller controls: two Goblin tokens and Memnite, not Bot2's Ornithopter nor
+# Bot1's Gleemox, which is no creature. The tokens cease to exist in exile (CR 111.7) and only the Memnite returns at
+# the end step.
+
+[Bot1 Deck]
+Gleemox
+Memnite
+Plains
+Black Lotus
+Black Lotus
+Dragon Fodder
+Ghostway
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ghostway.Cast
+[T3 Bot1.Main2]
+? Exile = Memnite
+? Bot1.Battlefield = Gleemox
+? Bot2.Battlefield = Ornithopter
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot1.Battlefield = Gleemox; Memnite
+Bot2.Battlefield = Ornithopter
