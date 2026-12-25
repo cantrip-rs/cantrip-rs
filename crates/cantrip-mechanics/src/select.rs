@@ -16,7 +16,7 @@
 //! - **Qualities of each card:** [`BASIC_LAND`], [`LAND`], [`CREATURE`], [`ARTIFACT`], [`NONLAND`], [`PERMANENT_CARD`], [`mana_value_at_most`], [`mana_value_exactly`],
 //!   [`named`].
 //! - **Rules of the cards together:** [`DIFFERENT_NAMES`] (CR 201.2b), [`DIFFERENT_MANA_VALUES`] (CR 202.3),
-//!   [`total_mana_value_at_most`] (CR 202.3), [`SHARE_A_CARD_TYPE`] (CR 205.2a).
+//!   [`DIFFERENT_POWERS`] (CR 208.1), [`total_mana_value_at_most`] (CR 202.3), [`SHARE_A_CARD_TYPE`] (CR 205.2a).
 //! - **Targets together:** a rule of the cards together is a set rule (`set_part`, with a `LargestFn` that finds a largest
 //!   set it allows), and judges a target slot's targets together too (`TargetSpec::together`, CR 601.2c): "any number of
 //!   target creature cards with total mana value X or less" is `.together(select::total_mana_value_at_most(TargetSpec::COUNTED))`,
@@ -709,6 +709,23 @@ fn different_mana_values(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
 /// slot's filter's) print it of targets.
 pub const DIFFERENT_MANA_VALUES: Part =
     set_part(&(different_mana_values as SelectFn), &(largest_different_mana_values as LargestFn), 0, "with different mana values");
+
+fn different_powers(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let chosen: Vec<Option<i32>> = choice.selected.iter().map(|&c| q.chars(c).power).collect();
+    let complete = chosen.iter().enumerate().all(|(i, v)| !chosen[..i].contains(v));
+    let addable = Bits::of(choice.candidates.len(), |i| !chosen.contains(&q.chars(choice.candidates[i]).power));
+    Verdict { complete, addable }
+}
+
+fn largest_different_powers(q: &dyn Query, choice: &Choice, _: u32) -> Vec<ObjectId> {
+    cantrip_api::select::largest_distinct(choice, |c| q.chars(c).power)
+}
+
+/// "With different powers" (CR 208.1): no two of the objects chosen have the same power, each read as it is where it is (a
+/// characteristic-defining ability counts in a library too, CR 208.2a). Threats Undetected and Rip, Spawn Hunter print it of
+/// cards in a library, Sigardian Zealot of creatures on the battlefield.
+pub const DIFFERENT_POWERS: Part =
+    set_part(&(different_powers as SelectFn), &(largest_different_powers as LargestFn), 0, "with different powers");
 
 /// Whether some one card type is a type of every one of `objects`, each read as it is where it is (CR 205.2a, 205.2); vacuously
 /// so of none. `SHARE_A_CARD_TYPE`, All Good Things' "all cards exiled with this Saga share a card type" and, of each two of
