@@ -1,0 +1,11 @@
+{
+  "name": "Shockmaw Dragon",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, it deals 1 damage to each creature that player controls.",
+  "keywords": [
+    "Flying"
+  ]
+}
