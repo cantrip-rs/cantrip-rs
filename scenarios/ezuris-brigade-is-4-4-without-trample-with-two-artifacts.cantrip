@@ -1,0 +1,39 @@
+# Ezuri's Brigade (4/4, metalcraft: +4/+4 and trample while its controller controls three or more artifacts). Bot1 controls only
+# Mox Emerald and Mox Pearl when the Brigade is cast on turn 3, two artifacts, so it stays 4/4 with no trample.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Ezuri's Brigade
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ezuri's Brigade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ezuri's Brigade.Power = 4
+? Bot1.Battlefield.Ezuri's Brigade.Toughness = 4
+? Bot1.Battlefield.Ezuri's Brigade.Keywords = (absent)
+
+[Expect]
+Turn = 3
