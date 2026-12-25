@@ -1,0 +1,40 @@
+# False Prophet (2/2): "When this creature dies, exile all creatures." Bot2's Bolt kills it on turn 2: Bot1's Memnite and Bot2's
+# Ornithopter are exiled, the lands and Moxen stay, and the Prophet itself stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+False Prophet
+Memnite
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.False Prophet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.False Prophet)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Island; Mox Pearl; Mox Ruby
+Bot1.Graveyard = False Prophet; Black Lotus
+Exile = Memnite; Ornithopter
+Bot2.Battlefield = Mountain
