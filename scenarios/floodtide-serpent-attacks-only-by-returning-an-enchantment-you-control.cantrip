@@ -1,0 +1,48 @@
+# Floodtide Serpent ({4}{U}, 4/4, "This creature can't attack unless you return an enchantment you control to its owner's
+# hand."): on turn 3 Bot1 controls no enchantment and the attack is refused, though Bot2 has Seal of Fire. On turn 5 Bot1
+# has Song of Freyalise and Seal of Fire, returns the Seal as the attack is declared, and the Serpent deals 4.
+
+[Bot1 Deck]
+Black Lotus x3
+Floodtide Serpent
+Seal of Fire
+Song of Freyalise
+Mountain
+Mountain x8
+
+[Bot2 Deck]
+Mountain
+Seal of Fire
+Mountain x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Floodtide Serpent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Seal of Fire.Cast
+[T3 Bot1.Main1]
+! Bot1.Attack(Floodtide Serpent > Bot2)
+Bot1.Attack()
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Song of Freyalise.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Seal of Fire.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Floodtide Serpent > Bot2)
+Bot1.Choose(Seal of Fire)
+? Bot1.Hand = Mountain; Mountain; Seal of Fire
+? Combat.Attackers = Floodtide Serpent > Bot2
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield = Floodtide Serpent; Mountain; Song of Freyalise
+Bot2.Battlefield = Mountain; Seal of Fire
