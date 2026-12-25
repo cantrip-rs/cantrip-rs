@@ -1,0 +1,48 @@
+# Cathedral Membrane (0/3 defender): "When this creature dies during combat, it deals 6 damage to each creature it blocked this
+# combat." It blocks Hill Giant (3/3), whose combat damage kills it; the Membrane itself deals none, and its ability kills the
+# Giant. Paid for with white mana, it costs no life.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Cathedral Membrane
+Memnite
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Hill Giant
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cathedral Membrane.Cast
+Bot1.Modes()
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Cathedral Membrane > Bot2)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Cathedral Membrane > Hill Giant)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Cathedral Membrane
+Bot1.Life = 20
+Bot2.Graveyard = Hill Giant

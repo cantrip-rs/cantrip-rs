@@ -1,0 +1,45 @@
+# Cathedral Membrane: "dies during combat". On turn 4 it blocks Darksteel Myr (0/1) and survives; Bot2 Bolts it in the second main
+# phase, so it does not die during combat and the Myr takes nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Cathedral Membrane
+Island x18
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Darksteel Myr
+Memnite
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cathedral Membrane.Cast
+Bot1.Modes(1)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Darksteel Myr.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Darksteel Myr > Bot1; Memnite > Bot1)
+Bot1.Block(Cathedral Membrane > Darksteel Myr)
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Cathedral Membrane)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Cathedral Membrane
+? Stack.Count = 0
+? Bot2.Battlefield.Darksteel Myr.Damage = 0
+
+[Expect]
+Bot1.Life = 17
