@@ -1,0 +1,80 @@
+# Dawnglare Invoker ({2}{W}, 3/3 flying): "{8}: Tap all creatures target player controls." On turn 5 Bot1 targets Bot2, whose
+# Ornithopter is tapped; Bot1's own Ornithopter and the Invoker stay untapped. On turn 13 only seven Plains are down, so the
+# eight-mana ability is refused. On turn 15 Bot1 aims it at its own Ornithopter with eight Plains untapped: refused, because
+# the target is a player, not a creature. On turn 17 Bot1 targets itself with exactly eight mana: its own Ornithopter and the Invoker
+# tap, and Bot2's Ornithopter does not. The ability costs exactly eight mana (CR 602.2, 601.2h).
+
+[Bot1 Deck]
+Dawnglare Invoker
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Dawnglare Invoker.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Dawnglare Invoker.Activate(Bot2; Mana: short)
+[T15 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Dawnglare Invoker.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Battlefield.Plains#7.Activate
+Bot1.Battlefield.Plains#8.Activate
+Bot1.Battlefield.Dawnglare Invoker.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Ornithopter.Tapped = false
+? Bot1.Battlefield.Dawnglare Invoker.Tapped = false
+[T17 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Battlefield.Plains#7.Activate
+Bot1.Battlefield.Plains#8.Activate
+Bot1.Battlefield.Dawnglare Invoker.Activate(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 17
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Dawnglare Invoker.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
