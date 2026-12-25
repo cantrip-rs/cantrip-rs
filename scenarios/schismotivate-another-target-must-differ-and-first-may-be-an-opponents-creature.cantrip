@@ -1,0 +1,63 @@
+# Schismotivate: the first target is "target creature", so Bot2's Spined Karok (2/4) may take the +4/+0 (6/4 that turn). The second target
+# is "another": naming the Karok again is refused (CR 115.3). My Memnite (1/1) takes -4/-0 and goes to -3/1: its toughness is not touched,
+# so it survives (CR 704.5f does not apply), and on turn 4 it is back at 1/1.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Island
+Schismotivate
+Mox Ruby
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Spined Karok
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Spined Karok.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Schismotivate.Cast
+Bot1.Target(Bot2.Battlefield.Spined Karok)
+! Bot1.Target(Bot2.Battlefield.Spined Karok)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Spined Karok.Power = 6
+? Bot2.Battlefield.Spined Karok.Toughness = 4
+? Bot1.Battlefield.Memnite.Power = -3
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Spined Karok.Power = 2
+Bot2.Battlefield.Spined Karok.Toughness = 4
+Bot1.Graveyard = Schismotivate
