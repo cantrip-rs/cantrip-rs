@@ -1,0 +1,50 @@
+# Equilibrium: "Whenever you cast a creature spell, you may pay {1}. If you do, return target creature to its owner's hand." On
+# turn 3 Bot1 casts Ornithopter and chooses Bot2's Memnite, not Bot2's Ornithopter, as the target; the ability resolves before
+# the spell, Bot1 pays {1} from Mox Sapphire, and Memnite is in Bot2's hand while the spell is still on the stack. A player and an
+# artifact are refused as the target.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Equilibrium
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Equilibrium.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+? Bot2.Hand.Count = 6
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot2.Battlefield = Ornithopter
+? Bot2.Hand.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand.Count = 7
+Bot1.Battlefield = Island; Mox Sapphire; Mox Jet; Equilibrium; Ornithopter
