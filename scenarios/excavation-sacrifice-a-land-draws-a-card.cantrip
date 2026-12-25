@@ -1,0 +1,31 @@
+# Excavation ({1}{U}): "{1}, Sacrifice a land: Draw a card." Bot1 pays {1} with one Island and sacrifices another (CR 602.2, 701.21).
+# Its own activation on turn 5 draws one card; the sacrificed land goes to the graveyard and the enchantment stays.
+[Bot1 Deck]
+Island x3
+Excavation
+Plains x10
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Excavation.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Excavation.Activate(Sacrifice: Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard = Island
+Bot1.Battlefield.Count = 3
+Bot1.Hand.Count = 6
