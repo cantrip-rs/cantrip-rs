@@ -1,0 +1,83 @@
+# Gideon's Sacrifice: "Choose a creature or planeswalker you control. All damage that would be dealt this turn to you
+# and permanents you control is dealt to the chosen permanent instead" (CR 614.9). It has no target: as it resolves,
+# Bot1 can't choose Bot2's Memnite or an artifact, and chooses Yoked Ox (0/4). Bot2's Pyroclasm would deal 2 to each
+# creature: the Ox is dealt its own 2 and Bot1's Memnite's 2, and dies; Bot2's Memnite dies too. With the Ox gone,
+# Bot2's Shock is dealt to Bot1.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Mox Pearl
+Yoked Ox
+Mox Pearl
+Gideon's Sacrifice
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x3
+Memnite
+Pyroclasm
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gideon's Sacrifice.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gideon's Sacrifice.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+! Bot1.Choose(Bot1.Battlefield.Mox Ruby)
+Bot1.Choose(Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Memnite; Pyroclasm
+? Bot1.Battlefield.Memnite.Damage = 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Yoked Ox; Gideon's Sacrifice
+Bot1.Life = 18
+Bot1.Battlefield.Memnite.Damage = 0
