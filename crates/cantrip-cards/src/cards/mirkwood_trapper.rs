@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, effects, pump, select, targets};
+use cantrip_mechanics::{choose, effects, pump, select, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// Whether a creature is attacking this player, and not only a planeswalker or a battle of theirs (CR 508.3e).
@@ -12,15 +12,6 @@ fn a_creature_attacks(q: &dyn Query, player: PlayerId) -> bool {
 fn a_player_attacks_you(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::AttackersDeclared { .. } if a_creature_attacks(q, me.controller) => Fired::PLAIN,
-        _ => None,
-    }
-}
-
-/// "Whenever a player attacks" (CR 508.3d): once for a declaration of attackers, this ability's controller's own too. The
-/// ability is about the attacking player.
-fn a_player_attacks(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::AttackersDeclared { player, .. } => Fired::about(Target::Player(*player)),
         _ => None,
     }
 }
@@ -53,7 +44,7 @@ pub static CARD: CardDef = CardDef {
         )
         .targets(&[targets::ATTACKING_CREATURE]),
         triggered(
-            when_asked(EventMask::ATTACKERS_DECLARED, a_player_attacks),
+            triggers::A_PLAYER_ATTACKS,
             that_player_pumps_an_attacker,
             "Whenever a player attacks, if they aren't attacking you, that player chooses an attacking creature. It gets +2/+0 until end of turn.",
         )

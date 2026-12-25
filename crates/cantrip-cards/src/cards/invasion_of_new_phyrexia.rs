@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, draw_then_discard_two_unless_discarding, library, select, statics, targets, tokens, triggers};
+use cantrip_mechanics::{combat, draw_then_discard_two_unless_discarding, library, select, statics, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "Create X 2/2 white and blue Knight creature tokens with vigilance" (CR 111.1, 107.3m): the X the Siege was cast with,
@@ -37,12 +37,8 @@ pub static EMBLEM: CardDef = CardDef {
 /// −3: "Tap any number of untapped creatures you control. When you do, ..." (CR 701.26a, 603.12): chosen as the ability
 /// resolves, summoning-sick ones too; the reflexive ability triggers with the number tapped, none being a number too.
 fn minus_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    let untapped: Vec<ObjectId> =
-        g.permanents_of(you).into_iter().filter(|&id| g.chars(id).is(CardType::Creature) && !g.obj(id).tapped).collect();
-    let chosen = choose::select(g, you, item.object, Purpose::Tap, untapped, select::creature_cards(select::ANY_NUMBER))?;
-    g.tap_together(&chosen);
-    g.reflexive_trigger_counted(item.object, you, AbilityRef::delayed(g.card_id(&BACK), 0), Target::None, chosen.len() as u32);
+    let tapped = combat::tap_any_number_you_control(g, item, targets::filters::creature)?;
+    g.reflexive_trigger_counted(item.object, item.controller, AbilityRef::delayed(g.card_id(&BACK), 0), Target::None, tapped);
     Ok(())
 }
 

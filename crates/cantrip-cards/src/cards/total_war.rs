@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::history;
+use cantrip_mechanics::{history, triggers};
 use cantrip_oracle as oracle;
-
-/// "Whenever a player attacks with one or more creatures" (CR 508.1m, 603.2).
-fn player_attacks(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
-    let Event::AttackersDeclared { player, .. } = event else { return None };
-    Some(Fired { subject: Target::Player(*player), ..Fired::default() })
-}
 
 /// Destroy that player's untapped non-Wall creatures that did not attack and were controlled since the turn began (CR 701.8a).
 fn destroy_nonattackers(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -26,7 +20,7 @@ fn destroy_nonattackers(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when(EventMask::ATTACKERS_DECLARED, player_attacks),
+            triggers::A_PLAYER_ATTACKS,
             destroy_nonattackers,
             "Whenever a player attacks with one or more creatures, destroy all untapped non-Wall creatures that player controls that didn't attack, except for creatures the player hasn't controlled continuously since the beginning of the turn.",
         ),

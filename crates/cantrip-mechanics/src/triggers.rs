@@ -1527,6 +1527,13 @@ pub fn one_or_more_creatures_attack(_: &dyn Query, _: ObjectId, event: &Event) -
     }
 }
 
+/// "Whenever a player attacks" (CR 508.3d): once for each declaration of attackers, by any player, the ability's controller too. That
+/// player is the trigger's subject. Mirkwood Trapper, Norn's Decree and Total War ("with one or more creatures") print it.
+pub const A_PLAYER_ATTACKS: Trigger = when_asked(EventMask::ATTACKERS_DECLARED, |_, _, event| match event {
+    Event::AttackersDeclared { player, .. } => Fired::about(Target::Player(*player)),
+    _ => None,
+});
+
 /// "Whenever you attack a player" (CR 508.1m, 506.2): once for each player the controller attacks, however many of their
 /// creatures attack that player - the declaration's first creature attacking that player is the event (a creature attacking a
 /// planeswalker or battle is not attacking a player, CR 508.1b). Each declaration is its own: an additional combat phase's
@@ -4492,6 +4499,19 @@ pub fn creature_you_control_deals_combat_damage_to_player_for_amount(q: &dyn Que
             if kind.is_combat() && *amount > 0 && q.controller(*from) == me.controller && q.chars(*from).is(CardType::Creature) =>
         {
             Some(Fired { subject: Target::Player(*p), data: [*amount as u32, 0] })
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever a creature you control with a +1/+1 counter on it deals combat damage to a player" (CR 510.2, 603.2, 122.1): the
+/// counter is on it as it deals the damage, another kind doesn't count, and the player is the trigger's subject. Bred for the Hunt
+/// prints it, and Haliya, Ascendant Cadet "whenever one or more creatures you control with +1/+1 counters on them", with
+/// `sums_per_subject`: one trigger for each player damaged (CR 603.2c).
+pub fn creature_you_control_with_a_plus_one_counter_deals_combat_damage_to_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: from, .. } if q.obj(*from).counters(CounterKind::PlusOne) > 0 => {
+            creature_you_control_deals_combat_damage_to_player(q, me, event)
         }
         _ => None,
     }

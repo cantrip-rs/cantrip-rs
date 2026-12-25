@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::next_creature_counter::spell_enters;
+use cantrip_mechanics::next_creature_counter::{replace_how_the_spell_enters, spell_enters};
 use cantrip_mechanics::{casualty, each_player_sacrifices, triggers};
 use cantrip_oracle as oracle;
 
@@ -10,13 +10,7 @@ use cantrip_oracle as oracle;
 fn each_player_sacrifices_x_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let x = casualty::x(g, item);
     let sacrificed = each_player_sacrifices(g, item.object, x, |q, id| q.chars(id).is(CardType::Creature))?.len() as u32;
-    let card = item.ability.card;
-    g.add_effect(
-        item.object,
-        item.object,
-        EffectKind::Replacement { card, index: 0, to: Target::None, into: Target::None, value: sacrificed },
-        Duration::EndOfTurn,
-    );
+    replace_how_the_spell_enters(g, item, item.object, sacrificed);
     Ok(())
 }
 

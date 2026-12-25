@@ -1,5 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, effects, select, targets, tokens};
+use cantrip_mechanics::combat::tap_any_number_you_control;
+use cantrip_mechanics::{effects, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// The 0/2 colorless Thopter artifact creature token with flying named Ornithopter (CR 111.3, 111.4): the text gives it a name of
@@ -22,23 +23,11 @@ fn chapter_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// II: "Tap any number of untapped artifacts you control." The artifacts are chosen as the chapter resolves, from the untapped
-/// artifacts its controller controls then, and tapped together (CR 701.26a). The reflexive ability ("When you do") is put on the
-/// stack after, carrying the number tapped (CR 603.12), and chooses its target as it goes on the stack.
+/// II: "Tap any number of untapped artifacts you control. When you do, ..." (CR 701.26a, 603.12): the reflexive ability is put on
+/// the stack after, carrying the number tapped, and chooses its target as it goes on the stack.
 fn tap_any_number_of_artifacts_then_reflexive(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    let untapped: Vec<ObjectId> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| g.controller(id) == you && !g.state().obj(id).tapped && g.chars(id).is(CardType::Artifact))
-        .collect();
-    let chosen = choose::select(g, you, item.object, Purpose::Tap, untapped.clone(), Selection::listed(select::ANY_NUMBER, &untapped, untapped.clone()))?;
-    g.tap_together(&chosen);
-    g.end_sentence();
-    let this = g.card_id(&CARD);
-    g.reflexive_trigger_counted(item.object, you, AbilityRef::delayed(this, 0), Target::None, chosen.len() as u32);
+    let tapped = tap_any_number_you_control(g, item, targets::filters::artifact)?;
+    g.reflexive_trigger_counted(item.object, item.controller, AbilityRef::delayed(g.card_id(&CARD), 0), Target::None, tapped);
     Ok(())
 }
 

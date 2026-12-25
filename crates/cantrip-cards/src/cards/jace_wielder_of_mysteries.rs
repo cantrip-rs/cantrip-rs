@@ -1,18 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::replacements::WIN_INSTEAD_OF_DRAWING_FROM_AN_EMPTY_LIBRARY;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
-
-/// +1: "Target player mills two cards. Draw a card."
-fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if g.target_legal(item, 0)
-        && let Some(player) = item.target(0).player()
-    {
-        g.mill(player, 2);
-    }
-    g.draw(item.controller, 1);
-    Ok(())
-}
 
 /// -8: "Draw seven cards. Then if your library has no cards in it, you win the game."
 fn minus_eight(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -25,7 +14,7 @@ fn minus_eight(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        ability(loyalty(1), plus_one, "+1: Target player mills two cards. Draw a card.")
+        ability(loyalty(1), effects::target_player_mills_then_draw::<2>, "+1: Target player mills two cards. Draw a card.")
             .targets(&[targets::PLAYER]),
         ability(loyalty(-8), minus_eight, "\u{2212}8: Draw seven cards. Then if your library has no cards in it, you win the game."),
     ],

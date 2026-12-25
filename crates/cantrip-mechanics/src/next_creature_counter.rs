@@ -20,9 +20,24 @@ pub fn chapter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// spell enters the battlefield from the stack (CR 614.12). Wildgrowth Archaic and Torgal, A Fine Hound give it too.
 pub fn give_the_spell_a_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Target::Object(spell) = item.subject {
-        g.add_effect(item.object, spell, EffectKind::Replacement { card: item.ability.card, index: 0, to: Target::None, into: Target::None, value: 0 }, Duration::EndOfTurn);
+        replace_how_the_spell_enters(g, item, spell, 0);
     }
     Ok(())
+}
+
+/// Makes the card's granted replacement 0 about `spell` for the turn, with the number the effect fixes as it resolves (CR 608.2h),
+/// which the replacement reads as `Query::replacement_value`. Communal Brewing, Gluttonous Hellkite and Naya Soulbeast fix one.
+pub fn replace_how_the_spell_enters(g: &mut dyn Game, item: &StackItem, spell: ObjectId, value: u32) {
+    let effect = EffectKind::Replacement { card: item.ability.card, index: 0, to: Target::None, into: Target::None, value };
+    g.add_effect(item.object, spell, effect, Duration::EndOfTurn);
+}
+
+/// "That creature enters with X +1/+1 counters on it" (CR 614.1c, 122.6), X the number `replace_how_the_spell_enters` fixed, for the
+/// granted replacement's `apply`. Communal Brewing and Naya Soulbeast print it.
+pub fn enters_with_x_counters(q: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = proposal {
+        z.counters[CounterKind::PlusOne as usize] += q.replacement_value() as i32;
+    }
 }
 
 /// The delayed trigger, the card's delayed ability 0.

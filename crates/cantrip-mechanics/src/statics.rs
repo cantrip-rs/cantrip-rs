@@ -1250,7 +1250,8 @@ pub fn your_opponents_cant_win_the_game(_: &dyn Query, asker: &Asker, player: Pl
 }
 
 /// "Skip your draw step" (CR 614.10, 504.1) as a `CardDef::skip_steps` entry: the controller's draw step is skipped in every turn
-/// (the step does not begin, so nothing triggers at it). Recycle, Null Profusion, Necropotence and Necrodominance print it exactly.
+/// (the step does not begin, so nothing triggers at it). Recycle, Null Profusion, Necropotence, Necrodominance,
+/// Yawgmoth's Bargain, Symbiotic Deployment, Colfenor's Plans and Wild Wasteland print it exactly.
 pub fn skip_your_draw_step(_: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
     player == asker.controller
 }
