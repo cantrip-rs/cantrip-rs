@@ -1,0 +1,50 @@
+# Frenzied Saddlebrute: "your opponents and planeswalkers your opponents control" names no battle (CR 302.6, 508.1b). On turn 1
+# Bot1 casts the Saddlebrute, Invasion of Dominaria, which Bot2 protects, and Memnite: Memnite can't attack the battle that turn
+# and does attack Bot2. On turn 3 it needs no help and attacks the battle.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Frenzied Saddlebrute
+Invasion of Dominaria
+Memnite
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frenzied Saddlebrute.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Invasion of Dominaria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Attack(Memnite > Bot1.Battlefield.Invasion of Dominaria)
+Bot1.Attack(Memnite > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Invasion of Dominaria.Counters.Defense = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot1.Battlefield.Invasion of Dominaria)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Invasion of Dominaria.Counters.Defense = 4
