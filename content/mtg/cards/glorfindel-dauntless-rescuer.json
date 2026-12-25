@@ -1,0 +1,8 @@
+{
+  "name": "Glorfindel, Dauntless Rescuer",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Elf Noble",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever you scry, choose one and Glorfindel gets +1/+1 until end of turn.\n• Glorfindel must be blocked this turn if able.\n• Glorfindel can't be blocked by more than one creature each combat this turn."
+}
