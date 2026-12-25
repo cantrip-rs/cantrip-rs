@@ -1,0 +1,33 @@
+# Krosan Wayfarer has no timing restriction and costs no mana: on turn 4, Bot2's turn, Bot1 sacrifices the Wayfarer and the Plains
+# from hand enters untapped at Bot2's main phase. Putting a land is not playing a land, so this is allowed on an opponent's turn.
+
+[Bot1 Deck]
+Forest
+Krosan Wayfarer
+Plains
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Krosan Wayfarer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Krosan Wayfarer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Bot1.Battlefield.Plains.Tapped = false
+? Bot1.LandsPlayed = 0
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Krosan Wayfarer
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.LandsPlayed = 0
+Bot1.Battlefield.Count = 2
