@@ -1,0 +1,11 @@
+{
+  "name": "Prickly Marmoset",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Monkey",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "First strike\nWhenever you cycle a card, this creature gets +2/+0 until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
