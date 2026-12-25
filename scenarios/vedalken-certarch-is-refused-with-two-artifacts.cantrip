@@ -1,0 +1,42 @@
+# Vedalken Certarch with only two artifacts (Memnite and Ornithopter) is refused on turn 3 (CR 602.2b, 207.2c): Bot2's Memnite stays untapped and Bot2 stays at 20.
+
+[Bot1 Deck]
+Island
+Island
+Memnite
+Ornithopter
+Vedalken Certarch
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vedalken Certarch.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Vedalken Certarch.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vedalken Certarch.Tapped = false
+
+[Expect]
+Bot2.Life = 20
