@@ -1,0 +1,11 @@
+{
+  "name": "Caustic Wasps",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, you may destroy target artifact that player controls.",
+  "keywords": [
+    "Flying"
+  ]
+}

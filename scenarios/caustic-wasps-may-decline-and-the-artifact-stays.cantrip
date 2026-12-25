@@ -1,0 +1,45 @@
+# Caustic Wasps' trigger is optional ("you may", CR 603.5): on turn 3 the Wasps connects and Bot1 targets Bot2's Sol Ring, then
+# declines. Sol Ring stays on the battlefield and Bot2 takes 1 (20 to 19) from the Wasps' combat damage, which is not affected
+# by the declined ability.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Caustic Wasps
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Sol Ring
+Forest x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Caustic Wasps.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Caustic Wasps > Bot2)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Decline
+? Bot2.Battlefield = Mox Pearl; Sol Ring
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Mox Pearl; Sol Ring
