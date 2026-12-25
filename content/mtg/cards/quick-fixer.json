@@ -1,0 +1,11 @@
+{
+  "name": "Quick Fixer",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Azra Employee",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Menace\nWhenever this creature deals combat damage to a player, open an Attraction. (Put the top card of your Attraction deck onto the battlefield.)",
+  "keywords": [
+    "Menace"
+  ]
+}
