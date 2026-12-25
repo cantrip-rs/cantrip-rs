@@ -1,0 +1,39 @@
+# Gandalf, Westward Voyager: "mana value 5 or greater". Su-Chi has mana value 4 and triggers nothing, though the Memnite on top
+# of Bot2's library shares its types.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Gandalf, Westward Voyager
+Black Lotus
+Mox Jet
+Su-Chi
+Island x20
+
+[Bot2 Deck]
+Island x7
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gandalf, Westward Voyager.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Su-Chi.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Su-Chi.Token = (absent)
+Bot1.Hand.Count = 0
+Bot2.Hand.Count = 7

@@ -1,0 +1,66 @@
+# Gandalf, Westward Voyager: Serra Angel has mana value 5. Bot2 reveals a Memnite, an artifact creature, and Bot3 an Island: one
+# card that shares a card type is enough. The Angel is copied, once, as a token, each opponent draws a card, and Bot1 none (its
+# one Island is turn 1's draw). Mox Jet, of mana value 0, triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Gandalf, Westward Voyager
+Black Lotus
+Mox Pearl
+Mox Jet
+Serra Angel
+Island x20
+
+[Bot2 Deck]
+Island x7
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x7
+Island
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gandalf, Westward Voyager.Cast
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Serra Angel.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Serra Angel#1.Token = true
+Bot1.Battlefield.Serra Angel#2.Token = (absent)
+Bot1.Hand.Count = 1
+Bot2.Hand.Count = 8
+Bot3.Hand.Count = 8
+Bot2.Hand.Memnite.Power = 1
