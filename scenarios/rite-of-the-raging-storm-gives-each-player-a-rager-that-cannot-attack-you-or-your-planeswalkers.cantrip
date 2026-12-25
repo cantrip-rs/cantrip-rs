@@ -1,0 +1,64 @@
+# Rite of the Raging Storm in three players. On Bot2's turn 2 Bot2 creates the 5/1 red Elemental with trample and haste (CR 111.2): it may
+# not attack Bot1 and attacks Bot3 for 5, and it is sacrificed at the end step. On turn 4 Bot1 creates its own, which may attack Bot2. On
+# turn 5 Bot2's new one may attack neither Bot1 nor its Ajani Resolute (CR 508.1c), while Bot2's Memnite may attack Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Rite of the Raging Storm
+Ajani Resolute
+Mox Pearl
+Plains
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rite of the Raging Storm.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Lightning Rager = (absent)
+? Bot2.Battlefield.Lightning Rager.Power = 5
+? Bot2.Battlefield.Lightning Rager.Toughness = 1
+? Bot2.Battlefield.Lightning Rager.Colors = Red
+? Bot2.Battlefield.Lightning Rager.Types = Creature
+? Bot2.Battlefield.Lightning Rager.Subtypes = Elemental
+? Bot2.Battlefield.Lightning Rager.Keywords = Haste; Trample
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.DeclareAttackers]
+! Bot2.Attack(Lightning Rager > Bot1)
+Bot2.Attack(Lightning Rager > Bot3)
+[T3 Bot3.Upkeep]
+? Bot2.Battlefield.Lightning Rager = (absent)
+? Bot3.Life = 15
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Resolute.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Lightning Rager > Bot2)
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack(Lightning Rager > Bot1)
+! Bot2.Attack(Lightning Rager > Ajani Resolute)
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot2.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
+Bot2.Life = 15
+Bot3.Life = 15
+Bot1.Battlefield.Ajani Resolute.Counters.Loyalty = 2

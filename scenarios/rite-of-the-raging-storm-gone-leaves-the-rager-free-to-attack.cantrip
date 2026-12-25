@@ -1,0 +1,39 @@
+# The rule is the enchantment's, not the token's: Bot2 destroys Rite of the Raging Storm with Disenchant on turn 2, before attackers are
+# declared, and its Lightning Rager attacks Bot1 for 5. The token still has its own ability and is sacrificed at the end step (CR 111.4,
+# 513.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Rite of the Raging Storm
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Disenchant
+Plains
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rite of the Raging Storm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Rite of the Raging Storm)
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Lightning Rager > Bot1)
+[T3 Bot1.Upkeep]
+
+[Expect]
+Bot1.Life = 15
+Bot1.Graveyard = Rite of the Raging Storm; Black Lotus
+Bot2.Battlefield = Mox Pearl; Plains
