@@ -1,0 +1,49 @@
+# "A nontoken permanent" (CR 111.1): Bot1's Molten Duplication makes a token copy of its Memnite. While the card Memnite is there Bot1's
+# second one is refused; once Bot2's Lightning Bolt has killed it only the token has the name, and the second Memnite is cast.
+
+[Bot1 Deck]
+Black Lotus
+Cornered Market
+Memnite
+Memnite
+Mox Ruby
+Mox Ruby
+Molten Duplication
+Island x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cornered Market.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Molten Duplication.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Token = true
+! Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Token = true
+[T3 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Ruby; Mox Ruby; Cornered Market; Memnite; Memnite
