@@ -1,0 +1,43 @@
+# Ribbon Snake: "{2}" is a cost, so an activator with one land cannot activate it (CR 602.2b, 601.2h). Bot2 has one Mountain on
+# turn 4, so the activation is refused, and the Snake keeps its flying on turn 4.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Ribbon Snake
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ribbon Snake.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Battlefield.Ribbon Snake.Activate(Cost: short)
+? Stack.Count = 0
+? Bot1.Battlefield.Ribbon Snake.Keywords = Flying
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Ribbon Snake.Keywords = Flying
