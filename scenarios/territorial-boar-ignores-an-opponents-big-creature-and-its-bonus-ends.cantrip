@@ -1,0 +1,73 @@
+# Territorial Boar triggers for "a creature you control with power 4 or greater": Bot2's Juggernaut (5/3) does nothing for it. Bot1's
+# Juggernaut on turn 3 makes it 3/3 with vigilance; on turn 4 it is 2/2 without it (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Sol Ring
+Territorial Boar
+Juggernaut
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Juggernaut
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Territorial Boar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Territorial Boar.Power = 2
+? Bot1.Battlefield.Territorial Boar.Toughness = 2
+? Bot1.Battlefield.Territorial Boar.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Territorial Boar.Power = 3
+? Bot1.Battlefield.Territorial Boar.Toughness = 3
+? Bot1.Battlefield.Territorial Boar.Keywords = Vigilance
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Territorial Boar.Power = 2
+? Bot1.Battlefield.Territorial Boar.Toughness = 2
+? Bot1.Battlefield.Territorial Boar.Keywords = (absent)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Territorial Boar.Power = 2
+Bot1.Battlefield.Territorial Boar.Toughness = 2
+Bot1.Battlefield.Territorial Boar.Keywords = (absent)

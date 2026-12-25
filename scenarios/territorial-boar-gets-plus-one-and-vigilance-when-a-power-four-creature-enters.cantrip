@@ -1,0 +1,58 @@
+# Territorial Boar (2/2, {1}{G}): "Whenever a creature you control with power 4 or greater enters, this creature gets +1/+1 and gains
+# vigilance until end of turn." Boltwing Marauder (5/4) is cast on turn 3 with five Moxen: the Boar is 3/3 with vigilance until end of turn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Territorial Boar
+Boltwing Marauder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Territorial Boar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Territorial Boar.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Boltwing Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Territorial Boar.Power = 3
+? Bot1.Battlefield.Territorial Boar.Toughness = 3
+? Bot1.Battlefield.Territorial Boar.Keywords = Vigilance
+
+[Expect]
+Bot1.Battlefield.Territorial Boar.Power = 3
+Bot1.Battlefield.Territorial Boar.Toughness = 3
+Bot1.Battlefield.Territorial Boar.Keywords = Vigilance
