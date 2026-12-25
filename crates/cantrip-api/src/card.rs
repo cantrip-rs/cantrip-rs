@@ -4363,6 +4363,15 @@ pub type GoadRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 /// instead; a resolved spell or ability's requirement is `LastingRuleKind::MustAttack`.
 pub type AttackRequirement = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// A static ability that requires a player to attack something with at least one creature if able (CR 508.1d): asked, while the
+/// object that has it is on the battlefield with its abilities, of the attacking player and each player, planeswalker and battle
+/// they could attack; those it is true of make one requirement on the whole declaration, obeyed once by any one attack on any of
+/// them. "Each opponent must attack you or a planeswalker you control with at least one creature each combat if able" (Trove of
+/// Temptation); "each opponent must attack with at least one creature each combat if able" (Seeker of Slaanesh) is true of
+/// everything. Which creature attacks is the player's choice, so it is no requirement on any one of them
+/// (`AttackRequirement`).
+pub type AttackDemand = fn(&dyn Query, &Asker, PlayerId, Target) -> bool;
+
 /// A card: characteristics from the Oracle data, behavior as code.
 #[derive(Clone, Copy)]
 pub struct CardDef {
@@ -4744,6 +4753,9 @@ pub struct CardDef {
     /// Its static abilities that require creatures to attack (CR 508.1d), while it is on the battlefield with its abilities
     /// (`AttackRequirement`).
     pub attack_requirements: &'static [AttackRequirement],
+    /// Its static abilities that require a player to attack with at least one creature (CR 508.1d), while it is on the
+    /// battlefield with its abilities (`AttackDemand`).
+    pub attack_demands: &'static [AttackDemand],
     /// Count restrictions on complete attack/block declarations.
     pub combat_groups: &'static [CombatGroupRule],
     /// Its static abilities that make attacking cost something (CR 508.1d, 508.1h), while it is on the battlefield. An {X}
@@ -5125,6 +5137,7 @@ impl CardDef {
         block_costs: &[],
         attack_rules: &[],
         attack_requirements: &[],
+        attack_demands: &[],
         combat_groups: &[],
         attack_costs: &[],
         attack_cost_rules: &[],
@@ -5595,7 +5608,8 @@ rule_lists! {
         AbilityAlternatives => |d| d.ability_alternatives.len(),
         InstantActivation => |d| d.instant_activation.len(),
         BlockRequirements => |d| d.block_requirements.len(),
-        AttackRequirements => |d| d.attack_requirements.len(),
+        // The demands counted after the requirements.
+        AttackRequirements => |d| d.attack_requirements.len() + d.attack_demands.len(),
         MustBeBlocked => |d| d.must_be_blocked.len(),
         MustBeBlockedByExactlyOne => |d| d.must_be_blocked_by_exactly_one.len(),
         SkipSteps => |d| d.skip_steps.len(),

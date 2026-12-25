@@ -1252,6 +1252,7 @@ static RULES: CardDef = CardDef {
     block_costs: &[|q, me, _, _| hear(q, me.source, "block cost", None)],
     attack_rules: &[|q, me, _, _| hear(q, me.source, "attack", true)],
     attack_requirements: &[|q, me, _| hear(q, me.source, "attack requirement", false)],
+    attack_demands: &[|q, me, _, _| hear(q, me.source, "attack demand", false)],
     attack_costs: &[|q, me, _, _| hear(q, me.source, "attack cost", None)],
     attack_cost_rules: &[AttackPayment { applies: |q, me, _, _| hear(q, me.source, "attack sacrifice", false), cost: sacrifice(1, a_goblin), grouped: false, one: "", many: "" }],
     attack_limits: &[|q, me, _| hear(q, me.source, "attack limit", None)],
@@ -1368,6 +1369,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         rules::block_costs(cx, &[(creature, creature)]);
         rules::attacks_barred(cx, cards, &[creature], &[opponent]);
         rules::attack_requirements(cx, &[creature]);
+        rules::attack_demands(cx, YOU, &[opponent]);
         rules::attack_costs(cx, &[creature], &[opponent]);
         rules::attack_sacrifices(cx, &[creature], &[opponent]);
         rules::attack_limits(cx, &[opponent]);
@@ -1405,7 +1407,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 63, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 64, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.
