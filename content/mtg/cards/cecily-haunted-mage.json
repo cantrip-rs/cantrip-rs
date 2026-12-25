@@ -1,0 +1,8 @@
+{
+  "name": "Cecily, Haunted Mage",
+  "manaCost": "{1}{U}{B}{R}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Your maximum hand size is eleven.\nWhenever Cecily, Haunted Mage attacks, you draw a card and you lose 1 life. Then if you have eleven or more cards in your hand, you may cast an instant or sorcery spell from your hand without paying its mana cost.\nPartner—Friends forever (You can have two commanders if both have this ability.)"
+}
