@@ -1,0 +1,59 @@
+# Wasteland Viper's bloodrush, {G} (CR 207.2c, 702.2b). Turn 3: Memnite attacks while Bot1 has only red mana, so it can't be paid for.
+# Turn 5: Memnite attacks and Wall of Stone (0/8) blocks; the Wall and Bot1's Ornithopter at home may not be the target. Memnite is a
+# 2/3 with deathtouch and its 2 damage destroys the Wall. The effect is still there after combat, and gone on turn 6 (CR 611.2a).
+
+[Bot1 Deck]
+Wasteland Viper
+Memnite
+Ornithopter
+Mox Ruby
+Mountain x3
+Forest
+Mountain x12
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Hand.Wasteland Viper.Activate(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Wall of Stone > Memnite)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Wasteland Viper.Activate(Bot1.Battlefield.Ornithopter)
+! Bot1.Hand.Wasteland Viper.Activate(Bot2.Battlefield.Wall of Stone)
+Bot1.Hand.Wasteland Viper.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Graveyard = Wasteland Viper
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Graveyard = Wall of Stone; Black Lotus
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)

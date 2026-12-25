@@ -1,0 +1,11 @@
+{
+  "name": "Wasteland Viper",
+  "manaCost": "{G}",
+  "type": "Creature — Snake",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nBloodrush — {G}, Discard this card: Target attacking creature gets +1/+2 and gains deathtouch until end of turn.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
