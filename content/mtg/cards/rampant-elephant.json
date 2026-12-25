@@ -1,0 +1,8 @@
+{
+  "name": "Rampant Elephant",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Elephant",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{G}: Target creature blocks this creature this turn if able."
+}
