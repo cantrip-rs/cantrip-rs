@@ -1,0 +1,82 @@
+# Bloodstone Goblin {1}{R}, 2/2: whenever you cast a spell, if that spell was kicked, this creature gets +1/+1 and gains menace until end of turn.
+# Bot1 casts Bloodstone Goblin on turn 1 with two Moxen. On turn 3 Burst Lightning kicked ({R} + kicker {4}) makes it 3/3 with menace; it deals 4 to Bot2.
+# Back to 2/2 without menace on turn 4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Bloodstone Goblin
+Burst Lightning
+Mountain
+Mountain
+Burst Lightning
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloodstone Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodstone Goblin.Power = 2
+? Bot1.Battlefield.Bloodstone Goblin.Toughness = 2
+? Bot1.Battlefield.Bloodstone Goblin.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Burst Lightning.Cast(Bot2; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodstone Goblin.Power = 3
+? Bot1.Battlefield.Bloodstone Goblin.Toughness = 3
+? Bot1.Battlefield.Bloodstone Goblin.Keywords = Menace
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Bloodstone Goblin.Power = 2
+? Bot1.Battlefield.Bloodstone Goblin.Toughness = 2
+? Bot1.Battlefield.Bloodstone Goblin.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Burst Lightning.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodstone Goblin.Power = 2
+? Bot1.Battlefield.Bloodstone Goblin.Toughness = 2
+? Bot1.Battlefield.Bloodstone Goblin.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+
+[Expect]
+Bot1.Battlefield.Bloodstone Goblin.Power = 2
+Bot1.Battlefield.Bloodstone Goblin.Toughness = 2
+Bot2.Life = 14

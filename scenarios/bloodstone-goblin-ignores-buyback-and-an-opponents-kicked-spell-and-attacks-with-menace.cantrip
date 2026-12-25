@@ -1,0 +1,112 @@
+# Bloodstone Goblin (2/2): "Whenever you cast a spell, if that spell was kicked, this creature gets +1/+1 and gains menace until end
+# of turn." Bot2's kicked Burst Lightning is not cast by Bot1. Bot1's Lab Rats is cast with its buyback paid: buyback is an optional
+# additional cost but not kicker (CR 702.27a, 702.33d), so there is no trigger. On turn 5 Bot1's own kicked Burst Lightning makes
+# the Goblin 3/3 with menace, and one creature cannot block it (CR 702.111b).
+
+[Bot1 Deck]
+Gleemox x5
+Bloodstone Goblin
+Lab Rats
+Burst Lightning
+Island x20
+
+[Bot2 Deck]
+Gleemox x5
+Burst Lightning
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Bloodstone Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot2.Hand.Burst Lightning.Cast(Bot1; Kicked: 1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 16
+? Stack.Count = 0
+? Bot1.Battlefield.Bloodstone Goblin.Power = 2
+? Bot1.Battlefield.Bloodstone Goblin.Toughness = 2
+? Bot1.Battlefield.Bloodstone Goblin.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Lab Rats.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Lab Rats.Colors = Black
+? Bot1.Battlefield.Bloodstone Goblin.Power = 2
+? Bot1.Battlefield.Bloodstone Goblin.Toughness = 2
+? Bot1.Battlefield.Bloodstone Goblin.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Burst Lightning.Cast(Bot2; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Bloodstone Goblin.Power = 3
+? Bot1.Battlefield.Bloodstone Goblin.Toughness = 3
+? Bot1.Battlefield.Bloodstone Goblin.Keywords = Menace
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodstone Goblin > Bot2)
+! Bot2.Block(Memnite > Bloodstone Goblin)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Bloodstone Goblin.Power = 2
+? Bot1.Battlefield.Bloodstone Goblin.Toughness = 2
+? Bot1.Battlefield.Bloodstone Goblin.Keywords = (absent)
+
+[Expect]
+Turn = 6
+Bot1.Life = 16
+Bot2.Life = 13
