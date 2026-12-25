@@ -357,7 +357,8 @@ pub struct OptionCosts {
     /// what every cast owes besides (its additional costs' mana, a permission's generic mana more).
     pub base: ManaCost,
     /// For a cast by a way a permanent gives or an alternative cost another object gives (CR 118.9): that cost, paid rather
-    /// than the mana cost.
+    /// than the mana cost. For a cycling ability activated for an alternative cost: that cost, with the card's discard (CR
+    /// 702.29a).
     pub paid: Option<Cost>,
     /// For a cast paid in life rather than its mana cost (CR 118.9, 119.4: Inside Information, Bolas's Citadel): that life,
     /// equal to the face's mana value (`life_for_cast`).
@@ -455,7 +456,9 @@ fn activation_option_costs(advice: &Advice, player: PlayerId, option: &ActionOpt
     }
     let Some((base, whole)) = activation_cost(game, player, source, def, option.paid_by) else { return OptionCosts::default() };
     let own = whole.life();
-    let mut costs = OptionCosts { life: own, own_life: own, base, ..OptionCosts::default() };
+    // An alternative to a cycling cost leaves the card's discard to be paid (CR 702.29a), which the row says.
+    let paid = (option.paid_by.is_some() && def.cycling).then_some(whole);
+    let mut costs = OptionCosts { life: own, own_life: own, base, paid, ..OptionCosts::default() };
     if !(advice.changers() || def.cost_change.is_some() || def.x_defined.is_some()) {
         return costs;
     }
