@@ -1,0 +1,51 @@
+# Legion Guildmage {R}{W} 2/2: "{5}{R},{T}: This creature deals 3 damage to each opponent." Six lands on turn 11 (one Plains and five Mountains, one land each odd turn) pay {5}{R}; Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Legion Guildmage
+Plains
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Legion Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Legion Guildmage.Activate(Ability: {5}{R})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot2.Life = 17

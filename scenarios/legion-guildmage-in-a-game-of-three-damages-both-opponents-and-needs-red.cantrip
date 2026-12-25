@@ -1,0 +1,55 @@
+# Legion Guildmage {5}{R}, {T}: "3 damage to each opponent" in a game of three. On turn 4 five Moxen and an Island pay the cost exactly:
+# Bot2 and Bot3 go to 17 and Bot1 stays at 20. On turn 7 Mox Ruby, the only red source, is tapped in the upkeep; four Moxen and
+# two Islands are six mana with no red, so the ability is refused.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Legion Guildmage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Legion Guildmage.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Legion Guildmage.Activate(Ability: {5}{R})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+? Bot3.Life = 17
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Legion Guildmage.Activate(Ability: {5}{R}; Mana: short)
+
+[Expect]
+Turn = 7
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
