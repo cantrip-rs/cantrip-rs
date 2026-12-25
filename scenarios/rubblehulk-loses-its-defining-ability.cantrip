@@ -1,0 +1,46 @@
+# With its ability removed Rubblehulk has no number for its power and toughness and they are 0 (CR 208.5), whatever lands Bot1 controls:
+# Giant Growth's +3/+3 keeps it alive while Fresh Start gives it -5/-0 and takes its abilities, so it is a -2/3 with a Forest beside it.
+
+[Bot1 Deck]
+Rubblehulk
+Forest
+Mox Emerald
+Black Lotus
+Sol Ring
+Forest x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Giant Growth
+Fresh Start
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rubblehulk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Rubblehulk)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Rubblehulk.Power = 4
+? Bot1.Battlefield.Rubblehulk.Toughness = 4
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Fresh Start.Cast(Bot1.Battlefield.Rubblehulk)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Rubblehulk.Power = -2
+Bot1.Battlefield.Rubblehulk.Toughness = 3

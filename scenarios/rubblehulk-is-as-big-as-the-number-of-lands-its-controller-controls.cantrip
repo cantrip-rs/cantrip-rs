@@ -1,0 +1,45 @@
+# Rubblehulk's power and toughness are defined in every zone (CR 604.3): 0/0 in hand with no land, 1/1 once Bot1 plays one. On the
+# battlefield it counts Bot1's lands only, not Bot2's, and grows as Bot1 plays another. It attacks for 2 on turn 3.
+
+[Bot1 Deck]
+Rubblehulk
+Forest
+Forest
+Mox Emerald
+Black Lotus
+Sol Ring
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+? Bot1.Hand.Rubblehulk.Power = 0
+? Bot1.Hand.Rubblehulk.Toughness = 0
+Bot1.Hand.Forest.Play
+? Bot1.Hand.Rubblehulk.Power = 1
+? Bot1.Hand.Rubblehulk.Toughness = 1
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rubblehulk.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Rubblehulk.Power = 1
+? Bot1.Battlefield.Rubblehulk.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Rubblehulk.Power = 2
+? Bot1.Battlefield.Rubblehulk.Toughness = 2
+Bot1.Attack(Rubblehulk > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Rubblehulk.Power = 2
