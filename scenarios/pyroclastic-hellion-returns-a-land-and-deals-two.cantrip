@@ -1,0 +1,50 @@
+# Pyroclastic Hellion {4}{R}: "you may return a land you control to its owner's hand. When you do, this creature deals 2 damage to each
+# opponent". Two lands, a Mox and Bot2's Island are refused; the Mountain returns, and only then the damage goes on the stack as its own
+# ability, with Bot2 still at 20 (CR 603.12).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Pyroclastic Hellion
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pyroclastic Hellion.Cast
+! Bot1.Choose(Bot1.Battlefield.Island; Mountain)
+! Bot1.Choose(Mox Jet)
+! Bot1.Choose(Bot2.Battlefield.Island)
+Bot1.Choose(Mountain)
+? Bot1.Hand = Mountain
+? Stack.Count = 1
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield = Island; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Pyroclastic Hellion
