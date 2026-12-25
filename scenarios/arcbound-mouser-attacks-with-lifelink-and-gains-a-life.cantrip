@@ -1,0 +1,24 @@
+# Arcbound Mouser {W}: Modular 1; Lifelink. Attacks on turn 3 for one, gaining one life.
+[Bot1 Deck]
+Mox Pearl
+Arcbound Mouser
+Island x12
+
+[Bot2 Deck]
+Swamp x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcbound Mouser.Cast
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arcbound Mouser > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot1.Battlefield.Arcbound Mouser.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Arcbound Mouser.Keywords = Lifelink
