@@ -1,0 +1,54 @@
+# Palisade Giant: "All damage that would be dealt to you and other permanents you control is dealt to this creature instead." (CR
+# 614.1a). Shock at Bot1's Ornithopter (0/2) is dealt to the Giant. On turn 3 Shock at Bot2 is dealt to Bot2, and on turn 4 Shock at
+# the Giant itself is simply dealt to it.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Palisade Giant
+Ornithopter
+Shock
+Mountain
+Plains x20
+[Bot2 Deck]
+Mountain
+Shock
+Shock
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Palisade Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot1.Battlefield.Ornithopter.Damage = 0
+? Bot1.Battlefield.Palisade Giant.Damage = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot2.Life = 18
+? Bot1.Battlefield.Palisade Giant.Damage = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Palisade Giant)
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+[Expect]
+Bot1.Battlefield.Palisade Giant.Damage = 2
+Bot1.Life = 20

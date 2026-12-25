@@ -1,0 +1,8 @@
+{
+  "name": "Palisade Giant",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Giant Soldier",
+  "power": 2,
+  "toughness": 7,
+  "oracleText": "All damage that would be dealt to you and other permanents you control is dealt to this creature instead."
+}
