@@ -1,0 +1,12 @@
+{
+  "name": "O-Kagachi, Vengeful Kami",
+  "manaCost": "{1}{W}{U}{B}{R}{G}",
+  "type": "Legendary Creature — Dragon Spirit",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying, trample\nWhenever O-Kagachi deals combat damage to a player, if that player attacked you during their last turn, exile target nonland permanent that player controls.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

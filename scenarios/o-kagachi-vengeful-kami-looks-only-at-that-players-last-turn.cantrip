@@ -1,0 +1,63 @@
+# Raging Goblin attacks Bot1 on turn 2. On turn 3 Ornithopter blocks O-Kagachi, but with trample 4 of its 6 damage reach Bot2. The Ornithopter
+# has died by the time the trigger goes on the stack; Bot1 exiles the Goblin. On turn 4 Bot2 doesn't attack; on turn 5
+# its last turn is that one, so nothing triggers.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Black Lotus
+O-Kagachi, Vengeful Kami
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.O-Kagachi, Vengeful Kami.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Ornithopter.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(O-Kagachi, Vengeful Kami > Bot2)
+Bot2.Block(Ornithopter > O-Kagachi, Vengeful Kami)
+Bot1.AssignDamage(O-Kagachi, Vengeful Kami > Ornithopter: 2; O-Kagachi, Vengeful Kami > Bot2: 4)
+[T3 Bot1.CombatDamage]
+Bot1.Target(Bot2.Battlefield.Raging Goblin)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Exile = Raging Goblin
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(O-Kagachi, Vengeful Kami > Bot2)
+[T5 Bot1.CombatDamage]
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
+Bot2.Life = 10
+Exile = Raging Goblin
+Bot2.Battlefield = Mox Ruby
+Bot2.Graveyard = Ornithopter
