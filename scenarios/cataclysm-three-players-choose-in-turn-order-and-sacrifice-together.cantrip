@@ -1,0 +1,64 @@
+# Cataclysm, three players: Bot1, Bot2 and Bot3 choose in turn order, and nothing is sacrificed until Bot3, the last, has chosen (CR
+# 101.4). Bot3 keeps Memnite as its artifact and Ornithopter as its creature; Bot2's Mox Jet is its only artifact and Goblin Piker
+# would be a creature, but it has none, so it is asked only which of two Islands to keep.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Plains
+Plains
+Cataclysm
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Phyrexian Walker.Cast
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Cataclysm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Mox Pearl)
+Bot1.Choose(Plains#1)
+? Bot1.Graveyard.Count = 0
+Bot2.Choose(Island#1)
+? Bot2.Graveyard.Count = 0
+Bot3.Choose(Memnite)
+Bot3.Choose(Ornithopter)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Mox Pearl; Plains
+Bot2.Battlefield = Mox Jet; Island
+Bot2.Graveyard = Island
+Bot3.Battlefield = Memnite; Ornithopter
+Bot3.Graveyard = Phyrexian Walker
