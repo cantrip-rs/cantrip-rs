@@ -1,0 +1,58 @@
+# Master Symmetrist (4/4), Grizzly Bears (2/2), Elite Vanguard (2/1) and Ornithopter (0/2) attack on turn five. Creatures with toughness
+# 1 block the first three.
+# The Symmetrist and the Bears gain trample and deal 3 and 1 to Bot2; the Vanguard's power is not its toughness, and all its damage
+# stays on its blocker (CR 702.19b). The Ornithopter gains no trample either. On turn seven the trample is gone.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Master Symmetrist
+Elite Vanguard
+Grizzly Bears
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Crimson Kobolds
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Master Symmetrist.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Master Symmetrist > Bot2; Grizzly Bears > Bot2; Elite Vanguard > Bot2; Ornithopter > Bot2)
+Bot2.Block(Crimson Kobolds#1 > Master Symmetrist; Memnite > Grizzly Bears; Crimson Kobolds#2 > Elite Vanguard)
+Bot1.AssignDamage(Master Symmetrist > Crimson Kobolds#1: 1; Master Symmetrist > Bot2: 3; Grizzly Bears > Memnite: 1; Grizzly Bears > Bot2: 1)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Master Symmetrist.Keywords = Reach; Trample
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+? Bot1.Battlefield.Elite Vanguard.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Master Symmetrist.Keywords = Reach
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 16
