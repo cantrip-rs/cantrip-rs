@@ -238,3 +238,23 @@ fn a_die_is_rerolled_once_each_turn_by_each_ability_and_only_the_last_roll_is_re
     assert_eq!(rolls(2, A, &[1, 2, 3], 1), [3], "each of two once");
     assert_eq!(rolls(1, B, &[1], 1), [1]);
 }
+
+static ROLLED_A_FOUR: CardDef = CardDef {
+    name: "Attraction Test Clerk",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[triggered(when_asked(EventMask::DIE_ROLLED, cantrip_mechanics::triggers::you_roll_a::<4>), |_, _| Ok(()), "Whenever you roll a 4, do nothing.")],
+    ..CardDef::BLANK
+};
+
+/// "Whenever you roll a 4" asks the result, after modifiers (CR 706.2), and not the natural face.
+#[test]
+fn whenever_you_roll_a_four_reads_the_modified_result() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&ROLLED_A_FOUR])));
+    for (face, modifier, triggers) in [(4, 0, 1), (3, 1, 1), (4, 1, 0)] {
+        let mut g = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+        put(&mut g, &ROLLED_A_FOUR, A, false);
+        g.state.force_rolls(&[face]);
+        cantrip_api::Game::roll_die_modified(&mut cx(&mut g), A, 6, modifier);
+        assert_eq!(g.state.triggers.len(), triggers, "{face} + {modifier}");
+    }
+}
