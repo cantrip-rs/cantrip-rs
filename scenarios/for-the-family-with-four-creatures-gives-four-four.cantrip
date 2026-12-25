@@ -1,0 +1,42 @@
+# For the Family {G}: with four creatures under Bot1's control the bonus is +4/+4 (CR 608.2c), so Bot1's Memnite becomes 5/5; the
+# bonus is only until end of turn, so next turn it is back to 1/1.
+
+[Bot1 Deck]
+Forest
+Memnite x4
+For the Family
+Forest x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.For the Family.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 5
+? Bot1.Battlefield.Memnite#1.Toughness = 5
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite#1.Power = 1
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Toughness = 1
