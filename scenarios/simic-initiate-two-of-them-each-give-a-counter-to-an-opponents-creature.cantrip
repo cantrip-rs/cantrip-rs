@@ -1,0 +1,49 @@
+# Graft looks at every creature that enters, an opponent's too (CR 702.58a), and each permanent with graft has its own
+# ability. Bot1 has two Simic Initiates (the second entering triggers only the first, which Bot1 declines). Bot2's
+# Memnite triggers both; Bot1 moves both counters, Memnite is 3/3, and both Initiates die.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Simic Initiate
+Simic Initiate
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Simic Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Simic Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Simic Initiate; Simic Initiate)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Toughness = 3
+Bot1.Graveyard = Simic Initiate; Simic Initiate

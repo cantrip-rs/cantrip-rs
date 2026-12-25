@@ -1,0 +1,36 @@
+# Any player's creature triggers graft (CR 702.58a). In a game of three, Bot1 declines for Bot2's Memnite and moves
+# Simic Initiate's counter onto Bot3's Memnite; only the Initiate's controller is asked.
+
+[Bot1 Deck]
+Forest
+Simic Initiate
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Simic Initiate.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+! Bot2.Accept
+Bot1.Decline
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+! Bot3.Accept
+Bot1.Accept
+[T3 Bot3.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot3.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot3.Battlefield.Memnite.Power = 2
+Bot1.Graveyard = Simic Initiate

@@ -1,0 +1,58 @@
+# Simic Initiate has graft 1 (CR 702.58a): it enters with a +1/+1 counter, and "whenever another creature enters, if
+# this permanent has a +1/+1 counter on it, you may move a +1/+1 counter from this permanent onto that creature." A
+# Mox Jet, no creature, triggers nothing. Bot1 declines for Ornithopter and both stay as they are, then accepts for
+# Memnite, which is 2/2; the Initiate, 0/0 without its counter, dies (CR 704.5f).
+
+[Bot1 Deck]
+Mox Jet
+Forest
+Simic Initiate
+Ornithopter
+Memnite
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Simic Initiate.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Simic Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Simic Initiate.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Simic Initiate.Power = 1
+? Stack.Count = 0
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Simic Initiate.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Simic Initiate = (absent)
+Bot1.Graveyard = Simic Initiate

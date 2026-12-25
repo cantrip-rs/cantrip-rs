@@ -1,0 +1,44 @@
+# Graft's "if" is asked again as the ability resolves (CR 603.4). Bot1's Memnite triggers Simic Initiate; in response
+# Bot2's Unsummon returns the Initiate to Bot1's hand, its counter gone with it (CR 122.2). Bot1 is asked nothing and
+# Memnite stays 1/1.
+
+[Bot1 Deck]
+Forest
+Simic Initiate
+Memnite
+Island x17
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Simic Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Simic Initiate)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Simic Initiate = (absent)
+Bot2.Graveyard = Unsummon
