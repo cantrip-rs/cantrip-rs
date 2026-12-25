@@ -1,0 +1,41 @@
+# Budoka Gardener: the put is a "may" (CR 608.2d). On T5 Bot1 plays a Forest, taps Gardener and declines the put, so Gardener is tapped and face up
+# and the count of lands does not change.
+# Its five cards stay in hand, Ornithopter among them, which is no land and is not offered.
+
+[Bot1 Deck]
+Budoka Gardener
+Ornithopter
+Forest x26
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Budoka Gardener.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Budoka Gardener.Flipped = (absent)
+Bot1.Battlefield.Budoka Gardener.Tapped = true

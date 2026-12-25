@@ -1,0 +1,77 @@
+# Dokai, Weaver of Life (flipped Budoka Gardener): "{4}{G}{G}, {T}: Create an X/X green Elemental creature token, where X is the number of lands you control."
+# The build is the same as budoka-gardener-flips-when-the-put-makes-ten-lands, so Bot1 has ten Forests on T11 and plays an eleventh on T13.
+# Six Forests pay {4}{G}{G}, and the 11/11 Elemental is made sized to the eleven lands (a fixed size would fail this).
+
+[Bot1 Deck]
+Budoka Gardener
+Forest x26
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Budoka Gardener.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Budoka Gardener.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Dokai, Weaver of Life.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dokai, Weaver of Life.Flipped = true
+Bot1.Battlefield.Elemental Token.Power = 11
+Bot1.Battlefield.Elemental Token.Toughness = 11
+Bot1.Battlefield.Elemental Token.Colors = Green
+Bot1.Battlefield.Elemental Token.Types = Creature
+Bot1.Battlefield.Elemental Token.Subtypes = Elemental
