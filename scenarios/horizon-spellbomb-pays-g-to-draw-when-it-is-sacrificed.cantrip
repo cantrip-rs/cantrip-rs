@@ -1,0 +1,48 @@
+# Horizon Spellbomb, same setup as its search scenario: on turn 3 Bot1 sacrifices it for {2} (Mox Pearl and Mox Jet) and searches for the
+# Mountain. When it is put into the graveyard, Bot1 pays {G} from the untapped Forest and draws a card: the top of the library, an Island.
+# The trigger resolves before the search, so the payment is asked first.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Horizon Spellbomb
+Forest
+Island
+Ornithopter
+Volcanic Island
+Plains
+Island
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Horizon Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Horizon Spellbomb.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.PayCost
+Bot1.Search(Mountain)
+
+[Expect]
+Bot1.Hand = Island; Ornithopter; Volcanic Island; Plains; Island; Mountain
+Bot1.Graveyard = Horizon Spellbomb
+Bot1.Revealed = Mountain
