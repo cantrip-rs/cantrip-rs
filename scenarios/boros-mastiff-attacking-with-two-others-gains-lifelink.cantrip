@@ -1,0 +1,53 @@
+# Boros Mastiff ({1}{W}, 2/2 Dog): battalion gives this creature lifelink until end of turn.
+# Turn 1 Plains and Thraben Inspector. Turn 3 Plains, cast Mastiff with two Plains. Turn 5 Mountain and Akrasan Squire.
+# Turn 7 Inspector, Mastiff and Squire attack Bot2: Mastiff has lifelink; damage 1 + 2 + 1 = 4, Bot2 20 -> 16, Bot1 gains 2: 20 -> 22.
+# Lifelink is gone on turn 9.
+
+[Bot1 Deck]
+Plains
+Boros Mastiff
+Thraben Inspector
+Akrasan Squire
+Plains
+Mountain
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boros Mastiff.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Attack(Thraben Inspector > Bot2; Boros Mastiff > Bot2; Akrasan Squire > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Boros Mastiff.Keywords = Lifelink
+[T7 Bot1.Main2]
+Bot1.Pass
+[T8 Bot2.End]
+[T9 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 22
+Bot1.Battlefield.Boros Mastiff.Keywords = (absent)
+Bot1.Battlefield.Count = 7

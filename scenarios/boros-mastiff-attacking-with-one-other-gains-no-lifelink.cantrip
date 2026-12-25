@@ -1,0 +1,48 @@
+# Boros Mastiff ({1}{W}, 2/2 Dog): battalion needs two other attackers. Turn 7 only Thraben Inspector and Mastiff attack:
+# no lifelink, so Bot1 stays at 20; damage 1 + 2 = 3, Bot2 20 -> 17.
+
+[Bot1 Deck]
+Plains
+Boros Mastiff
+Thraben Inspector
+Akrasan Squire
+Plains
+Mountain
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boros Mastiff.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Attack(Thraben Inspector > Bot2; Boros Mastiff > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Boros Mastiff.Keywords = (absent)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Boros Mastiff.Keywords = (absent)
+Bot1.Battlefield.Count = 7
