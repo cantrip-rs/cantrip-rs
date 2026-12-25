@@ -1,0 +1,73 @@
+# Both players have a Karplusan Minotaur. The coin Bot2 flips and wins for theirs triggers Bot2's alone (CR 705.2), and the one
+# they lose on T6 likewise.
+
+[Bot1 Deck]
+Karplusan Minotaur
+Gleemox x4
+Island x2
+Island x20
+
+[Bot2 Deck]
+Karplusan Minotaur
+Gleemox x4
+Island x2
+Island x20
+
+[Dice]
+1; 1; 1; 2
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Karplusan Minotaur.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Karplusan Minotaur.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Triggers(win a coin flip; lose a coin flip)
+Bot2.Target(Bot1)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18

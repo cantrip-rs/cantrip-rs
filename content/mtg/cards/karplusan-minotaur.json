@@ -1,0 +1,8 @@
+{
+  "name": "Karplusan Minotaur",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Minotaur Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Cumulative upkeep—Flip a coin. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nWhenever you win a coin flip, this creature deals 1 damage to any target.\nWhenever you lose a coin flip, this creature deals 1 damage to any target of an opponent's choice."
+}

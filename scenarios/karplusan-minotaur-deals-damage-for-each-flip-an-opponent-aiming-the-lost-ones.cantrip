@@ -1,0 +1,49 @@
+# Karplusan Minotaur's upkeep is a coin flip for each age counter. T3: a flip won, and Bot1 aims the 1 damage at Bot2. T5: one
+# won and one lost; Bot2 aims the lost one's damage at Bot1.
+
+[Bot1 Deck]
+Karplusan Minotaur
+Gleemox x4
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 1; 2
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Karplusan Minotaur.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Triggers(win a coin flip; lose a coin flip)
+Bot1.Target(Bot2)
+Bot2.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 18
+Bot1.Battlefield.Karplusan Minotaur.Counters.Age = 2
