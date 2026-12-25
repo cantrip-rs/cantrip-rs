@@ -1,0 +1,37 @@
+# "Target player" may be Bot1 itself (CR 115.1). Devotion to black is two, but Bot1 has one card, so it reveals that one and discards it
+# (CR 101.3).
+
+[Variant]
+Bot1: hand 4
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Disciple of Phenax
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Disciple of Phenax.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+Bot1.Choose(Shock)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Revealed = Shock
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Shock; Black Lotus
+Bot2.Hand.Count = 7
