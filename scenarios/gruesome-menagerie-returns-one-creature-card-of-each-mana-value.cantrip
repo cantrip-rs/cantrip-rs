@@ -1,0 +1,59 @@
+# Gruesome Menagerie: Bot1's graveyard holds creature cards of mana value 0 (Walking Ballista, whose X is 0 there, CR
+# 202.3e), 1 (Elite Vanguard and Savannah Lions), 2 (Grizzly Bears) and 3 (Gray Ogre, Centaur Courser). One of each
+# of 1, 2 and 3 is chosen, for mana value 1 neither the Bears nor the Ballista, and the three enter together,
+# untapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Buried Alive
+Gruesome Menagerie
+Walking Ballista
+Elite Vanguard
+Savannah Lions
+Grizzly Bears
+Gray Ogre
+Centaur Courser
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Walking Ballista; Elite Vanguard; Savannah Lions)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Gray Ogre; Centaur Courser)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gruesome Menagerie.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Walking Ballista)
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Elite Vanguard; Savannah Lions)
+Bot1.Choose(Savannah Lions)
+Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Centaur Courser)
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Centaur Courser; Grizzly Bears; Savannah Lions
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Graveyard = Gruesome Menagerie; Black Lotus; Black Lotus; Buried Alive; Gray Ogre; Black Lotus; Buried Alive; Elite Vanguard; Walking Ballista; Black Lotus
