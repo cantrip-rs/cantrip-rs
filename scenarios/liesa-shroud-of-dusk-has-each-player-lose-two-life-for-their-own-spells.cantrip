@@ -1,0 +1,44 @@
+# Liesa, Shroud of Dusk: "Whenever a player casts a spell, they lose 2 life" (CR 603.2). Turn 1 Bot1 casts Liesa, not
+# yet on the battlefield as it is cast, and then Memnite: the ability resolves before Memnite does and Bot1 loses 2
+# life. On turn 2 Bot2 casts Memnite: Bot2 loses 2 life and Bot1 none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Liesa, Shroud of Dusk
+Memnite
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Liesa, Shroud of Dusk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Liesa, Shroud of Dusk.Keywords = Flying; Lifelink
+? Bot1.Life = 20
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Stack = Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack = Memnite
+
+[Expect]
+Turn = 2
+Bot1.Life = 18
+Bot2.Life = 18

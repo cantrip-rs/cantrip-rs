@@ -1,0 +1,72 @@
+# Liesa, Shroud of Dusk: the 2 life that take the place of the commander tax are no choice (CR 903.8), and a player with
+# 1 life can't pay them (CR 119.4). Bot1, at 1 life, casts Liesa from the command zone once; Bot2 destroys Liesa with
+# Hero's Downfall, and on turn 3 Bot1, with all of {2}{W}{W}{B} floating, can't cast Liesa again.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Sol Ring
+Plains
+Swamp
+Plains x19
+
+[Bot2 Deck]
+Black Lotus
+Hero's Downfall
+Island x20
+
+[Life]
+Bot1: 1
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Command.Liesa, Shroud of Dusk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Hero's Downfall.Cast(Liesa, Shroud of Dusk)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Command = Liesa, Shroud of Dusk
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Command.Liesa, Shroud of Dusk.Cast(Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Life = 1
+Bot2.Life = 36
+Bot1.Command = Liesa, Shroud of Dusk

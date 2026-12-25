@@ -1,0 +1,12 @@
+{
+  "name": "Liesa, Shroud of Dusk",
+  "manaCost": "{2}{W}{W}{B}",
+  "type": "Legendary Creature — Angel",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Rather than pay {2} for each previous time you've cast this spell from the command zone this game, pay 2 life that many times.\nFlying, lifelink\nWhenever a player casts a spell, they lose 2 life.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}
