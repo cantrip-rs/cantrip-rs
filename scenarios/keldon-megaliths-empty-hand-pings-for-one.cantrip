@@ -1,0 +1,39 @@
+# Keldon Megaliths: "Hellbent — {1}{R}, {T}: This land deals 1 damage to any target. Activate only if you have no cards in hand." It
+# enters tapped on T1; on T3 Bot1's hand is empty (Mox Sapphire cast, Mountain played), so the ability pings Bot2 from 20 to 19.
+
+[Bot1 Deck]
+Keldon Megaliths
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mountain
+Mox Sapphire
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Keldon Megaliths.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Keldon Megaliths.Activate(Bot2; Ability: {1}{R})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 0
+Bot2.Life = 19

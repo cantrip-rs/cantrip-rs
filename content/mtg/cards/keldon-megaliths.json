@@ -1,0 +1,5 @@
+{
+  "name": "Keldon Megaliths",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {R}.\nHellbent — {1}{R}, {T}: This land deals 1 damage to any target. Activate only if you have no cards in hand."
+}
