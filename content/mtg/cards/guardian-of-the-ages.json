@@ -1,0 +1,11 @@
+{
+  "name": "Guardian of the Ages",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Golem",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Defender (This creature can't attack.)\nWhen a creature attacks you or a planeswalker you control, if this creature has defender, it loses defender and gains trample.",
+  "keywords": [
+    "Defender"
+  ]
+}
