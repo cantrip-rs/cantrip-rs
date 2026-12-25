@@ -1,14 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{combat, hand, statics};
+use cantrip_mechanics::{hand, statics};
 use cantrip_oracle as oracle;
-
-/// "Each creature that's attacking one of your opponents" (CR 506.4, 508.5): a creature, whoever controls it, attacking a
-/// player who is an opponent of this permanent's controller. One attacking a planeswalker or a battle is attacking no player, so
-/// it is not one; neither is one attacking you. Re-asked on every pass, so a creature put onto the battlefield attacking has
-/// trample and one removed from combat loses it.
-fn creature_attacking_an_opponent_of_yours(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    so_far.is(CardType::Creature) && combat::attacking_one_of_your_opponents(view.state(), view.controller(source), affected)
-}
 
 /// "You may put a creature or Vehicle card from your hand onto the battlefield. If you put an artifact onto the battlefield
 /// this way, put two +1/+1 counters on it." The card is chosen as the ability resolves (CR 608.2d); "Vehicle" is the word of
@@ -34,7 +26,7 @@ fn put_a_creature_or_vehicle_card(g: &mut dyn Game, item: &StackItem) -> Result<
 pub static CARD: CardDef = CardDef {
     statics: &[static_ability(
         Layer::Ability,
-        creature_attacking_an_opponent_of_yours,
+        statics::creatures_attacking_your_opponents,
         statics::have_trample,
         "Each creature that's attacking one of your opponents has trample.",
     )],
