@@ -1,0 +1,43 @@
+# Lava Zombie {1}{B}{R}: "return a black or red creature you control to its owner's hand". The blue Cloud Sprite and Bot2's black Blood
+# Pet are refused; the red Mountain Goat returns (CR 105.2, 608.2d).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Cloud Sprite
+Mountain Goat
+Lava Zombie
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Blood Pet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain Goat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Blood Pet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Zombie.Cast
+! Bot1.Choose()
+! Bot1.Choose(Cloud Sprite)
+! Bot1.Choose(Bot2.Battlefield.Blood Pet)
+Bot1.Choose(Mountain Goat)
+? Bot1.Hand.Mountain Goat.Power = 1
+
+[Expect]
+Bot1.Battlefield = Cloud Sprite; Lava Zombie; Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Blood Pet; Mox Jet
