@@ -1,0 +1,56 @@
+# Vedalken Plotter: "When this creature enters, exchange control of target land you control and target land an opponent controls." No "may":
+# the two targets are chosen as the trigger goes on the stack and the lands change hands as it resolves (CR 603.3d, 701.12b). It
+# doesn't matter to the exchange that the Plotter is gone by then: Bot2 kills it in response.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Vedalken Plotter
+Island
+Swamp
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Forest
+Mountain
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vedalken Plotter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot1.Battlefield.Swamp)
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Forest)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vedalken Plotter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Vedalken Plotter
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Island; Forest
+Bot2.Battlefield = Mox Ruby; Mountain; Swamp
