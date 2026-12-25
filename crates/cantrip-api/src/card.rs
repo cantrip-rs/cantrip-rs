@@ -4588,9 +4588,15 @@ pub struct CardDef {
     /// Its own entering replacements, applied as it enters from anywhere (CR 614.12), ordered by its controller with the other
     /// replacements of its entry as ones any of which may be chosen (CR 616.1e). So none of them may make it a copy (that is
     /// `enters_as_copy`, CR 616.1c), change under whose control it enters (CR 616.1b) or the face it enters with (CR 616.1d):
-    /// each of those is chosen before the others, and a card that prints one needs a hook of that tier, as `enters_as_copy`
-    /// is for copies. A verifying run stops on any of the three.
+    /// each of those is chosen before the others: the first two have hooks of their tiers, `enters_as_copy` and `enters_under`,
+    /// and a card that prints the third needs one. A verifying run stops on any of the three.
     pub enters: Option<Enters>,
+    /// Its replacement that has it enter under another player's control (CR 614.12, 616.1b): "this enchantment enters under the
+    /// control of an opponent of your choice" (Captive Audience, `cantrip_mechanics::choose::enters_under_an_opponent`). It sets
+    /// `Entering::controller` alone, asking the player it would enter under so far (CR 614.12a). Applied before every other
+    /// replacement of how it enters, a copy replacement included; that of what it becomes a copy of is applied next (CR 616.1f).
+    /// Everything after it is that new controller's: the order of the others, their choices, its triggers.
+    pub enters_under: Option<Enters>,
     /// Its replacement that has it enter as a copy (CR 707.9): "you may have this creature enter as a copy of ..." (Clone,
     /// Glasspool Mimic; built with `cantrip_mechanics::copy::enter_as_copy*`). Applied before every other replacement of how
     /// it enters, a back face up included, which is then judged on the copy (CR 616.1c, 616.1d, 702.145b). The one of what it
@@ -5174,6 +5180,7 @@ impl CardDef {
         additional_cost: None,
         additional_choice: &[],
         enters: None,
+        enters_under: None,
         enters_as_copy: None,
         as_transforms: None,
         as_turned_face_up: None,
@@ -5390,7 +5397,7 @@ impl CardDef {
             (self.statics.iter().any(|s| s.own || s.loses_all || s.sets_land_subtypes), "a characteristic-defining, ability-removing or land-type-setting static ability"),
             (self.replacements.iter().any(|r| r.kind != ReplacementKind::Damage), "replacement effects other than of damage"),
             (!self.preventions.is_empty(), "prevention effects"),
-            (self.enters.is_some() || self.enters_as_copy.is_some(), "an enters rule"),
+            (self.enters.is_some() || self.enters_as_copy.is_some() || self.enters_under.is_some(), "an enters rule"),
             (self.keywords != Keywords::NONE, "keywords"),
             (self.abilities.iter().any(|a| matches!(a, AbilityDef::Triggered(t) if t.functions != crate::ability::ON_THE_BATTLEFIELD)), "a triggered ability that functions outside the battlefield"),
             (self.abilities.iter().any(|a| matches!(a, AbilityDef::Static(_))), "a static ability in its abilities"),

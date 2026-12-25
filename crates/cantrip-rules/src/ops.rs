@@ -1780,6 +1780,20 @@ fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // already copied: what has had its one opportunity (CR 614.5) is gone with the text it was part of. It ends with the one that
     // makes no copy - declined, with nothing to copy, or not a copy effect at all (Primal Clay's).
     let face = cx.cards().face(cx.s().obj(entering.object).card, entering.transformed);
+    // CR 616.1b: before them, the one that has it enter under another player's control: that of the text it would have now, and
+    // then that of each thing it becomes a copy of (CR 616.1f).
+    let enters_under = |cx: &mut Cx, entering: &mut Entering| -> R<()> {
+        match cx.cards().get(entering_card(cx, entering)).enters_under {
+            Some(under) if !lost(cx, entering) => apply_entering_under(cx, entering, under),
+            _ => Ok(()),
+        }
+    };
+    let under = entering.controller;
+    enters_under(cx, entering)?;
+    // Judged again under that player (CR 614.17d).
+    if entering.controller != under && entry_forbidden(cx, entering) {
+        return Ok(());
+    }
     while let Some(enters_as_copy) = cx.cards().get(entering_card(cx, entering)).enters_as_copy
         && !lost(cx, entering)
     {
@@ -1790,6 +1804,7 @@ fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
         if let Some(before) = before {
             entering_keeps_colors(cx, entering, before, face);
         }
+        enters_under(cx, entering)?;
         // Judged again on what it has become a copy of (CR 614.17d: a Clone entering as a copy of Dryad Arbor under Worms of
         // the Earth), which may have a copy replacement of its own still to come.
         if entry_forbidden(cx, entering) {
@@ -1820,6 +1835,17 @@ fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // Read ahead's choice is judged on what it now enters as: its face, or the copy it enters as. Riot's is not made here:
     // its replacement is ordered with the others that modify how it enters (`entry_replacements`, `apply_riot`).
     choose_read_ahead(cx, entering, may_lose)
+}
+
+/// Applies a replacement of whose control it enters under to the entry (CR 616.1b, `CardDef::enters_under`): under whom, and
+/// nothing else, is its to change.
+fn apply_entering_under(cx: &mut Cx, entering: &mut Entering, enters_under: Enters) -> R<()> {
+    let before = *entering;
+    enters_under(cx, entering)?;
+    if layers::verifying() && (Entering { controller: before.controller, ..*entering }) != before {
+        panic!("{}'s `CardDef::enters_under` changed more than whose control it enters under", cx.cards().get(entering_card(cx, &before)).name);
+    }
+    Ok(())
 }
 
 /// Applies a copy replacement to the entry (CR 616.1c, `CardDef::enters_as_copy`), noting the counters it gives it
@@ -2222,13 +2248,13 @@ fn entering_keeps_colors(cx: &Cx, entering: &mut Entering, before: Copiable, fac
 /// under another player's control (CR 616.1b), as a copy (616.1c) or with its back face up (616.1d) is a replacement of an
 /// earlier tier out of its place: its controller could choose another effect before it, which the rules don't allow. The
 /// engine, not the card, decides which tier a replacement is in, so a verifying run stops on one (`apply_own_entering`): a
-/// copy replacement is `CardDef::enters_as_copy`, and the others need a hook of their own tier, as it is. What `enters`
-/// did out of its tier, from the entry before it to the entry after, if anything.
+/// copy replacement is `CardDef::enters_as_copy`, one of control `CardDef::enters_under`, and the third needs a hook of its own
+/// tier. What `enters` did out of its tier, from the entry before it to the entry after, if anything.
 pub(crate) fn enters_tier_fault(before: &Entering, after: &Entering) -> Option<&'static str> {
     if after.copy != before.copy {
         Some("made it enter as a copy, or as another: a copy replacement is `CardDef::enters_as_copy`, applied before the others (CR 616.1c)")
     } else if after.controller != before.controller {
-        Some("changed under whose control it enters: such a replacement is chosen before the others (CR 616.1b), and needs a hook of that tier")
+        Some("changed under whose control it enters: such a replacement is `CardDef::enters_under`, applied before the others (CR 616.1b)")
     } else if after.transformed != before.transformed {
         Some("changed the face it enters with: such a replacement is chosen before the others (CR 616.1d), and needs a hook of that tier")
     } else {
