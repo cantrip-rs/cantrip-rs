@@ -1,0 +1,8 @@
+{
+  "name": "Disciple of the Ring",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "{1}, Exile an instant or sorcery card from your graveyard: Choose one —\n• Counter target noncreature spell unless its controller pays {2}.\n• This creature gets +1/+1 until end of turn.\n• Tap target creature.\n• Untap target creature."
+}

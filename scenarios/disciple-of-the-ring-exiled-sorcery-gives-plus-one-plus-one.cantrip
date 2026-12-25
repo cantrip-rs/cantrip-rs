@@ -1,0 +1,66 @@
+# Disciple of the Ring: "Exile an instant or sorcery card from your graveyard" accepts a sorcery card. Bot1 casts Duress (a sorcery)
+# on turn 1, then on turn 5 pays {1} and exiles that Duress to choose the +1/+1 mode, so the 3/4 becomes 4/5 until end of turn.
+
+[Bot1 Deck]
+Swamp
+Duress
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Disciple of the Ring
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Disciple of the Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Disciple of the Ring.Activate
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Disciple of the Ring.Power = 4
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Disciple of the Ring.Power = 4
+Bot1.Battlefield.Disciple of the Ring.Toughness = 5
+Exile = Duress
