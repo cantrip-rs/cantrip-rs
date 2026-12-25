@@ -1,0 +1,30 @@
+# Wizened Snitches {3}{U}: Creature — Faerie Rogue. Flying. Players play with the top card of their libraries revealed.
+# Shows: the reveal is the Snitches' doing, not the library's. With Snitches never cast, the opponent does not see Bot1's
+# top card (CR 401.5).
+
+[Bot1 Deck]
+Wizened Snitches
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+? Bot1.Sees.Bot2.LibraryTop = (hidden)
+Bot1.Hand = Wizened Snitches; Mox Jet; Mox Ruby; Island; Island

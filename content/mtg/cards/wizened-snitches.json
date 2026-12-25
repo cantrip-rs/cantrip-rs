@@ -1,0 +1,11 @@
+{
+  "name": "Wizened Snitches",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Faerie Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nPlayers play with the top card of their libraries revealed.",
+  "keywords": [
+    "Flying"
+  ]
+}

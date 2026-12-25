@@ -1,0 +1,40 @@
+# Wizened Snitches {3}{U}: Creature — Faerie Rogue. Flying. Players play with the top card of their libraries revealed.
+# Shows: once Snitches is on the battlefield, each player's top card is seen by the other player (CR 401.5). Bot1's top is
+# Plains and Bot2's is Island, so each seat sees the other's top by name. Before the cast the opponent's top is hidden.
+
+[Bot1 Deck]
+Wizened Snitches
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wizened Snitches.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+? Bot2.Sees.Bot1.LibraryTop = Plains
+? Bot1.Sees.Bot2.LibraryTop = Island
+Bot1.Battlefield = Wizened Snitches; Mox Sapphire; Mox Pearl; Mox Jet; Mox Ruby
