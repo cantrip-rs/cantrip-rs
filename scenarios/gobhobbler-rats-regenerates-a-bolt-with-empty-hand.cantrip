@@ -1,0 +1,53 @@
+# Gobhobbler Rats: "Hellbent — ... has "{B}: Regenerate this creature."" Turn 1 Bot1 casts the Rats with its last card, so the hand is
+# empty, and keeps the Swamp untapped. Turn 2 Bot2 bolts the 3/2 Rats; Bot1 pays {B} from the Swamp, the shield is in place, and the
+# Rats survive tapped. The Bolt goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Gobhobbler Rats
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gobhobbler Rats.Cast
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gobhobbler Rats)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Gobhobbler Rats.Activate(Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Gobhobbler Rats.Power = 3
+Bot1.Battlefield.Gobhobbler Rats.Tapped = true
+Bot2.Graveyard = Lightning Bolt
