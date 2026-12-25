@@ -1,0 +1,6 @@
+{
+  "name": "Elemental Uprising",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Target land you control becomes a 4/4 Elemental creature with haste until end of turn. It's still a land. It must be blocked this turn if able."
+}

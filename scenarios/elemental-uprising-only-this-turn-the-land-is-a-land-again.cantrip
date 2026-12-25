@@ -1,0 +1,33 @@
+# Elemental Uprising's effect ends with the turn: Bot1's Forest attacks as a 4/4 on turn 3 and Bot2 (no blocker) takes four (to 16). On turn 5 the Forest
+# is a land only again, so it is not a creature (checked by its types) and Bot1 cannot attack with it.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Elemental Uprising
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Elemental Uprising.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Forest > Bot2)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Forest.Types = Land
+
+[Expect]
+Bot2.Life = 16
