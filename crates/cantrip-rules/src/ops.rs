@@ -1431,40 +1431,47 @@ pub fn put_onto_battlefield_face_down(cx: &mut Cx, id: ObjectId, controller: Pla
 /// `put_onto_battlefield_face_down` for several objects at once (CR 110.2a): they enter together, each face down, so each
 /// sees the others enter (CR 603.6a). For each object, the permanent it became, or None if it did not enter face down.
 pub fn put_all_onto_battlefield_face_down(cx: &mut Cx, ids: &[ObjectId], controller: PlayerId, how: FaceDown, tapped: bool) -> R<Vec<Option<ObjectId>>> {
-    put_all_onto_battlefield_face_down_as(cx, ids, controller, cx.cards().face_down_values(how), tapped)
+    let objects: Vec<(ObjectId, PlayerId)> = ids.iter().map(|&id| (id, controller)).collect();
+    put_all_onto_battlefield_face_down_under(cx, &objects, how, tapped)
+}
+
+/// `put_all_onto_battlefield_face_down`, each object under the player given with it (CR 101.4: what several players put onto the
+/// battlefield in one instruction enters at the same time).
+pub fn put_all_onto_battlefield_face_down_under(cx: &mut Cx, objects: &[(ObjectId, PlayerId)], how: FaceDown, tapped: bool) -> R<Vec<Option<ObjectId>>> {
+    put_all_onto_battlefield_face_down_as(cx, objects, cx.cards().face_down_values(how), tapped)
 }
 
 /// `put_onto_battlefield_face_down`, the permanent being face down what the effect says it is (CR 708.2a): `values`, a definition
 /// that is `CardDef::face_down`.
 pub fn put_onto_battlefield_face_down_as(cx: &mut Cx, id: ObjectId, controller: PlayerId, values: CardId) -> R<Option<ObjectId>> {
     debug_assert!(cx.card(values).face_down, "the characteristics of a face-down permanent");
-    Ok(put_all_onto_battlefield_face_down_as(cx, &[id], controller, values, false)?.first().copied().flatten())
+    Ok(put_all_onto_battlefield_face_down_as(cx, &[(id, controller)], values, false)?.first().copied().flatten())
 }
 
-fn put_all_onto_battlefield_face_down_as(cx: &mut Cx, ids: &[ObjectId], controller: PlayerId, values: CardId, tapped: bool) -> R<Vec<Option<ObjectId>>> {
+fn put_all_onto_battlefield_face_down_as(cx: &mut Cx, under: &[(ObjectId, PlayerId)], values: CardId, tapped: bool) -> R<Vec<Option<ObjectId>>> {
     let values = Copiable::of(values);
     // CR 708.2b: a face-down permanent can't be turned face down; an object that changed zones is no longer the one
     // chosen (CR 400.7).
-    let moving: Vec<(ObjectId, Option<Copiable>)> = ids
+    let moving: Vec<(ObjectId, PlayerId, Option<Copiable>)> = under
         .iter()
         .copied()
-        .filter(|&id| live(cx.s(), id) && !cx.s().obj(id).zone.is(ZoneKind::Battlefield))
-        .map(|id| (id, cx.s().obj(id).copy))
+        .filter(|&(id, _)| live(cx.s(), id) && !cx.s().obj(id).zone.is(ZoneKind::Battlefield))
+        .map(|(id, controller)| (id, controller, cx.s().obj(id).copy))
         .collect();
-    for &(id, _) in &moving {
+    for &(id, ..) in &moving {
         cx.st().update_obj(id, |o| o.copy = Some(values));
     }
-    let objects: Vec<(ObjectId, PlayerId, bool)> = moving.iter().map(|&(id, _)| (id, controller, tapped)).collect();
+    let objects: Vec<(ObjectId, PlayerId, bool)> = moving.iter().map(|&(id, controller, _)| (id, controller, tapped)).collect();
     // Judged face down: a card a static ability keeps from entering as the face-down card it now is does not move
     // (CR 701.40f, 701.58f), so each is found by what it became, not by its place among those that moved.
     put_onto_battlefield(cx, &objects, ZoneReason::Other)?;
-    let mut entered: Vec<Option<ObjectId>> = vec![None; ids.len()];
-    for &(id, was) in &moving {
+    let mut entered: Vec<Option<ObjectId>> = vec![None; under.len()];
+    for &(id, _, was) in &moving {
         let new = cx.s().obj(id).became.filter(|&new| cx.s().obj(new).zone.is(ZoneKind::Battlefield) && cx.s().obj(new).face_down);
         if new.is_none() && live(cx.s(), id) {
             cx.st().update_obj(id, |o| o.copy = was);
         }
-        if let Some(at) = ids.iter().position(|&i| i == id) {
+        if let Some(at) = under.iter().position(|&(i, _)| i == id) {
             entered[at] = new;
         }
     }
