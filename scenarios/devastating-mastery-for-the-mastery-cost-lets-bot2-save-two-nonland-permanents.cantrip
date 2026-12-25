@@ -1,0 +1,49 @@
+# Devastating Mastery for {2}{W}{W}: Bot2 returns up to two nonland permanents it controls to hand - three are refused,
+# and so is its Island - and everything else that is no land is destroyed. Four mana with one white can't pay the
+# mastery cost.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Devastating Mastery
+Island x8
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Sapphire
+Island x17
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Devastating Mastery.Cast(Ability: {2}{W}{W}; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Devastating Mastery.Cast(Ability: {2}{W}{W})
+Bot1.Pass
+? Bot1.Mana = {W}{W}{U}
+Bot2.Pass
+! Bot2.Choose(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Mox Sapphire)
+! Bot2.Choose(Bot2.Battlefield.Island)
+Bot2.Choose(Bot2.Battlefield.Memnite; Bot2.Battlefield.Mox Sapphire)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield = Island
+Bot2.Graveyard = Ornithopter
+Bot2.Hand = Island; Island; Island; Island; Memnite; Mox Sapphire
