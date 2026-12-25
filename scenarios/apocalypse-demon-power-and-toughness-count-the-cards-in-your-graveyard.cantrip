@@ -1,0 +1,44 @@
+# Apocalypse Demon {4}{B}{B} (CR 604.3, 613.4a): its power and toughness are each the number of cards in its controller's graveyard.
+# Black Lotus is sacrificed for BBB, so one card is in the graveyard when the Demon resolves: it is a 1/1 flyer (Keywords = Flying).
+# Its mana: Lotus BBB, Mox Pearl W, Mox Sapphire U, Mox Jet B = six, exactly the cost.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Apocalypse Demon
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Apocalypse Demon.Cast(Spend: B, B, B, B, W, U)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Apocalypse Demon.Power = 1
+Bot1.Battlefield.Apocalypse Demon.Toughness = 1
+Bot1.Battlefield.Apocalypse Demon.Keywords = Flying
+Bot1.Graveyard = Black Lotus
