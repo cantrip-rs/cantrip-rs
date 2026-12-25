@@ -1,0 +1,26 @@
+# Llanowar Scout costs {1}{G}: one black mana from Mox Jet is short, so the cast is refused (CR 601.2h). After a Forest is played
+# and tapped, the same cast is legal.
+
+[Bot1 Deck]
+Mox Jet
+Forest
+Llanowar Scout
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Llanowar Scout.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Scout.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Forest; Llanowar Scout; Mox Jet
+Bot1.Battlefield.Llanowar Scout.Tapped = false
