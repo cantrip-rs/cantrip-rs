@@ -1,0 +1,8 @@
+{
+  "name": "Dream Stalker",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Illusion",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "When this creature enters, return a permanent you control to its owner's hand."
+}

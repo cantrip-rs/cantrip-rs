@@ -1,0 +1,32 @@
+# Dream Stalker {1}{U}: "return a permanent you control to its owner's hand". Choosing none and Bot2's Phyrexian Walker are refused; the
+# noncreature Mox Jet returns (CR 608.2d).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Ornithopter
+Dream Stalker
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dream Stalker.Cast
+! Bot1.Choose()
+! Bot1.Choose(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Choose(Mox Jet)
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Battlefield = Dream Stalker; Mox Sapphire; Ornithopter
+Bot2.Battlefield = Phyrexian Walker
