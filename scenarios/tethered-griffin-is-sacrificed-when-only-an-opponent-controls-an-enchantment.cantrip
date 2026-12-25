@@ -1,0 +1,30 @@
+# Bot2's Ghostly Prison is an enchantment, but Tethered Griffin's controller controls none: the Griffin is sacrificed as it
+# enters (CR 603.8, 109.5).
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Tethered Griffin
+Island x20
+[Bot2 Deck]
+Black Lotus
+Plains
+Ghostly Prison
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ghostly Prison.Cast
+? Bot2.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tethered Griffin.Cast
+? Bot1.Mana =
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Graveyard = Tethered Griffin
+Bot2.Battlefield.Ghostly Prison.Types = Enchantment

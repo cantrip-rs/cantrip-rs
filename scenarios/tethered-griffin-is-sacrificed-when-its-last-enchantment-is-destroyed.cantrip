@@ -1,0 +1,35 @@
+# Bot2's Disenchant destroys the only enchantment Bot1 controls: the Griffin is sacrificed in its state trigger (CR 603.8).
+[Bot1 Deck]
+Plains
+Black Lotus
+Ghostly Prison
+Tethered Griffin
+Plains
+Island x20
+[Bot2 Deck]
+Plains
+Plains
+Disenchant
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ghostly Prison.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tethered Griffin.Cast
+? Bot1.Mana =
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Ghostly Prison)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Graveyard = Tethered Griffin; Ghostly Prison; Black Lotus

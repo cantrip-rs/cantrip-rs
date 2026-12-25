@@ -1,0 +1,35 @@
+# Tethered Griffin cast while its controller controls Ghostly Prison (an enchantment): the state trigger's condition is false,
+# so the Griffin stays (CR 603.8). On turn 5 it flies past Bot2's Memnite
+# for 2 (CR 702.9b); Bot1 pays nothing, since the Prison is its own.
+[Bot1 Deck]
+Plains
+Black Lotus
+Ghostly Prison
+Tethered Griffin
+Plains
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ghostly Prison.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tethered Griffin.Cast
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Attack(Tethered Griffin > Bot2)
+! Bot2.Block(Memnite > Tethered Griffin)
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Tethered Griffin.Power = 2
+Bot1.Battlefield.Ghostly Prison.Types = Enchantment
+Bot1.Battlefield.Tethered Griffin.Keywords = Flying

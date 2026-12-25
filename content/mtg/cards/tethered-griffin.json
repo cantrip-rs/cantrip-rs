@@ -1,0 +1,11 @@
+{
+  "name": "Tethered Griffin",
+  "manaCost": "{W}",
+  "type": "Creature — Griffin",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen you control no enchantments, sacrifice this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
