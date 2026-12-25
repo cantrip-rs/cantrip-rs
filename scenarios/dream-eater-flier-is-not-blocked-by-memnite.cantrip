@@ -1,0 +1,38 @@
+# Dream Eater, a 4/3 with flying (CR 702.9b): Bot1 declines to return Bot2's Memnite on turn 3. On turn 5 Dream Eater attacks, Memnite can't
+# block it, and Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Dream Eater
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dream Eater.Cast
+Bot1.Arrange( | Island; Island; Island; Island)
+Bot1.Decline
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Dream Eater > Bot2)
+! Bot2.Block(Memnite > Dream Eater)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield = Memnite
