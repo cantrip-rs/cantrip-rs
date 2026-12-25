@@ -1,0 +1,54 @@
+# Bot2 kills its own card, face down under Bot1's control: Bot2 loses 2 life and Bot1 gains 2. Bot1's own Memnite dies to Bot1's
+# Lightning Bolt and nobody loses or gains.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Mox Ruby
+Thieving Amalgam
+Memnite
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Swamp x5
+Shock
+Swamp x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thieving Amalgam.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 22
+Bot2.Life = 18
+Bot2.Graveyard = Shock; Lightning Bolt
