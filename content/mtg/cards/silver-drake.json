@@ -1,0 +1,11 @@
+{
+  "name": "Silver Drake",
+  "manaCost": "{1}{W}{U}",
+  "type": "Creature — Drake",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, return a white or blue creature you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

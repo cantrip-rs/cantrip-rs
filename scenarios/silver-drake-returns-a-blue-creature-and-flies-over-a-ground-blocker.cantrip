@@ -1,0 +1,53 @@
+# Silver Drake {1}{W}{U}: "return a white or blue creature you control to its owner's hand". The red Mountain Goat and Bot2's white
+# Savannah Lions are refused; the blue Cloud Sprite returns (CR 105.2, 608.2d). On turn 5 the Drake flies: Phyrexian Walker can block
+# the Memnite, not the Drake (CR 702.9b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Cloud Sprite
+Mountain Goat
+Memnite
+Silver Drake
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain Goat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Silver Drake.Cast
+! Bot1.Choose(Mountain Goat)
+! Bot1.Choose(Bot2.Battlefield.Savannah Lions)
+Bot1.Choose(Cloud Sprite)
+? Bot1.Hand.Cloud Sprite.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Silver Drake > Bot2; Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Silver Drake)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield.Mountain Goat.Power = 1
+Bot2.Battlefield.Savannah Lions.Power = 2
