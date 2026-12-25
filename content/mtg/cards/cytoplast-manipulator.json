@@ -1,0 +1,8 @@
+{
+  "name": "Cytoplast Manipulator",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Human Wizard Mutant",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Graft 2 (This creature enters with two +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)\n{U}, {T}: Gain control of target creature with a +1/+1 counter on it for as long as this creature remains on the battlefield."
+}

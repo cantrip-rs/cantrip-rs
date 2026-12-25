@@ -1,0 +1,71 @@
+# Cytoplast Manipulator (graft 2) enters 2/2 and gives a counter to Bot2's Memnite as it enters. "{U}, {T}: Gain
+# control of target creature with a +1/+1 counter on it for as long as this creature remains on the battlefield" is
+# not paid with {B}, and Bot2's Ornithopter, with no counter, is refused. Bot1 still controls Memnite on turn 5, the
+# Manipulator untapped (its ruling); when Bot2's Shock destroys the Manipulator on turn 6, Memnite is Bot2's again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Cytoplast Manipulator
+Mox Sapphire
+Island x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain
+Shock
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cytoplast Manipulator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cytoplast Manipulator.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Cytoplast Manipulator.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cytoplast Manipulator.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+! Bot1.Battlefield.Cytoplast Manipulator.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Cytoplast Manipulator.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Battlefield.Cytoplast Manipulator.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Cytoplast Manipulator.Tapped = false
+? Bot1.Battlefield.Memnite.Power = 2
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Cytoplast Manipulator)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Cytoplast Manipulator; Black Lotus
