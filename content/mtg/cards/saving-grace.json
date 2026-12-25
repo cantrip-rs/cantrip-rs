@@ -1,0 +1,9 @@
+{
+  "name": "Saving Grace",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature you control\nWhen this Aura enters, all damage that would be dealt this turn to you and permanents you control is dealt to enchanted creature instead.\nEnchanted creature gets +0/+3.",
+  "keywords": [
+    "Flash"
+  ]
+}
