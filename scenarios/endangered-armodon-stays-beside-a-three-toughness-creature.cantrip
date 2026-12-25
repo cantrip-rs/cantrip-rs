@@ -1,0 +1,57 @@
+# Endangered Armodon with a Hill Giant (3/3) entering beside it: toughness 3 is above "toughness 2 or less", so the state trigger
+# never fires and the Armodon stays. Turn 1 the Moxen and Forest pay for the Armodon exactly. Turn 3 Bot1 casts Hill Giant with
+# four mana (Mox Ruby for the red), and the Armodon survives it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Endangered Armodon
+Hill Giant
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Endangered Armodon.Cast(Spend: G, G, W, B)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hill Giant.Cast(Spend: R, G, W, B)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Endangered Armodon.Toughness = 5
+Bot1.Battlefield.Hill Giant.Toughness = 3
+Bot1.Graveyard =

@@ -1,0 +1,53 @@
+# Endangered Armodon {2}{G}{G} 4/5: "When you control a creature with toughness 2 or less, sacrifice this creature." Turn 1 the
+# Moxen and Forest pay for it exactly (two green, one white, one black), so the Armodon enters with no small creature on board and
+# survives its own entry. On turn 3 Bot1 casts Grizzly Bears (2/2, toughness exactly 2): the state trigger fires and the Armodon is
+# sacrificed. Toughness 2 is the boundary that counts.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Endangered Armodon
+Grizzly Bears
+Forest
+Plains x20
+
+[Bot2 Deck]
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Endangered Armodon.Cast(Spend: G, G, W, B)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Endangered Armodon.Toughness = 5
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast(Spend: G, W)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Endangered Armodon
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

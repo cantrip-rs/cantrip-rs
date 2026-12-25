@@ -1,0 +1,42 @@
+# Endangered Armodon says "a creature", not "another creature". Bot2's Grasp of Darkness (-4/-4) leaves the Armodon a 0/1, itself a
+# creature with toughness 2 or less, so its state trigger sacrifices it (CR 603.8).
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Endangered Armodon
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Grasp of Darkness
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Endangered Armodon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grasp of Darkness.Cast(Bot1.Battlefield.Endangered Armodon)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Endangered Armodon.Toughness = 1
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Endangered Armodon
+Stack.Count = 0
