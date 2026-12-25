@@ -1,0 +1,8 @@
+{
+  "name": "Dire Fleet Warmonger",
+  "manaCost": "{1}{B}{R}",
+  "type": "Creature — Orc Pirate",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of combat on your turn, you may sacrifice another creature. If you do, this creature gets +2/+2 and gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)"
+}
