@@ -1,0 +1,8 @@
+{
+  "name": "Yarok's Wavecrasher",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, return another creature you control to its owner's hand."
+}
