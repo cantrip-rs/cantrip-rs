@@ -1,0 +1,43 @@
+# Norwood Priestess: "{T}: You may put a green creature card from your hand onto the battlefield. Activate only during your turn,
+# before attackers are declared." Cast on turn 3 with two Forests and two Moxen ({2}{G}{G}); on turn 5, Bot1's main phase before
+# attackers, the Priestess taps and Drover Grizzly (green) enters untapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Forest
+Norwood Priestess
+Drover Grizzly
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Norwood Priestess.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Norwood Priestess.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Drover Grizzly)
+? Bot1.Battlefield.Drover Grizzly.Tapped = false
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Norwood Priestess.Tapped = true
+Bot1.Battlefield.Drover Grizzly.Tapped = false
+Bot1.Battlefield.Count = 6

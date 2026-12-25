@@ -479,8 +479,8 @@ pub fn during_opponents_turn_before_attackers(q: &dyn Query, asker: &Asker) -> b
 }
 
 /// "Activate only during your turn, before attackers are declared" (CR 506.8a, 506.8d, 602.5b): the active player is the
-/// controller and `before_attackers_are_declared`. Hua Tuo, Honored Physician, Shu Farmer, Temple Elder and Xiahou Dun, the
-/// One-Eyed print it.
+/// controller and `before_attackers_are_declared`. Hua Tuo, Honored Physician, Norwood Priestess, Shu Farmer, Temple Elder and
+/// Xiahou Dun, the One-Eyed print it.
 pub fn during_your_turn_before_attackers(q: &dyn Query, asker: &Asker) -> bool {
     crate::your_turn(q, asker) && before_attackers_are_declared(q, asker)
 }

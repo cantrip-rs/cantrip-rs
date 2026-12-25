@@ -1,0 +1,39 @@
+# Norwood Priestess: "Activate only during your turn, before attackers are declared." On turn 5 Bot1 attacks with Ornithopter.
+# The untapped Priestess, under Bot1's control since turn 3, can't be activated in that declare attackers step nor in the
+# second main phase after it, so Drover Grizzly stays in hand.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Forest
+Norwood Priestess
+Ornithopter
+Drover Grizzly
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Norwood Priestess.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter)
+! Bot1.Battlefield.Norwood Priestess.Activate
+[T5 Bot1.Main2]
+! Bot1.Battlefield.Norwood Priestess.Activate
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Norwood Priestess.Tapped = false
+Bot1.Battlefield.Drover Grizzly = (absent)
+Bot1.Hand = Drover Grizzly; Forest; Forest
