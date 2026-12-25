@@ -281,6 +281,19 @@ pub const fn of_printed_color(color: Color) -> Part {
     part(&(printed_color_rule as SelectFn), color as u32, "")
 }
 
+fn either_printed_color_rule<const A: u8, const B2: u8>(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let word = |color: u8| q.words(choice.source).color(Color::ALL[usize::from(color)]);
+    let (a, b) = (word(A), word(B2));
+    Verdict::each(choice, |card| q.chars(card).colors.has(a) || q.chars(card).colors.has(b))
+}
+
+/// "[Color A] or [color B]" as words the asking text prints (CR 105.2, 612.2): an object that is at least one of the colors those
+/// words now are, each a `Color` as `u8` read as `of_printed_color` reads one. "A green or white creature card" (Lifebane Zombie),
+/// "a blue or black creature you control" (Marsh Crocodile).
+pub const fn of_either_printed_color<const A: u8, const B2: u8>() -> Part {
+    part(&(either_printed_color_rule::<A, B2> as SelectFn), 0, "")
+}
+
 /// "Of [color]" (CR 105.2): an object that is `color`, as it is now. Call the Spirit Dragons puts a counter on a Dragon of each.
 pub const fn of_color(color: Color) -> Part {
     part(&(color_rule as SelectFn), color as u32, "")
