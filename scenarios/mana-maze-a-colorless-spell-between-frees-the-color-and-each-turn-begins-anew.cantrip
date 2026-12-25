@@ -1,0 +1,49 @@
+# On turn 4 Bot2's first Opt is free: no spell was cast this turn, whatever was cast on earlier ones. With it the spell most recently
+# cast, no player may cast another blue spell: not Bot1 in response, nor Bot2 once it has resolved. A colorless Ornithopter shares no
+# color with it (CR 105.2) and may be cast, and after it so may Bot2's second Opt.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mana Maze
+Opt
+Island x16
+
+[Bot2 Deck]
+Opt
+Opt
+Ornithopter
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Mana Maze.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+? Stack.Count = 1
+! Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Arrange(Island | )
+Bot2.Battlefield.Island#2.Activate
+! Bot2.Hand.Opt.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island | )
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Opt; Opt
+Bot2.Battlefield = Island; Island; Ornithopter
