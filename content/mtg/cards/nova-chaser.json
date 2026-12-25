@@ -1,0 +1,11 @@
+{
+  "name": "Nova Chaser",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Elemental Warrior",
+  "power": 10,
+  "toughness": 2,
+  "oracleText": "Trample\nChampion an Elemental (When this enters, sacrifice it unless you exile another Elemental you control. When this leaves the battlefield, that card returns to the battlefield.)",
+  "keywords": [
+    "Trample"
+  ]
+}
