@@ -1,0 +1,45 @@
+# Split the Spoils exiles up to five target permanent cards from Bot1's graveyard - Faithless Looting there, a sorcery,
+# can't be targeted - and Bot1 separates them. Bot2 chooses the pile of Memnite and Strip Mine, which go to the hand;
+# Black Lotus and Mox Jet go back to the graveyard. Red mana can't cast it.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Faithless Looting
+Memnite
+Strip Mine
+Split the Spoils
+Mox Jet
+Lightning Bolt
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Strip Mine)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Split the Spoils.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Split the Spoils.Cast
+! Bot1.Target(Bot1.Graveyard.Faithless Looting)
+Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Strip Mine; Bot1.Graveyard.Black Lotus#1)
+Bot1.Pass
+? Bot1.Mana = {R}{G}{G}
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Choose(Black Lotus)
+Bot2.Modes(Second pile)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Lightning Bolt; Memnite; Mox Jet; Strip Mine
+Bot1.Graveyard = Split the Spoils; Black Lotus; Black Lotus; Faithless Looting
+Exile.Count = 0

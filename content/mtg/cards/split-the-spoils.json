@@ -1,0 +1,6 @@
+{
+  "name": "Split the Spoils",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Exile up to five target permanent cards from your graveyard and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard. (Piles can be empty.)"
+}
