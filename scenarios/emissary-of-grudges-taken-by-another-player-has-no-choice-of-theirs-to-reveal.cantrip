@@ -1,0 +1,62 @@
+# Emissary of Grudges: only the player who chose may reveal it (its ruling; CR 607.2d). Bot2 takes the Emissary with Act
+# of Treason and aims Lightning Bolt at Bot1; Bot2 can't activate the ability, and neither can Bot1, who doesn't control
+# it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Emissary of Grudges
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Act of Treason
+Lightning Bolt
+Island x15
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Emissary of Grudges.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+? Bot1.Mana =
+? Bot1.Battlefield.Emissary of Grudges.SecretPlayer = Bot2
+? Bot1.Battlefield.Emissary of Grudges.SecretPlayerChooser = Bot1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Emissary of Grudges)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot2.Battlefield.Emissary of Grudges.Activate(Stack.Lightning Bolt; Cost: short)
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Emissary of Grudges.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Attack(Emissary of Grudges > Bot3)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 17
+Bot3.Life = 14
+Bot2.Battlefield.Emissary of Grudges.SecretPlayerChooser = Bot1
