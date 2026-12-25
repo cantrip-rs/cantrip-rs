@@ -1,0 +1,54 @@
+# Sin Collector, three players: "target opponent" is not Bot1 itself (CR 115.1). Bot3 reveals its hand to everyone and Bot1 must choose
+# an instant or sorcery card (CR 701.20a, 608.2d): the creature, the enchantment, the land and the artifact can't be chosen, nor can no card. Divination is
+# exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Sin Collector
+Swamp x20
+
+[Bot2 Deck]
+Shock
+Island x20
+
+[Bot3 Deck]
+Grizzly Bears
+Pacifism
+Island
+Mox Pearl
+Lightning Bolt
+Divination
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sin Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Revealed = Grizzly Bears; Pacifism; Island; Mox Pearl; Lightning Bolt; Divination; Island
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Pacifism)
+! Bot1.Choose(Island)
+! Bot1.Choose(Mox Pearl)
+! Bot1.Choose()
+Bot1.Choose(Divination)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Exile = Divination
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 6

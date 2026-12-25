@@ -1,0 +1,8 @@
+{
+  "name": "Sin Collector",
+  "manaCost": "{1}{W}{B}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, target opponent reveals their hand. You choose an instant or sorcery card from it and exile that card."
+}
