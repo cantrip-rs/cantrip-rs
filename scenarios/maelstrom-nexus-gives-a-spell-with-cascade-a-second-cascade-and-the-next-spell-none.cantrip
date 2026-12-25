@@ -1,0 +1,70 @@
+# Maelstrom Nexus: "The first spell you cast each turn has cascade." On turn 3 Bot1's first spell is Bloodbraid Elf, which has a
+# cascade of its own: each triggers separately (CR 702.85c), so two triggers sit above the Elf. The first finds Memnite, the second
+# goes past the Swamp to Ornithopter. Memnite and Ornithopter are cast too, and Savannah Lions from the hand after them, none of
+# them the first spell: the Lions' cast asks nothing with Crimson Kobolds next in the library.
+
+[Bot1 Deck]
+Maelstrom Nexus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Bloodbraid Elf
+Savannah Lions
+Memnite
+Swamp
+Ornithopter
+Crimson Kobolds
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Maelstrom Nexus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bloodbraid Elf.Cast
+Bot1.Triggers(Bloodbraid Elf; Bloodbraid Elf)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodbraid Elf.Power = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Savannah Lions.Power = 2
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Crimson Kobolds = (absent)
+Bot1.Library.Count = 12
+Exile.Count = 0
