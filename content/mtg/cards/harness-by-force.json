@@ -1,0 +1,6 @@
+{
+  "name": "Harness by Force",
+  "manaCost": "{1}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Strive — This spell costs {2}{R} more to cast for each target beyond the first.\nGain control of any number of target creatures until end of turn. Untap those creatures. They gain haste until end of turn."
+}

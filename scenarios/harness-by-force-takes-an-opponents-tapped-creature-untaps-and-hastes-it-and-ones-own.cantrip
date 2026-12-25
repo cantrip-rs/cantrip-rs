@@ -1,0 +1,63 @@
+# Harness by Force at two targets costs {3}{R}{R}{R} (strive: {2}{R} more, CR 601.2f), the whole pool. Bot2's Memnite, tapped since it attacked, comes to Bot1, untaps
+# and has haste; Bot1's own Ornithopter, cast this turn, has haste too. Both attack. Bot2's Phyrexian Walker, no target, stays. At the end of the turn Bot2 has
+# the Memnite back, without haste (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Harness by Force
+Island
+Island
+Island
+Ornithopter
+Island x11
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+? Bot1.Life = 19
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Harness by Force.Cast
+! Bot1.Target(Bot1.Battlefield.Mox Ruby#1)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Ornithopter; Mox Ruby; Mox Ruby; Mox Ruby
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+? Bot2.Battlefield = Phyrexian Walker
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+Bot2.Block()
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Ornithopter.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield = Ornithopter; Mox Ruby; Mox Ruby; Mox Ruby
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Battlefield = Memnite; Phyrexian Walker
+Bot2.Battlefield.Memnite.Keywords = (absent)
