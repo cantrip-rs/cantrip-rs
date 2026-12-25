@@ -1,0 +1,45 @@
+# The delayed triggered ability lasts for the rest of the game, wherever the card goes (CR 702.50a, 603.7): Bot2's Tormod's Crypt
+# exiles Undying Flames from the graveyard, and Stifle counters the ability on turn 3, so nothing is exiled or dealt that upkeep. On turn
+# 5 it triggers again and copies the spell as it last was on the stack: Serra Angel, 5 more after Hill Giant's 4.
+
+[Bot1 Deck]
+Black Lotus x2
+Undying Flames
+Island x4
+Hill Giant
+Plains
+Serra Angel
+Swamp x10
+
+[Bot2 Deck]
+Tormod's Crypt
+Mox Sapphire
+Stifle
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Undying Flames.Cast(Bot2)
+[T2 Bot2.Main1]
+? Bot2.Life = 16
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+? Bot1.Graveyard.Count = 3
+[T3 Bot1.Upkeep]
+? Bot1.Graveyard.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Stifle.Cast(Stack.Undying Flames)
+[T3 Bot1.Main1]
+? Bot2.Life = 16
+? Exile.Count = 4
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Life = 11
+Exile = Black Lotus; Black Lotus; Hill Giant; Serra Angel; Undying Flames

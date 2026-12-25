@@ -1,0 +1,50 @@
+# Undying Flames exiles two Islands and Serra Angel, stopping there, and deals 5, the Angel's mana value (CR 202.3). Its epic (CR 702.50a)
+# bars Mox Jet in hand and Firebolt's flashback from the graveyard alike. The copy on turn 3 exiles Island and Hill Giant and is aimed at Bot1
+# itself for 4 (CR 707.10c); the copy on turn 5 exiles Lightning Bolt for 1 and keeps the spell's own target, Bot2. 20 - 2 - 5 - 1.
+
+[Bot1 Deck]
+Black Lotus x2
+Undying Flames
+Mox Ruby
+Firebolt
+Mox Jet
+Forest
+Island x2
+Serra Angel
+Island
+Hill Giant
+Plains
+Lightning Bolt
+Swamp x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Firebolt.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Undying Flames.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Island; Island; Serra Angel
+? Bot2.Life = 13
+! Bot1.Hand.Mox Jet.Cast
+! Bot1.Graveyard.Firebolt.Cast(Bot2)
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot1)
+[T3 Bot1.Main1]
+? Bot1.Life = 16
+? Bot2.Life = 13
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Exile = Hill Giant; Island; Island; Island; Lightning Bolt; Serra Angel
+Bot1.Life = 16
+Bot2.Life = 12
