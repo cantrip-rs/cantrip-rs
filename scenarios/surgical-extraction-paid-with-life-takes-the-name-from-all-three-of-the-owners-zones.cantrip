@@ -1,0 +1,53 @@
+# Surgical Extraction on an opponent's card, paid with 2 life (CR 107.4f, 701.23b): the target Memnite in Bot2's graveyard, the one in Bot2's hand
+# and one of the two in Bot2's library are exiled, "any number" of them, so the other library copy may be left. Bot2's Ornithopter is refused for
+# its name. Bot2 shuffles; Bot1's own Memnite, in Bot1's graveyard, stays.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Thought Scour
+Thought Scour
+Surgical Extraction
+Island x2
+Memnite
+Island
+Island x8
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Memnite
+Sol Ring
+Memnite
+Memnite
+Island x3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Surgical Extraction.Cast(Bot2.Graveyard.Memnite)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Bot2.Hand.Ornithopter)
+Bot1.Search(Bot2.Graveyard.Memnite; Bot2.Hand.Memnite; Bot2.Library.Memnite#1)
+
+[Expect]
+Stack.Count = 0
+Exile = Memnite; Memnite; Memnite
+Bot1.Life = 18
+Bot2.Graveyard = Sol Ring
+Bot2.Hand.Count = 6
+Bot2.Library.Count = 4
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0

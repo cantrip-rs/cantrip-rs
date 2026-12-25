@@ -1,0 +1,45 @@
+# Surgical Extraction whose target has left the graveyard does not resolve (CR 608.2b): Tormod's Crypt exiles Bot2's graveyard in response. The
+# Memnite in Bot2's hand is safe and Bot2 does not shuffle.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Thought Scour
+Surgical Extraction
+Tormod's Crypt
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x6
+Memnite
+Sol Ring
+Island x3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Surgical Extraction.Cast(Bot2.Graveyard.Memnite)
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Memnite; Sol Ring
+Bot2.Hand.Count = 7
+Bot2.Shuffles = 0

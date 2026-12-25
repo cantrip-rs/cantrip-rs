@@ -1,0 +1,38 @@
+# Surgical Extraction {B/P} (CR 701.23b, 201.2a): "Choose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand,
+# and library for any number of cards with the same name as that card and exile them. Then that player shuffles." Bot1 targets its sacrificed Black
+# Lotus and pays {B/P} with black mana. Bot1 searches its library and exiles the second Black Lotus, which is the ninth card, so the library drops
+# from 15 to 14 before Bot1 shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Surgical Extraction
+Island x6
+Black Lotus
+Mountain x14
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Surgical Extraction.Cast(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bot1.Library.Black Lotus)
+? Bot1.Shuffles = 1
+? Bot1.Library.Count = 14
+
+[Expect]
+Stack.Count = 0
+Exile = Black Lotus
+Bot1.Graveyard = Surgical Extraction; Black Lotus
+Bot1.Shuffles = 1
+Bot1.Library.Count = 14
