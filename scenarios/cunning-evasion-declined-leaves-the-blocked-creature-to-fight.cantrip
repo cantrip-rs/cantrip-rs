@@ -1,0 +1,57 @@
+# Cunning Evasion: the same turn 3 attack, but Bot1 declines the "may return". The blocked Runeclaw Bear stays on the battlefield and
+# deals 2 combat damage to the 0/2 Ornithopter, which dies. Bot1's Runeclaw Bear is not in its hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Runeclaw Bear
+Ornithopter
+Cunning Evasion
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Ornithopter
+Runeclaw Bear
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Runeclaw Bear.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cunning Evasion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Runeclaw Bear > Bot2)
+Bot2.Block(Ornithopter > Runeclaw Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[Bot1.Main2]
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Runeclaw Bear.Tapped = true
+Exile =

@@ -1,0 +1,53 @@
+# Cunning Evasion: "becomes blocked" happens once however many creatures block (CR 509.3c). On turn 3 Bot2's Ornithopter and
+# Memnite both block Bot1's Runeclaw Bear: one ability is on the stack, and Bot1 returns the Bear. On turn 4 Bot1's Ornithopter
+# blocks Bot2's Memnite: that is not a creature Bot1 controls becoming blocked, and nothing triggers.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire x3
+Runeclaw Bear
+Cunning Evasion
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Cunning Evasion.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Runeclaw Bear > Bot2)
+Bot2.Block(Ornithopter > Runeclaw Bear; Memnite > Runeclaw Bear)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+? Bot1.Hand = Island; Runeclaw Bear
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Ornithopter > Memnite)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Damage = 1
+Bot2.Battlefield = Ornithopter; Memnite
+Bot2.Life = 20
