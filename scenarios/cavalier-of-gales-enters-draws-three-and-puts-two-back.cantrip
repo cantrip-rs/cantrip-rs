@@ -1,0 +1,31 @@
+# Cavalier of Gales ({2}{U}{U}{U}, 5/5 flying, "When this creature enters, draw three cards, then put two cards from your
+# hand on top of your library in any order."): Bot1 draws Opt, Ponder and Shock and puts Opt and then Memnite, from the
+# opening hand, on top: Memnite is the top card, over Opt.
+
+[Bot1 Deck]
+Black Lotus x2
+Cavalier of Gales
+Memnite
+Island x3
+Opt
+Ponder
+Shock
+Swamp x5
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cavalier of Gales.Cast
+Bot1.Choose(Opt; Memnite)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Ponder; Shock
+Bot1.Library = Memnite; Opt; Swamp; Swamp; Swamp; Swamp; Swamp
+Bot1.Battlefield.Cavalier of Gales.Keywords = Flying
+Bot1.Battlefield.Cavalier of Gales.Power = 5

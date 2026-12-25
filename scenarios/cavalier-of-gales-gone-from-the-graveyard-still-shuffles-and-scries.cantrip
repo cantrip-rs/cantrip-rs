@@ -1,0 +1,37 @@
+# Cavalier of Gales: Bot2 answers the dies ability with Tormod's Crypt, which exiles the Cavalier from the graveyard. The
+# library is shuffled even so (CR 701.24c), and Bot1 still scries 2 (CR 608.2c).
+
+[Bot1 Deck]
+Black Lotus x3
+Cavalier of Gales
+Infernal Grasp
+Island x10
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cavalier of Gales.Cast
+Bot1.Choose(Island; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infernal Grasp.Cast(Cavalier of Gales)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Arrange(Island; Island | )
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Black Lotus; Black Lotus; Black Lotus; Cavalier of Gales; Infernal Grasp
+Bot1.Shuffles = 1
+Bot1.Graveyard =
