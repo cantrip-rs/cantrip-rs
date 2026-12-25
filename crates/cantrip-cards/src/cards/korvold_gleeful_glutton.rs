@@ -3,10 +3,10 @@ use cantrip_mechanics::{effects, history, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "This spell costs {1} less to cast for each card type among permanents you've sacrificed this turn" (CR 601.2f, 118.7a): each
-/// permanent type (artifact, battle, creature, enchantment, land, planeswalker) counted once, judged as each sacrificed permanent last
-/// was on the battlefield (CR 603.10a). Only the cost of casting it; its mana value stays 8.
-fn less_per_permanent_type_sacrificed_this_turn(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
-    let types = targets::PERMANENT_CARD_TYPES
+/// card type (CR 205.2a), kindred too, which no permanent has alone, counted once, judged as each sacrificed permanent last was on the
+/// battlefield (CR 603.10a). Only the cost of casting it; its mana value stays 8.
+fn less_per_card_type_sacrificed_this_turn(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    let types = CardType::ALL
         .iter()
         .filter(|&&t| history::sacrificed_this_turn(q.state(), q.history(), player, |l| l.types.has(t)))
         .count();
@@ -39,6 +39,6 @@ pub static CARD: CardDef = CardDef {
         counters_and_draw_that_many,
         "Whenever Korvold deals combat damage to a player, put X +1/+1 counters on Korvold and draw X cards, where X is the number of permanent types among cards in your graveyard.",
     )],
-    own_cost_changes: &[less_per_permanent_type_sacrificed_this_turn],
+    own_cost_changes: &[less_per_card_type_sacrificed_this_turn],
     ..oracle::KORVOLD_GLEEFUL_GLUTTON
 };

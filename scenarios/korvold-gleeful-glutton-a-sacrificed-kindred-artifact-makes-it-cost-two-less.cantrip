@@ -1,0 +1,63 @@
+# Korvold, Gleeful Glutton costs {1} less for each card type among the permanents sacrificed this turn, and kindred is a card type (CR
+# 205.2a). On turn 3 Bot1 sacrifices Black Lotus, an artifact, and to Arcbound Ravager Firdoch Core, a Kindred Artifact: two card types,
+# so {3}{B}{R}{G}. With five mana ({B}{B}{B}{B}{R}) Korvold is refused; Mox Emerald's sixth casts it and leaves nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Firdoch Core
+Arcbound Ravager
+Mox Jet
+Mox Ruby
+Korvold, Gleeful Glutton
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arcbound Ravager.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Arcbound Ravager.Activate(Sacrifice: Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Korvold, Gleeful Glutton.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {B}{B}{B}{B}{R}{G}
+Bot1.Hand.Korvold, Gleeful Glutton.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Korvold, Gleeful Glutton.Power = 4
+Bot1.Battlefield.Arcbound Ravager.Power = 2
