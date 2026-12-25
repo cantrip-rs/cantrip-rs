@@ -1,0 +1,40 @@
+# Dispersal Technician {4}{U} (CR 603.1, 608.2d): "you may return target artifact". Bot2's Mox Pearl is an artifact, not a creature;
+# it is the only artifact on the battlefield, so it is taken without a question; Bot1 accepts and the Mox goes to Bot2's hand.
+
+[Bot1 Deck]
+Dispersal Technician
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Dispersal Technician.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Battlefield = Island
+Bot2.Graveyard.Count = 0
+Stack.Count = 0

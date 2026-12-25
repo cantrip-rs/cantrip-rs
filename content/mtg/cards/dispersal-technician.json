@@ -1,0 +1,8 @@
+{
+  "name": "Dispersal Technician",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Vedalken Artificer",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may return target artifact to its owner's hand."
+}
