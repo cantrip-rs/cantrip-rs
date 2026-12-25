@@ -1,0 +1,51 @@
+# Endless Wurm {3}{G}{G} 9/9 trample: "At the beginning of your upkeep, sacrifice this creature unless you sacrifice an enchantment." Turn 1: Forest pays {G} for
+# Exploration (an enchantment), then Black Lotus (GGG) and two Moxen pay the Wurm. Turn 3 upkeep: Bot1 accepts and sacrifices Exploration, so the Wurm stays.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Pearl
+Mox Ruby
+Exploration
+Endless Wurm
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Endless Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Mox Ruby)
+Bot1.Choose(Exploration)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Endless Wurm.Power = 9
+Bot1.Battlefield.Endless Wurm.Toughness = 9
+Bot1.Graveyard = Exploration; Black Lotus

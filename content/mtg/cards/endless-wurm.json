@@ -1,0 +1,11 @@
+{
+  "name": "Endless Wurm",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Wurm",
+  "power": 9,
+  "toughness": 9,
+  "oracleText": "Trample\nAt the beginning of your upkeep, sacrifice this creature unless you sacrifice an enchantment.",
+  "keywords": [
+    "Trample"
+  ]
+}

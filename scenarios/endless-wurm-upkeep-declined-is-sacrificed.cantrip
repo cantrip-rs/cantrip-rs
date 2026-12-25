@@ -1,0 +1,47 @@
+# Endless Wurm cast on turn 1 as in the accepted scenario, with Exploration on the battlefield. Turn 3 upkeep: Bot1 declines to sacrifice an enchantment,
+# so the Wurm is sacrificed (CR 701.21a); Exploration stays.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Pearl
+Mox Ruby
+Exploration
+Endless Wurm
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Endless Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard = Endless Wurm; Black Lotus
+Bot1.Battlefield.Count = 4
