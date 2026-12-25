@@ -1,0 +1,56 @@
+# Sleight of Mind changes the color word in Indentured Oaf's text from red to green (CR 612.1): blocked on turn 3 by Elvish Mystic
+# (green) it deals no damage, and blocked on turn 5 by Raging Goblin (red) it kills it. The Oaf itself stays red (CR 612.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Indentured Oaf
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Raging Goblin
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Indentured Oaf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Indentured Oaf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Indentured Oaf > Bot2)
+Bot2.Block(Elvish Mystic > Indentured Oaf)
+[T3 Bot1.Main2]
+? Prevented = 4 Indentured Oaf > Elvish Mystic by Indentured Oaf
+? Bot2.Battlefield.Elvish Mystic.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Indentured Oaf > Bot2)
+Bot2.Block(Raging Goblin > Indentured Oaf)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Raging Goblin
+Prevented.Count = 1
+Bot1.Battlefield.Indentured Oaf.Colors = Red

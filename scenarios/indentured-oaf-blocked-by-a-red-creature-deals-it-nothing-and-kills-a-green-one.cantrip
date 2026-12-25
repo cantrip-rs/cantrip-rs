@@ -1,0 +1,48 @@
+# Indentured Oaf (4/3) in combat (CR 615.1). On turn 3 the red Raging Goblin (1/1) blocks it: the Oaf's damage is prevented and the
+# Goblin lives, but the Goblin's own 1 damage is dealt to the Oaf - only what the Oaf deals is prevented. On turn 5 the green Elvish
+# Mystic (1/1) blocks it and dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Indentured Oaf
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Raging Goblin
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Indentured Oaf.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Indentured Oaf > Bot2)
+Bot2.Block(Raging Goblin > Indentured Oaf)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Raging Goblin.Damage = 0
+? Bot1.Battlefield.Indentured Oaf.Damage = 1
+? Prevented = 4 Indentured Oaf > Raging Goblin by Indentured Oaf
+[T5 Bot1.Main1]
+Bot1.Attack(Indentured Oaf > Bot2)
+Bot2.Block(Elvish Mystic > Indentured Oaf)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Elvish Mystic
+Bot2.Battlefield.Raging Goblin.Damage = 0
+Prevented.Count = 1
+Bot2.Life = 20
