@@ -1,0 +1,60 @@
+# Vedalken Humiliator with only two artifacts (Memnite and Ornithopter) attacks on turn 9: its trigger's "if" is false, so Bot2's Ornithopter
+# keeps its base 0/2 (CR 207.2c, 603.4), and the unblocked 3 damage puts Bot2 at 17.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Memnite
+Ornithopter
+Vedalken Humiliator
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vedalken Humiliator.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Vedalken Humiliator > Bot2)
+? Stack.Count = 0
+[T9 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Life = 17
+
+[Expect]
+Turn = 9
+Bot2.Life = 17
