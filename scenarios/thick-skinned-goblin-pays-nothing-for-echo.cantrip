@@ -1,0 +1,39 @@
+# Thick-Skinned Goblin: "You may pay {0} rather than pay the echo cost for permanents you control" (CR 118.9, 702.30a).
+# Goblin Patrol's echo {R} resolves on turn 3 with no mana made: Bot1 pays {0} and keeps it.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Thick-Skinned Goblin
+Goblin Patrol
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thick-Skinned Goblin.Cast(Spend: R, B)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mountain.Tapped = false
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Goblin Patrol.Power = 2

@@ -1,0 +1,41 @@
+# Thick-Skinned Goblin: its controller may pay {0}, the echo cost, or neither (its ruling). Declining the {0}, Bot1 is
+# asked for Goblin Patrol's {R} and pays that.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Thick-Skinned Goblin
+Goblin Patrol
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thick-Skinned Goblin.Cast(Spend: R, B)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Mountain.Activate
+Bot1.PayCost(Spend: R)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mountain.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Goblin Patrol.Power = 2
