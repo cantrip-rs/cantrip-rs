@@ -1,0 +1,68 @@
+# Oskar triggers once for each nonland card discarded, not once for the discard: Faithless Looting discards Shock and Lightning
+# Bolt with one Gleemox left. The first trigger casts its card for {R}; the second is declined with no mana left, and its card
+# stays in the graveyard: each is cast for its cost, not for nothing. On turn 2 Bot2's discard triggered nothing.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Oskar, Rubbish Reclaimer
+Faithless Looting
+Shock
+Shock
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Faithless Looting
+Shock
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Oskar, Rubbish Reclaimer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Shock; Memnite)
+? Bot2.Graveyard.Count = 3
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock#1; Shock#2)
+Bot1.Triggers(Oskar, Rubbish Reclaimer; Oskar, Rubbish Reclaimer)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Shock; Faithless Looting; Shock; Black Lotus
