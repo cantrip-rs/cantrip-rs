@@ -1,0 +1,52 @@
+# Nacatl Hunt-Pride (5/4) keeps Bot2's Memnite from blocking on turn 3, and on turn 5 the Memnite blocks it and dies. After that combat it
+# makes the Phyrexian Walker (0/3) block "this turn if able", and on turn 7 the Walker may stay out (20 to 15).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Nacatl Hunt-Pride
+Plains
+Island x15
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Nacatl Hunt-Pride.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Nacatl Hunt-Pride.Activate(Ability: can't block; Bot2.Battlefield.Memnite)
+
+[T5 Bot1.Main1]
+Bot1.Attack(Nacatl Hunt-Pride > Bot2)
+Bot2.Block(Memnite > Nacatl Hunt-Pride)
+
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Nacatl Hunt-Pride.Activate(Ability: blocks this turn; Bot2.Battlefield.Phyrexian Walker)
+
+[T7 Bot1.Main1]
+Bot1.Attack(Nacatl Hunt-Pride > Bot2)
+Bot2.Block()
+
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard.Memnite.Power = 1
