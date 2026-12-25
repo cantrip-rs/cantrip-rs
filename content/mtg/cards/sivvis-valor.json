@@ -1,0 +1,6 @@
+{
+  "name": "Sivvi's Valor",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "If you control a Plains, you may tap an untapped creature you control rather than pay this spell's mana cost.\nAll damage that would be dealt to target creature this turn is dealt to you instead."
+}
