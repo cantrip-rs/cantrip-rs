@@ -1,0 +1,89 @@
+# Favor of the Mighty: "Each creature with the greatest mana value has protection from each color" (CR 702.16a, 202.3). Only creatures are
+# compared: Memnite (0) alone has it beside an enchantment of mana value 2. Bot2's Grizzly Bears (2) takes it over, an opponent's
+# creature though it is, and Bot1's Goblin Piker (2) ties and has it too. On turn 4 Bot2 cannot target the Piker with Lightning Bolt
+# but can target Memnite, and the colorless Pyrite Spellbomb's ability can target the Piker. On turn 6, with Gray Ogre (3) cast, the
+# Bears have lost it.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Memnite
+Favor of the Mighty
+Mox Ruby
+Goblin Piker
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mountain
+Grizzly Bears
+Lightning Bolt
+Pyrite Spellbomb
+Gray Ogre
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Favor of the Mighty.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.ProtectionFrom = Black; Blue; Green; Red; White
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.ProtectionFrom = Black; Blue; Green; Red; White
+? Bot2.Battlefield.Mox Emerald.ProtectionFrom = (absent)
+? Bot1.Battlefield.Favor of the Mighty.ProtectionFrom = (absent)
+? Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.ProtectionFrom = Black; Blue; Green; Red; White
+? Bot2.Battlefield.Grizzly Bears.ProtectionFrom = Black; Blue; Green; Red; White
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Pyrite Spellbomb.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Piker)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Pyrite Spellbomb.Activate(Bot1.Battlefield.Goblin Piker; Ability: damage)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Goblin Piker; Memnite
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Gray Ogre.ProtectionFrom = Black; Blue; Green; Red; White
+Bot2.Battlefield.Grizzly Bears.ProtectionFrom = (absent)

@@ -1,0 +1,53 @@
+# Favor of the Mighty looks at the board as it is now (CR 611.3a): Gray Ogre (mana value 3) has protection from each color and Elvish
+# Mystic (1) has none until the colorless Pyrite Spellbomb kills the Ogre; then the Mystic has it, and Memnite (0) still has none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Mox Ruby
+Favor of the Mighty
+Gray Ogre
+Memnite
+Pyrite Spellbomb
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Favor of the Mighty.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gray Ogre.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Elvish Mystic.ProtectionFrom = (absent)
+? Bot1.Battlefield.Gray Ogre.ProtectionFrom = Black; Blue; Green; Red; White
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pyrite Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Pyrite Spellbomb.Activate(Bot1.Battlefield.Gray Ogre; Ability: damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Gray Ogre; Pyrite Spellbomb; Black Lotus
+Bot2.Battlefield.Elvish Mystic.ProtectionFrom = Black; Blue; Green; Red; White
+Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
