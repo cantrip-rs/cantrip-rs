@@ -1,0 +1,8 @@
+{
+  "name": "Vedalken Dismisser",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, put target creature on top of its owner's library."
+}
