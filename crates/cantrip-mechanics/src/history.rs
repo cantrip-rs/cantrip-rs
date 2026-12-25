@@ -581,6 +581,14 @@ pub fn cards_left_graveyard_this_turn(q: &dyn Query, player: PlayerId) -> usize 
         .count()
 }
 
+/// The number of permanents put into a graveyard from the battlefield this turn (CR 702.69a): any player's and into any player's
+/// graveyard, a token too (CR 111.7), and a merged permanent once, however many cards it was (CR 731.3); not a card that went
+/// there from another zone. Gravestorm (Bitter Ordeal, Follow the Bodies, Ominous Harvest) copies its spell that many times, and
+/// Invasion of Azgol's Ashen Reaper asks whether there was one.
+pub fn permanents_put_into_a_graveyard_this_turn(q: &dyn Query) -> usize {
+    q.history().count(EventQuery::kind(EventMask::ZONE_CHANGE).from(ZoneKind::Battlefield).to(ZoneKind::Graveyard).this_turn())
+}
+
 /// The cards put into `owner`'s graveyard from their library this turn that are still there: the graveyard objects those moves made,
 /// in the order they arrived, milled or put there by any other instruction (a discarded card came from a hand). The Weaver King
 /// prints it.

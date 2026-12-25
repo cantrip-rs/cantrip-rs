@@ -10,8 +10,8 @@
 use cantrip_api::*;
 
 /// The keyword abilities whose trigger is "when you cast this spell" (CR 702.40a storm, 702.56a replicate, 702.60a ripple,
-/// 702.78a conspire, 702.85a cascade, 702.153a casualty), whose ability text may be the keyword alone.
-const CAST_KEYWORDS: [&str; 6] = ["storm", "replicate", "ripple", "conspire", "cascade", "casualty"];
+/// 702.69a gravestorm, 702.78a conspire, 702.85a cascade, 702.153a casualty), whose ability text may be the keyword alone.
+const CAST_KEYWORDS: [&str; 7] = ["storm", "replicate", "ripple", "gravestorm", "conspire", "cascade", "casualty"];
 
 /// A printed keyword, with its parameter if any, rather than the beginning of a card name such as Storm Seeker.
 fn starts_with_cast_keyword(text: &str) -> bool {
@@ -331,7 +331,7 @@ fn a_card_name_is_not_a_cast_keyword() {
     for text in ["Storm Seeker deals damage to target player.", "Storm Crow has flying.", "Stormfront Riders has flying."] {
         assert!(!cast_keyword(text), "{text}");
     }
-    for text in ["Storm", "Storm (When you cast this spell, copy it.)", "Replicate {U}", "Ripple 4", "Casualty X. The copy isn't legendary.", "Spells you cast have cascade."] {
+    for text in ["Storm", "Storm (When you cast this spell, copy it.)", "Gravestorm", "Replicate {U}", "Ripple 4", "Casualty X. The copy isn't legendary.", "Spells you cast have cascade."] {
         assert!(cast_keyword(text), "{text}");
     }
     // Quoted and given to spells, it is a spell's, functioning on the stack (Zhulodok, Void Gorger).
