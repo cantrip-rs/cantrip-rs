@@ -1,0 +1,39 @@
+# Memnite holds the sword and blocks Phyrexian Walker: it deals 1 combat damage and has no counter to double, and the die is still
+# rolled. Phyrexian Walker's power is 0, so it deals no damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Sword of Hours
+Memnite
+Island x11
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x14
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sword of Hours.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sword of Hours.Activate(Memnite)
+[T4 Bot2.Main1]
+Bot2.Attack(Phyrexian Walker > Bot1)
+Bot1.Block(Memnite > Phyrexian Walker)
+[Bot2.Main2]
+
+[Expect]
+Bot1.DiceRolled = d12: 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Phyrexian Walker.Damage = 1

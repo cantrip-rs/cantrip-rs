@@ -1,0 +1,42 @@
+# Prodigal Sorcerer, equipped, stays home and deals 1 damage by its ability: no combat damage, no die. Memnite, attacking
+# without the Sword, gets no counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Sword of Hours
+Prodigal Sorcerer
+Memnite
+Island
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sword of Hours.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sword of Hours.Activate(Prodigal Sorcerer)
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Attack(Memnite > Bot2)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = (absent)
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Prodigal Sorcerer.Counters.PlusOnePlusOne = (absent)

@@ -1,0 +1,46 @@
+# Worldspine Wurm with a counter deals 16, more than any d12 shows; the 12 doubles all the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Worldspine Wurm
+Sword of Hours
+Mox Ruby
+Mox Jet
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Worldspine Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sword of Hours.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sword of Hours.Activate(Worldspine Wurm)
+Bot1.Attack(Worldspine Wurm > Bot2)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d12: 12
+Bot2.Life = 4
+Bot1.Battlefield.Worldspine Wurm.Counters.PlusOnePlusOne = 2

@@ -1,0 +1,44 @@
+# Memnite deals 2 and the d12 shows 2: not greater, not 12, so its one counter stays one. On Bot1's next attack, with 3 damage
+# and an 8, the two counters become four.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Sword of Hours
+Memnite
+Island
+Island
+Island
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2; 8
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Sword of Hours.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sword of Hours.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sword of Hours.Activate(Memnite)
+? Bot1.Mana =
+Bot1.Attack(Memnite > Bot2)
+[Bot1.Main2]
+? Bot1.DiceRolled = d12: 2
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 4
