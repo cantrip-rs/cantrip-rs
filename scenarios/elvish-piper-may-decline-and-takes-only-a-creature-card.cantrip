@@ -1,0 +1,43 @@
+# Elvish Piper, "creature card": on turn 3 Bot1 pays {G} and taps the Piper, then is asked for a creature card with a Plains
+# (not a creature) in hand. The Plains is refused; Bot1 chooses none, so the cost stays paid and the Plains stays in hand.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest
+Elvish Piper
+Plains
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Piper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Elvish Piper.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Plains)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Elvish Piper.Tapped = true
+Bot1.Battlefield.Plains = (absent)
+Bot1.Battlefield.Count = 5
+Bot1.Hand = Forest; Forest; Plains
