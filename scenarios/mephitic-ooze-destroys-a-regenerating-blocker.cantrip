@@ -1,0 +1,53 @@
+# With one artifact of its own (Mox Jet; Bot2's Mox Jet isn't counted) Mephitic Ooze has 1 power. Drudge Skeletons blocks and gets two
+# regeneration shields. The Ooze's 1 combat damage uses the first; the trigger then destroys the Skeletons, which can't be regenerated, so
+# the second shield does nothing (CR 701.19c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mephitic Ooze
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Drudge Skeletons
+Swamp
+Mox Jet
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mephitic Ooze.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Mephitic Ooze.Power = 1
+Bot1.Attack(Mephitic Ooze > Bot2)
+Bot2.Block(Drudge Skeletons > Mephitic Ooze)
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Drudge Skeletons; Black Lotus
+Bot1.Battlefield.Mephitic Ooze.Damage = 1
+Bot2.Life = 20
