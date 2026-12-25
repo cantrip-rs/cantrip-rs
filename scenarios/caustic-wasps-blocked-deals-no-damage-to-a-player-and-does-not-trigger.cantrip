@@ -1,0 +1,40 @@
+# Caustic Wasps' trigger fires only on combat damage dealt to a player (CR 510.1, 603.2). On turn 3 Bot2's Ornithopter (a 0/2
+# flier) blocks the Wasps: the Wasps' damage goes to the Ornithopter, nothing triggers, there is no target to choose, the
+# Ornithopter survives the 1 damage, and Bot2 stays at 20. Bot2's Mox Pearl is never targeted.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Caustic Wasps
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Ornithopter
+Forest x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Caustic Wasps.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Caustic Wasps > Bot2)
+Bot2.Block(Ornithopter > Caustic Wasps)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Mox Pearl; Ornithopter
