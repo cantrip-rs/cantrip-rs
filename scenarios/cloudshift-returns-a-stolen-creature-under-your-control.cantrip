@@ -1,0 +1,33 @@
+# Cloudshift, unlike Ephemerate, returns the card under ITS CONTROLLER's control, which here is Bot1 and not the owner Bot2.
+# Bot1 steals Bot2's Ornithopter with a kicked Thieving Skydiver (X = 1) and then blinks it with Cloudshift. The Ornithopter
+# comes back as a new object (CR 400.7) under Bot1's control, so Bot2 has no Ornithopter and Bot1 has two creatures.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Thieving Skydiver
+Cloudshift
+Plains x3
+Plains x12
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thieving Skydiver.Cast(Kicked: 1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cloudshift.Cast(Bot1.Battlefield.Ornithopter)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield =
+Bot1.Battlefield = Plains; Thieving Skydiver; Ornithopter
+Bot1.Graveyard.Count = 2
+Exile =

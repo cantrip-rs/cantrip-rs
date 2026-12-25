@@ -1,0 +1,37 @@
+# Cloudshift returns the creature as a new object, and it comes back untapped even though it was tapped by attacking. Bot1
+# casts Thraben Inspector on turn 1, attacks with it on turn 3 (it is tapped), then in the second main phase Cloudshifts it:
+# it returns untapped, and its enters trigger makes a second Clue. Cloudshift goes to the graveyard.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Thraben Inspector
+Cloudshift
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thraben Inspector > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Thraben Inspector.Tapped = true
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Cloudshift.Cast(Thraben Inspector)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard = Cloudshift
+Bot1.Battlefield = Plains; Plains; Thraben Inspector; Clue Token; Clue Token
+Bot1.Battlefield.Thraben Inspector.Tapped = false
