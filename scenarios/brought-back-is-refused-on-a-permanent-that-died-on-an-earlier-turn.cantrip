@@ -1,0 +1,65 @@
+# Brought Back chooses only permanent cards put there from the battlefield THIS turn (CR 400.7). Bot1's Savannah Lions was killed
+# by Fatal Push on turn 3, so on turn 5 it is in the graveyard but not a legal target. Thraben Inspector, killed by the second
+# Fatal Push on turn 5, is legal, so the choice is offered: the refused Target of the Lions does nothing, and the Inspector
+# comes back tapped and investigates again (two Clues in all). Names are not ambiguous, so no #N suffix is needed.
+
+[Bot1 Deck]
+Plains
+Swamp
+Thraben Inspector
+Savannah Lions
+Fatal Push
+Fatal Push
+Brought Back
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Thraben Inspector)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Brought Back.Cast
+! Bot1.Target(Bot1.Graveyard.Savannah Lions)
+Bot1.Target(Bot1.Graveyard.Thraben Inspector)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Bot1.Battlefield = Plains; Plains; Swamp; Thraben Inspector; Clue Token; Clue Token
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield = Plains; Plains; Swamp; Thraben Inspector; Clue Token; Clue Token
+Bot1.Battlefield.Thraben Inspector.Tapped = true

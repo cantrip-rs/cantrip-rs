@@ -1,0 +1,46 @@
+# Brought Back takes permanent cards of any type: Black Lotus, sacrificed this turn, and Memnite, sacrificed to
+# Innocent Blood, both return, tapped. Innocent Blood itself, no permanent card, and Grizzly Bears, put into the
+# graveyard from the library by Entomb and not from the battlefield, are refused.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Mox Jet
+Gleemox
+Innocent Blood
+Entomb
+Brought Back
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Brought Back.Cast
+! Bot1.Target(Innocent Blood)
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Black Lotus; Memnite)
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Black Lotus; Gleemox; Memnite; Mox Jet
+Bot1.Battlefield.Black Lotus.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Graveyard = Brought Back; Entomb; Grizzly Bears; Innocent Blood
