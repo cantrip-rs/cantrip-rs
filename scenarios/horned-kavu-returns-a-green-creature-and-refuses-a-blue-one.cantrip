@@ -1,0 +1,42 @@
+# Horned Kavu {R}{G}: "return a red or green creature you control to its owner's hand". The blue Cloud Sprite and Bot2's red Mountain
+# Goat are refused; the green Norwood Ranger returns (CR 105.2, 608.2d).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Norwood Ranger
+Cloud Sprite
+Horned Kavu
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mountain Goat
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Norwood Ranger.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mountain Goat.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Horned Kavu.Cast
+! Bot1.Choose()
+! Bot1.Choose(Cloud Sprite)
+! Bot1.Choose(Bot2.Battlefield.Mountain Goat)
+Bot1.Choose(Norwood Ranger)
+? Bot1.Hand.Norwood Ranger.Power = 1
+
+[Expect]
+Bot1.Battlefield = Cloud Sprite; Horned Kavu; Mox Emerald; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Mountain Goat; Mox Ruby
