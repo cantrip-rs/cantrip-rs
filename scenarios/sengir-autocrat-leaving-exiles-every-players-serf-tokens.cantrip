@@ -1,0 +1,42 @@
+# Sengir Autocrat: "When this creature leaves the battlefield, exile all Serf tokens." Each player has an Autocrat and its three
+# Serfs. Bot2 Bolts Bot1's Autocrat on turn 2, and all six Serfs are exiled, Bot2's own with Bot1's; Bot2's Autocrat stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sengir Autocrat
+Island x17
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Sengir Autocrat
+Mountain
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sengir Autocrat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sengir Autocrat.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mox Pearl; Sengir Autocrat; Serf Token; Serf Token; Serf Token
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sengir Autocrat)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl
+Bot2.Battlefield = Mountain; Mox Pearl; Sengir Autocrat
