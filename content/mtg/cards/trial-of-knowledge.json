@@ -1,0 +1,6 @@
+{
+  "name": "Trial of Knowledge",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, draw three cards, then discard a card.\nWhen a Cartouche you control enters, return this enchantment to its owner's hand."
+}

@@ -1,0 +1,38 @@
+# Trial of Knowledge's second ability: "When a Cartouche you control enters, return this enchantment to its owner's hand." Bot1 casts
+# the Trial from four Moxen ({3}{U}); it draws three (the Cartouche of Zeal, then two Islands) and discards an Island. The second Mox
+# Ruby pays the Cartouche's {R}, and the Cartouche entering returns the Trial to Bot1's hand, beside the one Island left.
+[Bot1 Deck]
+Ornithopter
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby x2
+Trial of Knowledge
+Cartouche of Zeal
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Trial of Knowledge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Cartouche of Zeal.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Island; Trial of Knowledge
+Bot1.Battlefield.Cartouche of Zeal.AttachedTo = Ornithopter
