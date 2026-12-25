@@ -1,0 +1,54 @@
+# Immortal Phoenix ({4}{R}{R}, "When this creature dies, return it to its owner's hand."): Bot1 plays a Mountain on turns 1, 3 and 5 and
+# casts Immortal Phoenix on turn 5 with Black Lotus (red, RRR) and three Mountains. Bot2 destroys it on turn 6 with Infernal Grasp, and
+# it returns to Bot1's hand. Bot1 drew two Mountains on turns 3 and 5, so the library holds eight cards.
+
+[Bot1 Deck]
+Black Lotus
+Immortal Phoenix
+Mountain
+Mountain x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Immortal Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Immortal Phoenix.Keywords = Flying
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Immortal Phoenix)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Immortal Phoenix; Mountain; Mountain; Mountain; Mountain
+Bot1.Library.Count = 8
+Bot1.Graveyard = Black Lotus

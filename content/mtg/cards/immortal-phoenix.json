@@ -1,0 +1,11 @@
+{
+  "name": "Immortal Phoenix",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Phoenix",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature dies, return it to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
