@@ -1,0 +1,55 @@
+# Sustaining Spirit: damage that would reduce Bot1's life total to less than 1 reduces it to 1 instead (CR 614.1a). At 4 life
+# Bot1 takes 3 from the first Lightning Bolt and none from the second. Its cumulative upkeep {1}{W} is not paid with {R}{R} (CR
+# 702.24a); when Bot1 doesn't pay, it is sacrificed and a third Bolt kills Bot1.
+
+[Bot1 Deck]
+Sustaining Spirit
+Gleemox x2
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Life]
+Bot1: 4
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sustaining Spirit.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 1
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 1
+? Turn = 2
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.PayCost
+Bot1.Decline
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Status = Lost
