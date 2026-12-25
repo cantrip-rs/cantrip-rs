@@ -1,0 +1,6 @@
+{
+  "name": "Black Hole",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature and up to X other target creatures, where X is the number of Attractions you've visited this turn."
+}
