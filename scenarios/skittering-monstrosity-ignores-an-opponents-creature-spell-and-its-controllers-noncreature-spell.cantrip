@@ -1,0 +1,53 @@
+# Skittering Monstrosity {3}{B}{B} 5/5: "When you cast a creature spell, sacrifice this creature." Bot2's Llanowar Elves on turn 4
+# is a creature spell, but not one its controller cast. Bot1's Exploration on turn 5 is its controller's spell, but not a creature
+# spell. Neither puts the trigger on the stack, and the Monstrosity stays (CR 603.2).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Swamp
+Skittering Monstrosity
+Forest
+Exploration
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skittering Monstrosity.Cast
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Skittering Monstrosity.Power = 5
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast(Spend: G)
+? Stack.Count = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Skittering Monstrosity.Power = 5
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Exploration.Cast(Spend: G)
+? Stack.Count = 1
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Skittering Monstrosity.Power = 5
+Bot1.Battlefield.Skittering Monstrosity.Toughness = 5
+Bot1.Battlefield.Exploration.Types = Enchantment
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard =

@@ -1,0 +1,8 @@
+{
+  "name": "Skittering Monstrosity",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Horror",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "When you cast a creature spell, sacrifice this creature."
+}
