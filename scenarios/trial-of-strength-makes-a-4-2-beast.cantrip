@@ -1,0 +1,27 @@
+# Trial of Strength: "When this enchantment enters, create a 4/2 green Beast creature token." Bot1 casts it from three Moxen ({2}{G}
+# with Mox Emerald, Mox Pearl and Mox Jet) and gets one 4/2 green Beast, which is the only creature Bot1 controls.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Trial of Strength
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trial of Strength.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Beast Token.Power = 4
+Bot1.Battlefield.Beast Token.Toughness = 2
+Bot1.Battlefield.Beast Token.Types = Creature
+Bot1.Battlefield.Beast Token.Subtypes = Beast
+Bot1.Battlefield.Beast Token.Colors = Green
+Bot1.Battlefield.Count = 5
