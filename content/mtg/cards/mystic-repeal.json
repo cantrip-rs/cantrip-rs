@@ -1,0 +1,6 @@
+{
+  "name": "Mystic Repeal",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Put target enchantment on the bottom of its owner's library."
+}
