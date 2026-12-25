@@ -1,0 +1,11 @@
+{
+  "name": "Vintara Elephant",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Elephant",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Trample\n{3}: This creature loses trample until end of turn. Any player may activate this ability.",
+  "keywords": [
+    "Trample"
+  ]
+}
