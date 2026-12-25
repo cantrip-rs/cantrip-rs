@@ -1,0 +1,6 @@
+{
+  "name": "Opal Avenger",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "When you have 10 or less life, if this permanent is an enchantment, it becomes a 3/5 Soldier creature."
+}

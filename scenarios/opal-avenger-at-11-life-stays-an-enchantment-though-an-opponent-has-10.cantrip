@@ -1,0 +1,52 @@
+# Opal Avenger: "When you have 10 or less life" (CR 603.8). Bot1 has 11 life and Bot2 has 10: Bot2's life is not "your" life, and 11 is
+# not 10 or less, so nothing triggers. Bot2's Shock takes Bot1 to 9, and Opal Avenger becomes a 3/5 Soldier.
+
+[Life]
+Bot1: 11
+Bot2: 10
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Opal Avenger
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Opal Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Opal Avenger.Types = Enchantment
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Opal Avenger.Types = Enchantment
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 9
+Bot1.Battlefield.Opal Avenger.Types = Creature
+Bot1.Battlefield.Opal Avenger.Power = 3
+Bot1.Battlefield.Opal Avenger.Toughness = 5
