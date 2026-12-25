@@ -1651,6 +1651,21 @@ pub fn extra_dice(q: &dyn Query, cards: &'static CardTable, player: PlayerId) ->
     extra.get()
 }
 
+/// The static abilities that let `player` change the result of the die they rolled now (CR 706.2a, `CardDef::roll_modifiers`),
+/// each with what asks for it: their cost can be paid, and one used only once each turn has not been.
+pub fn roll_modifiers(g: &dyn cantrip_api::Game, cards: &'static CardTable, player: PlayerId) -> Vec<(RollModifier, Asker)> {
+    let found = std::cell::RefCell::new(Vec::new());
+    // Every one is asked: none ends the walk.
+    any_static(g, cards, RuleList::RollModifiers, |d| d.roll_modifiers, |rule, asker| {
+        let used = rule.once_each_turn && asker.instance().is_some_and(|this| g.history().done(asker.source, this, player));
+        if !used && (rule.applies)(g, asker, player) {
+            found.borrow_mut().push((rule, *asker));
+        }
+        false
+    });
+    found.into_inner()
+}
+
 /// Whether `source`, whose own colors are `colors`, is colorless as a source of damage now (CR 609.7, 702.16e,
 /// `CardDef::colorless_damage_sources`): Ghostly Flame's "Black and/or red permanents and spells are colorless sources of
 /// damage", of a permanent with its abilities (CR 613.1f). The rule is told where the source is, or last was: a permanent

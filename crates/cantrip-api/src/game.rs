@@ -11,7 +11,7 @@ use crate::history::{History, Record};
 use crate::{DamageResult, LeftBattlefield, MillResult, Together};
 use crate::{Bending, Event, ExploreReveal};
 
-/// A die roll (CR 706.2): the face the die showed, and the result once the roll was modified (CR 706.4).
+/// A die roll (CR 706.2): the face the die showed, and the result once the roll was modified (CR 706.2).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Roll {
     pub natural: u32,
@@ -2029,12 +2029,20 @@ pub trait Game: Query {
     /// `player` rolls a die with this many sides (CR 706.2) and the roll is recorded as `Event::DieRolled`, which
     /// triggers "whenever you roll a die". The natural result is the face, 1 to `sides`; it is the result too.
     /// An effect may have the player roll more dice and ignore the lowest of them (CR 706.6, `CardDef::dice_rules`): the roll
-    /// returned and recorded is the one not ignored.
+    /// returned and recorded is the one not ignored. A static ability may let the player change the result, asked here once the
+    /// die has been seen (CR 706.2a, `CardDef::roll_modifiers`): the result returned and recorded is the one after that.
     fn roll_die(&mut self, player: PlayerId, sides: u32) -> Roll {
         self.roll_die_modified(player, sides, 0)
     }
-    /// A roll whose result is modified (CR 706.4): `modifier` added to the natural result.
-    fn roll_die_modified(&mut self, player: PlayerId, sides: u32, modifier: i32) -> Roll;
+    /// A roll whose result is modified (CR 706.2): `modifier`, negative for "subtract", added to the natural result. The result
+    /// may be below 1 or above `sides`.
+    fn roll_die_modified(&mut self, player: PlayerId, sides: u32, modifier: i32) -> Roll {
+        self.roll_and_keep_highest(player, sides, 1, modifier)
+    }
+    /// "Roll [`dice` dice with `sides` sides] and ignore all but the highest roll" (CR 706.6), `modifier` added to the roll that is
+    /// left: `player` has rolled that one die, and the ignored ones never happened. `dice` is one or more; an effect that
+    /// says to roll none doesn't call this. Iron Mastiff.
+    fn roll_and_keep_highest(&mut self, player: PlayerId, sides: u32, dice: u32, modifier: i32) -> Roll;
     /// One of `count` things is chosen at random: its index, below `count`; recorded as
     /// `Event::ChosenAtRandom`. Nothing is drawn when there is no choice (`count` of 0 or 1 gives 0).
     fn choose_at_random(&mut self, count: usize) -> usize;

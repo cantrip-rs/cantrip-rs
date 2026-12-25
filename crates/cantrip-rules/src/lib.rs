@@ -2966,6 +2966,39 @@ impl<'a> Cx<'a> {
         set.into_iter().map(|face| face == Some(true)).collect()
     }
 
+    /// The result of a die `player` rolled that came to `result`, once they have applied the static abilities that let them change it
+    /// (CR 706.2a, `CardDef::roll_modifiers`): "you may [cost]. If you do, increase or decrease the result by 1". They choose
+    /// one at a time (CR 706.2b), seeing what the result has become, and each ability is applied at most once to a roll. The
+    /// roll is recorded only after this, so what triggers on it sees the result it has in the end. With a question unanswered
+    /// the run goes on with the result as it is, and is replayed with the answer (see `ask_core`).
+    fn modified_result(&mut self, player: PlayerId, mut result: i32) -> i32 {
+        let mut applied: Vec<Asker> = Vec::new();
+        loop {
+            let mut offered = static_rules::roll_modifiers(self, self.cards(), player);
+            offered.retain(|(_, by)| !applied.contains(by));
+            let Some(&(_, first)) = offered.first() else { return result };
+            let mut modes = vec![Label::DieResult { result, cost: None }];
+            modes.extend(offered.iter().flat_map(|(rule, _)| [result + 1, result - 1].map(|result| Label::DieResult { result, cost: Some(rule.cost) })));
+            let eligible = (0..modes.len() as u8).collect();
+            let ask = RequestKind::ChooseModes { source: first.source, modes, eligible, count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() };
+            let chosen = match self.ask_core(player, ask, false) {
+                Ok(Answer::Modes(chosen)) => chosen.first().copied().unwrap_or(0) as usize,
+                _ => return result,
+            };
+            let Some(&(rule, by)) = chosen.checked_sub(1).and_then(|k| offered.get(k / 2)) else { return result };
+            match (rule.pay)(self, &by) {
+                Ok(true) => {}
+                Ok(false) => { applied.push(by); continue }
+                Err(_) => return result,
+            }
+            if let (true, Some(this)) = (rule.once_each_turn, by.instance()) {
+                self.record_by(Event::Done { source: by.source, ability: this.ability, player }, this.acquisition);
+            }
+            applied.push(by);
+            result += if chosen % 2 == 1 { 1 } else { -1 };
+        }
+    }
+
     /// `player` flips `n` coins together (CR 705.1), each made a result by `natural` from its face (the first face wins, or is
     /// heads; `coin_faces`), unless an effect says what they come to (CR 705.3, `static_rules::coin_flips_won_on_heads`): asked once of the
     /// whole set before any is flipped, it ignores the coins' faces, and each comes up heads and is won. The flips happen
@@ -4537,12 +4570,13 @@ impl cantrip_api::Game for Cx<'_> {
         turn::shuffle_library(self, player);
     }
 
-    fn roll_die_modified(&mut self, player: PlayerId, sides: u32, modifier: i32) -> Roll {
+    fn roll_and_keep_highest(&mut self, player: PlayerId, sides: u32, dice: u32, modifier: i32) -> Roll {
+        debug_assert!(dice > 0, "an effect that rolls no dice rolls nothing");
         // An ignored roll never happened (CR 706.6): only the die that counts is recorded, and only it can trigger anything.
         let extra = static_rules::extra_dice(self, self.cards(), player);
-        let natural = (0..=extra).map(|_| self.roll_face(sides)).max().expect("one die at least is rolled");
-        let result = natural as i32 + modifier;
-        self.emit(Event::DieRolled { player, sides: sides as u8, natural: natural as u8, result: result as i32 });
+        let natural = (0..dice + extra).map(|_| self.roll_face(sides)).max().expect("one die at least is rolled");
+        let result = self.modified_result(player, natural as i32 + modifier);
+        self.emit(Event::DieRolled { player, sides: sides as u8, natural: natural as u8, result });
         Roll { natural, result }
     }
 
