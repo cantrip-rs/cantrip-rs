@@ -1,0 +1,36 @@
+# Font of Mythos ({4}) makes the player whose draw step it is draw two additional cards, on top of the normal draw. Black Lotus and
+# Bot1's Island pay the four on turn 1. Bot2's draw step on turn 2 draws three (its opening 7 + 1 + 2 = 10 at its main phase). Bot1's
+# own draw step on turn 3 draws three too (its 4 + 1 + 2 = 7) (CR 121.1, 504.1, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Font of Mythos
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Font of Mythos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 10
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Font of Mythos.Types = Artifact
+Bot1.Hand.Count = 7

@@ -1,0 +1,20 @@
+# Font of Mythos costs {4}: Black Lotus gives three mana, one short, and no land is in play to make the fourth, so the `!` cast is
+# refused and Font never reaches the battlefield (CR 601.2f, 202.2).
+
+[Bot1 Deck]
+Black Lotus
+Font of Mythos
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Font of Mythos.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Font of Mythos = (absent)
