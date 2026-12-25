@@ -1,0 +1,45 @@
+# "Target creature with power 2 or less" (CR 115.1): Bot1's Centaur Courser, power 3, is no legal target, and its Memnite is. {R} is the
+# whole cost: Mox Ruby pays it and the pool is empty. With haste the Memnite attacks the turn it came.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Break Through the Line
+Black Lotus
+Centaur Courser
+Memnite
+Mox Ruby
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Break Through the Line.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Centaur Courser.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Break Through the Line.Activate(Bot1.Battlefield.Centaur Courser)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Break Through the Line.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack(Centaur Courser > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
