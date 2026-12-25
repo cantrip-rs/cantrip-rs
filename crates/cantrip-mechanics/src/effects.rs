@@ -4240,15 +4240,14 @@ pub fn untap_all_creatures_you_control(g: &mut dyn Game, item: &StackItem) -> Re
 }
 
 /// "Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an
-/// additional main phase" (CR 701.26b, 508.1, 500.8): Own the Day and Waves of Aggression. The untap is
+/// additional main phase" (CR 701.26b, 508.1, 500.8): Relentless Assault, Fury of the Horde, Own the Day and Waves of
+/// Aggression. The untap is
 /// [`untap_creatures_that_attacked_this_turn`]; the phases follow this individual main phase, and only while a main phase is
 /// underway (CR 500.8): cast from a non-main step, they add nothing.
 pub fn untap_attackers_then_add_combat_and_main_phases(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
     untap_creatures_that_attacked_this_turn(g);
     g.end_sentence();
-    if g.state().turn.step().is_main() {
-        g.add_phases(PhaseAnchor::Current, &[PhaseSpec::Whole(Phase::Combat), PhaseSpec::Whole(Phase::Main)]);
-    }
+    add_combat_and_main_after_this_main_phase(g);
     Ok(())
 }
 
@@ -7137,6 +7136,45 @@ pub fn untap_attackers_and_add_a_combat_phase(g: &mut dyn Game, _: &StackItem) -
     g.end_sentence();
     g.add_combat_phase();
     Ok(())
+}
+
+/// "Untap all creatures you control. After this phase, there is an additional combat phase" (CR 701.26b, 500.8): the ability's
+/// controller's creatures untapped together, then a combat phase directly after this one. Aurelia, the Warleader, Anzrag, the
+/// Quake-Mole and Éomer, Marshal of Rohan print it.
+pub fn untap_your_creatures_and_add_a_combat_phase(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    untap_all_creatures_you_control(g, item)?;
+    g.end_sentence();
+    g.add_combat_phase();
+    Ok(())
+}
+
+/// "Untap it. After this phase, there is an additional combat phase" (CR 701.26b, 500.8), where "it" is the creature the
+/// triggered ability is about. Genji Glove and Finest Hour print it.
+pub fn untap_it_and_add_a_combat_phase(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(creature) = item.subject {
+        g.untap(creature);
+    }
+    g.end_sentence();
+    g.add_combat_phase();
+    Ok(())
+}
+
+/// "Untap target creature. After this phase, there is an additional combat phase" (CR 701.26b, 500.8): every target still legal is
+/// untapped. Raph & Leo, Sibling Rivals, Fear of Missing Out and the emblem of Zariel, Archduke of Avernus print it.
+pub fn untap_targets_and_add_a_combat_phase(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    untap_targets(g, item)?;
+    g.end_sentence();
+    g.add_combat_phase();
+    Ok(())
+}
+
+/// "After this main phase, there is an additional combat phase followed by an additional main phase" (CR 500.8): directly after
+/// the main phase this resolves in. In any other phase there is no "this main phase" and nothing is added.
+/// `untap_attackers_then_add_combat_and_main_phases` and Seize the Day use it.
+pub fn add_combat_and_main_after_this_main_phase(g: &mut dyn Game) {
+    if g.state().turn.step().is_main() {
+        g.add_phases(PhaseAnchor::Current, &[PhaseSpec::Whole(Phase::Combat), PhaseSpec::Whole(Phase::Main)]);
+    }
 }
 
 /// "Untap all attacking creatures" (CR 701.26b, 508.1k): every creature attacking as this is done, whoever controls it, untapped

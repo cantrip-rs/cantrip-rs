@@ -7,15 +7,6 @@ fn during_combat_on_your_turn(q: &dyn Query, asker: &Asker) -> bool {
     combat::during_combat(q) && q.state().turn.active == asker.controller
 }
 
-/// "Untap all creatures you control. After this phase, there is an additional combat phase" (CR 701.26b, 500.8): the untap is
-/// [`effects::untap_all_creatures_you_control`]; the added combat phase follows this one directly, with no main phase between.
-fn untap_all_creatures_and_add_a_combat_phase(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::untap_all_creatures_you_control(g, item)?;
-    g.end_sentence();
-    g.add_combat_phase();
-    Ok(())
-}
-
 /// Each mode is chosen on its own (CR 700.2); neither has a target. Entwined, the double strike comes first (CR 702.42b).
 static MODAL: ModalDef = entwine::modal(&[
     mode(
@@ -23,7 +14,7 @@ static MODAL: ModalDef = entwine::modal(&[
         "Creatures you control gain double strike until end of turn.",
     ),
     mode(
-        untap_all_creatures_and_add_a_combat_phase,
+        effects::untap_your_creatures_and_add_a_combat_phase,
         "Untap all creatures you control. After this phase, there is an additional combat phase.",
     ),
 ]);
