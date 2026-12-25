@@ -1,0 +1,55 @@
+# Hit counters count whatever put them on the cards: Ravenloft Adventurer's replacement exiles Memnite and Crimson Kobolds, killed by
+# Pyroclasm, each with a hit counter. Etrata then exiles Phyrexian Walker, the third, and Bot2 loses the game (CR 104.3e).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Etrata, the Silencer
+Ravenloft Adventurer
+Pyroclasm
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Crimson Kobolds
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Etrata, the Silencer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ravenloft Adventurer.Cast
+Bot1.Search(Swamp)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Upkeep]
+Bot1.Modes(Forge)
+Bot1.Target(Bot1.Battlefield.Ravenloft Adventurer)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Memnite.Counters.Hit = 1
+? Bot2.Exile.Crimson Kobolds.Counters.Hit = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Etrata, the Silencer > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won

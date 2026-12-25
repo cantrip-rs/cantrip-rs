@@ -1,0 +1,11 @@
+{
+  "name": "Etrata, the Silencer",
+  "manaCost": "{2}{U}{B}",
+  "type": "Legendary Creature — Vampire Assassin",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Etrata can't be blocked.\nWhenever Etrata deals combat damage to a player, exile target creature that player controls and put a hit counter on that card. That player loses the game if they own three or more exiled cards with hit counters on them. Etrata's owner shuffles Etrata into their library.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}
