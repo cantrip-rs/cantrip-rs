@@ -1,0 +1,6 @@
+{
+  "name": "Goblin War Cry",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent chooses a creature they control. Other creatures they control can't block this turn."
+}
