@@ -1,0 +1,39 @@
+# Hidden Guerrillas: "When an opponent casts an artifact spell, if this permanent is an enchantment" (CR 603.4). Bot2 casts two
+# Ornithopters on turn 2, one after the other. The first makes it a 5/3 Soldier creature. It is no enchantment any more as the second
+# is cast, so nothing triggers.
+
+[Bot1 Deck]
+Forest
+Hidden Guerrillas
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hidden Guerrillas.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hidden Guerrillas.Types = Creature
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Hidden Guerrillas.Types = Creature
+Bot1.Battlefield.Hidden Guerrillas.Subtypes = Soldier
+Bot1.Battlefield.Hidden Guerrillas.Power = 5
+Bot1.Battlefield.Hidden Guerrillas.Toughness = 3
