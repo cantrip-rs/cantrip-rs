@@ -1,0 +1,53 @@
+# Sawtooth Loon {2}{W}{U}: "draw two cards, then put two cards from your hand on the bottom of your library". Bot1 holds an Island, draws
+# Plains and Forest, may not put all three back, and keeps the Forest (CR 121.1). "Return a white or blue creature you control to its
+# owner's hand": the red Mountain Goat and Bot2's white Savannah Lions are refused; the blue Cloud Sprite returns (CR 105.2, 608.2d).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Cloud Sprite
+Mountain Goat
+Sawtooth Loon
+Island
+Plains
+Forest
+Swamp x12
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain Goat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sawtooth Loon.Cast
+! Bot1.Choose(Plains; Island; Forest)
+Bot1.Choose(Plains; Island)
+! Bot1.Choose()
+! Bot1.Choose(Mountain Goat)
+! Bot1.Choose(Bot2.Battlefield.Savannah Lions)
+Bot1.Choose(Cloud Sprite)
+? Bot1.Hand = Cloud Sprite; Forest
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Count = 14
+Bot1.Battlefield = Mountain Goat; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire; Sawtooth Loon
