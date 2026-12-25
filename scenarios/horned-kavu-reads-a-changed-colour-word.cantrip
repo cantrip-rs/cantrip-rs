@@ -1,0 +1,38 @@
+# Sleight of Mind changes "red" to "blue" in Horned Kavu's text while it is a spell, and the permanent keeps the change (CR 612.1,
+# 400.7a): "return a blue or green creature you control". The red Mountain Goat is now refused and the blue Cloud Sprite returns.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mountain Goat
+Cloud Sprite
+Horned Kavu
+Sleight of Mind
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain Goat.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Horned Kavu.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Horned Kavu)
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+! Bot1.Choose(Mountain Goat)
+Bot1.Choose(Cloud Sprite)
+? Bot1.Hand.Cloud Sprite.Power = 1
+
+[Expect]
+Bot1.Battlefield = Horned Kavu; Mountain Goat; Mox Emerald; Mox Ruby; Mox Sapphire

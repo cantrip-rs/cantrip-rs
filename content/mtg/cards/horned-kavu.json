@@ -1,0 +1,8 @@
+{
+  "name": "Horned Kavu",
+  "manaCost": "{R}{G}",
+  "type": "Creature — Kavu",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, return a red or green creature you control to its owner's hand."
+}

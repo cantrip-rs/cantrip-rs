@@ -1,0 +1,46 @@
+# Horned Kavu {R}{G} (Mox Ruby, Mox Emerald): "When this creature enters, return a red or green creature you control to its
+# owner's hand" (CR 603.2, 608.2d). Mountain Goat ({R}) goes back to hand; Ornithopter ({0}, colorless) is refused.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mountain Goat
+Ornithopter
+Horned Kavu
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain Goat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Horned Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Mountain Goat)
+
+[Expect]
+Bot1.Hand.Mountain Goat.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Horned Kavu.Power = 3
