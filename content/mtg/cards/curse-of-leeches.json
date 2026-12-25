@@ -1,0 +1,23 @@
+{
+  "name": "Curse of Leeches",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment — Aura Curse",
+  "oracleText": "Enchant player\nAs this permanent transforms into Curse of Leeches, attach it to a player.\nAt the beginning of enchanted player's upkeep, they lose 1 life and you gain 1 life.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+  "keywords": [
+    "Daybound"
+  ],
+  "backFace": {
+    "name": "Leeching Lurker",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Creature — Leech Horror",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "Lifelink\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)",
+    "keywords": [
+      "Lifelink",
+      "Nightbound"
+    ]
+  }
+}
