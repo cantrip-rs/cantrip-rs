@@ -1,0 +1,8 @@
+{
+  "name": "Mirrorwood Treefolk",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Treefolk",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "{2}{R}{W}: The next time damage would be dealt to this creature this turn, that damage is dealt to any target instead."
+}
