@@ -1,0 +1,68 @@
+# Grimoire Thief: "cards exiled with this creature" are those this one's own ability exiled (CR 607.2a). Bot1 has two Thieves; only
+# the first has been tapped, and it exiled a Lightning Bolt. On turn 4 Bot2 casts Lightning Bolt. The second Thief's ability turns
+# nothing up and counters nothing: the three cards stay face down and the Bolt deals its 3.
+
+[Bot1 Deck]
+Black Lotus
+Grimoire Thief
+Twiddle
+Grimoire Thief
+Mox Sapphire
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Lightning Bolt
+Grizzly Bears
+Duress
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grimoire Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Grimoire Thief)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grimoire Thief.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot1.Battlefield.Grimoire Thief#1.Tapped = true
+? Bot1.Battlefield.Grimoire Thief#2.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Grimoire Thief#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Exile = (face down); (face down); (face down)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 17
+Exile.Count = 3
+Bot1.Sees.Bot2.FaceDownExile = Lightning Bolt; Grizzly Bears; Duress
+Bot1.Battlefield.Grimoire Thief#2 = (absent)

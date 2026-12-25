@@ -1,0 +1,8 @@
+{
+  "name": "Grimoire Thief",
+  "manaCost": "{U}{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes tapped, exile the top three cards of target opponent's library face down.\nYou may look at cards exiled with this creature.\n{U}, Sacrifice this creature: Turn all cards exiled with this creature face up. Counter all spells with those names."
+}
