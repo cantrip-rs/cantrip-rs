@@ -1,0 +1,39 @@
+# The two players choose in turn order from the active player (CR 101.4). With Leyline of Anticipation Bot1 casts Null Chamber in Bot2's
+# upkeep: Bot2 names Ornithopter first and Bot1 Memnite after it. Bot2 may cast neither.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Black Lotus
+Mox Pearl
+Null Chamber
+Island x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x17
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Null Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Name(Ornithopter)
+Bot1.Name(Memnite)
+? Bot1.Battlefield.Null Chamber.ChosenName = Ornithopter
+? Bot1.Battlefield.Null Chamber.ChosenNames = Memnite
+[T2 Bot2.Main1]
+! Bot2.Hand.Memnite.Cast
+! Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Phyrexian Walker
