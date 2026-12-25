@@ -1,0 +1,68 @@
+# Solidarity of Heroes at three targets costs {3}{G}{G}{G} (strive, CR 601.2f): Black Lotus and three Moxen pay it exactly. A
+# Mox is refused as a target. Bot1's Walking Ballista goes from two +1/+1 counters to four, Bot2's from one to two, and Icatian
+# Javelineers, with a javelin counter and no +1/+1 counter, is unchanged (CR 701.10e). The counters are still there on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Walking Ballista
+Black Lotus
+Mox Pearl
+Mox Ruby
+Solidarity of Heroes
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Walking Ballista
+Icatian Javelineers
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Icatian Javelineers.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+? Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Solidarity of Heroes.Cast
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot1.Battlefield.Walking Ballista; Bot2.Battlefield.Walking Ballista; Bot2.Battlefield.Icatian Javelineers)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 4
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Icatian Javelineers.Counters.Javelin = 1
+Bot2.Battlefield.Icatian Javelineers.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard = Solidarity of Heroes; Black Lotus; Black Lotus

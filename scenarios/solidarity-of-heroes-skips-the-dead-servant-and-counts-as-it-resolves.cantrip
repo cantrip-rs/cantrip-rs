@@ -1,0 +1,60 @@
+# Solidarity of Heroes at two Servants of the Scale costs {2}{G}{G} (strive, CR 601.2f). Bot2's Lightning Bolt kills one in
+# response, and its dies trigger puts its counter on the other. The Servant still a legal target has two +1/+1 counters as the
+# spell resolves, and they become four (CR 608.2b, 608.2h, 701.10e).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Servant of the Scale
+Servant of the Scale
+Black Lotus
+Mox Jet
+Solidarity of Heroes
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Solidarity of Heroes.Cast
+Bot1.Target(Bot1.Battlefield.Servant of the Scale#1; Bot1.Battlefield.Servant of the Scale#2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Servant of the Scale#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Servant of the Scale.Power = 4
+Bot1.Battlefield.Servant of the Scale.Toughness = 4
+Bot1.Graveyard = Solidarity of Heroes; Servant of the Scale; Black Lotus

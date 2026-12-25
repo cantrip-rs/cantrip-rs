@@ -1,0 +1,42 @@
+# Solidarity of Heroes at two targets costs {2}{G}{G} (strive, CR 601.2f). The pool of {B}{B}{B}{G} has enough mana in all but
+# only one green, so the cast is taken back (CR 601.2h, 734.1) with the mana still there; at the Servant of the Scale alone it
+# costs {1}{G}, and its one counter becomes two.
+
+[Bot1 Deck]
+Mox Emerald
+Servant of the Scale
+Memnite
+Black Lotus
+Solidarity of Heroes
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Solidarity of Heroes.Cast
+Bot1.Target(Bot1.Battlefield.Servant of the Scale; Bot1.Battlefield.Memnite)
+Bot1.Cancel
+? Stack.Count = 0
+? Bot1.Mana = {B}{B}{B}{G}
+Bot1.Hand.Solidarity of Heroes.Cast
+Bot1.Target(Bot1.Battlefield.Servant of the Scale)
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 2
+Bot1.Graveyard = Solidarity of Heroes; Black Lotus
