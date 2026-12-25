@@ -1,0 +1,6 @@
+{
+  "name": "General's Regalia",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{3}: The next time a source of your choice would deal damage to you this turn, that damage is dealt to target creature you control instead."
+}

@@ -1,0 +1,77 @@
+# General's Regalia: "{3}: The next time a source of your choice would deal damage to you this turn, that damage is
+# dealt to target creature you control instead" (CR 609.7a, 614.9). Bot2 casts Lightning Bolt at Bot1. Bot2's Memnite is
+# refused as the target ("you control"); with Bot1's Yoked Ox (0/4) as the target and the Bolt as the source, the Ox is
+# dealt 3. Bot2's Shock is another source, and is dealt to Bot1.
+
+[Bot1 Deck]
+Mox Ruby x3
+Mox Pearl
+General's Regalia
+Yoked Ox
+Island x25
+
+[Bot2 Deck]
+Mox Ruby x2
+Memnite
+Lightning Bolt
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.General's Regalia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+! Bot1.Battlefield.General's Regalia.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.General's Regalia.Activate(Bot1.Battlefield.Yoked Ox)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Yoked Ox.Damage = 3
+? Bot1.Life = 20
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Yoked Ox.Damage = 3
