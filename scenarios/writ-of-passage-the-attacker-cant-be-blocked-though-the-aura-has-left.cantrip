@@ -1,0 +1,47 @@
+# The trigger is about the creature that attacked, not about the Aura (CR 113.7a): Bot2 returns Writ of Passage to
+# Bot1's hand in response, and the Savannah Lions still can't be blocked.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Writ of Passage
+Plains x3
+Plains x12
+
+[Bot2 Deck]
+Mox Sapphire x2
+Boomerang
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Writ of Passage.Cast(Savannah Lions)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Boomerang.Cast(Writ of Passage)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Writ of Passage.Colors = Blue
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.CantBeBlocked = true
+! Bot2.Block(Memnite > Savannah Lions)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

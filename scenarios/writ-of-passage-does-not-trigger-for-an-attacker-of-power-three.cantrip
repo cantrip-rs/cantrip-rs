@@ -1,0 +1,40 @@
+# Coral Commando is 3/2: enchanted with Writ of Passage it attacks and nothing triggers (CR 603.4), and Bot2's
+# Ornithopter blocks it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Coral Commando
+Writ of Passage
+Island
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Coral Commando.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Writ of Passage.Cast(Coral Commando)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Coral Commando > Bot2)
+? Stack.Count = 0
+Bot2.Block(Ornithopter > Coral Commando)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Writ of Passage.AttachedTo = Coral Commando
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
