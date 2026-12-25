@@ -3592,6 +3592,13 @@ pub fn each_player_loses_life<const N: i32>(g: &mut dyn Game, _item: &StackItem)
     Ok(())
 }
 
+/// "Destroy this [permanent]" (CR 701.8a) as an ability's whole effect: the source, unless it is a new object by then (CR 400.7).
+/// Experimental Frenzy, Fasting ("when you draw a card") and Sandals of Abdallah ("when that creature dies this turn") print it.
+pub fn destroy_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.destroy(item.object);
+    Ok(())
+}
+
 /// "Sacrifice this [permanent]" (CR 701.21a): the ability's source, sacrificed by the ability's controller - by no one when
 /// another player has gained control of it since. City of Traitors and Carnage, Crimson Chaos print it.
 pub fn sacrifice_self(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -3959,6 +3966,13 @@ pub fn sacrifice_this_unless_pay(g: &mut dyn Game, item: &StackItem, payment: Co
         g.sacrifice(item.controller, &[item.object]);
     }
     Ok(())
+}
+
+/// "At the beginning of your upkeep, sacrifice this unless you sacrifice a land" (CR 118.12, 701.21a): any land its controller
+/// controls pays, a land token too; a player with no land is not asked, and the permanent goes. Bog Elemental, The Gitrog Monster
+/// and Territorial Dispute print it.
+pub fn sacrifice_this_unless_you_sacrifice_a_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    sacrifice_this_unless_pay(g, item, sacrifice(1, crate::targets::filters::land))
 }
 
 /// "You may pay {X}. When you do, ..." (CR 107.3f, 118.12, 603.12): the ability's controller chooses X as they pay it, 0 included;
@@ -5075,6 +5089,18 @@ pub fn exile_first_target_then_scry<const N: usize>(g: &mut dyn Game, item: &Sta
 pub fn exile_first_target_with_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(permanent) = crate::targets::object(g, item, 0) {
         g.exile_with(&[permanent], g.linked(item), false);
+    }
+    Ok(())
+}
+
+/// "Exile target spell", remembered as exiled with the ability's source (CR 607.2a): the spell leaves the stack without being
+/// countered (CR 701.6a), so one that can't be countered is exiled too (its ruling), and an exiled copy of a spell ceases to exist
+/// (CR 707.10a). Nothing happens if the target is no longer legal (CR 608.2b). Spell Queller and Ashiok's Erasure print it.
+pub fn exile_first_target_spell_with_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.remove_spell(spell, CounterTo::Exile);
+    if let Some(exiled) = g.obj(spell).became {
+        g.link_exiled(&[exiled], g.linked(item));
     }
     Ok(())
 }
