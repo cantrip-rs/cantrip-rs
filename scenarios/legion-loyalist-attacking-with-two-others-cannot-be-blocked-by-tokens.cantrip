@@ -1,0 +1,73 @@
+# Legion Loyalist (R, 1/1 haste): on attack with two others, creatures you control gain first strike and trample until end of turn; they can't be blocked by creature tokens this turn.
+# Turn 9: Bot2 has two Thopter tokens from Whirler Rogue (cast turn 8). Thraben Inspector, Akrasan Squire and Legion Loyalist attack.
+# The rule covers every creature Bot1 controls, so a Thopter is refused as a blocker for Inspector and for Legion. Whirler Rogue
+# (not a token) blocks Inspector. Squire and Legion are unblocked for 1 + 1 = 2 (Bot2 20 -> 18).
+
+[Bot1 Deck]
+Plains
+Legion Loyalist
+Thraben Inspector
+Akrasan Squire
+Plains
+Mountain
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x7
+Whirler Rogue
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Island#4.Activate
+Bot2.Hand.Whirler Rogue.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Thopter Token#2.Power = 1
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Legion Loyalist.Cast
+Bot1.Attack(Thraben Inspector > Bot2; Akrasan Squire > Bot2; Legion Loyalist > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot2.Block(Thopter Token#1 > Thraben Inspector)
+! Bot2.Block(Thopter Token#2 > Legion Loyalist)
+Bot2.Block(Whirler Rogue > Thraben Inspector)
+? Bot2.Battlefield.Whirler Rogue.Keywords = (absent)
+[T10 Bot2.End]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Legion Loyalist.Keywords = Haste
