@@ -1,0 +1,51 @@
+# Infernal Tribute: "Sacrifice a nontoken permanent". A Goblin token made by Dragon Fodder cannot be sacrificed for it (CR 111.1),
+# nor can Bot2's Island, since a player sacrifices only permanents they control (CR 701.21a). A spent Gleemox can be.
+
+[Bot1 Deck]
+Gleemox x5
+Infernal Tribute
+Dragon Fodder
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Infernal Tribute.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.Hand = Forest
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Infernal Tribute.Activate
+! Bot1.Choose(Goblin Token)
+! Bot1.Choose(Island)
+Bot1.Choose(Gleemox)
+Bot1.Pass
+Bot2.Pass
+
+
+[Expect]
+Turn = 3
+Bot1.Hand = Forest; Plains
+Bot1.Graveyard = Gleemox; Dragon Fodder
+Bot1.Battlefield.Count = 7
+Bot2.Battlefield = Island
