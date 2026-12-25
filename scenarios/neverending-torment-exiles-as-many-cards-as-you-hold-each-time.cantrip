@@ -1,0 +1,63 @@
+# Three players. Neverending Torment takes as many cards as Bot1 holds as it resolves (CR 608.2h), of any kind, no fewer and no more (CR
+# 701.23d): five from Bot2. Bot1 then plays a land, so the copy that epic makes on turn 4 (CR 702.50a) takes four, from Bot3, its new
+# target (CR 707.10c). On turn 7 Bot1, holding four again, aims the copy at Bot1 itself: "target player". Mox Jet can't be cast between.
+
+[Bot1 Deck]
+Black Lotus x2
+Neverending Torment
+Mox Jet
+Island x4
+Swamp x5
+Plains x2
+Swamp x10
+
+[Bot2 Deck]
+Island x8
+Forest
+Mountain
+Swamp
+Plains
+Lightning Bolt
+Island x10
+
+[Bot3 Deck]
+Island x8
+Forest
+Mountain
+Swamp
+Plains
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Neverending Torment.Cast(Bot2)
+? Bot1.Mana =
+? Bot1.Hand = Island; Island; Island; Island; Mox Jet
+! Bot1.Search()
+! Bot1.Search(Forest; Mountain; Swamp; Plains)
+Bot1.Search(Forest; Mountain; Swamp; Plains; Lightning Bolt)
+? Exile.Count = 5
+! Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+[T4 Bot1.Upkeep]
+Bot1.Target(Bot3)
+! Bot1.Search(Forest; Mountain; Swamp; Plains; Lightning Bolt)
+Bot1.Search(Forest; Mountain; Swamp; Lightning Bolt)
+? Turn = 4
+? Exile.Count = 9
+Bot1.Hand.Island.Play
+[T7 Bot1.Upkeep]
+Bot1.Target(Bot1)
+Bot1.Search(Plains; Plains; Swamp; Swamp)
+? Turn = 7
+[T7 Bot1.Main1]
+
+[Expect]
+Exile.Count = 13
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1
+Bot3.Shuffles = 1

@@ -1,0 +1,40 @@
+# X is the number of cards in Bot1's hand at each resolution (CR 608.2h). As the spell resolves it is one; with that Island played, the
+# copy at the upkeep of turn 3 (CR 702.50a) has X zero: no card is exiled and Bot2's library is still shuffled (CR 701.24a). On turn 7
+# X is two and the library holds one card, so all of it goes (CR 701.23d).
+
+[Bot1 Deck]
+Black Lotus x2
+Neverending Torment
+Mox Jet
+Mox Pearl
+Mox Ruby
+Island
+Island x13
+
+[Bot2 Deck]
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Neverending Torment.Cast(Bot2)
+Bot1.Search(Island)
+? Exile.Count = 1
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+? Exile.Count = 1
+? Bot2.Shuffles = 2
+[T5 Bot1.Upkeep]
+Bot1.Search(Island)
+[T7 Bot1.Draw]
+? Turn = 7
+
+[Expect]
+Exile.Count = 3
+Bot2.Library.Count = 0
+Bot2.Shuffles = 4
