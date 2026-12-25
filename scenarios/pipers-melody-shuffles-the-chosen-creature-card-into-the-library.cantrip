@@ -1,0 +1,55 @@
+# Piper's Melody {G} (CR 701.24a): "Shuffle any number of target creature cards from your graveyard into your library." Bot1's Dismember kills its own
+# Ornithopter (paid with Mox Jet's black, Mox Emerald's generic, and 2 life); Piper's Melody, paid with Black Lotus's green, targets that creature card
+# and shuffles it in: 15 library cards become 16. The Lotus, Dismember and Piper's Melody are left in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Black Lotus
+Ornithopter
+Dismember
+Piper's Melody
+Island x2
+Mountain x15
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dismember.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Piper's Melody.Cast
+Bot1.Target(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Shuffles = 1
+? Bot1.Library.Count = 16
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Shuffles = 1
+Bot1.Library.Count = 16
+Bot1.Life = 18
