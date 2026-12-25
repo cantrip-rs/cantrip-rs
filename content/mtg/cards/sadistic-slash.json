@@ -1,0 +1,6 @@
+{
+  "name": "Sadistic Slash",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -5/-5 until end of turn.\nMayhem {1}{B} (You may cast this card from your graveyard for {1}{B} if you discarded it this turn.)"
+}
