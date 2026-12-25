@@ -1,0 +1,68 @@
+# Ludevic, Necrogenius exiles Memnite to pay for his ability. In response Bot2, whose Leyline of Anticipation lets it cast anything
+# at any time, casts Ruin Processor and puts Memnite back into Bot1's graveyard. Ludevic still transforms, but there is no card to
+# copy and nothing to count: a plain 4/4 Olag (CR 609.3).
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Ludevic, Necrogenius
+Black Lotus x2
+Memnite
+Island x30
+
+[Bot2 Deck]
+Black Lotus x2
+Leyline of Anticipation
+Black Lotus x3
+Ruin Processor
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ludevic, Necrogenius.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Leyline of Anticipation.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Ludevic, Necrogenius.Activate(X: 1)
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ruin Processor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite)
+? Bot1.Graveyard.Memnite.Power = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Olag, Ludevic's Hubris.Power = 4
+Bot1.Battlefield.Olag, Ludevic's Hubris.Toughness = 4
+Bot1.Battlefield.Olag, Ludevic's Hubris.Types = Creature
+Bot1.Battlefield.Olag, Ludevic's Hubris.Subtypes = Zombie
+Bot1.Battlefield.Olag, Ludevic's Hubris.Counters.PlusOnePlusOne = (absent)
+Exile.Count = 0
