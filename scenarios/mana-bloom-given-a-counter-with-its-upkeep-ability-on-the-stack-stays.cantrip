@@ -1,0 +1,54 @@
+# Mana Bloom's intervening "if" is asked again as the ability resolves (CR 603.4). In turn 5's upkeep Bot1's second Bloom, with
+# no counters, triggers and the first, with two, does not. In response Resourceful Defense moves one counter onto the second
+# Bloom, so its ability does nothing and it stays.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald x4
+Mana Bloom x2
+Resourceful Defense
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Mana Bloom.Cast(X: 2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Resourceful Defense.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Mana Bloom.Cast(X: 0)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Battlefield.Resourceful Defense.Activate
+Bot1.Target(Mana Bloom#1)
+Bot1.Target(Mana Bloom#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters(Mana Bloom#1: Charge 1)
+? Stack.Count = 1
+? Bot1.Battlefield.Mana Bloom#2.Counters.Charge = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Emerald; Mox Emerald; Mox Emerald; Mox Emerald; Mana Bloom; Mana Bloom; Resourceful Defense
+Bot1.Battlefield.Mana Bloom#1.Counters.Charge = 1
+Bot1.Battlefield.Mana Bloom#2.Counters.Charge = 1
