@@ -1,0 +1,50 @@
+# Illusionist's Bracers: on Llanowar Elves, whose ability is a mana ability, they trigger on nothing (CR 605.1a), and Prodigal
+# Pyromancer, not equipped, is not copied: Bot2 takes 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Prodigal Pyromancer
+Illusionist's Bracers
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Prodigal Pyromancer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Illusionist's Bracers.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Illusionist's Bracers.Activate(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Llanowar Elves.Activate
+? Stack.Count = 0
+? Bot1.Mana = {G}
+Bot1.Battlefield.Prodigal Pyromancer.Activate(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
