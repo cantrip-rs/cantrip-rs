@@ -1,0 +1,61 @@
+# Village Reavers: "Wolves and Werewolves you control have haste." On turn 3, night since Bot2 cast nothing on turn 2,
+# Fearless Pup has haste and Elvish Mystic has not. Artificial Evolution (CR 612.2) turns "Wolves" into "Elves": then
+# the Mystic has haste and can attack the turn it came in, and the Pup has lost it and can't. The Reavers, a Werewolf,
+# keep it.
+
+[Bot1 Deck]
+Black Lotus x2
+Village Watch
+Mox Ruby
+Mox Emerald
+Fearless Pup
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Island
+Artificial Evolution
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Village Watch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? DayNight = Night
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fearless Pup.Keywords = FirstStrike; Haste
+? Bot1.Battlefield.Elvish Mystic.Keywords = (absent)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Village Reavers)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Wolf)
+Bot2.Modes(Elf)
+? Bot1.Battlefield.Fearless Pup.Keywords = FirstStrike
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Fearless Pup > Bot2)
+Bot1.Attack(Elvish Mystic > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Elvish Mystic.Keywords = Haste
+Bot1.Battlefield.Village Reavers.Keywords = Haste; Nightbound

@@ -1,0 +1,36 @@
+# Village Watch by day (CR 702.10, 702.145): Bot1 casts it on turn 1 with two Black Lotus, paying {4}{R}. Its own haste lets it
+# attack that turn, so Bot2 takes 4. It is the front face: Keywords are Daybound; Haste, and it is not transformed. Day comes
+# with the daybound permanent entering, since neither day nor night was set.
+
+[Bot1 Deck]
+Black Lotus x2
+Village Watch
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Village Watch.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Village Watch > Bot2)
+[T1 Bot1.Main2]
+? DayNight = Day
+? Bot2.Life = 16
+? Bot1.Battlefield.Village Watch.Power = 4
+? Bot1.Battlefield.Village Watch.Toughness = 3
+? Bot1.Battlefield.Village Watch.Keywords = Daybound; Haste
+? Bot1.Battlefield.Village Watch.Transformed = (absent)
+
+[Expect]
+Turn = 1
+DayNight = Day
+Bot1.Battlefield.Village Watch.Power = 4
+Bot1.Battlefield.Village Watch.Toughness = 3
+Bot1.Battlefield.Village Watch.Keywords = Daybound; Haste
+Bot1.Battlefield.Village Watch.Transformed = (absent)
+Bot2.Life = 16
