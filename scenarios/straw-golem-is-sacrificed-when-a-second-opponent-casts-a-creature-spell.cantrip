@@ -1,0 +1,35 @@
+# Straw Golem watches every opponent: in a three-player game Bot3's Llanowar Elves is a creature spell an opponent cast, so the
+# Golem is sacrificed before the Elves resolve (CR 603.2, 102.2).
+[Bot1 Deck]
+Straw Golem
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Straw Golem.Cast
+[T3 Bot3.Main1]
+? Bot1.Battlefield.Straw Golem.Power = 2
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+? Stack.Count = 2
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Straw Golem = (absent)
+? Stack.Count = 1
+[T3 Bot3.Main2]
+
+[Expect]
+Bot1.Graveyard = Straw Golem
+Bot3.Battlefield.Llanowar Elves.Power = 1

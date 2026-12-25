@@ -1,0 +1,8 @@
+{
+  "name": "Straw Golem",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Golem",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When an opponent casts a creature spell, sacrifice this creature."
+}

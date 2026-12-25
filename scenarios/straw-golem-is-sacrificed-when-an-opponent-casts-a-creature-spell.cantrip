@@ -1,0 +1,45 @@
+# Straw Golem {1}: "When an opponent casts a creature spell, sacrifice this creature." Bot1 casts the Golem on turn 1 with
+# its Plains. On turn 2 Bot2 casts Llanowar Elves, a creature spell: the trigger goes on the stack above it and the Golem
+# is sacrificed before the Elves resolve (CR 603.2, 601.2i). Only the Golem's controller's graveyard changes.
+
+[Bot1 Deck]
+Straw Golem
+Plains
+Forest
+Llanowar Elves
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Straw Golem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Straw Golem.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast(Spend: G)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Straw Golem = (absent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Straw Golem
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
