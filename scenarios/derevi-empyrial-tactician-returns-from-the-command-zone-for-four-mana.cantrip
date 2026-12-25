@@ -1,0 +1,64 @@
+# Derevi's third ability works from the command zone (CR 113.6b, 602.2): Bolted on turn 2 and put into the command zone (CR 903.9a),
+# Derevi is put back onto the battlefield on turn 3 for {1}{G}{W}{U} with no commander tax (it is an ability, not a cast). The
+# Swamp played on turn 3 supplies the fourth mana. The new Derevi is a new object and enters untapped.
+[Format]
+Commander
+[Bot1 Commander]
+Derevi, Empyrial Tactician
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Swamp x30
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Command.Derevi, Empyrial Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Derevi, Empyrial Tactician)
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Command.Derevi, Empyrial Tactician.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Swamp#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+
+[Expect]
+Bot1.Battlefield.Derevi, Empyrial Tactician.Keywords = Flying
+Bot1.Battlefield.Derevi, Empyrial Tactician.Tapped = false
+Stack.Count = 0

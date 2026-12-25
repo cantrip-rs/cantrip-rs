@@ -1,0 +1,56 @@
+# Bot1 activates Derevi's command-zone ability twice on turn 5, the second time in response to the first. The second to be activated
+# resolves first and puts Derevi onto the battlefield; the other finds no Derevi in the command zone, for the one on the battlefield is
+# a new object (CR 400.7), and does nothing. Derevi enters once, and one enters trigger untaps Mox Emerald.
+
+[Format]
+Commander
+[Bot1 Commander]
+Derevi, Empyrial Tactician
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Plains
+Island
+Swamp x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Command.Derevi, Empyrial Tactician.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Command.Derevi, Empyrial Tactician.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield = Swamp; Plains; Island; Mox Emerald; Mox Pearl; Mox Sapphire; Derevi, Empyrial Tactician

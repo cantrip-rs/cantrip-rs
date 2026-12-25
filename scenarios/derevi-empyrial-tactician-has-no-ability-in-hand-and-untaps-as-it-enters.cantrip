@@ -1,0 +1,36 @@
+# Derevi's last ability functions only in the command zone (CR 113.6b), so with four mana and Derevi in hand it isn't offered. Cast for
+# {G}{W}{U}, Derevi enters and its trigger untaps the Mox Emerald that helped to pay for it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Derevi, Empyrial Tactician
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Derevi, Empyrial Tactician.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Derevi, Empyrial Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = true
