@@ -1,0 +1,8 @@
+{
+  "name": "Dreamshaper Shaman",
+  "manaCost": "{5}{R}",
+  "type": "Enchantment Creature — Minotaur Shaman",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "At the beginning of your end step, you may pay {2}{R} and sacrifice a nonland permanent. If you do, reveal cards from the top of your library until you reveal a nonland permanent card. Put that card onto the battlefield and the rest on the bottom of your library in a random order."
+}
