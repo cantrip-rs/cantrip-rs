@@ -1,0 +1,6 @@
+{
+  "name": "Oath of Gideon",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Enchantment",
+  "oracleText": "When Oath of Gideon enters, create two 1/1 white Kor Ally creature tokens.\nEach planeswalker you control enters with an additional loyalty counter on it."
+}

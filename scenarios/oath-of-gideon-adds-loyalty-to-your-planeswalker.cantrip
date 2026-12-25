@@ -1,0 +1,35 @@
+# Oath of Gideon: each planeswalker you control enters with an additional loyalty counter (CR 614.1c, 122.6). Ajani Resolute
+# enters with its printed 2 loyalty plus one from Oath, so it has 3 on turn 3. Bot1 casts Oath on turn 1 with Black Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Oath of Gideon
+Ajani Resolute
+Plains x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Oath of Gideon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ajani Resolute.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ajani Resolute.Counters.Loyalty = 3
