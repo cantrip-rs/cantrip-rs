@@ -1,0 +1,52 @@
+# Cowardice {3}{U}{U}: Bot1 casts it on turn 1 with five mana, with Bot1's Ornithopter already on the battlefield. On turn 2 Bot2's
+# Shock targets that Ornithopter (CR 115.1). The trigger for "a creature becomes the target" resolves first and returns it to Bot1's
+# hand, so Shock has no legal target and fizzles (CR 608.2b).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Ornithopter
+Cowardice
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cowardice.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+LeftBattlefield = Ornithopter
+Bot2.Graveyard = Shock
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Ornithopter
