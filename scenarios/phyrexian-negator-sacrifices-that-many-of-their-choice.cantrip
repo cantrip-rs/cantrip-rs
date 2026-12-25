@@ -1,0 +1,36 @@
+# Phyrexian Negator: Bot2's Lightning Bolt deals 3 to the Negator, so Bot1 sacrifices three permanents of its choice out of
+# four (Swamp, Mox Jet, the Negator, Swamp), keeping the Negator. Black Lotus pays for the Negator on T1. Two players: T1 Bot1,
+# T2 Bot2, T3 Bot1, T4 Bot2.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Phyrexian Negator
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Negator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Negator)
+Bot1.Choose(Swamp; Swamp; Mox Jet)
+
+[Expect]
+Bot1.Battlefield = Phyrexian Negator
+Bot1.Battlefield.Phyrexian Negator.Keywords = Trample
+Bot1.Graveyard = Mox Jet; Swamp; Swamp; Black Lotus

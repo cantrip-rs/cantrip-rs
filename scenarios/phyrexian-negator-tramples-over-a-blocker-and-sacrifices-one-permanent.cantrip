@@ -1,0 +1,37 @@
+# Phyrexian Negator 5/5 trample: Bot2's Memnite blocks it, so 4 damage tramples over to Bot2 (CR 702.19b). Memnite deals 1 to the
+# Negator, so Bot1 sacrifices exactly one permanent: naming two is refused, and Bot1 gives up its Mox.
+[Bot1 Deck]
+Swamp
+Black Lotus
+Phyrexian Negator
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Negator.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Phyrexian Negator > Bot2)
+Bot2.Block(Memnite > Phyrexian Negator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Swamp; Mox Jet)
+Bot1.Choose(Mox Jet)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield = Swamp; Phyrexian Negator
+Bot1.Graveyard = Mox Jet; Black Lotus
+Bot2.Graveyard = Memnite

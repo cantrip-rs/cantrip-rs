@@ -1,0 +1,45 @@
+# Bot2 has taken Phyrexian Negator with Control Magic, and Bot1 deals 3 to it with Lightning Bolt. Bot2, who controls it, sacrifices
+# three permanents, and chooses its Island, its Mox and Control Magic, so the Negator goes back to Bot1, who sacrifices nothing.
+[Bot1 Deck]
+Swamp
+Black Lotus
+Phyrexian Negator
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Negator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Phyrexian Negator)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Phyrexian Negator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Bot1.Battlefield.Swamp)
+Bot2.Choose(Island; Mox Sapphire; Control Magic)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield =
+Bot1.Battlefield = Swamp; Phyrexian Negator; Mountain
+Bot1.Graveyard = Lightning Bolt; Black Lotus
