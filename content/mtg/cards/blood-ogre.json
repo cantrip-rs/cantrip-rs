@@ -1,0 +1,11 @@
+{
+  "name": "Blood Ogre",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Ogre Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)\nFirst strike (This creature deals combat damage before creatures without first strike.)",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
