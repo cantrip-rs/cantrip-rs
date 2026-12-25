@@ -4,12 +4,12 @@ use cantrip_mechanics::targets::filters::creature;
 use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
 
-/// "Remove any number of +1/+1 counters from among creatures you control" (CR 118.3, 122.1): `chosen::REMOVE_COUNTERS_AMONG` of the one
-/// kind, with X its number, announced up to the +1/+1 counters there are on those creatures.
+/// "Remove any number of +1/+1 counters from among creatures you control" (CR 118.3, 122.1): `chosen::REMOVE_X_COUNTERS_AMONG_ONE_OR_MORE`
+/// of the one kind, with none allowed: X is its number, announced up to the +1/+1 counters there are on those creatures.
 static REMOVE_PLUS_ONE_COUNTERS: PayRule = PayRule {
-    most: Some(|q, _, creatures| u32::try_from(creatures.iter().map(|&id| q.obj(id).counters(CounterKind::PlusOne).max(0)).sum::<i32>()).ok()),
+    least: 0,
     governs: "the number of +1/+1 counters you remove",
-    ..chosen::REMOVE_COUNTERS_AMONG
+    ..chosen::REMOVE_X_COUNTERS_AMONG_ONE_OR_MORE
 };
 
 /// "Frenzied Metabolism - ... This spell costs {2} less to cast for each counter removed this way" (CR 601.2b, 601.2f, 118.7a): how many
