@@ -106,6 +106,7 @@ pub mod escalate;
 pub mod epic;
 pub mod fabricate;
 pub mod fading;
+pub mod face_down_pile;
 pub mod ferocious;
 pub mod fight;
 pub mod escape;
