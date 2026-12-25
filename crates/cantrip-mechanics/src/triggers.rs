@@ -3586,6 +3586,16 @@ pub fn creature_you_control_attacks(q: &dyn Query, me: &Asker, event: &Event) ->
     }
 }
 
+/// "Whenever a creature you control with a +1/+1 counter on it attacks" (CR 508.3a, 603.2, 122.1): a creature its controller has
+/// attacks (the shared matcher, about that attacker) and, as the attack is declared, has a +1/+1 counter on it. It is not an
+/// intervening "if", so the counters are read again as the ability resolves. Byrke, Long-Ear of the Law and Elite Scaleguard
+/// print it.
+pub fn creature_you_control_with_a_plus_one_counter_attacks(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = creature_you_control_attacks(q, me, event)?;
+    let Target::Object(attacker) = fired.subject else { return None };
+    (q.obj(attacker).counters(CounterKind::PlusOne) > 0).then_some(fired)
+}
+
 /// "Whenever a creature attacks" (CR 508.3a, 603.2c): any player's, once for each creature declared as an attacker, whatever it
 /// attacks, and about that creature (`StackItem::subject`). A creature put onto the battlefield attacking was never declared
 /// (CR 508.4) and triggers nothing. Impulsive Maneuvers and Righteous Cause print it.
