@@ -1,0 +1,40 @@
+# Eye of Duskmantle: "You may play lands and cast spells from among cards in your graveyard you've surveilled this turn." Shows: the surveilled
+# Mountain is played from the graveyard for no life, and it is the turn's land play (CR 305.2): an Island in the hand is then refused.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Eye of Duskmantle
+Consider
+Island
+Island
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Eye of Duskmantle.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Mountain)
+Bot1.Graveyard.Mountain.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.LandsPlayed = 1
+Bot1.Battlefield = Gleemox; Eye of Duskmantle; Mountain

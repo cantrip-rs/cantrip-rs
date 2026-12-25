@@ -1,0 +1,12 @@
+{
+  "name": "Eye of Duskmantle",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Eye",
+  "power": 3,
+  "toughness": 8,
+  "oracleText": "Flying, lifelink\nYou may play lands and cast spells from among cards in your graveyard you've surveilled this turn. If you cast a spell this way, you pay life equal to its mana value rather than paying its mana cost.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}
