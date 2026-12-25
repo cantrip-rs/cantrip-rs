@@ -1,0 +1,33 @@
+# Amplify is no part of casting: it works "as this object enters", from anywhere (CR 702.38a). Bot2 discards a Feral Throwback to hand size on turn 2 and
+# still holds seven. Bot1 reanimates it (6 life), so it enters under Bot1's control and Bot1 reveals from Bot1's hand: Brushstrider, a Beast, for two
+# counters, and not Goblin Piker.
+
+[Bot1 Deck]
+Mox Jet
+Reanimate
+Brushstrider
+Goblin Piker
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Feral Throwback x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot2.Graveyard.Feral Throwback)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Goblin Piker)
+Bot1.Choose(Brushstrider)
+
+[Expect]
+Turn = 3
+Bot1.Life = 14
+Bot1.Revealed = Brushstrider
+Bot2.Revealed = (absent)
+Bot1.Battlefield.Feral Throwback.Counters.PlusOnePlusOne = 2

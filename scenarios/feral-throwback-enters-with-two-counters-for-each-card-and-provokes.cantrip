@@ -1,0 +1,48 @@
+# Feral Throwback ({4}{G}{G} 3/3, amplify 2, provoke), paid with exactly {G}{G}{G}{R}{R}{R}, reveals two Beast cards: two +1/+1 counters for each, a 7/7
+# (CR 702.38a). On turn 3 it attacks and provokes Bot2's Ornithopter, which must block it (CR 702.39a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Feral Throwback
+Brushstrider
+Arboreal Grazer
+Goblin Piker
+Island
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Feral Throwback.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Goblin Piker)
+Bot1.Choose(Brushstrider; Arboreal Grazer)
+? Bot1.Battlefield.Feral Throwback.Counters.PlusOnePlusOne = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Feral Throwback > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Accept
+! Bot2.Block(Count: 0)
+Bot2.Block(Ornithopter > Feral Throwback)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Feral Throwback.Power = 7
+Bot1.Battlefield.Feral Throwback.Toughness = 7
