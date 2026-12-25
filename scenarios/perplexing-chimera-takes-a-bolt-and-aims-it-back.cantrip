@@ -1,0 +1,44 @@
+# Perplexing Chimera: "Whenever an opponent casts a spell, you may exchange control of this creature and that spell. If you do, you may choose new
+# targets for the spell." Bot2 bolts Bot1; Bot1 takes the Bolt for the Chimera (CR 701.12b, 112.2) and aims it at Bot2 (CR 115.7d). The card goes to
+# its owner's graveyard.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Perplexing Chimera
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Perplexing Chimera.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Accept
+Bot1.Target(Bot2)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield = Mountain; Perplexing Chimera
+Bot2.Graveyard = Lightning Bolt
