@@ -1,0 +1,53 @@
+# Brazen Bluff has Last Night Together cast during combat (CR 608.2g), on Fanatical Firebrand, which attacked, and Bot2's Memnite. Both
+# get their counters and the Firebrand untaps, but "after this main phase" adds no combat phase outside a main phase (CR 500.8), and
+# nothing is barred: after combat comes the second main phase, then the end step.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Fanatical Firebrand
+Last Night Together
+Brazen Bluff
+Sol Ring
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Island
+Opt
+Memnite
+Island x28
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fanatical Firebrand)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brazen Bluff.Cast(Opt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.Choose(Last Night Together)
+Bot1.Target(Fanatical Firebrand; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fanatical Firebrand.Tapped = false
+? Bot1.Battlefield.Fanatical Firebrand.Power = 3
+? Bot2.Battlefield.Memnite.Power = 3
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Step = End
+
+[Expect]
+Bot2.Life = 17

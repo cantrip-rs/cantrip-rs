@@ -1,0 +1,47 @@
+use cantrip_api::*;
+use cantrip_mechanics::{effects, lasting_rules, targets};
+use cantrip_oracle as oracle;
+
+/// "Choose two target creatures. Untap them. Put two +1/+1 counters on each of them. They gain vigilance, indestructible, and haste
+/// until end of turn. After this main phase, there is an additional combat phase. Only the chosen creatures can attack during that
+/// combat phase." (CR 500.8, 508.1c, 611.2a). Cast outside a main phase it adds no phase, and so restricts nothing. A target no
+/// longer legal is not touched, and the restriction does not apply to it either (CR 608.2b), so it may still attack.
+fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    effects::untap_targets(g, item)?;
+    g.end_sentence();
+    let creatures = targets::legal_objects(g, item);
+    let counters: Vec<_> = creatures.iter().map(|&id| (id, CounterKind::PlusOne, 2)).collect();
+    g.add_counters_together(&counters);
+    g.end_sentence();
+    instruction(g, |g| {
+        for &id in &creatures {
+            let keywords = Keywords::of(&[Keyword::Vigilance, Keyword::Indestructible, Keyword::Haste]);
+            g.add_effect(item.object, id, EffectKind::AddKeywords(keywords), Duration::EndOfTurn);
+        }
+    });
+    g.end_sentence();
+    if !g.state().turn.step().is_main() {
+        return Ok(());
+    }
+    let chosen = g.state().targets(item).to_vec();
+    let phases = g.add_phases(PhaseAnchor::Current, &[PhaseSpec::Whole(Phase::Combat)]);
+    g.end_sentence();
+    if let Some(&phase) = phases.first() {
+        instruction(g, |g| {
+            for &creature in &chosen {
+                g.add_lasting_rule(item, 0, creature, Duration::DuringCombatPhase(phase));
+            }
+        });
+    }
+    Ok(())
+}
+
+pub static CARD: CardDef = CardDef {
+    spell: spell(&[targets::CREATURE.between(2, 2)], effect),
+    lasting_rules: &[LastingRule {
+        text: "Only the chosen creatures can attack during that combat phase.",
+        rule: LastingRuleKind::OnlyTheNamedCanAttack,
+        applies: lasting_rules::the_object_named,
+    }],
+    ..oracle::LAST_NIGHT_TOGETHER
+};
