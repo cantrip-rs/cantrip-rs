@@ -1,0 +1,8 @@
+{
+  "name": "Nessian Wilds Ravager",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Hydra",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Tribute 6 (As this creature enters, an opponent of your choice may put six +1/+1 counters on it.)\nWhen this creature enters, if tribute wasn't paid, you may have this creature fight another target creature. (Each deals damage equal to its power to the other.)"
+}
