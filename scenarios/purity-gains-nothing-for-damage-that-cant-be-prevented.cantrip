@@ -1,0 +1,39 @@
+# Purity: "You gain life equal to the damage prevented this way." After Bot2's Impractical Joke, cast with no target, damage can't be
+# prevented this turn (CR 615.12): Shock deals Bot1 its 2, none of it is prevented, and Bot1 gains nothing: 20 to 18.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Purity
+Plains x20
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Impractical Joke
+Shock
+Mountain x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Purity.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Impractical Joke.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Impractical Joke
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+[Expect]
+Bot1.Life = 18
+Bot2.Graveyard = Shock; Impractical Joke
