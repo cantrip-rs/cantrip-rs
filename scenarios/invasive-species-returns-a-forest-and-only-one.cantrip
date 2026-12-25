@@ -1,0 +1,39 @@
+# Invasive Species {2}{G} (CR 603.1, 608.2d): "return another permanent you control". Bot1 has two Forests and no other creature, so a Forest is the
+# legal choice; two Forests together are refused, and one is returned. Invasive Species stays a 3/3.
+
+[Bot1 Deck]
+Invasive Species
+Black Lotus
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Invasive Species.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest; Forest)
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Invasive Species.Power = 3
+Bot1.Battlefield.Count = 2
+Stack.Count = 0
