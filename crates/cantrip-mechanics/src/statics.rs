@@ -1394,6 +1394,21 @@ pub fn chosen_name_activations_barred(q: &dyn Query, asker: &Asker, _: PlayerId,
     def.is_mana_ability() || !q.state().chosen_card(q.linked_to(asker)).is_some_and(|name| crate::library::object_has_name(q, source, name))
 }
 
+/// The spell's name, as it would be cast, is the name of a card exiled with the ability's source (CR 201.2a, 607.2a), judged as the
+/// card is in exile (a split card has both names, CR 709.4b). Nothing exiled, nothing named. Exclusion Ritual and Circu, Dimir
+/// Lobotomist name exiled cards this way.
+pub fn spell_named_as_a_card_exiled_with(q: &dyn Query, asker: &Asker, spell: ObjectId) -> bool {
+    let name = q.chars(spell).name;
+    q.exiled_with(q.linked_to(asker)).iter().any(|&card| crate::library::object_names(q, card).contains(&name))
+}
+
+/// "Your opponents can't cast spells with the same name as [a card exiled with this]" (CR 101.2, 601.3, 607.2a) as a
+/// `CardDef::spell_rules` entry: only the controller's opponents are stopped, whoever owned the card, and the spell is judged by
+/// its name as it would be cast. Circu, Dimir Lobotomist prints it.
+pub fn opponents_cant_cast_spells_named_as_exiled_card(q: &dyn Query, asker: &Asker, player: PlayerId, spell: ObjectId) -> bool {
+    !q.state().opponents(asker.controller).any(|p| p == player) || !spell_named_as_a_card_exiled_with(q, asker, spell)
+}
+
 /// "Has all activated abilities of [these cards]" (CR 602.1, 613.1f), a layer-6 apply: each activated ability each of
 /// `cards` prints, in order, the affected object's own as written, so it is the ability's source and "this [card]" means it
 /// (CR 113.7, the Locus of Enlightenment ruling). A special action is no ability (CR 116.2). The same ability twice is two
