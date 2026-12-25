@@ -1,0 +1,52 @@
+# Curse of Clinging Webs (CR 111.7): "Whenever a nontoken creature enchanted player controls dies". Bot2 makes two Goblins with Dragon
+# Fodder on turn 2 and attacks Bot3 with one on turn 5; Bot3's Llanowar Elves blocks and both die. The Goblin is a token and the Elves
+# are not Bot2's, so Bot1 gets no Spider and nothing is exiled.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Pearl
+Curse of Clinging Webs
+Forest x14
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Dragon Fodder
+Island x20
+
+[Bot3 Deck]
+Forest
+Llanowar Elves
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Clinging Webs.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Token > Bot3)
+Bot3.Block(Llanowar Elves > Goblin Token)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Curse of Clinging Webs; Forest; Mox Jet; Mox Pearl
+Bot2.Battlefield = Goblin Token; Mountain; Mox Ruby
+Bot3.Graveyard = Llanowar Elves
+Exile =

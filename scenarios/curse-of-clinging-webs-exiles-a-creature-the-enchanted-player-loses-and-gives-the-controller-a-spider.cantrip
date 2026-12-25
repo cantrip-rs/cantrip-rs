@@ -1,0 +1,57 @@
+# Curse of Clinging Webs, an Aura that enchants a player (CR 303.4): "Whenever a nontoken creature enchanted player controls dies,
+# exile it and you create a 1/2 green Spider creature token with reach." Bot1 enchants Bot2 on turn 1. On turn 2 Bot2 casts Elvish
+# Mystic and on turn 3 Bot3 casts Llanowar Elves. On turn 5 Bot2 attacks Bot3 with its Elvish Mystic and Bot3 blocks with its
+# Llanowar Elves: both 1/1s die. Bot2's Elvish Mystic is exiled and Bot1, the Curse's controller, gets a Spider. Bot3's Llanowar
+# Elves dies too, but Bot2 does not control it, so Bot3 gets nothing and it goes to Bot3's graveyard.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Pearl
+Curse of Clinging Webs
+Forest x14
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x13
+
+[Bot3 Deck]
+Forest
+Llanowar Elves
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Clinging Webs.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Attack(Elvish Mystic > Bot3)
+Bot3.Block(Llanowar Elves > Elvish Mystic)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Exile = Elvish Mystic
+Bot3.Graveyard = Llanowar Elves
+Bot1.Battlefield = Curse of Clinging Webs; Mox Jet; Mox Pearl; Forest; Spider Token
+Bot1.Battlefield.Spider Token.Tapped = false
+Bot3.Battlefield = Forest
