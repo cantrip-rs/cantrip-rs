@@ -1,0 +1,10 @@
+{
+  "name": "Drop Tower",
+  "type": "Artifact — Attraction",
+  "attractionLights": [
+    2,
+    3,
+    6
+  ],
+  "oracleText": "Visit — Target creature gains flying until end of turn, or until any player rolls a 1, whichever comes first."
+}

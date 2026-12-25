@@ -1,0 +1,41 @@
+# "Target creature gains flying until end of turn": on a 2 Bot1 targets Bot2's Memnite, as any creature may be. A Mox is no
+# creature. With no 1 rolled the flying lasts the turn out, and is gone on the next.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadbeat Attendant
+Drop Tower
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbeat Attendant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack = Drop Tower
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Deadbeat Attendant.Keywords = (absent)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Memnite.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Turn = 4
+Bot1.DiceRolled = d6: 2
