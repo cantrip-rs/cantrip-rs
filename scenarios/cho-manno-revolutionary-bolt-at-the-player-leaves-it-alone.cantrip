@@ -1,0 +1,45 @@
+# Cho-Manno, Revolutionary: its prevention covers damage dealt to Cho-Manno only. Bot2's Lightning Bolt aimed at Bot1 (the player) deals its
+# 3 to Bot1 (20 to 17), and the 2/2 that blocked the Piker takes nothing and has no damage marked.
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Cho-Manno, Revolutionary
+Plains x4
+Plains x20
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Cho-Manno, Revolutionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Goblin Piker > Bot1)
+Bot1.Block(Cho-Manno, Revolutionary > Goblin Piker)
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[Expect]
+Bot2.Graveyard = Lightning Bolt; Goblin Piker
+Bot1.Battlefield.Cho-Manno, Revolutionary.Damage = 0
+Bot1.Life = 17
