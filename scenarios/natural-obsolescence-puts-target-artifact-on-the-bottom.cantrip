@@ -1,0 +1,40 @@
+# Natural Obsolescence {1}{G} (CR 400.3): "Put target artifact on the bottom of its owner's library." Bot2's Sol Ring goes to the bottom of
+# Bot2's library: Bot2 had drawn one card on turn 2 (library 15), so after the Sol Ring it holds 16 cards.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Natural Obsolescence
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Sol Ring
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Natural Obsolescence.Cast(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Sol Ring = (absent)
+? Bot2.Library.Count = 16
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Natural Obsolescence; Black Lotus
+Bot2.Shuffles = 0
