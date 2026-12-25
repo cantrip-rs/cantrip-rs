@@ -1,0 +1,48 @@
+# Phyresis Outbreak {2}{B} cast twice in one turn: Bot2's 2/4 Spined Karok gets -1/-1 with one poison counter on Bot2, then -2/-2 with
+# two (CR 122.1f), so it is 1/3 and then -1/1. On turn 4 it is 2/4 again and Bot2 keeps both poison counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Phyresis Outbreak
+Phyresis Outbreak
+Swamp x24
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Spined Karok
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Spined Karok.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyresis Outbreak.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Poison = 1
+? Bot2.Battlefield.Spined Karok.Power = 1
+? Bot2.Battlefield.Spined Karok.Toughness = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyresis Outbreak.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Spined Karok.Power = -1
+? Bot2.Battlefield.Spined Karok.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Spined Karok.Power = 2
+Bot2.Battlefield.Spined Karok.Toughness = 4
+Bot2.Poison = 2
