@@ -1,0 +1,66 @@
+# Concussive Bolt at a planeswalker (CR 120.3c): Bot2's Oko, up to 6 loyalty, takes the 4 damage and is left with 2, Bot2 loses no life to
+# it, and with metalcraft the creatures of Oko's controller can't block: Memnite may not block Memnite, and Bot2 goes 20 to 19.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Black Lotus
+Concussive Bolt
+Mountain x13
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Sol Ring
+Memnite
+Oko, Thief of Crowns
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Oko, Thief of Crowns.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Oko, Thief of Crowns.Activate(Ability: +2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Oko, Thief of Crowns.Counters.Loyalty = 6
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Concussive Bolt.Cast(Bot2.Battlefield.Oko, Thief of Crowns)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Bot1.Battlefield.Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot2.Battlefield.Oko, Thief of Crowns.Counters.Loyalty = 2

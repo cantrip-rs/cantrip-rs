@@ -1,0 +1,58 @@
+# Concussive Bolt with two artifacts (Sol Ring, Mox Ruby) is no metalcraft: it deals 4 to Bot2 and Bot2's Memnite may block Bot1's
+# attacking Eager Cadet. Both 1/1s die, so Bot2 goes 20 to 16 and the Cadet deals nothing.
+
+[Bot1 Deck]
+Sol Ring
+Mox Ruby
+Plains
+Eager Cadet
+Mountain
+Concussive Bolt
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Eager Cadet.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Concussive Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Eager Cadet > Bot2)
+Bot2.Block(Memnite > Bot1.Battlefield.Eager Cadet)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Eager Cadet = (absent)
