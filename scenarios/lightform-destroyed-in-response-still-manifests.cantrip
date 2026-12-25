@@ -1,0 +1,43 @@
+# Bot2 destroys Lightform with Disenchant while its ability is on the stack: the top card is manifested all the same (the ruling), with
+# neither flying nor lifelink.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Lightform
+Swamp x4
+Forest
+Shock
+Swamp x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Disenchant
+Swamp x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lightform.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Lightform)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield..FaceDownName = Shock
+Bot1.Battlefield..Keywords = (absent)
+Bot1.Graveyard = Lightform; Black Lotus
