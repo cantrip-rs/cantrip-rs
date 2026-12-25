@@ -1,0 +1,126 @@
+# Martyrdom gives a creature "{0}: The next 1 damage that would be dealt to target creature, planeswalker, or player
+# this turn is dealt to this creature instead" (CR 614.9, 613.1f). {1}{W}{W} can't be paid with one white, and Bot2's
+# Memnite is refused ("you control"). Bot2's Lightning Bolt would deal Bot1 3: Yoked Ox's ability is activated twice for
+# Bot1, so 2 is dealt to the Ox. An artifact is refused as its target. Bot1's Shock at Bot2's Gideon of the Trials
+# (loyalty 3) and Bot2's Shock at Bot1's Memnite each lose 1 the same way.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x2
+Mox Pearl x2
+Memnite
+Yoked Ox
+Martyrdom
+Mox Pearl
+Shock
+Island x25
+
+[Bot2 Deck]
+Mox Pearl x3
+Mox Ruby x2
+Memnite
+Gideon of the Trials
+Lightning Bolt
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Gideon of the Trials.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Martyrdom.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Martyrdom.Cast(Bot1.Battlefield.Yoked Ox; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Martyrdom.Cast(Bot1.Battlefield.Yoked Ox)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Gideon of the Trials)
+! Bot1.Battlefield.Yoked Ox.Activate(Bot1.Battlefield.Mox Ruby)
+Bot1.Battlefield.Yoked Ox.Activate(Bot2.Battlefield.Gideon of the Trials)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Gideon of the Trials.Counters.Loyalty = 2
+? Bot1.Battlefield.Yoked Ox.Damage = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Yoked Ox.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Yoked Ox.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Yoked Ox)
+? Bot1.Life = 19
+? Bot1.Battlefield.Yoked Ox.Damage = 3
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Yoked Ox.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Yoked Ox; Memnite; Shock; Martyrdom

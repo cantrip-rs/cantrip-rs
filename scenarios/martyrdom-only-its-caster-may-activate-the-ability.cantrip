@@ -1,0 +1,80 @@
+# Martyrdom's "Only you may activate this ability" means the player who cast it (CR 109.5, 602.2), even when another
+# player controls the creature. Bot1 casts it on Yoked Ox, and Bot2 takes the Ox with Ray of Command until end of turn.
+# Bot2, casting Shock at Bot1, can't activate the Ox's ability; Bot1 can, for itself, and 1 of the 2 damage is dealt to
+# the Ox.
+
+[Bot1 Deck]
+Mox Pearl x4
+Yoked Ox
+Martyrdom
+Island x25
+
+[Bot2 Deck]
+Mox Sapphire x4
+Mox Ruby
+Ray of Command
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Martyrdom.Cast(Bot1.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Yoked Ox.Damage = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+! Bot2.Battlefield.Yoked Ox.Activate(Bot2)
+Bot2.Pass
+Bot1.Battlefield.Yoked Ox.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
