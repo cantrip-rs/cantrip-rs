@@ -1,0 +1,37 @@
+# Dromoka Captain, {2}{W} 1/1 first strike: "Whenever this creature attacks, bolster 1." On turn 3 it attacks alone. Its
+# attack trigger bolsters it, the only creature, to 2/2 before damage, so Bot2 takes two (20 - 2 = 18).
+
+[Bot1 Deck]
+Black Lotus
+Dromoka Captain
+Island x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dromoka Captain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Dromoka Captain > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dromoka Captain.Keywords = FirstStrike
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dromoka Captain.Power = 2
+Bot1.Battlefield.Dromoka Captain.Toughness = 2
+Bot1.Battlefield.Dromoka Captain.Counters.PlusOnePlusOne = 1
+Turn = 3
