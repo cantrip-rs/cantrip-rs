@@ -1,0 +1,71 @@
+# Magus Lucea Kane puts a +1/+1 counter on a creature at the beginning of Bot1's combat. On turn 3 {T} adds {C}{C} and the next
+# spell with {X} is copied: Mox Pearl has none, Walking Ballista with X = 1 does, and its copy becomes a token with one counter.
+# The second Ballista is not copied.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Magus Lucea Kane
+Mox Pearl
+Walking Ballista
+Black Lotus
+Walking Ballista
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Magus Lucea Kane.Cast
+[T1 Bot1.DeclareAttackers]
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Magus Lucea Kane.Power = 2
+Bot1.Battlefield.Magus Lucea Kane.Activate
+? Bot1.Mana = {C}{C}
+? Stack.Count = 0
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Ballista#1.Token = true
+Bot1.Battlefield.Walking Ballista#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Walking Ballista#2.Token = (absent)
+Bot1.Battlefield.Walking Ballista#3.Token = (absent)
+Bot1.Battlefield.Magus Lucea Kane.Counters.PlusOnePlusOne = 1

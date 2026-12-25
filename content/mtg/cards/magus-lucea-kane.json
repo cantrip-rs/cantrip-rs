@@ -1,0 +1,8 @@
+{
+  "name": "Magus Lucea Kane",
+  "manaCost": "{1}{G}{U}{R}",
+  "type": "Legendary Creature — Human Tyranid Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Spiritual Leader — At the beginning of combat on your turn, put a +1/+1 counter on target creature.\nPsychic Stimulus — {T}: Add {C}{C}. When you next cast a spell with {X} in its mana cost or activate an ability with {X} in its activation cost this turn, copy that spell or ability. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)"
+}
