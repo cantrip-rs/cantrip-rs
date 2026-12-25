@@ -1,0 +1,37 @@
+# Whirlpool Drake {3}{U} 2/2 flying: "When this creature enters, shuffle the cards from your hand into your library, then draw that
+# many cards." Black Lotus and an Island pay for the Drake with Mountain, Plains, Swamp and Forest in hand. The four cards are
+# shuffled in and four cards are drawn; the shuffle is set to reverse the library, so they are the four Islands from its bottom.
+# Bot2's hand stays as it was.
+
+[Bot1 Deck]
+Black Lotus
+Whirlpool Drake
+Mountain
+Plains
+Swamp
+Forest
+Island
+Island x25
+
+[Bot2 Deck]
+Forest x7
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Whirlpool Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot2.Hand = Forest; Forest; Forest; Forest; Forest; Forest; Forest
+Bot1.Battlefield = Island; Whirlpool Drake
