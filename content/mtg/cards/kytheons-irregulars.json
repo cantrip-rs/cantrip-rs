@@ -1,0 +1,8 @@
+{
+  "name": "Kytheon's Irregulars",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\n{W}{W}: Tap target creature."
+}

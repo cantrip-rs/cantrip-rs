@@ -1,0 +1,37 @@
+# Kytheon's Irregulars, "{W}{W}: Tap target creature." On turn 3 Bot1 has one white mana (Plains) and two of other colours (Mox
+# Jet, Mox Ruby): enough mana and one white short, so the ability is refused and Memnite stays untapped. Memnite blocks the
+# Irregulars and dies; no combat damage reaches Bot2, and the Irregulars are not renowned.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Plains
+Kytheon's Irregulars
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kytheon's Irregulars.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Kytheon's Irregulars.Activate(Bot2.Battlefield.Memnite; Mana: short)
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Attack(Kytheon's Irregulars > Bot2)
+Bot2.Block(Memnite > Kytheon's Irregulars)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Kytheon's Irregulars.Renowned = (absent)
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
