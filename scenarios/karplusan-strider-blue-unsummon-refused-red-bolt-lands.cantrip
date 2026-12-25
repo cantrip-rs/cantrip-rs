@@ -1,0 +1,36 @@
+# Karplusan Strider: "This creature can't be the target of blue or black spells." (CR 101.2). Bot2's blue Unsummon is refused on it; its
+# red Lightning Bolt is not blue or black, so it is offered and deals 3 to the 3/4, which survives with three damage marked.
+[Bot1 Deck]
+Black Lotus
+Karplusan Strider
+Forest
+Forest x4
+Forest x20
+[Bot2 Deck]
+Island
+Mountain
+Unsummon
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Karplusan Strider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Karplusan Strider)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Karplusan Strider)
+[Expect]
+Bot1.Battlefield.Karplusan Strider.Damage = 3
+Bot2.Graveyard = Lightning Bolt

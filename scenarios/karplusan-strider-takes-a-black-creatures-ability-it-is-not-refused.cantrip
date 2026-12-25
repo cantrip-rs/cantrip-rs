@@ -1,0 +1,39 @@
+# Karplusan Strider: "can't be the target of blue or black spells" (CR 101.2). The restriction covers spells only, so a black creature's
+# triggered ability may target it. Bot2's Ravenous Chupacabra (black) destroys Bot1's Strider on entering.
+[Bot1 Deck]
+Black Lotus
+Karplusan Strider
+Forest x20
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ravenous Chupacabra
+Swamp x10
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Karplusan Strider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ravenous Chupacabra.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Graveyard = Karplusan Strider; Black Lotus

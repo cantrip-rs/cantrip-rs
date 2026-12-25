@@ -1,0 +1,30 @@
+# Karplusan Strider: "blue or black spells" are anyone's, its controller's too (CR 101.2). Bot1's Sleight of Mind can't target the
+# Strider, and can target Bot1's Mox Sapphire.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Sleight of Mind
+Karplusan Strider
+Forest x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Karplusan Strider.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Stack.Count = 0
+! Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Karplusan Strider)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Mox Sapphire)
+? Stack.Count = 1
+[Expect]
+Bot1.Battlefield.Karplusan Strider.Damage = 0

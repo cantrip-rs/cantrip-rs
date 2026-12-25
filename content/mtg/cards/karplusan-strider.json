@@ -1,0 +1,8 @@
+{
+  "name": "Karplusan Strider",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Yeti",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "This creature can't be the target of blue or black spells."
+}
