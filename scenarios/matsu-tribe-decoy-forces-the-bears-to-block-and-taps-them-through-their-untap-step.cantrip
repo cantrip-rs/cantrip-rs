@@ -1,0 +1,61 @@
+# Matsu-Tribe Decoy ({2}{G}, 1/3) is cast on turn 3 with Black Lotus's green. On turn 5 its ability "{2}{G}: Target creature blocks this
+# creature this turn if able" names Bot2's Grizzly Bears, which must block the attacking Decoy (`! Bot2.Block(Count: 0)` refuses declining).
+# Decoy deals 1 combat damage to the Bears, which survive, so the Decoy's trigger taps them: they stay tapped through Bot2's untap step on turn 6.
+
+[Bot1 Deck]
+Black Lotus
+Matsu-Tribe Decoy
+Forest x17
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Matsu-Tribe Decoy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Matsu-Tribe Decoy.Activate(Ability: blocks this creature this turn; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Matsu-Tribe Decoy > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Grizzly Bears > Matsu-Tribe Decoy)
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Matsu-Tribe Decoy.Tapped = true

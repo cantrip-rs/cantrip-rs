@@ -1,0 +1,49 @@
+# Matsu-Tribe Decoy attacks on turn 5 with no creature on Bot2's side to block it, so its combat damage goes to Bot2 (Life 19) and the
+# trigger, which is about damage to a creature, taps nothing: Bot2's Grizzly Bears stay untapped and untapped on Bot2's turn 6.
+
+[Bot1 Deck]
+Black Lotus
+Matsu-Tribe Decoy
+Forest x17
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Matsu-Tribe Decoy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Matsu-Tribe Decoy > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Grizzly Bears.Tapped = false
