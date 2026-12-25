@@ -1,0 +1,61 @@
+# Heart of Bogardan's upkeep isn't paid with two age counters on it: it deals 2 x 2 - 2 = 2 damage to Bot2 and to each creature
+# they control. Grizzly Bears die, Phyrexian Walker (0/3) lives, and Bot1's own Memnite is untouched.
+
+[Bot1 Deck]
+Heart of Bogardan
+Gleemox x4
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Phyrexian Walker
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Heart of Bogardan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard = Heart of Bogardan
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Life = 20
