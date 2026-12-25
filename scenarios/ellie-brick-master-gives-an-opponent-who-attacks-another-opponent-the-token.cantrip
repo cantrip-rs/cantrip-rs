@@ -1,0 +1,47 @@
+# Ellie, Brick Master: the attacking player may be any player, and gets the token. Three players; on turn 5 Bot2 attacks Bot3 with
+# Memnite, Bot1 (Ellie's controller, no opponent of theirs) with one Ornithopter and Bot3's Liliana of the Veil, which is no
+# player, with another: one Cordyceps Infected, controlled by Bot2, attacks Bot3 (CR 508.4).
+
+[Bot1 Deck]
+Black Lotus
+Ellie, Brick Master
+Island x18
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Liliana of the Veil
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ellie, Brick Master.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Black)
+Bot3.Hand.Liliana of the Veil.Cast
+[T5 Bot2.Main1]
+Bot2.Attack(Memnite > Bot3; Ornithopter#1 > Bot1; Ornithopter#2 > Liliana of the Veil)
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Combat.Attackers = Memnite > Bot3; Ornithopter > Bot1; Ornithopter > Liliana of the Veil; Cordyceps Infected > Bot3
+? Bot2.Battlefield.Cordyceps Infected.Power = 1
+[T5 Bot2.Main2]
+
+[Expect]
+Turn = 5
+Bot3.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield = Ellie, Brick Master
