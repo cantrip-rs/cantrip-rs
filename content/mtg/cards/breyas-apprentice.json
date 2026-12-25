@@ -1,0 +1,8 @@
+{
+  "name": "Breya's Apprentice",
+  "manaCost": "{2}{R}",
+  "type": "Artifact Creature — Human Artificer",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, create a 1/1 colorless Thopter artifact creature token with flying.\n{T}, Sacrifice an artifact: Choose one —\n• Exile the top card of your library. Until the end of your next turn, you may play that card.\n• Target creature gets +2/+0 until end of turn."
+}

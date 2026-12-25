@@ -1,0 +1,43 @@
+# Breya's Apprentice: on turn 3 it taps and sacrifices its Thopter for mode 2, "Target creature gets +2/+0 until end of turn."
+# Bot2's Ornithopter (0/2) is the target, so it is a 2/2 until end of turn. The Apprentice's ETB Thopter is the sacrificed artifact.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Breya's Apprentice
+Mountain x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Breya's Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Breya's Apprentice.Activate
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Thopter Token)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 2
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Breya's Apprentice.Tapped = true

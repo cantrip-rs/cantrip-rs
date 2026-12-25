@@ -1,0 +1,43 @@
+# Breya's Apprentice: on turn 3 Bot1 exiles the top card, a Mountain, and may play it "until the end of your next turn", turn 5; it doesn't,
+# and on turn 7 the Mountain can't be played (CR 611.2a). On turn 5 the other mode gives the Apprentice itself +2/+0 until end of turn (CR 514.2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Breya's Apprentice
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Breya's Apprentice.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Breya's Apprentice.Activate(Sacrifice: Thopter Token)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Exile = Mountain
+[T5 Bot1.Main1]
+Bot1.Battlefield.Breya's Apprentice.Activate(Sacrifice: Mox Pearl)
+Bot1.Modes(2)
+Bot1.Target(Bot1.Battlefield.Breya's Apprentice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Breya's Apprentice.Power = 4
+? Bot1.Battlefield.Breya's Apprentice.Toughness = 3
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Breya's Apprentice.Power = 2
+[T7 Bot1.Main1]
+! Bot1.Exile.Mountain.Play
+
+[Expect]
+Turn = 7
+Exile = Mountain
