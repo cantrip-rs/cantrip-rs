@@ -1,0 +1,52 @@
+# Jace's -2: Bot1 reveals three cards, Bot2 puts Lightning Bolt alone in the first pile, and Bot1 takes the second,
+# Counterspell and Dark Ritual; the Bolt goes to the bottom of the library. The next turn's -2 finds an empty first pile
+# and puts all three cards on the bottom in the order Bot1 likes.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Jace, Architect of Thought
+Island x4
+Lightning Bolt
+Counterspell
+Dark Ritual
+Giant Growth
+Memnite
+Shock
+Hill Giant
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jace, Architect of Thought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jace, Architect of Thought.Activate(Ability: −2)
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+? Bot1.Revealed = Counterspell; Dark Ritual; Lightning Bolt
+Bot2.Choose(Lightning Bolt)
+Bot1.Modes(Second pile)
+? Bot1.Library = Giant Growth; Memnite; Shock; Hill Giant; Lightning Bolt
+? Bot1.Battlefield.Jace, Architect of Thought.Counters.Loyalty = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jace, Architect of Thought.Activate(Ability: −2)
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose()
+Bot1.Modes(First pile: nothing)
+Bot1.Arrange(Hill Giant; Shock; Memnite)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Library = Lightning Bolt; Hill Giant; Shock; Memnite
+Bot1.Hand = Counterspell; Dark Ritual; Giant Growth; Island; Island; Island; Island
+Bot1.Graveyard = Jace, Architect of Thought; Black Lotus

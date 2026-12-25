@@ -1,0 +1,65 @@
+# Jace enters under Doubling Season with eight loyalty and uses -8 at once. In a three-player game Bot1 searches its
+# own, Bot2's and Bot3's library: a land is refused, and Bot1 finds nothing it wants in the third. It casts Bot2's Serra
+# Angel free, under its control, and leaves its own Hill Giant exiled.
+
+[Bot1 Deck]
+Black Lotus x2
+Mana Crypt x2
+Doubling Season
+Jace, Architect of Thought
+Island
+Swamp
+Hill Giant
+Island
+
+[Bot2 Deck]
+Island x12
+Serra Angel
+
+[Bot3 Deck]
+Island x11
+Shock
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Hand.Jace, Architect of Thought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Jace, Architect of Thought.Activate(Ability: −8)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Search(Bot1.Library.Island)
+Bot1.Search(Bot1.Library.Hill Giant)
+Bot1.Search(Bot2.Library.Serra Angel)
+Bot1.Search()
+? Exile.Count = 2
+Bot1.Choose(Serra Angel)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Serra Angel.Power = 4
+Exile = Hill Giant
+Bot1.Graveyard = Jace, Architect of Thought; Black Lotus; Black Lotus
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1
+Bot3.Shuffles = 1
