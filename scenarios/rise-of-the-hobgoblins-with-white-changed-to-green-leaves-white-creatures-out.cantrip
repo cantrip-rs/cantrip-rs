@@ -1,0 +1,73 @@
+# Sleight of Mind changes "white" to "green" in Rise of the Hobgoblins's text (CR 612.1): its ability, still paid for with {R/W}, then gives
+# first strike to green Grizzly Bears and red Mons's Goblin Raiders, not to white Savannah Lions.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Rise of the Hobgoblins
+Savannah Lions
+Mons's Goblin Raiders
+Grizzly Bears
+Sleight of Mind
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rise of the Hobgoblins.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Rise of the Hobgoblins)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rise of the Hobgoblins.Activate
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot1.Battlefield.Mons's Goblin Raiders.Keywords = FirstStrike
+Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike

@@ -1,0 +1,48 @@
+# Rise of the Hobgoblins enters on turn 3 with Bot1 casting it from four Moxen (two spent on the {R/W}{R/W} cost, two left for X).
+# Its "you may pay {X}" trigger is paid with X = 2: exactly two 1/1 red and white Goblin Soldier tokens are created.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Rise of the Hobgoblins
+Grizzly Bears
+Island
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rise of the Hobgoblins.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost(X: 2)
+Bot1.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Goblin Soldier Token#1.Power = 1
+Bot1.Battlefield.Goblin Soldier Token#1.Toughness = 1
+Bot1.Battlefield.Goblin Soldier Token#1.Colors = Red; White
+Bot1.Battlefield.Goblin Soldier Token#2.Power = 1
+Bot1.Battlefield.Goblin Soldier Token#2.Toughness = 1
+Bot1.Battlefield.Goblin Soldier Token#3 = (absent)
