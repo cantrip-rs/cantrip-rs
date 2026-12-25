@@ -1,0 +1,60 @@
+# Backdraft Hellkite (4/4 flying): "Whenever this creature attacks, each instant and sorcery card in your graveyard gains flashback until
+# end of turn." Turn 1: Bot1 casts Divination ({2}{U}) with Mox Sapphire, Mox Pearl and Mox Emerald; it draws
+# Backdraft Hellkite and a Plains. Turn 3: Bot1 casts the Hellkite ({3}{R}{R}) with Mox Jet, Mox Ruby and Black Lotus (red). Turn 5: the Hellkite attacks for 4 (Bot2 16),
+# its trigger gives Divination flashback, and in the second main phase Bot1 flashes it back for {2}{U}. It draws two
+# more cards and is exiled, not put back in the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Divination
+Backdraft Hellkite
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Backdraft Hellkite.Cast
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Backdraft Hellkite > Bot2)
+Bot1.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Backdraft Hellkite.Keywords = Flying
+? Bot2.Life = 16
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Divination.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Life = 16
+Exile = Divination
