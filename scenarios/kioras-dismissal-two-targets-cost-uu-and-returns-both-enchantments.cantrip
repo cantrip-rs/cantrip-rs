@@ -1,0 +1,41 @@
+# Kiora's Dismissal at two targets costs {U} plus {U} (strive, CR 601.2f): Black Lotus makes three blue, two of which pay it, one blue left over.
+# Authority of the Consuls and Ajani's Welcome are both enchantments Bot1 controls, so both return to hand as the spell resolves.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Plains
+Authority of the Consuls
+Ajani's Welcome
+Kiora's Dismissal
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Authority of the Consuls.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kiora's Dismissal.Cast
+Bot1.Target(Bot1.Battlefield.Authority of the Consuls; Bot1.Battlefield.Ajani's Welcome)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Plains; Plains
+Bot1.Graveyard = Kiora's Dismissal; Black Lotus
