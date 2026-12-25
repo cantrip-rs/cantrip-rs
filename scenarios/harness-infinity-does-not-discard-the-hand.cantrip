@@ -1,0 +1,38 @@
+# Harness Infinity: exchanging the hand and the graveyard is not discarding (CR 701.12d, 701.9a). Basking Rootwalla has madness, which works only
+# on a discard: it goes straight to the graveyard, not to exile, and Bot1 is offered no madness cast. The two Black Lotuses come to hand.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Harness Infinity
+Basking Rootwalla
+Island x2
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harness Infinity.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Exile = Harness Infinity
+Bot1.Hand = Black Lotus; Black Lotus
+Bot1.Graveyard.Count = 3

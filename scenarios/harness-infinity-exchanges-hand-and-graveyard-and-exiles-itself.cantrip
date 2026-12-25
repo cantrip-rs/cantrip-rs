@@ -1,0 +1,49 @@
+# Harness Infinity: "Exchange your hand and graveyard. Exile Harness Infinity." (CR 701.12d, 701.12f). On turn 5 Bot1 holds Memnite and
+# two Islands; Black Lotus is in the graveyard, sacrificed to pay the spell. After resolution the Lotus is in hand, the three cards are
+# in the graveyard, and Harness Infinity is exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Forest
+Forest
+Forest
+Harness Infinity
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Harness Infinity.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Harness Infinity
+Bot1.Hand = Black Lotus
+Bot1.Graveyard = Island; Island; Memnite
