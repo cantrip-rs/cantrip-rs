@@ -1,0 +1,32 @@
+# Ornitharch: Bot2 pays tribute 2, so it is a 5/5 flier and no Bird is created.
+
+[Bot1 Deck]
+Ornitharch
+Black Lotus
+Mox Pearl
+Plains
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ornitharch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot2.Accept
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Pearl; Ornitharch
+Bot1.Battlefield.Ornitharch.Power = 5
+Bot1.Battlefield.Ornitharch.Toughness = 5
+Bot1.Battlefield.Ornitharch.Keywords = Flying
