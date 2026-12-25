@@ -3209,6 +3209,13 @@ pub fn each_players_beginning_of_combat(q: &dyn Query, _: ObjectId, event: &Even
     each_players_step(q, event, Step::BeginCombat)
 }
 
+/// "At the beginning of combat on each opponent's turn" (CR 507.1, 603.2), about the opponent whose beginning of combat step it is
+/// ("that player"), fixed as it triggers. Sentinel of the Eternal Watch, Champions of Minas Tirith and Fight or Flight print it.
+pub fn each_opponents_beginning_of_combat(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    each_players_beginning_of_combat(q, me.source, event)
+        .filter(|fired| q.state().opponents(me.controller).any(|o| fired.subject == Target::Player(o)))
+}
+
 /// "At the beginning of each player's first main phase, that player ..." (CR 505.1a, 603.2), about the player whose precombat
 /// main phase it is. Cheering Crowd prints it.
 pub fn each_players_first_main_phase(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
@@ -4785,6 +4792,7 @@ pub const EACH_PLAYERS_DRAW_STEP: Trigger = when(EventMask::STEP_BEGAN, each_pla
 pub const EACH_PLAYERS_FIRST_MAIN_PHASE: Trigger = when(EventMask::STEP_BEGAN, each_players_first_main_phase);
 pub const EACH_PLAYERS_END_STEP: Trigger = when(EventMask::STEP_BEGAN, each_players_end_step);
 pub const EACH_PLAYERS_BEGINNING_OF_COMBAT: Trigger = when(EventMask::STEP_BEGAN, each_players_beginning_of_combat);
+pub const EACH_OPPONENTS_BEGINNING_OF_COMBAT: Trigger = when_asked(EventMask::STEP_BEGAN, each_opponents_beginning_of_combat);
 pub const EACH_BEGINNING_OF_COMBAT: Trigger = when(EventMask::STEP_BEGAN, each_beginning_of_combat);
 pub const EACH_END_STEP: Trigger = when(EventMask::STEP_BEGAN, each_end_step);
 pub const END_OF_COMBAT: Trigger = when(EventMask::STEP_BEGAN, end_of_combat);
