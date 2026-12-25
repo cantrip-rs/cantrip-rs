@@ -1,0 +1,45 @@
+# Bot1 declines to reveal, which leaves the turn's use: the second die asks again, and Bot1 reveals Memnite. "You may exile it":
+# declined, it stays on top.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Priority Boarding
+Component Pouch
+Component Pouch
+Memnite
+Mountain
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+20; 20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Priority Boarding.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Priority Boarding.Cast
+? Bot1.Mana = {U}
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+Bot1.Decline
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Battlefield.Component Pouch#2.Activate(Ability: Roll a d20)
+Bot1.Accept
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Exile.Count = 0
+Bot1.Hand = Memnite

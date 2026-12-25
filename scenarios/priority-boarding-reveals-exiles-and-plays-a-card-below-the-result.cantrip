@@ -1,0 +1,47 @@
+# Three blue mana can't cast {2}{R}. The d20 shows 2. Bot1 reveals the top card, Savannah Lions, mana value 1, less than 2: a
+# new ability triggers, Bot1 exiles it and may play it this turn, paying for it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Priority Boarding
+Component Pouch
+Mox Pearl
+Island
+Savannah Lions
+Shock
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Priority Boarding.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Priority Boarding.Cast
+? Bot1.Mana = {U}
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Component Pouch.Cast
+Bot1.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+Bot1.Accept
+? Bot1.Revealed = Savannah Lions
+Bot1.Accept
+? Exile = Savannah Lions
+! Bot1.Exile.Savannah Lions.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Savannah Lions.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Exile.Count = 0
+Bot1.Library.Count = 10

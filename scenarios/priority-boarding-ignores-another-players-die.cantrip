@@ -1,0 +1,42 @@
+# Bot2 rolls: Bot1's Priority Boarding doesn't trigger.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Priority Boarding
+Component Pouch
+Mox Jet
+Island
+Memnite
+Shock
+Island x9
+
+[Bot2 Deck]
+Black Lotus
+Component Pouch
+Island x12
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Priority Boarding.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Priority Boarding.Cast
+? Bot1.Mana = {U}
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Component Pouch.Cast
+Bot2.Battlefield.Component Pouch.Activate(Ability: Roll a d20)
+! Bot1.Accept
+! Bot2.Accept
+[Bot2.Main2]
+
+[Expect]
+Bot2.DiceRolled = d20: 20
+Exile.Count = 0
