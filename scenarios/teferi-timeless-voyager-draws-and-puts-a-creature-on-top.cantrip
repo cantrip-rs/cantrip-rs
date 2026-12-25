@@ -1,0 +1,66 @@
+# Teferi, Timeless Voyager: +1 draws a card, 5 loyalty. On turn 5 his -3 refuses Bot2's Island and puts its Memnite on
+# top of its library, where Bot2 draws it on turn 6.
+
+[Bot1 Deck]
+Gleemox x4
+Sol Ring
+Teferi, Timeless Voyager
+Island x15
+
+[Bot2 Deck]
+Island
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Teferi, Timeless Voyager.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Teferi, Timeless Voyager.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+! Bot1.Battlefield.Teferi, Timeless Voyager.Activate(Bot2; Ability: phase in)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Teferi, Timeless Voyager.Activate(Bot2.Battlefield.Island; Ability: on top)
+Bot1.Battlefield.Teferi, Timeless Voyager.Activate(Memnite; Ability: on top)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Island
+? Bot1.Battlefield.Teferi, Timeless Voyager.Counters.Loyalty = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot2.Battlefield = Island; Memnite
