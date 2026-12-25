@@ -1,0 +1,102 @@
+# Akroma counts the named keywords of "each other creature you control" as its trigger resolves: Vampire Nighthawk (2/3) has flying,
+# deathtouch and lifelink and is 5/6; Fencing Ace (1/1) double strike, 2/2; Boggart Brute (3/2) menace, 4/3; Darksteel Myr (0/1)
+# indestructible, 1/2; Slippery Bogle (1/1) hexproof, 2/2; Memnite has none. Akroma, with four of them, is not "other": 6/6. On turn 10
+# the bonuses have ended (CR 514.2), and Bot2's combat is one of "each combat": they come again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Eureka
+Akroma, Vision of Ixidor
+Memnite
+Vampire Nighthawk
+Fencing Ace
+Boggart Brute
+Darksteel Myr
+Slippery Bogle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Eureka.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Akroma, Vision of Ixidor)
+Bot2.Choose()
+Bot1.Choose(Vampire Nighthawk)
+Bot2.Choose()
+Bot1.Choose(Fencing Ace)
+Bot2.Choose()
+Bot1.Choose(Boggart Brute)
+Bot2.Choose()
+Bot1.Choose(Darksteel Myr)
+Bot2.Choose()
+Bot1.Choose(Slippery Bogle)
+Bot2.Choose()
+Bot1.Choose()
+Bot2.Choose()
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Vampire Nighthawk.Power = 5
+? Bot1.Battlefield.Vampire Nighthawk.Toughness = 6
+? Bot1.Battlefield.Fencing Ace.Power = 2
+? Bot1.Battlefield.Fencing Ace.Toughness = 2
+? Bot1.Battlefield.Boggart Brute.Power = 4
+? Bot1.Battlefield.Boggart Brute.Toughness = 3
+? Bot1.Battlefield.Darksteel Myr.Power = 1
+? Bot1.Battlefield.Darksteel Myr.Toughness = 2
+? Bot1.Battlefield.Slippery Bogle.Power = 2
+? Bot1.Battlefield.Slippery Bogle.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Akroma, Vision of Ixidor.Power = 6
+? Bot1.Battlefield.Akroma, Vision of Ixidor.Toughness = 6
+[T10 Bot2.Main1]
+? Bot1.Battlefield.Vampire Nighthawk.Power = 2
+? Bot1.Battlefield.Vampire Nighthawk.Toughness = 3
+? Bot1.Battlefield.Darksteel Myr.Power = 0
+? Bot1.Battlefield.Darksteel Myr.Toughness = 1
+Bot2.Pass
+Bot1.Pass
+? Step = BeginCombat
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 10
+Bot1.Battlefield.Vampire Nighthawk.Power = 5
+Bot1.Battlefield.Vampire Nighthawk.Toughness = 6
+Bot1.Battlefield.Fencing Ace.Power = 2
+Bot1.Battlefield.Fencing Ace.Toughness = 2
+Bot1.Battlefield.Boggart Brute.Power = 4
+Bot1.Battlefield.Boggart Brute.Toughness = 3
+Bot1.Battlefield.Darksteel Myr.Power = 1
+Bot1.Battlefield.Darksteel Myr.Toughness = 2
+Bot1.Battlefield.Slippery Bogle.Power = 2
+Bot1.Battlefield.Slippery Bogle.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Akroma, Vision of Ixidor.Power = 6
+Bot1.Battlefield.Akroma, Vision of Ixidor.Toughness = 6

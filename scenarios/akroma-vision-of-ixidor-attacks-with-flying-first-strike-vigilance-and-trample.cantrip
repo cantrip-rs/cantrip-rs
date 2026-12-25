@@ -1,0 +1,52 @@
+# Akroma's own keywords. Attacking, it stays untapped (CR 702.20b); Memnite, without flying or reach, can't block it (CR 702.9b).
+# Vampire Nighthawk (2/3 flying, deathtouch) can, and dies in the first combat damage step before it deals damage (CR 702.7b), with 3
+# of the 6 damage going to Bot2 (CR 702.19b).
+# Bot2 discarded two Islands at the ends of turns 2 and 4, so its graveyard has three cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Eureka
+Akroma, Vision of Ixidor
+Island x20
+
+[Bot2 Deck]
+Vampire Nighthawk
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Eureka.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Akroma, Vision of Ixidor)
+Bot2.Choose(Vampire Nighthawk)
+Bot1.Choose()
+Bot2.Choose(Memnite)
+Bot1.Choose()
+Bot2.Choose()
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Akroma, Vision of Ixidor > Bot2)
+? Bot1.Battlefield.Akroma, Vision of Ixidor.Tapped = false
+[T7 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Akroma, Vision of Ixidor)
+Bot2.Block(Vampire Nighthawk > Akroma, Vision of Ixidor)
+Bot1.Pass
+Bot2.Pass
+Bot1.AssignDamage(Akroma, Vision of Ixidor > Vampire Nighthawk: 3; Akroma, Vision of Ixidor > Bot2: 3)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Akroma, Vision of Ixidor.Power = 6
+Bot2.Graveyard.Count = 3
+Bot2.Life = 17
