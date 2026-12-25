@@ -1,0 +1,8 @@
+{
+  "name": "Flamespeaker Adept",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you scry, this creature gets +2/+0 and gains first strike until end of turn."
+}

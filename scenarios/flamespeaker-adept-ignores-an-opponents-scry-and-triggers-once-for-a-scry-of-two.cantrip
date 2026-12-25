@@ -1,0 +1,83 @@
+# Flamespeaker Adept (2/3): "Whenever you scry, this creature gets +2/+0 and gains first strike until end of turn." Bot2's Opt has
+# Bot2 scry: no trigger. Bot1's Preordain has Bot1 scry 2, one scry and one trigger (CR 701.22): 4/3 with first strike. Trained
+# Armodon (3/3) blocks and dies to the first-strike damage before it deals any (CR 702.7b); the Adept lives.
+
+[Bot1 Deck]
+Gleemox x3
+Flamespeaker Adept
+Preordain
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Trained Armodon
+Opt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Flamespeaker Adept.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island | )
+? Stack.Count = 0
+? Bot1.Battlefield.Flamespeaker Adept.Power = 2
+? Bot1.Battlefield.Flamespeaker Adept.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Preordain.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Island | )
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flamespeaker Adept.Power = 4
+? Bot1.Battlefield.Flamespeaker Adept.Toughness = 3
+? Bot1.Battlefield.Flamespeaker Adept.Keywords = FirstStrike
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Flamespeaker Adept > Bot2)
+Bot2.Block(Trained Armodon > Flamespeaker Adept)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Flamespeaker Adept.Damage = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Flamespeaker Adept.Toughness = 3
+Bot2.Graveyard.Count = 2
