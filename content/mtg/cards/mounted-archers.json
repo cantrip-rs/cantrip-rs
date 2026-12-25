@@ -1,0 +1,11 @@
+{
+  "name": "Mounted Archers",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier Archer",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Reach (This creature can block creatures with flying.)\n{W}: This creature can block an additional creature this turn.",
+  "keywords": [
+    "Reach"
+  ]
+}
