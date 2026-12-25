@@ -1,0 +1,40 @@
+# Bot2 casts Ancestral Recall: "When you cast a spell" means its controller's spells only, so Illusory Demon stays on the
+# battlefield (CR 603.2). On turn 3 it flies past Bot2's Memnite for 4 (CR 702.9b).
+[Bot1 Deck]
+Swamp
+Mox Sapphire
+Mox Jet
+Illusory Demon
+Island x20
+[Bot2 Deck]
+Island
+Ancestral Recall
+Memnite
+Mox Ruby
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Illusory Demon.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Illusory Demon > Bot2)
+! Bot2.Block(Memnite > Illusory Demon)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Illusory Demon.Power = 4
+Bot2.Graveyard = Ancestral Recall
+Bot1.Battlefield.Illusory Demon.Keywords = Flying

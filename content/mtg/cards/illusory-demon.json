@@ -1,0 +1,11 @@
+{
+  "name": "Illusory Demon",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Demon Illusion",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen you cast a spell, sacrifice this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

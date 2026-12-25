@@ -1,0 +1,30 @@
+# Illusory Demon sacrifices itself when Bot1 casts Ancestral Recall, a noncreature spell (CR 603.2). The trigger resolves before
+# the spell (CR 603.3b), so Ancestral Recall still resolves afterwards.
+[Bot1 Deck]
+Swamp
+Mox Sapphire
+Mox Jet
+Island
+Illusory Demon
+Ancestral Recall
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Illusory Demon.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+? Bot1.Mana =
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Graveyard = Ancestral Recall; Illusory Demon
+Bot1.Graveyard.Ancestral Recall.Colors = Blue
