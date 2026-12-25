@@ -1,0 +1,11 @@
+{
+  "name": "Glint Hawk",
+  "manaCost": "{W}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, sacrifice it unless you return an artifact you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
