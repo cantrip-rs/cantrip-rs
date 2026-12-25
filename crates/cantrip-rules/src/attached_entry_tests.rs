@@ -539,3 +539,25 @@ fn an_artifact_named_a_player_enters_unattached() {
     assert!(g.state.obj(artifact).zone.is(ZoneKind::Battlefield));
     assert_eq!(g.state.obj(artifact).attached_player, None);
 }
+
+/// An Aura on the battlefield moves from one player to another (CR 701.3a), with a new timestamp (CR 701.3c); not to the one it is
+/// on, nor to one it could not enchant (CR 701.3b).
+#[test]
+fn an_aura_on_a_player_is_attached_to_another() {
+    let mut g = game();
+    let card = put(&mut g, &PLAYER_AURA, YOU, Zone::library(YOU));
+    let aura = put_attached_to_player(&mut g, card, OPPONENT).expect("it entered");
+    let before = g.state.obj(aura).timestamp;
+    assert!(!cantrip_api::Game::attach_to_player(&mut cx(&mut g), aura, OPPONENT), "it is there already");
+    assert_eq!(g.state.obj(aura).timestamp, before);
+    assert!(cantrip_api::Game::attach_to_player(&mut cx(&mut g), aura, YOU));
+    assert_eq!((g.state.obj(aura).attached_to, g.state.obj(aura).attached_player), (None, Some(YOU)));
+    assert!(g.state.obj(aura).timestamp > before);
+    assert!(matches!(g.log.iter().last().map(|r| r.event), Some(Event::Attached { attachment, to: Target::Player(YOU) }) if attachment == aura));
+
+    g.state.update_player(OPPONENT, |p| p.lost = true);
+    assert!(!cantrip_api::Game::attach_to_player(&mut cx(&mut g), aura, OPPONENT), "they left the game");
+    let creature_aura = put(&mut g, &AURA, YOU, Zone::BATTLEFIELD);
+    assert!(!cantrip_api::Game::attach_to_player(&mut cx(&mut g), creature_aura, YOU), "enchant creature");
+    assert_eq!(g.state.obj(creature_aura).attached_player, None);
+}
