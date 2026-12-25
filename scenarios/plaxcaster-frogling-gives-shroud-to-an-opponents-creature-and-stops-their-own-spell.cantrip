@@ -1,0 +1,63 @@
+# Plaxcaster Frogling's graft puts a counter on Bot2's Memnite as it enters. In response to Bot2's Shock on that
+# Memnite, Bot1 pays {2} to give it shroud: the target is illegal as Shock resolves (CR 608.2b), so it does nothing.
+# Bot2's Ornithopter, with no counter, was refused as a target.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Forest
+Plaxcaster Frogling
+Island x16
+
+[Bot2 Deck]
+Mountain
+Memnite
+Ornithopter
+Shock
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Plaxcaster Frogling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+! Bot1.Battlefield.Plaxcaster Frogling.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plaxcaster Frogling.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Shroud
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Shock
+Bot2.Battlefield.Memnite.Damage = 0
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1

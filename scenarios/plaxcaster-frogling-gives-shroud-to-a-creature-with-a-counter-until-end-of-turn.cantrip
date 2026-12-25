@@ -1,0 +1,79 @@
+# Plaxcaster Frogling (graft 3) enters 3/3 and gives a counter to Memnite. "{2}: Target creature with a +1/+1 counter
+# on it gains shroud until end of turn", refused for Bot1's Ornithopter, which has no counter, and with one mana. On
+# turn 3 Memnite has shroud: neither Bot2's Shock nor the Frogling's own ability can target it (CR 702.18a), and the
+# Frogling is still a target of both. On turn 4 Shock destroys Memnite.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Forest
+Plaxcaster Frogling
+Memnite
+Ornithopter
+Mox Jet
+Island x13
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Plaxcaster Frogling.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plaxcaster Frogling.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Plaxcaster Frogling.Power = 3
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Mox Jet.Cast
+! Bot1.Battlefield.Plaxcaster Frogling.Activate(Bot1.Battlefield.Memnite; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Plaxcaster Frogling.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plaxcaster Frogling.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Shroud
+! Bot1.Battlefield.Plaxcaster Frogling.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plaxcaster Frogling.Activate(Bot1.Battlefield.Plaxcaster Frogling)
+Bot1.Pass
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+? Bot1.Battlefield.Plaxcaster Frogling.Keywords = Shroud
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Plaxcaster Frogling.Keywords = (absent)
+Bot1.Battlefield.Plaxcaster Frogling.Counters.PlusOnePlusOne = 2
