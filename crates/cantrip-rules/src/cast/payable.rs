@@ -23,7 +23,7 @@ use crate::pay::mana::{
 use crate::pay::offer::{
     activating, activation_takes, can_pay_other, imposed_takes, life_payable_fed, mana_feed, spell_takes,
 };
-use crate::cast::cost::{most_less, tapped_less};
+use crate::cast::cost::{lessens_mana, mana_less, most_less, offered, tapped_less};
 use crate::pay::window::ManaWindow;
 use crate::permissions::MOST_MANA_VALUE_TRIED;
 use crate::targets::{
@@ -752,7 +752,7 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
         _ => paid.any,
     };
     let changes = !a.changers.is_empty()
-        || spell && lasting_changes(cx)
+        || spell && (lasting_changes(cx) || cx.g.offered.get().is_some())
         || card.is_some_and(|d| !d.own_cost_changes.is_empty())
         || ability.is_some_and(|d| d.cost_change.is_some());
     let share = match card {
@@ -1256,14 +1256,35 @@ pub(crate) struct LooksCast<'a> {
 
 /// The naive guess of whether a cast of `card` as `face` looks payable (`advice::looks_payable`): the least it could be cast
 /// for with `targets` announced (`least_cost`: X at its least, no kicker, the cheapest modes and additional cost it may
-/// choose, the cost changes as they apply now) - a way's own reductions taken off (`way_covered`) - covered by what there is
+/// choose, the cost changes as they apply now, an optional cost that takes mana off the total paid or not: offering, CR
+/// 702.48a, with each permanent it may take) - a way's own reductions taken off (`way_covered`) - covered by what there is
 /// to pay with as the payment pays (`covers_total`), and the life the changes add payable. One step: no search of
 /// announcements, of X or of orders.
 pub(crate) fn cast_looks_covered(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, face: &CardDef, cast: &LooksCast, targets: &[Target]) -> bool {
     if cast.owed && face.optional_cost.is_some_and(|o| !can_pay_other(cx, card, player, &o.cost)) {
         return false;
     }
-    let mut earlier = Earlier { paid: cast.owed, ..Earlier::NONE };
+    // Offering (CR 702.48a): with each permanent that may be sacrificed, what it takes off judged as the cast applies it. Only
+    // so where its cost is owed; otherwise without it too.
+    if let Some(optional) = face.optional_cost.filter(|o| lessens_mana(&o.cost)) {
+        return !cast.owed && looks_covered(cx, a, player, card, face, cast, targets, false)
+            || mana_less(cx, player, card, &optional.cost).into_iter().any(|(less, with)| {
+                let _offered = offered(cx, card, less);
+                let covered = |a: &Available| looks_covered(cx, a, player, card, face, cast, targets, true);
+                // One sacrificed to make mana is no longer there to be offered (CR 601.2g-h), so it is judged without the mana it
+                // would go for. One that may be tapped first is offered all the same.
+                covered(a) && with.into_iter().any(|id| {
+                    spell_may_tap(cx, a, player, card, face) || !a.goes_for_mana(cx, id, player) || covered(&a.again(cx, player, Some(id)))
+                })
+            });
+    }
+    looks_covered(cx, a, player, card, face, cast, targets, cast.owed)
+}
+
+/// `cast_looks_covered` with the optional additional cost paid or not (`paid`).
+#[allow(clippy::too_many_arguments)]
+fn looks_covered(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, face: &CardDef, cast: &LooksCast, targets: &[Target], paid: bool) -> bool {
+    let mut earlier = Earlier { paid, ..Earlier::NONE };
     if cast.overload {
         let mut spell = cx.s().obj(card).clone();
         spell.x = u32::from(least_x(face.x_cant_be_zero));

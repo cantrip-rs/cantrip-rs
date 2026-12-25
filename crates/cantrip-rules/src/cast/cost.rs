@@ -642,7 +642,12 @@ fn deltas_each(
             } else { 0 }
         } else { 0 }
     } else { 0 };
-    if sources.is_empty() && own.is_empty() && ability_own.is_none() && !lasting && commander_tax == 0 {
+    // What the parts of its own cost take off it by type (offering, CR 702.48a), once they are chosen.
+    let offered = match costed {
+        Costed::Spell(spell) => cx.g.offered.get().filter(|&(of, _)| of == spell).map(|(_, less)| less),
+        _ => None,
+    };
+    if sources.is_empty() && own.is_empty() && ability_own.is_none() && !lasting && commander_tax == 0 && offered.is_none() {
         return Deltas::NONE;
     }
     let view;
@@ -707,6 +712,9 @@ fn deltas_each(
     };
     for change in own {
         add(change(q, id, player, costed, targets));
+    }
+    if let Some(less) = offered {
+        add(CostDelta { less, ..CostDelta::NONE });
     }
     // Asked as the ability it is (CR 607.5).
     if let Some((change, ability, by)) = ability_own {
@@ -1417,6 +1425,69 @@ pub(crate) fn most_less(cx: &Cx, player: PlayerId, card: ObjectId, cost: &Cost) 
         could.truncate(most);
         (less.by)(cx, &paying, &could)
     }).sum()
+}
+
+/// What the parts of `cost` that take mana of each type off its total (`PayRule::less_mana`: offering's sacrifice, CR 702.48a) could
+/// take off casting `card`, each different mana cost with the objects that have it among those they may take now: what one
+/// permanent takes off leaves a total another's would not, so the advice judges each apart (`offered`). None where there is no
+/// such object.
+pub(crate) fn mana_less(cx: &Cx, player: PlayerId, card: ObjectId, cost: &Cost) -> Vec<(ManaCost, Vec<ObjectId>)> {
+    let asker = Asker::spell(card, player);
+    let mut each: Vec<(ManaCost, Vec<ObjectId>)> = Vec::new();
+    for (_, part) in cost.parts.lessening() {
+        let Some(less) = part.rule.less_mana else { continue };
+        let paying = pay::Payment::of(asker, None, &part, &[]);
+        let take = crate::pay::bans::takes(cx, Some(CostFor::Spell), &paying, part.rule);
+        for c in take.rule.among.unwrap_or(take.from) {
+            let off = as_reduction(less(cx, &paying, &[c]));
+            match each.iter_mut().find(|(of, _)| *of == off) {
+                Some((_, with)) => with.push(c),
+                None => each.push((off, vec![c])),
+            }
+        }
+    }
+    each
+}
+
+/// Whether a part of `cost` takes mana of each type off the total (`PayRule::less_mana`).
+pub(crate) fn lessens_mana(cost: &Cost) -> bool {
+    cost.parts.lessening().any(|(_, p)| p.rule.less_mana.is_some())
+}
+
+/// A mana cost as what a cost is reduced by (CR 118.7): snow mana reduces generic mana (CR 118.7g), a hybrid Phyrexian symbol
+/// is mana of the half its payer chooses (CR 118.7e-f), and an {X} is 0, as a permanent's is (CR 107.3g). The rest of it the
+/// reduction reads as it stands (`split_reduction`, `reduce_losing`).
+pub(crate) fn as_reduction(cost: ManaCost) -> ManaCost {
+    let mut out = ManaCost {
+        generic: cost.generic + cost.snow,
+        symbols: cost.symbols,
+        hybrid: cost.hybrid,
+        twobrid: cost.twobrid,
+        phyrexian: cost.phyrexian,
+        ..ManaCost::ZERO
+    };
+    for (&(a, b), &n) in HYBRID_PHYREXIAN.iter().zip(&cost.hybrid_phyrexian) {
+        out.hybrid.add((a.mana(), b.mana()), u32::from(n));
+    }
+    out
+}
+
+/// While the value lives, casting `card` is judged with `less` taken off its total by what a part of its cost takes
+/// (`Game::offered`, `mana_less`): the total the cast would come to if that were chosen (advice, CR 601.2b, 601.2f).
+pub(crate) struct Offered<'a> {
+    cell: &'a std::cell::Cell<Option<(ObjectId, ManaCost)>>,
+    was: Option<(ObjectId, ManaCost)>,
+}
+
+pub(crate) fn offered<'a>(cx: &'a Cx, card: ObjectId, less: ManaCost) -> Offered<'a> {
+    let cell = &cx.g.offered;
+    Offered { cell, was: cell.replace(Some((card, less))) }
+}
+
+impl Drop for Offered<'_> {
+    fn drop(&mut self) {
+        self.cell.set(self.was);
+    }
 }
 
 /// What the parts of `cost` that take something off its total by tapping permanents (`PayRule::less`, harmonize's creature) may

@@ -2563,10 +2563,11 @@ every X and every other number a cost has. So:
 
 - **Chosen with the announcement:** how many permanents "sacrifice X", "any number" or "one or more" is, but not which; the
   permanent emerge sacrifices (CR 702.119c; the rulings have it still there while the total is determined and mana abilities are
-  activated) and offering's (CR 702.48b, no card of which the engine has), and the creature harmonize taps (CR 702.180b): each
+  activated) and offering's (CR 702.48b), and the creature harmonize taps (CR 702.180b): each
   determines the total (CR 601.2f), and each is only sacrificed or tapped as the total is paid; and the cards exiled from a hand
   to cost less (March of Otherworldly Light's), whose number does. Each is a part that takes something off the total
-  (`PayRule::less`), chosen as its cost is announced (`cast::announce::announce_less`, before X and the targets) and paid with the
+  (`PayRule::less`, an amount of generic mana; `PayRule::less_mana`, mana of each type: offering's sacrificed permanent's mana
+  cost, one more of the spell's cost changes from then on, `Game::offered`), chosen as its cost is announced (`cast::announce::announce_less`, before X and the targets) and paid with the
   rest (the step's `objects`); one whose number alone was announced (`Less::fixed` false) is chosen again as it is paid where
   what may pay it changed meanwhile.
 - **Chosen as the cost is paid, after the mana abilities:** every other permanent, card or counter - an additional cost's
@@ -2581,7 +2582,7 @@ comes: a spell's, an ability's, a mana ability's, a special action's, a cost's p
 or block (`PaymentScope`), all by that one executor. Each part is a rule of its own (`PayRule`, "Payments as parts" above) that says
 what it may take, how it is paid and what it does; a `Cost` is its mana and its parts. A Lotus Petal sacrificed for an escape cost's mana is a card it may exile, a Rebel Springleaf Drum tapped for the mana is
 not offered as the Rebel Otharri's return taps, nor a Lotus Petal sacrificed for the {1} as Hungering Puppetbeast's
-artifact (CR 118.3). A permanent chosen before the mana (emerge's or harmonize's, `PayRule::less`, or a mana ability's, which comes with its activation) is
+artifact (CR 118.3). A permanent chosen before the mana (emerge's, offering's or harmonize's, `PayRule::less`, or a mana ability's, which comes with its activation) is
 judged again once it is paid (the step's `objects`, each still one its part may take): one a mana ability sacrificed or tapped meanwhile can't pay the cost,
 and the cast or activation is taken back (CR 734.1), never paid with less.
 
@@ -5429,7 +5430,7 @@ nothing else - never generic mana, so what the cost lacks of a color is lost - a
 like any colored reduction. CR 601.2f lets the player order reductions; only against a colored reduction that spills into
 generic mana (Avatar Aang, Eluge) does the order matter. Where the orders lock in different totals the cast asks which
 (`announce_order`, `Label::ReductionOrder`; default the cheapest, the colored-only reductions first), once every other
-reduction the cast makes is known (harmonize, a sacrifice or an exile for each, emerge's sacrifice), so each option names
+reduction the cast makes is known (harmonize, a sacrifice or an exile for each, emerge's sacrifice, offering's), so each option names
 the total it locks in; and the advice tries every order (`order_losses`: every interleaving, not only the two ends).
 
 Known gaps:

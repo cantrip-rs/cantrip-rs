@@ -8,7 +8,7 @@ use crate::{Cx, R, static_rules, Stop};
 use crate::mana::unsure;
 use crate::cast::as_cast::face_of;
 use crate::cast::cost::{
-    add_extra_totals, apply_deltas, at_least, change_any, cost_change_sources, Deltas, deltas, escalate_cost,
+    add_extra_totals, apply_deltas, as_reduction, at_least, change_any, cost_change_sources, Deltas, deltas, escalate_cost,
     first_announcement, kicker_total, met_hybrids, modal_cost, order_losses, reach_with_colored, reduced,
     reduced_in_order, reduction_choices, reduction_effects, reduction_reach, room_for, split_reduction, x_total,
 };
@@ -1183,6 +1183,16 @@ impl Lessened {
             return 0;
         }
         (less.by)(cx, &pay::Payment::of(Asker::spell(spell, player), None, &self.part, &[]), &self.objects)
+    }
+
+    /// The mana of each type it takes off the total (`PayRule::less_mana`), as a reduction (`as_reduction`).
+    pub(crate) fn off_mana(&self, cx: &Cx, player: PlayerId, spell: ObjectId) -> ManaCost {
+        match self.part.rule.less_mana {
+            Some(less) if !self.objects.is_empty() => {
+                as_reduction(less(cx, &pay::Payment::of(Asker::spell(spell, player), None, &self.part, &[]), &self.objects))
+            }
+            _ => ManaCost::ZERO,
+        }
     }
 }
 

@@ -413,6 +413,12 @@ pub struct PayRule {
     pub least: u32,
     /// What it takes off the total cost, where it does (`Less`): chosen before the total is determined (CR 601.2b, 601.2f).
     pub less: Option<Less>,
+    /// The mana, by type, that what it takes takes off the total besides `Less::by`'s generic mana, read when that is: offering's
+    /// sacrificed permanent's mana cost (CR 702.48a). Its generic mana reduces the total's generic mana, its colored and
+    /// colorless mana the total's mana of that type, and what is left of those the generic mana (CR 702.48c, 118.7b-d); the core
+    /// applies it with every other reduction, before the least a total may come to (CR 601.2f). Only a part with a `less` that is
+    /// `fixed`, and that takes one object, has one.
+    pub less_mana: Option<fn(&dyn Query, &Payment, &[ObjectId]) -> cantrip_state::ManaCost>,
     /// What it pays of the total cost's mana, where its objects pay for mana (`ForMana`): such a part is paid with the mana, by the
     /// core's mana step, never as a step of its own.
     pub for_mana: Option<ForMana>,
@@ -441,6 +447,7 @@ impl PayRule {
         most: None,
         least: 0,
         less: None,
+        less_mana: None,
         for_mana: None,
         reveals: None,
     };
