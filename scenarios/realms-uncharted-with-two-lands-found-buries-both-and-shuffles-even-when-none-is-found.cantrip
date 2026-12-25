@@ -1,0 +1,36 @@
+# Realms Uncharted: Bot1 finds only two lands, so both are the chosen cards and go to the graveyard (the ruling), nobody
+# being asked. A second one finds nothing by choice, and the library is still shuffled.
+
+[Bot1 Deck]
+Black Lotus x2
+Realms Uncharted x2
+Island x3
+Forest
+Mountain
+Plains
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Realms Uncharted.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest; Mountain)
+? Bot1.Shuffles = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Realms Uncharted.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard = Realms Uncharted; Black Lotus; Realms Uncharted; Mountain; Forest; Black Lotus
+Bot1.Library.Count = 2
+Bot1.Shuffles = 2
