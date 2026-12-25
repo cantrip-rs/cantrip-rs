@@ -1,0 +1,43 @@
+# Bloodthirst 6 (CR 702.54a): on turn 3 Scorching Spear (paid by the Mountain drawn that turn) hits Bot2, then Furyborn Hellkite
+# (4RRR, paid by Black Lotus and four Gleemox) enters with six counters: 12/12, flying checked by name.
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Scorching Spear
+Furyborn Hellkite
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furyborn Hellkite.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Furyborn Hellkite.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Furyborn Hellkite.Power = 12
+Bot1.Battlefield.Furyborn Hellkite.Toughness = 12
+Bot1.Battlefield.Furyborn Hellkite.Keywords = Flying
