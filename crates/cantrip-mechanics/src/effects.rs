@@ -5008,6 +5008,16 @@ pub fn return_spell_or_permanent_to_hand(g: &mut dyn Game, object: ObjectId) {
     }
 }
 
+/// "Return target spell or [permanent] to its owner's hand" (CR 400.3, 608.2b): `return_spell_or_permanent_to_hand` of the first target;
+/// nothing if it is no longer legal as this resolves. Venser, Shaper Savant ("spell or permanent"), Fatehold Charm ("spell or creature")
+/// and Sink into Stupor ("spell or nonland permanent an opponent controls") print it.
+pub fn return_first_target_spell_or_permanent_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(object) = crate::targets::object(g, item, 0) {
+        return_spell_or_permanent_to_hand(g, object);
+    }
+    Ok(())
+}
+
 /// "Any player may [do something]. If a player does, [something happens]" (CR 101.4, 608.2c-d) as the ability resolves: each player, in
 /// turn order from the active player, is asked by `offer`, which says whether they did it. `then` happens as soon as one does,
 /// so the players after them choose knowing it, and they are asked all the same (the 2007-02-01 rulings on Argothian Wurm and Brain
