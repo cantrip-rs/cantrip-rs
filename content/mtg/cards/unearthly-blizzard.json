@@ -1,0 +1,6 @@
+{
+  "name": "Unearthly Blizzard",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery — Arcane",
+  "oracleText": "Up to three target creatures can't block this turn."
+}
