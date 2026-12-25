@@ -1,0 +1,47 @@
+# Memnite triggers Llanowar Reborn, and in response Bot2's Shock destroys it. As graft resolves there is no creature
+# to move a counter onto (CR 122.5, 400.7): Bot1 is asked nothing and the land keeps its counter, which the next
+# creature, Ornithopter, takes.
+
+[Bot1 Deck]
+Llanowar Reborn
+Memnite
+Ornithopter
+Island x17
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x18
+
+[Actions]
+Bot1.Hand.Llanowar Reborn.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+? Bot1.Battlefield.Llanowar Reborn.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Reborn.Counters.PlusOnePlusOne = (absent)
