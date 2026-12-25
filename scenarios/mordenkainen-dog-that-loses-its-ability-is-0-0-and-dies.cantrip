@@ -1,0 +1,50 @@
+# Mordenkainen's Dog Illusion token with no ability: "This token's power and toughness are each equal to twice the number of cards in your hand"
+# is all that gives it a size. Under Dress Down ("Creatures lose all abilities") the 4/4 is 0/0, and is put into the graveyard (CR 704.5f)
+# though Bot1 has cards in hand.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Sol Ring
+Mordenkainen
+Forest
+Dress Down
+Island x14
+
+[Bot2 Deck]
+Forest x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mordenkainen.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mordenkainen.Activate(Ability: +2)
+Bot1.Choose(Forest)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mordenkainen.Activate(Ability: Dog Illusion)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dog Illusion Token.Power = 4
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Dress Down.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Sol Ring; Mordenkainen; Dress Down
+Bot1.Hand = Island; Island

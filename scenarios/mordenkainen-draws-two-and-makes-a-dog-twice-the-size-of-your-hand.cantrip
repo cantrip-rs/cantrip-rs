@@ -1,0 +1,56 @@
+# Mordenkainen: "+2: Draw two cards, then put a card from your hand on the bottom of your library" and "-2: Create a blue Dog Illusion creature
+# token with 'This token's power and toughness are each equal to twice the number of cards in your hand.'" On turn 1 the hand goes from none to
+# two cards to one. On turn 3 it is two, and the Dog 4/4; with a land played, one, and 2/2 (CR 604.3).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Sol Ring
+Mordenkainen
+Forest
+Island
+Swamp
+Island x14
+
+[Bot2 Deck]
+Forest x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mordenkainen.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mordenkainen.Activate(Ability: +2)
+Bot1.Choose(Forest)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mordenkainen.Counters.Loyalty = 7
+? Bot1.Hand = Island; Swamp
+Bot1.Battlefield.Mordenkainen.Activate(Ability: Dog Illusion)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dog Illusion Token.Power = 4
+? Bot1.Battlefield.Dog Illusion Token.Toughness = 4
+Bot1.Hand.Swamp.Play
+
+[Expect]
+Bot1.Battlefield.Mordenkainen.Counters.Loyalty = 5
+Bot1.Battlefield.Dog Illusion Token.Power = 2
+Bot1.Battlefield.Dog Illusion Token.Toughness = 2
+Bot1.Battlefield.Dog Illusion Token.Subtypes = Dog; Illusion
+Bot1.Battlefield.Dog Illusion Token.Types = Creature
+Bot1.Library.Count = 15
+Bot1.Battlefield.Dog Illusion Token.Colors = Blue
