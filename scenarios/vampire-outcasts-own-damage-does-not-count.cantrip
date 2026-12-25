@@ -1,0 +1,37 @@
+# Bloodthirst counts only damage dealt to an opponent (CR 702.54a): Bot1 Shocks itself for 2, so Bot1 is at 18 and Bot2 at 20,
+# and Vampire Outcasts enters with no counters.
+
+[Bot1 Deck]
+Gleemox x5
+Shock
+Vampire Outcasts
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Vampire Outcasts.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.Vampire Outcasts.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Vampire Outcasts.Power = 2

@@ -1,0 +1,37 @@
+# Bloodthirst 2 (CR 702.54a): Scorching Spear deals 1 to Bot2 first, then Vampire Outcasts (2BB, five Gleemox) enters as a 4/4 with
+# two counters. Lifelink is printed on it (checked by name).
+
+[Bot1 Deck]
+Gleemox x5
+Scorching Spear
+Vampire Outcasts
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Vampire Outcasts.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vampire Outcasts.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Vampire Outcasts.Power = 4
+Bot1.Battlefield.Vampire Outcasts.Toughness = 4
+Bot1.Battlefield.Vampire Outcasts.Keywords = Lifelink

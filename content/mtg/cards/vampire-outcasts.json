@@ -1,0 +1,11 @@
+{
+  "name": "Vampire Outcasts",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Vampire",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Bloodthirst 2 (If an opponent was dealt damage this turn, this creature enters with two +1/+1 counters on it.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)",
+  "keywords": [
+    "Lifelink"
+  ]
+}
