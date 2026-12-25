@@ -1,0 +1,8 @@
+{
+  "name": "Raul, Trouble Shooter",
+  "manaCost": "{1}{U}{B}",
+  "type": "Legendary Creature — Zombie Mutant Rogue",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Once during each of your turns, you may cast a spell from among cards in your graveyard that were milled this turn.\n{T}: Each player mills a card. (They each put the top card of their library into their graveyard.)"
+}

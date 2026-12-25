@@ -1,0 +1,44 @@
+# Raul, Trouble Shooter: "... you may cast a spell from among cards in your graveyard that were milled this turn." Shows: this is a permission
+# and no cost of its own (CR 601.3), so Mulldrifter, milled by Raul's ability, can be cast for its evoke cost {2}{U} (CR 118.9, 702.74a), all
+# the mana there is: it draws two cards and is sacrificed.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Raul, Trouble Shooter
+Island
+Island
+Island
+Island
+Mulldrifter
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Raul, Trouble Shooter.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Raul, Trouble Shooter.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Mulldrifter
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Graveyard.Mulldrifter.Cast(Ability: Evoke)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 6
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Raul, Trouble Shooter
+Bot1.Graveyard = Mulldrifter

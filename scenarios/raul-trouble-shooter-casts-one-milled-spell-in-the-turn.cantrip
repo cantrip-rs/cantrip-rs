@@ -1,0 +1,60 @@
+# Raul, Trouble Shooter {1}{U}{B} 1/4: "Once during each of your turns, you may cast a spell from among cards in your graveyard that were
+# milled this turn. {T}: Each player mills a card." Shows: on turn 3 Raul's ability mills Lightning Bolt from Bot1's library and Grizzly Bears
+# from Bot2's (over the Island Bot2 discarded on turn 2). The Bolt is cast from the graveyard for its {R} (CR 601.3). Thought Scour then mills Shock, and that second cast is refused.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Raul, Trouble Shooter
+Thought Scour
+Island
+Island
+Lightning Bolt
+Shock
+Island x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Raul, Trouble Shooter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Raul, Trouble Shooter.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Lightning Bolt
+? Bot2.Graveyard = Grizzly Bears; Island
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: Once during each)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 17
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Shock.Cast
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Graveyard = Thought Scour; Island; Shock; Lightning Bolt
