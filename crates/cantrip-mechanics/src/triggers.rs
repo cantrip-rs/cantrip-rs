@@ -1672,6 +1672,17 @@ pub fn a_player_cycles_a_card(_: &dyn Query, _: &Asker, event: &Event) -> Option
 
 pub const A_PLAYER_CYCLES_A_CARD: Trigger = when_asked(EventMask::CYCLED, a_player_cycles_a_card);
 
+/// "Whenever you cycle a card" (CR 702.29c): any card, whatever gave it cycling, cycled by this ability's controller. Jo Grant,
+/// Reptilian Reflection and Snare Tactician print it.
+pub fn you_cycle_a_card(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::Cycled { player, .. } if player == me.controller => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+pub const YOU_CYCLE_A_CARD: Trigger = when_asked(EventMask::CYCLED, you_cycle_a_card);
+
 /// "When this card becomes plotted" (CR 702.170a): the ability of a card with plot, functioning in exile where the plot action (or an
 /// effect that says it becomes plotted) has just put it (CR 113.6k). `Event::Plotted` names the card where it is in exile, the ability's
 /// source. Aloe Alchemist and Longhorn Sharpshooter print it.

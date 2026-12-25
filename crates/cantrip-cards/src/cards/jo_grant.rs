@@ -8,17 +8,9 @@ fn historic_card_in_your_hand(q: &dyn LayerQuery, source: ObjectId, affected: Ob
     q.state().obj(affected).zone == Zone::hand(q.controller(source)) && triggers::is_historic_chars(so_far)
 }
 
-/// "Whenever you cycle a card" (CR 702.29c): any card, whatever gave it cycling, by this ability's controller.
-fn you_cycle_a_card(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match *event {
-        Event::Cycled { player, .. } if player == me.controller => Fired::PLAIN,
-        _ => None,
-    }
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when_asked(EventMask::CYCLED, you_cycle_a_card),
+        triggers::YOU_CYCLE_A_CARD,
         effects::plus_one_counter_on_this,
         "Whenever you cycle a card, put a +1/+1 counter on Jo Grant.",
     )],
