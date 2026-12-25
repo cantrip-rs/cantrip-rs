@@ -1,0 +1,35 @@
+# Murmurs from Beyond targets nobody: in a three-player game Bot1 picks the opponent as it resolves, Bot3, who buries
+# Counterspell. Only two cards are left in the library; the other goes to the hand.
+
+[Bot1 Deck]
+Black Lotus
+Murmurs from Beyond
+Island x5
+Swamp
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Murmurs from Beyond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Bot1.Library.Counterspell)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Island; Lightning Bolt; Swamp
+Bot1.Graveyard = Murmurs from Beyond; Counterspell; Black Lotus
+Bot1.Library.Count = 0
