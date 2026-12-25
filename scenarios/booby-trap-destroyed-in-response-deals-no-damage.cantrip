@@ -1,0 +1,45 @@
+# Booby Trap: "sacrifice this artifact. If you do" (CR 608.2c). Bot2 draws the named Lightning Bolt and destroys the Trap with Shatter in
+# response to the trigger: Bot1 can't sacrifice it, so no damage is dealt.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Booby Trap
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Shatter
+Island x5
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Booby Trap.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Name(Lightning Bolt)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Draw]
+? Stack.Count = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Booby Trap)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Booby Trap; Black Lotus; Black Lotus
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
