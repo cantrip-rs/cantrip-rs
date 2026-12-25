@@ -1,0 +1,8 @@
+{
+  "name": "Vedalken Certarch",
+  "manaCost": "{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Metalcraft — {T}: Tap target artifact, creature, or land. Activate only if you control three or more artifacts."
+}

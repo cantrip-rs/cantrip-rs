@@ -1,0 +1,43 @@
+# Vedalken Certarch, cast on turn 3, taps Bot2's Plains on turn 5 while Bot1 controls three artifacts (Sol Ring, Memnite, Ornithopter): a land
+# is a legal target for its ability (CR 207.2c, 602.2b).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Sol Ring
+Memnite
+Ornithopter
+Vedalken Certarch
+Island x20
+
+[Bot2 Deck]
+Plains x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vedalken Certarch.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Vedalken Certarch.Activate(Bot2.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Plains.Tapped = true
+? Bot1.Battlefield.Vedalken Certarch.Tapped = true
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Vedalken Certarch.Tapped = true
+Bot2.Battlefield.Plains.Tapped = true
