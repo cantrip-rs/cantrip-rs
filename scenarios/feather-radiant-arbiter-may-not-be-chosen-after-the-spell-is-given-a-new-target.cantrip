@@ -1,0 +1,71 @@
+# Feather, Radiant Arbiter: "other creatures" are those other than Feather. With the trigger on the stack Bot2's Redirect moves
+# Giant Growth from Feather to Bot2's Memnite (CR 115.7d); Bot1 may choose Ornithopter for {2}, and not Feather, though the
+# spell no longer targets it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Feather, Radiant Arbiter
+Ornithopter
+Sol Ring
+Mox Emerald
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Mox Sapphire
+Redirect
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Feather, Radiant Arbiter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Feather, Radiant Arbiter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Redirect.Cast(Stack.Giant Growth)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Feather, Radiant Arbiter)
+Bot1.Target(Ornithopter)
+Bot1.PayCost
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Feather, Radiant Arbiter.Power = 4
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot2.Battlefield.Memnite.Power = 4

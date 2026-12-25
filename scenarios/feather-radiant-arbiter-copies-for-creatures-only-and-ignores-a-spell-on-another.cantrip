@@ -1,0 +1,69 @@
+# Feather, Radiant Arbiter: Twiddle on Feather could target a Mox too, but only creatures may be chosen; Bot1 pays {2} for
+# Llanowar Elves, and both are tapped. Giant Growth on the Elves could target Feather but does not, so nothing triggers.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Feather, Radiant Arbiter
+Black Lotus
+Llanowar Elves
+Mox Sapphire
+Twiddle
+Mox Emerald
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 10; maximum 10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Feather, Radiant Arbiter.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Feather, Radiant Arbiter)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Mox Emerald)
+Bot1.Target(Llanowar Elves)
+Bot1.PayCost
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Llanowar Elves)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Feather, Radiant Arbiter.Power = 4
+Bot1.Battlefield.Llanowar Elves.Power = 4
