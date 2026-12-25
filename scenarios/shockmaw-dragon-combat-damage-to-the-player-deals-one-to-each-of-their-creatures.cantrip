@@ -1,0 +1,62 @@
+# Shockmaw Dragon (4/4 flying): "Whenever this creature deals combat damage to a player, it deals 1 damage to each creature that
+# player controls." Memnite cannot block a flyer, so the Dragon hits on turn 3 for 4 and kills the 1/1 Memnite with the trigger.
+# Bot2's Gray Ogre (2/2, not an artifact) takes 1 and survives, so the trigger deals exactly 1 to each creature.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Shockmaw Dragon
+Island x15
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Memnite
+Gray Ogre
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shockmaw Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shockmaw Dragon > Bot2)
+! Bot2.Block(Memnite > Shockmaw Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Gray Ogre.Damage = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Gray Ogre; Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Graveyard = Memnite
+Bot2.Life = 16
