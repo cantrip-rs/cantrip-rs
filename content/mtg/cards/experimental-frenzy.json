@@ -1,0 +1,6 @@
+{
+  "name": "Experimental Frenzy",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "You may look at the top card of your library any time.\nYou may play lands and cast spells from the top of your library.\nYou can't play lands or cast spells from your hand.\n{3}{R}: Destroy this enchantment."
+}

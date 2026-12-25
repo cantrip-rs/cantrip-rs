@@ -1,0 +1,43 @@
+# "{3}{R}: Destroy this enchantment.": Bot1 pays with Black Lotus and Mox Ruby, exactly, and Experimental Frenzy is in the graveyard. The
+# Mountain and the Memnite in the hand may be played again, and the Ornithopter on top of the library may no longer be.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Experimental Frenzy
+Black Lotus
+Mox Ruby
+Mountain
+Memnite
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Experimental Frenzy.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Experimental Frenzy.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Library.Ornithopter.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Ruby; Mountain; Memnite
+Bot1.Graveyard = Experimental Frenzy; Black Lotus; Black Lotus
