@@ -1,0 +1,23 @@
+# No damage to an opponent: Stormblood Berserker is a plain 1/1 with menace and no counters.
+[Bot1 Deck]
+Gleemox x2
+Stormblood Berserker
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Stormblood Berserker.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stormblood Berserker.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Stormblood Berserker.Power = 1
+Bot1.Battlefield.Stormblood Berserker.Keywords = Menace

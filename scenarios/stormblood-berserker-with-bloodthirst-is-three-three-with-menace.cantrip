@@ -1,0 +1,31 @@
+# Bloodthirst 2 (CR 702.54a): after Scorching Spear, Stormblood Berserker (1R) enters with two counters: 3/3, with menace.
+[Bot1 Deck]
+Gleemox x3
+Scorching Spear
+Stormblood Berserker
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Stormblood Berserker.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stormblood Berserker.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Stormblood Berserker.Power = 3
+Bot1.Battlefield.Stormblood Berserker.Toughness = 3
+Bot1.Battlefield.Stormblood Berserker.Keywords = Menace

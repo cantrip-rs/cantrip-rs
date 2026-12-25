@@ -1,0 +1,33 @@
+# Menace (CR 509.1b): Ornithopter alone may not block the 3/3 Stormblood Berserker, so the attack is unblocked and Bot2 drops 3: 16.
+[Bot1 Deck]
+Gleemox x3
+Scorching Spear
+Stormblood Berserker
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Stormblood Berserker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stormblood Berserker > Bot2)
+! Bot2.Block(Ornithopter > Stormblood Berserker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
