@@ -1,0 +1,31 @@
+# A player may pay 2 life only with 2 life or more (CR 119.4). Bot1 is at 1 life as Arrogant Poet attacks, so Bot1 is not asked, and
+# the Poet gains nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Arrogant Poet
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Life]
+Bot1: 1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Arrogant Poet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arrogant Poet > Bot2)
+Bot1.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Arrogant Poet.Keywords = (absent)
+
+[Expect]
+Bot1.Life = 1
+Bot2.Life = 18

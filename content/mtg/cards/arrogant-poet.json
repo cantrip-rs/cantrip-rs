@@ -1,0 +1,8 @@
+{
+  "name": "Arrogant Poet",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Warlock",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, you may pay 2 life. If you do, it gains flying until end of turn."
+}
