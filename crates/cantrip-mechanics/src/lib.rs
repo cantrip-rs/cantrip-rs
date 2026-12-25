@@ -16,6 +16,7 @@ pub mod banding;
 pub mod behold;
 pub mod blight;
 pub mod blitz;
+pub mod bloodrush;
 pub mod bestow;
 pub mod boast;
 pub mod battle_cry;
