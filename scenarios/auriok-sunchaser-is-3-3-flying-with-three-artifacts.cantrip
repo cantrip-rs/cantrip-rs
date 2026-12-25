@@ -1,0 +1,42 @@
+# Auriok Sunchaser (1/1, metalcraft: +2/+2 and flying while its controller controls three or more artifacts). Bot1 has Mox Pearl, Mox Emerald
+# and Sol Ring when the Sunchaser is cast on turn 3, so it is 3/3 with flying.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Sol Ring
+Auriok Sunchaser
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Auriok Sunchaser.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Auriok Sunchaser.Power = 3
+? Bot1.Battlefield.Auriok Sunchaser.Toughness = 3
+? Bot1.Battlefield.Auriok Sunchaser.Keywords = Flying
+
+[Expect]
+Turn = 3

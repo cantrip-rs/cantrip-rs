@@ -1,0 +1,8 @@
+{
+  "name": "Auriok Sunchaser",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Metalcraft — As long as you control three or more artifacts, this creature gets +2/+2 and has flying."
+}
