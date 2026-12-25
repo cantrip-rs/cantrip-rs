@@ -1,0 +1,68 @@
+# Obscuring Aether: "Face-down creature spells you cast cost {1} less to cast" (CR 601.2f, 708.4): Ainok Tracker is cast face down for {2} and not for {1}, and
+# Goblin Piker, cast face up, still costs its {1}{R}. "{1}{G}: Turn this enchantment face down": it becomes a nameless
+# 2/2 creature with no abilities (CR 708.2a), so the second Tracker costs {3} face down again and the Aether can't be turned face up (the ruling).
+
+[Bot1 Deck]
+Mox Emerald
+Obscuring Aether
+Mox Ruby
+Ainok Tracker
+Mox Jet
+Goblin Piker
+Raging Goblin
+Ainok Tracker
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Obscuring Aether.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ainok Tracker.Cast(Ability: Morph; Mana: short)
+! Bot1.Hand.Goblin Piker.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ainok Tracker.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Obscuring Aether.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Obscuring Aether = (absent)
+? Bot1.Battlefield.#1.Power = 2
+? Bot1.Battlefield.#1.Toughness = 2
+? Bot1.Battlefield.#1.Types = Creature
+[T5 Bot1.Main1]
+! Bot1.Battlefield.#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ainok Tracker.Cast(Ability: Morph; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ainok Tracker.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Attack(#1 > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Count = 8

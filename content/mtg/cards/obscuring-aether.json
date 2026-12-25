@@ -1,0 +1,6 @@
+{
+  "name": "Obscuring Aether",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "Face-down creature spells you cast cost {1} less to cast.\n{1}{G}: Turn this enchantment face down. (It becomes a 2/2 creature.)"
+}
