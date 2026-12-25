@@ -1,0 +1,49 @@
+# In response to Plague Fiend's trigger Bot2 returns the damaged Phyrexian Walker to its hand. There is no creature left to destroy
+# (CR 608.2b), so Bot2, who could still pay {2} with two Moxen, is asked nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Plague Fiend
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Phyrexian Walker
+Unsummon
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plague Fiend.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Plague Fiend > Bot2)
+Bot2.Block(Phyrexian Walker > Plague Fiend)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Graveyard = Unsummon
+Bot2.Hand.Phyrexian Walker.Power = 0
