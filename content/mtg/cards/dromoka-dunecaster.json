@@ -1,0 +1,8 @@
+{
+  "name": "Dromoka Dunecaster",
+  "manaCost": "{W}",
+  "type": "Creature — Human Wizard",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "{1}{W}, {T}: Tap target creature without flying."
+}
