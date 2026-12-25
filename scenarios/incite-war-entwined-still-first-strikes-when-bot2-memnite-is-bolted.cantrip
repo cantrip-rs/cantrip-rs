@@ -1,0 +1,65 @@
+# Incite War entwined, targeting Bot2 with mode 1. Bot2 Bolts its own Memnite in response on turn 4, so the creature mode 1 would bind is
+# gone before resolution. Mode 1 still resolves (its target, Bot2, is legal), and mode 2 gives Bot1's Memnite first strike. Substitute
+# for "first-mode target gone": a player target cannot leave the game, so the creature that the requirement would bind is removed instead.
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Mox Ruby
+Memnite
+Incite War
+Mountain
+Mountain
+Mountain x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Incite War.Cast
+Bot1.Modes(Entwine {2})
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.EndCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Keywords = FirstStrike
+Bot2.Graveyard.Count = 2
