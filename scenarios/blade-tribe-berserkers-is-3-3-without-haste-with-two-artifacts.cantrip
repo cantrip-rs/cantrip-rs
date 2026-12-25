@@ -1,0 +1,42 @@
+# Blade-Tribe Berserkers without metalcraft: on turn 3 Bot1 controls two artifacts (Sol Ring, Mox Ruby), so the enters trigger's
+# intervening "if" is false and the Berserkers stay 3/3 with no haste.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Sol Ring
+Mountain
+Blade-Tribe Berserkers
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Blade-Tribe Berserkers.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Blade-Tribe Berserkers.Power = 3
+? Bot1.Battlefield.Blade-Tribe Berserkers.Toughness = 3
+? Bot1.Battlefield.Blade-Tribe Berserkers.Keywords = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Blade-Tribe Berserkers.Power = 3
