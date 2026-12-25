@@ -1,0 +1,71 @@
+# Still Life: "{G}{G}: This enchantment becomes a 4/3 Centaur creature in addition to its other types until end of turn."
+# Turn 5: Still Life is cast with {1}{G}{G} paid from Forest, Forest#2 and Mountain; it is a plain enchantment.
+# Turn 7: the activation is paid exactly with {G}{G} from the two Forests (the pool is empty afterwards); Still Life is a
+# 4/3 Centaur that keeps its enchantment type. Then, with only the two Mountains left untapped (red only), a second
+# activation is refused because no green source is available. On turn 9 the effect has ended (until end of turn),
+# so Still Life is an enchantment again with no power.
+
+[Bot1 Deck]
+Forest
+Forest
+Mountain
+Mountain
+Still Life
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana = {R}{G}{G}
+Bot1.Hand.Still Life.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Still Life.Types = Enchantment
+? Bot1.Battlefield.Still Life.Power = (absent)
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Battlefield.Still Life.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Still Life.Power = 4
+? Bot1.Battlefield.Still Life.Toughness = 3
+? Bot1.Battlefield.Still Life.Subtypes = Centaur
+? Bot1.Battlefield.Still Life.Types = Enchantment; Creature
+? Bot1.Mana =
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+? Bot1.Mana = {R}{R}
+! Bot1.Battlefield.Still Life.Activate(Mana: short)
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Still Life.Power = 4
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Still Life.Power = (absent)
+? Bot1.Battlefield.Still Life.Subtypes = (absent)
+? Bot1.Battlefield.Still Life.Types = Enchantment
+
+[Expect]
+Bot1.Battlefield.Still Life.Types = Enchantment
+Bot1.Battlefield.Still Life.Power = (absent)
