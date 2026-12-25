@@ -1,0 +1,43 @@
+# Curse of Obsession (CR 504.1, 303.4, 121.2): "At the beginning of enchanted player's draw step, that player draws two additional cards."
+# Bot1 casts the Curse on Bot2 on turn 3. Bot2 has 7 Islands, draws 1 on turn 2 and plays an Island (7 in hand). On turn 4 Bot2's draw
+# step draws the normal card and the two extra cards, so Bot2 has 10 cards in hand in its first main phase.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Curse of Obsession
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Curse of Obsession.Cast(Bot2)
+[T3 Bot1.Main2]
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 10
+Bot1.Hand.Count = 2

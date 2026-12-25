@@ -1,0 +1,42 @@
+# Curse of Obsession (CR 513.1, 303.4, 701.9a): "At the beginning of enchanted player's end step, that player discards their hand."
+# Same setup as the draw-step scenario: Bot2 holds 10 cards in its first main phase on turn 4, and at the beginning of its end step the
+# whole hand goes to the graveyard, so Bot2 has no cards in hand on turn 5.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Curse of Obsession
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Curse of Obsession.Cast(Bot2)
+[T3 Bot1.Main2]
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 0
+Bot2.Graveyard.Count = 10
