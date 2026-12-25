@@ -1,0 +1,48 @@
+# Odric, Master Tactician (3/4 first strike) attacks alone on T3. Bot2's Alpine Grizzly (4/2) blocks it. Odric's first-strike damage
+# kills the Grizzly before it deals any damage, so Odric survives with 3 power on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Odric, Master Tactician
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Alpine Grizzly
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Odric, Master Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Odric, Master Tactician > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Alpine Grizzly > Odric, Master Tactician)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Odric, Master Tactician.Power = 3
+Bot2.Battlefield.Alpine Grizzly = (absent)
