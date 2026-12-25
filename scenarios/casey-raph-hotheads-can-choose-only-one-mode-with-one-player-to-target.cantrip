@@ -1,0 +1,56 @@
+# Casey & Raph, Hotheads: "Choose one or both. Each mode must target a different player." Bot2 controls Leyline of Sanctity ("You have
+# hexproof"), so Bot1 is the only player the ability can target. Shows: both modes can't be chosen (CR 700.2a), one can: Bot1 makes two Treasures.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island
+Island
+Casey & Raph, Hotheads
+Island x12
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Leyline of Sanctity
+Island x14
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Leyline of Sanctity.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Casey & Raph, Hotheads.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(1; 2)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Casey & Raph, Hotheads; Treasure Token; Treasure Token
