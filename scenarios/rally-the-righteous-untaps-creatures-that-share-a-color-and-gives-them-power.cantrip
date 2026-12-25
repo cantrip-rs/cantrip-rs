@@ -1,0 +1,63 @@
+# After attacking on turn 3 with a red and white, a white and a colorless creature, Bot1 casts Rally the Righteous on Boros Swiftblade: the
+# Swiftblade and Savannah Lions untap and get +2/+0, as does Bot2's untapped red Raging Goblin, while Memnite stays tapped with 1
+# power. On turn 4 the power is gone. {1}{R}{W} isn't paid without red.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Pearl
+Black Lotus
+Boros Swiftblade
+Savannah Lions
+Memnite
+Rally the Righteous
+Island x12
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Island x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Boros Swiftblade.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Boros Swiftblade; Savannah Lions; Memnite > Bot2)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+? Bot1.Battlefield.Boros Swiftblade.Tapped = true
+? Bot1.Battlefield.Savannah Lions.Tapped = true
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rally the Righteous.Cast(Boros Swiftblade)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boros Swiftblade.Tapped = false
+? Bot1.Battlefield.Savannah Lions.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Boros Swiftblade.Power = 3
+? Bot1.Battlefield.Boros Swiftblade.Toughness = 2
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot2.Battlefield.Raging Goblin.Power = 3
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Boros Swiftblade.Power = 1
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Raging Goblin.Power = 1
