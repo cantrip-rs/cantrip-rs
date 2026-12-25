@@ -1,0 +1,44 @@
+# The forecast costs no mana but two untapped "white and/or blue" creatures: Bot1's colorless Memnite may not be one,
+# its blue Flying Men and its white and blue Judge's Familiar, which came under its control on turn 3, are. Bot1 draws a
+# card; the white Savannah Lions stay untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Flying Men
+Judge's Familiar
+Memnite
+Sky Hussar
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flying Men.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Judge's Familiar.Cast
+[T5 Bot1.Upkeep]
+? Bot1.Hand.Count = 2
+Bot1.Hand.Sky Hussar.Activate
+! Bot1.Choose(Memnite)
+Bot1.Choose(Flying Men; Judge's Familiar)
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Flying Men.Tapped = true
+Bot1.Battlefield.Judge's Familiar.Tapped = true
+Bot1.Battlefield.Savannah Lions.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Sees.Bot1.Hand = Sky Hussar

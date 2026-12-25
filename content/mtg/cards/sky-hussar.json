@@ -1,0 +1,11 @@
+{
+  "name": "Sky Hussar",
+  "manaCost": "{3}{W}{U}",
+  "type": "Creature — Human Knight",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, untap all creatures you control.\nForecast — Tap two untapped white and/or blue creatures you control, Reveal this card from your hand: Draw a card. (Activate only during your upkeep and only once each turn.)",
+  "keywords": [
+    "Flying"
+  ]
+}

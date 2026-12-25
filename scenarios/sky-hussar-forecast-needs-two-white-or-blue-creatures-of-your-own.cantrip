@@ -1,0 +1,45 @@
+# On turn 3 Bot1 controls one white creature and a colorless one; Bot2's Flying Men are blue but not "you control": the
+# forecast can't be paid for. With Flying Men of its own on turn 5 it can, the white Savannah Lions being the other.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Flying Men
+Memnite
+Sky Hussar
+Island
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire
+Flying Men
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flying Men.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Hand.Sky Hussar.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flying Men.Cast
+[T5 Bot1.Upkeep]
+? Bot1.Hand.Count = 3
+Bot1.Hand.Sky Hussar.Activate
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Savannah Lions.Tapped = true
+Bot1.Battlefield.Flying Men.Tapped = true
+Bot2.Battlefield.Flying Men.Tapped = false
