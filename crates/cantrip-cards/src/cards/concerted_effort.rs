@@ -22,11 +22,11 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let (mut colors, mut types, mut subtypes, mut players) = (ColorSet::NONE, TypeSet::NONE, SubtypeSet::NONE, 0u8);
     let mut without = SubtypeSet::NONE;
     let (mut colorless, mut colored_spells, mut everything) = (false, false, false);
-    let mut mana_value: Option<u32> = None;
+    let mut mana_values = ManaValueSet::NONE;
     // Protection is whatever the creatures are protected from: colors, colorless, card types, creature types (Baneslayer
-    // Angel's Demons and Dragons), creatures without one (Harbinger of Spring's non-Spirit creatures), a mana value or greater,
-    // colored spells, players and everything. `Chars` cannot yet hold protection from multicolored or monocolored, or from type
-    // combinations (Soldier of the Pantheon, Tsabo Tavoc): whoever adds such a quality must extend this copy too.
+    // Angel's Demons and Dragons), creatures without one (Harbinger of Spring's non-Spirit creatures), mana values, colored
+    // spells, players and everything. `Chars` cannot yet hold protection from monocolored, or from type combinations (Tsabo
+    // Tavoc): whoever adds such a quality must extend this copy too.
     for &id in &creatures {
         let chars = g.chars(id);
         colors = ColorSet(colors.0 | chars.protection_colors().0);
@@ -37,11 +37,7 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         colorless |= chars.protection_colorless;
         colored_spells |= chars.protection_colored_spells;
         everything |= chars.protection_everything;
-        // Each "N or greater" covers every greater value, so the least is all the instances cover together.
-        mana_value = match (mana_value, chars.protection_mana_value) {
-            (Some(a), Some(b)) => Some(a.min(b)),
-            (a, b) => a.or(b),
-        };
+        mana_values = mana_values.union(chars.protection_mana_values);
     }
     // `Chars` has come to hold protection from multicolored too (Soldier of the Pantheon).
     let multicolored = creatures.iter().any(|&id| g.chars(id).protection_multicolored);
@@ -67,8 +63,8 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             for subtype in without.iter() {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromCreaturesWithout(subtype), Duration::EndOfTurn);
             }
-            if let Some(least) = mana_value {
-                g.add_effect(item.object, id, EffectKind::ProtectionFromManaValueAtLeast(least), Duration::EndOfTurn);
+            if !mana_values.is_empty() {
+                g.add_effect(item.object, id, EffectKind::ProtectionFromManaValues(mana_values), Duration::EndOfTurn);
             }
             if colored_spells {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromColoredSpells, Duration::EndOfTurn);

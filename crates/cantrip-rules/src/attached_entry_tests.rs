@@ -66,7 +66,7 @@ const WARDING_STATICS: &[StaticDef] = &[static_ability(
 )];
 
 fn from_mana_value_three_or_more(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.protection_mana_value = Some(3);
+    chars.protection_mana_values = ManaValueSet::at_least(3);
 }
 
 static WARDING_AURA: CardDef = CardDef {
@@ -326,7 +326,7 @@ fn an_aura_entering_with_one_that_gives_its_host_protection_from_it_enters_then_
     let new = put_all_attached(&mut g, &[(warding, bear), (costly, bear)]);
     let (Some(warding), Some(costly)) = (new[0], new[1]) else { panic!("both entered: {new:?}") };
     assert_eq!(g.state.obj(costly).attached_to, Some(bear), "it entered attached");
-    assert_eq!(cx(&mut g).chars(bear).protection_mana_value, Some(3));
+    assert_eq!(cx(&mut g).chars(bear).protection_mana_values, ManaValueSet::at_least(3));
     state_based_actions(&mut g);
     assert!(g.state.obj(costly).became.is_some_and(|c| g.state.obj(c).zone.is(ZoneKind::Graveyard)), "it fell off");
     assert_eq!(g.state.obj(warding).attached_to, Some(bear));

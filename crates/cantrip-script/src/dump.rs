@@ -1079,9 +1079,11 @@ impl StateDump {
                         types.sort();
                         d.list(&format!("{key}.ProtectionFromCreaturesWithout"), types, true);
                     }
-                    // Its protection from a mana value, the least it covers (CR 702.16a).
-                    if let Some(least) = c.protection_mana_value {
+                    // Its protection from mana values (CR 702.16a): the least of "mana value N or greater", else the set in words.
+                    if let Some(least) = c.protection_mana_values.and_greater() {
                         d.set(format!("{key}.ProtectionFromManaValue"), least);
+                    } else if !c.protection_mana_values.is_empty() {
+                        d.list(&format!("{key}.ProtectionFromManaValue"), c.protection_mana_values.phrases(), true);
                     }
                     // Its protection from spells that are one or more colors (CR 702.16a), printed or granted.
                     if c.protection_colored_spells {

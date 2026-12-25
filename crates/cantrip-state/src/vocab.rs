@@ -210,6 +210,138 @@ impl ColorSet {
     }
 }
 
+/// A set of mana values (CR 202.3): what "protection from mana value 3 or greater", "from each mana value of the chosen
+/// quality", "from each mana value other than the chosen number" and "from each mana value among [permanents]" are protection
+/// from (CR 702.16a). One bit is each value from 0 to 61; the last two bits are every even value from 62 on and every odd one, so
+/// a set without an end is held whole. Every set printed cards name keeps to that: one single value of 62 or more, which no
+/// permanent has, could not be told from the others of its parity.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub struct ManaValueSet(u64);
+
+impl ManaValueSet {
+    pub const NONE: ManaValueSet = ManaValueSet(0);
+    /// Every odd mana value.
+    pub const ODD: ManaValueSet = ManaValueSet(0xAAAA_AAAA_AAAA_AAAA);
+    /// Every even mana value, zero among them.
+    pub const EVEN: ManaValueSet = ManaValueSet(0x5555_5555_5555_5555);
+    /// The first of the values held by their parity alone.
+    const TAIL: u32 = 62;
+
+    /// The bit `value` is held in.
+    const fn bit(value: u32) -> u32 {
+        if value < Self::TAIL { value } else { Self::TAIL + value % 2 }
+    }
+
+    pub const fn of(value: u32) -> ManaValueSet {
+        ManaValueSet(1 << Self::bit(value))
+    }
+
+    /// `least` and every greater mana value.
+    pub const fn at_least(least: u32) -> ManaValueSet {
+        assert!(least <= Self::TAIL, "the values from 62 on are held by their parity alone");
+        ManaValueSet(u64::MAX << least)
+    }
+
+    /// Every mana value not in this set.
+    pub const fn others(self) -> ManaValueSet {
+        ManaValueSet(!self.0)
+    }
+
+    pub const fn union(self, other: ManaValueSet) -> ManaValueSet {
+        ManaValueSet(self.0 | other.0)
+    }
+
+    pub fn has(self, value: u32) -> bool {
+        self.0 & (1 << Self::bit(value)) != 0
+    }
+
+    pub fn is_empty(self) -> bool {
+        self.0 == 0
+    }
+
+    pub fn bits(self) -> u64 {
+        self.0
+    }
+
+    /// The least mana value of a set that is that value and every greater one: "mana value 3 or greater" is 3.
+    pub fn and_greater(self) -> Option<u32> {
+        let least = self.0.trailing_zeros();
+        (least <= Self::TAIL && self.0 == u64::MAX << least).then_some(least)
+    }
+
+    /// The set in words, a phrase for each part, as cards print them: "mana value 3 or greater", "each odd mana value", "each
+    /// mana value other than 3", "mana value 4".
+    pub fn phrases(self) -> Vec<String> {
+        if let Some(least) = self.and_greater() {
+            return vec![if least == 0 { "each mana value".to_string() } else { format!("mana value {least} or greater") }];
+        }
+        if (!self.0).is_power_of_two() && !self.0 < 1 << Self::TAIL {
+            return vec![format!("each mana value other than {}", (!self.0).trailing_zeros())];
+        }
+        let mut phrases = Vec::new();
+        let mut rest = self.0;
+        for (parity, name) in [(Self::ODD, "each odd mana value"), (Self::EVEN, "each even mana value")] {
+            if self.0 & parity.0 == parity.0 {
+                phrases.push(name.to_string());
+                rest &= !parity.0;
+            }
+        }
+        // What has no end and is not of one parity from the start: the run that goes on for ever.
+        let run = rest.leading_ones();
+        if run >= 2 {
+            phrases.push(format!("mana value {} or greater", u64::BITS - run));
+            rest = rest << run >> run;
+        }
+        for bit in (0..u64::BITS).filter(|bit| rest & (1 << bit) != 0) {
+            phrases.push(match bit {
+                Self::TAIL => "each even mana value from 62 on".to_string(),
+                bit if bit > Self::TAIL => "each odd mana value from 63 on".to_string(),
+                value => format!("mana value {value}"),
+            });
+        }
+        phrases
+    }
+}
+
+impl fmt::Debug for ManaValueSet {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_list().entries(self.phrases()).finish()
+    }
+}
+
+#[cfg(test)]
+mod mana_value_set_tests {
+    use super::ManaValueSet;
+
+    #[test]
+    fn a_set_of_mana_values_holds_values_without_an_end() {
+        let three_or_greater = ManaValueSet::at_least(3);
+        assert!([3, 4, 61, 62, 63, 64, 1_000_001].into_iter().all(|v| three_or_greater.has(v)) && !three_or_greater.has(2));
+        for v in [0, 1, 2, 61, 62, 63, 64, 1_000_000, 1_000_001] {
+            assert_eq!(ManaValueSet::ODD.has(v), v % 2 == 1, "{v}");
+            assert_eq!(ManaValueSet::EVEN.has(v), v % 2 == 0, "{v}: zero is even");
+            assert_eq!(ManaValueSet::of(3).others().has(v), v != 3, "{v}");
+        }
+        assert!(!ManaValueSet::of(3).others().has(3) && ManaValueSet::NONE.is_empty());
+        // Two instances cover what either does (CR 702.16j): 3 or greater and 5 or greater are 3 or greater.
+        assert_eq!(ManaValueSet::at_least(5).union(three_or_greater), three_or_greater);
+        assert_eq!(ManaValueSet::ODD.union(ManaValueSet::EVEN), ManaValueSet::NONE.others());
+    }
+
+    #[test]
+    fn a_set_of_mana_values_is_worded_as_cards_print_it() {
+        let words = |set: ManaValueSet| set.phrases().join("; ");
+        assert_eq!(words(ManaValueSet::at_least(3)), "mana value 3 or greater");
+        assert_eq!(words(ManaValueSet::ODD), "each odd mana value");
+        assert_eq!(words(ManaValueSet::EVEN.union(ManaValueSet::of(3))), "each even mana value; mana value 3");
+        assert_eq!(words(ManaValueSet::of(3).others()), "each mana value other than 3");
+        assert_eq!(words(ManaValueSet::of(0).union(ManaValueSet::of(4))), "mana value 0; mana value 4");
+        assert_eq!(words(ManaValueSet::of(1).union(ManaValueSet::at_least(5))), "mana value 5 or greater; mana value 1");
+        assert_eq!(words(ManaValueSet::NONE.others()), "each mana value");
+        assert_eq!(words(ManaValueSet::NONE), "");
+    }
+}
+
 impl fmt::Debug for ColorSet {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_list().entries(self.iter()).finish()
