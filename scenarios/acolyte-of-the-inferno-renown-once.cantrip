@@ -1,0 +1,42 @@
+# Acolyte of the Inferno (3/1, renown 1): cast on turn 1 with Mountain, Mox Ruby and Mox Jet. On turn 3 it is unblocked and
+# deals 3 to Bot2: it becomes renowned with a counter (4/2). On turn 5 it deals 4; the second hit adds nothing.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Acolyte of the Inferno
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Acolyte of the Inferno.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Acolyte of the Inferno > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 17
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Acolyte of the Inferno.Renowned = true
+? Bot1.Battlefield.Acolyte of the Inferno.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Acolyte of the Inferno > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 13
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Acolyte of the Inferno.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Acolyte of the Inferno.Power = 4
+Bot1.Battlefield.Acolyte of the Inferno.Toughness = 2

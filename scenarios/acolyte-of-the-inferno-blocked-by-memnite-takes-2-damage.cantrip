@@ -1,0 +1,38 @@
+# Acolyte of the Inferno becomes blocked by Bot2's Memnite: its trigger deals 2 damage to that creature, so Memnite (1/1) dies
+# before combat damage. Acolyte is still blocked and deals nothing to Bot2; it is not renowned.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Acolyte of the Inferno
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Acolyte of the Inferno.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Acolyte of the Inferno > Bot2)
+Bot2.Block(Memnite > Acolyte of the Inferno)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite = (absent)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Acolyte of the Inferno.Renowned = (absent)
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite

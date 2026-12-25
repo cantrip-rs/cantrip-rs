@@ -1,0 +1,39 @@
+# Acolyte of the Inferno's blocked trigger deals exactly 2 damage to the creature that blocked it: Bot2's Wall of Wood (0/4) has
+# 2 damage on it, not 3 and not 1, when the trigger has resolved (before combat damage). Then Acolyte's 3 combat damage finishes the Wall.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Acolyte of the Inferno
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Acolyte of the Inferno.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Acolyte of the Inferno > Bot2)
+Bot2.Block(Wall of Wood > Acolyte of the Inferno)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Wood.Damage = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Wall of Wood
