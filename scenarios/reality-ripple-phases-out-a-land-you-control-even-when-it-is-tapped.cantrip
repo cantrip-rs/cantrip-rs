@@ -1,0 +1,42 @@
+# Reality Ripple: "Target artifact, creature, or land phases out." On turn 3 Bot1 casts Reality Ripple at its own first Island,
+# which is tapped for mana, paying {1}{U} with both Islands. That Island phases out and is not on the battlefield on Bot2's
+# turn 4. It phases in during Bot1's untap step on turn 5 (CR 702.26b, 502.1). Bot2's Lions are also a legal target on
+# the battlefield; the Ripple names the Island, and the Lions stay where they are.
+
+[Bot1 Deck]
+Reality Ripple
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Mountain x12
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Reality Ripple.Cast(Bot1.Battlefield.Island)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.PhasedOut = Island
+? Bot1.Battlefield = Island
+[T4 Bot2.Main1]
+? Bot1.PhasedOut = Island
+[T5 Bot1.Main1]
+? Bot1.PhasedOut.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Island; Island
+Bot1.PhasedOut.Count = 0
+Bot1.Graveyard = Reality Ripple

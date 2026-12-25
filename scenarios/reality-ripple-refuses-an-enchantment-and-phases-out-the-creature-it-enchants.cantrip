@@ -1,0 +1,52 @@
+# Reality Ripple: "Target artifact, creature, or land" refuses Bot2's Pacifism, an enchantment on the battlefield, while the
+# creature it enchants (Bot2's Savannah Lions) is a legal target. Bot2 casts Pacifism on its own Lions on turn 4 (CR 303.4,
+# a Pacifism may enchant any creature). On turn 5 Bot1 is refused the Pacifism, then targets the Lions. Pacifism phases out
+# with the Lions, indirectly (CR 702.26g), and both phase in during Bot2's untap step on turn 6 (CR 502.1).
+
+[Bot1 Deck]
+Reality Ripple
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains
+Pacifism
+Mountain x10
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Savannah Lions)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Plains; Plains; Savannah Lions; Pacifism
+[T5 Bot1.Main1]
+! Bot1.Hand.Reality Ripple.Cast(Bot2.Battlefield.Pacifism)
+Bot1.Hand.Reality Ripple.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot2.PhasedOut = Pacifism; Savannah Lions
+[T6 Bot2.Main1]
+? Bot2.PhasedOut.Count = 0
+
+[Expect]
+Turn = 6
+Bot2.Battlefield = Plains; Plains; Pacifism; Savannah Lions
+Bot2.PhasedOut.Count = 0
+Bot1.Graveyard = Reality Ripple

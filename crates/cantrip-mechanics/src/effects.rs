@@ -1555,7 +1555,8 @@ pub fn this_phases_out(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 }
 
 /// "Target creature phases out" (CR 702.26b, 115.1): the first target, or nothing when none was chosen or it is no longer legal
-/// (CR 608.2b). Shimmering Efreet and Talon Gates of Madara (up to one) print it.
+/// (CR 608.2b). Shimmering Efreet and Talon Gates of Madara (up to one) print it, and Reality Ripple of an artifact, creature or
+/// land.
 pub fn target_creature_phases_out(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.phase_out(&crate::targets::legal_objects(g, item));
     Ok(())
