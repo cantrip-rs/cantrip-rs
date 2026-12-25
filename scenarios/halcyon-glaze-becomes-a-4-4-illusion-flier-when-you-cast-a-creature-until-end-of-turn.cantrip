@@ -1,0 +1,58 @@
+# Halcyon Glaze: "Whenever you cast a creature spell, this enchantment becomes a 4/4 Illusion creature with flying in addition to its
+# other types until end of turn." Cast for {1}{U}{U} on turn 5 with three Islands; it is a plain enchantment. On turn 7 a Storm Crow
+# ({1}{U}) is cast: the cast triggers the ability, which resolves before the creature spell, so Halcyon Glaze is a 4/4 Illusion
+# with flying that is still an enchantment. On turn 9 the effect has ended (until end of turn), so it is an enchantment again with
+# no power and no flying.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Halcyon Glaze
+Storm Crow
+Island x8
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Halcyon Glaze.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Halcyon Glaze.Power = (absent)
+? Bot1.Battlefield.Halcyon Glaze.Types = Enchantment
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Storm Crow.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Halcyon Glaze.Power = 4
+? Bot1.Battlefield.Halcyon Glaze.Toughness = 4
+? Bot1.Battlefield.Halcyon Glaze.Subtypes = Illusion
+? Bot1.Battlefield.Halcyon Glaze.Types = Enchantment; Creature
+? Bot1.Battlefield.Halcyon Glaze.Keywords = Flying
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Halcyon Glaze.Power = (absent)
+? Bot1.Battlefield.Halcyon Glaze.Subtypes = (absent)
+? Bot1.Battlefield.Halcyon Glaze.Keywords = (absent)
+? Bot1.Battlefield.Halcyon Glaze.Types = Enchantment
+
+[Expect]
+Bot1.Battlefield.Halcyon Glaze.Types = Enchantment
+Bot1.Battlefield.Halcyon Glaze.Power = (absent)
