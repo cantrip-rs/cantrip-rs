@@ -1,0 +1,8 @@
+{
+  "name": "Order of the Golden Cricket",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kithkin Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, you may pay {W}. If you do, it gains flying until end of turn."
+}
