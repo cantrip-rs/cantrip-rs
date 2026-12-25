@@ -1,0 +1,36 @@
+# Skittering Horror {2}{B}: three mana of the wrong colours (Mox Pearl's white, Mox Sapphire's blue, Plains' white) pays the
+# generic part but not the black, so the cast is refused and the Horror stays in hand (CR 601.2f, 202.2). Then Mox Jet's black
+# is added and the Horror is paid exactly: {B} from Jet, {2} from the three wrong-coloured mana, leaving one white in the pool.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Plains
+Skittering Horror
+Mox Jet
+Forest
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Skittering Horror.Cast(Cost: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skittering Horror.Cast(Spend: B, W, U)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Battlefield.Skittering Horror.Power = 4
+Bot1.Battlefield.Skittering Horror.Toughness = 3
+Bot1.Hand.Count = 2
