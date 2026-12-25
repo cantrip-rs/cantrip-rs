@@ -2273,6 +2273,9 @@ pub trait Game: Query {
     /// Records that `player` clashed, and whether they won (CR 701.30d): `cantrip_mechanics::clash` calls it for each clashing
     /// player once the revealed cards have been put where those players chose.
     fn clashed(&mut self, player: PlayerId, won: bool);
+    /// Records that `player` paid the cumulative upkeep of `permanent`, or did not (CR 702.24a): `cantrip_mechanics::cumulative_upkeep`
+    /// calls it as the ability resolves, before the permanent of a cost not paid is sacrificed.
+    fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool);
     /// Records that `player` bent (CR 701.65b, 701.66b, 702.189b): the earthbend, airbend or firebending in `cantrip_mechanics`
     /// calls it as the action is done. (A waterbend cost's payment records its own, CR 701.67c.)
     fn bent(&mut self, player: PlayerId, bending: Bending);
