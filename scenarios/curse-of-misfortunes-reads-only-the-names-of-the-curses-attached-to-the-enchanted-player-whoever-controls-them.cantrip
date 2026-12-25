@@ -1,0 +1,74 @@
+# Curse of Misfortunes (CR 201.2a): the names that count are those of the Curses attached to the enchanted player, whoever controls
+# them. Bot1 casts it on Bot2 on turn 1, and Curse of Bounty on Bot3. On turn 3 Bot3 casts Curse of Thirst on Bot2. In Bot1's upkeep on
+# turn 4 its own Curse of Thirst is refused, for Bot3's is attached to Bot2; its second Curse of Bounty, whose namesake is attached to
+# Bot3, may be found and is attached to Bot2. In Bot2's upkeep on turn 5 Bot3's Curse of Thirst counts three Curses: 20 to 17.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Curse of Misfortunes
+Curse of Bounty
+Black Lotus
+Island
+Curse of Bounty
+Curse of Thirst
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Curse of Thirst
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Misfortunes.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Curse of Bounty.Cast(Bot3)
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Curse of Thirst.Cast(Bot2)
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+! Bot1.Search(Curse of Thirst)
+Bot1.Search(Curse of Bounty)
+[T5 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 20
+Bot1.Battlefield.Curse of Bounty#1.AttachedTo = Bot3
+Bot1.Battlefield.Curse of Bounty#2.AttachedTo = Bot2

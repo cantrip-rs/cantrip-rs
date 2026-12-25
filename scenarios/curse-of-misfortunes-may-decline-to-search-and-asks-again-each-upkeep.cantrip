@@ -1,0 +1,50 @@
+# Curse of Misfortunes (CR 603.5): "you may search". In its upkeep on turn 3 Bot1 declines and no library is searched. In its upkeep
+# on turn 5 it is asked again, searches, and may still find nothing (CR 701.23b), though its library holds Curse of Thirst: it
+# shuffles once in all. Bot2's upkeeps ask nothing. No Curse enters.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Curse of Misfortunes
+Island x5
+Curse of Thirst
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Misfortunes.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot1.Search
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search()
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Shuffles = 1
+Bot1.Battlefield = Curse of Misfortunes; Mox Sapphire; Mox Jet; Mox Ruby; Mox Emerald; Mox Pearl
