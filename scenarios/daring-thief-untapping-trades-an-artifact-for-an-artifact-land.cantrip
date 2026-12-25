@@ -1,0 +1,54 @@
+# Daring Thief, inspired: "Whenever this creature becomes untapped, you may exchange control of target nonland permanent you control and target
+# permanent an opponent controls that shares a card type with it." It attacks on turn 3 and untaps on turn 5. Bot1's Island is a land and no
+# first target. With a Gleemox chosen, the Llanowar Elves and the Forest share no card type with it and are refused; the Great Furnace, an
+# artifact as well as a land, does (CR 205.2b).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Island
+Daring Thief
+Island x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Great Furnace
+Sol Ring
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Daring Thief.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Daring Thief > Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Great Furnace.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+[T5 Bot1.Upkeep]
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot1.Battlefield.Gleemox)
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Great Furnace)
+Bot1.Accept
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Island; Daring Thief; Great Furnace
+Bot2.Battlefield = Forest; Llanowar Elves; Sol Ring; Gleemox
+Bot2.Life = 18
