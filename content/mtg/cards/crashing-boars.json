@@ -1,0 +1,8 @@
+{
+  "name": "Crashing Boars",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Boar",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, defending player chooses an untapped creature they control. That creature blocks this creature this turn if able."
+}
