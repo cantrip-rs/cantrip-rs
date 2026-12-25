@@ -1,0 +1,80 @@
+# Shriveling Rot entwined, turn 5, Bot2 Bolts its own Ornithopter in response, before the spell resolves. The creature the first mode would
+# destroy is already gone, so that mode has nothing to act on (the substitute for "first-mode target gone": neither mode targets, so the
+# creature the first mode acts on leaves). The second mode still applies to the Memnites that die in combat, so each player loses 1 (their
+# creature's toughness) and both go to 19.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Sol Ring
+Mox Jet
+Mox Ruby
+Shriveling Rot
+Memnite
+Island x20
+[Bot2 Deck]
+Ornithopter
+Memnite
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+[T5 Bot1.Blockers]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Shriveling Rot.Cast
+Bot1.Modes(Entwine {2}{B})
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard.Count = 2
+Bot1.Life = 19
+Bot2.Life = 19
