@@ -1,0 +1,8 @@
+{
+  "name": "Skyline Scout",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Scout",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, you may pay {1}{W}. If you do, it gains flying until end of turn."
+}
