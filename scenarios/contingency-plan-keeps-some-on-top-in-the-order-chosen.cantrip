@@ -1,0 +1,35 @@
+# Contingency Plan: "Surveil 5." Bot1 keeps two of the top five on top and puts the other three into the graveyard. The order
+# Bot1 picks is the order they stay in (Mana Leak above Counterspell), not the order they were in, and the three Islands below
+# them are untouched. Counterspell is kept on top, not binned: the three that go to the graveyard are Forest, Mountain and Plains.
+
+[Bot1 Deck]
+Island
+Contingency Plan
+Island x5
+Lightning Bolt
+Counterspell
+Forest
+Mana Leak
+Mountain
+Plains
+Island x3
+
+[Bot2 Deck]
+Swamp x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Contingency Plan.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Arrange(Mana Leak; Counterspell | Forest; Mountain; Plains)
+
+[Expect]
+Bot1.Graveyard = Contingency Plan; Plains; Mountain; Forest
+Bot1.Library = Mana Leak; Counterspell; Island; Island; Island

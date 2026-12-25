@@ -1,0 +1,36 @@
+# Contingency Plan: "Surveil 5." Bot1 draws Lightning Bolt on turn 3, then casts Contingency Plan with its two Islands. The top five
+# of the library are Counterspell, Forest, Mana Leak, Mountain and Plains; Bot1 puts all five into the graveyard (any number, CR 701.25a),
+# so the library is left with the three Islands below them. Five cards are looked at and the Bolt is in hand, not surveilled.
+
+[Bot1 Deck]
+Island
+Contingency Plan
+Island x5
+Lightning Bolt
+Counterspell
+Forest
+Mana Leak
+Mountain
+Plains
+Island x3
+
+[Bot2 Deck]
+Swamp x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Contingency Plan.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Arrange(| Counterspell; Forest; Mana Leak; Mountain; Plains)
+
+[Expect]
+Bot1.Graveyard = Contingency Plan; Plains; Mountain; Mana Leak; Forest; Counterspell
+Bot1.Library = Island; Island; Island
+Bot1.Hand = Island; Island; Island; Island; Lightning Bolt
