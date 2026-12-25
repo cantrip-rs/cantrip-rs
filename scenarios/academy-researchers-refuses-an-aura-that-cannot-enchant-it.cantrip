@@ -1,0 +1,33 @@
+# Academy Researchers puts an Aura card "attached to this creature". Wild Growth has enchant land, so it can't be attached to
+# the Researchers (CR 303.4i) and is refused; Pacifism, beside it in hand, is put onto the battlefield attached to them.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Academy Researchers
+Wild Growth
+Pacifism
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Academy Researchers.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Wild Growth)
+Bot1.Choose(Pacifism)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Pacifism.AttachedTo = Academy Researchers
+Bot1.Battlefield.Wild Growth = (absent)
+Bot1.Hand = Island; Wild Growth

@@ -1,0 +1,8 @@
+{
+  "name": "Academy Researchers",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may put an Aura card from your hand onto the battlefield attached to this creature."
+}

@@ -1,0 +1,36 @@
+# Academy Researchers: "When this creature enters, you may put an Aura card from your hand onto the battlefield attached to
+# this creature." Turn 1 Bot1 casts the Researchers for {1}{U}{U} (Mox Sapphire, the Island, and Mox Pearl). Its trigger puts
+# Pacifism from hand onto the battlefield attached to it; the Aura is not targeted and chooses nothing (CR 303.4f). "An Aura
+# card" is one: choosing Holy Strength with it is refused.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Academy Researchers
+Pacifism
+Holy Strength
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Academy Researchers.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Holy Strength; Pacifism)
+Bot1.Choose(Pacifism)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Pacifism.AttachedTo = Academy Researchers
+Bot1.Battlefield.Academy Researchers.Tapped = false
+Bot1.Battlefield.Count = 5
+Bot1.Hand = Holy Strength; Island
