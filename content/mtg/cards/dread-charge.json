@@ -1,0 +1,6 @@
+{
+  "name": "Dread Charge",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Black creatures you control can't be blocked this turn except by black creatures."
+}
