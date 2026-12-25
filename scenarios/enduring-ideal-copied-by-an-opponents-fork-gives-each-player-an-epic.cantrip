@@ -1,0 +1,57 @@
+# Two epic spells under two players: Bot2 Forks Bot1's Enduring Ideal, and Fork's copy, Bot2's own, has the epic ability too (CR 707.10,
+# 702.50a). Bot2 searches Bot2's library, and can't cast Mox Jet on turn 4 with nothing else against it; each player's own upkeep
+# copies that player's spell: Bot2 finds Crusade on turn 4, Bot1 finds it on turn 5.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Enduring Ideal
+Island x4
+Glorious Anthem
+Crusade
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Fork
+Mox Jet
+Island x4
+Glorious Anthem
+Crusade
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Enduring Ideal.Cast
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Fork.Cast(Stack.Enduring Ideal)
+Bot2.Search(Glorious Anthem)
+Bot1.Search(Glorious Anthem)
+? Delayed.Count = 2
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Search(Crusade)
+[T4 Bot2.Main1]
+? Turn = 4
+! Bot2.Hand.Mox Jet.Cast
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Search(Crusade)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Crusade; Glorious Anthem; Mox Pearl
+Bot2.Battlefield = Crusade; Glorious Anthem; Mountain; Mox Ruby
