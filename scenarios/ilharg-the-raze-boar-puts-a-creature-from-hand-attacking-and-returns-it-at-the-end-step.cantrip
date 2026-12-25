@@ -1,0 +1,64 @@
+# Ilharg, the Raze-Boar ({3}{R}{R}, 6/6 trample; "Whenever Ilharg attacks, you may put a creature card from your hand onto the battlefield
+# tapped and attacking. Return that creature to your hand at the beginning of the next end step."): Bot1 casts Ilharg on turn 3 with
+# Black Lotus (red) and two Mountains, keeping Grizzly Bears in hand. On turn 5 Ilharg attacks Bot2 (no creatures) and Bot1 puts the
+# Bears onto the battlefield tapped and attacking, so 6 + 2 = 8 damage goes through (Bot2 20 to 12). The Bears return to hand at the
+# beginning of the end step, so Bot1 holds four cards at the end: the Bears and three Mountains.
+
+[Bot1 Deck]
+Black Lotus
+Ilharg, the Raze-Boar
+Grizzly Bears
+Mountain
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ilharg, the Raze-Boar.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ilharg, the Raze-Boar > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 12
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Ilharg, the Raze-Boar.Power = 6
+Bot1.Battlefield.Ilharg, the Raze-Boar.Keywords = Trample

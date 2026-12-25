@@ -1,0 +1,32 @@
+# Ilharg, the Raze-Boar: "dies or is put into exile". Bot2 exiles it with Swords to Plowshares on turn 2, Bot1 accepts, and
+# it leaves exile for its place under two cards.
+
+[Bot1 Deck]
+Black Lotus x2
+Ilharg, the Raze-Boar
+Swamp x4
+Mountain x8
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ilharg, the Raze-Boar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Ilharg, the Raze-Boar)
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 26
+Exile =
+Bot2.Graveyard = Swords to Plowshares
+Bot1.Library = Mountain; Mountain; Ilharg, the Raze-Boar; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain

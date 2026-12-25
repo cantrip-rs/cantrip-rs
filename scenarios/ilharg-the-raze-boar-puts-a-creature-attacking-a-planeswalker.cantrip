@@ -1,0 +1,36 @@
+# Ilharg, the Raze-Boar: Bot1 chooses what the creature put onto the battlefield attacks (CR 508.4). Ilharg attacks Bot2 and
+# Grizzly Bears attack Ajani Resolute, whose two loyalty they take.
+
+[Bot1 Deck]
+Black Lotus x2
+Ilharg, the Raze-Boar
+Grizzly Bears
+Mountain x11
+
+[Bot2 Deck]
+Black Lotus
+Ajani Resolute
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ilharg, the Raze-Boar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ajani Resolute.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ilharg, the Raze-Boar > Bot2)
+Bot1.Choose(Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Ajani Resolute)
+? Combat.Attackers = Ilharg, the Raze-Boar > Bot2; Grizzly Bears > Ajani Resolute
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield =
+Bot2.Graveyard = Ajani Resolute; Black Lotus
+Bot1.Battlefield = Grizzly Bears; Ilharg, the Raze-Boar

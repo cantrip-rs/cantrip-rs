@@ -1,0 +1,28 @@
+# Ilharg, the Raze-Boar: "you may put a creature card" may be declined. Bot1 chooses none, Grizzly Bears stay in hand, and
+# only Ilharg's 6 damage is dealt.
+
+[Bot1 Deck]
+Black Lotus x2
+Ilharg, the Raze-Boar
+Grizzly Bears
+Mountain x11
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ilharg, the Raze-Boar.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ilharg, the Raze-Boar > Bot2)
+Bot1.Choose()
+? Combat.Attackers = Ilharg, the Raze-Boar > Bot2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield = Ilharg, the Raze-Boar
+Bot1.Hand = Grizzly Bears; Mountain; Mountain; Mountain; Mountain

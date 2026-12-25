@@ -1,0 +1,48 @@
+# Ilharg, the Raze-Boar (dies or is put into exile from the battlefield: "you may put it into its owner's library third from the top."): Bot1 casts
+# Ilharg, the Raze-Boar on turn 3 with Black Lotus (Red) and two Mountain; Bot2 destroys it on turn 4 and Bot1 accepts. Nine Mountain were left in the
+# library after the turn-3 draw, so the card is third from the top, under two Mountain.
+
+[Bot1 Deck]
+Black Lotus
+Ilharg, the Raze-Boar
+Mountain
+Mountain x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ilharg, the Raze-Boar.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Ilharg, the Raze-Boar)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Library = Mountain; Mountain; Ilharg, the Raze-Boar; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot1.Graveyard = Black Lotus

@@ -1,0 +1,37 @@
+# Ilharg, the Raze-Boar: "a creature card" is one. Bot1 holds Grizzly Bears, Hill Giant and Shock; both creatures together
+# are refused, and so is Shock. The Giant enters tapped and attacking for 3, and is back in hand after the end step.
+
+[Bot1 Deck]
+Black Lotus x2
+Ilharg, the Raze-Boar
+Grizzly Bears
+Hill Giant
+Shock
+Mountain x9
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ilharg, the Raze-Boar.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ilharg, the Raze-Boar > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears; Hill Giant)
+! Bot1.Choose(Shock)
+Bot1.Choose(Hill Giant)
+? Bot1.Battlefield.Hill Giant.Tapped = true
+? Combat.Attackers = Ilharg, the Raze-Boar > Bot2; Hill Giant > Bot2
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Hill Giant; Ilharg, the Raze-Boar
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield = Ilharg, the Raze-Boar
+Bot1.Hand = Grizzly Bears; Hill Giant; Mountain; Mountain; Shock

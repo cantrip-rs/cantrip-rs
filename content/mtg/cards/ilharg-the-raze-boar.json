@@ -1,0 +1,11 @@
+{
+  "name": "Ilharg, the Raze-Boar",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Boar God",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nWhenever Ilharg attacks, you may put a creature card from your hand onto the battlefield tapped and attacking. Return that creature to your hand at the beginning of the next end step.\nWhen Ilharg dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
+  "keywords": [
+    "Trample"
+  ]
+}
