@@ -1,0 +1,48 @@
+# "Whenever you roll a 1, create a 1/1 white Clown Robot artifact creature token" (CR 706.2): Bot1's roll of a 1 in the main phase
+# makes one Clown Robot Token, and the Roller Coaster, opened on Turn 1, is not lit on a 1, so no visit joins it.
+
+[Bot1 Deck]
+Black Lotus
+Complaints Clerk
+Plains
+Mountain
+Mountain
+Mountain
+Mountain
+Roller Coaster
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Plains.Play
+Bot1.Hand.Complaints Clerk.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 1
+? Stack = Complaints Clerk
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clown Robot Token.Power = 1
+? Bot1.Battlefield.Clown Robot Token.Toughness = 1
+? Bot1.Battlefield.Clown Robot Token.Colors = White
+? Bot2.Battlefield.Clown Robot Token = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Clown Robot Token.Power = 1
+Bot1.Battlefield.Complaints Clerk.Power = 3

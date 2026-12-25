@@ -1,0 +1,45 @@
+# "Whenever you roll a 1": Bot1 rolls a 2, which visits the Roller Coaster and does not trigger the Clerk, so no Clown Robot
+# Token is made.
+
+[Bot1 Deck]
+Black Lotus
+Complaints Clerk
+Plains
+Mountain
+Mountain
+Mountain
+Mountain
+Roller Coaster
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Plains.Play
+Bot1.Hand.Complaints Clerk.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+? Bot1.DiceRolled = d6: 2
+? Stack = Roller Coaster
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clown Robot Token = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Clown Robot Token = (absent)
+Bot1.Battlefield.Complaints Clerk.Power = 3
