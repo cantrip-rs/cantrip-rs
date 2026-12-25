@@ -1,0 +1,70 @@
+# Lithoform Engine: "{4}, {T}: Copy target permanent spell you control" does not say new targets may be chosen, so the copy of
+# Rancor keeps Memnite as its target and nothing is asked. Lightning Bolt above it is no permanent spell and no legal target. It
+# becomes a token (CR 707.10f): 1 + 2 + 2 power.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Lithoform Engine
+Memnite
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Rancor
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Variant]
+Bot1: hand 11; maximum 11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lithoform Engine.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Memnite)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Battlefield.Lithoform Engine.Activate(Ability: Copy target permanent; Stack.Lightning Bolt)
+Bot1.Battlefield.Lithoform Engine.Activate(Ability: Copy target permanent; Stack.Rancor)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Bot1.Mana =
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Rancor#1.Token = true
+Bot1.Battlefield.Rancor#2.Token = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0

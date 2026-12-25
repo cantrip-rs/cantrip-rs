@@ -1,0 +1,6 @@
+{
+  "name": "Lithoform Engine",
+  "manaCost": "{4}",
+  "type": "Legendary Artifact",
+  "oracleText": "{2}, {T}: Copy target activated or triggered ability you control. You may choose new targets for the copy.\n{3}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy.\n{4}, {T}: Copy target permanent spell you control. (The copy becomes a token.)"
+}
