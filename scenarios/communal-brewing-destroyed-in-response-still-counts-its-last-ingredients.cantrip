@@ -1,0 +1,53 @@
+# Communal Brewing: Bot2 destroys it with Naturalize while the ability that triggered on Llanowar Elves is on the stack. The number of
+# ingredient counters is the last it had on the battlefield, two (CR 608.2h), so the Elves still enter with two +1/+1 counters.
+
+[Bot1 Deck]
+Gleemox x4
+Communal Brewing
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Naturalize
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Communal Brewing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Communal Brewing)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Communal Brewing
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Llanowar Elves.Power = 3
