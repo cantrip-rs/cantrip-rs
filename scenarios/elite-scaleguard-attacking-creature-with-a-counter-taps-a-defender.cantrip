@@ -1,0 +1,51 @@
+# Memnite (3/3 with two +1/+1 counters from Elite Scaleguard's bolster) attacks (CR 508.3a): "a creature you control with a
+# +1/+1 counter on it attacks" triggers Elite Scaleguard, which taps Bot2's Ornithopter, the one creature defending player
+# controls. Nothing can block, so Memnite's 3 damage goes through: Bot2 20 - 3 = 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Memnite
+Elite Scaleguard
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elite Scaleguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot2.Life = 17
