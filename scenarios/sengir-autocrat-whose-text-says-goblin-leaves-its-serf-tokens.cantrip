@@ -1,0 +1,42 @@
+# Sengir Autocrat: Artificial Evolution changes its Serfs to Goblins once the three tokens are there (CR 612.2). When Bot2 Bolts
+# it on turn 2 its ability exiles all Goblin tokens (CR 603.10a), and the Serf tokens stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sengir Autocrat
+Artificial Evolution
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sengir Autocrat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sengir Autocrat)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Serf)
+Bot1.Modes(Goblin)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sengir Autocrat)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Serf Token; Serf Token; Serf Token
+Bot1.Graveyard = Sengir Autocrat; Artificial Evolution; Black Lotus
