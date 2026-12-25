@@ -1,0 +1,34 @@
+# Burning-Rune Demon: the library holds only Islands and another Burning-Rune Demon, no two cards the search may find
+# together, so it finds nothing (CR 701.23b), and the library is shuffled all the same.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Jet
+Burning-Rune Demon
+Island x5
+Burning-Rune Demon
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Burning-Rune Demon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Island; Island; Island

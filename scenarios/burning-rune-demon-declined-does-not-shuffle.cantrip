@@ -1,0 +1,35 @@
+# Burning-Rune Demon: Bot1 chooses not to search, so nothing is found and the library is not shuffled (the ruling). The
+# Demon has flying.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Jet
+Burning-Rune Demon
+Island x3
+Lightning Bolt
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Burning-Rune Demon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Burning-Rune Demon.Keywords = Flying
+
+[Expect]
+Stack.Count = 0
+Bot1.Library = Lightning Bolt; Shock
+Bot1.Shuffles = 0
+Bot1.Graveyard = Black Lotus

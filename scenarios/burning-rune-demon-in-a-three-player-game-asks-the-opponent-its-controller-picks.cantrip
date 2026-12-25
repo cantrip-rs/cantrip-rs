@@ -1,0 +1,49 @@
+# Burning-Rune Demon in a three-player game: Bot1 searches and picks Bot3, who chooses Shock for the hand; Lightning
+# Bolt goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Jet
+Burning-Rune Demon
+Island x3
+Swamp
+Lightning Bolt
+Shock
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Burning-Rune Demon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Search(Lightning Bolt; Shock)
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Bot1.Library.Shock)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Shock; Swamp
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot1.Library = Island
+Bot1.Shuffles = 1

@@ -1,0 +1,51 @@
+# Burning-Rune Demon enters and Bot1 searches for exactly two cards: two Islands, three cards or another Burning-Rune
+# Demon can't be found. Bot2 chooses Lightning Bolt, which goes to Bot1's hand, and Shock goes to the graveyard; the
+# library is shuffled. Six mana with only one of it black can't cast the Demon.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Jet
+Burning-Rune Demon
+Mox Ruby
+Black Lotus
+Island
+Lightning Bolt
+Shock
+Island x2
+Burning-Rune Demon
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Burning-Rune Demon.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Burning-Rune Demon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Island; Island)
+! Bot1.Search(Burning-Rune Demon)
+! Bot1.Search(Lightning Bolt; Shock; Island)
+Bot1.Search(Lightning Bolt; Shock)
+? Bot1.Revealed = Lightning Bolt; Shock
+! Bot2.Choose()
+Bot2.Choose(Bot1.Library.Lightning Bolt)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Lightning Bolt
+Bot1.Graveyard = Shock; Black Lotus; Black Lotus
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1
