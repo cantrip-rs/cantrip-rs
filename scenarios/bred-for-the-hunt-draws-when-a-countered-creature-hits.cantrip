@@ -1,0 +1,54 @@
+# Bred for the Hunt ({1}{G}{U}): "Whenever a creature you control with a +1/+1 counter on it deals combat damage to a player, you may draw a card."
+# Grizzly Bears (no counter) is cast on turn 3, Hydroid Krasis cast with X = 1 on turn 5 has one +1/+1 counter, Bred is cast on turn 7.
+# On turn 9 the flying Krasis and the counterless Bears both hit Bot2: only the Krasis hit draws, so Bot1 accepts once and the hand is 5
+# (CR 510.2, 603.2, 122.1).
+[Bot1 Deck]
+Island x2
+Forest x2
+Grizzly Bears
+Hydroid Krasis
+Bred for the Hunt
+Plains x10
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hydroid Krasis.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bred for the Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Attack(Hydroid Krasis > Bot2; Grizzly Bears > Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Turn = 9
+Bot2.Life = 17
+Bot1.Battlefield.Hydroid Krasis.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Count = 5
