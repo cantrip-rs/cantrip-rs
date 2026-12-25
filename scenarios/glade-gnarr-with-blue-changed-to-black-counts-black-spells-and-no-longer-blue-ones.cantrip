@@ -1,0 +1,71 @@
+# Glade Gnarr (4/4): "Whenever a player casts a blue spell, this creature gets +2/+2 until end of turn." Bot1's Sleight of Mind,
+# itself blue, triggers it once and then changes its word blue to black (CR 612.1). From then on Ancestral Recall does not trigger
+# it and Dark Ritual does: 8/8 on the turn of the change, 4/4 the turn after.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Glade Gnarr
+Sleight of Mind
+Ancestral Recall
+Dark Ritual
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Glade Gnarr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Glade Gnarr)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glade Gnarr.Power = 6
+? Bot1.Battlefield.Glade Gnarr.Toughness = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glade Gnarr.Power = 6
+? Bot1.Battlefield.Glade Gnarr.Toughness = 6
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glade Gnarr.Power = 8
+? Bot1.Battlefield.Glade Gnarr.Toughness = 8
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Glade Gnarr.Power = 4
+? Bot1.Battlefield.Glade Gnarr.Toughness = 4
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Glade Gnarr.Power = 4

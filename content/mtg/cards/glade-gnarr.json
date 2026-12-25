@@ -1,0 +1,8 @@
+{
+  "name": "Glade Gnarr",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever a player casts a blue spell, this creature gets +2/+2 until end of turn."
+}
