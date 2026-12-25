@@ -1,0 +1,11 @@
+{
+  "name": "Efreet Flamepainter",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Efreet Shaman",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Double strike\nWhenever this creature deals combat damage to a player, you may cast target instant or sorcery card from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}

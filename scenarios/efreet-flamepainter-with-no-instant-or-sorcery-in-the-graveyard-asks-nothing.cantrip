@@ -1,0 +1,54 @@
+# Efreet Flamepainter (power 1, double strike) attacks unblocked on turn 9 with no instant or sorcery in Bot1's graveyard: the
+# trigger has no legal target, so nothing is asked and nothing is cast. Two combat damage events (first strike 1, regular 1)
+# take Bot2 from 20 to 18. Bot1 has no Lightning Bolt in its deck, so its graveyard holds only Mountains played.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Efreet Flamepainter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Efreet Flamepainter.Cast
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Efreet Flamepainter)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Efreet Flamepainter.Keywords = DoubleStrike
+Exile.Count = 0
