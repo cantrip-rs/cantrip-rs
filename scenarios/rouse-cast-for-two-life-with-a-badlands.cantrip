@@ -1,0 +1,34 @@
+# Rouse: "if you control a Swamp, you may pay 2 life rather than pay this spell's mana cost" (CR 118.9). Bot1's Badlands is a
+# Swamp Mountain, so a Swamp (CR 205.3i): Bot1 pays 2 life and no mana, the Badlands stays untapped, and Bot1's Memnite (1/1) is
+# 3/1 and attacks for 3.
+
+[Bot1 Deck]
+Memnite
+Badlands
+Rouse
+Mountain x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Badlands.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Rouse.Cast(Bot1.Battlefield.Memnite; Ability: Pay 2 life)
+? Bot1.Life = 18
+? Bot1.Battlefield.Badlands.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Power = 1
