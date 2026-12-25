@@ -1,0 +1,80 @@
+# Colossal Heroics at three targets, two of them Bot1's and one Bot2's, costs {4}{G}{G}{G} (strive, CR 601.2f): Black Lotus and
+# four Moxen pay it exactly. All the creatures are tapped from attacking. A Mox is refused as a target. Bot2's Lightning Bolt
+# kills Memnite in response, and the two targets still legal each get +2/+2 and untap (CR 608.2b, 701.26b); Bot2's Memnite, no
+# target, stays 1/1 and tapped. On turn 6 the +2/+2 is gone (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Crimson Kobolds
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Colossal Heroics
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Phyrexian Walker > Bot1; Memnite > Bot1)
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Crimson Kobolds > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Battlefield.Crimson Kobolds.Tapped = true
+? Bot2.Battlefield.Phyrexian Walker.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Colossal Heroics.Cast
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Crimson Kobolds; Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Crimson Kobolds.Power = 2
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 3
+? Bot1.Battlefield.Crimson Kobolds.Tapped = false
+? Bot2.Battlefield.Phyrexian Walker.Power = 2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 5
+? Bot2.Battlefield.Phyrexian Walker.Tapped = false
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Crimson Kobolds.Power = 0
+Bot1.Battlefield.Crimson Kobolds.Toughness = 1
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Graveyard = Colossal Heroics; Memnite; Black Lotus
