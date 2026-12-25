@@ -1,0 +1,43 @@
+# The black Blood Pet returns and the colorless Ornithopter is refused (CR 105.2). Blocked by Bot2's Ornithopter, the Specter deals no combat
+# damage to a player, so Bot2 discards nothing (CR 510.1c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Blood Pet
+Ornithopter
+Doomsday Specter
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Pet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Doomsday Specter.Cast
+! Bot1.Choose(Bot1.Battlefield.Ornithopter)
+Bot1.Choose(Blood Pet)
+? Bot1.Hand.Blood Pet.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Doomsday Specter > Bot2)
+Bot2.Block(Bot2.Battlefield.Ornithopter > Doomsday Specter)
+[T5 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
