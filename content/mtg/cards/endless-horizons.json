@@ -1,0 +1,6 @@
+{
+  "name": "Endless Horizons",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, search your library for any number of Plains cards, exile them, then shuffle.\nAt the beginning of your upkeep, you may put a card you own exiled with this enchantment into your hand."
+}
