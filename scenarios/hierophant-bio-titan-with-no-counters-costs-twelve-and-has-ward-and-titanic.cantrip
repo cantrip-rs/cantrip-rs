@@ -1,0 +1,94 @@
+# Hierophant Bio-Titan {10}{G}{G} 12/12: "Reach, vigilance, ward {2}. Titanic - This creature can't be blocked by creatures with power 2 or less."
+# Shows: with no counter to remove it is cast for all twelve mana. Bot2's Lightning Bolt at it on turn 2 is countered, as the one mana left
+# does not pay {2} (CR 702.21a); on turn 4 two mana pay it and the Bolt deals 3. On turn 3 the Titan attacks without tapping (CR 702.20b):
+# Savannah Lions (power 2) can't block it, Trained Armodon (power 3) can and dies. On turn 4 it blocks the flying Ornithopter (CR 702.17b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Hierophant Bio-Titan
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Savannah Lions
+Trained Armodon
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hierophant Bio-Titan.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hierophant Bio-Titan)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.PayCost
+Bot2.Decline
+? Bot1.Battlefield.Hierophant Bio-Titan.Damage = 0
+? Bot2.Graveyard = Lightning Bolt; Black Lotus
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hierophant Bio-Titan > Bot2)
+! Bot2.Block(Savannah Lions > Hierophant Bio-Titan)
+Bot2.Block(Trained Armodon > Hierophant Bio-Titan)
+? Bot1.Battlefield.Hierophant Bio-Titan.Tapped = false
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hierophant Bio-Titan)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana =
+? Bot1.Battlefield.Hierophant Bio-Titan.Damage = 3
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Hierophant Bio-Titan > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter; Lightning Bolt; Trained Armodon; Lightning Bolt; Black Lotus
