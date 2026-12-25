@@ -1,0 +1,45 @@
+# Kami of Celebration: with no counter, no Equipment and no Aura on it, Kami is not modified (CR 700.9), so attacking with it on turn 5
+# exiles nothing: Bot1's library keeps its count after the turn 5 draw, and Kami's 3 combat damage gets through.
+[Bot1 Deck]
+Mountain
+Black Lotus
+Kami of Celebration
+Bonesplitter
+Mountain
+Forest
+Island
+Dark Ritual
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kami of Celebration.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Kami of Celebration > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Library.Count = 21
+Bot1.Battlefield = Mountain; Mountain; Forest; Kami of Celebration
+Bot1.Battlefield.Kami of Celebration.Power = 3

@@ -1,0 +1,60 @@
+# Kami of Celebration: Bonesplitter (an Equipment) makes Kami modified, so when Kami attacks on turn 5 the top card (a Lightning Bolt) is
+# exiled and may be played that turn (CR 508.3a, 700.9, 601.2a). Bot1 casts it from exile in the second main phase, and the cast from
+# exile puts a +1/+1 counter on Kami (its only creature). Kami is 3/3, +2/+0 equipped, +1/+1 countered: power 6 at the end.
+[Bot1 Deck]
+Mountain
+Black Lotus
+Kami of Celebration
+Bonesplitter
+Mountain
+Forest
+Island
+Dark Ritual
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kami of Celebration.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Ability: Equip; Kami of Celebration)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Kami of Celebration > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 12
+Bot1.Battlefield = Mountain; Mountain; Forest; Kami of Celebration; Bonesplitter
+Bot1.Battlefield.Kami of Celebration.Power = 6
+Bot1.Library.Count = 20
