@@ -1,0 +1,8 @@
+{
+  "name": "Rustmouth Ogre",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Ogre",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Whenever this creature deals combat damage to a player, you may destroy target artifact that player controls."
+}
