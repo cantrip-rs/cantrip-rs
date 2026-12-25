@@ -1,0 +1,41 @@
+# Gathan Raiders without hellbent: Bot1 keeps a Mountain in hand. It plays one Mountain, taps four Moxes and that Mountain for
+# the five {R} and casts Gathan Raiders. A card in hand, so the creature stays a 3/3.
+
+[Bot1 Deck]
+Gathan Raiders
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Gathan Raiders.Cast
+? Bot1.Hand.Count = 1
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Gathan Raiders.Power = 3
+Bot1.Battlefield.Gathan Raiders.Toughness = 3
