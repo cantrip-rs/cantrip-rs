@@ -1,0 +1,47 @@
+# Might of the Nephilim ({1}{G}): +2/+2 for each of the target's colors. With two mana sources but no green mana it cannot be cast
+# (CR 601.2h); with a Forest it can. A land is refused as the target (CR 601.2c). Bot2's Acidic Sliver (2/2) is black and red (CR
+# 105.2): 6/6, and 2/2 again on turn 4. Bot1's Memnite is untouched.
+
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Mox Sapphire
+Might of the Nephilim
+Forest
+Mountain x15
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Acidic Sliver
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Acidic Sliver.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Might of the Nephilim.Cast(Bot2.Battlefield.Acidic Sliver; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Might of the Nephilim.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Might of the Nephilim.Cast(Bot2.Battlefield.Acidic Sliver)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Acidic Sliver.Power = 6
+? Bot2.Battlefield.Acidic Sliver.Toughness = 6
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Acidic Sliver.Power = 2
+Bot2.Battlefield.Acidic Sliver.Toughness = 2
