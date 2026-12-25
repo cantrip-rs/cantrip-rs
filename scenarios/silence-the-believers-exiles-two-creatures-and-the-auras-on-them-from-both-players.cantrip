@@ -1,0 +1,70 @@
+# Silence the Believers at two targets costs {4}{B}{B}{B} (strive: {2}{B} more for the second, CR 601.2f), the whole pool. Memnite goes with
+# Bot2's Holy Strength and Bot1's own Unholy Strength on it, and Phyrexian Walker alone; the Ornithopter that was no target stays, with its Holy
+# Strength.
+
+[Bot1 Deck]
+Mox Jet
+Unholy Strength
+Black Lotus
+Black Lotus
+Mox Ruby
+Island
+Island
+Silence the Believers
+Island x12
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Ornithopter
+Mox Pearl
+Mox Pearl
+Holy Strength
+Holy Strength
+Island x13
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Silence the Believers.Cast
+! Bot1.Target(Bot2.Battlefield.Mox Pearl#1)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Exile = Memnite; Phyrexian Walker; Holy Strength; Unholy Strength
+Bot2.Battlefield = Ornithopter; Holy Strength; Mox Pearl; Mox Pearl
+Bot2.Battlefield.Ornithopter.Toughness = 4
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot1.Graveyard = Silence the Believers; Black Lotus; Black Lotus

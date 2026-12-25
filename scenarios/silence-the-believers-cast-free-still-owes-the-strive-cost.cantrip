@@ -1,0 +1,51 @@
+# Cast without paying its mana cost through Omniscience, Silence the Believers still owes what strive adds (CR 118.9d, 601.2f): {2}{B} for its second
+# target, all the mana Bot1 has. With {B}{W} alone the free cast at two targets is taken back.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Mox Jet
+Mox Pearl
+Mox Ruby
+Silence the Believers
+Island x13
+
+[Bot2 Deck]
+Island x7
+Memnite
+Phyrexian Walker x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silence the Believers.Cast(Ability: Without paying)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Cancel
+? Stack.Count = 0
+? Bot1.Mana = {W}{B}
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Silence the Believers.Cast(Ability: Without paying)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Exile = Memnite; Phyrexian Walker
+Bot1.Graveyard = Silence the Believers; Show and Tell; Black Lotus
