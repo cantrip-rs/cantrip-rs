@@ -2506,6 +2506,18 @@ pub fn you_cast_a_spell_with_mana_value_at_least<const N: u32>(q: &dyn Query, me
     }
 }
 
+/// "When this [permanent] enters and whenever you cast a spell with mana value N or greater" (CR 603.2, 603.6a): one ability with two
+/// events, `this_enters` and `you_cast_a_spell_with_mana_value_at_least`. Flaring Cinder prints it with 4, Up the Beanstalk with 5
+/// and Brinelin, the Moon Kraken with 6.
+fn this_enters_or_you_cast_a_spell_with_mana_value_at_least<const N: u32>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    this_enters(q, me.source, event).or_else(|| you_cast_a_spell_with_mana_value_at_least::<N>(q, me, event))
+}
+
+/// The trigger `this_enters_or_you_cast_a_spell_with_mana_value_at_least` asks: `triggers::enters_or_you_cast_a_spell_with_mana_value_at_least::<5>()`.
+pub const fn enters_or_you_cast_a_spell_with_mana_value_at_least<const N: u32>() -> Trigger {
+    when_asked(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::SPELL_CAST.0), this_enters_or_you_cast_a_spell_with_mana_value_at_least::<N>)
+}
+
 /// "Whenever this [permanent] becomes the target of a spell or ability" (CR 603.2, 115.10): the permanent itself becoming a target,
 /// of whoever's spell or ability. Phantasmal Image's copy exception and Treacherous Blessing print it.
 pub fn this_becomes_the_target(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
