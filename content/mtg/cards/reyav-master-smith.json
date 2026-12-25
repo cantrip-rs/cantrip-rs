@@ -1,0 +1,8 @@
+{
+  "name": "Reyav, Master Smith",
+  "manaCost": "{R}{W}",
+  "type": "Legendary Creature — Dwarf Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn."
+}
