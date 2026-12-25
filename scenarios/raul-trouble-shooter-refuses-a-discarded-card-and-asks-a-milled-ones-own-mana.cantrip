@@ -1,0 +1,54 @@
+# Raul, Trouble Shooter: "... you may cast a spell from among cards in your graveyard that were milled this turn." Shows: Lightning Bolt
+# discarded this turn to Careful Study was not milled (CR 701.17a) and is refused. Shock, milled by Raul's ability, can be cast but only
+# for its own cost: blue mana does not pay it, the Mountain's red does.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Raul, Trouble Shooter
+Careful Study
+Lightning Bolt
+Mountain
+Island
+Island
+Shock
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Raul, Trouble Shooter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt; Island)
+! Bot1.Graveyard.Lightning Bolt.Cast
+Bot1.Battlefield.Raul, Trouble Shooter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Graveyard.Shock.Cast(Bot2; Ability: Once during each; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Shock.Cast(Bot2; Ability: Once during each)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}{U}{U}
+
+[Expect]
+Turn = 3
+Bot2.Life = 18

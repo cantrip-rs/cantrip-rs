@@ -1,0 +1,42 @@
+# Raul, Trouble Shooter: "Once during each of your turns, you may cast a spell from among cards in your graveyard that were milled this
+# turn." Shows: Lightning Bolt, an instant milled on Bot2's turn 2, is refused then (not Bot1's turn) and on turn 3 (not milled that turn).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Raul, Trouble Shooter
+Thought Scour
+Island
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Raul, Trouble Shooter.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+? Turn = 2
+? Bot1.Graveyard = Thought Scour; Island; Lightning Bolt
+! Bot1.Graveyard.Lightning Bolt.Cast
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Lightning Bolt.Cast
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
