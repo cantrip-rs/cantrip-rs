@@ -1,0 +1,6 @@
+{
+  "name": "Sakashima's Will",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Target opponent chooses a creature they control. You gain control of it.\n• Choose a creature you control. Each other creature you control becomes a copy of that creature until end of turn."
+}
