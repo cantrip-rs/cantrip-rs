@@ -1,0 +1,61 @@
+# "At the beginning of your end step, if you control three or more Attractions, you draw a card and you lose 1 life" (CR
+# 603.4). Turn 1: the Clerk opened one, so nothing triggers. Turn 3: Step Right Up opens two more; that end step the Clerk's
+# trigger draws a card and takes 1 life. Not at Bot2's end step on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Discourtesy Clerk
+Black Lotus
+Step Right Up
+Concession Stand
+Kiddie Coaster
+Swinging Ship
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Discourtesy Clerk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Jet; Discourtesy Clerk; Concession Stand
+[T1 Bot1.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Step Right Up.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+? Bot1.Hand.Count = 3
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Bot1.Life = 19
+[T4 Bot2.End]
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot1.Hand.Count = 4
