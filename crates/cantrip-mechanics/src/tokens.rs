@@ -1492,6 +1492,35 @@ pub static WALL_1_3_WHITE_DEFENDER: CardDef = CardDef {
     ..token!(Wall)
 };
 
+/// The 1/1 black Assassin creature token with menace. Rooftop Bypass makes it.
+pub static ASSASSIN_1_1_BLACK_MENACE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Menace]),
+    text: "Menace",
+    ..token!(Assassin)
+};
+
+/// The 1/1 white Kor Ally creature token (CR 111.1, 111.4). Oath of Gideon makes two.
+pub static KOR_ALLY_1_1_WHITE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Kor Ally)
+};
+
+/// The 1/1 red and white Goblin Soldier creature token (CR 111.1, 111.4). Rise of the Hobgoblins makes X of them.
+pub static GOBLIN_SOLDIER_1_1_RED_WHITE: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::Red).0 | ColorSet::of(Color::White).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Goblin Soldier)
+};
+
 /// The 0/4 colorless Wall creature token with defender. Doctor Spectrum, Super-Skrull, The Fantastic Four, Wall Off and
 /// Invisible Woman, Sue Storm make it.
 pub static WALL_0_4_DEFENDER: CardDef = CardDef {
@@ -2459,6 +2488,18 @@ pub static BLACK_BIRD: CardDef = CardDef {
     toughness: Some(2),
     keywords: Keywords::of(&[Keyword::Flying]),
     text: "Flying",
+    ..token!(Bird)
+};
+
+/// The 1/1 blue Bird creature token with flying and "This token can block only creatures with flying." (CR 111.1, 111.4).
+/// Ominous Roost makes it. It shares its name with the 1/1 [`BLUE_BIRD_1_1`], which has no blocking restriction.
+pub static BLUE_BIRD_1_1_CAN_BLOCK_ONLY_FLYERS: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Flying, Keyword::CanBlockOnlyCreaturesWithFlying]),
+    text: "Flying\nThis token can block only creatures with flying.",
     ..token!(Bird)
 };
 
