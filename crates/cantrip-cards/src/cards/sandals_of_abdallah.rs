@@ -2,12 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{delayed, effects, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "When that creature dies this turn, destroy this artifact." (CR 608.2, 701.8a).
-fn watch_3(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.destroy(item.object);
-    Ok(())
-}
-
 /// "{2}, {T}: Target creature gains islandwalk until end of turn. When that creature dies this turn, destroy this artifact." (CR 608.2, 611.2a).
 fn target_creature_gains_islandwalk_when(
     g: &mut dyn Game,
@@ -34,7 +28,7 @@ pub static CARD: CardDef = CardDef {
     delayed: &[
         triggered(
             triggers::THIS_DIES,
-            watch_3,
+            effects::destroy_this,
             "When that creature dies this turn, destroy this artifact.",
         ),
     ],

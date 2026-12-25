@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers;
+use cantrip_mechanics::{effects, triggers};
 use cantrip_oracle as oracle;
 
 /// "At the beginning of your upkeep, put a hunger counter on this enchantment. Then destroy this enchantment if it has five
@@ -23,12 +23,6 @@ fn gain_2_life(g: &mut dyn Game, asker: &Asker) -> Result<(), Suspend> {
 const SKIP_DRAW_STEP: Question =
     Question::new("SkipDrawStep", "skip your draw step?", "If you do, you gain 2 life", "Skip it, gain 2 life", "Decline").no_default();
 
-/// "When you draw a card, destroy this enchantment." (CR 701.8a.)
-fn destroy_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.destroy(item.object);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -36,7 +30,7 @@ pub static CARD: CardDef = CardDef {
             hunger_counter_then_destroy,
             "At the beginning of your upkeep, put a hunger counter on this enchantment. Then destroy this enchantment if it has five or more hunger counters on it.",
         ),
-        triggered(triggers::YOU_DRAW_A_CARD, destroy_this, "When you draw a card, destroy this enchantment."),
+        triggered(triggers::YOU_DRAW_A_CARD, effects::destroy_this, "When you draw a card, destroy this enchantment."),
     ],
     // "If you would begin your draw step, you may skip that step instead. If you do, you gain 2 life." (CR 614.10, 500.11.)
     // Chosen as the draw step would begin (the ruling).
