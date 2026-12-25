@@ -3633,6 +3633,15 @@ pub fn another_creature_you_control_enters(q: &dyn Query, me: &Asker, event: &Ev
     }
 }
 
+/// "Whenever a creature you control with flying enters" (CR 603.6a, 702.9): a creature under your control as it enters, the source
+/// included, that has flying as it enters (the layers give it, CR 603.6a), about that creature. A source that something else gives
+/// flying to sees its own entry. Dragon Tempest and Waterkin Shaman print it.
+pub fn creature_you_control_with_flying_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = creature_you_control_enters(q, me, event)?;
+    let Event::ZoneChange { new, .. } = event else { return None };
+    q.chars(*new).has(Keyword::Flying).then_some(fired)
+}
+
 /// "Whenever another creature you control with flying enters" (CR 603.6a, 702.9): a creature other than the source, under your control
 /// as it enters, that has flying as it enters (the layers give it, CR 603.6a). Momo, Friendly Flier prints it.
 pub fn another_creature_you_control_with_flying_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -4894,6 +4903,7 @@ pub const CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, creature_enter
 pub const ANOTHER_CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, another_creature_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_LEAVES: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_leaves);
+pub const CREATURE_YOU_CONTROL_WITH_FLYING_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_you_control_with_flying_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_WITH_FLYING_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_with_flying_enters);
 pub const THIS_OR_ANOTHER_CREATURE_YOU_CONTROL_WITH_FLYING_ENTERS: Trigger =
     when_asked(EventMask::ZONE_CHANGE, this_or_another_creature_you_control_with_flying_enters);
