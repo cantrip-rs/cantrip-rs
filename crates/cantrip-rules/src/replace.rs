@@ -340,6 +340,19 @@ fn regeneration_applies(cx: &Cx, z: &ZoneChange) -> bool {
         && !crate::static_rules::cant_be_regenerated(cx, cx.cards(), z.object)
 }
 
+/// Whether an effect a spell or ability made would regenerate a permanent that can't be regenerated (CR 701.19c: "neither ...
+/// regeneration shields ... are applied"): destroyed by an effect that says so, or under a rule that says so. Such a shield
+/// (Debt of Loyalty's, which does more than `EffectKind::RegenerationShield` as it is used) is then neither offered nor used up.
+fn regenerates_what_cant_be(cx: &Cx, proposal: &Proposal, apply: impl FnOnce(&mut Proposal)) -> bool {
+    let Proposal::ZoneChange(before) = proposal else { return false };
+    if !before.destruction() || before.destroy && !crate::static_rules::cant_be_regenerated(cx, cx.cards(), before.object) {
+        return false;
+    }
+    let mut after = *proposal;
+    apply(&mut after);
+    matches!(after, Proposal::ZoneChange(z) if z.regenerated && !before.regenerated)
+}
+
 /// CR 122.1c: "if this permanent would be destroyed as the result of an effect, instead remove a shield counter from it": a
 /// permanent with a shield counter that an effect that says "destroy" would put into its owner's graveyard (CR 701.8a-b). Not a
 /// sacrifice, and not a destruction by lethal damage or deathtouch (state-based actions, CR 704.5g-h): the rulings. Once another
@@ -944,6 +957,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         }
         if (def.applies)(&reads, &asker, e.affected, &selected)
             && valid_redirection(cx, &selected, |after| (def.apply)(&reads, &asker, e.affected, after))
+            && !regenerates_what_cant_be(cx, &selected, |after| (def.apply)(&reads, &asker, e.affected, after))
         {
             // An optional partial redirect cannot be offered when its destination has left (CR 614.9).
             // Preview only this combination; `apply_granted` checks the same components when applying it.

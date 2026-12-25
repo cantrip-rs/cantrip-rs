@@ -40,8 +40,25 @@ static GRANTER: CardDef = CardDef {
     delayed: &[granted_regeneration_ban(creatures, "Creatures can't be regenerated.")], ..CardDef::BLANK
 };
 
+fn affected_destroyed(_: &dyn Query, _: &Asker, affected: ObjectId, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.object == affected && z.destruction() && z.to.is(ZoneKind::Graveyard))
+}
+fn regenerate_affected(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &mut Proposal) {
+    regenerate(q, asker, proposal);
+}
+fn take_it(g: &mut dyn cantrip_api::Game, asker: &Asker, affected: ObjectId, _: &[Replaced]) -> Vec<Together> {
+    g.gain_control(asker.source, affected, asker.controller, Duration::Indefinite);
+    Vec::new()
+}
+/// "Regenerate target creature. You gain control of that creature if it regenerates this way."
+static TAKER: CardDef = CardDef {
+    name: "Regen test taker", types: TypeSet::of(&[CardType::Enchantment]),
+    granted_replacements: &[granted_replacement(ReplacementKind::ZoneChange, affected_destroyed, regenerate_affected, "regenerate it instead")
+        .once().then(take_it)], ..CardDef::BLANK
+};
+
 fn game(answers: Vec<Answer>) -> Game {
-    let table = Box::leak(Box::new(CardTable::new([&LAND, &BEAR, &BAN, &EMBLEM, &CLERIC, &GRANTER])));
+    let table = Box::leak(Box::new(CardTable::new([&LAND, &BEAR, &BAN, &EMBLEM, &CLERIC, &GRANTER, &TAKER])));
     let deck = vec![table.id_of(&LAND); 30];
     let mut game = Game::new(table, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
     game.verify = true;
@@ -266,4 +283,68 @@ fn a_ban_granted_after_ability_loss_functions_and_ends_when_its_holder_leaves() 
     effect(&mut game, free, free, EffectKind::RegenerationShield);
     assert!(cx(&mut game).destroy_all(&[free]).is_empty());
     assert_regenerated(&game, free);
+}
+
+/// The shield of a card that does more as it is used (`TAKER`), which THEM have put on `id`.
+fn taking_shield(game: &mut Game, id: ObjectId) {
+    let source = put(game, &TAKER, Zone::BATTLEFIELD);
+    game.state.update_obj(source, |o| o.controller = THEM);
+    let card = game.cards.id_of(&TAKER);
+    effect(game, source, id, EffectKind::Replacement { card, index: 0, to: Target::None, into: Target::None, value: 0 });
+}
+fn taking_shields(game: &Game, id: ObjectId) -> usize {
+    game.state.effects.iter().filter(|e| e.affected == id && matches!(e.kind, EffectKind::Replacement { .. })).count()
+}
+
+#[test]
+fn a_shield_that_does_more_regenerates_once_and_then_does_it() {
+    let mut game = game(vec![]);
+    let id = damaged_attacker(&mut game, &BEAR);
+    taking_shield(&mut game, id);
+    assert_eq!(game.state.obj(id).controller, YOU);
+    assert!(cx(&mut game).destroy_all(&[id]).is_empty());
+    assert_regenerated(&game, id);
+    assert_eq!(game.state.obj(id).controller, THEM);
+    assert_eq!(taking_shields(&game, id), 0);
+    assert_eq!(cx(&mut game).destroy_all(&[id]).count(), 1);
+}
+
+/// CR 701.19c: neither shield is applied, so the one that does more isn't used up by a destruction something else replaced.
+#[test]
+fn a_shield_that_does_more_is_not_used_where_regeneration_is_barred() {
+    for lasting in [false, true] {
+        let mut game = game(vec![]);
+        let id = put(&mut game, &BEAR, Zone::BATTLEFIELD);
+        taking_shield(&mut game, id);
+        crate::counters::put(&mut cx(&mut game), id, CounterKind::Shield, 1, YOU, crate::counters::How::Effect);
+        if lasting {
+            effect(&mut game, id, id, EffectKind::CantBeRegenerated);
+            assert!(cx(&mut game).destroy_all(&[id]).is_empty());
+        } else {
+            assert!(cx(&mut game).destroy_all_no_regen(&[id]).is_empty());
+        }
+        assert_eq!(game.state.obj(id).counters(CounterKind::Shield), 0, "the counter was the only thing to apply");
+        assert_eq!(taking_shields(&game, id), 1);
+        assert_eq!(game.state.obj(id).controller, YOU);
+        assert!(!game.state.obj(id).tapped);
+    }
+}
+
+/// CR 616.1: with an ordinary shield too, one of them is chosen and the other stays.
+#[test]
+fn choosing_between_a_shield_that_does_more_and_an_ordinary_one_uses_one() {
+    let mut taken = Vec::new();
+    for pick in [0, 1] {
+        let mut game = game(vec![Answer::Index(pick)]);
+        let id = put(&mut game, &BEAR, Zone::BATTLEFIELD);
+        taking_shield(&mut game, id);
+        effect(&mut game, id, id, EffectKind::RegenerationShield);
+        assert!(cx(&mut game).destroy_all(&[id]).is_empty());
+        assert_regenerated(&game, id);
+        let took = game.state.obj(id).controller == THEM;
+        assert_eq!((shields(&game, id), taking_shields(&game, id)), if took { (1, 0) } else { (0, 1) });
+        taken.push(took);
+    }
+    taken.sort();
+    assert_eq!(taken, [false, true]);
 }
