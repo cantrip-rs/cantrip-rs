@@ -1,0 +1,31 @@
+# Cytoshape on Ragavan, the only creature: there is no nonlegendary creature to choose, so nothing happens (CR 609.3).
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Ragavan, Nimble Pilferer
+Black Lotus x2
+Cytoshape
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ragavan, Nimble Pilferer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cytoshape.Cast(Bot1.Battlefield.Ragavan, Nimble Pilferer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Ragavan, Nimble Pilferer
+Stack.Count = 0
