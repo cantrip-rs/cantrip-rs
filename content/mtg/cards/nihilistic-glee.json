@@ -1,0 +1,6 @@
+{
+  "name": "Nihilistic Glee",
+  "manaCost": "{2}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "{2}{B}, Discard a card: Target opponent loses 1 life and you gain 1 life.\nHellbent — {1}, Pay 2 life: Draw a card. Activate only if you have no cards in hand."
+}

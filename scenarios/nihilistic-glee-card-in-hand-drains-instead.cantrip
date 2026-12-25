@@ -1,0 +1,46 @@
+# Nihilistic Glee without hellbent: Forest, kept from the opening, stays in Bot1's hand, so the hellbent draw is refused; Bot1 instead discards
+# that Forest to Glee's first ability: Bot2 loses 1 (20 to 19) and Bot1 gains 1 (20 to 21).
+
+[Bot1 Deck]
+Nihilistic Glee
+Swamp
+Mox Jet
+Mox Emerald
+Forest
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nihilistic Glee.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Nihilistic Glee.Activate(Ability: {1})
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Nihilistic Glee.Activate(Bot2; Ability: {2}{B})
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 0
+Bot1.Life = 21
+Bot2.Life = 19
