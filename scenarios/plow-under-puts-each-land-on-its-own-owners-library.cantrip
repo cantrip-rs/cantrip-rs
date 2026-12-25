@@ -1,0 +1,51 @@
+# Plow Under: "Put two target lands on top of their owners' libraries." Bot1 (the caster) targets its own Forest and Bot2's Island.
+# Each goes to its owner's library, so no order is chosen between them: Bot1's Forest is on top of Bot1's library and Bot2's Island is
+# on top of Bot2's, and neither is on the battlefield. Bot2 played the Island on its turn 2.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Plow Under
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Plow Under.Cast
+Bot1.Target(Forest; Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Forest = (absent)
+Bot2.Battlefield.Island = (absent)
+Bot1.Library.Top = Forest
+Bot2.Library.Top = Island
