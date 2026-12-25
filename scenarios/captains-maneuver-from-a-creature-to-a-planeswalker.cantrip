@@ -1,0 +1,81 @@
+# Captain's Maneuver takes creatures and planeswalkers as well as players (CR 614.9, 120.3c). {X}{R}{W} with X=1 can't
+# be paid with white mana alone. Bot1 casts Shock at Bot2's Yoked Ox and moves the next 1 damage to Bot2's Gideon of the
+# Trials (loyalty 3): the Ox is dealt 1 and Gideon loses 1 loyalty.
+
+[Bot1 Deck]
+Mox Pearl x3
+Mox Ruby x2
+Shock
+Captain's Maneuver
+Island x25
+
+[Bot2 Deck]
+Mox Pearl x4
+Yoked Ox
+Gideon of the Trials
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Captain's Maneuver.Cast(X: 1; Mana: short)
+Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Gideon of the Trials.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Yoked Ox)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Captain's Maneuver.Cast(X: 1)
+Bot1.Target(Bot2.Battlefield.Yoked Ox)
+Bot1.Target(Bot2.Battlefield.Gideon of the Trials)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 1
+Bot2.Battlefield.Gideon of the Trials.Counters.Loyalty = 2
