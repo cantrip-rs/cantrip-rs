@@ -1,0 +1,79 @@
+# Tower Above {2/G}{2/G}{2/G} without green: refused with five mana, paid with six (CR 107.4e). Bot2's 1/6 Quicksilver Wall, targeted by
+# the attack trigger, has to block, and the five wither damage are five -1/-1 counters and no marked damage (CR 702.80a): it is -4/1. On
+# turn 5 the Memnite is 1/1, attacks again without a trigger, and Bot2 may leave it unblocked.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Tower Above
+Plains
+Plains x24
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Quicksilver Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Quicksilver Wall.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Tower Above.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tower Above.Cast(Bot1.Battlefield.Memnite)
+Bot1.Modes(1; 2; 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Target(Bot2.Battlefield.Quicksilver Wall)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Count: 0)
+Bot2.Block(Quicksilver Wall > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Quicksilver Wall.Counters.MinusOneMinusOne = 5
+? Bot2.Battlefield.Quicksilver Wall.Damage = 0
+? Bot2.Battlefield.Quicksilver Wall.Power = -4
+? Bot2.Battlefield.Quicksilver Wall.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot2.Block(Count: 0)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
