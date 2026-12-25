@@ -1,0 +1,46 @@
+# The Face of Boe's {T} ability is for a spell with suspend from the hand (CR 702.62a). The hand holds Lightning Bolt, which has no
+# suspend, so it can't be chosen: it stays in hand, and nothing is cast.
+
+[Bot1 Deck]
+Island x3
+Mountain
+Plains
+The Face of Boe
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.The Face of Boe.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.The Face of Boe.Activate
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.The Face of Boe.Tapped = true
