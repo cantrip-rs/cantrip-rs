@@ -1,0 +1,45 @@
+# Voracious Cobra ({2}{R}{G}, 2/2 first strike): "Whenever this creature deals combat damage to a creature, destroy that creature."
+# Bot1 casts it on turn 1 with four Moxen. Bot2's Phyrexian Walker (0/3) blocks it on turn 3: the Cobra's first-strike damage is
+# 2, the Walker survives it, the trigger destroys the Walker before regular damage, so the Walker never deals damage back. Bot2
+# stays at 20 and the Cobra stays on the battlefield.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Voracious Cobra
+Island x16
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Voracious Cobra.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Voracious Cobra > Bot2)
+Bot2.Block(Phyrexian Walker > Voracious Cobra)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Mox Jet; Mox Ruby; Voracious Cobra
