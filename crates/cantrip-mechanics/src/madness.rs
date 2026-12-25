@@ -37,3 +37,12 @@ fn by_madness(record: &Record) -> bool {
 fn put_on_the_stack_by_madness(q: &dyn Query, spell: ObjectId) -> bool {
     q.history().all().iter().rev().any(|r| matches!(r.event, Event::ZoneChange { new, to, .. } if new == spell && to.is(ZoneKind::Stack)) && by_madness(r))
 }
+
+/// Whether `card`, in a graveyard, was discarded this turn (CR 701.9a), a card discarded with madness and not cast included (CR 702.35a):
+/// that one went to exile, and its madness ability put it from there into the graveyard. A madness spell that was countered or
+/// resolved went there as a spell and does not count. Shadow of the Grave asks it.
+pub fn discarded_this_turn(q: &dyn Query, card: ObjectId) -> bool {
+    q.history().discarded_this_turn(card) || q.history().this_turn().iter().any(|r| {
+        matches!(r.event, Event::ZoneChange { new, from, to, .. } if new == card && from.is(ZoneKind::Exile) && to.is(ZoneKind::Graveyard)) && by_madness(r)
+    })
+}
