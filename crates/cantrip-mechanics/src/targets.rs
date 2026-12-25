@@ -761,6 +761,11 @@ fn noncreature_artifact_or_enchantment_filter(q: &dyn Query, _: &Asker, t: Targe
     }
 }
 
+/// "Target nonenchantment permanent" (CR 115.1, 110.4): a permanent on the battlefield, whoever controls it, that is not an
+/// enchantment as the layers have it, a creature or an artifact that is also one refused. Audacious Swap and Skybind print it.
+pub const NONENCHANTMENT_PERMANENT: TargetSpec =
+    target(|q, _, t| matches!(t, Target::Object(id) if permanent(q, id) && !q.chars(id).is(CardType::Enchantment)));
+
 /// "Target noncreature artifact or noncreature enchantment" (CR 115.1). Guerrilla Gorilla and Haywire Mite print it.
 pub const NONCREATURE_ARTIFACT_OR_ENCHANTMENT: TargetSpec =
     target(noncreature_artifact_or_enchantment_filter);
