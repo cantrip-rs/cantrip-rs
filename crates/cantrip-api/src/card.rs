@@ -5798,18 +5798,18 @@ rule_lists! {
     }
 }
 
-// A set of the kinds the layers' sources keep is a `u64`, a bit each; every kind's place is a `u8`.
-const _: () = assert!(RuleList::SOURCED.len() <= 64 && RuleList::ALL.len() <= 256);
+// A set of the kinds the layers' sources keep is a `u128`, a bit each; every kind's place is a `u8`.
+const _: () = assert!(RuleList::SOURCED.len() <= 128 && RuleList::ALL.len() <= 256);
 
 impl RuleList {
     /// Its bit in a set of kinds (`RuleList::set`, `CardTable::rule_lists`): one of `SOURCED`.
-    pub const fn bit(self) -> u64 {
+    pub const fn bit(self) -> u128 {
         assert!((self as usize) < RuleList::SOURCED.len(), "only a kind the layers' sources keep has a bit");
         1 << self as u8
     }
 
     /// The set of these kinds, a bit each.
-    pub fn set(kinds: &[RuleList]) -> u64 {
+    pub fn set(kinds: &[RuleList]) -> u128 {
         kinds.iter().fold(0, |set, k| set | k.bit())
     }
 
@@ -5820,7 +5820,7 @@ impl RuleList {
     }
 
     /// The kinds the layers' sources keep (`SOURCED`) that `d` lists rules of, a bit each.
-    pub fn of(d: &CardDef) -> u64 {
+    pub fn of(d: &CardDef) -> u128 {
         RuleList::SOURCED.iter().filter(|k| k.present(d)).fold(0, |set, k| set | k.bit())
     }
 }
@@ -5942,7 +5942,7 @@ pub struct CardTable {
     /// Per card: the kinds of rules it lists beside its abilities (`RuleList::of`), a bit each. Read to find the few
     /// battlefield and emblem sources of each kind as the layers' sources for a position are found (`StaticSources::rules`),
     /// never to ask the table.
-    pub rule_lists: Vec<u64>,
+    pub rule_lists: Vec<u128>,
     /// Per card: where its rules' places start in `rule_places` (`CardTable::rule`), or `u32::MAX` for a card that lists
     /// none counted in `AbilityRef::RULE`'s band.
     rule_base: Vec<u32>,
@@ -6854,7 +6854,7 @@ impl CardTable {
         let attack_rules: Vec<bool> = cards.iter().map(|c| !c.attack_rules.is_empty()).collect();
         let goads: Vec<bool> = cards.iter().map(|c| !c.goads.is_empty()).collect();
         let targeting_rules: Vec<bool> = cards.iter().map(|c| !c.targeting_rules.is_empty()).collect();
-        let rule_lists: Vec<u64> = cards.iter().map(|c| RuleList::of(c)).collect();
+        let rule_lists: Vec<u128> = cards.iter().map(|c| RuleList::of(c)).collect();
         // Each card's rules beside its abilities, numbered through the kinds in order (`CardTable::rule`); the kinds with a
         // band of their own are named there.
         let (mut rule_base, mut rule_places) = (Vec::with_capacity(cards.len()), Vec::new());
