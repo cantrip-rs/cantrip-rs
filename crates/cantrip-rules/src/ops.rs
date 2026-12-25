@@ -2041,6 +2041,22 @@ fn riot_haste(cx: &mut Cx, id: ObjectId) {
     });
 }
 
+/// "Become a copy of [...] until end of turn" as the permanent `id` enters (CR 614.1c, 707.5; `CopyAlso::until_end_of_turn`): it is the
+/// copy as it arrives, and `beneath` again once the turn ends (CR 514.2), as with `become_copy`.
+fn entered_as_copy_this_turn(cx: &mut Cx, id: ObjectId, beneath: Option<Copiable>) {
+    let timestamp = cx.st().timestamp();
+    let controller = cx.s().obj(id).controller;
+    cx.st().effect_push(cantrip_state::ContinuousEffect {
+        source: id,
+        controller,
+        timestamp,
+        affected: id,
+        kind: EffectKind::RestoreCopy(beneath),
+        duration: Duration::EndOfTurn,
+        words: Words::NONE,
+    });
+}
+
 /// Notes `card`'s `CardDef::enters` as the entering permanent's own replacements still to apply (`Entering::own`): its
 /// face's, or those of what it enters as a copy of (CR 707.9a) - `prepare_entry` notes the one text it enters with.
 fn own_to_apply(entering: &mut Entering, card: CardId) {
@@ -2367,7 +2383,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         chosen_number: _,
         chosen_object: _,
         // What happens as it arrives, which nothing that only judges it does (`emblem_as_it_arrives`, `day_night::as_it_arrives`,
-        // `copy_effects_trigger`).
+        // `copy_effects_trigger`), but for the end of a copy that lasts for the turn (`entered_as_copy_this_turn`).
         emblem: _,
         becomes_day: _,
         copied: _,
@@ -2442,6 +2458,9 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     }
     if haste {
         riot_haste(cx, id);
+    }
+    if let Some(made) = entering.copied.filter(|made| made.also.until_end_of_turn) {
+        entered_as_copy_this_turn(cx, id, made.beneath);
     }
     // The counters it enters with are put on it by its controller, or by the player the effect giving them names (CR 122.6a,
     // 614.1c), announced after its move.
