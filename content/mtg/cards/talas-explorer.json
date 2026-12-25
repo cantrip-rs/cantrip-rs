@@ -1,0 +1,11 @@
+{
+  "name": "Talas Explorer",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Pirate Scout",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, look at target opponent's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
