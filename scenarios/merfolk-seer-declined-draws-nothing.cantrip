@@ -1,0 +1,40 @@
+# Merfolk Seer: "you may pay {1}{U}". Bot1 has a white and a blue Mox and declines: nothing is drawn and neither Mox is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Merfolk Seer
+Island
+Grizzly Bears
+Island x15
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Merfolk Seer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Merfolk Seer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Merfolk Seer = (absent)
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Hand.Count = 2

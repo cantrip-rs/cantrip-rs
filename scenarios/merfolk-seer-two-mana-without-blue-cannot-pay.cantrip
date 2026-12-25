@@ -1,0 +1,48 @@
+# Merfolk Seer: the payment is {1}{U}. With its Island tapped Bot1 makes a white and a red mana, which is two and none of it
+# blue: it cannot pay, and declines without drawing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Merfolk Seer
+Island
+Sol Ring
+Island x15
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Merfolk Seer.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Merfolk Seer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.PayCost
+Bot1.Decline
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Merfolk Seer = (absent)
+Bot1.Hand.Count = 1
