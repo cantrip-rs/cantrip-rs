@@ -1,0 +1,6 @@
+{
+  "name": "Screaming Fury",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets +5/+0 and gains haste until end of turn."
+}
