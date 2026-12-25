@@ -1,0 +1,45 @@
+# Three players. Surging Dementia has Bot2 discard a card, of Bot2's choice (CR 701.9b); the second one, cast for free by ripple 4 (CR 702.60a),
+# has a target of its own and resolves first: Bot3 discards. A third, fifth from the top, is not among
+# the four revealed, so it is the card drawn on turn 4.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Surging Dementia
+Swamp x8
+Surging Dementia x2
+Swamp x8
+
+[Bot2 Deck]
+Island
+Forest
+Island x18
+
+[Bot3 Deck]
+Mountain
+Forest
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Surging Dementia.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Accept
+Bot1.Choose(Surging Dementia)
+Bot1.Target(Bot3)
+Bot1.Decline
+Bot3.Choose(Forest)
+? Bot2.Hand.Count = 7
+Bot2.Choose(Forest)
+[T1 Bot1.Main2]
+? Bot2.Hand.Count = 6
+[T4 Bot1.Main1]
+
+[Expect]
+Bot2.Graveyard = Forest
+Bot3.Graveyard = Forest
+Bot1.Hand = Surging Dementia; Swamp; Swamp; Swamp; Swamp; Swamp
+Bot1.Graveyard = Surging Dementia; Surging Dementia
