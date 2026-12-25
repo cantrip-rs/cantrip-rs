@@ -1,0 +1,54 @@
+# Volcano Hellion enters, its controller's only creature, and they choose 3: 3 to them and 3 to the Hellion itself at once. Bot1's
+# Healing Salve ("prevent the next 3 damage" to Bot1), cast in response, prevents none of it (CR 615.12) and is not used up: the
+# Lightning Bolt that follows is prevented whole. On turn 3 the echo cost is {17}, Bot1's life total, which Bot1 can't pay, so the
+# Hellion is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Volcano Hellion
+Healing Salve
+Lightning Bolt
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Volcano Hellion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Prevent the next 3 damage)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+? Bot1.Life = 17
+? Bot1.Battlefield.Volcano Hellion.Damage = 3
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 17
+[T3 Bot1.Draw]
+? Bot1.Battlefield.Volcano Hellion = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot1.Graveyard = Volcano Hellion; Lightning Bolt; Healing Salve; Black Lotus
