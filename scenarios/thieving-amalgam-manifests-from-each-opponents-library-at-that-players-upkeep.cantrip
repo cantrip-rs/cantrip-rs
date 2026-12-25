@@ -1,0 +1,44 @@
+# Thieving Amalgam ({5}{B}{B}) in a game of three: Bot2's upkeep manifests the top card of Bot2's library for Bot1, Bot3's the top of Bot3's,
+# Bot1's own nothing. The owners can't look at them (CR 708.5).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Thieving Amalgam
+Island x13
+
+[Bot2 Deck]
+Swamp x7
+Shock
+Swamp x10
+
+[Bot3 Deck]
+Forest x7
+Memnite
+Forest x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thieving Amalgam.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+? Bot1.Battlefield..FaceDownName = Shock
+? Bot2.Sees.Bot1.FaceDown =
+? Bot1.Battlefield..FaceDownName = Shock
+[T3 Bot3.Main1]
+? Bot1.Battlefield.#2.FaceDownName = Memnite
+? Bot3.Sees.Bot1.FaceDown =
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Count = 4
+Bot2.Library.Count = 9
+Bot3.Library.Count = 9
