@@ -1,0 +1,67 @@
+# Stir the Pride entwined, Memnite bolted in response: Memnite attacks in turn 3 and Bot1 casts the entwined spell after
+# attackers are declared. Bot2 Bolts the attacking Memnite in response, so it dies before the spell resolves. Neither mode has a target, so the
+# spell resolves in full with nothing to pump or to give the ability: no combat damage, and Bot1 gains no life.
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Mox Pearl
+Black Lotus
+Stir the Pride
+Memnite
+Plains
+Plains x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Stir the Pride.Cast
+Bot1.Modes(Entwine {1}{W})
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard = Lightning Bolt
