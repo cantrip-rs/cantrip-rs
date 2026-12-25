@@ -1,0 +1,45 @@
+# Four cards in the library make a pile of three and one of one (the ruling). Bot1 turns the pile of three face up and
+# has Bot3, not Bot2, choose: Bot3 takes the face-down card for Bot1's hand, which is never seen, and the three go
+# to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Hostile Negotiations
+Island x4
+Swamp
+Lightning Bolt
+Counterspell
+Shock
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hostile Negotiations.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(First pile)
+Bot1.ChoosePlayer(Bot3)
+? Exile = Counterspell; Lightning Bolt; Shock; (face down)
+Bot3.Modes(Face-down pile)
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Memnite; Swamp
+Bot1.Graveyard = Hostile Negotiations; Shock; Counterspell; Lightning Bolt; Black Lotus
+Bot1.Library.Count = 0
+Bot1.Life = 17
