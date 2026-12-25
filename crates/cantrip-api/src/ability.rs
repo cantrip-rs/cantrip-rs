@@ -582,8 +582,8 @@ pub const fn triggered_mana_combination(trigger: Trigger,
 /// A state-triggered ability (CR 603.8): "when [a game state is true], [effect]". It triggers as soon as `state` holds of
 /// its source, and not again until it has left the stack; then, if its source is still there and the state still holds, it
 /// triggers again. Mazemind Tome ("when there are four or more page counters on this artifact"), Dandân ("when you control
-/// no Islands, sacrifice Dandân") and Lurking Jackals ("when an opponent has 10 or less life, if this is an enchantment, it
-/// becomes ...") print one.
+/// no Islands, sacrifice Dandân") and Lurking Jackals ("when an opponent has 10 or less life, if this permanent is an
+/// enchantment, it becomes ...") print one. An intervening "if", as the last has, is the ability's `condition` (CR 603.4).
 pub const fn state_triggered(state: TriggerCondition, effect: Effect, text: &'static str) -> AbilityDef {
     AbilityDef::Triggered(TriggeredDef { text, state: Some(state), effect, ..TriggeredDef::BLANK })
 }
