@@ -1,0 +1,50 @@
+# Blade-Tribe Berserkers (metalcraft ETB: +3/+3 and haste until end of turn). On turn 3 Bot1 controls three artifacts (Sol Ring, Mox
+# Ruby, Mox Pearl) when the Berserkers enter, so it is 6/6 with haste that turn; in Bot2's turn 4 it is 3/3 without haste again (CR 514.2).
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Mox Ruby
+Mox Pearl
+Blade-Tribe Berserkers
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Blade-Tribe Berserkers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blade-Tribe Berserkers.Power = 6
+? Bot1.Battlefield.Blade-Tribe Berserkers.Toughness = 6
+? Bot1.Battlefield.Blade-Tribe Berserkers.Keywords = Haste
+
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Blade-Tribe Berserkers.Power = 3
+Bot1.Battlefield.Blade-Tribe Berserkers.Toughness = 3
+Bot1.Battlefield.Blade-Tribe Berserkers.Keywords = (absent)
