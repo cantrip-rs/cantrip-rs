@@ -1,0 +1,47 @@
+# Any player may activate Wall of Vipers' ability (CR 602.1a): Bot2, whose Grizzly Bears it blocks on turn 4, pays {3} itself.
+# Memnite, which attacks unblocked, isn't a creature the Wall is blocking, so it can't be the target. The Wall and the Bears are
+# destroyed before damage, and Memnite deals 1 to Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Wall of Vipers
+Swamp x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wall of Vipers.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears; Memnite > Bot1)
+Bot1.Block(Wall of Vipers > Grizzly Bears)
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+! Bot2.Battlefield.Wall of Vipers.Activate(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Wall of Vipers.Activate(Bot2.Battlefield.Grizzly Bears)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Wall of Vipers; Black Lotus
+? Bot2.Graveyard = Grizzly Bears
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Damage = 0

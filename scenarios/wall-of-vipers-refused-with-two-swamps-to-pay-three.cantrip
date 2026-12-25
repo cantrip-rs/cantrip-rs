@@ -1,0 +1,64 @@
+# Wall of Vipers ({3}: destroy this creature and target creature it's blocking). Same board as the destroy scenario, but Bot1 has only two Swamps untapped on turn 6,
+# so the {3} is refused for want of mana. Nothing is destroyed by the ability: the Wall (2/4) takes 2 and survives, and the Bears (2/2) die to its 2 combat damage.
+[Bot1 Deck]
+Wall of Vipers
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp x12
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wall of Vipers.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Vipers.Power = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Wall of Vipers > Grizzly Bears)
+Bot2.Pass
+! Bot1.Battlefield.Wall of Vipers.Activate(Grizzly Bears; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Wall of Vipers.Power = 2
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20
