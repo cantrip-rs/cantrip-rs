@@ -1,0 +1,50 @@
+# Bot2 activates Drudge Skeletons' {B} twice after it blocks, so it has two regeneration shields. Dripping Dead's 4 combat damage uses the
+# first one (CR 701.19a); its trigger then destroys the Skeletons, and "it can't be regenerated" leaves the second shield without effect (CR
+# 701.19c). The Skeletons' 1 damage kills Dripping Dead (toughness 1), whose trigger resolves all the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dripping Dead
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Drudge Skeletons
+Swamp
+Mox Jet
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dripping Dead.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dripping Dead > Bot2)
+Bot2.Block(Drudge Skeletons > Dripping Dead)
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Drudge Skeletons; Black Lotus
+Bot1.Battlefield.Dripping Dead = (absent)
+Bot2.Life = 20
