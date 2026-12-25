@@ -269,6 +269,11 @@ pub enum Event {
     /// the amount the payment was of, whatever an effect made of the loss (CR 118.11: "they lose twice that much life instead").
     LifeChange { player: PlayerId, delta: i32, paid: u32 },
     Drew { player: PlayerId, card: ObjectId },
+    /// A card `player` would have drawn and didn't (CR 121.6, 614.6): an effect replaced the draw, or the library had no card to
+    /// draw (CR 121.4). Recorded once what the effect does instead is done: until then it is still the same draw, modified (CR
+    /// 614.5, 616.1f). With `Drew` it is every time a player would draw a card, which "the first time you would draw a card each
+    /// turn" counts (Reed Richards, Smartest Man). Recorded only, for the history: nothing was drawn, and nothing triggers on it.
+    WouldHaveDrawn { player: PlayerId },
     /// A card was discarded (CR 701.9a): `card` is the object it became where it went. `undefined` when a replacement put it
     /// into a hidden zone instead of its owner's graveyard without its being revealed (Library of Leng): every value of its
     /// characteristics is undefined (CR 701.9c), its abilities among them (CR 109.3), for its own triggers and for anything
@@ -923,6 +928,7 @@ impl Event {
             Event::SpellCast { player, .. }
             | Event::LifeChange { player, .. }
             | Event::Drew { player, .. }
+            | Event::WouldHaveDrawn { player }
             | Event::Discarded { player, .. }
             | Event::Revealed { player, .. }
             | Event::Looked { player, .. }
@@ -1057,7 +1063,7 @@ impl Event {
             Event::CumulativeUpkeep { permanent, .. } => permanent == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
+            Event::LifeChange { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
         }
     }
 }
@@ -1203,6 +1209,8 @@ impl EventMask {
     pub const PLAYER_COUNTERS: EventMask = EventMask(1 << 82);
     /// A cumulative upkeep cost was paid, or was not (CR 702.24a).
     pub const CUMULATIVE_UPKEEP: EventMask = EventMask(1 << 92);
+    /// A card a player would have drawn and didn't (`Event::WouldHaveDrawn`): recorded only, for the history.
+    pub const WOULD_HAVE_DRAWN: EventMask = EventMask(1 << 93);
     /// A creature fought (CR 701.14a).
     pub const FOUGHT: EventMask = EventMask(1 << 89);
     /// A choice made as a spell or ability resolved (CR 101.4b, `Event::Chose`): recorded only, for what the players know.
@@ -1247,6 +1255,7 @@ impl EventMask {
             Event::Randomized { .. } => EventMask::RANDOMIZED,
             Event::PlayerControlled { .. } => EventMask::PLAYER_CONTROLLED,
             Event::CouldAttack { .. } => EventMask::COULD_ATTACK,
+            Event::WouldHaveDrawn { .. } => EventMask::WOULD_HAVE_DRAWN,
             Event::Chose { .. } => EventMask::CHOSE,
             other => EventMask::of(other),
         }

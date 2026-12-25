@@ -1,0 +1,37 @@
+# "Except the first card you draw during each of your draw steps": Cyclonus's combat damage adds a beginning phase, and the draw of
+# its draw step is left alone as the turn's first draw step's was.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Reed Richards, Smartest Man
+Cyclonus, the Saboteur
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reed Richards, Smartest Man.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cyclonus, the Saboteur.Cast(Ability: More Than Meets)
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+Bot1.Attack(Cyclonus, Cybertronian Fighter)
+[T5 Bot1.Main2]
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot2.Life = 15

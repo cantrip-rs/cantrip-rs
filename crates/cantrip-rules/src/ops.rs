@@ -5226,12 +5226,16 @@ fn draw_with_receipt(cx: &mut Cx, player: PlayerId) -> Option<ObjectId> {
     }
     // CR 121.6: a replacement applies even with no cards in the library to draw.
     if replace::draw_replaced(cx, player) {
+        if !cx.s().is_over() {
+            cx.record(Event::WouldHaveDrawn { player });
+        }
         return None;
     }
     // The top card: a token put into the library is no card (CR 108.2b), and a library holding only tokens has no cards
     // in it to draw (CR 121.4).
     let Some(top) = cx.s().library_top(player) else {
         cx.st().update_player(player, |p| p.drew_from_empty = true);
+        cx.record(Event::WouldHaveDrawn { player });
         return None;
     };
     let card = move_to_for(cx, top, Zone::hand(player), ZoneReason::Draw);

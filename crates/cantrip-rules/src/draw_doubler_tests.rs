@@ -188,12 +188,19 @@ fn draw_one(game: &mut Game) -> (usize, usize) {
     (game.history().drawn(ME), asked)
 }
 
-/// CR 614.5, 121.2: eight doublers make one draw 256 draws, each its own: 256 cards drawn, every one recorded as drawn. The
+/// The draws of `ME`'s that were replaced or found no card (`Event::WouldHaveDrawn`).
+fn would_have_drawn(g: &Game) -> usize {
+    g.history().count(EventQuery::kind(EventMask::WOULD_HAVE_DRAWN).player(ME))
+}
+
+/// CR 614.5, 121.2: eight doublers make one draw 256 draws, each its own: 256 cards drawn, every one recorded as drawn, and
+/// each of the 255 draws replaced on the way as one that would have been made (CR 614.6). The
 /// doublers are copies of one effect, so none of the 127 draws met by more than one of them asks their order (RX-12).
 #[test]
 fn eight_doublers_draw_two_hundred_fifty_six_cards() {
     let mut g = game(8, &[], 300);
     assert_eq!(draw_one(&mut g), (256, 0));
+    assert_eq!(would_have_drawn(&g), 255);
     assert_eq!(g.state.zone(Zone::hand(ME)).len(), 7 + 256);
     assert!(!g.state.player(ME).drew_from_empty);
 }
@@ -220,11 +227,13 @@ fn thirty_doublers_draw_the_library_and_attempt_once() {
 }
 
 /// From an empty library, sixteen doublers apply once each on the way to the first attempt (unasked: copies of one effect,
-/// RX-12), and the 65,519 other draws they would make are not made.
+/// RX-12), and the 65,519 other draws they would make are not made. The attempt is recorded
+/// with the sixteen replaced (CR 121.4, 121.6a).
 #[test]
 fn doublers_from_an_empty_library_attempt_once() {
     let mut g = game(16, &[], 0);
     assert_eq!(draw_one(&mut g), (0, 0));
+    assert_eq!(would_have_drawn(&g), 17);
     assert!(g.state.player(ME).drew_from_empty);
 }
 

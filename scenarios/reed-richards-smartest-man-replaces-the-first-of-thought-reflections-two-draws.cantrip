@@ -1,0 +1,44 @@
+# On Bot2's turn 4 Bot1, having drawn nothing, applies Thought Reflection first to Consider's draw. Its two draws are the same draw,
+# modified (CR 616.1f), made one at a time (CR 121.2): Reed Richards replaces the first with four, and the second is no longer the
+# first time Bot1 would draw a card. Five cards.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Thought Reflection
+Black Lotus
+Reed Richards, Smartest Man
+Consider
+Black Lotus
+Island
+Plains x20
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Reflection.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reed Richards, Smartest Man.Cast
+[T4 Bot2.Main1]
+? Bot1.Hand = Consider
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Thought Reflection)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5

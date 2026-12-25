@@ -402,8 +402,9 @@ impl View<'_> {
             // trained on a window without them. So are the choices made as a spell or ability resolved (`Chose`, CR 101.4b),
             // which the model was trained without: the window stays what it was. So is day becoming night or night day
             // (`DayNightChanged`): what it turned over and what it triggered are told by events of their own. And so is
-            // a clash (`Clashed`), and a cumulative upkeep paid or not (`CumulativeUpkeep`), which the model was trained without.
-            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. }))
+            // a clash (`Clashed`), and a cumulative upkeep paid or not (`CumulativeUpkeep`), which the model was trained without,
+            // or a draw that was replaced (`WouldHaveDrawn`): what happened instead is told by events of its own.
+            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::WouldHaveDrawn { .. }))
             .take(EVENTS)
             .map(|r| {
                 let e = &r.event;

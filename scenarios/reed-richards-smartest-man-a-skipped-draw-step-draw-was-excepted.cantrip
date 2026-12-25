@@ -1,0 +1,38 @@
+# Obstinate Familiar skips the draw of Bot1's turn 3 draw step. It would have been the first card drawn there, which Reed Richards's
+# effect excepts, so Consider's draw in the main phase is the first time that counts and is four cards.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Reed Richards, Smartest Man
+Mox Ruby
+Obstinate Familiar
+Island
+Consider
+Plains x20
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reed Richards, Smartest Man.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Obstinate Familiar.Cast
+[T3 Bot1.Draw]
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Hand = Consider
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Reed Richards, Smartest Man)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4

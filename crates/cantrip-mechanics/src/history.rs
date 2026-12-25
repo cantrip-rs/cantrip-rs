@@ -347,13 +347,21 @@ pub fn damage_dealt_to_opponents_this_turn(history: History<'_>, state: &GameSta
 }
 
 /// Whether a draw `player` is about to make (or is making, from a trigger on it) is the first card they draw in their
-/// own draw step this turn: the draw that "except the first one they draw in each of their draw steps" exempts. Orcish
-/// Bowmasters (a trigger) and Hullbreacher (a replacement) print it.
+/// current draw step, if it is their own: the draw that "except the first one they draw in each of their draw steps" exempts.
+/// A turn can have several draw steps (Sphinx of the Second Sun), each with its own first card, so only the draws since this one
+/// began are asked. A draw that was replaced drew no card (CR 614.6). Orcish Bowmasters (a trigger) and Hullbreacher (a
+/// replacement) print it.
 pub fn first_draw_in_own_draw_step(q: &dyn Query, player: PlayerId) -> bool {
     let turn = q.state().turn;
     turn.active == player
         && turn.step() == Step::Draw
-        && !q.history().any(EventQuery::kind(EventMask::DREW).player(player).this_turn().step(Step::Draw))
+        && !q
+            .history()
+            .this_turn()
+            .iter()
+            .rev()
+            .take_while(|r| !matches!(r.event, Event::StepBegan { .. }))
+            .any(|r| matches!(r.event, Event::Drew { player: p, .. } if p == player))
 }
 
 /// Cards `player` has discarded this turn (CR 701.9), as the game is now: "for each card you've discarded this turn", a discard
