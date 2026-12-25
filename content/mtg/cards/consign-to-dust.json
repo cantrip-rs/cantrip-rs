@@ -1,0 +1,6 @@
+{
+  "name": "Consign to Dust",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Strive — This spell costs {2}{G} more to cast for each target beyond the first.\nDestroy any number of target artifacts and/or enchantments."
+}
