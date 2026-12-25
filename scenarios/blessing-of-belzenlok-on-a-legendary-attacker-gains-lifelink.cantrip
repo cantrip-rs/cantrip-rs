@@ -1,0 +1,42 @@
+# Blessing of Belzenlok {B}: target creature gets +2/+1 until end of turn, and if it is legendary it also gains lifelink until end of
+# turn (CR 205.4a, 702.15a). Agent Maria Hill, unblocked, deals 4 (20 to 16) and Bot1 gains 4 (20 to 24).
+
+[Bot1 Deck]
+Plains
+Agent Maria Hill
+Memnite
+Blessing of Belzenlok
+Swamp
+Swamp x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Agent Maria Hill.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Agent Maria Hill > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Blessing of Belzenlok.Cast(Bot1.Battlefield.Agent Maria Hill)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Agent Maria Hill.Keywords = Lifelink
+? Bot1.Battlefield.Agent Maria Hill.Toughness = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 24
