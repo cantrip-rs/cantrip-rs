@@ -1,0 +1,36 @@
+# Ignoble Soldier's prevention covers its own combat damage for the turn it became blocked. On turn 3 Phyrexian Walker (0/3) blocks it and
+# takes nothing; on turn 5 it is not blocked and deals its 3 to Bot2.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Ignoble Soldier
+Island x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ignoble Soldier.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ignoble Soldier > Bot2)
+Bot2.Block(Phyrexian Walker > Ignoble Soldier)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Phyrexian Walker.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Ignoble Soldier > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
