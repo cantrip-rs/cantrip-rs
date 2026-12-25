@@ -1,0 +1,49 @@
+# "Deals damage", in combat or not: on turn 5 Rabid Bite has Bot1's Paladin of Prahv deal 3 damage to Bot2's Memnite
+# and Bot1 gains 3 life.
+
+[Bot1 Deck]
+Mox Pearl x2
+Sol Ring
+Mox Jet
+Paladin of Prahv
+Plains
+Rabid Bite
+Mox Emerald
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Paladin of Prahv.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rabid Bite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Step = Main1
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot2.Battlefield.Count = 0

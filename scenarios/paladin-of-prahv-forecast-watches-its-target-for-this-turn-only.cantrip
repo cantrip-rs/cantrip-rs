@@ -1,0 +1,40 @@
+# Forecast, {1}{W}, on Bot1's Savannah Lions: Lions and Memnite attack on turn 3, 3 damage in all, and Bot1 gains only
+# the Lions' 2. On turn 5 the Lions deal damage again and Bot1 gains nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Savannah Lions
+Memnite
+Paladin of Prahv
+Plains x2
+Plains x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Paladin of Prahv.Activate(Savannah Lions)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Life = 22
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 22
