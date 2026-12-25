@@ -1,0 +1,12 @@
+{
+  "name": "Thrasta, Tempest's Roar",
+  "manaCost": "{10}{G}{G}",
+  "type": "Legendary Creature — Dinosaur",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "This spell costs {3} less to cast for each other spell cast this turn.\nTrample, haste\nTrample over planeswalkers (This creature can deal excess combat damage to the controller of the planeswalker it's attacking.)\nThrasta has hexproof as long as it entered this turn.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}
