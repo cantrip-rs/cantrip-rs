@@ -195,6 +195,21 @@ pub fn target_creature_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: 
     Ok(())
 }
 
+/// "Target creature gets +`power`/+`toughness` and gains each of `keywords` until end of turn" (CR 611.2a, 613.1f): one instruction
+/// of the pump and every keyword, the creature being the ability's first target; nothing if it is no longer a legal target as the
+/// spell resolves (CR 608.2b). Scales of Shale (+2/+0, lifelink and indestructible) and Rush of Vitality (+1/+0, the same two) print it.
+pub fn target_creature_gets_and_gains_all(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keywords: &[Keyword]) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        instruction(g, |g| {
+            crate::pump(g, item.object, creature, power, toughness);
+            for keyword in keywords {
+                gain_until_end_of_turn(g, item.object, creature, *keyword);
+            }
+        });
+    }
+    Ok(())
+}
+
 /// "Target creature gets +X/+0 until end of turn" (`P` 1, `T` 0) or "-X/-X" (both -1) (CR 107.3a, 611.2a): `P` and `T` times the X
 /// announced for the spell or ability, whichever cost was paid; nothing if the target is no longer legal as it resolves (CR 608.2b).
 /// Howl from Beyond, Slice from the Shadows, Blazing Shoal and Sickening Shoal print it, and with the X a cost chose - cards revealed from
@@ -405,6 +420,32 @@ pub fn target_creature_gets_and_gains_then_draw_a_card(g: &mut dyn Game, item: &
     draw(g, item, 1)
 }
 
+/// "Target creature gets +`P`/+`T` until end of turn. Scry `N`." (CR 611.2a, 701.22a): two sentences, the creature being the spell's first
+/// target; if it is no longer a legal target as the spell resolves, the spell does not resolve and nothing, the scry included, happens
+/// (CR 608.2b). Battlewise Valor (+2/+2, scry 1), Ferocious Charge (+4/+4, scry 2) and Lose Hope (-1/-1, scry 2) print it.
+pub fn target_creature_gets_then_scry<const P: i32, const T: i32, const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    target_creature_gets::<P, T>(g, item)?;
+    g.end_sentence();
+    scry(g, item, N)
+}
+
+/// "Target creature gets +`power`/+`toughness` and gains `keyword` until end of turn. Scry `n`." (CR 611.2a, 701.22a): two sentences,
+/// the creature being the spell's first target; if it is no longer a legal target as the spell resolves, the spell does not resolve and
+/// nothing, the scry included, happens (CR 608.2b). Storm Strike, Kindled Heroism, Daring Escape and Coming In Hot (+1/+0, first strike),
+/// Furious Bellow (+3/+0, first strike) and Hamato Guardian Stance (+1/+3, flying) print it, each with scry 1.
+pub fn target_creature_gets_and_gains_then_scry(
+    g: &mut dyn Game,
+    item: &StackItem,
+    power: i32,
+    toughness: i32,
+    keyword: Keyword,
+    n: usize,
+) -> Result<(), Suspend> {
+    target_creature_gets_and_gains(g, item, power, toughness, keyword)?;
+    g.end_sentence();
+    scry(g, item, n)
+}
+
 /// "Target creature gets +`P`/+`T` and gains `keyword` until end of turn" (CR 611.2a): one instruction of two continuous effects,
 /// the creature being the ability's first target; nothing if it is no longer a legal target as the spell or ability resolves
 /// (CR 608.2b). The body of the `target_creature_gets_and_gains_*` effects, and Streambed Aquitects' whose landwalk is read through
@@ -505,6 +546,20 @@ pub fn target_creature_gets_and_gains_hexproof<const P: i32, const T: i32>(g: &m
 /// Give In to Violence (+2/+2) and Reverent Howl's second mode (+2/+2) print it.
 pub fn target_creature_gets_and_gains_lifelink<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     target_creature_gets_and_gains(g, item, P, T, Keyword::Lifelink)
+}
+
+/// "Target creature gets +`P`/+`T` and gains reach until end of turn" (CR 611.2a, 702.17): one instruction, the creature being the
+/// ability's first target; nothing if it is no longer a legal target as the spell resolves (CR 608.2b). Gift of Strength (+3/+3),
+/// Shape the Sands (+0/+5), Silk Net and Snare the Skies (+1/+1) print it.
+pub fn target_creature_gets_and_gains_reach<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    target_creature_gets_and_gains(g, item, P, T, Keyword::Reach)
+}
+
+/// "Target creature gets +`P`/+`T` and gains double strike until end of turn" (CR 611.2a, 702.4): one instruction, the creature
+/// being the ability's first target; nothing if it is no longer a legal target as the spell resolves (CR 608.2b). Sangrite Surge
+/// (+3/+3) and Uncaged Fury (+1/+1) print it.
+pub fn target_creature_gets_and_gains_double_strike<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    target_creature_gets_and_gains(g, item, P, T, Keyword::DoubleStrike)
 }
 
 /// "One or two target creatures each get +`P`/+`T` until end of turn" (CR 611.2a): every target still legal as the spell
