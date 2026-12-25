@@ -1,0 +1,44 @@
+# Surging Sentinels' ripple 4 (CR 702.60a) puts a second one onto the battlefield for free; a third, fifth from
+# the top, is not among the four revealed, so it is drawn on turn 3. Then both attack; Grizzly Bears blocks
+# one, which deals its 2 damage first (CR 702.7b) and survives, the Bears dying before they deal any. The other is unblocked.
+
+[Bot1 Deck]
+Black Lotus
+Surging Sentinels
+Plains x8
+Surging Sentinels x2
+Plains x10
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Surging Sentinels.Cast
+? Bot1.Mana =
+Bot1.Accept
+Bot1.Choose(Surging Sentinels)
+Bot1.Decline
+[T1 Bot1.Main2]
+? Bot1.Battlefield = Surging Sentinels; Surging Sentinels
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Surging Sentinels#1; Surging Sentinels#2)
+Bot2.Block(Grizzly Bears > Surging Sentinels#1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Surging Sentinels; Surging Sentinels
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 18
+Bot1.Library.Count = 13
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Surging Sentinels
