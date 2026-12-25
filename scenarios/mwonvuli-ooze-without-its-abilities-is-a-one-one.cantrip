@@ -1,0 +1,39 @@
+# Mwonvuli Ooze is 3/3 with an age counter. Dress Down takes its abilities, and with them the one that defines its power and
+# toughness: 1 plus twice an unknown number is then 1 (CR 208.2a), so it is 1/1.
+
+[Bot1 Deck]
+Mwonvuli Ooze
+Gleemox x4
+Dress Down
+Island
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Mwonvuli Ooze.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mwonvuli Ooze.Power = 3
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mwonvuli Ooze.Power = 1
+? Bot1.Battlefield.Mwonvuli Ooze.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Mwonvuli Ooze.Counters.Age = 1
