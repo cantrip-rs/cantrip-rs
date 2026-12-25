@@ -1,0 +1,50 @@
+# Galvanoth's upkeep trigger looks at Divination on top (a sorcery) and casts it without paying its mana cost (CR 603.2, 118.9, 608.2g).
+# Divination draws two Islands; the turn's draw takes a third. It goes to the graveyard above Black Lotus (newest first), and the
+# draws take Islands. This is the sorcery counterpart of the instant scenario: an instant-only check would not offer it.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Galvanoth
+Island
+Island
+Island
+Divination
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Galvanoth.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Divination)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Mox Emerald; Mox Ruby; Galvanoth
+Bot1.Graveyard = Divination; Black Lotus
+Bot1.Hand = Island; Island; Island; Island; Island; Island
+Bot1.Library.Count = 17
