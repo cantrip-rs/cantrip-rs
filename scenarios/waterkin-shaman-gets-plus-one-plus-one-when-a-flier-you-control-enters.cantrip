@@ -1,0 +1,48 @@
+# Waterkin Shaman (2/1, {1}{U}): "Whenever a creature you control with flying enters, this creature gets +1/+1 until end of turn."
+# Glaze Fiend (0/1 flying, {1}{B}) enters after the Shaman on turn 1: the Shaman is 3/2 until end of turn.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Waterkin Shaman
+Glaze Fiend
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Waterkin Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Waterkin Shaman.Power = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Glaze Fiend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Waterkin Shaman.Power = 3
+? Bot1.Battlefield.Waterkin Shaman.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Waterkin Shaman.Power = 3
+Bot1.Battlefield.Waterkin Shaman.Toughness = 2

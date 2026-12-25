@@ -1,0 +1,36 @@
+# Waterkin Shaman stays 2/1 when Memnite (no flying, cost 0) enters after it on turn 1.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Waterkin Shaman
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Waterkin Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Waterkin Shaman.Power = 2
+? Bot1.Battlefield.Waterkin Shaman.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Waterkin Shaman.Power = 2
+Bot1.Battlefield.Waterkin Shaman.Toughness = 1
