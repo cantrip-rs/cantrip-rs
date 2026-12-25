@@ -1,0 +1,68 @@
+# Promise of Power entwined with a response: Bot2 answers by Lightning Bolting Bot1's face. Neither mode has a target, so nothing
+# fizzles: Bot1 takes 3 (to 17), then both modes resolve, drawing five and losing five (to 12), and the Demon is sized to the six
+# cards in hand, a 6/6. Bot2's graveyard holds the Bolt and an Island discarded at cleanup (Bot2 holds eight cards). This stands in
+# for the "first-mode target gone" case, which needs a target this card does not have.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Promise of Power
+Swamp x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Promise of Power.Cast
+Bot1.Modes(Entwine {4})
+! Bot1.Modes(1)
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 12
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Demon Token.Power = 6
+Bot1.Battlefield.Demon Token.Toughness = 6
